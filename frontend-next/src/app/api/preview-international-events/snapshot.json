@@ -1,0 +1,117 @@
+{
+  "events": [
+    {
+      "id": "BEA:395d58c3-51cf-44ef-b5bd-d35240623299",
+      "kind": "gdp",
+      "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2026-11-25T13:30:00+00:00",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "BEA:c6b23055-287a-4975-bcf7-026c2c6dd8e1",
+      "kind": "pce",
+      "title": "Personal Income and Outlays, October 2026",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2026-11-25T13:30:00+00:00",
+      "date": "2026-11-25"
+    },
+    {
+      "id": "BLS:employment-situation:2026-11",
+      "kind": "jobs",
+      "title": "Employment Situation, November 2026",
+      "source": "BLS",
+      "sourceUrl": "https://www.bls.gov/schedule/2026/12_sched.htm?view=full",
+      "startsAt": "2026-12-04T13:30:00+00:00",
+      "date": "2026-12-04"
+    },
+    {
+      "id": "Fed:2026-12",
+      "kind": "fomc",
+      "title": "FOMC rate decision",
+      "source": "Fed",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "startsAt": "2026-12-09T19:00:00+00:00",
+      "date": "2026-12-10"
+    },
+    {
+      "id": "BEA:0a2682b1-41aa-4ec7-992e-07c8bfc1b92e",
+      "kind": "gdp",
+      "title": "GDP (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2026-12-23T13:30:00+00:00",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "BEA:715d281b-925d-40f9-8400-6a9096a861ec",
+      "kind": "pce",
+      "title": "Personal Income and Outlays, November 2026",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2026-12-23T13:30:00+00:00",
+      "date": "2026-12-23"
+    },
+    {
+      "id": "Fed:2027-01",
+      "kind": "fomc",
+      "title": "FOMC rate decision",
+      "source": "Fed",
+      "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "startsAt": "2027-01-27T19:00:00+00:00",
+      "date": "2027-01-28"
+    },
+    {
+      "id": "BEA:20dea777-8e6b-48a2-93a7-d92e7215956d",
+      "kind": "gdp",
+      "title": "GDP (Advance Estimate), 4th Quarter and Year 2026",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2027-01-28T13:30:00+00:00",
+      "date": "2027-01-28"
+    },
+    {
+      "id": "BEA:e3a6de0c-0553-47aa-a115-727090032aea",
+      "kind": "pce",
+      "title": "Personal Income and Outlays, December 2026",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2027-01-28T13:30:00+00:00",
+      "date": "2027-01-28"
+    },
+    {
+      "id": "BEA:6eb95591-6442-4506-9491-2e80266bad4c",
+      "kind": "gdp",
+      "title": "GDP (Second Estimate), 4th Quarter and Year 2026",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2027-02-25T13:30:00+00:00",
+      "date": "2027-02-25"
+    },
+    {
+      "id": "BEA:bff6f863-4cbc-43e7-a895-80d020f4ea6e",
+      "kind": "pce",
+      "title": "Personal Income and Outlays, January 2027",
+      "source": "BEA",
+      "sourceUrl": "https://www.bea.gov/news/schedule/full",
+      "startsAt": "2027-02-25T13:30:00+00:00",
+      "date": "2027-02-25"
+    }
+  ],
+  "sources": {
+    "BEA": {
+      "updatedAt": "2026-12-01T03:36:57.291796+00:00",
+      "stale": false
+    },
+    "Fed": {
+      "updatedAt": "2026-12-01T03:36:57.284017+00:00",
+      "stale": false
+    },
+    "BLS": {
+      "updatedAt": null,
+      "stale": true
+    }
+  }
+}

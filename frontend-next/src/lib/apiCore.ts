@@ -30,6 +30,8 @@ export const API = {
     MARKET_EVENTS: (date: string) => `${API_BASE}/market/events?date=${date}`,
     MARKET_EVENTS_RANGE: (fromDate: string, toDate: string) =>
         `${API_BASE}/market/events?fromDate=${fromDate}&toDate=${toDate}&includeSnapshot=1`,
+    INTERNATIONAL_EVENTS_RANGE: (fromDate: string, toDate: string) =>
+        `${API_BASE}/market/international-events?fromDate=${fromDate}&toDate=${toDate}`,
     MARKET_EVENTS_EXPORT: (fromDate: string, toDate: string) =>
         `${API_BASE}/market/events/export?fromDate=${fromDate}&toDate=${toDate}`,
     MACRO_HISTORY: (symbol: string, days: number) =>

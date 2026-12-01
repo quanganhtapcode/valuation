@@ -1,6 +1,6 @@
 # Đồng bộ lịch sự kiện
 
-Trang Sự kiện hiển thị lịch doanh nghiệp Vietcap và widget kinh tế do Investing.com cung cấp. Người xem có thể chọn GMT+7 hoặc mở lịch gốc. API lịch kinh tế Mỹ từ Fed, BLS và BEA vẫn có thể dùng độc lập với widget. Job đồng bộ mặc định mỗi 30 phút. Lịch doanh nghiệp được lưu theo tuần, từ tuần trước đến hai tuần sau. Khi chưa có snapshot cho một phạm vi, API doanh nghiệp dùng đường gọi Vietcap hiện có. Lịch quốc tế chỉ đọc SQLite.
+Trang Sự kiện hiển thị lịch doanh nghiệp Vietcap và lịch kinh tế Mỹ từ Fed, BLS và BEA. Người xem có thể mở lịch đầy đủ trên Investing.com từ tab Quốc tế. Job đồng bộ mặc định mỗi 30 phút. Lịch doanh nghiệp được lưu theo tuần, từ tuần trước đến hai tuần sau. Khi chưa có snapshot cho một phạm vi, API doanh nghiệp dùng đường gọi Vietcap hiện có. Lịch quốc tế chỉ đọc SQLite.
 
 Mỗi nguồn ghi snapshot riêng sau khi đồng bộ thành công. Nếu nguồn lỗi, bản trước vẫn được phục vụ và đánh dấu cũ sau một giờ. Nếu nguồn chưa đồng bộ lần nào, tab Quốc tế hiển thị trạng thái đó. Fed cung cấp ngày họp và lịch dùng 14:00 giờ New York vào ngày kết thúc cho quyết định FOMC định kỳ. Lịch hiển thị ngày và giờ theo Việt Nam, bao gồm trường hợp công bố sau nửa đêm.
 
