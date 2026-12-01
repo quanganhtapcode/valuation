@@ -177,7 +177,7 @@ export default function EventsPage() {
             try {
                 const from = fromInputValue(weekStart);
                 const to = fromInputValue(weekEnd);
-                const url = international ? API.INTERNATIONAL_EVENTS_RANGE(from, to) : API.MARKET_EVENTS_RANGE(from, to);
+                const url = international ? `/api/preview-international-events?fromDate=${from}&toDate=${to}` : API.MARKET_EVENTS_RANGE(from, to);
                 const res = await apiFetch(url, { signal: controller.signal });
                 if (!res.ok) throw new Error('fetch failed');
                 const data = await res.json();
@@ -262,6 +262,9 @@ export default function EventsPage() {
 
                 {international ? (
                     <section aria-busy={loading} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                        <p className="pb-2 text-xs text-slate-500 dark:text-slate-400">
+                            {lang === 'vi' ? 'Bản xem thử dùng snapshot Fed và BEA ngày 01/12/2026.' : 'Preview uses a Fed and BEA snapshot from December 1, 2026.'}
+                        </p>
                         {loading ? <div className="h-24 animate-pulse rounded bg-slate-100 dark:bg-slate-800" /> : error ? (
                             <p className="text-sm">{copy.failed} <button type="button" onClick={() => setRetry(value => value + 1)} className="font-semibold text-blue-600 dark:text-blue-400">{copy.retry}</button></p>
                         ) : loadedInternational && (
