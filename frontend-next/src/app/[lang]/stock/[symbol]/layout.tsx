@@ -3,7 +3,7 @@ import { cache } from 'react';
 import { notFound } from 'next/navigation';
 import { siteConfig } from '@/config/siteConfig';
 import { STOCK_PRERENDER_SYMBOLS } from '@/config/stockPrerender';
-import tickerData from '../../../../../public/ticker_data.json';
+import { findTicker, tickers } from './tickerCatalog';
 import { getRequestLang, localizedPath } from '@/lib/i18nRouting';
 import type { Lang } from '@/lib/translations';
 
@@ -12,7 +12,7 @@ type Props = { params: Promise<{ lang: string; symbol: string }> };
 // Build only a small set in both languages. Other valid catalogue symbols are
 // rendered on first request and cached with the same ISR policy.
 export function generateStaticParams() {
-  return tickerData.tickers
+  return tickers
     .filter(ticker => STOCK_PRERENDER_SYMBOLS.has(ticker.symbol))
     .map(ticker => ({ symbol: ticker.symbol }));
 }
@@ -25,7 +25,6 @@ type StockSeoData = {
   companyName: string;
   sector: string;
   exchange: string;
-  price: number | null;
 };
 
 function normalizeSymbol(symbol: string): string {
@@ -53,15 +52,11 @@ function buildDescription(data: StockSeoData, lang: Lang): string {
     parts.push(`ngành ${data.sector}`);
   }
 
-  if (data.price && data.price > 0) {
-    parts.push(`giá tham chiếu khoảng ${Math.round(data.price).toLocaleString('en-US')} VND`);
-  }
-
   return `${parts.join(', ')}. Theo dõi giá, lịch sử giao dịch, báo cáo tài chính, P/E, P/B, ROE, cổ đông, tin tức và mô hình định giá.`;
 }
 
 const getStockSeoData = cache((symbol: string, lang: Lang): StockSeoData | null => {
-  const ticker = tickerData.tickers.find(item => item.symbol.toUpperCase() === symbol);
+  const ticker = findTicker(symbol);
   if (!ticker) return null;
 
   const name = String((lang === 'en' ? ticker.en_name : ticker.name) || ticker.name || symbol).trim() || symbol;
@@ -73,7 +68,6 @@ const getStockSeoData = cache((symbol: string, lang: Lang): StockSeoData | null 
     companyName: name,
     sector,
     exchange,
-    price: null,
   };
 });
 
@@ -170,7 +164,7 @@ export default async function StockLayout({
 
   const stock = getStockSeoData(sym, lang);
   if (!stock) notFound();
-  const companyName = stock?.companyName || sym;
+  const companyName = stock.companyName || sym;
   const pageUrl = `${siteConfig.url}${localizedPath(`/stock/${sym}`, lang)}`;
   const displayName = companyName !== sym ? `${companyName} (${sym})` : sym;
 
@@ -178,9 +172,7 @@ export default async function StockLayout({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: `${displayName} - ${lang === 'vi' ? 'Phân tích cổ phiếu' : 'Stock analysis'}`,
-    description: stock
-      ? buildDescription(stock, lang)
-      : lang === 'vi' ? `Phân tích và định giá cổ phiếu ${sym} trên thị trường Việt Nam.` : `Analysis and valuation of ${sym} on the Vietnamese stock market.`,
+    description: buildDescription(stock, lang),
     url: pageUrl,
     inLanguage: lang,
     isPartOf: {
@@ -192,8 +184,8 @@ export default async function StockLayout({
       '@type': 'Corporation',
       name: companyName,
       tickerSymbol: sym,
-      ...(stock?.exchange && stock.exchange !== 'N/A' ? { stockExchange: stock.exchange } : {}),
-      ...(stock?.sector && stock.sector !== 'N/A' && stock.sector.toLowerCase() !== 'unknown'
+      ...(stock.exchange && stock.exchange !== 'N/A' ? { stockExchange: stock.exchange } : {}),
+      ...(stock.sector && stock.sector !== 'N/A' && stock.sector.toLowerCase() !== 'unknown'
         ? { knowsAbout: stock.sector }
         : {}),
     },
@@ -224,23 +216,6 @@ export default async function StockLayout({
     ],
   };
 
-  const quoteJsonLd =
-    stock?.price && stock.price > 0
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'Offer',
-          name: `${sym} giá tham chiếu gần nhất`,
-          url: pageUrl,
-          price: Number(stock.price.toFixed(2)),
-          priceCurrency: 'VND',
-          itemOffered: {
-            '@type': 'Corporation',
-            name: companyName,
-            tickerSymbol: sym,
-          },
-        }
-      : null;
-
   return (
     <>
       <script
@@ -251,12 +226,6 @@ export default async function StockLayout({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c') }}
       />
-      {quoteJsonLd ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(quoteJsonLd).replace(/</g, '\\u003c') }}
-        />
-      ) : null}
       {children}
     </>
   );

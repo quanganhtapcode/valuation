@@ -1,8 +1,3 @@
-export const MAX_MONTHLY = 36;
-export const MAX_QUARTERLY = 20;
-export const MAX_ANNUAL = 20;
-export const MAX_DAILY = 60;
-
 export interface RateItem {
     symbol: string;
     name: string;
@@ -23,43 +18,8 @@ export interface RatesData {
     commodities: RateItem[];
 }
 
-export interface FAIndicator {
-    id: number;
-    nameVN: string;
-    name: string;
-    unit: string;
-    frequency: string;
-    source?: string;
-    lastValue: number | null;
-    lastDate: string;
-    data: { date: string; value: number }[];
-}
-
-export type FAData = Record<string, FAIndicator[]>;
 export type VietnamSubTabId = 'growth' | 'prices' | 'trade' | 'money' | 'labour';
-export type DetailSelection = { kind: 'tv'; key: string } | { kind: 'fa'; key: number; type: string };
-export type TremorColor = 'blue' | 'cyan' | 'emerald' | 'gray' | 'green' | 'indigo' | 'lime' | 'orange' | 'pink' | 'purple' | 'red' | 'rose' | 'sky' | 'slate' | 'teal' | 'violet' | 'yellow';
-
-export const RANGE_OPTIONS = [
-    { label: '1T', days: 30 },
-    { label: '3T', days: 90 },
-    { label: '6T', days: 180 },
-    { label: '1N', days: 365 },
-    { label: '3N', days: 1095 },
-] as const;
-
 export const RATES_REFRESH_MS = 5 * 60 * 1000;
-
-export function downsample<T>(arr: T[], max: number): T[] {
-    return arr.length > max ? arr.slice(arr.length - max) : arr;
-}
-
-export function limitByFreq<T>(arr: T[], freq: string): T[] {
-    if (freq.includes('ngày') || freq.includes('ngay')) return downsample(arr, MAX_DAILY);
-    if (freq.includes('tháng') || freq.includes('thang')) return downsample(arr, MAX_MONTHLY);
-    if (freq.includes('quý') || freq.includes('Quý')) return downsample(arr, MAX_QUARTERLY);
-    return downsample(arr, MAX_ANNUAL);
-}
 
 export function fmtVndPrice(val: number) {
     if (val >= 1000) return val.toLocaleString('en-US', { maximumFractionDigits: 0 });
@@ -81,14 +41,14 @@ export function fmtUsdChange(val: number) {
     return `${val >= 0 ? '+' : '-'}${Math.abs(val).toFixed(2)}`;
 }
 
-export const fmtPct = (v: number) => `${v.toFixed(2)}%`;
-export const fmtBillUSD = (v: number) => `${(v / 1e9).toFixed(1)} tỷ $`;
-export const fmtTrVND = (v: number) => `${(v / 1e12).toFixed(0)} nghìn tỷ ₫`;
-export const fmtMilVND = (v: number) => `${(v / 1e6).toFixed(1)} triệu ₫`;
-export const fmtMilPpl = (v: number) => `${(v / 1e6).toFixed(1)}M người`;
-export const fmtUSD = (v: number) => `$${v.toFixed(0)}`;
-export const fmtUSDL = (v: number) => `$${v.toFixed(2)}/L`;
-export const fmtIdx = (v: number) => v.toFixed(2);
+const fmtPct = (v: number) => `${v.toFixed(2)}%`;
+const fmtBillUSD = (v: number) => `${(v / 1e9).toFixed(1)} tỷ $`;
+const fmtTrVND = (v: number) => `${(v / 1e12).toFixed(0)} nghìn tỷ ₫`;
+const fmtMilVND = (v: number) => `${(v / 1e6).toFixed(1)} triệu ₫`;
+const fmtMilPpl = (v: number) => `${(v / 1e6).toFixed(1)}M người`;
+const fmtUSD = (v: number) => `$${v.toFixed(0)}`;
+const fmtUSDL = (v: number) => `$${v.toFixed(2)}/L`;
+const fmtIdx = (v: number) => v.toFixed(2);
 
 export interface FFCardDef {
     channel: string;
@@ -130,32 +90,7 @@ export const FF_AMERICAS_CHANNELS = [
 
 export const FF_ALL_INDEX_CHANNELS = [...FF_ASIA_CHANNELS, ...FF_EUROPE_CHANNELS, ...FF_AMERICAS_CHANNELS];
 
-export const FF_TO_YAHOO: Record<string, string> = {
-    'Gold/USD': 'GC=F',
-    'WTI/USD': 'CL=F',
-    'Silver/USD': 'SI=F',
-    'Brent/USD': 'BZ=F',
-};
-
-export function getMarketSessions(): { asia: boolean; europe: boolean; americas: boolean } {
-    const d = new Date();
-    const dow = d.getUTCDay();
-    if (dow === 0 || dow === 6) return { asia: false, europe: false, americas: false };
-    const t = d.getUTCHours() * 60 + d.getUTCMinutes();
-    return {
-        asia: t < 390 || (t >= 1380 && dow !== 6),
-        europe: t >= 420 && t < 930,
-        americas: t >= 810 && t < 1200,
-    };
-}
-
-export function calcYAxisWidth(values: number[], fmt: (v: number) => string): number {
-    if (!values.length) return 56;
-    const maxLen = Math.max(...values.map(v => fmt(v).length));
-    return Math.max(44, Math.min(96, maxLen * 7 + 10));
-}
-
-export interface TVConfig {
+interface TVConfig {
     titleVN: string;
     source: string;
     fmt: (v: number) => string;
@@ -199,17 +134,6 @@ export const TV_CONFIGS: Record<string, TVConfig> = {
     'ECONOMICS:VNRSYY': { titleVN: 'Doanh Thu Bán Lẻ (YoY)', source: 'TradingView / GSO · %/năm', fmt: fmtPct, unitLabel: '%/năm', defaultDays: 1095, color: 'cyan', barChart: true, freq: 'monthly', compareLag: 12, compareLabel: 'cùng kỳ' },
 };
 
-export const FA_COLORS: Record<string, string> = {
-    GDP: 'emerald',
-    Prices: 'rose',
-    Trade: 'blue',
-    Labour: 'violet',
-    Money: 'amber',
-    Consumer: 'cyan',
-    Business: 'orange',
-    InterestRate: 'indigo',
-};
-
 export const VIETNAM_SUBTABS: { id: VietnamSubTabId; label: string; subtitle: string }[] = [
     { id: 'growth', label: 'Tăng trưởng', subtitle: 'GDP, cơ cấu ngành, đầu tư tài sản' },
     { id: 'prices', label: 'Giá cả', subtitle: 'CPI, lạm phát, giá năng lượng' },
@@ -225,22 +149,3 @@ export const VIETNAM_TAB_TV: Record<VietnamSubTabId, string[]> = {
     money: ['ECONOMICS:VNINBR', 'ECONOMICS:VNINTR', 'ECONOMICS:VNFER', 'ECONOMICS:VNM2', 'ECONOMICS:VNDIR'],
     labour: ['ECONOMICS:VNUR', 'ECONOMICS:VNWAG', 'ECONOMICS:VNMW', 'ECONOMICS:VNPOP', 'ECONOMICS:VNIPYY', 'ECONOMICS:VNRSYY'],
 };
-
-export const VIETNAM_TAB_FA: Record<VietnamSubTabId, string[]> = {
-    growth: ['GDP', 'Business'],
-    prices: ['Prices', 'Consumer'],
-    trade: [],
-    money: ['Money', 'InterestRate'],
-    labour: ['Labour'],
-};
-
-export const KEY_STATS: { sym: string; tab: VietnamSubTabId }[] = [
-    { sym: 'ECONOMICS:VNGDPYY', tab: 'growth' },
-    { sym: 'ECONOMICS:VNIRYY', tab: 'prices' },
-    { sym: 'ECONOMICS:VNBOT', tab: 'trade' },
-    { sym: 'ECONOMICS:VNINBR', tab: 'money' },
-];
-
-export function normalizeColor(color: string): TremorColor {
-    return (color === 'amber' ? 'yellow' : color) as TremorColor;
-}

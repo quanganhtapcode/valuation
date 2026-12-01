@@ -66,7 +66,7 @@ def _load_stats_financial_row(symbol: str) -> dict | None:
         conn.close()
 
 
-def _load_symbol_overview_from_vci(symbol: str) -> dict | None:
+def _load_symbol_overview_from_vci(symbol: str, sf_row: dict | None) -> dict | None:
     """Build an overview-compatible row from VCI company + screening DBs.
 
     Used as fallback when stocks_optimized.db overview table is empty or missing.
@@ -114,10 +114,9 @@ def _load_symbol_overview_from_vci(symbol: str) -> dict | None:
             pass
 
     # Current price + PE/PB from stats_financial (TTM)
-    sf = _load_stats_financial_row(symbol)
-    if sf:
-        pe = _to_float(sf.get('pe'))
-        pb = _to_float(sf.get('pb'))
+    if sf_row:
+        pe = _to_float(sf_row.get('pe'))
+        pb = _to_float(sf_row.get('pb'))
 
     # Market price from screening (live, updated every few minutes)
     try:
@@ -182,18 +181,18 @@ class ScreeningIndustryComparablesCache:
             conn = sqlite3.connect(screening_db_path)
             conn.row_factory = sqlite3.Row
             try:
-                conn.execute(f"ATTACH DATABASE '{sf_path}' AS sf")
+                conn.execute("ATTACH DATABASE ? AS sf", (sf_path,))
                 cur = conn.execute(
                     """
                     SELECT s.ticker, sf.pe, sf.pb, s.marketCap
                     FROM screening_data s
-                    JOIN sf.stats_financial sf ON UPPER(sf.ticker) = UPPER(s.ticker)
+                    JOIN sf.stats_financial sf ON sf.ticker = s.ticker COLLATE NOCASE
                     WHERE s.icbCodeLv2 = ?
                       AND (sf.pe IS NOT NULL OR sf.pb IS NOT NULL)
                     """,
                     (icb_code_lv2,),
                 )
-                for r in cur.fetchall() or []:
+                for r in cur:
                     rows.append((
                         str(r['ticker']).upper(),
                         _to_float(r['pe']),
@@ -285,13 +284,13 @@ def _load_screening_peer_details(screening_db_path: str, icb_code_lv2: str, symb
     conn.row_factory = sqlite3.Row
     peers: list[dict] = []
     try:
-        conn.execute(f"ATTACH DATABASE '{sf_path}' AS sf")
+        conn.execute("ATTACH DATABASE ? AS sf", (sf_path,))
         rows = conn.execute(
             """
             SELECT s.ticker, s.marketCap, s.viSector, s.enSector,
                    sf.pe, sf.pb, sf.ps, sf.roe, sf.roa
             FROM screening_data s
-            LEFT JOIN sf.stats_financial sf ON UPPER(sf.ticker) = UPPER(s.ticker)
+            LEFT JOIN sf.stats_financial sf ON sf.ticker = s.ticker COLLATE NOCASE
             WHERE s.icbCodeLv2 = ?
               AND UPPER(s.ticker) != ?
             ORDER BY
@@ -300,7 +299,7 @@ def _load_screening_peer_details(screening_db_path: str, icb_code_lv2: str, symb
               s.ticker ASC
             """,
             (icb_code_lv2, symbol),
-        ).fetchall() or []
+        )
         for r in rows:
             sym = str(r['ticker']).upper()
             roe_raw = _to_float(r['roe'])
@@ -391,7 +390,8 @@ def _merge_peer_details(screening_peers: list[dict], overview_peers: list[dict])
 def load_inputs_from_sqlite(symbol: str, current_price_override: float | None = None) -> dict:
     symbol = symbol.upper()
 
-    ov = _load_symbol_overview_from_vci(symbol)
+    sf_row = _load_stats_financial_row(symbol)
+    ov = _load_symbol_overview_from_vci(symbol, sf_row)
     if not ov:
         return {'success': False, 'error': f'Symbol {symbol} not found in overview'}
 
@@ -416,7 +416,6 @@ def load_inputs_from_sqlite(symbol: str, current_price_override: float | None = 
         screening_row = None
 
     # vci_stats_financial: freshest TTM ratios (pe, pb, ps, roe, shares)
-    sf_row = _load_stats_financial_row(symbol)
     sf_pe = _to_float(sf_row['pe']) if sf_row else 0.0
     sf_pb = _to_float(sf_row['pb']) if sf_row else 0.0
     sf_roe = _to_float(sf_row['roe']) if sf_row else 0.0

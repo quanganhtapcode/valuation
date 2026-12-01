@@ -1,4 +1,4 @@
-import tickerData from '../../../../../public/ticker_data.json';
+import { findTicker } from './tickerCatalog';
 import { getRequestLang } from '@/lib/i18nRouting';
 import StockDetailClient from './StockDetailClient';
 import { notFound } from 'next/navigation';
@@ -7,7 +7,7 @@ export default async function StockDetailPage({ params }: { params: Promise<{ la
     const { symbol: rawSymbol } = await params;
     const symbol = rawSymbol.toUpperCase();
     const lang = await getRequestLang(params);
-    const ticker = tickerData.tickers.find(item => item.symbol.toUpperCase() === symbol);
+    const ticker = findTicker(symbol);
     if (!ticker) notFound();
     // Fetch the optional profile independently in the browser so a cold upstream
     // cannot delay the quote shell or the first cached render.
@@ -17,9 +17,9 @@ export default async function StockDetailPage({ params }: { params: Promise<{ la
             key={`${symbol}:${lang}`}
             initialStockInfo={{
                 symbol,
-                companyName: (lang === 'en' ? ticker?.en_name : ticker?.name) || ticker?.name || symbol,
-                sector: (lang === 'en' ? ticker?.en_sector : ticker?.sector) || ticker?.sector || 'N/A',
-                exchange: ticker?.exchange || 'N/A',
+                companyName: (lang === 'en' ? ticker.en_name : ticker.name) || ticker.name || symbol,
+                sector: (lang === 'en' ? ticker.en_sector : ticker.sector) || ticker.sector || 'N/A',
+                exchange: ticker.exchange || 'N/A',
                 overview: { description: '' },
             }}
         />
