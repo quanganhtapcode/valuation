@@ -55,6 +55,8 @@ interface HeroIndexCardProps {
     initialChart?: unknown;
 }
 
+const INDEX_PAGE_SIZE = 260;
+
 interface SimpleBar { date: string; close: number; volume: number }
 
 // ── Constants ─────────────────────────────────────────────────────────────────
@@ -158,6 +160,9 @@ export default function HeroIndexCard({ indices, initialChart }: HeroIndexCardPr
     const [vnRetry, setVnRetry] = useState(0);
     const [idxBars,  setIdxBars]  = useState<SimpleBar[]>([]);
     const [idxLoad,  setIdxLoad]  = useState(false);
+    const [idxRequest, setIdxRequest] = useState<{ before: string } | null>(null);
+    const idxLoadingRef = useRef(false);
+    const idxNextBefore = useRef(new Map<string, string | null>());
     const idxCache  = useRef<Map<string, SimpleBar[]>>(new Map());
     const paginationRef = useRef(parseValuationPagination(initialChart) ?? {
         hasMore: initialRows.length > 0,
@@ -236,34 +241,54 @@ export default function HeroIndexCard({ indices, initialChart }: HeroIndexCardPr
         if (!info) return;
 
         const cached = idxCache.current.get(selectedId);
-        if (cached) { setIdxBars(cached); setIdxLoad(false); return; }
+        const before = idxRequest?.before;
+        if (cached && !before) {
+            setIdxBars(cached);
+            setIdxLoad(false);
+            return;
+        }
 
         const controller = new AbortController();
+        const query = new URLSearchParams({ index: info.vciSymbol, days: String(INDEX_PAGE_SIZE), compact: '1' });
+        if (before) query.set('before', before);
+        idxLoadingRef.current = true;
         setIdxLoad(true);
-        setIdxBars([]);
-        apiFetch(`${API_BASE}/market/indices/history?index=${info.vciSymbol}&days=-1&compact=1`, { signal: controller.signal })
-            .then(r => r.json())
-            .then((rows: any[]) => {
+        apiFetch(`${API_BASE}/market/indices/history?${query}`, { signal: controller.signal })
+            .then(response => {
+                if (!response.ok) throw new Error(`Index history HTTP ${response.status}`);
+                return response.json();
+            })
+            .then((rows: { tradingDate: string; closeIndex: number; totalVolume: number }[]) => {
                 if (controller.signal.aborted || !Array.isArray(rows)) return;
-                const bars = rows
-                    .filter(r => r.tradingDate && r.closeIndex)
-                    .map(r => ({
-                        date:   String(r.tradingDate).slice(0, 10),
-                        close:  Number(r.closeIndex),
-                        volume: Number(r.totalVolume || r.totalMatchVolume || 0),
-                    }))
-                    .sort((a, b) => a.date.localeCompare(b.date));
+                const oldest = rows.at(-1)?.tradingDate?.slice(0, 10);
+                const next = rows.length === INDEX_PAGE_SIZE && oldest && (!before || oldest < before) ? oldest : null;
+                idxNextBefore.current.set(selectedId, next);
+                const older = rows.filter(row => row.tradingDate && row.closeIndex)
+                    .map(row => ({
+                        date: row.tradingDate.slice(0, 10),
+                        close: Number(row.closeIndex),
+                        volume: Number(row.totalVolume || 0),
+                    })).reverse();
+                // A legacy backend may ignore the cursor during a rolling deploy.
+                const bars = before ? [...older.filter(bar => bar.date < before), ...(cached ?? [])] : older;
                 idxCache.current.set(selectedId, bars);
+                preserveVisibleRangeRef.current = Boolean(before);
                 setIdxBars(bars);
             })
             .catch(error => {
-                if (error.name !== 'AbortError') console.error(error);
+                if (!controller.signal.aborted) console.error(error);
             })
             .finally(() => {
-                if (!controller.signal.aborted) setIdxLoad(false);
+                if (!controller.signal.aborted) {
+                    idxLoadingRef.current = false;
+                    setIdxLoad(false);
+                }
             });
-        return () => controller.abort();
-    }, [selectedId, isVN]);
+        return () => {
+            controller.abort();
+            idxLoadingRef.current = false;
+        };
+    }, [selectedId, isVN, idxRequest]);
 
     // ── Derive full-history chart series ─────────────────────────────────────
 
@@ -446,9 +471,19 @@ export default function HeroIndexCard({ indices, initialChart }: HeroIndexCardPr
         ro.observe(wrapRef.current);
 
         const onVisibleRangeChange = (range: { from: number; to: number } | null) => {
-            if (!range || updatingSeriesRef.current || vnLoadingRef.current || !userChartInteractionRef.current || selectedIdRef.current !== 'vnindex') return;
+            if (!range || updatingSeriesRef.current || !userChartInteractionRef.current) return;
             // Load with half a screen of history still available.
             if (range.from > Math.max(60, (range.to - range.from) * 0.5)) return;
+            if (selectedIdRef.current !== 'vnindex') {
+                const before = idxNextBefore.current.get(selectedIdRef.current);
+                if (before && !idxLoadingRef.current) {
+                    idxLoadingRef.current = true;
+                    userChartInteractionRef.current = false;
+                    setIdxRequest({ before });
+                }
+                return;
+            }
+            if (vnLoadingRef.current) return;
             const page = paginationRef.current;
             if (!page.hasMore || !page.nextBefore || vnErrorRef.current) return;
             // Lock before React processes another pan event.
@@ -591,7 +626,12 @@ export default function HeroIndexCard({ indices, initialChart }: HeroIndexCardPr
                     return (
                         <button
                             key={tab.id}
-                            onClick={() => setSelectedId(tab.id)}
+                            onClick={() => {
+                                if (tab.id === selectedId) return;
+                                setIdxRequest(null);
+                                setIdxBars(idxCache.current.get(tab.id) ?? []);
+                                setSelectedId(tab.id);
+                            }}
                             className={cx(
                                 'flex items-center gap-2.5 px-4 h-11 border-r border-gray-100 dark:border-gray-800/60 flex-shrink-0 cursor-pointer transition-colors last:border-r-0',
                                 active
@@ -706,7 +746,7 @@ export default function HeroIndexCard({ indices, initialChart }: HeroIndexCardPr
                 {/* Chart area */}
                 <div className="relative pt-3">
                     {isLoading && <LoadingOverlay isDark={isDark} />}
-                    {isVN && vnLoad && vnRows.length > 0 && <div role="status" className="pointer-events-none absolute left-3 top-5 z-20 rounded-md bg-white/90 px-2 py-1 text-xs text-gray-500 dark:bg-gray-900/90">
+                    {((isVN && vnLoad && vnRows.length > 0) || (!isVN && idxLoad && idxBars.length > 0)) && <div role="status" className="pointer-events-none absolute left-3 top-5 z-20 rounded-md bg-white/90 px-2 py-1 text-xs text-gray-500 dark:bg-gray-900/90">
                         {localizedCopy[lang].components_HeroIndexCard_HeroIndexCard.loadingHistory}
                     </div>}
                     {isVN && vnError && !vnLoad && <div role="alert" className="absolute inset-x-0 top-8 z-20 flex justify-center gap-2 text-xs text-gray-500">

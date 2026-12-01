@@ -23,13 +23,17 @@ export function decodePriceHistory(raw: unknown): StockHistoryPayload | null {
     const required = ['date', 'open', 'high', 'low', 'close', 'volume'];
     if (!Array.isArray(columns) || columns.length !== required.length
         || !required.every(field => columns.includes(field))) return null;
+    const [date, open, high, low, close, volume] = required.map(field => columns.indexOf(field));
     const rows: StockHistoryRow[] = [];
     for (const values of payload.data) {
         if (!Array.isArray(values) || values.length !== columns.length) return null;
-        const row = Object.fromEntries(columns.map((field, i) => [field, values[i]]));
-        if (typeof row.date !== 'string'
-            || !required.slice(1).every(field => typeof row[field] === 'number' && Number.isFinite(row[field]))) return null;
-        rows.push(row as unknown as StockHistoryRow);
+        if (typeof values[date] !== 'string' || !Number.isFinite(values[open])
+            || !Number.isFinite(values[high]) || !Number.isFinite(values[low])
+            || !Number.isFinite(values[close]) || !Number.isFinite(values[volume])) return null;
+        rows.push({
+            date: values[date], open: values[open], high: values[high], low: values[low],
+            close: values[close], volume: values[volume],
+        });
     }
     return { ...payload, success: true, data: rows };
 }
