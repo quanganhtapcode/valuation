@@ -18,6 +18,7 @@ sudo cp "$SCRIPT_DIR/market-ai-takeaways.timer" /etc/systemd/system/
 sudo cp "$SCRIPT_DIR/earnings-telegram.service" /etc/systemd/system/
 sudo cp "$SCRIPT_DIR/earnings-telegram.timer" /etc/systemd/system/
 sudo cp "$SCRIPT_DIR/vps-storage-clean.service" "$SCRIPT_DIR/vps-storage-clean.timer" /etc/systemd/system/
+sudo cp "$SCRIPT_DIR/valuation-next-cache.service" "$SCRIPT_DIR/valuation-next-cache.timer" /etc/systemd/system/
 sudo cp "$SCRIPT_DIR/vps-storage-monitor.service" "$SCRIPT_DIR/vps-storage-monitor.timer" /etc/systemd/system/
 sudo cp "$SCRIPT_DIR/valuation-data-backup.service" "$SCRIPT_DIR/valuation-data-backup.timer" /etc/systemd/system/
 sudo cp "$SCRIPT_DIR/valuation-backup-health.service" "$SCRIPT_DIR/valuation-backup-health.timer" /etc/systemd/system/
@@ -38,7 +39,7 @@ echo "4. Starting timer..."
 sudo systemctl start stock-fetch.timer
 sudo systemctl start market-ai-takeaways.timer
 sudo systemctl start earnings-telegram.timer
-sudo systemctl enable --now vps-storage-clean.timer vps-storage-monitor.timer
+sudo systemctl enable --now vps-storage-clean.timer vps-storage-monitor.timer valuation-next-cache.timer
 sudo systemctl enable --now valuation-data-backup.timer
 sudo systemctl enable --now valuation-backup-health.timer
 sudo systemctl enable --now p2p-history.timer

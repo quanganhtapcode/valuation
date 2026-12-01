@@ -1,0 +1,10 @@
+[Unit]
+Description=Trim idle Valuation Next.js build cache
+
+[Service]
+Type=oneshot
+WorkingDirectory=/var/www/valuation
+ExecStart=/var/www/valuation/.venv/bin/python -m automation.vps_storage clean-next
+Nice=19
+IOSchedulingClass=idle
+TimeoutStartSec=5min

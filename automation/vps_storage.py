@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import shutil
+import stat
 import subprocess
 import time
 from pathlib import Path
@@ -12,6 +13,63 @@ STATE = ROOT / 'runtime' / 'vps_storage_alert.json'
 PROFILES = ('valuation-perf-chrome', 'valuation-lcp-browser',
             'stock-lcp-chromium', 'stock-history-chromium',
             'valuation-lcp-browser-current')
+
+NEXT_CACHE_LIMIT_BYTES = 256 * 1024**2
+NEXT_CACHE_IDLE_SECONDS = 15 * 60
+NEXT_BUILD_CACHES = ('cache/webpack', 'cache/turbopack', 'cache/swc', 'dev/cache')
+
+
+def _next_running(frontend: Path) -> bool:
+    for process in Path('/proc').iterdir():
+        if not process.name.isdigit():
+            continue
+        try:
+            command = (process / 'comm').read_text().strip()
+            if (command.startswith(('next', 'node', 'npm'))
+                    and (process / 'cwd').readlink().is_relative_to(frontend)):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def clean_next_cache(frontend: Path) -> None:
+    """Keep the VPS Next.js build cache bounded between local builds."""
+    build_dir = frontend / '.next'
+    caches = []
+    size = 0
+    newest = 0.0
+    for relative in NEXT_BUILD_CACHES:
+        path = build_dir / relative
+        if not path.is_dir() or path.resolve() != path:
+            continue
+        caches.append(path)
+        for folder, _, files in os.walk(path):
+            directory = Path(folder)
+            try:
+                newest = max(newest, directory.lstat().st_mtime)
+            except FileNotFoundError:
+                continue
+            for name in files:
+                try:
+                    info = (directory / name).lstat()
+                except FileNotFoundError:
+                    continue
+                if stat.S_ISREG(info.st_mode):
+                    size += info.st_blocks * 512
+                newest = max(newest, info.st_mtime)
+
+    print(f'Next.js build cache: {size / 1024**2:.1f} MiB', flush=True)
+    if size <= NEXT_CACHE_LIMIT_BYTES:
+        return
+    if time.time() - newest < NEXT_CACHE_IDLE_SECONDS or _next_running(frontend):
+        print('Next.js active or cache recently updated; retry on next timer run', flush=True)
+        return
+
+    for path in caches:
+        if path.is_dir() and path.resolve() == path:
+            shutil.rmtree(path)
+    print(f'Cleared Next.js build cache ({size / 1024**2:.1f} MiB)', flush=True)
 
 
 def clean() -> None:
@@ -88,6 +146,11 @@ def monitor() -> None:
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('clean', 'monitor'))
+    actions = {
+        'clean': clean,
+        'clean-next': lambda: clean_next_cache(ROOT / 'frontend-next'),
+        'monitor': monitor,
+    }
+    parser.add_argument('action', choices=actions)
     args = parser.parse_args()
-    clean() if args.action == 'clean' else monitor()
+    actions[args.action]()
