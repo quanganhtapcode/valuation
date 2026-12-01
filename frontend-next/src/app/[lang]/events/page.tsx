@@ -30,6 +30,43 @@ interface EventItem {
     category: 'DIVIDEND' | 'SHAREHOLDER_MEETING' | 'MAJOR_SHAREHOLDER_TRADING' | 'OTHER';
 }
 
+type SnapshotStatus = { updatedAt: string | null; stale: boolean };
+type InternationalEvent = {
+    id: string;
+    kind: 'fomc' | 'cpi' | 'jobs' | 'gdp' | 'pce';
+    title: string;
+    source: string;
+    sourceUrl: string;
+    startsAt: string;
+};
+type InternationalWeek = { events: InternationalEvent[]; sources: Record<string, SnapshotStatus> };
+
+const EVENT_NAMES = {
+    fomc: 'Quyết định lãi suất Fed',
+    cpi: 'Chỉ số giá tiêu dùng Mỹ (CPI)',
+    jobs: 'Báo cáo việc làm Mỹ',
+    gdp: 'Tổng sản phẩm quốc nội Mỹ (GDP)',
+    pce: 'Thu nhập và chi tiêu cá nhân Mỹ (PCE)',
+};
+
+function vietnamTime(value: string, locale: string): string {
+    return new Intl.DateTimeFormat(locale, {
+        timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short',
+    }).format(new Date(value));
+}
+
+function SnapshotLabel({ source, status, lang, locale }: {
+    source: string; status: SnapshotStatus; lang: 'vi' | 'en'; locale: string;
+}) {
+    const updated = status.updatedAt ? vietnamTime(status.updatedAt, locale) : null;
+    const unavailable = lang === 'vi' ? 'Chưa đồng bộ' : 'Awaiting first sync';
+    const stale = lang === 'vi' ? 'Dữ liệu cũ' : 'Outdated';
+    return <span className={status.stale ? 'text-amber-700 dark:text-amber-300' : undefined}>
+        {source}{updated ? ` · ${lang === 'vi' ? 'Đồng bộ' : 'Synced'} ${updated} GMT+7` : status.stale ? ` · ${unavailable}` : ''}
+        {updated && status.stale ? ` · ${stale}` : ''}
+    </span>;
+}
+
 type Category = 'ALL' | EventItem['category'];
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -110,44 +147,61 @@ export default function EventsPage() {
     const copy = translations[lang].pages.events;
     const today = new Date();
     const [dateInput, setDateInput] = useState(toInputValue(today));
+    const [international, setInternational] = useState(false);
     const [category, setCategory]   = useState<Category>('ALL');
-    const [weekData, setWeekData]   = useState<{ start: string; events: EventItem[] }>({ start: '', events: [] });
-    const [fetching, setFetching]   = useState(true);
-    const [error, setError]         = useState(false);
+    const [weekData, setWeekData] = useState<{
+        start: string;
+        events: EventItem[];
+        status: SnapshotStatus;
+    } | null>(null);
+    const [internationalWeek, setInternationalWeek] = useState<{ start: string; data: InternationalWeek } | null>(null);
+    const [completed, setCompleted] = useState<{ key: string; error: boolean } | null>(null);
     const [retry, setRetry]         = useState(0);
 
     const dateYYYYMMDD = fromInputValue(dateInput); // e.g. "20260328"
     const week = calendarWeek(dateInput);
     const weekStart = week[0];
     const weekEnd = week[6];
-    const loading = fetching || weekData.start !== weekStart;
-    const days = week.map(date => ({ date, ...summarizeEventDay(weekData.events, date, lang) }));
+    const loadedWeek = weekData?.start === weekStart ? weekData : null;
+    const loadedInternational = internationalWeek?.start === weekStart ? internationalWeek.data : null;
+    const requestKey = `${international ? 'international' : 'corporate'}:${weekStart}:${retry}`;
+    const loading = completed?.key !== requestKey;
+    const error = !loading && completed.error;
+    const days = week.map(date => ({ date, ...summarizeEventDay(loadedWeek?.events ?? [], date, lang) }));
     const events = days.find(day => day.date === dateInput)?.events ?? [];
     const shortDate = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}`;
 
     useEffect(() => {
         const controller = new AbortController();
         const load = async () => {
-            setFetching(true);
-            setError(false);
             try {
-                const res = await apiFetch(API.MARKET_EVENTS_RANGE(fromInputValue(weekStart), fromInputValue(weekEnd)), { signal: controller.signal });
+                const from = fromInputValue(weekStart);
+                const to = fromInputValue(weekEnd);
+                const url = international ? API.INTERNATIONAL_EVENTS_RANGE(from, to) : API.MARKET_EVENTS_RANGE(from, to);
+                const res = await apiFetch(url, { signal: controller.signal });
                 if (!res.ok) throw new Error('fetch failed');
-                const data: unknown = await res.json();
-                if (!Array.isArray(data)) throw new Error('invalid events response');
-                if (!controller.signal.aborted) setWeekData({ start: weekStart, events: data });
-            } catch {
-                if (!controller.signal.aborted) {
-                    setError(true);
-                    setWeekData({ start: weekStart, events: [] });
+                const data = await res.json();
+                if (controller.signal.aborted) return;
+                if (international) {
+                    if (!Array.isArray(data?.events) || !data.sources) throw new Error('invalid calendar response');
+                    setInternationalWeek({ start: weekStart, data });
+                } else {
+                    const events = Array.isArray(data) ? data : data?.events;
+                    if (!Array.isArray(events)) throw new Error('invalid events response');
+                    setWeekData({
+                        start: weekStart,
+                        events,
+                        status: { updatedAt: data.updatedAt ?? null, stale: data.stale === true },
+                    });
                 }
-            } finally {
-                if (!controller.signal.aborted) setFetching(false);
+                setCompleted({ key: requestKey, error: false });
+            } catch {
+                if (!controller.signal.aborted) setCompleted({ key: requestKey, error: true });
             }
         };
         void load();
         return () => controller.abort();
-    }, [weekStart, weekEnd, retry]);
+    }, [weekStart, weekEnd, requestKey, international]);
 
     // ── Filtered list ──────────────────────────────────────────────────────
     const filtered = category === 'ALL' ? events : events.filter(e => e.category === category);
@@ -168,12 +222,25 @@ export default function EventsPage() {
                 {/* Header */}
                 <div className="mb-6">
                     <h1 className="text-3xl md:text-4xl font-bold leading-tight tracking-tight">
-                        {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
+                        {international && lang === 'en' ? 'International' : copy.title} <span className="text-blue-600 dark:text-blue-400">{international && lang === 'vi' ? 'Quốc tế' : copy.accent}</span>
                     </h1>
                     <div className="w-24 h-1 bg-blue-500 rounded mt-2" />
                     <p className="text-slate-600 dark:text-slate-300 mt-3 text-sm max-w-2xl">
-                        {copy.subtitle}
+                        {international ? (lang === 'vi' ? 'Lịch công bố kinh tế Mỹ theo giờ Việt Nam (GMT+7).' : 'US economic releases in Vietnam time (GMT+7).') : copy.subtitle}
                     </p>
+                </div>
+
+                <div className="mb-4 flex gap-2" aria-label={lang === 'vi' ? 'Loại lịch' : 'Calendar type'}>
+                    {[
+                        { international: false, label: lang === 'vi' ? 'Doanh nghiệp' : 'Corporate' },
+                        { international: true, label: lang === 'vi' ? 'Quốc tế' : 'International' },
+                    ].map(tab => (
+                        <button key={tab.label} type="button" aria-pressed={international === tab.international}
+                            onClick={() => setInternational(tab.international)}
+                            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold aria-pressed:border-blue-500 aria-pressed:bg-blue-50 aria-pressed:text-blue-700 dark:border-slate-700 dark:aria-pressed:bg-blue-950 dark:aria-pressed:text-blue-300">
+                            {tab.label}
+                        </button>
+                    ))}
                 </div>
 
                 {/* Controls */}
@@ -188,11 +255,45 @@ export default function EventsPage() {
                     <input type="date" aria-label={copy.chooseDate} value={dateInput}
                         onChange={e => { if (e.target.value) setDateInput(e.target.value); }}
                         className="h-10 w-[7.5rem] min-w-0 rounded-lg border border-slate-200 bg-white px-1 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:w-auto sm:px-3 sm:text-sm" />
-                    <div className="shrink-0">
+                    {!international && <div className="shrink-0">
                         <StockTabIconButton onClick={handleExport} title={copy.download}><DownloadIcon /></StockTabIconButton>
-                    </div>
+                    </div>}
                 </div>
 
+                {international ? (
+                    <section aria-busy={loading} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                        {loading ? <div className="h-24 animate-pulse rounded bg-slate-100 dark:bg-slate-800" /> : error ? (
+                            <p className="text-sm">{copy.failed} <button type="button" onClick={() => setRetry(value => value + 1)} className="font-semibold text-blue-600 dark:text-blue-400">{copy.retry}</button></p>
+                        ) : loadedInternational && (
+                            <>
+                                {loadedInternational.events.length === 0 ? (
+                                    <p className="text-sm">{lang === 'vi' ? 'Không có sự kiện trong tuần từ các nguồn đã đồng bộ.' : 'No events this week from synced sources.'}</p>
+                                ) : (
+                                    <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+                                        {loadedInternational.events.map(item => (
+                                            <li key={item.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-3">
+                                                <div>
+                                                    <p className="font-semibold">{lang === 'vi' ? EVENT_NAMES[item.kind] : item.title}</p>
+                                                    {lang === 'vi' && item.kind !== 'fomc' && <p className="text-sm text-slate-500 dark:text-slate-400">{item.title}</p>}
+                                                </div>
+                                                <p className="text-sm tabular-nums">
+                                                    <time dateTime={item.startsAt}>{vietnamTime(item.startsAt, locale)}</time>
+                                                    {' · '}
+                                                    <a href={item.sourceUrl} className="font-semibold text-blue-600 hover:underline dark:text-blue-400">{item.source}</a>
+                                                </p>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
+                                    {Object.entries(loadedInternational.sources).map(([source, status]) => (
+                                        <SnapshotLabel key={source} source={source} status={status} lang={lang} locale={locale} />
+                                    ))}
+                                </div>
+                            </>
+                        )}
+                    </section>
+                ) : <>
                 <div className="mb-6 grid grid-cols-7 gap-1 sm:grid-cols-[repeat(7,minmax(170px,1fr))] sm:gap-3 sm:overflow-x-auto sm:pb-2" aria-label={`${copy.title} ${copy.accent}`}>
                     {days.map(day => (
                         <button type="button" key={day.date} aria-pressed={dateInput === day.date}
@@ -356,11 +457,12 @@ export default function EventsPage() {
                 </div>
 
                 {/* Footer note */}
-                {!loading && events.length > 0 && (
+                {!loading && !error && loadedWeek && (
                     <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
-                        {copy.source}
+                        <SnapshotLabel source="Vietcap IQ" status={loadedWeek.status} lang={lang} locale={locale} />
                     </p>
                 )}
+                </>}
             </div>
         </div>
     );

@@ -2,12 +2,16 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 from datetime import datetime
 from time import monotonic
 from zoneinfo import ZoneInfo
 
 import requests as http_requests
 from flask import Blueprint, jsonify, request, Response
+
+from backend.services.event_snapshots import read_snapshots
+from backend.services.international_calendar import SOURCE_PAGES
 
 from .deps import cache_func
 
@@ -41,10 +45,10 @@ def _valid_date(value: str) -> bool:
         return False
 
 
-def _fetch_events(date: str, to_date: str | None = None) -> list:
+def _fetch_events(date: str, to_date: str | None = None, *, timeout_seconds: int = 10) -> list:
     """Fetch all pages for a date or date range from VCI."""
     events = []
-    deadline = monotonic() + 10
+    deadline = monotonic() + timeout_seconds
     for page in range(100):
         remaining = deadline - monotonic()
         if remaining <= 0:
@@ -76,23 +80,42 @@ def _fetch_events(date: str, to_date: str | None = None) -> list:
     raise ValueError('Too many Vietcap events pages')
 
 
+def _requested_range() -> tuple[str, str]:
+    start = request.args.get('fromDate', request.args.get('date', _today_yyyymmdd()))
+    end = request.args.get('toDate', start)
+    if not _valid_date(start) or not _valid_date(end):
+        raise ValueError('invalid date, use YYYYMMDD')
+    if not 0 <= (datetime.strptime(end, '%Y%m%d') - datetime.strptime(start, '%Y%m%d')).days <= 6:
+        raise ValueError('date range must contain 1 to 7 days')
+    return start, end
+
+
 def register(market_bp: Blueprint) -> None:
 
     @market_bp.route('/events', methods=['GET'])
     def api_events():
-        """Corporate events for a given date (YYYYMMDD). Cached 15 min."""
-        date = request.args.get('fromDate', request.args.get('date', _today_yyyymmdd()))
-        to_date = request.args.get('toDate', date)
-        if not _valid_date(date) or not _valid_date(to_date):
-            return jsonify({'error': 'invalid date, use YYYYMMDD'}), 400
-        days = (datetime.strptime(to_date, '%Y%m%d') - datetime.strptime(date, '%Y%m%d')).days
-        if not 0 <= days <= 6:
-            return jsonify({'error': 'date range must contain 1 to 7 days'}), 400
+        """Serve a Vietcap snapshot or query on demand for uncovered dates."""
+        try:
+            date, to_date = _requested_range()
+        except ValueError as exc:
+            return jsonify({'error': str(exc)}), 400
+
+        key = f'vci:{date}:{to_date}'
+        include_snapshot = request.args.get('includeSnapshot') == '1'
+        try:
+            snapshot = read_snapshots(key).get(key)
+        except sqlite3.Error:
+            logger.exception('Could not read Vietcap events snapshot')
+            snapshot = None
+        if snapshot is not None:
+            return jsonify(snapshot if include_snapshot else snapshot['events'])
 
         # Version the key so empty results cached by the old error handler expire unused.
         cache_key = f'market_events_v2_{date}_{to_date}'
         try:
             data, _ = cache_func()(cache_key, 900, lambda: _fetch_events(date, to_date))
+            if include_snapshot:
+                return jsonify(events=data, updatedAt=None, stale=False)
             return jsonify(data)
         except http_requests.Timeout as exc:
             logger.warning('events upstream timeout: %s', exc)
@@ -100,6 +123,30 @@ def register(market_bp: Blueprint) -> None:
         except Exception as exc:
             logger.error('events route error: %s', exc)
             return jsonify({'error': 'Vietcap events are temporarily unavailable'}), 502
+
+    @market_bp.get('/international-events')
+    def api_international_events():
+        try:
+            start, end = _requested_range()
+        except ValueError as exc:
+            return jsonify(error=str(exc)), 400
+        try:
+            snapshots = read_snapshots(*SOURCE_PAGES)
+        except sqlite3.Error:
+            logger.exception('Could not read international events snapshots')
+            return jsonify(error='International calendar unavailable'), 503
+        if not snapshots:
+            return jsonify(error='International calendar unavailable'), 503
+        events = [
+            item for snapshot in snapshots.values() for item in snapshot['events']
+            if start <= item['date'].replace('-', '') <= end
+        ]
+        sources = {
+            source: {'updatedAt': snapshots[source]['updatedAt'], 'stale': snapshots[source]['stale']}
+            if source in snapshots else {'updatedAt': None, 'stale': True}
+            for source in SOURCE_PAGES
+        }
+        return jsonify(events=sorted(events, key=lambda item: item['startsAt']), sources=sources)
 
     @market_bp.route('/events/export', methods=['GET'])
     def api_events_export():

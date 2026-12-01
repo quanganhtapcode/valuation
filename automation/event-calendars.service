@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh domestic and international event calendars
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/var/www/valuation
+ExecStart=/var/www/valuation/.venv/bin/python -m automation.update_event_calendars
+TimeoutStartSec=3min
+UMask=0022
