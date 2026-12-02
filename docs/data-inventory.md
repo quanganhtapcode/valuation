@@ -32,6 +32,8 @@ API kỹ thuật đọc snapshot Vietcap từ `vci_technical.sqlite`. Với khun
 
 Cron chạy `backend.updater.update_price_history` lúc 16:30 từ thứ Hai đến thứ Sáu theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
 
+Bài AI dùng tin đã đối chiếu với doanh nghiệp. Khi thiếu tin phù hợp, bộ tạo bài tìm công bố trong vòng một năm từ `vci_news_events.sqlite`, kiểm tra cả mã và tên pháp nhân. Bài dựa trên công bố lưu tiêu đề và ngày nguồn trong `news_json.sources`. Phần tóm tắt ghi ngày công bố gần nhất được sử dụng.
+
 ## Vì sao financials có bảng rỗng?
 
 15 bảng rỗng: `statement_values`, `stocks`, `exchanges`, `indices`, `industries`,

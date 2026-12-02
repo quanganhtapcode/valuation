@@ -35,6 +35,7 @@ from backend.services.ai_prompts import build_news_prompt
 from backend.services.ai_providers import generate
 from backend.services.ai_providers import ProvidersUnavailableError
 from backend.db_path import (
+    resolve_vci_news_events_db_path,
     resolve_vci_technical_db_path,
 )
 from backend.services.technicals import query_technical_snapshot
@@ -213,6 +214,33 @@ def fetch_recent_news(news_conn: sqlite3.Connection, ticker: str, names: tuple, 
         for i, r in enumerate(rows)
         if r[0]
     ]
+
+
+def fetch_disclosures(conn: sqlite3.Connection, ticker: str, names: tuple) -> list[dict]:
+    """Use dated corporate notices whose structured issuer matches the security master."""
+    issuer_names = {name.casefold().strip() for name in names if name}
+    rows = conn.execute(
+        """SELECT public_date, json_extract(raw_json, '$.eventTitleVi'),
+                  json_extract(raw_json, '$.organNameVi'), json_extract(raw_json, '$.organNameEn')
+           FROM items
+           WHERE symbol=? AND tab IN ('agm','dividend','insider','other')
+             AND public_date BETWEEN date('now','-1 year') AND date('now')
+             AND json_valid(raw_json) AND json_extract(raw_json,'$.ticker')=?
+           ORDER BY public_date DESC, id DESC LIMIT 60""",
+        (ticker, ticker),
+    )
+    items = []
+    seen = set()
+    for date, title, vi_name, en_name in rows:
+        if not title or (date, title) in seen:
+            continue
+        if not any(name and name.casefold().strip() in issuer_names for name in (vi_name, en_name)):
+            continue
+        seen.add((date, title))
+        items.append({"id": len(items), "date": date, "title": title, "source": "Vietcap", "is_disclosure": True})
+        if len(items) == 12:
+            break
+    return items
 
 
 def fetch_stock_data(
@@ -591,6 +619,7 @@ def save_analysis(
     q: int,
     combined_raw: str,
     model: str,
+    disclosures: list[dict] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Parse and save a news-only AI thesis; valuation is never AI-generated."""
     import json as _json, re as _re
@@ -615,8 +644,15 @@ def save_analysis(
                 candidate = data
             if isinstance(candidate, dict):
                 news_part = candidate
-                news_json = _json.dumps(news_part, ensure_ascii=False)
                 summary = str(news_part.get("summary") or summary)
+                if disclosures:
+                    last_date = datetime.fromisoformat(disclosures[0]["date"]).strftime("%d/%m/%Y")
+                    summary = f"Công bố Vietcap gần nhất được dùng trong bài có ngày {last_date}. {summary}"
+                    news_part["summary"] = summary
+                    news_part["sources"] = [
+                        {key: item[key] for key in ("id", "date", "title", "source")} for item in disclosures
+                    ]
+                news_json = _json.dumps(news_part, ensure_ascii=False)
         except _json.JSONDecodeError:
             pass
 
@@ -712,6 +748,11 @@ def run(
     cmp = sqlite3.connect(f"file:{COMPANY_DB}?mode=ro", uri=True)
     cache = sqlite3.connect(CACHE_DB)
     news_conn = sqlite3.connect(f"file:{MARKET_NEWS_DB}?mode=ro", uri=True) if MARKET_NEWS_DB else None
+    disclosures_path = resolve_vci_news_events_db_path()
+    disclosures_conn = (
+        sqlite3.connect(f"file:{disclosures_path}?mode=ro", uri=True)
+        if Path(disclosures_path).is_file() else None
+    )
     stats_conn = sqlite3.connect(f"file:{STATS_FINANCIAL_DB}?mode=ro", uri=True)
 
     year, q = detect_current_quarter(fin)
@@ -728,8 +769,12 @@ def run(
     names = {row[0]: row[1:] for row in cmp.execute(
         "SELECT ticker, short_name, organ_name, en_organ_name FROM companies"
     )}
-    def news_for(symbol):
-        return fetch_recent_news(news_conn, symbol, names.get(symbol, ()), limit=12) if news_conn else []
+    def news_for(symbol: str) -> list[dict]:
+        issuer_names = names.get(symbol, ())
+        articles = fetch_recent_news(news_conn, symbol, issuer_names, limit=12) if news_conn else []
+        if articles or disclosures_conn is None:
+            return articles
+        return fetch_disclosures(disclosures_conn, symbol, issuer_names)
 
     if tickers_override:
         candidates = [t for t in tickers_override if t in listed_tickers]
@@ -833,7 +878,7 @@ def run(
         sector_row = scr.execute(
             "SELECT viSector FROM screening_data WHERE ticker=?", (ticker,)
         ).fetchone()
-        sector = sector_row[0] if sector_row and sector_row[0] else "Chứng khoán"
+        sector = sector_row[0] if sector_row and sector_row[0] else "Chưa phân loại"
 
         has_news = len(recent_news) > 0
 
@@ -843,12 +888,20 @@ def run(
 
         if has_news:
             combined_prompt = build_news_prompt(ticker=ticker, name=name, sector=sector, news=recent_news)
+            disclosures = recent_news if recent_news[0].get("is_disclosure") else None
+            if disclosures:
+                combined_prompt += (
+                    "\nĐây là các công bố doanh nghiệp có ngày công bố cụ thể. "
+                    "Phân biệt thông báo, đăng ký và kết quả thực hiện. "
+                    "Nếu chỉ có thông báo thủ tục, tóm tắt đúng thủ tục, dùng mixed, "
+                    "để trống các luận điểm thiếu bằng chứng và không suy đoán diễn biến hiện tại."
+                )
             ai_ok = False
             for attempt in range(2):
                 try:
                     combined_raw, model_used = generate(combined_prompt)
                     valuation, news_thesis = save_analysis(
-                        cache, ticker, analysis_year, analysis_q, combined_raw, model_used
+                        cache, ticker, analysis_year, analysis_q, combined_raw, model_used, disclosures
                     )
                     print(f"  [{ticker}] {name} [AI/{model_used}]: saved")
                     done_ai += 1
@@ -913,6 +966,8 @@ def run(
     stats_conn.close()
     if news_conn:
         news_conn.close()
+    if disclosures_conn:
+        disclosures_conn.close()
 
 
 if __name__ == "__main__":
