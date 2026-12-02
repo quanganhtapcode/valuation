@@ -1,10 +1,7 @@
 'use client';
 
-import { apiFetch } from '@/lib/apiFetch';
-
-import { API } from '@/lib/apiCore';
-
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import type { TechnicalApiResponse } from '@/lib/stockTechnical';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/translations';
 
@@ -53,7 +50,7 @@ interface NewsThesis {
 }
 
 interface AiInsightCardProps {
-    symbol: string;
+    dailyTechnical?: TechnicalApiResponse | null;
     analysisJson?: string | null;
     newsJson?: string | null;
     quarter?: string;
@@ -136,27 +133,14 @@ function technicalSignal(rating: string | undefined, lang: 'vi' | 'en'): string 
     return copy.neutralTechnical;
 }
 
-function toLiveTechnicalSnapshot(payload: unknown): LiveTechnicalSnapshot | null {
-    if (!payload || typeof payload !== 'object') return null;
-    const response = payload as {
-        success?: boolean;
-        fetched_at_utc?: string;
-        data?: {
-            sessionDate?: string;
-            source?: string;
-            price?: number | null;
-            gaugeSummary?: { rating?: string };
-            movingAverages?: { name?: string; value?: number | null }[];
-            pivot?: { support1?: number | null; resistance1?: number | null };
-        };
-    };
-    if (!response.success || !response.data) return null;
+function toLiveTechnicalSnapshot(response?: TechnicalApiResponse | null): LiveTechnicalSnapshot | null {
+    if (!response?.success || !response.data) return null;
 
     const ema200 = response.data.movingAverages?.find((item) => item.name?.toLowerCase() === 'ema200')?.value;
     return {
         asOf: response.data.sessionDate || response.fetched_at_utc?.slice(0, 10),
         dailyPivot: response.data.source === 'daily_ohlc',
-        rating: response.data.gaugeSummary?.rating,
+        rating: response.data.gaugeSummary?.rating ?? undefined,
         price: response.data.price,
         ema200,
         support: response.data.pivot?.support1,
@@ -202,38 +186,10 @@ function LiveTechnicalSection({ snapshot, lang }: { snapshot: LiveTechnicalSnaps
 
 // ── Component ────────────────────────────────────────────────────────────
 
-export default function AiInsightCard({ symbol, analysisJson, newsJson, quarter, model, unavailable }: AiInsightCardProps) {
+export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, quarter, model, unavailable }: AiInsightCardProps) {
     const { lang } = useLanguage();
     const copy = translations[lang].detail.aiInsight;
-    const [liveTechnical, setLiveTechnical] = useState<LiveTechnicalSnapshot | null>(null);
-
-    useEffect(() => {
-        if (!symbol) return;
-
-        const controller = new AbortController();
-        const loadTechnical = async () => {
-            if (document.visibilityState !== 'visible' || controller.signal.aborted) return;
-            try {
-                const response = await apiFetch(API.STOCK_TECHNICAL(symbol), { signal: controller.signal });
-                const next = response.ok ? toLiveTechnicalSnapshot(await response.json()) : null;
-                if (!controller.signal.aborted) setLiveTechnical(next);
-            } catch (error) {
-                if ((error as Error).name !== 'AbortError') setLiveTechnical(null);
-            }
-        };
-
-        void loadTechnical();
-        const refreshId = window.setInterval(loadTechnical, 60_000);
-        const refreshOnVisibility = () => {
-            if (document.visibilityState === 'visible') void loadTechnical();
-        };
-        document.addEventListener('visibilitychange', refreshOnVisibility);
-        return () => {
-            controller.abort();
-            window.clearInterval(refreshId);
-            document.removeEventListener('visibilitychange', refreshOnVisibility);
-        };
-    }, [symbol]);
+    const liveTechnical = toLiveTechnicalSnapshot(dailyTechnical);
 
     let analysis: CombinedAnalysis | null = null;
     let news: NewsThesis | null = null;

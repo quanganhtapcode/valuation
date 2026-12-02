@@ -1,11 +1,7 @@
 'use client';
 
-
 import { localizedCopy } from '@/lib/localizedCopy';
-import { apiFetch } from '@/lib/apiFetch';
-
-import { API } from '@/lib/apiCore';
-
+import { fetchStockTechnical, type TechnicalApiResponse, type TechnicalPivot, type TechnicalRating, type TechnicalSignal, type TechnicalTimeframe } from '@/lib/stockTechnical';
 import { useEffect, useState } from 'react';
 import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -13,67 +9,21 @@ import { fetchCurrentPrice } from '@/lib/stockApi';
 import { translations } from '@/lib/translations';
 import { StockTabDropdown } from './StockTabControls';
 
-type TechnicalTimeframe = 'ONE_HOUR' | 'ONE_DAY' | 'ONE_WEEK';
-
-const TIMEFRAMES: TechnicalTimeframe[] = ['ONE_HOUR', 'ONE_DAY', 'ONE_WEEK'];
+const TIMEFRAMES: TechnicalTimeframe[] = ['1h', '1d', '1w'];
 
 const TIMEFRAME_LABELS: Record<TechnicalTimeframe, string> = {
-    ONE_HOUR: '1H',
-    ONE_DAY: '1D',
-    ONE_WEEK: '1W',
+    '1h': '1H',
+    '1d': '1D',
+    '1w': '1W',
 };
-
-type TechnicalRating = string | null | undefined;
-
-interface TechnicalSignal {
-    name?: string;
-    value?: number | null;
-    rating?: TechnicalRating;
-}
-
-interface TechnicalPivot {
-    pivotPoint?: number | null;
-    resistance1?: number | null;
-    resistance2?: number | null;
-    resistance3?: number | null;
-    support1?: number | null;
-    support2?: number | null;
-    support3?: number | null;
-    fibResistance1?: number | null;
-    fibResistance2?: number | null;
-    fibResistance3?: number | null;
-    fibSupport1?: number | null;
-    fibSupport2?: number | null;
-    fibSupport3?: number | null;
-}
-
-interface TechnicalFrameData {
-    timeFrame?: string;
-    sessionDate?: string;
-    movingAverages?: TechnicalSignal[];
-    oscillators?: TechnicalSignal[];
-    gaugeMovingAverage?: { rating?: TechnicalRating; values?: Record<string, number> };
-    gaugeOscillator?: { rating?: TechnicalRating; values?: Record<string, number> };
-    gaugeSummary?: { rating?: TechnicalRating; values?: Record<string, number> };
-    pivot?: TechnicalPivot;
-    price?: number | null;
-    matchTime?: string | null;
-}
-
-interface TechnicalApiResponse {
-    success?: boolean;
-    symbol?: string;
-    timeframe?: string;
-    fetched_at_utc?: string;
-    serverDateTime?: string;
-    data?: TechnicalFrameData;
-}
 
 interface TechnicalTabProps {
     symbol: string;
+    dailyTechnical?: TechnicalApiResponse | null;
 }
 
-type SnapshotState = Partial<Record<TechnicalTimeframe, TechnicalApiResponse>>;
+const OTHER_TIMEFRAMES = ['1h', '1w'] as const;
+type SnapshotState = { symbol: string; frames: Partial<Record<TechnicalTimeframe, TechnicalApiResponse | null>> };
 
 function valueText(value: number | null | undefined): string {
     if (value === null || value === undefined || Number.isNaN(value)) return '-';
@@ -280,60 +230,30 @@ function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: 'vi' | 'en' 
     );
 }
 
-export default function TechnicalTab({ symbol }: TechnicalTabProps) {
+export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabProps) {
     const { lang } = useLanguage();
     const copy = translations[lang].detail.technical;
-    const [activeFrame, setActiveFrame] = useState<TechnicalTimeframe>('ONE_DAY');
-    const [snapshots, setSnapshots] = useState<SnapshotState>({});
+    const [activeFrame, setActiveFrame] = useState<TechnicalTimeframe>('1d');
+    const [snapshots, setSnapshots] = useState<SnapshotState>();
     const [livePrice, setLivePrice] = useState<number | null>(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-
     useEffect(() => {
         if (!symbol) return;
-
         const controller = new AbortController();
-        let cancelled = false;
-        queueMicrotask(() => {
-            if (cancelled || controller.signal.aborted) return;
-            setLoading(true);
-            setError(null);
-        });
 
-        Promise.allSettled(
-            TIMEFRAMES.map(async (frame) => {
-                const response = await apiFetch(API.STOCK_TECHNICAL(symbol, TIMEFRAME_LABELS[frame].toLowerCase()), { signal: controller.signal });
-                const json = response.ok ? await response.json() : null;
-                return [frame, json] as const;
-            }),
-        )
-            .then((results) => {
-                if (cancelled) return;
-                const next: SnapshotState = {};
-                let hasData = false;
-                results.forEach((result) => {
-                    if (result.status !== 'fulfilled') return;
-                    const [frame, json] = result.value;
-                    if (json?.success && json.data) {
-                        next[frame] = json;
-                        hasData = true;
-                    }
+        for (const frame of OTHER_TIMEFRAMES) {
+            void fetchStockTechnical(symbol, frame, controller.signal)
+                .catch(() => null)
+                .then((snapshot) => {
+                    if (controller.signal.aborted) return;
+                    setSnapshots((previous) => ({
+                        symbol,
+                        frames: { ...(previous?.symbol === symbol ? previous.frames : {}), [frame]: snapshot },
+                    }));
                 });
-                setSnapshots(next);
-                setLoading(false);
-                if (!hasData) setError(copy.noTickerData);
-            })
-            .catch((err) => {
-                if (err?.name === 'AbortError') return;
-                setLoading(false);
-                setError(copy.loadFailed);
-            });
+        }
 
-        return () => {
-            cancelled = true;
-            controller.abort();
-        };
-    }, [copy.loadFailed, copy.noTickerData, symbol]);
+        return () => controller.abort();
+    }, [symbol]);
 
     useEffect(() => {
         let cancelled = false;
@@ -346,7 +266,9 @@ export default function TechnicalTab({ symbol }: TechnicalTabProps) {
         return () => { cancelled = true; window.clearInterval(timer); };
     }, [symbol]);
 
-    const current = snapshots[activeFrame];
+    const frames = { ...(snapshots?.symbol === symbol ? snapshots.frames : {}), '1d': dailyTechnical };
+    const current = frames[activeFrame];
+    const loading = current === undefined;
     const data = current?.data;
     const movingAverages = data?.movingAverages || [];
     const oscillators = data?.oscillators || [];
@@ -364,7 +286,7 @@ export default function TechnicalTab({ symbol }: TechnicalTabProps) {
                         value={activeFrame}
                         onChange={(frame) => setActiveFrame(frame as TechnicalTimeframe)}
                         options={TIMEFRAMES.map((frame) => {
-                            const rating = snapshots[frame]?.data?.gaugeSummary?.rating;
+                            const rating = frames[frame]?.data?.gaugeSummary?.rating;
                             return {
                                 id: frame,
                                 label: (
@@ -392,7 +314,7 @@ export default function TechnicalTab({ symbol }: TechnicalTabProps) {
             {/* Error */}
             {!loading && !data && (
                 <div className="rounded-tremor-default border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                    <p className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">{error || copy.noTickerData}</p>
+                    <p className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">{copy.noTickerData}</p>
                 </div>
             )}
 

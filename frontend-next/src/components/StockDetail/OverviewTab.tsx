@@ -14,6 +14,7 @@ const BankLoanBreakdown = dynamic(() => import('./BankLoanBreakdown'), {
 import AiInsightCard from './AiInsightCard';
 import FinancialMetricsPanel from './FinancialMetricsPanel';
 import { fetchAiAnalysis } from '@/lib/api';
+import type { TechnicalApiResponse } from '@/lib/stockTechnical';
 import { useLanguage } from "@/contexts/LanguageContext"
 import { translations } from "@/lib/translations"
 
@@ -168,6 +169,7 @@ interface OverviewTabProps {
     setIsDescExpanded: (v: boolean) => void;
     isLoading: boolean;
     primaryReady?: boolean;
+    dailyTechnical?: TechnicalApiResponse | null;
     news?: NewsItem[];
     isBank?: boolean;
 }
@@ -184,6 +186,7 @@ export default function OverviewTab({
     setIsDescExpanded,
     isLoading,
     primaryReady = true,
+    dailyTechnical,
     news = [],
     isBank = false,
 }: OverviewTabProps) {
@@ -325,7 +328,7 @@ export default function OverviewTab({
                 <div className={styles.sectionAiInsight}>
                     {primaryReady ? <AiInsightCard
                         key={_symbol}
-                        symbol={_symbol}
+                        dailyTechnical={dailyTechnical}
                         unavailable={aiData?.ticker === _symbol.toUpperCase() && !aiData.available}
                         model={aiData?.ticker === _symbol.toUpperCase() ? aiData.model : undefined}
                         analysisJson={aiData?.ticker === _symbol.toUpperCase() ? aiData.analysis_json : undefined}

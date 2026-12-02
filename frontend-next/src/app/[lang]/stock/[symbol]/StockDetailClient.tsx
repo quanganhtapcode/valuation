@@ -20,6 +20,7 @@ import { profileToText } from '@/lib/profileText';
 import { quoteSessionDate } from '@/lib/liveCandle';
 import { requestStockQuote } from '@/lib/stockQuoteRequest';
 import { peekStockHistory, requestStockHistory, requestStockSummary } from '@/lib/stockNavigationData';
+import { useDailyTechnical } from '@/lib/stockTechnical';
 import OverviewTab from '@/components/StockDetail/OverviewTab';
 
 type StockTabId = 'overview' | 'financials' | 'holders' | 'valuation' | 'priceHistory' | 'analysis' | 'news' | 'technical';
@@ -169,6 +170,11 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<StockTabId>('overview');
+    const primaryReady = priceRequestSettled && !isChartLoading;
+    const dailyTechnical = useDailyTechnical(
+        symbol,
+        activeTab === 'technical' || (activeTab === 'overview' && primaryReady),
+    );
     const [visitedTabs, setVisitedTabs] = useState<Set<StockTabId>>(new Set<StockTabId>(['overview']));
     const [, startTransition] = useTransition();
     const [financialPeriod, setFinancialPeriod] = useState<'quarter' | 'year'>('quarter');
@@ -696,7 +702,8 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                         historicalData={historicalData}
                         onLoadOlderHistory={loadOlderHistory}
                         isLoading={isChartLoading}
-                        primaryReady={priceRequestSettled && !isChartLoading}
+                        primaryReady={primaryReady}
+                        dailyTechnical={dailyTechnical}
                         news={news}
                         isBank={
                             (stockInfo as any)?.isbank === true ||
@@ -777,7 +784,7 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                 {/* Technical Tab - Lazy & Persistent */}
                 {visitedTabs.has('technical') && (
                     <div className={activeTab === 'technical' ? 'block' : 'hidden'}>
-                        <TechnicalTab symbol={symbol} />
+                        <TechnicalTab symbol={symbol} dailyTechnical={dailyTechnical} />
                     </div>
                 )}
             </div>
