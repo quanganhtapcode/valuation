@@ -203,7 +203,7 @@ export default function OverviewTab({
             }
             const data = await fetchAiAnalysis(_symbol);
             if (cancelled) return;
-            if (data.available) setAiData(data);
+            setAiData({ ...data, ticker: _symbol.toUpperCase() });
             // Match the proxy's 120-second cache for unavailable analyses.
             timer = setTimeout(() => { void load(); }, data.available ? 300_000 : 120_000);
         };
@@ -324,7 +324,10 @@ export default function OverviewTab({
             <aside className={styles.rightColumn}>
                 <div className={styles.sectionAiInsight}>
                     {primaryReady ? <AiInsightCard
+                        key={_symbol}
                         symbol={_symbol}
+                        unavailable={aiData?.ticker === _symbol.toUpperCase() && !aiData.available}
+                        model={aiData?.ticker === _symbol.toUpperCase() ? aiData.model : undefined}
                         analysisJson={aiData?.ticker === _symbol.toUpperCase() ? aiData.analysis_json : undefined}
                         newsJson={aiData?.ticker === _symbol.toUpperCase() ? aiData.news_json : undefined}
                         quarter={aiData?.ticker === _symbol.toUpperCase() ? aiData.quarter : undefined}

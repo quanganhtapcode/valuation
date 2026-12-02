@@ -242,6 +242,7 @@ Yêu cầu:
 - bear_case: 2-3 rủi ro/tiêu cực rõ ràng nhất, kèm news_ids
 - key_events: 2-3 sự kiện/catalyst quan trọng nhất trong tin tức
 - watch_out: 1 câu về điều cần theo dõi trong 1-3 tháng tới
+- Không tạo giá mục tiêu, khuyến nghị mua/bán/giữ hoặc tín hiệu kỹ thuật. Ghi rõ ngày của tin nếu đã cũ.
 - Toàn bộ bằng tiếng Việt, chuyên nghiệp, dựa hoàn toàn vào tin tức được cung cấp"""
 
 

@@ -177,7 +177,7 @@ def _call_groq_model(model: str, prompt: str) -> str:
     return content.strip()
 
 
-_quota_exceeded_models: set[str] = set()  # 429 = skip for entire run
+_unavailable_models: set[str] = set()  # 429 = skip for entire run
 
 
 _TRANSIENT_BACKOFF = [10, 30]  # seconds to wait before attempt 2 and 3 per model
@@ -216,7 +216,7 @@ def generate(prompt: str) -> tuple[str, str]:
     for provider in _PROVIDER_ORDER:
         for model in _provider_models(provider):
             model_key = f"{provider}:{model}"
-            if model_key in _quota_exceeded_models:
+            if model_key in _unavailable_models:
                 continue
             for attempt in range(3):  # up to 3 attempts per model
                 try:
@@ -237,9 +237,9 @@ def generate(prompt: str) -> tuple[str, str]:
                     last_err = e
                     break
                 except urllib.error.HTTPError as e:
-                    if e.code in _QUOTA_EXCEEDED:
-                        logger.warning(f"Model {model_key} quota exceeded (429), skipping for this run")
-                        _quota_exceeded_models.add(model_key)
+                    if e.code in _QUOTA_EXCEEDED or e.code == 404:
+                        logger.warning("Model %s unavailable (HTTP %s), skipping for this run", model_key, e.code)
+                        _unavailable_models.add(model_key)
                         break
                     if e.code in _TRANSIENT_ERRORS and attempt < 2:
                         wait = _TRANSIENT_BACKOFF[attempt]
@@ -257,8 +257,8 @@ def generate(prompt: str) -> tuple[str, str]:
         f"{provider}:{model}"
         for provider in _PROVIDER_ORDER
         for model in _provider_models(provider)
-        if f"{provider}:{model}" not in _quota_exceeded_models
+        if f"{provider}:{model}" not in _unavailable_models
     ]
     if not remaining_models:
-        raise ProvidersUnavailableError("All configured AI models are quota-limited for this batch")
+        raise ProvidersUnavailableError("No configured AI models remain available for this batch")
     raise RuntimeError(f"All models exhausted. Last error: {last_err}")

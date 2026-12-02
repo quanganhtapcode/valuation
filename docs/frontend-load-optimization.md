@@ -52,7 +52,7 @@ re-render the main chart and heatmap.
 
 Validation:
 
-- `cd frontend-next && node scripts/check-overview-loading.mjs`
+- `cd frontend-next && node scripts/test-ts.mjs`
 - `cd frontend-next && npm run lint`
 - `cd frontend-next && npx tsc --noEmit --incremental false`
 - `cd frontend-next && npm run build -- --webpack`
@@ -85,7 +85,7 @@ Localized public pages, including their RSC requests, API requests and static
 assets bypass Proxy and can proceed directly to normal CDN/ISR handling. No
 additional HTML cache headers or longer market data TTLs are introduced.
 
-`node scripts/check-routing.mjs` uses the installed Next matcher and response
+`node scripts/test-ts.mjs` uses the installed Next matcher and response
 helpers to check excluded and included paths, language-cookie redirects,
 permanent legacy redirects and actual 404s for invalid stocks. Lint and
 `npm run build -- --webpack` also pass. See the [Next Proxy documentation](https://nextjs.org/docs/app/api-reference/file-conventions/proxy)

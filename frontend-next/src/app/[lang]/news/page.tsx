@@ -13,7 +13,7 @@ import { useI18n } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/translations';
 import { useRouter } from 'next/navigation';
 import { localizedPath } from '@/lib/localePath';
-import { startStockNavigation } from '@/lib/stockNavigationTransition';
+import { startStockNavigation } from '@/lib/stockNavigation';
 
 export default function NewsPage() {
     const router = useRouter();

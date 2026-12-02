@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useLanguage } from "@/contexts/LanguageContext"
 import { translations } from "@/lib/translations"
 import { localizedPath } from "@/lib/localePath"
-import { startStockNavigation } from "@/lib/stockNavigationTransition"
+import { startStockNavigation } from "@/lib/stockNavigation"
 
 export default function Footer() {
     const { lang } = useLanguage()

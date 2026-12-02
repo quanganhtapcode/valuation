@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import re
 import os
 import sqlite3
 import subprocess
@@ -30,12 +31,13 @@ logger = logging.getLogger(__name__)
 from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
-from backend.services.gemma_client import build_combined_prompt, generate
+from backend.services.ai_prompts import build_news_prompt
+from backend.services.ai_providers import generate
 from backend.services.ai_providers import ProvidersUnavailableError
 from backend.db_path import (
     resolve_vci_technical_db_path,
 )
-from backend.services.vci_technical_sqlite import query_technical_snapshot
+from backend.services.technicals import query_technical_snapshot
 
 FINANCIALS_DB = os.environ.get(
     "VCI_FINANCIAL_STATEMENT_DB_PATH",
@@ -104,9 +106,32 @@ def get_listed_tickers(scr: sqlite3.Connection) -> set[str]:
     return {r[0] for r in rows}
 
 
-def get_company_names(cmp: sqlite3.Connection) -> dict[str, str]:
-    rows = cmp.execute("SELECT ticker, short_name FROM companies").fetchall()
-    return {r[0]: r[1] for r in rows}
+def company_news_quarter(items: list[dict]) -> tuple[int, int] | None:
+    for item in items:
+        try:
+            day = datetime.fromisoformat(item['date'])
+        except (TypeError, ValueError):
+            continue
+        return day.year, (day.month - 1) // 3 + 1
+    return None
+
+
+def company_mentioned(ticker: str, names: tuple, title: str, summary: str) -> bool:
+    # The news feed prepends even incorrect ticker tags to otherwise unrelated headlines.
+    title = re.sub(rf"^\s*{re.escape(ticker)}\s*:\s*", "", title, flags=re.I)
+    text = f"{title} {summary}".casefold()
+    if re.search(rf"\b(?:hose|hsx|hnx|upcom|mã (?:ck|chứng khoán|cổ phiếu))\s*[:\-]?\s*{re.escape(ticker.casefold())}\b", text):
+        return True
+    for name in names:
+        if not name:
+            continue
+        name = name.casefold().strip()
+        stripped = re.sub(r"^(?:công ty cổ phần|ctcp)\s+", "", name)
+        if len(stripped) >= 4 and stripped != ticker.casefold():
+            name = stripped
+        if len(name) >= 4 and name != ticker.casefold() and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text):
+            return True
+    return False
 
 
 def get_last_analysis(cache: sqlite3.Connection, ticker: str, year: int, q: int) -> str | None:
@@ -168,13 +193,14 @@ def outside_price_move_cooldown(generated_at: str | None) -> bool:
     return datetime.now(timezone.utc) - generated >= timedelta(hours=PRICE_MOVE_COOLDOWN_HOURS)
 
 
-def fetch_recent_news(news_conn: sqlite3.Connection, ticker: str, limit: int = 8) -> list[dict]:
+def fetch_recent_news(news_conn: sqlite3.Connection, ticker: str, names: tuple, limit: int = 8) -> list[dict]:
     """Return list of recent news dicts {id, title, summary, sentiment, date, source} for ticker."""
     rows = news_conn.execute(
         """SELECT news_title, news_short_content, sentiment, update_date, news_from_name
            FROM news_items WHERE ticker=? ORDER BY update_date DESC LIMIT ?""",
-        (ticker, limit),
+        (ticker, limit * 5),
     ).fetchall()
+    rows = [r for r in rows if r[0] and company_mentioned(ticker, names, r[0], r[1] or "")][:limit]
     return [
         {
             "id": i,
@@ -378,6 +404,9 @@ def fetch_technical_summary(ticker: str) -> dict:
         "ma_rating": rating_map.get(ma_gauge, ma_gauge),
         "osc_rating": rating_map.get(osc_gauge, osc_gauge),
         "ma_values": ma_values,
+        "support": (data.get("pivot") or {}).get("support1"),
+        "resistance": (data.get("pivot") or {}).get("resistance1"),
+        "session_date": data.get("sessionDate"),
     }
 
 
@@ -499,14 +528,8 @@ def build_rule_based_analysis(
     }
     trend = trend_map[signal]
 
-    ma_vals = tech.get("ma_values") or {}
-    support: float | None = None
-    resistance: float | None = None
-    if current_price and ma_vals:
-        below = [v for v in ma_vals.values() if v < current_price]
-        above = [v for v in ma_vals.values() if v >= current_price]
-        support = round(max(below)) if below else None
-        resistance = round(min(above)) if above else None
+    support = tech.get("support")
+    resistance = tech.get("resistance")
 
     if signal == "Tích cực" and pe_assessment in ("rẻ", "hợp lý"):
         timing = "Ngay bây giờ"
@@ -526,10 +549,11 @@ def build_rule_based_analysis(
         "upside_pct": upside_pct,
         "timing": timing,
         "technical": {
-            "trend": trend,
+            "trend": trend if ma_r or osc_r else None,
             "support": int(support) if support else None,
             "resistance": int(resistance) if resistance else None,
-            "signal": signal,
+            "signal": signal if ma_r or osc_r else None,
+            "session_date": tech.get("session_date"),
         },
         "valuation_table": {
             "pe_ttm": pe_ttm,
@@ -689,7 +713,6 @@ def run(
     cache = sqlite3.connect(CACHE_DB)
     news_conn = sqlite3.connect(f"file:{MARKET_NEWS_DB}?mode=ro", uri=True) if MARKET_NEWS_DB else None
     stats_conn = sqlite3.connect(f"file:{STATS_FINANCIAL_DB}?mode=ro", uri=True)
-    cmp_conn = sqlite3.connect(f"file:{COMPANY_DB}?mode=ro", uri=True)
 
     year, q = detect_current_quarter(fin)
     quarter_label = f"Q{q}.{year}"
@@ -702,7 +725,11 @@ def run(
         notify_telegram_results = bool(tickers_override)
 
     listed_tickers = get_listed_tickers(scr)
-    names = get_company_names(cmp)
+    names = {row[0]: row[1:] for row in cmp.execute(
+        "SELECT ticker, short_name, organ_name, en_organ_name FROM companies"
+    )}
+    def news_for(symbol):
+        return fetch_recent_news(news_conn, symbol, names.get(symbol, ()), limit=12) if news_conn else []
 
     if tickers_override:
         candidates = [t for t in tickers_override if t in listed_tickers]
@@ -743,7 +770,7 @@ def run(
         last_at = get_last_analysis(cache, t, year, q)
         # Only analyze companies for which the platform has actual news; this
         # prevents an LLM from fabricating an investment thesis for no-news names.
-        if retry_ai_fallbacks:
+        if retry_ai_fallbacks or tickers_override:
             refresh_tickers.append(t)
             continue
         if force_news_refresh:
@@ -755,7 +782,7 @@ def run(
         if refresh_on_signals:
             if not news_conn or not has_any_company_news(news_conn, t):
                 continue
-            ticker_period = detect_latest_ticker_period(fin, t)
+            ticker_period = detect_latest_ticker_period(fin, t) or company_news_quarter(news_for(t))
             if not ticker_period:
                 continue
             signal_year, signal_quarter = ticker_period
@@ -792,30 +819,16 @@ def run(
 
     done_ai = 0
     done_rule = 0
-    pe_pb_valuation_keys = ("pe_2yr_avg", "pb_2yr_avg", "pe_5yr_avg", "pb_5yr_avg")
 
     for ticker in pending:
+        recent_news = news_for(ticker)
         analysis_year, analysis_q = year, q
         if tickers_override or force_news_refresh or refresh_on_signals or retry_ai_fallbacks:
-            ticker_period = detect_latest_ticker_period(fin, ticker)
+            ticker_period = detect_latest_ticker_period(fin, ticker) or company_news_quarter(recent_news)
             if ticker_period:
                 analysis_year, analysis_q = ticker_period
         ticker_quarter_label = f"Q{analysis_q}.{analysis_year}"
-        data = fetch_stock_data(fin, ticker, analysis_year, analysis_q)
-        if not data:
-            print(f"  [{ticker}] No data, skip")
-            continue
-
-        name = names.get(ticker, ticker)
-        recent_news = fetch_recent_news(news_conn, ticker, limit=12) if news_conn else []
-        pe_pb_avgs = fetch_pe_pb_averages(stats_conn, ticker)
-        sector_avgs = fetch_sector_averages(scr, stats_conn, ticker)
-        market_ctx = fetch_market_context(scr, cmp_conn, ticker)
-        tech = fetch_technical_summary(ticker)
-        forecast_years = fetch_forecast_years(cache, ticker)
-        # Valuation stays in the deterministic Valuation tab. AI receives only
-        # news and is never asked to calculate or interpret a target price.
-        valuation_models = None
+        name = names.get(ticker, (ticker,))[0] or ticker
 
         sector_row = scr.execute(
             "SELECT viSector FROM screening_data WHERE ticker=?", (ticker,)
@@ -825,35 +838,11 @@ def run(
         has_news = len(recent_news) > 0
 
         if dry_run:
-            path = "AI" if has_news else "rule-based"
-            if has_news:
-                combined_prompt = build_combined_prompt(
-                    ticker=ticker, name=name, sector=sector, quarter=ticker_quarter_label,
-                    forecast_years=forecast_years, technical=tech,
-                    valuation_models=valuation_models, news=recent_news,
-                    **{k: v for k, v in pe_pb_avgs.items() if k in pe_pb_valuation_keys},
-                    **sector_avgs, **market_ctx,
-                    **{k: v for k, v in data.items() if k in (
-                        "revenue", "revenue_yoy", "profit_yoy", "gross_margin"
-                    )},
-                )
-                print(f"  [{ticker}] DRY RUN [{path}] — prompt {len(combined_prompt)} chars, news={len(recent_news)}")
-            else:
-                print(f"  [{ticker}] DRY RUN [{path}] — news=0, skipping LLM")
+            print(f"  [{ticker}] DRY RUN — {ticker_quarter_label}, news={len(recent_news)}")
             continue
 
         if has_news:
-            # ── AI path: LLM call ──────────────────────────────────────
-            combined_prompt = build_combined_prompt(
-                ticker=ticker, name=name, sector=sector, quarter=ticker_quarter_label,
-                forecast_years=forecast_years, technical=tech,
-                valuation_models=valuation_models, news=recent_news,
-                **{k: v for k, v in pe_pb_avgs.items() if k in pe_pb_valuation_keys},
-                **sector_avgs, **market_ctx,
-                **{k: v for k, v in data.items() if k in (
-                    "revenue", "revenue_yoy", "profit_yoy", "gross_margin"
-                )},
-            )
+            combined_prompt = build_news_prompt(ticker=ticker, name=name, sector=sector, news=recent_news)
             ai_ok = False
             for attempt in range(2):
                 try:
@@ -883,60 +872,45 @@ def run(
                     else:
                         print(f"  [{ticker}] AI exhausted after 2 attempts: {e} — falling back to rule-based")
 
-            if not ai_ok:
-                try:
-                    analysis_json, news_json = build_rule_based_analysis(
-                        ticker=ticker, name=name, sector=sector,
-                        market_ctx=market_ctx, pe_pb_avgs=pe_pb_avgs,
-                        sector_avgs=sector_avgs, tech=tech,
-                        valuation_models=valuation_models,
-                        forecast_years=forecast_years,
-                    )
-                    cache.execute(
-                        """
-                        INSERT OR REPLACE INTO ai_financial_analysis
-                            (ticker, year_report, quarter_report, analysis_vi,
-                             analysis_json, news_json, model, generated_at)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                        """,
-                        (ticker, analysis_year, analysis_q, name, analysis_json, news_json,
-                         "rule-based-fallback", datetime.now(timezone.utc).isoformat()),
-                    )
-                    cache.commit()
-                    print(f"  [{ticker}] {name} [rule-based-fallback]: saved")
-                    done_rule += 1
-                except Exception as e2:
-                    print(f"  [{ticker}] fallback also failed: {e2}")
-        else:
-            # ── Rule-based path: no LLM call ───────────────────────────
-            try:
-                analysis_json, news_json = build_rule_based_analysis(
-                    ticker=ticker, name=name, sector=sector,
-                    market_ctx=market_ctx, pe_pb_avgs=pe_pb_avgs,
-                    sector_avgs=sector_avgs, tech=tech,
-                    valuation_models=valuation_models,
-                    forecast_years=forecast_years,
-                )
-                cache.execute(
-                    """
-                    INSERT OR REPLACE INTO ai_financial_analysis
+            if ai_ok:
+                continue
+
+        if not fetch_stock_data(fin, ticker, analysis_year, analysis_q):
+            print(f"  [{ticker}] No financial report for a rule-based analysis, skip")
+            continue
+        model = "rule-based-fallback" if has_news else "rule-based"
+        try:
+            analysis_json, news_json = build_rule_based_analysis(
+                ticker=ticker, name=name, sector=sector,
+                market_ctx=fetch_market_context(scr, cmp, ticker),
+                pe_pb_avgs=fetch_pe_pb_averages(stats_conn, ticker),
+                sector_avgs=fetch_sector_averages(scr, stats_conn, ticker),
+                tech=fetch_technical_summary(ticker), valuation_models=None,
+                forecast_years=fetch_forecast_years(cache, ticker),
+            )
+            # Preserve a published AI article, including one written concurrently.
+            with cache:
+                saved = cache.execute(
+                    """INSERT INTO ai_financial_analysis
                         (ticker, year_report, quarter_report, analysis_vi,
                          analysis_json, news_json, model, generated_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                       ON CONFLICT(ticker, year_report, quarter_report) DO UPDATE SET
+                         analysis_vi=excluded.analysis_vi, analysis_json=excluded.analysis_json,
+                         news_json=excluded.news_json, model=excluded.model, generated_at=excluded.generated_at
+                       WHERE ai_financial_analysis.model LIKE 'rule-based%'""",
                     (ticker, analysis_year, analysis_q, name, analysis_json, news_json,
-                     "rule-based", datetime.now(timezone.utc).isoformat()),
-                )
-                cache.commit()
-                print(f"  [{ticker}] {name} [rule-based]: saved")
+                     model, datetime.now(timezone.utc).isoformat()),
+                ).rowcount
+            if saved:
+                print(f"  [{ticker}] {name} [{model}]: saved")
                 done_rule += 1
-            except Exception as e:
-                print(f"  [{ticker}] rule-based ERROR: {e}")
+        except Exception as exc:
+            print(f"  [{ticker}] {model} failed: {exc}")
 
     print(f"\nDone: {done_ai} AI + {done_rule} rule-based analyses for {quarter_label}")
     fin.close(); scr.close(); cmp.close(); cache.close()
     stats_conn.close()
-    cmp_conn.close()
     if news_conn:
         news_conn.close()
 

@@ -5,7 +5,7 @@ import logging
 from datetime import datetime
 from typing import Dict, Any
 from backend.db_path import resolve_vci_screening_db_path, resolve_vci_stats_financial_db_path, resolve_vci_company_db_path, resolve_valuation_cache_db_path
-from backend.services.vci_financial_adapter import (
+from backend.services.financials import (
     has_vci_financial_db,
     load_eps_history_yearly as vci_load_eps_history,
     load_ttm_eps as vci_load_ttm_eps,

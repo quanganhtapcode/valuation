@@ -7,7 +7,7 @@ import { apiUrl } from '@/lib/apiCore';
 import { useState, useEffect, useTransition, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { completeStockNavigation } from '@/lib/stockNavigationTransition';
+import { completeStockNavigation } from '@/lib/stockNavigation';
 import { formatNumber, formatPercentChange, getExcelExportUrl, subscribePricesStream } from '@/lib/api';
 import type { StockApiData } from '@/lib/types';
 import { useWatchlist } from '@/contexts/WatchlistContext';
@@ -230,7 +230,11 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                                 && !((data.high ?? 0) > 0) && !((data.low ?? 0) > 0);
                             if (newPrice > 0 && !referenceOnly) {
                                 // A stream quote received during this request is newer.
-                                setPriceData(prev => prev?.source === 'realtime' ? prev : ({
+                                setPriceData(prev => prev?.source === 'realtime' ? (
+                                    prev.sessionDate === quoteSessionDate() && prev.ref === (data.ref_price || data.ref)
+                                        ? { ...prev, ceiling: prev.ceiling || data.ceiling || 0, floor: prev.floor || data.floor || 0 }
+                                        : prev
+                                ) : ({
                                     open: 0, high: 0, low: 0, volume: 0, value: 0,
                                     ...prev,
                                     source: 'realtime',
@@ -243,8 +247,8 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                                     ...(data.high !== undefined && data.high > 0 && { high: data.high }),
                                     ...(data.low !== undefined && data.low > 0 && { low: data.low }),
                                     ...(data.volume !== undefined && data.volume > 0 && { volume: data.volume }),
-                                    ceiling: data.ceiling || data.priceHigh || 0,
-                                    floor: data.floor || data.priceLow || 0,
+                                    ceiling: data.ceiling || 0,
+                                    floor: data.floor || 0,
                                     ref: data.ref_price || data.ref || 0,
                                     ...(ob && {
                                         orderbook: {
@@ -415,13 +419,16 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                             changePercent,
                             open: 0, high: 0, low: 0,
                             volume: vo ?? 0,
-                            value: 0, ceiling: 0, floor: 0,
+                            value: 0, ceiling: symData.cei || 0, floor: symData.flo || 0,
                             ref: refPrice,
                             ...(obFormatted && { orderbook: obFormatted }),
                         };
                     }
+                    const sameSession = prev.sessionDate === quoteSessionDate() && (!refPrice || prev.ref === refPrice);
                     return {
                         ...prev,
+                        ceiling: symData.cei || (sameSession ? prev.ceiling : 0),
+                        floor: symData.flo || (sameSession ? prev.floor : 0),
                         ...(curPrice > 0 && { price: curPrice, source: 'realtime' as const, sessionDate: quoteSessionDate() }),
                         ...(refPrice > 0 && { ref: refPrice }),
                         ...(vo != null && { volume: vo }),

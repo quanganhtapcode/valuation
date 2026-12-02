@@ -57,9 +57,13 @@ interface AiInsightCardProps {
     analysisJson?: string | null;
     newsJson?: string | null;
     quarter?: string;
+    model?: string;
+    unavailable?: boolean;
 }
 
 interface LiveTechnicalSnapshot {
+    asOf?: string;
+    dailyPivot: boolean;
     rating?: string;
     price?: number | null;
     ema200?: number | null;
@@ -138,6 +142,8 @@ function toLiveTechnicalSnapshot(payload: unknown): LiveTechnicalSnapshot | null
         success?: boolean;
         fetched_at_utc?: string;
         data?: {
+            sessionDate?: string;
+            source?: string;
             price?: number | null;
             gaugeSummary?: { rating?: string };
             movingAverages?: { name?: string; value?: number | null }[];
@@ -148,6 +154,8 @@ function toLiveTechnicalSnapshot(payload: unknown): LiveTechnicalSnapshot | null
 
     const ema200 = response.data.movingAverages?.find((item) => item.name?.toLowerCase() === 'ema200')?.value;
     return {
+        asOf: response.data.sessionDate || response.fetched_at_utc?.slice(0, 10),
+        dailyPivot: response.data.source === 'daily_ohlc',
         rating: response.data.gaugeSummary?.rating,
         price: response.data.price,
         ema200,
@@ -165,7 +173,7 @@ function liveTrend(snapshot: LiveTechnicalSnapshot, lang: 'vi' | 'en'): string {
 }
 
 function formatTechnicalLevel(value: number, lang: 'vi' | 'en'): string {
-    return (Math.round(value / 1_000) * 1_000).toLocaleString(translations[lang].overview.locale);
+    return Math.round(value).toLocaleString(translations[lang].overview.locale);
 }
 
 function LiveTechnicalSection({ snapshot, lang }: { snapshot: LiveTechnicalSnapshot; lang: 'vi' | 'en' }) {
@@ -175,10 +183,11 @@ function LiveTechnicalSection({ snapshot, lang }: { snapshot: LiveTechnicalSnaps
     return (
         <div className="space-y-1.5 px-4 py-3">
             <div className="flex items-center justify-between gap-3">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{copy.technicalSignal}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{snapshot.dailyPivot ? translations[lang].detail.technical.pivotLevels : copy.technicalSignal}</p>
+                {snapshot.asOf && <time className="text-xs text-slate-500" dateTime={snapshot.asOf}>{snapshot.asOf}</time>}
             </div>
-            <p className={`text-sm font-semibold ${signalColor(signal)}`}>{signal}</p>
-            <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">{liveTrend(snapshot, lang)}</p>
+            {snapshot.rating && <p className={`text-sm font-semibold ${signalColor(signal)}`}>{signal}</p>}
+            <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">{snapshot.dailyPivot ? copy.dailyPivotBasis : liveTrend(snapshot, lang)}</p>
             <div className="flex flex-wrap gap-x-3 gap-y-0.5 text-xs">
                 {snapshot.support != null && (
                     <p className="text-gray-500 dark:text-gray-400">{copy.support}: <strong className="text-emerald-600 dark:text-emerald-400">{formatTechnicalLevel(snapshot.support, lang)}</strong></p>
@@ -193,7 +202,7 @@ function LiveTechnicalSection({ snapshot, lang }: { snapshot: LiveTechnicalSnaps
 
 // ── Component ────────────────────────────────────────────────────────────
 
-export default function AiInsightCard({ symbol, analysisJson, newsJson, quarter }: AiInsightCardProps) {
+export default function AiInsightCard({ symbol, analysisJson, newsJson, quarter, model, unavailable }: AiInsightCardProps) {
     const { lang } = useLanguage();
     const copy = translations[lang].detail.aiInsight;
     const [liveTechnical, setLiveTechnical] = useState<LiveTechnicalSnapshot | null>(null);
@@ -206,9 +215,8 @@ export default function AiInsightCard({ symbol, analysisJson, newsJson, quarter 
             if (document.visibilityState !== 'visible' || controller.signal.aborted) return;
             try {
                 const response = await apiFetch(API.STOCK_TECHNICAL(symbol), { signal: controller.signal });
-                if (!response.ok) return;
-                const next = toLiveTechnicalSnapshot(await response.json());
-                if (next) setLiveTechnical(next);
+                const next = response.ok ? toLiveTechnicalSnapshot(await response.json()) : null;
+                if (!controller.signal.aborted) setLiveTechnical(next);
             } catch (error) {
                 if ((error as Error).name !== 'AbortError') setLiveTechnical(null);
             }
@@ -237,13 +245,13 @@ export default function AiInsightCard({ symbol, analysisJson, newsJson, quarter 
             <section className="flex h-full min-h-[260px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900" aria-labelledby="ai-insight-title">
                 <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                     <span id="ai-insight-title" className="text-base font-semibold text-slate-800 dark:text-slate-100">{copy.title}</span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">{copy.updating}</span>
+                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500 dark:bg-slate-800 dark:text-slate-400">{unavailable ? copy.unavailable : copy.updating}</span>
                 </div>
                 {liveTechnical && <LiveTechnicalSection snapshot={liveTechnical} lang={lang} />}
                 <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 text-lg dark:bg-blue-950/40">✦</div>
-                    <h3 className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{copy.preparing}</h3>
-                    <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">{copy.preparingDescription}</p>
+                    <h3 className="mt-3 text-sm font-semibold text-slate-700 dark:text-slate-200">{unavailable ? copy.noAnalysis : copy.preparing}</h3>
+                    {!unavailable && <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">{copy.preparingDescription}</p>}
                 </div>
                 <p className="border-t border-slate-100 px-4 py-2 text-xs leading-relaxed text-slate-400 dark:border-slate-800 dark:text-slate-500">{copy.disclaimer}</p>
             </section>
@@ -268,6 +276,7 @@ export default function AiInsightCard({ symbol, analysisJson, newsJson, quarter 
                     <span id="ai-insight-title" className="text-base font-semibold text-slate-800 dark:text-slate-100">
                         {copy.title}
                     </span>
+                    {model?.startsWith('rule-based') && <span className="text-xs text-slate-500">{copy.ruleBased}</span>}
                     {quarter && (
                         <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                             {quarter}
@@ -281,6 +290,9 @@ export default function AiInsightCard({ symbol, analysisJson, newsJson, quarter 
                 {/* Live snapshot from the same source as the Technical tab; never generated by AI. */}
                 {liveTechnical && <LiveTechnicalSection snapshot={liveTechnical} lang={lang} />}
 
+                {model?.startsWith('rule-based') && !hasNews && (
+                    <p className="px-4 py-3 text-sm text-slate-500">{model === 'rule-based' ? copy.noNewsInput : copy.aiUnavailable}</p>
+                )}
                 {/* ── Zone 2: News Thesis ──────────────────────────────── */}
                 {news && hasNews && (
                     <div className="px-4 py-3 space-y-2">

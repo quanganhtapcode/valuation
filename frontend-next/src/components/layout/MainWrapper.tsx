@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { isStockDetailPath } from '@/lib/localePath';
 import { cancelStockNavigation, completeStockNavigation, getServerStockNavigation,
-  getStockNavigation, subscribeStockNavigation } from '@/lib/stockNavigationTransition';
+  getStockNavigation, subscribeStockNavigation } from '@/lib/stockNavigation';
 import StockPageShell from '@/components/StockPageShell';
 import { usePathname } from 'next/navigation';
 

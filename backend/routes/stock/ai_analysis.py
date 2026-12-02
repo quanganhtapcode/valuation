@@ -42,7 +42,7 @@ def register(stock_bp: Blueprint) -> None:
                         return value
                 return jsonify({
                     "available": True, "ticker": ticker, "quarter": f"Q{q}.{year}",
-                    "analysis": decoded(analysis_json), "news": decoded(news_json),
+                    "model": model, "analysis": decoded(analysis_json), "news": decoded(news_json),
                     "generated_at": generated_at,
                 })
             return jsonify({

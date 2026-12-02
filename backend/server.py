@@ -345,6 +345,8 @@ def _handle_prices_ws(ws):
             sym: {
                 'c': d.get('c'),
                 'ref': d.get('ref'),
+                'cei': d.get('cei'),
+                'flo': d.get('flo'),
                 'vo': d.get('vo', 0),
                 'orderbook': _orderbook_from_raw(d),
             }
@@ -365,6 +367,8 @@ def _handle_prices_ws(ws):
                         sym: {
                             'c': d.get('c'),
                             'ref': d.get('ref'),
+                            'cei': d.get('cei'),
+                            'flo': d.get('flo'),
                             'vo': float(d.get('vo', 0)),
                             'orderbook': _orderbook_from_raw(d),
                         }

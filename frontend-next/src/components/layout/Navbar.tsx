@@ -25,7 +25,7 @@ import { DatabaseLogo } from "@/components/DatabaseLogo"
 import { Button } from "@/components/ui/Button"
 import { getTickerData } from "@/lib/tickerCache"
 import { prefetchStockData } from '@/lib/stockNavigationData'
-import { startStockNavigation } from '@/lib/stockNavigationTransition'
+import { startStockNavigation } from '@/lib/stockNavigation'
 import ThemeSwitch from "@/components/ThemeSwitch"
 import LanguageSwitch from "@/components/LanguageSwitch"
 import { localizedPath } from "@/lib/localePath"

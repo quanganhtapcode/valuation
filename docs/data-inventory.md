@@ -26,6 +26,12 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 | `vci_financials.pre-ssi-merge-20260814T144003Z.sqlite` | Bản sao trước khi trộn SSI; phục vụ khôi phục |
 | `vci_ai_analysis.sqlite` | File 0 byte tại thời điểm kiểm tra, không có dữ liệu SQLite để sử dụng |
 
+## Hỗ trợ và kháng cự trên trang cổ phiếu
+
+API kỹ thuật đọc snapshot Vietcap từ `vci_technical.sqlite`. Với khung ngày, khi snapshot cũ hoặc thiếu, API tính pivot từ giá cao, thấp và đóng cửa của phiên đã kết thúc trong bảng `stock_price_history` của `vci_price_history.sqlite`. Thẻ hiển thị ngày của phiên dùng để tính. Dữ liệu ngày quá bốn ngày lịch sẽ không được dùng để tính mức mới. Khung giờ và khung tuần cần snapshot riêng.
+
+Cron chạy `backend.updater.update_price_history` lúc 16:30 từ thứ Hai đến thứ Sáu theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
+
 ## Vì sao financials có bảng rỗng?
 
 15 bảng rỗng: `statement_values`, `stocks`, `exchanges`, `indices`, `industries`,

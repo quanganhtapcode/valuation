@@ -49,6 +49,7 @@ interface TechnicalPivot {
 
 interface TechnicalFrameData {
     timeFrame?: string;
+    sessionDate?: string;
     movingAverages?: TechnicalSignal[];
     oscillators?: TechnicalSignal[];
     gaugeMovingAverage?: { rating?: TechnicalRating; values?: Record<string, number> };
@@ -389,9 +390,9 @@ export default function TechnicalTab({ symbol }: TechnicalTabProps) {
             )}
 
             {/* Error */}
-            {!loading && error && (
+            {!loading && !data && (
                 <div className="rounded-tremor-default border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                    <p className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">{error}</p>
+                    <p className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">{error || copy.noTickerData}</p>
                 </div>
             )}
 
@@ -400,19 +401,19 @@ export default function TechnicalTab({ symbol }: TechnicalTabProps) {
                 <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900">
                         <p className="text-slate-500 dark:text-slate-400">{copy.currentPrice}<strong className="ml-2 text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">{valueText(data.price && data.price > 0 ? data.price : livePrice)}</strong></p>
-                        <p className="text-slate-500 dark:text-slate-400">{copy.updated}: {formatDateTime(data.matchTime || current?.fetched_at_utc || current?.serverDateTime, lang)}</p>
+                        <p className="text-slate-500 dark:text-slate-400">{data.sessionDate ? translations[lang].detail.aiInsight.pivotSession : copy.updated}: {data.sessionDate || formatDateTime(data.matchTime || current?.fetched_at_utc || current?.serverDateTime, lang)}</p>
                     </div>
 
-                    <div className="grid gap-4 lg:grid-cols-3">
+                    {data.gaugeSummary && <div className="grid gap-4 lg:grid-cols-3">
                         <GaugeCard title={copy.summary} data={data.gaugeSummary} lang={lang} />
                         <GaugeCard title={copy.movingAverages} data={data.gaugeMovingAverage} lang={lang} />
                         <GaugeCard title={copy.oscillators} data={data.gaugeOscillator} lang={lang} />
-                    </div>
+                    </div>}
 
-                    <div className="grid gap-4 xl:grid-cols-2">
+                    {(movingAverages.length > 0 || oscillators.length > 0) && <div className="grid gap-4 xl:grid-cols-2">
                         <SignalTable title={copy.movingAverages} rows={movingAverages} lang={lang} />
                         <SignalTable title={copy.oscillators} rows={oscillators} lang={lang} />
-                    </div>
+                    </div>}
 
                     <PivotGrid pivot={data.pivot} lang={lang} />
                 </div>

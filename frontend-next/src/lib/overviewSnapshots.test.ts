@@ -35,7 +35,7 @@ function fixture() {
         memo.set(name, sandboxModule.exports);
         return sandboxModule.exports;
     }
-    const { getOverviewPageSnapshots } = load('overviewPageSnapshot') as typeof import('./overviewPageSnapshot');
+    const { getOverviewPageSnapshots } = load('overviewSnapshots') as typeof import('./overviewSnapshots');
     const snapshots = getOverviewPageSnapshots('https://backend.example');
     function reply(prefix: string, data: unknown, ok = true) {
         const entry = [...requests].find(([url]) => url.startsWith(prefix));

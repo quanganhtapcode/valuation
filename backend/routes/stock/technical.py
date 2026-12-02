@@ -4,7 +4,7 @@ import logging
 
 from flask import Blueprint, jsonify, request
 
-from backend.services.vci_technical_sqlite import default_technical_db_path, query_technical_snapshot
+from backend.services.technicals import default_technical_db_path, query_technical_snapshot
 from backend.utils import validate_stock_symbol
 from backend.services.api_payloads import compact_technical
 

@@ -917,6 +917,8 @@ class VCIClient:
                         'symbol': it.get('s'),
                         'price': float(it.get('c') or it.get('ref') or 0),
                         'ref_price': float(it.get('ref') or 0),
+                        'ceiling': float(it.get('cei') or 0),
+                        'floor': float(it.get('flo') or 0),
                         'open': float(it.get('op') or 0),
                         'source': 'VCI_DIRECT'
                     }

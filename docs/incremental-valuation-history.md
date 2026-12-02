@@ -42,8 +42,7 @@ Retry succeeds. No requests are made after the terminal page.
 ```bash
 .venv/bin/python -m unittest tests.test_valuation_pagination tests.test_api_payloads
 cd frontend-next
-node scripts/check-valuation-history.mjs
-node scripts/check-overview-loading.mjs
+node scripts/test-ts.mjs
 npm run lint
 npm run build -- --webpack
 ```

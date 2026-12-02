@@ -629,9 +629,7 @@ class StockDataProvider:
             # Normalize prices - VCI RAM/direct payloads are already full VND
             def normalize(v):
                 if pd.isna(v) or v is None: return 0
-                val = float(v)
-                if 0 < val < 1000: return val * 1000  # heuristic for thousand-unit
-                return val
+                return float(v)
 
             current_price = normalize(market_data.get('price') or market_data.get('c'))
             ref_price = normalize(market_data.get('ref_price') or market_data.get('ref'))
