@@ -15,7 +15,6 @@ from __future__ import annotations
 import logging
 import sqlite3
 from contextlib import contextmanager
-from typing import Optional
 
 from backend.sqlite_utils import open_readonly, row_dict
 

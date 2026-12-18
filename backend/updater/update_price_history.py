@@ -96,9 +96,9 @@ class PriceHistoryUpdater:
             'retried_ok': 0,
         }
 
-    def _fetch_recent_with_retry(self, symbol: str, page: int = 0) -> Dict | None:
+    def _fetch_recent_with_retry(self, symbol: str, page: int = 0) -> list[dict] | None:
         """
-        Fetch page 0 history with retry/backoff for transient 403/5xx or network issues.
+        Fetch one history page with retry/backoff for transient 403/5xx or network issues.
         """
         max_attempts = self.retries + 1
         for attempt in range(1, max_attempts + 1):
@@ -109,15 +109,11 @@ class PriceHistoryUpdater:
                 if remaining > 0:
                     time.sleep(remaining)
                 self._next_request_at = time.monotonic() + self.delay
-            result = VCIClient.fetch_price_history(
+            result = VCIClient.fetch_price_history_page(
                 symbol=symbol,
                 page=page,
                 size=self.recent_page_size,
             )
-            try:
-                VCIClient.price_history_records(result)
-            except ValueError:
-                result = None
             if result is not None:
                 if attempt > 1:
                     with self._request_lock:
@@ -193,10 +189,9 @@ class PriceHistoryUpdater:
             latest_date = self.get_latest_date(symbol) if self.incremental else None
             records = []
             for page in range(self.pages_per_symbol):
-                result = self._fetch_recent_with_retry(symbol, page)
-                if result is None:
+                batch = self._fetch_recent_with_retry(symbol, page)
+                if batch is None:
                     raise ValueError(f'Price-history page {page} failed')
-                batch = VCIClient.price_history_records(result)
                 dates = []
                 for record in batch:
                     date_text = str(record.get('tradingDate') or record.get('time') or record.get('date') or '')[:10]

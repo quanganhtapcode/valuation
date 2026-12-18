@@ -1,5 +1,4 @@
 from flask import request
-import re
 
 def validate_stock_symbol(symbol: str) -> tuple[bool, str]:
     """Validate stock symbol format and sanitize input"""

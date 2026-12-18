@@ -1009,17 +1009,6 @@ class VCIClient:
         """Return full price cache dict (zero latency — already in RAM)."""
         return cls._price_cache
 
-    @classmethod
-    def get_multiple_prices(cls, symbols: List[str]) -> Dict[str, float]:
-        """Get prices for multiple symbols instantly from RAM"""
-        cls.ensure_background_refresh()
-        results = {}
-        for symbol in symbols:
-            price = cls.get_price(symbol)
-            if price:
-                results[symbol.upper()] = price
-        return results
-
     @staticmethod
     def price_history_records(payload: Any) -> List[Dict[str, Any]]:
         """Distinguish a valid empty page from an upstream/application error."""
@@ -1034,31 +1023,10 @@ class VCIClient:
         return records
 
     @classmethod
-    def fetch_price_history(cls, symbol: str, page: int = 0, size: int = 250, time_frame: str = "ONE_DAY") -> Optional[Dict[str, Any]]:
-        """
-        Fetch historical price data for a single symbol from VCI IQ API.
-        
-        Args:
-            symbol: Stock symbol (e.g., 'VCB')
-            page: Page number (0-indexed)
-            size: Number of records per page (max 250)
-            time_frame: Time frame for candles (ONE_DAY, ONE_WEEK, etc.)
-            
-        Returns:
-            Dict with 'data' key containing list of OHLCV records, or None on error
-            Example: {
-                'data': [
-                    {
-                        'tradingDate': '2024-01-15',
-                        'open': 95.5,
-                        'high': 97.0,
-                        'low': 95.0,
-                        'close': 96.5,
-                        'volume': 1500000
-                    }
-                ]
-            }
-        """
+    def fetch_price_history_page(
+        cls, symbol: str, page: int = 0, size: int = 250, time_frame: str = "ONE_DAY",
+    ) -> list[dict[str, Any]] | None:
+        """Return validated rows, [] for an empty page, or None on provider failure."""
         url = f"https://iq.vietcap.com.vn/api/iq-insight-service/v1/company/{symbol.upper()}/price-history"
         params = {
             'timeFrame': time_frame,
@@ -1078,70 +1046,7 @@ class VCIClient:
         try:
             response = cls._session.get(url, params=params, headers=headers, timeout=15)
             response.raise_for_status()
-            payload = response.json()
-            cls.price_history_records(payload)
-            return payload
+            return cls.price_history_records(response.json())
         except (requests.exceptions.RequestException, ValueError) as e:
             logger.error(f"Failed to fetch price history for {symbol} page {page}: {e}")
             return None
-
-    @classmethod
-    def fetch_price_history_batch(cls, symbol: str, pages: int = 10, size: int = 250, delay: float = 0.5) -> List[Dict[str, Any]]:
-        """
-        Fetch multiple pages of historical price data for a symbol.
-        
-        Args:
-            symbol: Stock symbol (e.g., 'VCB')
-            pages: Number of pages to fetch (default 10 = up to 2500 candles)
-            size: Records per page (default 250, max 250)
-            delay: Delay in seconds between requests (default 0.5s)
-            
-        Returns:
-            List of all OHLCV records from all pages combined
-            Example: [
-                {
-                    'tradingDate': '2024-01-15',
-                    'open': 95.5,
-                    'high': 97.0,
-                    'low': 95.0,
-                    'close': 96.5,
-                    'volume': 1500000
-                },
-                ...
-            ]
-        """
-        all_records = []
-        
-        for page in range(pages):
-            result = cls.fetch_price_history(symbol, page=page, size=size)
-            
-            if not result:
-                # API error, stop fetching
-                logger.info(f"No response for {symbol} at page {page}, stopping")
-                break
-            
-            # VCI API returns: {status: 200, successful: true, data: {content: [...]}}
-            # Extract the actual records from nested structure
-            records = []
-            if isinstance(result, dict):
-                data = result.get('data', {})
-                if isinstance(data, dict):
-                    records = data.get('content', [])
-                elif isinstance(data, list):
-                    # Sometimes data is directly a list
-                    records = data
-            
-            if not records or len(records) == 0:
-                # No more data available, stop fetching
-                logger.info(f"No more data for {symbol} at page {page}, stopping")
-                break
-            
-            all_records.extend(records)
-            logger.info(f"Fetched page {page} for {symbol}: {len(records)} records")
-            
-            # Rate limiting: delay between requests
-            if page < pages - 1:
-                time.sleep(delay)
-        
-        logger.info(f"Total records fetched for {symbol}: {len(all_records)}")
-        return all_records

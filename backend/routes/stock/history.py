@@ -311,7 +311,7 @@ def register(stock_bp: Blueprint) -> None:
         """
         try:
             # Fetch from VCI API (single page for fallback)
-            records = VCIClient.fetch_price_history_batch(symbol=symbol, pages=1, size=250, delay=0)
+            records = VCIClient.fetch_price_history_page(symbol)
             
             if not records:
                 return []

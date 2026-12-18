@@ -107,28 +107,6 @@ class StockDataProvider:
         except Exception:
             return "Unknown"
 
-    def _get_all_symbols(self, symbols_override=None):
-        """Get all symbols from DB or override list"""
-        if symbols_override is not None:
-            return [s.upper() for s in symbols_override]
-        try:
-            conn = sqlite3.connect(self.db_path)
-            cursor = conn.cursor()
-            cursor.execute("SELECT symbol FROM overview")
-            symbols = [row[0].upper() for row in cursor.fetchall()]
-            conn.close()
-            return symbols
-        except Exception as e:
-            logger.warning(f"Error getting symbols from DB: {e}")
-            return []
-
-    def validate_symbol(self, symbol: str, symbols_override=None) -> bool:
-        symbols = self._get_all_symbols(symbols_override)
-        if symbols is None or len(symbols) == 0:
-            logger.warning(f"Cannot validate symbol {symbol} - symbols list unavailable")
-            return True
-        return symbol.upper() in symbols
-
     def _get_company_metadata_from_listing(self, symbol: str) -> dict:
         """Fetch metadata from SQLite database (company/overview tables)."""
         try:
@@ -573,26 +551,6 @@ class StockDataProvider:
             logger.warning(f"SQLite VCI data fetch failed for {symbol}: {e}")
 
         return financial_data
-
-    def get_current_price(self, symbol: str) -> Optional[dict]:
-        """Get real-time current price for a symbol
-        Returns: dict {price, source, open, high, low, ...} or None
-        """
-        res = self.get_current_price_with_change(symbol)
-        if res:
-             # Map fields to match what callers expect if needed
-             return {
-                 'price': res['current_price'],
-                 'source': res['source'],
-                 'open': res.get('open', 0),
-                 'high': res.get('high', 0),
-                 'low': res.get('low', 0),
-                 'volume': res.get('volume', 0),
-                 'ceiling': res.get('ceiling', 0),
-                 'floor': res.get('floor', 0),
-                 'ref': res.get('ref_price', 0)
-             }
-        return None
 
     def get_current_price_with_change(self, symbol: str) -> Optional[dict]:
         """Get real-time current price with price change data for a symbol

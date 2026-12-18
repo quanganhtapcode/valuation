@@ -16,7 +16,6 @@ from datetime import datetime
 from pathlib import Path
 from backend.utils import get_client_ip, validate_stock_symbol
 from backend.r2_client import get_r2_client
-from backend.extensions import get_provider
 from backend.db_path import (
     resolve_vci_financial_statement_db_path,
     resolve_vci_stats_financial_db_path,
