@@ -1,0 +1,52 @@
+import io
+import sqlite3
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+from unittest.mock import patch
+
+import pandas as pd
+from flask import Flask
+
+from backend.routes import downloads
+from backend.services.stata_export import write_stata
+
+
+class StataExportTests(unittest.TestCase):
+    def test_unicode_dates_and_missing_values(self):
+        file = io.BytesIO()
+        write_stata(file, ["symbol", "date", "title", "high_vnd", "volume"],
+                    [("FPT", "2025-01-03", "Cổ phiếu", None, 0)])
+        file.seek(0)
+        data = pd.read_stata(file)
+        self.assertEqual(data.title[0], "Cổ phiếu")
+        self.assertEqual(data.date[0], pd.Timestamp("2025-01-03"))
+        self.assertTrue(pd.isna(data.high_vnd[0]))
+        self.assertEqual(data.volume[0], 0)
+
+    def test_financial_single_and_zip(self):
+        app = Flask(__name__)
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "statement.sqlite"
+            sqlite3.connect(db).close()
+            with (patch.object(downloads, "_selected_market_tickers", return_value=["FPT"]),
+                  patch.object(downloads, "resolve_vci_financial_statement_db_path", return_value=db),
+                  patch.object(downloads, "_database_financial_labels", return_value={}),
+                  patch.object(downloads, "_financial_labels", return_value={"isb1": "Doanh thu"}),
+                  patch.object(downloads, "_export_fields", return_value=["isb1"]),
+                  patch.object(downloads, "_financial_records",
+                               return_value=[("FPT", "YEAR", 2025, 0, 5, "2026-01-31", 12)])):
+                for tables in ["income_statement", "income_statement,balance_sheet"]:
+                    with app.test_request_context("/?format=dta&tables=" + tables):
+                        response = downloads.financial_bulk_export()
+                        with response:
+                            content = io.BytesIO(response.get_data())
+                        if "," in tables:
+                            with zipfile.ZipFile(content) as archive:
+                                self.assertEqual(len(archive.namelist()), 2)
+                                content = io.BytesIO(archive.read("income_statement.dta"))
+                        data = pd.read_stata(content)
+                        self.assertEqual(data.isb1[0], 12)
+                        self.assertTrue(pd.isna(data.quarter[0]))
+                        self.assertNotIn("period_months", data)

@@ -640,6 +640,16 @@ def _write_financial_csv(connection: sqlite3.Connection, table: str, fields: lis
     """Write every financial dataset as one ticker-period observation per row."""
     writer = csv.writer(output)
     writer.writerow(CSV_METADATA_HEADERS + _csv_variable_names(fields))
+    count = 0
+    for row in _financial_records(connection, table, fields, period_clause, period_params):
+        writer.writerow(row)
+        count += 1
+    return count
+
+
+def _financial_records(connection, table, fields, period_clause, period_params):
+    if not fields:
+        return
     params = list(period_params)
     sql = (
         f"SELECT f.ticker, f.period_kind, f.year_report, f.quarter_report, f.length_report, "
@@ -647,15 +657,28 @@ def _write_financial_csv(connection: sqlite3.Connection, table: str, fields: lis
         f"FROM {table} f JOIN selected_financial_tickers t ON t.ticker = f.ticker WHERE {period_clause} "
         "ORDER BY f.ticker, f.year_report, f.quarter_report"
     )
-    count = 0
     for row in connection.execute(sql, params):
-        metadata_values = list(row[:6])
-        values = row[6:]
-        if not any(not _is_empty_financial_value(value) for value in values):
-            continue
-        writer.writerow(metadata_values + list(values))
-        count += 1
-    return count
+        if any(not _is_empty_financial_value(value) for value in row[6:]):
+            yield tuple(row)
+
+
+def _write_financial_stata(target, connection, table, tickers, labels, clause, params):
+    from backend.services.stata_export import write_stata
+
+    if table in {"stock_metrics", "stock_metrics_history"}:
+        history = table == "stock_metrics_history"
+        fields, rows = (_stats_financial_history_rows if history else _stats_financial_rows)(tickers)
+        columns = (_history_identifier_fields() if history else ["ticker"]) + fields
+        write_stata(target, columns, (tuple(row[k] for k in columns) for row in rows),
+                    labels={key: label for key, label, _ in STOCK_METRIC_COLUMNS})
+    else:
+        fields = _export_fields(connection, table, clause, params)
+        # Vietcap length_report is a period code (5 = year), not a count of months.
+        columns = [field for field in CSV_METADATA_HEADERS if field != "period_months"]
+        rows = _financial_records(connection, table, fields, clause, params)
+        write_stata(target, columns + _csv_variable_names(fields),
+                    (row[:4] + row[5:] for row in rows), labels=labels)
+
 
 
 def _append_financial_worksheet_rows(
@@ -1066,7 +1089,26 @@ def financial_bulk_export():
                 selected_tables.append(STOCK_METRICS_HISTORY_TABLE)
             if not selected_tables:
                 selected_tables = list(FINANCIAL_TABLES)
-            if requested_format == "xlsx":
+            if requested_format == "dta":
+                single = len(selected_tables) == 1
+                suffix = ".dta" if single else ".zip"
+                output_path = tempfile.NamedTemporaryFile(prefix="financial-export-", suffix=suffix, delete=False).name
+                temporary_paths.append(output_path)
+                if single:
+                    table = selected_tables[0][1]
+                    _write_financial_stata(output_path, connection, table, tickers, labels, period_clause, period_params)
+                    download_name = f"{table}.dta"
+                    mimetype = "application/octet-stream"
+                else:
+                    with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_DEFLATED,
+                                         compresslevel=EXPORT_ZIP_COMPRESSLEVEL) as archive:
+                        for _, table, _ in dict.fromkeys(selected_tables):
+                            with io.BytesIO() as buffer:
+                                _write_financial_stata(buffer, connection, table, tickers, labels, period_clause, period_params)
+                                archive.writestr(f"{table}.dta", buffer.getvalue())
+                    download_name = "financial-statements.zip"
+                    mimetype = "application/zip"
+            elif requested_format == "xlsx":
                 from openpyxl import Workbook
                 output_path = tempfile.NamedTemporaryFile(prefix="financial-export-", suffix=".xlsx", delete=False).name
                 temporary_paths.append(output_path)
@@ -1151,6 +1193,7 @@ def financial_bulk_export():
                     pass
         # Keep the file only while the response is open. This callback also
         # runs when the browser closes the tab or cancels the download.
+        response.direct_passthrough = False
         response.call_on_close(cleanup)
         return response
     except ValueError as exc:

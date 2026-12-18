@@ -16,6 +16,7 @@ from flask import Blueprint, jsonify, request, send_file
 from openpyxl import Workbook
 
 from backend import db_path
+from backend.services.stata_export import write_stata
 from backend.market_standard import projection, select_columns
 from backend.sqlite_utils import read_connection
 from backend.routes.downloads import rate_limit_download
@@ -250,8 +251,8 @@ def export_market():
     if dataset is None:
         return jsonify({'error': 'Unknown dataset.'}), 400
     fmt = request.args.get('format', 'csv')
-    if fmt not in {'csv', 'xlsx'}:
-        return jsonify({'error': 'Format must be csv or xlsx.'}), 400
+    if fmt not in {'csv', 'xlsx', 'dta'}:
+        return jsonify({'error': 'Format must be csv, xlsx or dta.'}), 400
     try:
         sql, params = export_query(dataset, request.args)
     except (ValueError, OverflowError):
@@ -277,7 +278,10 @@ def export_market():
         elif dataset_id == 'macro-prices':
             note += " Units vary by instrument."
     output = io.BytesIO()
-    if fmt == 'csv':
+    if fmt == 'dta':
+        write_stata(output, fields, rows)
+        mimetype = 'application/octet-stream'
+    elif fmt == 'csv':
         text = io.StringIO(newline='')
         writer = csv.writer(text)
         writer.writerow(fields)

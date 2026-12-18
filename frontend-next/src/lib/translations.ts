@@ -114,7 +114,7 @@ export const translations = {
             tabs: { query: "Biểu mẫu tải dữ liệu", variables: "Mô tả biến", manuals: "Hướng dẫn & tổng quan", faqs: "Câu hỏi thường gặp", datasets: "Danh mục dữ liệu" },
             dataTables: { income_statement: ["Kết quả kinh doanh", "Doanh thu, lợi nhuận và chỉ tiêu vận hành"], balance_sheet: ["Bảng cân đối kế toán", "Tài sản, nợ phải trả và vốn chủ sở hữu"], cash_flow: ["Lưu chuyển tiền tệ", "Dòng tiền kinh doanh, đầu tư và tài chính"], note: ["Thuyết minh", "Các khoản mục có giá trị, xuất dạng sparse"] },
             identity: "Định danh", tickerSymbol: "Mã chứng khoán", reportingPeriod: "Kỳ báo cáo", reportYearQuarter: "Năm và quý báo cáo", dataTable: "Bảng dữ liệu",
-            guides: [["1. Tạo truy vấn", "Chọn thời gian, mã hoặc phạm vi thị trường và các bảng cần thiết."], ["2. Chọn đầu ra", "CSV/ZIP phù hợp dữ liệu lớn; Excel tạo một workbook nhiều sheet."], ["3. Kiểm tra dữ liệu", "Bảng thuyết minh chỉ xuất các giá trị khác 0."]],
+            guides: [["1. Tạo truy vấn", "Chọn thời gian, mã hoặc phạm vi thị trường và các bảng cần thiết."], ["2. Chọn đầu ra", "CSV/ZIP phù hợp dữ liệu lớn; Excel tạo một workbook nhiều sheet. Chọn DTA để phân tích bằng Stata."], ["3. Kiểm tra dữ liệu", "Bảng thuyết minh chỉ xuất các giá trị khác 0."]],
             faqItems: [["Nên chọn CSV hay Excel?", "CSV/ZIP phù hợp nhiều mã hoặc toàn thị trường; Excel phù hợp phạm vi nhỏ."], ["Có thể tải nhiều mã?", "Có. Nhập các mã cách nhau bằng khoảng trắng, dấu phẩy, hoặc nạp file .txt."]],
         },
         staticPages: {
@@ -378,7 +378,7 @@ export const translations = {
             tabs: { query: "Query form", variables: "Variable descriptions", manuals: "Guides & overview", faqs: "Frequently asked questions", datasets: "Dataset list" },
             dataTables: { income_statement: ["Income statement", "Revenue, profit and operating indicators"], balance_sheet: ["Balance sheet", "Assets, liabilities and shareholders’ equity"], cash_flow: ["Cash flow statement", "Operating, investing and financing cash flows"], note: ["Notes", "Non-empty line items in sparse format"] },
             identity: "Identity", tickerSymbol: "Ticker symbol", reportingPeriod: "Reporting period", reportYearQuarter: "Report year and quarter", dataTable: "Data table",
-            guides: [["1. Build a query", "Choose the date range, company scope and needed statements."], ["2. Choose output", "CSV/ZIP suits large datasets; Excel produces a multi-sheet workbook."], ["3. Review data", "Notes only include values other than zero."]],
+            guides: [["1. Build a query", "Choose the date range, company scope and needed statements."], ["2. Choose output", "CSV/ZIP suits large datasets; Excel produces a multi-sheet workbook. Choose DTA for Stata."], ["3. Review data", "Notes only include values other than zero."]],
             faqItems: [["Should I choose CSV or Excel?", "CSV/ZIP is best for many tickers or the whole market; Excel suits smaller scopes."], ["Can I download multiple tickers?", "Yes. Enter symbols separated by spaces or commas, or upload a .txt file."]],
         },
         staticPages: {

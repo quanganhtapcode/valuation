@@ -115,7 +115,7 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
                     <label className="text-sm font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.dataset}<select className={inputClass} value={datasetId} onChange={event => { setDatasetId(event.target.value); setSymbols(''); setMessage(''); }}>
                         {catalog.map(item => <option key={item.id} value={item.id} disabled={!item.available}>{item.name[lang]}{item.available ? '' : (localizedCopy[lang].components_Downloads_MarketDownloads.unavailable)}</option>)}
                     </select></label>
-                    <label className="text-sm font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.format}<select className={inputClass} value={format} onChange={event => setFormat(event.target.value)}><option value="csv">CSV (UTF-8)</option><option value="xlsx">Excel (.xlsx)</option></select></label>
+                    <label className="text-sm font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.format}<select className={inputClass} value={format} onChange={event => setFormat(event.target.value)}><option value="csv">CSV (UTF-8)</option><option value="xlsx">Excel (.xlsx)</option><option value="dta">Stata (.dta)</option></select></label>
                 </div>
                 {dataset?.standard_columns && <label className="block text-sm font-medium">
                     {vi ? 'Cấu trúc dữ liệu' : 'Data layout'}
