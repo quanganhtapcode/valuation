@@ -7,6 +7,7 @@ Usage:
   vci_safe_run.sh --name <job-name> --db <db-path> --command "<cmd>" [options]
 
 Options:
+  --check-pending           Run command with --check-pending before backup (exit 3 = current)
   --backup-dir <dir>        Backup directory (default: data/sqlite/backups/runtime)
   --retries <n>             Retry whole command on non-zero exit (default: 2)
   --retry-sleep <seconds>   Base retry sleep seconds (default: 10)
@@ -23,6 +24,7 @@ EOF
 JOB_NAME=""
 DB_PATH=""
 RUN_CMD=""
+CHECK_PENDING=0
 BACKUP_DIR="data/sqlite/backups/runtime"
 RETRIES=2
 RETRY_SLEEP=10
@@ -38,6 +40,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --name) JOB_NAME="${2:-}"; shift 2 ;;
     --db) DB_PATH="${2:-}"; shift 2 ;;
+    --check-pending) CHECK_PENDING=1; shift ;;
     --command) RUN_CMD="${2:-}"; shift 2 ;;
     --backup-dir) BACKUP_DIR="${2:-}"; shift 2 ;;
     --retries) RETRIES="${2:-}"; shift 2 ;;
@@ -253,6 +256,19 @@ Result: ${note}"
 }
 
 echo "[safe-run][$JOB_NAME] start ts=$ts db=$DB_PATH"
+# Only skip when the read-only probe explicitly confirms freshness under the DB lock.
+# Any other error falls through to the usual backup and retry path.
+if [[ "$CHECK_PENDING" == 1 && -f "$DB_PATH" ]]; then
+  if bash -lc "$RUN_CMD --check-pending"; then
+    echo "[safe-run][$JOB_NAME] refresh pending"
+  elif [[ $? == 3 ]]; then
+    echo "[safe-run][$JOB_NAME] already current; skipping backup and refresh"
+    exit 0
+  else
+    echo "[safe-run][$JOB_NAME] preflight failed; running with backup"
+  fi
+fi
+
 before_total=0
 before_quality=0
 after_total=0

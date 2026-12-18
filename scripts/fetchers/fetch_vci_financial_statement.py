@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
-import gzip
 import json
 import logging
 import random
@@ -24,13 +23,12 @@ import re
 import sqlite3
 import threading
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from http.cookiejar import CookieJar
 from pathlib import Path
 from typing import Any
+
+import requests
 
 if not __package__:
     import sys
@@ -189,7 +187,6 @@ def _restore_missing_notes(conn: sqlite3.Connection, archive_path: Path) -> int:
 def _headers() -> dict[str, str]:
     return {
         "accept": "application/json",
-        "accept-encoding": "gzip, deflate, br, zstd",
         "accept-language": "en-US,en;q=0.9,vi;q=0.8",
         "cache-control": "no-cache",
         "pragma": "no-cache",
@@ -212,12 +209,34 @@ def _headers() -> dict[str, str]:
     }
 
 
-def _build_opener() -> urllib.request.OpenerDirector:
-    return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+def _build_opener() -> requests.Session:
+    return requests.Session()
+
+
+_next_start = 0.0
+
+
+def _reserve_request(timeout: float) -> float:
+    """Space request starts across workers and retries, including queue time in the budget."""
+    global _next_start
+    with HTTP_LOCK:
+        now = time.monotonic()
+        wait = max(0.0, _next_start - now)
+        if REQUEST_DEADLINE is not None and now + wait >= REQUEST_DEADLINE:
+            raise TimeoutError("Financial ingestion time budget exhausted")
+        if wait:
+            time.sleep(wait)
+        now = time.monotonic()
+        _next_start = now + REQUEST_DELAY_S
+        if REQUEST_DEADLINE is not None:
+            timeout = min(timeout, REQUEST_DEADLINE - now)
+            if timeout <= 0:
+                raise TimeoutError("Financial ingestion time budget exhausted")
+        return timeout
 
 
 def _request_json(
-    opener: urllib.request.OpenerDirector,
+    opener: requests.Session,
     url: str,
     *,
     timeout_s: int | None = None,
@@ -229,33 +248,21 @@ def _request_json(
     headers = _headers()
     last_err: Exception | None = None
     for attempt in range(retries + 1):
-        remaining = REQUEST_DEADLINE - time.monotonic() if REQUEST_DEADLINE is not None else timeout_s
-        if remaining <= 0:
-            raise TimeoutError("Financial ingestion time budget exhausted")
         try:
-            req = urllib.request.Request(url=url, headers=headers, method="GET")
-            # Pace starts, but do not serialize network I/O across all workers.
-            if REQUEST_DELAY_S > 0:
-                with HTTP_LOCK:
-                    time.sleep(REQUEST_DELAY_S)
-            with opener.open(req, timeout=min(timeout_s, remaining)) as resp:
-                raw = resp.read()
-                enc = (resp.headers.get("Content-Encoding") or "").lower()
-            if "gzip" in enc:
-                raw = gzip.decompress(raw)
-            body = json.loads(raw.decode("utf-8", errors="replace"))
+            timeout = _reserve_request(timeout_s)
+            with opener.get(url, headers=headers, timeout=timeout) as response:
+                response.raise_for_status()
+                body = response.json()
             if not isinstance(body, dict):
                 raise ValueError(f"Unexpected response type from {url}: {type(body).__name__}")
             if body.get("successful") is False or body.get("status") not in (None, 200, "200"):
                 raise ValueError(f"Unsuccessful financial response from {url}")
             return body
-        except urllib.error.HTTPError as e:
+        except requests.HTTPError as e:
             last_err = e
-            if e.code == 404:
+            if e.response.status_code not in (429, 500, 502, 503, 504) or attempt >= retries:
                 raise
-            if e.code not in (429, 500, 502, 503, 504) or attempt >= retries:
-                raise
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError, json.JSONDecodeError) as e:
+        except (requests.RequestException, OSError, ValueError) as e:
             last_err = e
             if attempt >= retries:
                 raise
@@ -285,7 +292,7 @@ def _include_symbol(item: dict[str, Any], universe: str, allowed_floors: set[str
 
 
 def _collect_symbols(
-    opener: urllib.request.OpenerDirector,
+    opener: requests.Session,
     universe: str,
     allowed_floors: set[str],
 ) -> tuple[list[str], list[dict[str, Any]]]:
@@ -310,7 +317,7 @@ def _collect_symbols(
     return symbols, kept_meta
 
 
-def _fetch_metrics(opener: urllib.request.OpenerDirector, symbol: str) -> dict[str, list[dict[str, Any]]]:
+def _fetch_metrics(opener: requests.Session, symbol: str) -> dict[str, list[dict[str, Any]]]:
     symbol_q = urllib.parse.quote(symbol.upper(), safe="")
     url = f"{V1_COMPANY_BASE}/{symbol_q}/financial-statement/metrics"
     body = _request_json(opener, url)
@@ -325,7 +332,7 @@ def _fetch_metrics(opener: urllib.request.OpenerDirector, symbol: str) -> dict[s
 
 
 def _fetch_section(
-    opener: urllib.request.OpenerDirector,
+    opener: requests.Session,
     symbol: str,
     section: str,
 ) -> dict[str, list[dict[str, Any]]]:
@@ -685,12 +692,9 @@ def upsert_symbol_statements(
 def _fetch_symbol_all_sections(
     symbol: str,
 ) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    # Cookie jars/openers are mutable; give each symbol worker its own instance.
-    opener = _build_opener()
-    out: dict[str, dict[str, list[dict[str, Any]]]] = {}
-    for section in SECTIONS:
-        out[section] = _fetch_section(opener, symbol, section)
-    return out
+    # Pool connections across all four sections without sharing cookies across threads.
+    with _build_opener() as opener:
+        return {section: _fetch_section(opener, symbol, section) for section in SECTIONS}
 
 
 def _norm_floor_set(floor_arg: str) -> set[str]:
@@ -944,6 +948,8 @@ def _parse_args() -> argparse.Namespace:
         action="store_true",
         help="When enabled, skip symbols already marked ok; retry previously failed symbols.",
     )
+    parser.add_argument("--check-pending", action="store_true",
+                        help="Read-only check for safe-run. Exit 3 if no symbols need refreshing.")
     parser.add_argument("--resume-since-hours", type=float, default=0,
                         help="With --resume-missing, refresh successes older than N hours; 0 skips all successes.")
     parser.add_argument("--max-runtime", type=float, default=1800, help="Fetch time budget in seconds; post-fetch SQLite maintenance is excluded")
@@ -1023,10 +1029,13 @@ def main() -> int:
     REQUEST_TIMEOUT_S = args.timeout
     REQUEST_RETRIES = args.retry
     REQUEST_DELAY_S = max(0.0, float(args.delay))
-    opener = _build_opener()
+    with _build_opener() as opener:
+        return _run(args, opener)
 
+
+def _run(args: argparse.Namespace, opener: requests.Session) -> int:
+    global REQUEST_DEADLINE
     out_dir = Path(args.out_dir).resolve() if args.out_dir else _default_out_dir()
-    out_dir.mkdir(parents=True, exist_ok=True)
     db_path = Path(args.db_path).resolve() if args.db_path else _default_db_path()
     notes_fallback_path = (
         Path(args.notes_fallback_db).resolve()
@@ -1036,18 +1045,27 @@ def main() -> int:
     mapping_path = Path(args.mapping_file).resolve() if args.mapping_file else _default_mapping_path(out_dir)
     symbols_path = Path(args.symbols_file).resolve() if args.symbols_file else _default_symbols_path(out_dir)
 
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(str(db_path))
+    if args.check_pending:
+        if not args.resume_missing or args.convert_only:
+            raise ValueError("--check-pending requires --resume-missing and a fetch run")
+        if not db_path.is_file():
+            return 0
+        conn = sqlite3.connect(f"{db_path.as_uri()}?mode=ro", uri=True)
+    else:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        conn = sqlite3.connect(str(db_path))
     if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='meta'").fetchone():
         if conn.execute("SELECT v FROM meta WHERE k='data_source'").fetchone() == ("SSI JSONL",):
             conn.close()
             raise ValueError("Refusing to fetch Vietcap into the separate SSI archive")
-    ensure_schema(conn)
-    _archive_notes(conn, notes_fallback_path)
+    if not args.check_pending:
+        ensure_schema(conn)
     fetched_at = dt.datetime.now(dt.timezone.utc).isoformat()
 
     # --convert-only: skip all fetching, just rebuild wide tables from existing data
     if args.convert_only:
+        _archive_notes(conn, notes_fallback_path)
         convert_normalized_to_wide(conn)
         if not args.keep_normalized_values:
             cleanup_normalized_values(conn)
@@ -1059,6 +1077,37 @@ def main() -> int:
         for s in (args.mapping_symbols or args.mapping_symbol or "FPT").split(",")
         if s.strip()
     ]
+    floors = _norm_floor_set(args.floors)
+
+    if args.test_only:
+        symbols = mapping_symbols
+        symbol_meta = [{"code": s} for s in mapping_symbols]
+    elif args.symbols.strip():
+        symbols = sorted({s.strip().upper() for s in args.symbols.split(",") if s.strip()})
+        symbol_meta: list[dict[str, Any]] = [{"code": s} for s in symbols]
+    else:
+        symbols, symbol_meta = _collect_symbols(opener, args.universe, floors)
+
+    if args.limit and args.limit > 0:
+        symbols = symbols[: args.limit]
+
+    if not symbols:
+        raise ValueError("Empty financial symbol universe")
+    if args.resume_missing:
+        # A newer error must be retried even if an older run succeeded.
+        since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=args.resume_since_hours)).isoformat() if args.resume_since_hours else ""
+        done = _latest_successful_symbols(conn, since)
+        symbols = [s for s in symbols if s not in done]
+
+    if args.check_pending or not symbols:
+        conn.close()
+        REQUEST_DEADLINE = None
+        if not symbols:
+            log.info("No symbols to fetch.")
+            return 3 if args.check_pending else 0
+        return 0
+
+    _archive_notes(conn, notes_fallback_path)
     merged_metrics: dict[str, dict[str, dict[str, Any]]] = {s: {} for s in SECTIONS}
     for sym in mapping_symbols:
         m = _fetch_metrics(opener, sym)
@@ -1094,27 +1143,6 @@ def main() -> int:
             {s: len(f) for s, f in wide_columns.items()},
         )
 
-    floors = _norm_floor_set(args.floors)
-
-    if args.symbols.strip():
-        symbols = sorted({s.strip().upper() for s in args.symbols.split(",") if s.strip()})
-        symbol_meta: list[dict[str, Any]] = [{"code": s} for s in symbols]
-    else:
-        symbols, symbol_meta = _collect_symbols(opener, args.universe, floors)
-
-    if args.test_only:
-        symbols = mapping_symbols
-        symbol_meta = [{"code": s} for s in mapping_symbols]
-
-    if args.limit and args.limit > 0:
-        symbols = symbols[: args.limit]
-
-    if args.resume_missing:
-        # A newer error must be retried even if an older run succeeded.
-        since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=args.resume_since_hours)).isoformat() if args.resume_since_hours else ""
-        done = _latest_successful_symbols(conn, since)
-        symbols = [s for s in symbols if s not in done]
-
     symbols_path.write_text(
         json.dumps(
             {
@@ -1132,12 +1160,6 @@ def main() -> int:
         encoding="utf-8",
     )
     log.info("Symbols snapshot saved: %s (count=%d)", symbols_path, len(symbols))
-
-    if not symbols:
-        log.info("No symbols to fetch.")
-        conn.close()
-        REQUEST_DEADLINE = None
-        return 0 if args.resume_missing else 1
 
     conn.executemany("INSERT OR REPLACE INTO meta(k,v) VALUES (?,?)", [
         ('last_run_started', fetched_at), ('last_run_status', 'running'),

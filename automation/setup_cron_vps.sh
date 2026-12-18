@@ -43,7 +43,7 @@ CRON_INDEX_HISTORY="45 15 * * 1-5 cd /var/www/valuation && bash automation/vci_s
 
 CRON_VALUATION="30 18 * * * cd /var/www/valuation && bash automation/vci_safe_run.sh --name valuation --db data/sqlite/vci_valuation.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetchers/fetch_vci_valuation.py --db data/sqlite/vci_valuation.sqlite\" >> logs/cron_valuation.log 2>&1"
 
-CRON_FINANCIALS="15 18 * * 0 cd /var/www/valuation && bash automation/vci_safe_run.sh --name financials --db data/sqlite/vci_financials.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetchers/fetch_vci_financial_statement.py --db-path data/sqlite/vci_financials.sqlite --workers 1 --batch-size 40 --max-years 0 --max-quarters 0 --resume-missing --resume-since-hours 144\" >> logs/cron_financials.log 2>&1"
+CRON_FINANCIALS="15 18 * * 0 cd /var/www/valuation && bash automation/vci_safe_run.sh --name financials --check-pending --db data/sqlite/vci_financials.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetchers/fetch_vci_financial_statement.py --db-path data/sqlite/vci_financials.sqlite --workers 3 --delay 0.12 --batch-size 40 --max-years 0 --max-quarters 0 --resume-missing --resume-since-hours 144\" >> logs/cron_financials.log 2>&1"
 
 # Continue incomplete weekly financial refreshes on subsequent nights.
 CRON_FINANCIALS_CATCHUP="${CRON_FINANCIALS/15 18 \* \* 0 /15 1 * * 1-6 }"
