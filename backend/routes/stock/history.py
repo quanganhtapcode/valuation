@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import closing
 import os
 import tempfile
 import threading
@@ -16,6 +17,7 @@ from typing import List, Dict
 
 from flask import Blueprint, jsonify, request
 from backend.services.api_payloads import column_history
+from backend.singleflight import singleflight
 
 from backend.utils import validate_stock_symbol
 from backend.db_path import resolve_price_history_db_path
@@ -125,7 +127,7 @@ def _valid_candles(rows: list[dict]) -> list[dict]:
 
 
 def register(stock_bp: Blueprint) -> None:
-    def get_price_history_from_db(symbol: str, start_date: datetime, end_date: datetime) -> List[Dict]:
+    def get_price_history_from_db(symbol: str, start_date: datetime, end_date: datetime, *, newer_than: str = "") -> List[Dict]:
         """
         Fetch price history from SQLite database.
         
@@ -139,20 +141,18 @@ def register(stock_bp: Blueprint) -> None:
         """
         try:
             db_path = resolve_price_history_db_path()
-            conn = sqlite3.connect(db_path)
-            conn.row_factory = sqlite3.Row
-            cursor = conn.cursor()
-            
-            cursor.execute('''
-                SELECT time as date, open, high, low, close, volume
-                FROM stock_price_history
-                WHERE symbol = ? AND time >= ? AND time <= ?
-                ORDER BY time ASC
-            ''', (symbol, start_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d')))
-            
-            rows = cursor.fetchall()
-            conn.close()
-            
+            bounds = (symbol, start_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d'))
+            where = "FROM stock_price_history WHERE symbol = ? AND time BETWEEN ? AND ?"
+            with closing(sqlite3.connect(db_path)) as conn:
+                conn.row_factory = sqlite3.Row
+                if newer_than:
+                    latest = conn.execute(f"SELECT time {where} ORDER BY time DESC LIMIT 1", bounds).fetchone()
+                    if not latest or latest[0] <= newer_than:
+                        return []
+                rows = conn.execute(
+                    f"SELECT time AS date, open, high, low, close, volume {where} ORDER BY time", bounds
+                ).fetchall()
+
             if not rows:
                 return []
             
@@ -205,6 +205,12 @@ def register(stock_bp: Blueprint) -> None:
         if not force and cache_get_ns('vietcapHistoryFailure', cache_key) is not None:
             return saved_rows
 
+        return fetch_adjusted(symbol, count_back, time_frame) or saved_rows
+
+    @singleflight
+    def fetch_adjusted(symbol: str, count_back: int, time_frame: str) -> list[dict]:
+        cache_key = f"{symbol}:{count_back}:{time_frame}"
+        disk_key = f"{symbol}_{count_back}_{time_frame}"
         try:
             now_ts = int(time.time())
             body = json.dumps(
@@ -258,13 +264,13 @@ def register(stock_bp: Blueprint) -> None:
                 _write_chart_cache(disk_key, result)
             else:
                 cache_set_ns('vietcapHistoryFailure', cache_key, True, ttl=_HISTORY_FAILURE_TTL)
-            return result or saved_rows
+            return result
 
         except Exception as e:
             logger.warning('Vietcap chart failed for %s after %s attempts: %s: %s',
                            symbol, _HISTORY_ATTEMPTS, type(e).__name__, e)
             cache_set_ns('vietcapHistoryFailure', cache_key, True, ttl=_HISTORY_FAILURE_TTL)
-            return saved_rows
+            return []
 
     def refresh_chart_in_background(symbol: str, count_back: int) -> None:
         key = f'{symbol}:{count_back}:ONE_DAY'
@@ -363,14 +369,19 @@ def register(stock_bp: Blueprint) -> None:
                 data_source = "vietcap"
 
                 # A saved adjusted series must not hide a newer committed DB session.
-                db_history = get_price_history_from_db(symbol, start_date, end_date)
+                failed = not history_data and snapshot and cache_get_ns(
+                    'vietcapHistoryFailure', f'{symbol}:{count_back}:ONE_DAY'
+                ) is not None
+                db_history = get_price_history_from_db(
+                    symbol, start_date, end_date,
+                    newer_than=history_data[-1]['date'] if history_data else "",
+                ) if history_data or not snapshot or failed else []
                 if history_data and db_history and db_history[-1]['date'] > history_data[-1]['date']:
                     history_data = db_history
                     data_source = 'sqlite'
 
                 # A fast snapshot may use the existing SQLite fallback once a
                 # provider failure is known; it never initiates blocking I/O.
-                failed = cache_get_ns('vietcapHistoryFailure', f'{symbol}:{count_back}:ONE_DAY') is not None
                 # Fallback 1: SQLite DB
                 if not history_data and (not snapshot or failed):
                     logger.info(f"Vietcap unavailable for {symbol}, falling back to DB")

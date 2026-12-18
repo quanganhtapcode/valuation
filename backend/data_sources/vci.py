@@ -5,6 +5,8 @@ NO vnstock quota used - completely free
 """
 
 import requests
+from backend.cache_utils import cache_get, cache_set
+from backend.singleflight import singleflight
 import logging
 import time
 import threading
@@ -37,6 +39,8 @@ class VCIClient:
     _session.headers.update(HEADERS)
     
     # Cache for bulk prices (stores the full data object for each symbol)
+    _last_bulk_attempt = 0.0
+    _price_write_lock = threading.Lock()
     _price_cache = {}
     _last_cache_update = 0
     _prices_source: str = 'EMPTY'
@@ -335,6 +339,7 @@ class VCIClient:
                 return symbols
 
         # Fallback: warm symbols list from REST groups.
+        baseline = cls._price_cache
         groups = ['HOSE', 'HNX', 'UPCOM']
         combined: Dict[str, Dict[str, Any]] = {}
         for group in groups:
@@ -361,22 +366,26 @@ class VCIClient:
             cls._ws_clients -= dead
 
     @classmethod
-    def _apply_price_updates(cls, updates: Dict[str, Dict[str, Any]], source: str, replace: bool = False) -> None:
+    def _apply_price_updates(cls, updates, source, *, baseline=None):
+        with cls._price_write_lock:
+            cls._merge_prices(updates, source, baseline)
+
+    @classmethod
+    def _merge_prices(cls, updates, source, baseline):
         if not updates:
             return
-
         old_cache = cls._price_cache
-        if replace:
-            new_cache = dict(updates)
-            merged_updates = updates
-        else:
-            new_cache = dict(old_cache)
-            merged_updates: Dict[str, Dict[str, Any]] = {}
-            for sym, item in updates.items():
-                merged = dict(old_cache.get(sym) or {})
-                merged.update(item or {})
-                merged_updates[sym] = merged
-            new_cache.update(merged_updates)
+        new_cache = dict(old_cache)
+        merged_updates = {}
+        for sym, item in updates.items():
+            old = old_cache.get(sym)
+            if baseline is not None and baseline.get(sym) is not old:
+                # A socket tick arrived during REST I/O. Fill missing fields only.
+                merged = {**item, **(old or {})}
+            else:
+                merged = {**(old or {}), **item}
+            merged_updates[sym] = merged
+        new_cache.update(merged_updates)
 
         changed: Dict[str, Dict[str, Any]] = {}
         for sym, item in merged_updates.items():
@@ -529,12 +538,13 @@ class VCIClient:
     def _background_refresh_loop(cls):
         """Fallback loop: use REST when socket data is stale or unavailable."""
         print(">>> [VCI] Starting background price refresh thread...", flush=True)
-        # Blocking warm-up so cache is ready before first HTTP request arrives.
+        # Share this warm-up with price requests that need a fallback.
         try:
             cls.update_bulk_cache()
         except Exception as e:
             logger.error(f"[VCI] Initial warm-up failed: {e}")
 
+        time.sleep(3)  # Avoid a second REST poll immediately after warm-up.
         while True:
             if not cls._is_trading_hours():
                 time.sleep(60)
@@ -574,7 +584,7 @@ class VCIClient:
                         if not items:
                             return
                         updates = {str(it.get('s')).upper(): it for it in items if it.get('s')}
-                        cls._apply_price_updates(updates, source='SOCKET_IO', replace=False)
+                        cls._apply_price_updates(updates, source='SOCKET_IO')
                     except Exception:
                         return
 
@@ -583,7 +593,7 @@ class VCIClient:
                         if isinstance(payload, (bytes, bytearray)):
                             decoded = cls._decode_ws_match_price_binary(bytes(payload))
                             if decoded and decoded.get("s"):
-                                cls._apply_price_updates({str(decoded["s"]).upper(): decoded}, source='SOCKET_IO', replace=False)
+                                cls._apply_price_updates({str(decoded["s"]).upper(): decoded}, source='SOCKET_IO')
                             return
                         _consume(payload)
                     except Exception:
@@ -594,7 +604,7 @@ class VCIClient:
                         if isinstance(payload, (bytes, bytearray)):
                             decoded = cls._decode_ws_bid_ask_binary(bytes(payload))
                             if decoded and decoded.get("s"):
-                                cls._apply_price_updates({str(decoded["s"]).upper(): decoded}, source='SOCKET_IO', replace=False)
+                                cls._apply_price_updates({str(decoded["s"]).upper(): decoded}, source='SOCKET_IO')
                             return
                         _consume(payload)
                     except Exception:
@@ -885,8 +895,10 @@ class VCIClient:
         symbol = symbol.upper()
         cls.ensure_background_refresh()
         
-        # 1. Try RAM Cache
         item = cls._price_cache.get(symbol)
+        if not item:
+            direct = cls._direct_quote(symbol)
+            item = cls._price_cache.get(symbol) or direct
         if item:
             return {
                 'symbol': item.get('s') or symbol,
@@ -905,26 +917,35 @@ class VCIClient:
                 'source': item.get('source', 'VCI_RAM')
             }
 
-        # 2. Direct Fallback if not in cache (fresh boot or rare ticker)
+        return None
+
+    @classmethod
+    @singleflight
+    def _direct_quote(cls, symbol: str) -> dict:
+        cached = cls._price_cache.get(symbol)
+        if cached:
+            return cached
+        key = f'vci-direct:{symbol}'
+        cached = cache_get(key)
+        if cached is not None:
+            return cached
+        item = {}
         try:
-            url = f"{cls.BASE_URL}/ticker/price/{symbol}"
-            response = cls._session.get(url, timeout=3)
+            response = cls._session.get(f"{cls.BASE_URL}/ticker/price/{symbol}", timeout=3)
             if response.status_code == 200:
                 data = response.json()
-                if data and len(data) > 0:
-                    it = data[0]
-                    return {
-                        'symbol': it.get('s'),
-                        'price': float(it.get('c') or it.get('ref') or 0),
-                        'ref_price': float(it.get('ref') or 0),
-                        'ceiling': float(it.get('cei') or 0),
-                        'floor': float(it.get('flo') or 0),
-                        'open': float(it.get('op') or 0),
-                        'source': 'VCI_DIRECT'
-                    }
-        except Exception:
-            pass
-        return None
+                quote = cls._normalize_price_item(data[0]) if data else None
+                if quote and quote['s'] == symbol:
+                    item = {**quote, 'source': 'VCI_DIRECT'}
+        except (requests.RequestException, ValueError, KeyError, TypeError):
+            logger.debug("Direct quote failed for %s", symbol, exc_info=True)
+        # Never retain a direct fallback indefinitely in the streaming cache.
+        cache_set(key, item, ttl=2 if item else 3)
+        return item
+
+    @classmethod
+    def cached_quote(cls, symbol: str) -> dict:
+        return cls._price_cache.get(symbol) or cache_get(f'vci-direct:{symbol}') or {}
 
     @classmethod
     def _fetch_group_prices(cls, group: str) -> Dict[str, Dict]:
@@ -951,9 +972,11 @@ class VCIClient:
         return cls.get_cached_indices()
 
     @classmethod
+    @singleflight
     def update_bulk_cache(cls):
         """Poll REST fallback for all exchanges and merge into RAM cache."""
         from concurrent.futures import ThreadPoolExecutor
+        baseline = cls._price_cache
         groups = ['HOSE', 'HNX', 'UPCOM']
         new_cache = {}
 
@@ -962,9 +985,10 @@ class VCIClient:
             for res in results:
                 new_cache.update(res)
 
+        cls._last_bulk_attempt = time.monotonic()
         if not new_cache:
             return
-        cls._apply_price_updates(new_cache, source='REST', replace=True)
+        cls._apply_price_updates(new_cache, source='REST', baseline=baseline)
 
     @classmethod
     def register_ws_client(cls) -> 'queue.Queue':

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from datetime import datetime
 
 import pandas as pd
@@ -21,8 +22,7 @@ def _to_float(value, default=0.0):
         return default
 
 
-def _build_orderbook(symbol: str):
-    item = VCIClient._price_cache.get(symbol.upper(), {})
+def _build_orderbook(item: dict):
     return {
         "bid": [
             {"price": _to_float(item.get("bp1")), "volume": _to_float(item.get("bv1"))},
@@ -54,11 +54,12 @@ def register(stock_bp: Blueprint) -> None:
             shares = cached_data.get("shares_outstanding")
 
             price_data = provider.get_current_price_with_change(symbol) or {}
-            cache_item = VCIClient._price_cache.get(symbol, {})
-            if not cache_item:
-                # Cold-start fallback: populate RAM cache synchronously so orderbook is available immediately.
+            cache_item = VCIClient.cached_quote(symbol)
+            if (not price_data and not cache_item
+                    and time.monotonic() - VCIClient._last_bulk_attempt >= 30):
+                # Join an ongoing warm-up or recover from a failed ticker endpoint.
                 VCIClient.update_bulk_cache()
-                cache_item = VCIClient._price_cache.get(symbol, {})
+                cache_item = VCIClient.cached_quote(symbol)
 
             current_price = _to_float(price_data.get("current_price") or cache_item.get("c") or cache_item.get("ref"))
             ref_price = _to_float(price_data.get("ref_price") or cache_item.get("ref"))
@@ -97,7 +98,7 @@ def register(stock_bp: Blueprint) -> None:
                         "ref_price": ref_price,
                         "market_cap": market_cap,
                         "shares_outstanding": shares,
-                        "orderbook": _build_orderbook(symbol),
+                        "orderbook": _build_orderbook(cache_item),
                     }
                 )
 
