@@ -19,6 +19,7 @@ type Dataset = {
     require_symbols: boolean;
     source: string;
     columns: string[];
+    standard_columns?: string[];
 };
 
 export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
@@ -29,12 +30,15 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
     const [to, setTo] = useState('');
     const [symbols, setSymbols] = useState('');
     const [format, setFormat] = useState('csv');
+    const [standard, setStandard] = useState(true);
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState('');
     const [failed, setFailed] = useState(false);
     const [retry, setRetry] = useState(0);
     const requestRef = useRef<AbortController | null>(null);
     const dataset = catalog.find(item => item.id === datasetId);
+    const useStandard = standard && Boolean(dataset?.standard_columns);
+    const columns = useStandard ? dataset?.standard_columns : dataset?.columns;
     const inputClass = 'mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950';
 
     useEffect(() => {
@@ -61,6 +65,7 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
         setBusy(true);
         setMessage('');
         const params = new URLSearchParams({ dataset: dataset.id, format });
+        if (useStandard) params.set('layout', 'standard');
         if (dataset.dated) {
             if (from) params.set('from', from);
             if (to) params.set('to', to);
@@ -86,7 +91,7 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
             const url = URL.createObjectURL(blob);
             const anchor = document.createElement('a');
             anchor.href = url;
-            anchor.download = `${dataset.id}-${new Date().toISOString().slice(0, 10)}.${format}`;
+            anchor.download = `${dataset.id}${useStandard ? '-standard' : ''}-${new Date().toISOString().slice(0, 10)}.${format}`;
             document.body.appendChild(anchor);
             anchor.click();
             anchor.remove();
@@ -112,6 +117,13 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
                     </select></label>
                     <label className="text-sm font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.format}<select className={inputClass} value={format} onChange={event => setFormat(event.target.value)}><option value="csv">CSV (UTF-8)</option><option value="xlsx">Excel (.xlsx)</option></select></label>
                 </div>
+                {dataset?.standard_columns && <label className="block text-sm font-medium">
+                    {vi ? 'Cấu trúc dữ liệu' : 'Data layout'}
+                    <select className={inputClass} value={standard ? 'standard' : 'raw'} onChange={event => { setStandard(event.target.value === 'standard'); setMessage(''); }}>
+                        <option value="standard">{vi ? 'Chuẩn hóa' : 'Standardized'}</option>
+                        <option value="raw">{vi ? 'Dữ liệu gốc' : 'Original data'}</option>
+                    </select>
+                </label>}
                 {dataset?.dated && <div className="grid gap-4 sm:grid-cols-2">
                     <label className="text-sm font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.from}<input type="date" className={inputClass} value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} /></label>
                     <label className="text-sm font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.to}<input type="date" className={inputClass} value={to} min={from || undefined} onChange={event => setTo(event.target.value)} /></label>
@@ -121,8 +133,14 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
                 </label>}
                 {dataset && <div className="rounded-lg bg-slate-50 p-4 text-sm dark:bg-slate-950">
                     <p><b>{localizedCopy[lang].components_Downloads_MarketDownloads.source}</b>{dataset.source}</p>
-                    <p className="mt-1 text-slate-500">{dataset.note[lang]} {dataset.dated ? (localizedCopy[lang].components_Downloads_MarketDownloads.leaveDatesBlankForAllAvailable) : (localizedCopy[lang].components_Downloads_MarketDownloads.latestSnapshotNotAHistoricalSeries)}</p>
-                    <details className="mt-3"><summary className="cursor-pointer font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.exportedColumns}</summary><p className="mt-2 break-words font-mono text-xs text-slate-500">{dataset.columns.join(', ')}</p></details>
+                    <p className="mt-1 text-slate-500">{useStandard
+                        ? (vi ? 'Cột _pct dùng đơn vị % (1 là 1%). Cột _vnd tính bằng đồng. Ô trống là dữ liệu thiếu. HSX được ghi là HOSE.' : 'Columns ending in _pct use percentage points (1 means 1%). Values in _vnd are in dong. Blank cells indicate missing data. HSX is shown as HOSE.')
+                        : dataset.note[lang]} {dataset.dated ? (localizedCopy[lang].components_Downloads_MarketDownloads.leaveDatesBlankForAllAvailable) : (localizedCopy[lang].components_Downloads_MarketDownloads.latestSnapshotNotAHistoricalSeries)}</p>
+                    {useStandard && dataset.id === 'stock-prices' && <p className="mt-1">
+                        {vi ? 'Giá chưa điều chỉnh. Lọc quality_status = ok để lấy các phiên hợp lệ.' : 'Unadjusted prices. Filter quality_status = ok for valid sessions.'}
+                    </p>}
+                    {useStandard && dataset.id === 'macro-prices' && <p>{dataset.note[lang]}</p>}
+                    <details className="mt-3"><summary className="cursor-pointer font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.exportedColumns}</summary><p className="mt-2 break-words font-mono text-xs text-slate-500">{columns?.join(', ')}</p></details>
                 </div>}
                 <div className="flex flex-wrap items-center gap-4">
                     <button type="submit" disabled={!dataset?.available} className="rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? (localizedCopy[lang].components_Downloads_MarketDownloads.preparing) : (localizedCopy[lang].components_Downloads_MarketDownloads.downloadMarketData)}</button>

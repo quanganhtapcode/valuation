@@ -5,7 +5,7 @@ import logging
 from flask import Blueprint, jsonify, request
 
 from backend.services.news_service import NewsService
-from backend.services.vci_news_sqlite import compact_news_item, default_news_db_path, get_meta_value, is_fresh, query_market_news
+from backend.services.vci_news_sqlite import compact_news_item, default_news_db_path, get_meta_value, is_fresh, news_freshness_minutes, query_market_news
 
 from .deps import cache_func, cache_ttl
 
@@ -33,7 +33,7 @@ def register(market_bp: Blueprint) -> None:
                 resp.headers["X-Cache"] = "SQLITE"
                 resp.headers["X-News-Stale"] = "0" if is_fresh(
                     news_db,
-                    max_age_seconds=cache_ttl().get("news", 300) if cache_ttl() else 300,
+                    max_age_seconds=news_freshness_minutes() * 60,
                 ) else "1"
                 return resp
         except Exception as e:

@@ -25,7 +25,9 @@ CRON_SCREENER="*/30 9-15 * * 1-5 cd /var/www/valuation && bash automation/vci_sa
 
 CRON_FOREIGN="*/30 9-15 * * 1-5 cd /var/www/valuation && bash automation/vci_safe_run.sh --name foreign --db data/sqlite/vci_foreign.sqlite --retries 2 --retry-sleep 12 --drop-total-pct 0.40 --keep-ratio 0.60 $RCLONE --command \".venv/bin/python scripts/fetchers/fetch_vci_foreign.py --db data/sqlite/vci_foreign.sqlite\" >> logs/cron_foreign.log 2>&1"
 
-CRON_NEWS="10 7,10,13,16,19,22 * * * cd /var/www/valuation && bash automation/vci_safe_run.sh --name market_news --db data/sqlite/vci_market_news.sqlite --retries 1 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetchers/fetch_vci_market_news.py --db data/sqlite/vci_market_news.sqlite --pages 5 --page-size 50 --days-back 30 --prune-days 90 --workers 1 --retries 3 --backoff 1.3 --insecure\" >> logs/cron_vci_market_news.log 2>&1"
+CRON_NEWS="5 * * * * cd /var/www/valuation && bash automation/vci_safe_run.sh --name market_news --db data/sqlite/vci_market_news.sqlite --retries 1 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetchers/fetch_vci_market_news.py --db data/sqlite/vci_market_news.sqlite --pages 5 --page-size 50 --days-back 30 --prune-days 90 --workers 1 --retries 3 --backoff 1.3\" >> logs/cron_vci_market_news.log 2>&1"
+CRON_NEWS_INTRADAY="15,25,35,45,55 9-15 * * * cd ${CRON_NEWS#* cd }"
+CRON_STANDARD="12,42 * * * * cd /var/www/valuation && mkdir -p data/standard && flock -n data/standard/refresh.lock .venv/bin/python -m scripts.sync_standard_data >> logs/cron_standard.log 2>&1"
 
 # ── End-of-day jobs ───────────────────────────────────────────────────────────────
 
@@ -48,7 +50,7 @@ CRON_FINANCIALS="15 18 * * 0 cd /var/www/valuation && bash automation/vci_safe_r
 # Continue incomplete weekly financial refreshes on subsequent nights.
 CRON_FINANCIALS_CATCHUP="${CRON_FINANCIALS/15 18 \* \* 0 /15 1 * * 1-6 }"
 
-CRON_NEWS_EVENTS="0 20,23 * * * cd /var/www/valuation && bash automation/vci_safe_run.sh --name news_events --db data/sqlite/vci_news_events.sqlite --retries 2 --retry-sleep 30 --drop-total-pct 0.10 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python -m backend.updater.batch_news --incremental --workers 2 --retries 1 --max-runtime 1800\" >> logs/cron_news_events.log 2>&1"
+CRON_NEWS_EVENTS="37 * * * * cd /var/www/valuation && bash automation/vci_safe_run.sh --name news_events --db data/sqlite/vci_news_events.sqlite --retries 0 --drop-total-pct 0.10 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python -m backend.updater.batch_news --incremental --workers 1 --interval 4 --batch-size 360 --refresh-hours 23 --retries 1 --max-consecutive-errors 4 --max-runtime 2400\" >> logs/cron_news_events.log 2>&1"
 
 CRON_FIREANT_MACRO="0 7 * * * cd /var/www/valuation && bash automation/vci_safe_run.sh --name fireant_macro --db data/sqlite/fireant_macro.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetchers/fetch_fireant_macro.py --db data/sqlite/fireant_macro.sqlite --workers 1\" >> logs/cron_fireant_macro.log 2>&1"
 
@@ -75,12 +77,12 @@ CRON_TELEGRAM="*/30 * * * * /var/www/valuation/scripts/telegram_uptime_report.sh
 render_crontab() {
   # Preserve unrelated jobs, remove all previous forms of managed fetchers.
   { crontab -l 2>/dev/null || true; } \
-    | grep -v -E "fetch_vci_screener\.py|fetch_vci_stats_financial\.py|fetch_vci_shareholders\.py|fetch_vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|fetch_vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|fetch_vci_valuation\.py|fetch_vci_foreign\.py|fetch_vci_company\.py|fetch_vci_financial_statement\.py|fetch_vci\.py|fetch_vci_index_history\.py|fetch_fireant_macro\.py|fetch_fireant_beta\.py|fetch_macro_history\.py|fetch_vietnam_macro\.py|automation/vci_safe_run\.sh" \
+    | grep -v -E "scripts[.]sync_standard_data|fetch_vci_screener\.py|fetch_vci_stats_financial\.py|fetch_vci_shareholders\.py|fetch_vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|fetch_vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|fetch_vci_valuation\.py|fetch_vci_foreign\.py|fetch_vci_company\.py|fetch_vci_financial_statement\.py|fetch_vci\.py|fetch_vci_index_history\.py|fetch_fireant_macro\.py|fetch_fireant_beta\.py|fetch_macro_history\.py|fetch_vietnam_macro\.py|automation/vci_safe_run\.sh" \
     | tr -d '\r' || true
 
   local line minute hour day month weekday command
   for line in \
-    "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_STATS_FINANCIAL" \
+    "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_NEWS_INTRADAY" "$CRON_STANDARD" "$CRON_STATS_FINANCIAL" \
     "$CRON_PRICE_HISTORY" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
     "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" \

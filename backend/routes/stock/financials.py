@@ -9,6 +9,7 @@ import sqlite3
 from pathlib import Path
 from flask import Blueprint, jsonify, request
 from backend.db_path import resolve_vci_financial_statement_db_path, resolve_vci_stats_financial_db_path
+from backend.market_standard import report_filter
 from backend.utils import validate_stock_symbol
 from .cache import _cache_get, _cache_set
 
@@ -172,11 +173,7 @@ def register(stock_bp: Blueprint) -> None:
                 try:
                     conn = sqlite3.connect(sf_path, timeout=5)
                     conn.row_factory = sqlite3.Row
-                    # quarter_report=5 means annual in VCI convention
-                    if period == "year":
-                        qfilter = "quarter_report = 5"
-                    else:
-                        qfilter = "quarter_report IN (1,2,3,4)"
+                    qfilter = report_filter(period)
                     rows = conn.execute(
                         f"""
                         SELECT year_report, quarter_report, period_date,

@@ -13,6 +13,7 @@ load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 import pandas as pd
 from datetime import datetime
 from backend.db_path import resolve_vci_screening_db_path
+from backend.market_standard import chart_percent
 from backend.vci_data_access import VCIDataAccess
 from backend.services.source_priority import apply_peer_source_priority, get_screening_metrics_map, get_stats_financial_metrics_map, get_ratio_daily_metrics_map
 
@@ -153,7 +154,7 @@ class StockDataProvider:
                     'sector': overview.get('sector'),
                     'industry': overview.get('industry') or overview.get('sector'),
                     'exchange': overview.get('exchange'),
-                    'floor': overview.get('floor'),
+                    'floor': overview.get('floor_price'),
                     'logo_url': overview.get('logo_url'),
                     'isbank': overview.get('isbank', False),
                 })
@@ -194,67 +195,17 @@ class StockDataProvider:
                     data['bvps'] = round(price / pb, 0)
 
             # 4. Chart series from ratio history (for frontend charts)
-            ratio_history = self.vci.get_ratio_history(symbol) if include_history else []
-            if ratio_history:
-                # Filter by period type and take last 12
-                if period == 'year':
-                    # For yearly, aggregate by year
-                    yearly = {}
-                    for r in ratio_history:
-                        y = r.get('year')
-                        if y:
-                            yearly.setdefault(y, []).append(r)
-                    years = sorted(yearly.keys())[-12:]
-                    data['years'] = [str(y) for y in years]
-                    data['roe_data'] = []
-                    data['roa_data'] = []
-                    data['pe_ratio_data'] = []
-                    data['pb_ratio_data'] = []
-                    data['nim_data'] = []
-                    data['casa_data'] = []
-                    data['npl_data'] = []
-                    for y in years:
-                        items = yearly[y]
-                        # Average quarterly values for yearly
-                        data['roe_data'].append(round(sum(i.get('roe') or 0 for i in items) / len(items) * 100, 2) if items else 0)
-                        data['roa_data'].append(round(sum(i.get('roa') or 0 for i in items) / len(items) * 100, 2) if items else 0)
-                        data['pe_ratio_data'].append(round(sum(i.get('pe') or 0 for i in items) / len(items), 2) if items else 0)
-                        data['pb_ratio_data'].append(round(sum(i.get('pb') or 0 for i in items) / len(items), 2) if items else 0)
-                        data['nim_data'].append(round(sum(i.get('nim') or 0 for i in items) / len(items) * 100, 2) if items else 0)
-                        data['casa_data'].append(round(sum(i.get('casa_ratio') or 0 for i in items) / len(items) * 100, 2) if items else 0)
-                        data['npl_data'].append(round(sum(i.get('npl') or 0 for i in items) / len(items) * 100, 2) if items else 0)
-                else:
-                    # Quarterly - take last 12 quarters
-                    quarters = ratio_history[-12:]
-                    data['years'] = []
-                    data['roe_data'] = []
-                    data['roa_data'] = []
-                    data['pe_ratio_data'] = []
-                    data['pb_ratio_data'] = []
-                    data['nim_data'] = []
-                    data['casa_data'] = []
-                    data['npl_data'] = []
-                    for q in quarters:
-                        y = q.get('year') or ''
-                        qr = q.get('quarter')
-                        label = f"{y} Q{qr}" if qr else str(y)
-                        data['years'].append(label)
-                        roe = q.get('roe')
-                        data['roe_data'].append(round(roe * 100, 2) if roe and abs(roe) < 1 else roe or 0)
-                        roa = q.get('roa')
-                        data['roa_data'].append(round(roa * 100, 2) if roa and abs(roa) < 1 else roa or 0)
-                        data['pe_ratio_data'].append(q.get('pe') or 0)
-                        data['pb_ratio_data'].append(q.get('pb') or 0)
-                        nim = q.get('nim')
-                        data['nim_data'].append(round(nim * 100, 2) if nim and abs(nim) < 1 else nim or 0)
-                        casa = q.get('casa_ratio')
-                        data['casa_data'].append(round(casa * 100, 2) if casa and abs(casa) < 1 else casa or 0)
-                        npl = q.get('npl')
-                        data['npl_data'].append(round(npl * 100, 2) if npl and abs(npl) < 1 else npl or 0)
-
-                # Revenue/profit data placeholder (from financial statements)
-                data.setdefault('revenue_data', [])
-                data.setdefault('profit_data', [])
+            if include_history:
+                rows = self.vci.get_ratio_history(symbol, period)[-12:]
+                data["history"] = [
+                    {
+                        "period": str(r["year"]) if period == "year" else f"{r['year']} Q{r['quarter']}",
+                        "pe": r["pe"], "pb": r["pb"], "ps": r["ps"],
+                        "roe": chart_percent(r["roe"]), "roa": chart_percent(r["roa"]),
+                        "nim": chart_percent(r["nim"]), "debtToEquity": r["debt_to_equity"],
+                    }
+                    for r in rows
+                ]
 
             # 5. Company description from JSON export (exported from stocks_optimized.db)
             try:

@@ -17,7 +17,7 @@ import time
 import random
 import threading
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from contextlib import ExitStack, closing
 
 from backend.sqlite_utils import read_connection
@@ -211,16 +211,63 @@ def _row_from_item(item: dict, symbol: str, tab: str, now: str) -> tuple:
 
 # ── Worker ────────────────────────────────────────────────────────────────────
 
-def _work(symbol: str, tab: str, retries: int = 2) -> tuple[str, str, int, str | None, list[dict]]:
+class RequestPacer:
+    """One start interval for the whole pool, including retries."""
+
+    def __init__(self, interval: float, deadline: float):
+        self.minimum = self.interval = interval
+        self.deadline = deadline
+        self.next_start = 0.0
+        self.lock = threading.Lock()
+
+    def wait(self):
+        while True:
+            with self.lock:
+                now = time.monotonic()
+                if max(now, self.next_start) >= self.deadline:
+                    return False
+                delay = self.next_start - now
+                if delay <= 0:
+                    self.next_start = now + self.interval
+                    return True
+            time.sleep(delay)
+
+    def slow_down(self, retry_after: str = ""):
+        with self.lock:
+            self.interval = min(60, max(2, self.interval * 2))
+            pause = int(retry_after) if retry_after.isdigit() else 0
+            self.next_start = max(self.next_start, time.monotonic() + max(pause, self.interval))
+
+    def success(self):
+        with self.lock:
+            self.interval = max(self.minimum, self.interval * 0.95)
+
+
+def pending_batch(symbols, recent, cursor, limit):
+    # Rotate the full queue first. A successful cursor is absent from the pending subset.
+    queue = [(sym, tab) for sym in symbols for tab in TABS]
+    if cursor in queue:
+        offset = queue.index(cursor) + 1
+        queue = queue[offset:] + queue[:offset]
+    pending = [task for task in queue if task not in recent]
+    return pending[:limit or None], max(0, len(pending) - limit) if limit else 0
+
+
+def _work(symbol: str, tab: str, retries: int, pacer: RequestPacer) -> tuple[str, str, int, str | None, list[dict]]:
     """Retry transient failures without holding a database transaction."""
     for attempt in range(retries + 1):
+        if not pacer.wait():
+            return (symbol, tab, 0, "time_budget", [])
         try:
             items = _fetch_tab(symbol, tab)
+            pacer.success()
             return (symbol, tab, len(items), None, items)
         except Exception as exc:
             if isinstance(exc, requests.HTTPError) and exc.response is not None:
                 if exc.response.status_code not in (429, 500, 502, 503, 504):
                     return (symbol, tab, 0, str(exc), [])
+            response = getattr(exc, "response", None)
+            pacer.slow_down(response.headers.get("Retry-After", "") if response is not None else "")
             if attempt == retries:
                 return (symbol, tab, 0, str(exc), [])
             time.sleep(2 ** attempt + random.uniform(0, 0.4))
@@ -254,10 +301,14 @@ def _store_result(conn: sqlite3.Connection, symbol: str, tab: str, items: list[d
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def run(incremental: bool = False, *, symbols: list[str] | None = None, workers: int = MAX_WORKERS, retries: int = 2,
-        max_runtime: float = 1800, max_consecutive_errors: int = 20) -> int:
+        max_runtime: float = 1800, max_consecutive_errors: int = 20,
+        interval: float = 1.0, batch_size: int = 0, refresh_hours: int = 0) -> int:
+    if not 0 <= interval <= 60 or batch_size < 0 or refresh_hours < 0 or (refresh_hours and not incremental):
+        raise ValueError("Invalid pacing, batch size or incremental refresh interval")
     if max_runtime <= 0 or max_consecutive_errors < 1 or not 1 <= workers <= 20 or not 0 <= retries <= 5:
         raise ValueError("Runtime and consecutive-error limits must be positive")
     deadline = time.monotonic() + max_runtime
+    pacer = RequestPacer(interval, deadline)
     db_path = _db_path()
     logger.info("DB: %s", db_path)
 
@@ -269,7 +320,7 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
 
     with read_connection(screen_db) as sc:
         universe = [r[0] for r in sc.execute("SELECT DISTINCT ticker FROM screening_data WHERE ticker IS NOT NULL AND ticker != ''").fetchall()]
-    scope = 'subset' if symbols is not None else 'full'
+    scope = 'subset' if symbols is not None else ('batch' if batch_size else 'full')
     symbols = sorted(set(symbols if symbols is not None else universe))
     if not symbols:
         logger.error("No symbols to fetch")
@@ -286,31 +337,24 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
 
         already_fetched: set[tuple[str, str]] = set()
         if incremental:
-            today_str = datetime.now(timezone.utc).date().isoformat()
+            now = datetime.now(timezone.utc)
+            cutoff = (now - timedelta(hours=refresh_hours)).isoformat() if refresh_hours else now.date().isoformat()
             rows = conn.execute(
-                "SELECT symbol, tab FROM fetch_meta WHERE last_fetched >= ?", (today_str,)
+                "SELECT symbol, tab FROM fetch_meta WHERE last_fetched >= ?", (cutoff,)
             ).fetchall()
             already_fetched = {(r[0], r[1]) for r in rows}
             logger.info("Skipping %d already-fetched (symbol, tab) pairs", len(already_fetched))
 
-        # Build work queue
-        tasks = [
-            (sym, tab)
-            for sym in symbols
-            for tab in TABS
-            if (sym, tab) not in already_fetched
-        ]
-        # Continue after the previous attempt even when its upstream requests
-        # failed; otherwise a few broken tickers can starve the entire universe.
-        cursor = conn.execute("SELECT v FROM meta WHERE k='resume_cursor'").fetchone()
-        if incremental and cursor:
-            try:
-                previous = tuple(json.loads(cursor[0]))
-                if previous in tasks:
-                    offset = tasks.index(previous) + 1
-                    tasks = tasks[offset:] + tasks[:offset]
-            except (TypeError, ValueError):
-                pass
+        previous = None
+        if incremental and symbols and scope != 'subset':
+            cursor = conn.execute("SELECT v FROM meta WHERE k='resume_cursor'").fetchone()
+            if cursor:
+                try:
+                    previous = tuple(json.loads(cursor[0]))
+                except (TypeError, ValueError):
+                    pass
+        tasks, deferred = pending_batch(symbols, already_fetched, previous, batch_size)
+        logger.info("Deferred to following batches: %d", deferred)
         last_attempted = None
         logger.info("Tasks to run: %d", len(tasks))
 
@@ -335,7 +379,7 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
                         task = next(task_iter, None)
                         if task is None:
                             break
-                        futures.add(pool.submit(_work, *task, retries))
+                        futures.add(pool.submit(_work, *task, retries, pacer))
 
                 fill_workers()
                 while futures:
@@ -350,6 +394,9 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
                     future = next(iter(completed))
                     futures.remove(future)
                     symbol, tab, count, err, items = future.result()
+                    if err == "time_budget":
+                        stop_reason = "time_budget"
+                        break
                     last_attempted = (symbol, tab)
                     errors_before = errors
                     done += 1
@@ -372,6 +419,10 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
                         for pending in futures:
                             pending.cancel()
                         break
+                    if done % 25 == 0 and scope != 'subset':
+                        with conn:
+                            conn.execute("INSERT OR REPLACE INTO meta VALUES ('resume_cursor', ?)",
+                                         (json.dumps(last_attempted),))
                     if done % 100 == 0:
                         logger.info("Progress: %d/%d (errors: %d)", done, len(tasks), errors)
                     # Drain completed work before scheduling replacements so that
@@ -379,7 +430,7 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
                     if not any(f.done() for f in futures):
                         fill_workers()
 
-        if last_attempted is not None:
+        if last_attempted is not None and scope != 'subset':
             conn.execute("INSERT OR REPLACE INTO meta VALUES ('resume_cursor', ?)",
                          (json.dumps(last_attempted),))
         conn.executemany("INSERT OR REPLACE INTO meta VALUES (?,?)", [
@@ -387,7 +438,7 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
             ('last_run_status', 'partial' if errors or stop_reason else 'ok'),
             ('last_run_reason', stop_reason),
             ('last_run_unprocessed', str(len(tasks) - done)),
-            ('last_run_total', str(len(tasks))),
+            ('last_run_total', str(len(tasks))), ('last_run_deferred', str(deferred)),
             ('last_run_success', str(done - errors)),
             ('last_run_failed', str(errors))])
         conn.commit()
@@ -411,6 +462,9 @@ def main() -> int:
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--max-runtime", type=float, default=1800, help="Stop after this many seconds of ingestion (default: 1800)")
     ap.add_argument("--max-consecutive-errors", type=int, default=20, help="Stop after this many consecutive failed tasks")
+    ap.add_argument("--interval", type=float, default=1.0, help="Minimum seconds between request starts")
+    ap.add_argument("--batch-size", type=int, default=0, help="Maximum pairs per run (0 for all)")
+    ap.add_argument("--refresh-hours", type=int, default=0, help="Rolling incremental window (0 for UTC day)")
     args = ap.parse_args()
     if args.max_runtime <= 0 or args.max_consecutive_errors < 1:
         ap.error("runtime and consecutive-error limits must be positive")
@@ -418,7 +472,8 @@ def main() -> int:
         ap.error("workers must be 1..20 and retries must be 0..5")
     symbols = [s.strip().upper() for s in args.symbols.split(',') if s.strip()] if args.symbols is not None else None
     return run(incremental=args.incremental, symbols=symbols, workers=args.workers, retries=args.retries,
-               max_runtime=args.max_runtime, max_consecutive_errors=args.max_consecutive_errors)
+               max_runtime=args.max_runtime, max_consecutive_errors=args.max_consecutive_errors,
+               interval=args.interval, batch_size=args.batch_size, refresh_hours=args.refresh_hours)
 
 
 if __name__ == "__main__":

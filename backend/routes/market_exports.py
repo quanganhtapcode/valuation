@@ -16,6 +16,7 @@ from flask import Blueprint, jsonify, request, send_file
 from openpyxl import Workbook
 
 from backend import db_path
+from backend.market_standard import projection, select_columns
 from backend.sqlite_utils import read_connection
 from backend.routes.downloads import rate_limit_download
 
@@ -178,6 +179,7 @@ def _available(dataset: Dataset) -> bool:
 def catalog():
     return jsonify({'max_rows': MAX_ROWS, 'datasets': [
         {'id': key, 'name': {'vi': ds.vi, 'en': ds.en}, 'available': _available(ds),
+         'standard_columns': list(projection(ds.table, ds.fields)),
          'columns': ds.fields, 'dated': bool(ds.date_column),
          'symbols': bool(ds.symbol_column), 'require_symbols': ds.require_symbols,
          'source': ds.source, 'note': {'vi': ds.note_vi, 'en': ds.note_en}}
@@ -219,7 +221,13 @@ def export_query(dataset: Dataset, args) -> tuple[str, list]:
         where.append(f'{dataset.symbol_column} COLLATE NOCASE IN ({",".join("?" for _ in symbols)})')
         params.extend(symbols)
     order = ','.join(c for c in (dataset.symbol_column, dataset.date_column) if c)
-    sql = f'SELECT {dataset.columns} FROM {dataset.table}'
+    layout = args.get('layout', 'raw')
+    if layout not in ('raw', 'standard'):
+        raise ValueError('Unknown export layout')
+    columns = dataset.columns
+    if layout == 'standard':
+        columns = select_columns(projection(dataset.table, dataset.fields))
+    sql = f'SELECT {columns} FROM {dataset.table}'
     if where:
         sql += ' WHERE ' + ' AND '.join(where)
     if order:
@@ -258,31 +266,42 @@ def export_market():
         return jsonify({'error': 'No data matches these filters.'}), 404
     if len(rows) > MAX_ROWS:
         return jsonify({'error': f'The selection exceeds {MAX_ROWS:,} rows. Narrow the date range or symbols; no data was truncated.'}), 413
+    standard = request.args.get('layout') == 'standard'
+    fields = list(projection(dataset.table, dataset.fields)) if standard else dataset.fields
+    note = dataset.note_en
+    if standard:
+        note = ("Percentages use percentage points (1 = 1%). Blank cells mean missing data. "
+                "VND values use dong. Symbols are uppercase. HSX is HOSE.")
+        if dataset_id == 'stock-prices':
+            note += " Unadjusted OHLC. Filter quality_status = ok for validated rows."
+        elif dataset_id == 'macro-prices':
+            note += " Units vary by instrument."
     output = io.BytesIO()
     if fmt == 'csv':
         text = io.StringIO(newline='')
         writer = csv.writer(text)
-        writer.writerow(dataset.fields)
+        writer.writerow(fields)
         writer.writerows(tuple(safe_cell(v) for v in row) for row in rows)
         output.write(text.getvalue().encode('utf-8-sig'))
         mimetype = 'text/csv'
     else:
         book = Workbook(write_only=True)
         sheet = book.create_sheet('Data')
-        sheet.append(dataset.fields)
+        sheet.append(fields)
         for row in rows:
             sheet.append([safe_cell(v) for v in row])
         notes = book.create_sheet('About')
         for row in [('Dataset', dataset.en), ('Source', dataset.source),
                     ('Exported at (UTC)', datetime.now(timezone.utc).isoformat()),
                     ('Rows', len(rows)), ('Filters', request.query_string.decode('utf-8', errors='replace')),
-                    ('Note', dataset.note_en)]:
+                    ('Note', note)]:
             notes.append([safe_cell(v) for v in row])
         book.save(output)
         mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     output.seek(0)
+    prefix = dataset_id + ('-standard' if standard else '')
     response = send_file(output, mimetype=mimetype, as_attachment=True,
-                         download_name=f'{dataset_id}-{date.today().isoformat()}.{fmt}')
+                         download_name=f'{prefix}-{date.today().isoformat()}.{fmt}')
     response.headers['Cache-Control'] = 'no-store'
     response.headers['X-Export-Rows'] = str(len(rows))
     return response

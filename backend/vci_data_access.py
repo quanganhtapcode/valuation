@@ -16,6 +16,7 @@ import logging
 import sqlite3
 from contextlib import contextmanager
 
+from backend.market_standard import exchange_code, report_filter
 from backend.sqlite_utils import open_readonly, row_dict
 
 from backend.db_path import (
@@ -65,8 +66,7 @@ class VCIDataAccess:
                         "name": d.get("organ_name") or d.get("short_name") or symbol,
                         "en_name": d.get("en_organ_name") or d.get("en_short_name"),
                         "short_name": d.get("short_name"),
-                        "floor": d.get("floor"),
-                        "exchange": d.get("floor"),
+                        "exchange": exchange_code(d.get("floor")),
                         "sector": d.get("en_icb_name3") or d.get("icb_name3") or "Unknown",
                         "sector_lv2": d.get("en_icb_name2") or d.get("icb_name2"),
                         "sector_lv4": d.get("en_icb_name4") or d.get("icb_name4"),
@@ -87,7 +87,7 @@ class VCIDataAccess:
                     return {
                         "symbol": d["ticker"],
                         "name": d.get("enOrganName") or d.get("viOrganName") or symbol,
-                        "exchange": d.get("exchange"),
+                        "exchange": exchange_code(d.get("exchange")),
                         "sector": d.get("enSector") or d.get("viSector") or "Unknown",
                     }
 
@@ -112,7 +112,7 @@ class VCIDataAccess:
                     "roe": d.get("roe"),
                     "roa": d.get("roa"),
                     "gross_margin": d.get("gross_margin"),
-                    "net_margin": d.get("after_tax_margin") or d.get("net_margin"),
+                    "net_margin": d.get("after_tax_margin"),
                     "ebit_margin": d.get("ebit_margin"),
                     "current_ratio": d.get("current_ratio"),
                     "quick_ratio": d.get("quick_ratio"),
@@ -134,21 +134,21 @@ class VCIDataAccess:
         return None
 
     # ── Ratio history (quarterly) ───────────────────────────────────────
-    def get_ratio_history(self, symbol: str) -> list[dict]:
-        """Get quarterly ratio history from vci_stats_financial_history."""
+    def get_ratio_history(self, symbol: str, period: str = "quarter") -> list[dict]:
+        """Get reported quarterly or annual ratios, never mixing period types."""
         db_path = resolve_vci_stats_financial_db_path()
         with _connect(db_path) as conn:
             if conn is None:
                 return []
             # Only select columns that exist in stats_financial_history
             rows = conn.execute(
-                """
+                f"""
                 SELECT ticker, year_report, quarter_report,
                        pe, pb, ps, roe, roa, gross_margin,
                        after_tax_margin, net_interest_margin,
-                       car, casa_ratio, npl, ldr
+                       car, casa_ratio, npl, ldr, debt_to_equity
                 FROM stats_financial_history
-                WHERE ticker = ?
+                WHERE ticker = ? AND {report_filter(period)}
                 ORDER BY year_report ASC, quarter_report ASC
                 """,
                 (symbol,),
@@ -158,7 +158,9 @@ class VCIDataAccess:
                 d = row_dict(r)
                 result.append({
                     "year": d.get("year_report"),
-                    "quarter": d.get("quarter_report"),
+                    "quarter": None if period == "year" else d.get("quarter_report"),
+                    "ps": d.get("ps"),
+                    "debt_to_equity": d.get("debt_to_equity"),
                     "pe": d.get("pe"),
                     "pb": d.get("pb"),
                     "roe": d.get("roe"),
@@ -301,7 +303,6 @@ class VCIDataAccess:
                 'industry': company.get('sector'),
                 'sector_lv2': company.get('sector_lv2'),
                 'sector_lv4': company.get('sector_lv4'),
-                'floor': company.get('floor', result.get('floor')),
                 'exchange': company.get('exchange', result.get('exchange')),
                 'logo_url': company.get('logo_url'),
                 'isbank': company.get('isbank'),
@@ -316,19 +317,20 @@ class VCIDataAccess:
                 ).fetchone()
                 if row:
                     d = row_dict(row)
+                    # The live listing supersedes outdated OTC/OTHER company codes.
+                    if exchange := exchange_code(d.get("exchange")):
+                        result["exchange"] = exchange
                     snapshot = {
-                        "exchange": d.get("exchange"),
                         "current_price": d.get("marketPrice"),
                         "ref_price": d.get("refPrice"),
                         "ceiling": d.get("ceiling"),
-                        "floor": d.get("floor"),
                         "floor_price": d.get("floor"),
                         "market_cap": d.get("marketCap"),
                         "price_change_pct": d.get("dailyPriceChangePercent"),
                         "accumulated_volume": d.get("accumulatedVolume"),
                         "accumulated_value": d.get("accumulatedValue"),
                         "sector": d.get("enSector") or d.get("viSector"),
-                        "icb_code": d.get("icbCodeLv3") or d.get("icbCodeLv2"),
+                        "icb_code": d.get("icbCodeLv4") or d.get("icbCodeLv2"),
                     }
                     for key, value in snapshot.items():
                         if result.get(key) is None and value is not None:

@@ -48,6 +48,14 @@ def get_meta_value(db_path: str, key: str) -> Optional[str]:
         return None
 
 
+def news_freshness_minutes(now: dt.datetime | None = None) -> int:
+    """Hourly at :05, plus :15/:25/:35/:45/:55 from 09 through 15 Vietnam time."""
+    zone = dt.timezone(dt.timedelta(hours=7))
+    local = (now or dt.datetime.now(zone)).astimezone(zone)
+    # Allow five minutes to finish the first intraday run.
+    return 15 if (9, 10) <= (local.hour, local.minute) < (16, 10) else 65
+
+
 def is_fresh(db_path: str, max_age_seconds: int = 600) -> bool:
     """Return True when cache exists and was updated recently."""
     v = get_meta_value(db_path, "last_fetch_utc")

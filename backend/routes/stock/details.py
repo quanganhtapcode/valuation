@@ -47,9 +47,6 @@ _ALIAS_PAIRS = [
 # Chart series that are always empty for this endpoint — strip them
 _ALWAYS_EMPTY_SERIES = {"casa_data", "npl_data", "profit_data", "revenue_data"}
 
-# roa_data and roe_data are stored as fractions (0.013) — multiply by 100 for consistency
-_FRACTION_SERIES = {"roa_data", "roe_data"}
-
 
 def _clean_stock_response(data: dict) -> dict:
     """Strip internal noise from the stock data dict before sending to the client."""
@@ -89,15 +86,6 @@ def _clean_stock_response(data: dict) -> dict:
     ]
     for key in empty_list_keys:
         out.pop(key, None)
-
-    # 6. Fix roa_data / roe_data stored as fractions → convert to percentages
-    for key in _FRACTION_SERIES:
-        if key in out and isinstance(out[key], list):
-            vals = out[key]
-            # Only convert if values look like fractions (all non-None absolute values < 1)
-            non_none = [v for v in vals if v is not None]
-            if non_none and all(abs(v) < 1 for v in non_none):
-                out[key] = [round(v * 100, 4) if v is not None else None for v in vals]
 
     # 7. Flatten overview.description → top-level description (then drop overview)
     if isinstance(out.get("overview"), dict):

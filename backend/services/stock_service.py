@@ -3,7 +3,12 @@ from pathlib import Path
 from typing import Any
 
 from backend.db_path import resolve_vci_company_db_path, resolve_vci_screening_db_path
+from backend.market_standard import exchange_code
 from backend.sqlite_utils import read_connection, row_dict
+
+
+_EXCHANGE = """CASE upper(trim(coalesce(nullif(trim(sc.exchange), ''), c.floor)))
+    WHEN 'HSX' THEN 'HOSE' ELSE upper(trim(coalesce(nullif(trim(sc.exchange), ''), c.floor))) END"""
 
 
 class StockService:
@@ -24,7 +29,7 @@ class StockService:
             rows = conn.execute(
                 f"""
                 SELECT c.ticker AS symbol, c.organ_name AS name,
-                       COALESCE(sc.exchange, c.floor, 'HOSE') AS exchange,
+                       {_EXCHANGE} AS exchange,
                        COALESCE(sc.viSector, c.icb_name4, c.icb_name3, '') AS industry
                 FROM companies c
                 LEFT JOIN scr.screening_data sc ON sc.ticker = c.ticker COLLATE NOCASE
@@ -37,8 +42,11 @@ class StockService:
 
     def list_companies(self, exchange: str = '', page: int = 1, limit: int = 200) -> list[dict[str, Any]]:
         limit = min(500, max(10, limit))
-        where = "WHERE COALESCE(sc.exchange, c.floor, 'HOSE') = ?" if exchange else ''
-        return self._companies(where, [exchange.upper()] if exchange else [], limit, (max(1, page) - 1) * limit)
+        where = f"WHERE {_EXCHANGE} = ?" if exchange else ''
+        return self._companies(where, [exchange_code(exchange)] if exchange else [], limit, (max(1, page) - 1) * limit)
+
+    def companies_by_industry(self, industry: str) -> list[dict[str, Any]]:
+        return self._companies("WHERE COALESCE(sc.enSector, c.icb_name3, '') = ?", [industry], -1)
 
     def search_stocks(self, query: str, limit: int = 20) -> list[dict[str, Any]]:
         query = query.strip()

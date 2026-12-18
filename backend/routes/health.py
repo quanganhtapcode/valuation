@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 from flask import Blueprint, jsonify, request
 from backend.cache_utils import cache_stats, cache_invalidate_namespaces
+from backend.services.vci_news_sqlite import news_freshness_minutes
 from backend.telemetry import get_latency_metrics
 from backend.sqlite_utils import read_connection
 from backend.db_path import resolve_vci_screening_db_path
@@ -166,6 +167,7 @@ def _check_ingestion(db: Path, *, finished_key: str, max_age_minutes: int) -> di
                 "stop_reason": meta.get("last_run_reason") or None,
                 "last_run_unprocessed": meta.get("last_run_unprocessed", meta.get("last_run_unattempted")),
                 "last_run_total": meta.get("last_run_total"),
+                "last_run_deferred": meta.get("last_run_deferred"),
                 "data_as_of": finished, "age_minutes": round(age, 1),
                 "last_run_started": meta.get("last_run_started"),
                 "last_run_success": meta.get("last_run_success", meta.get("last_run_ok_count")),
@@ -280,7 +282,7 @@ def _check_cron_news_log() -> dict:
     age = _file_age_minutes(log)
     if not log.exists():
         return {"status": "warn", "message": "cron_vci_market_news.log not found"}
-    st = "ok" if (age is not None and age < 15) else "warn"
+    st = "ok" if (age is not None and age < news_freshness_minutes()) else "warn"
     return {"status": st, "age_minutes": age, "last_modified": _file_mtime_iso(log)}
 
 
@@ -305,7 +307,7 @@ def health() -> tuple:
         "price_history_ingestion": _check_ingestion(
             fetch_dir / "vci_price_history.sqlite", finished_key="last_run_finished", max_age_minutes=72 * 60),
         "news_events_run": _check_ingestion(
-            fetch_dir / "vci_news_events.sqlite", finished_key="last_run_finished", max_age_minutes=48 * 60),
+            fetch_dir / "vci_news_events.sqlite", finished_key="last_run_finished", max_age_minutes=120),
         "financials_ingestion": _check_ingestion(
             fetch_dir / "vci_financials.sqlite", finished_key="last_run_at", max_age_minutes=48 * 60),
         "ratios_ingestion": _check_ingestion(
@@ -330,7 +332,7 @@ def health() -> tuple:
         "news": _check_sqlite_file(
             "news",
             fetch_dir / "vci_market_news.sqlite",
-            freshness_minutes=15,
+            freshness_minutes=news_freshness_minutes(),
             freshness_sql="SELECT MAX(update_date) FROM news_items",
             fetched_sql="SELECT value FROM news_meta WHERE key='last_fetch_utc'",
         ),

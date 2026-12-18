@@ -5,9 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import os
-import sqlite3
 from flask import Blueprint, jsonify, request
-from backend.db_path import resolve_vci_company_db_path, resolve_vci_screening_db_path
 from backend.extensions import get_stock_service
 from .cache import _cache_get, _cache_set
 
@@ -70,30 +68,8 @@ def register(stock_bp: Blueprint) -> None:
         if cached is not None:
             return jsonify(cached)
 
-        company_path = resolve_vci_company_db_path()
-        screening_path = resolve_vci_screening_db_path()
         try:
-            conn = sqlite3.connect(company_path)
-            conn.row_factory = sqlite3.Row
-            conn.execute(f"ATTACH DATABASE '{screening_path}' AS scr")
-            cur = conn.cursor()
-
-            cur.execute(
-                """
-                SELECT c.ticker AS symbol, c.organ_name AS name,
-                       COALESCE(sc.exchange, c.floor, 'HOSE') AS exchange,
-                       COALESCE(sc.viSector, c.icb_name4, c.icb_name3, '') AS industry
-                FROM companies c
-                LEFT JOIN scr.screening_data sc ON UPPER(sc.ticker) = UPPER(c.ticker)
-                WHERE COALESCE(sc.enSector, c.icb_name3, '') = ?
-                ORDER BY c.ticker
-                """,
-                (industry,),
-            )
-            rows = cur.fetchall()
-            conn.close()
-
-            result = [dict(r) for r in rows]
+            result = get_stock_service().companies_by_industry(industry)
             _cache_set(cache_key, result)
             return jsonify(result)
         except Exception as exc:

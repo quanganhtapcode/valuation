@@ -6,6 +6,7 @@ from typing import Callable
 
 import numpy as np
 
+from backend.market_standard import percentage_points
 from backend.cache_utils import cache_get_ns, cache_set_ns
 from backend.db_path import (
     resolve_vci_screening_db_path,
@@ -28,7 +29,7 @@ CacheGet = Callable[[str], object]
 CacheSet = Callable[[str, object], None]
 
 
-def _to_json_number(value, default: float = 0.0) -> float:
+def _to_json_number(value, default: float | None = 0.0) -> float | None:
     try:
         if value is None:
             return default
@@ -38,20 +39,6 @@ def _to_json_number(value, default: float = 0.0) -> float:
         return v
     except Exception:
         return default
-
-
-def _normalize_percent_value(value) -> float | None:
-    try:
-        if value is None:
-            return None
-        v = float(value)
-        if np.isnan(v) or np.isinf(v):
-            return None
-        if abs(v) <= 1:
-            return float(v * 100.0)
-        return float(v)
-    except Exception:
-        return None
 
 
 def _cache_get(cache_get: CacheGet | None, key: str):
@@ -119,12 +106,12 @@ def _load_screening_rows(symbols: list[str]) -> dict[str, dict]:
             out[symbol] = {
                 "pe":             _to_json_number(row["ttmPe"])                          if "ttmPe"               in row_keys else 0.0,
                 "pb":             _to_json_number(row["ttmPb"])                          if "ttmPb"               in row_keys else 0.0,
-                "roe":            _normalize_percent_value(row["ttmRoe"])                if "ttmRoe"              in row_keys else None,
+                "roe":            _to_json_number(row["ttmRoe"], default=None)                if "ttmRoe"              in row_keys else None,
                 "market_cap":     _to_json_number(row["marketCap"])                      if "marketCap"           in row_keys else 0.0,
-                "profit_growth":  _normalize_percent_value(row["npatmiGrowthYoyQm1"])   if "npatmiGrowthYoyQm1"  in row_keys else None,
-                "net_margin":     _normalize_percent_value(row["netMargin"])             if "netMargin"           in row_keys else None,
-                "gross_margin":   _normalize_percent_value(row["grossMargin"])           if "grossMargin"         in row_keys else None,
-                "revenue_growth": _normalize_percent_value(row["revenueGrowthYoy"])      if "revenueGrowthYoy"    in row_keys else None,
+                "profit_growth":  _to_json_number(row["npatmiGrowthYoyQm1"], default=None)   if "npatmiGrowthYoyQm1"  in row_keys else None,
+                "net_margin":     _to_json_number(row["netMargin"], default=None)             if "netMargin"           in row_keys else None,
+                "gross_margin":   _to_json_number(row["grossMargin"], default=None)           if "grossMargin"         in row_keys else None,
+                "revenue_growth": _to_json_number(row["revenueGrowthYoy"], default=None)      if "revenueGrowthYoy"    in row_keys else None,
                 "source": VCI_METRICS_SOURCE,
             }
         return out
@@ -193,7 +180,7 @@ def _load_stats_financial_rows(symbols: list[str]) -> dict[str, dict]:
             def _pct(key: str) -> float | None:
                 if key not in row_keys:
                     return None
-                return _normalize_percent_value(row[key])
+                return percentage_points(row[key])
 
             def _abs_pct(key: str) -> float | None:
                 v = _pct(key)
@@ -211,17 +198,17 @@ def _load_stats_financial_rows(symbols: list[str]) -> dict[str, dict]:
                 try:
                     raw = json.loads(row["raw_json"])
                     # Cost of Funds — stored negative, take abs
-                    cof_raw = _normalize_percent_value(raw.get("averageCostOfFinancing"))
+                    cof_raw = percentage_points(raw.get("averageCostOfFinancing"))
                     extra["cof"] = abs(cof_raw) if cof_raw is not None else None
                     # Yield on earning assets
-                    extra["yield_on_assets"] = _normalize_percent_value(raw.get("averageYieldOnEarningAssets"))
+                    extra["yield_on_assets"] = percentage_points(raw.get("averageYieldOnEarningAssets"))
                     # Non-interest income ratio (fee income %)
-                    extra["fee_income_ratio"] = _normalize_percent_value(raw.get("nonAndInterestIncome"))
+                    extra["fee_income_ratio"] = percentage_points(raw.get("nonAndInterestIncome"))
                     # Loan loss reserve to NPLs — stored negative, take abs (coverage ratio %)
-                    llr_raw = _normalize_percent_value(raw.get("loansLossReservesToNPLs"))
+                    llr_raw = percentage_points(raw.get("loansLossReservesToNPLs"))
                     extra["llr_coverage"] = abs(llr_raw) if llr_raw is not None else None
                     # Dividend yield
-                    extra["dividend_yield"] = _normalize_percent_value(raw.get("dividendYield"))
+                    extra["dividend_yield"] = percentage_points(raw.get("dividendYield"))
                 except Exception:
                     pass
 

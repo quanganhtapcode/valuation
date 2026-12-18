@@ -4,6 +4,7 @@ import logging
 import os
 import sqlite3
 
+from backend.market_standard import chart_percent, report_filter
 from backend.sqlite_utils import read_connection
 
 from flask import Blueprint, jsonify, request
@@ -168,61 +169,26 @@ def _query_vci_history(db_path: str, symbol: str, period: str) -> list[dict]:
             if not cur.fetchone():
                 return []
 
-            if period == "quarter":
-                query = """
-                    SELECT year_report as year, quarter_report as quarter,
-                           pe, pb, roe, roa, after_tax_margin, net_interest_margin
-                    FROM stats_financial_history
-                    WHERE ticker = ?
-                    ORDER BY year_report ASC, quarter_report ASC
-                """
-                rows = cur.execute(query, (symbol,)).fetchall()
-            else:
-                # Yearly: average Q1-Q4 only (exclude Q5/TTM to avoid mixing TTM into yearly avg)
-                query = """
-                    SELECT year_report as year,
-                           AVG(pe) as pe, AVG(pb) as pb,
-                           AVG(roe) as roe, AVG(roa) as roa,
-                           AVG(after_tax_margin) as net_margin,
-                           AVG(net_interest_margin) as nim
-                    FROM stats_financial_history
-                    WHERE ticker = ? AND quarter_report BETWEEN 1 AND 4
-                    GROUP BY year_report
-                    ORDER BY year_report ASC
-                """
-                rows = cur.execute(query, (symbol,)).fetchall()
-
-            if not rows:
-                return []
-
+            rows = cur.execute(f"""
+                SELECT year_report, quarter_report, pe, pb, roe, roa, after_tax_margin,
+                       net_interest_margin, current_ratio, quick_ratio, cash_ratio
+                FROM stats_financial_history
+                WHERE ticker = ? AND {report_filter(period)}
+                ORDER BY year_report, quarter_report
+            """, (symbol,))
             records = []
-            for r in rows:
-                d = dict(r)
-                y = d.get("year")
-                q = d.get("quarter")
-                label = str(int(y)) if y else "Unknown"
-                if period == "quarter" and q is not None:
-                    # Quarter 5 is VCI's TTM (trailing twelve months)
-                    label = f"TTM '{str(y)[-2:]}" if int(q) == 5 else f"Q{int(q)} '{str(y)[-2:]}"
-
-                roe = d.get("roe")
-                roa = d.get("roa")
-                net_margin = d.get("after_tax_margin") or d.get("net_margin")
-                nim = d.get("net_interest_margin") or d.get("nim")
-
+            for row in rows:
+                year = str(row["year_report"])
+                label = year if period == "year" else f"Q{row['quarter_report']} '{year[-2:]}"
                 records.append({
                     "period": label,
-                    "roe": round(roe * 100, 2) if roe and abs(roe) < 1 else roe,
-                    "roa": round(roa * 100, 2) if roa and abs(roa) < 1 else roa,
-                    "pe": d.get("pe"),
-                    "pb": d.get("pb"),
-                    "currentRatio": None,
-                    "quickRatio": None,
-                    "cashRatio": None,
-                    "nim": round(nim * 100, 2) if nim and abs(nim) < 1 else nim,
-                    "netMargin": round(net_margin * 100, 2) if net_margin and abs(net_margin) < 1 else net_margin,
+                    "roe": chart_percent(row["roe"]), "roa": chart_percent(row["roa"]),
+                    "pe": row["pe"], "pb": row["pb"],
+                    "currentRatio": row["current_ratio"], "quickRatio": row["quick_ratio"],
+                    "cashRatio": row["cash_ratio"],
+                    "nim": chart_percent(row["net_interest_margin"]),
+                    "netMargin": chart_percent(row["after_tax_margin"]),
                 })
-
             return records
 
     except Exception as e:

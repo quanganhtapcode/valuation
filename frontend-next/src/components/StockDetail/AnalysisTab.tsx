@@ -58,7 +58,7 @@ function toNumberOrNull(value: unknown): number | null {
 function normalizeMetricValue(key: MetricKey, value: unknown): number | null {
     const parsed = toNumberOrNull(value);
     if (parsed === null) return null;
-    if (PERCENT_METRICS.has(key) && Math.abs(parsed) < 1) return parsed * 100;
+    if (PERCENT_METRICS.has(key)) return parsed * 100;
     return parsed;
 }
 
