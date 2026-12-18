@@ -8,6 +8,6 @@
     "node": ">=20"
   },
   "dependencies": {
-    "minimatch-patched": "npm:minimatch@^11.0.3"
+    "minimatch-patched": "npm:minimatch@^11.0.17"
   }
 }
