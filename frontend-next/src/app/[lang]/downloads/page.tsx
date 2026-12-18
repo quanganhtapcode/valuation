@@ -169,7 +169,10 @@ export default function DownloadsPage() {
                 }
             } else {
                 const response = await apiFetch(apiUrl(`/exports/financials?${params()}`), { cache: 'no-store' }); if (!response.ok) throw new Error();
-                const filename = `${scope === 'ticker' ? (symbols.length === 1 ? symbols[0] : `${symbols.length}-tickers`) : `financials-${scope}`}_${fromYear}-${toYear}.${format === 'xlsx' ? 'xlsx' : format === 'dta' && selectedTables.length === 1 ? 'dta' : 'zip'}`;
+                const scopeName = scope === 'ticker' ? (symbols.length === 1 ? symbols[0] : `${symbols.length}-tickers`) : `financials-${scope}`;
+                const singleDta = format === 'dta' && selectedTables.length === 1;
+                const extension = format === 'xlsx' ? 'xlsx' : singleDta ? 'dta' : 'zip';
+                const filename = `${singleDta ? selectedTables[0] + '_' : ''}${scopeName}_${fromYear}-${toYear}.${extension}`;
                 saveBlob(await response.blob(), filename);
             }
             setStatus('done'); window.setTimeout(() => setStatus('idle'), 2500);
@@ -218,8 +221,8 @@ export default function DownloadsPage() {
                         ['csv', 'CSV / ZIP', c.csv],
                         ['xlsx', 'Excel (.xlsx)', c.xlsx],
                         ['dta', 'Stata (.dta)', lang === 'vi'
-                            ? 'Stata 14 trở lên. Nếu chọn nhiều bảng, mỗi bảng là một tệp .dta trong ZIP.'
-                            : 'Stata 14 or later. Multiple tables download as separate .dta files in a ZIP.'],
+                            ? 'Mỗi bảng là một tệp .dta chứa tất cả mã có dữ liệu. Chọn nhiều bảng để tải chung trong ZIP.'
+                            : 'One .dta file per table with all tickers that have data. Multiple tables download together in a ZIP.'],
                     ] as const).map(([value, label, description]) => (
                         <label key={value} className="cursor-pointer rounded-xl border p-4">
                             <input name="financial-format" type="radio" className="mr-2 accent-emerald-600"

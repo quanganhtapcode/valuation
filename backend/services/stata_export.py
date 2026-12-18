@@ -36,3 +36,59 @@ def write_stata(target, fields, rows, *, labels=None):
                        if field in fields and label}
     frame.to_stata(target, version=118, write_index=False, convert_dates=dates,
                    variable_labels=variable_labels)
+
+
+def write_statement(target, fields, rows, labels):
+    """Write a single statement across all tickers with bounded memory."""
+    from datetime import date
+    import struct
+
+    import pandas as pd
+    from pandas.io.stata import StataWriterUTF8
+
+    # A fixed schema keeps the representation identical across batches, including
+    # sparse columns and ticker codes with leading zeroes. Pandas writes the DTA
+    # metadata, Unicode labels, native daily date format and missing-value codes.
+    seed = pd.DataFrame([["X" * 16, "QUARTER", 2000, float("nan"), pd.NaT] +
+                         [float("nan")] * (len(fields) - 5)], columns=fields)
+    epoch = date(1960, 1, 1)
+
+    class StatementWriter(StataWriterUTF8):
+        def _write_data(self, records):
+            self._update_map("data")
+            self._write_bytes(b"<data>")
+            missing = records["quarter"][0]
+            packer = struct.Struct(self._byteorder + "16s7si" + "d" * (len(fields) - 3))
+            if packer.size != records.dtype.itemsize:
+                raise ValueError("Unexpected Stata statement schema")
+            count = 0
+            buffer = bytearray()
+            for ticker, kind, year, quarter, _, published, *values in rows:
+                symbol = ticker.encode("utf-8")
+                if len(symbol) > 16 or kind not in ("YEAR", "QUARTER"):
+                    raise ValueError("Invalid statement identifier")
+                day = str(published or "")[:10]
+                try:
+                    public_date = (date.fromisoformat(day) - epoch).days if day != "1970-01-01" else missing
+                except ValueError:
+                    public_date = missing
+                buffer.extend(packer.pack(symbol, kind.encode("ascii"), year,
+                                          missing if kind == "YEAR" else quarter, public_date,
+                                          *(missing if v is None else float(v) for v in values)))
+                count += 1
+                if len(buffer) >= 1024 * 1024:
+                    self._write_bytes(bytes(buffer))
+                    buffer.clear()
+            self._write_bytes(bytes(buffer))
+            self._write_bytes(b"</data>")
+            # The filtered row count is only known after consuming the SQL cursor.
+            self.nobs = count
+            stream = self.handles.handle
+            end = stream.tell()
+            stream.seek(0)
+            self._write_header(data_label=self._data_label, time_stamp=self._time_stamp)
+            stream.seek(end)
+
+    variable_labels = {key: str(value)[:80] for key, value in labels.items() if key in fields and value}
+    StatementWriter(target, seed, version=118, write_index=False, convert_dates={"public_date": "td"},
+                    variable_labels=variable_labels).write_file()

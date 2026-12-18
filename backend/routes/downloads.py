@@ -663,7 +663,7 @@ def _financial_records(connection, table, fields, period_clause, period_params):
 
 
 def _write_financial_stata(target, connection, table, tickers, labels, clause, params):
-    from backend.services.stata_export import write_stata
+    from backend.services.stata_export import write_stata, write_statement
 
     if table in {"stock_metrics", "stock_metrics_history"}:
         history = table == "stock_metrics_history"
@@ -676,8 +676,7 @@ def _write_financial_stata(target, connection, table, tickers, labels, clause, p
         # Vietcap length_report is a period code (5 = year), not a count of months.
         columns = [field for field in CSV_METADATA_HEADERS if field != "period_months"]
         rows = _financial_records(connection, table, fields, clause, params)
-        write_stata(target, columns + _csv_variable_names(fields),
-                    (row[:4] + row[5:] for row in rows), labels=labels)
+        write_statement(target, columns + _csv_variable_names(fields), rows, labels)
 
 
 
@@ -1103,9 +1102,12 @@ def financial_bulk_export():
                     with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_DEFLATED,
                                          compresslevel=EXPORT_ZIP_COMPRESSLEVEL) as archive:
                         for _, table, _ in dict.fromkeys(selected_tables):
-                            with io.BytesIO() as buffer:
+                            with tempfile.TemporaryFile() as buffer:
                                 _write_financial_stata(buffer, connection, table, tickers, labels, period_clause, period_params)
-                                archive.writestr(f"{table}.dta", buffer.getvalue())
+                                buffer.seek(0)
+                                with archive.open(f"{table}.dta", "w") as member:
+                                    while chunk := buffer.read(1024 * 1024):
+                                        member.write(chunk)
                     download_name = "financial-statements.zip"
                     mimetype = "application/zip"
             elif requested_format == "xlsx":
