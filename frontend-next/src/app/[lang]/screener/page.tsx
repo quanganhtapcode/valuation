@@ -296,7 +296,7 @@ export default function ScreenerPage() {
 
         {/* Header */}
         <div className="flex flex-col items-start justify-between gap-3 sm:mb-5 sm:flex-row">
-          <div>
+          <div className="sr-only sm:not-sr-only">
             <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight md:text-4xl">{t.title} <span className="text-blue-600 dark:text-blue-400">{t.titleAccent}</span></h1>
             <div className="mt-1.5 h-1 w-20 rounded bg-blue-500 sm:mt-2 sm:w-32" />
             <p className="mt-3 hidden text-sm text-slate-600 dark:text-slate-300 md:block">

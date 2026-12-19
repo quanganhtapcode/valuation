@@ -99,8 +99,9 @@ export default function EarningsPage() {
     return (
         <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-                <header className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
+                <header className="sm:mb-5 sm:flex sm:flex-row sm:items-start sm:justify-between sm:gap-2">
+                    {data?.quarter && <p className="text-sm font-semibold text-slate-700 sm:hidden dark:text-slate-200">{data.quarter}</p>}
+                    <div className="sr-only sm:not-sr-only">
                         <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
                             {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
                         </h1>
