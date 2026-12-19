@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiFetch } from '@/lib/apiFetch';
 
@@ -94,7 +95,7 @@ function SkeletonCard() {
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
     return (
         <div className="mb-2 sm:mb-4">
-            <h2 className="text-sm font-semibold text-slate-700 sm:text-base sm:text-slate-900 dark:text-slate-300 sm:dark:text-slate-100">{title}</h2>
+            <TableTitle as="h2">{title}</TableTitle>
             <p className="mt-0.5 hidden text-xs text-slate-500 sm:block dark:text-slate-400">{subtitle}</p>
         </div>
     );
@@ -107,10 +108,10 @@ function MarketSnapshotTable({ groups, snapshots }: { groups: SnapshotGroup[]; s
     const common = translations[lang].common;
     return (
         <div className="overflow-x-auto border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <table className="w-full table-auto text-left text-sm sm:table-fixed">
+            <DataTable variant="compact" className="table-auto text-left sm:table-fixed">
                 
-                <thead className="border-b border-slate-200 text-xs font-medium text-slate-500 sm:text-sm sm:font-semibold sm:text-slate-700 dark:border-slate-800 dark:text-slate-400 sm:dark:text-slate-300">
-                    <tr><th className="px-3 py-2 sm:py-3 md:px-4 sm:w-[28%]">{common.name}</th><th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.latest}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.open}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.change}</th><th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.changePercent}</th></tr>
+                <thead>
+                    <tr><th className="sm:w-[28%]">{common.name}</th><th className="w-px whitespace-nowrap text-right sm:w-[18%]">{common.latest}</th><th className="hidden text-right sm:table-cell sm:w-[18%]">{common.open}</th><th className="hidden text-right sm:table-cell sm:w-[18%]">{common.change}</th><th className="w-px whitespace-nowrap text-right sm:w-[18%]">{common.changePercent}</th></tr>
                 </thead>
                 {groups.map((group, index) => (
                     <tbody key={group.title ?? index} className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -124,17 +125,17 @@ function MarketSnapshotTable({ groups, snapshots }: { groups: SnapshotGroup[]; s
                             const change = snap ? snap.price - snap.dayOpen : null;
                             const up = (snap?.changePercent ?? 0) >= 0;
                             const tone = up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
-                            return <tr key={item.channel} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60">
-                                <td className="px-3 py-2.5 font-medium text-slate-900 sm:py-3.5 md:px-4 dark:text-slate-100">{item.label}</td>
-                                <td className="px-3 py-2.5 text-right tabular-nums sm:py-3.5 md:px-4">{snap ? item.fmt(snap.price) : <span className="inline-block h-4 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />}</td>
-                                <td className="hidden px-3 py-2.5 text-right tabular-nums text-slate-500 sm:table-cell sm:py-3.5 md:px-4">{snap ? item.fmt(snap.dayOpen) : '—'}</td>
-                                <td className={`hidden px-3 py-2.5 text-right font-medium tabular-nums sm:table-cell sm:py-3.5 md:px-4 ${tone}`}>{change === null ? '—' : `${change >= 0 ? '+' : ''}${item.fmt(change)}`}</td>
-                                <td className={`px-3 py-2.5 text-right font-medium tabular-nums sm:py-3.5 md:px-4 ${tone}`}>{snap ? `${snap.changePercent >= 0 ? '+' : ''}${snap.changePercent.toFixed(2)}%` : '—'}</td>
+                            return <tr key={item.channel} className="transition-colors">
+                                <td className="font-medium text-slate-900 dark:text-slate-100">{item.label}</td>
+                                <td className="text-right">{snap ? item.fmt(snap.price) : <span className="inline-block h-4 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />}</td>
+                                <td className="hidden text-right text-slate-500 sm:table-cell">{snap ? item.fmt(snap.dayOpen) : '—'}</td>
+                                <td className={`hidden text-right font-medium sm:table-cell ${tone}`}>{change === null ? '—' : `${change >= 0 ? '+' : ''}${item.fmt(change)}`}</td>
+                                <td className={`text-right font-medium ${tone}`}>{snap ? `${snap.changePercent >= 0 ? '+' : ''}${snap.changePercent.toFixed(2)}%` : '—'}</td>
                             </tr>;
                         })}
                     </tbody>
                 ))}
-            </table>
+            </DataTable>
         </div>
     );
 }
@@ -148,15 +149,15 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
     return (
         <div>
             <div className="overflow-x-auto border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                <table className="w-full table-auto text-left text-sm sm:table-fixed">
+                <DataTable variant="compact" className="table-auto text-left sm:table-fixed">
                     
-                    <thead className="border-b border-slate-200 text-xs font-medium text-slate-500 sm:text-sm sm:font-semibold sm:text-slate-700 dark:border-slate-800 dark:text-slate-400 sm:dark:text-slate-300">
+                    <thead>
                         <tr>
-                            <th className="px-3 py-2 sm:py-3 md:px-4 sm:w-[28%]">{common.name}</th>
-                            <th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.latest}</th>
-                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.open}</th>
-                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.change}</th>
-                            <th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.changePercent}</th>
+                            <th className="sm:w-[28%]">{common.name}</th>
+                            <th className="w-px whitespace-nowrap text-right sm:w-[18%]">{common.latest}</th>
+                            <th className="hidden text-right sm:table-cell sm:w-[18%]">{common.open}</th>
+                            <th className="hidden text-right sm:table-cell sm:w-[18%]">{common.change}</th>
+                            <th className="w-px whitespace-nowrap text-right sm:w-[18%]">{common.changePercent}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -168,16 +169,16 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
                                 event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
                                 openHistory(item.symbol);
                             }} className="cursor-pointer transition-colors hover:bg-blue-50/60 dark:hover:bg-blue-950/20">
-                                <td className="px-3 py-2.5 sm:py-3.5 md:px-4"><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-medium text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
-                                <td className="px-3 py-2.5 sm:py-3.5 text-right tabular-nums md:px-4">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
-                                <td className="hidden px-3 py-2.5 sm:py-3.5 text-right tabular-nums sm:table-cell md:px-4">{format(item.price - item.change)}</td>
-                                <td className={`hidden px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums sm:table-cell md:px-4 ${tone}`}>{isVnd ? fmtVndChange(item.change) : fmtUsdChange(item.change)}</td>
-                                <td className={`px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums md:px-4 ${tone}`}>{item.changePercent >= 0 ? '+' : ''}{item.changePercent.toFixed(2)}%</td>
+                                <td><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-medium text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
+                                <td className="text-right">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
+                                <td className="hidden text-right sm:table-cell">{format(item.price - item.change)}</td>
+                                <td className={`hidden text-right font-medium sm:table-cell ${tone}`}>{isVnd ? fmtVndChange(item.change) : fmtUsdChange(item.change)}</td>
+                                <td className={`text-right font-medium ${tone}`}>{item.changePercent >= 0 ? '+' : ''}{item.changePercent.toFixed(2)}%</td>
 
                             </tr>;
                         })}
                     </tbody>
-                </table>
+                </DataTable>
             </div>
             {selectedItem && <MacroHistoryModal key={selectedItem.symbol} series={{
                 symbol: selectedItem.symbol, title: selectedItem.name,

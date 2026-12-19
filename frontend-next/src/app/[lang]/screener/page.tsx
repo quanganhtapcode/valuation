@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { useEffect, useMemo, useState } from 'react';
 import StockLink from '@/components/StockLink';
@@ -499,25 +500,25 @@ export default function ScreenerPage() {
             })}
           </div>
           <div className="hidden overflow-x-auto sm:block">
-            <table className="w-full text-sm min-w-[480px]">
+            <DataTable variant="compact" className="min-w-[480px]">
               <thead>
-                <tr className="text-left border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-                  <th className="p-2"><span className="sr-only">{localizedCopy[lang].app_lang_screener_page.compare}</span></th>
-                  <th className="py-2 pl-3 md:pl-0 pr-2 font-medium">{t.ticker}</th>
-                  <th className="py-2 px-2 font-medium text-right">{t.price}</th>
+                <tr className="text-left">
+                  <th><span className="sr-only">{localizedCopy[lang].app_lang_screener_page.compare}</span></th>
+                  <th>{t.ticker}</th>
+                  <th className="text-right">{t.price}</th>
                   {hasValuationData && (
-                    <th className="py-2 px-2 font-medium text-right" title={t.intrinsicHint}>
+                    <th className="text-right" title={t.intrinsicHint}>
                       {t.intrinsic} <span className="hidden sm:inline text-slate-400 font-normal">({t.grade})</span>
                     </th>
                   )}
-                  {hasValuationData && <th className="py-2 px-2 font-medium text-right">{t.upside}</th>}
-                  <th className="py-2 px-2 font-medium text-right hidden sm:table-cell">{t.marketCapShort}</th>
-                  <th className="py-2 px-2 font-medium text-right">P/E</th>
-                  <th className="py-2 px-2 font-medium text-right hidden sm:table-cell">P/B</th>
-                  <th className="py-2 px-2 font-medium text-right">ROE</th>
-                  <th className="py-2 px-2 font-medium text-right hidden md:table-cell">{t.netMarginShort}</th>
-                  <th className="py-2 px-2 font-medium text-right hidden md:table-cell">{t.revenueGrowthShort}</th>
-                  <th className="py-2 px-2 font-medium text-right hidden md:table-cell">{t.profitGrowthShort}</th>
+                  {hasValuationData && <th className="text-right">{t.upside}</th>}
+                  <th className="text-right hidden sm:table-cell">{t.marketCapShort}</th>
+                  <th className="text-right">P/E</th>
+                  <th className="text-right hidden sm:table-cell">P/B</th>
+                  <th className="text-right">ROE</th>
+                  <th className="text-right hidden md:table-cell">{t.netMarginShort}</th>
+                  <th className="text-right hidden md:table-cell">{t.revenueGrowthShort}</th>
+                  <th className="text-right hidden md:table-cell">{t.profitGrowthShort}</th>
                 </tr>
               </thead>
               <tbody>
@@ -530,9 +531,9 @@ export default function ScreenerPage() {
                     upside >= -20     ? 'text-amber-600 dark:text-amber-400' :
                                         'text-red-500 dark:text-red-400';
                   return (
-                    <tr key={row.ticker} className="border-b border-slate-100 dark:border-slate-800/60 hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                      <td className="p-2"><input type="checkbox" checked={selectedSymbols.includes(row.ticker)} disabled={!selectedSymbols.includes(row.ticker) && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} /></td>
-                      <td className="py-2 pl-3 md:pl-0 pr-2">
+                    <tr key={row.ticker} className="border-b border-slate-100 dark:border-slate-800/60">
+                      <td><input type="checkbox" checked={selectedSymbols.includes(row.ticker)} disabled={!selectedSymbols.includes(row.ticker) && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} /></td>
+                      <td>
                         <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                           {row.ticker}
                         </StockLink>
@@ -540,29 +541,29 @@ export default function ScreenerPage() {
                           {row.exchange || '-'} · {row.sector || '-'}
                         </div>
                       </td>
-                      <td className="py-2 px-2 text-right tabular-nums">{fmtNum(row.marketPrice, 0)}</td>
+                      <td className="text-right">{fmtNum(row.marketPrice, 0)}</td>
                       {hasValuationData && (
-                        <td className="py-2 px-2 text-right tabular-nums text-slate-500 dark:text-slate-400">
+                        <td className="text-right text-slate-500 dark:text-slate-400">
                           {row.intrinsicValue != null ? fmtNum(row.intrinsicValue, 0) : '—'}
                         </td>
                       )}
                       {hasValuationData && (
-                        <td className={`py-2 px-2 text-right tabular-nums ${upsideColor}`}>
+                        <td className={`text-right ${upsideColor}`}>
                           {upside != null ? `${upside >= 0 ? '+' : ''}${upside.toFixed(1)}%` : '—'}
                         </td>
                       )}
-                      <td className="py-2 px-2 text-right tabular-nums hidden sm:table-cell">{fmtMCap(row.marketCap)}</td>
-                      <td className="py-2 px-2 text-right tabular-nums">{fmtNum(row.ttmPe, 1)}</td>
-                      <td className="py-2 px-2 text-right tabular-nums hidden sm:table-cell">{fmtNum(row.ttmPb, 1)}</td>
-                      <td className="py-2 px-2 text-right tabular-nums">{fmtPct(row.ttmRoe)}</td>
-                      <td className="py-2 px-2 text-right tabular-nums hidden md:table-cell">{fmtPct(row.netMargin)}</td>
-                      <td className="py-2 px-2 text-right tabular-nums hidden md:table-cell">{fmtPct(row.revenueGrowthYoy)}</td>
-                      <td className="py-2 px-2 text-right tabular-nums hidden md:table-cell">{fmtPct(row.npatmiGrowthYoyQm1)}</td>
+                      <td className="text-right hidden sm:table-cell">{fmtMCap(row.marketCap)}</td>
+                      <td className="text-right">{fmtNum(row.ttmPe, 1)}</td>
+                      <td className="text-right hidden sm:table-cell">{fmtNum(row.ttmPb, 1)}</td>
+                      <td className="text-right">{fmtPct(row.ttmRoe)}</td>
+                      <td className="text-right hidden md:table-cell">{fmtPct(row.netMargin)}</td>
+                      <td className="text-right hidden md:table-cell">{fmtPct(row.revenueGrowthYoy)}</td>
+                      <td className="text-right hidden md:table-cell">{fmtPct(row.npatmiGrowthYoyQm1)}</td>
                     </tr>
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           {!loading && items.length === 0 && <div className="py-10 text-center text-sm text-slate-500">{t.noResults}</div>}

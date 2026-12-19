@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiFetch } from '@/lib/apiFetch';
 
@@ -193,7 +194,7 @@ export default function HoldersTab({ symbol }: HoldersTabProps) {
     return (
         <div className="space-y-3">
             <div className="flex w-full items-center justify-between gap-2">
-                <h3 className="text-tremor-title font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{localizedCopy[lang].components_StockDetail_HoldersTab.holders}</h3>
+                <TableTitle>{localizedCopy[lang].components_StockDetail_HoldersTab.holders}</TableTitle>
                 <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
                     <StockTabDropdown
                         align="right"
@@ -214,14 +215,14 @@ export default function HoldersTab({ symbol }: HoldersTabProps) {
 
             <div className="rounded-tremor-default border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
                 <div className="overflow-x-auto">
-                    <table className="min-w-full text-tremor-default">
+                    <DataTable className="min-w-[600px]">
                         <thead>
-                            <tr className="border-b border-gray-100 text-left text-gray-600 dark:border-gray-800 dark:text-gray-300">
-                                <th className="px-4 py-3 font-medium">{localizedCopy[lang].components_StockDetail_HoldersTab.manager}</th>
-                                <th className="px-4 py-3 text-right font-medium">{localizedCopy[lang].components_StockDetail_HoldersTab.sharesOwned}</th>
-                                <th className="px-4 py-3 text-right font-medium">{localizedCopy[lang].components_StockDetail_HoldersTab.currentValue}</th>
-                                <th className="px-4 py-3 text-right font-medium">{localizedCopy[lang].components_StockDetail_HoldersTab.ownership}</th>
-                                <th className="px-4 py-3 text-right font-medium">{localizedCopy[lang].components_StockDetail_HoldersTab.updatedAt}</th>
+                            <tr className="text-left">
+                                <th>{localizedCopy[lang].components_StockDetail_HoldersTab.manager}</th>
+                                <th className="text-right">{localizedCopy[lang].components_StockDetail_HoldersTab.sharesOwned}</th>
+                                <th className="text-right">{localizedCopy[lang].components_StockDetail_HoldersTab.currentValue}</th>
+                                <th className="text-right">{localizedCopy[lang].components_StockDetail_HoldersTab.ownership}</th>
+                                <th className="text-right">{localizedCopy[lang].components_StockDetail_HoldersTab.updatedAt}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -239,22 +240,22 @@ export default function HoldersTab({ symbol }: HoldersTabProps) {
                                 </tr>
                             ) : rows.map((row, idx) => (
                                 <tr key={`${row.manager || 'row'}-${idx}`} className="border-b border-gray-100 last:border-b-0 dark:border-gray-800">
-                                    <td className="px-4 py-3">
+                                    <td>
                                         <div className="font-medium text-gray-900 dark:text-gray-100">{holderName(row)}</div>
                                         {holderPosition(row) ? <div className="text-sm text-gray-500">{holderPosition(row)}</div> : null}
                                     </td>
-                                    <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-200">{formatCompactShares(Number(row.shares || 0))}</td>
-                                    <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-200">{formatCompactCurrencyVnd(Number(row.value || 0))}</td>
-                                    <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-200">
+                                    <td className="text-right text-gray-700 dark:text-gray-200">{formatCompactShares(Number(row.shares || 0))}</td>
+                                    <td className="text-right text-gray-700 dark:text-gray-200">{formatCompactCurrencyVnd(Number(row.value || 0))}</td>
+                                    <td className="text-right text-gray-700 dark:text-gray-200">
                                         {formatOwnershipPct(row.ownership_percent)}
                                     </td>
-                                    <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-200">
+                                    <td className="text-right text-gray-700 dark:text-gray-200">
                                         {row.update_date || '-'}
                                     </td>
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </DataTable>
                 </div>
             </div>
         </div>

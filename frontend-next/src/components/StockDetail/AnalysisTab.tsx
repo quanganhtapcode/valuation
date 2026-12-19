@@ -1,12 +1,12 @@
 'use client';
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { apiUrl } from '@/lib/apiCore';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import StockLink from '@/components/StockLink';
 import {
     Card,
-    Table,
     TableHead,
     TableRow,
     TableHeaderCell,
@@ -171,7 +171,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
         <div className="space-y-4">
             {industryName !== 'Ngân hàng' && (
                 <div className="flex w-full flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-tremor-title font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Peers</h3>
+                    <TableTitle>Peers</TableTitle>
                     {medianPe !== null && (
                         <span className="ml-auto inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300">
                             {copy.medianPe}: {medianPe.toFixed(2)}
@@ -188,16 +188,16 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
             ) : (
                 <Card className="p-0 overflow-hidden">
                     <div className="px-4 pb-4">
-                        <Table className="max-h-[720px] [&>table]:border-separate [&>table]:border-spacing-0">
+                        <div className="max-h-[720px] overflow-auto"><DataTable variant="financial" className="border-separate border-spacing-0 text-left">
                             <TableHead>
                                 <TableRow>
-                                    <TableHeaderCell className="sticky left-0 top-0 z-30 border-b border-tremor-border bg-white text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong">{copy.ticker}</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 border-b border-tremor-border bg-white text-right text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong">{translations[lang].detail.marketCap}</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 border-b border-tremor-border bg-white text-right text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong">P/E</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 border-b border-tremor-border bg-white text-right text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong">P/B</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 border-b border-tremor-border bg-white text-right text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong">ROE (%)</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 border-b border-tremor-border bg-white text-right text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong">ROA (%)</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 border-b border-tremor-border bg-white text-right text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong">EV/EBITDA</TableHeaderCell>
+                                    <TableHeaderCell className="sticky left-0 top-0 z-30">{copy.ticker}</TableHeaderCell>
+                                    <TableHeaderCell className="sticky top-0 z-20 text-right">{translations[lang].detail.marketCap}</TableHeaderCell>
+                                    <TableHeaderCell className="sticky top-0 z-20 text-right">P/E</TableHeaderCell>
+                                    <TableHeaderCell className="sticky top-0 z-20 text-right">P/B</TableHeaderCell>
+                                    <TableHeaderCell className="sticky top-0 z-20 text-right">ROE (%)</TableHeaderCell>
+                                    <TableHeaderCell className="sticky top-0 z-20 text-right">ROA (%)</TableHeaderCell>
+                                    <TableHeaderCell className="sticky top-0 z-20 text-right">EV/EBITDA</TableHeaderCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -236,7 +236,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                                         </span>
                                                     ) : (
                                                         <StockLink symbol={item.symbol} href={localizedPath(`/stock/${item.symbol}`, lang)}
-                                                            className="font-bold text-tremor-default text-tremor-content-strong dark:text-dark-tremor-content-strong hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors">
+                                                            className="font-semibold text-blue-600 dark:text-blue-400 hover:underline transition-colors">
                                                             {item.symbol}
                                                         </StockLink>
                                                     )}
@@ -265,7 +265,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                     );
                                 })}
                             </TableBody>
-                        </Table>
+                        </DataTable></div>
                     </div>
                 </Card>
             )}

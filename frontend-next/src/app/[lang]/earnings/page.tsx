@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTable, SortableHeader } from '@/components/ui/DataTable';
 import { apiFetch } from '@/lib/apiFetch';
 
 import { apiUrl } from '@/lib/apiCore';
@@ -40,21 +41,10 @@ const fmtPct = (value: number | null, locale: string) => value == null
     ? '—'
     : `${value >= 0 ? '+' : ''}${value.toLocaleString(locale, { maximumFractionDigits: 1 })}%`;
 
-function SortHeader({ label, column, sortKey, sortDirection, onSort }: {
-    label: string;
-    column: SortKey;
-    sortKey: SortKey;
-    sortDirection: SortDirection;
-    onSort: (column: SortKey) => void;
-}) {
-    const active = sortKey === column;
-    return (
-        <th className="px-4 py-3 text-right">
-            <button type="button" onClick={() => onSort(column)} className="inline-flex items-center gap-1 font-semibold hover:text-blue-600 dark:hover:text-blue-400">
-                {label}<span aria-hidden="true" className={active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}>{active ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span>
-            </button>
-        </th>
-    );
+function ChangeCell({ value, locale }: { value: number | null; locale: string }) {
+    const tone = value == null || value === 0 ? 'text-slate-500 dark:text-slate-400'
+        : value < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400';
+    return <td className={`text-right ${tone}`}>{fmtPct(value, locale)}</td>;
 }
 
 export default function EarningsPage() {
@@ -65,6 +55,12 @@ export default function EarningsPage() {
     const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
 
     const copy = translations[lang].pages.earnings;
+    const columns: { key: SortKey; label: string }[] = [
+        { key: 'public_date', label: copy.published }, { key: 'ticker', label: copy.company },
+        { key: 'revenue', label: copy.revenue }, { key: 'revenue_yoy', label: 'YoY' },
+        { key: 'revenue_qoq', label: 'QoQ' }, { key: 'net_income', label: copy.netIncome },
+        { key: 'net_income_yoy', label: 'YoY' }, { key: 'net_income_qoq', label: 'QoQ' },
+    ];
 
     useEffect(() => {
         apiFetch(apiUrl('/market/earnings-releases'))
@@ -116,37 +112,35 @@ export default function EarningsPage() {
 
                 {data && (
                     <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <table className="w-full min-w-[980px] text-sm">
-                            <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-400">
+                        <DataTable className="min-w-[980px]">
+                            <thead className="text-left">
                             <tr>
-                                <th className="px-4 py-3"><button type="button" onClick={() => handleSort('public_date')} className="inline-flex items-center gap-1 font-semibold hover:text-blue-600 dark:hover:text-blue-400">{copy.published}<span aria-hidden="true" className={sortKey === 'public_date' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}>{sortKey === 'public_date' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></button></th>
-                                <th className="px-4 py-3"><button type="button" onClick={() => handleSort('ticker')} className="inline-flex items-center gap-1 font-semibold hover:text-blue-600 dark:hover:text-blue-400">{copy.company}<span aria-hidden="true" className={sortKey === 'ticker' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}>{sortKey === 'ticker' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></button></th>
-                                <SortHeader label={copy.revenue} column="revenue" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
-                                <SortHeader label="YoY" column="revenue_yoy" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
-                                <SortHeader label="QoQ" column="revenue_qoq" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
-                                <SortHeader label={copy.netIncome} column="net_income" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
-                                <SortHeader label="YoY" column="net_income_yoy" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
-                                <SortHeader label="QoQ" column="net_income_qoq" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
+                                {columns.map(({ key, label }) => (
+                                    <SortableHeader key={key} align={key === 'public_date' || key === 'ticker' ? 'left' : 'right'}
+                                        direction={sortKey === key ? sortDirection : undefined} onSort={() => handleSort(key)}>
+                                        {label}
+                                    </SortableHeader>
+                                ))}
                             </tr>
                         </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                             {sortedReleases.map(item => (
-                                <tr key={item.ticker} className="hover:bg-blue-50/50 dark:hover:bg-blue-950/20">
-                                    <td className="whitespace-nowrap px-4 py-3 text-slate-500 dark:text-slate-400">{new Date(item.public_date).toLocaleDateString(locale)}</td>
-                                    <td className="px-4 py-3">
+                                <tr key={item.ticker}>
+                                    <td className="whitespace-nowrap text-slate-500 dark:text-slate-400">{new Date(item.public_date).toLocaleDateString(locale)}</td>
+                                    <td>
                                         <StockLink symbol={item.ticker} href={localizedPath(`/stock/${item.ticker}`, lang)} className="font-semibold text-blue-600 hover:underline dark:text-blue-400">{item.ticker}</StockLink>
                                         <span className="ml-2 text-slate-600 dark:text-slate-300">{lang === 'en' ? item.name_en : item.name}</span>
                                     </td>
-                                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{fmtBn(item.revenue, locale, translations[lang].units.billionVnd)}</td>
-                                    <td className={`px-4 py-3 text-right tabular-nums ${item.revenue_yoy != null && item.revenue_yoy < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{fmtPct(item.revenue_yoy, locale)}</td>
-                                    <td className={`px-4 py-3 text-right tabular-nums ${item.revenue_qoq != null && item.revenue_qoq < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{fmtPct(item.revenue_qoq, locale)}</td>
-                                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{fmtBn(item.net_income, locale, translations[lang].units.billionVnd)}</td>
-                                    <td className={`px-4 py-3 text-right tabular-nums ${item.net_income_yoy != null && item.net_income_yoy < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{fmtPct(item.net_income_yoy, locale)}</td>
-                                    <td className={`px-4 py-3 text-right tabular-nums ${item.net_income_qoq != null && item.net_income_qoq < 0 ? 'text-red-600' : 'text-emerald-600'}`}>{fmtPct(item.net_income_qoq, locale)}</td>
+                                    <td className="whitespace-nowrap text-right">{fmtBn(item.revenue, locale, translations[lang].units.billionVnd)}</td>
+                                    <ChangeCell value={item.revenue_yoy} locale={locale} />
+                                    <ChangeCell value={item.revenue_qoq} locale={locale} />
+                                    <td className="whitespace-nowrap text-right">{fmtBn(item.net_income, locale, translations[lang].units.billionVnd)}</td>
+                                    <ChangeCell value={item.net_income_yoy} locale={locale} />
+                                    <ChangeCell value={item.net_income_qoq} locale={locale} />
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </DataTable>
                 </div>
                 )}
             </div>

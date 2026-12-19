@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, SortableHeader } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { RiFilterLine, RiSearchLine } from '@remixicon/react';
 import Link from 'next/link';
@@ -132,27 +133,32 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
                         onClick={() => { setFundType(''); setFundManager(''); setMobileVisible(12); }}>{t.reset}</button>}
                 </div>
             </div>
-            <div className="hidden overflow-x-auto md:block"><table className="w-full min-w-[960px] table-fixed text-left text-sm">
-                <thead className="border-b border-slate-200 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300"><tr>
-                    {columns.map(column => <th key={column.key} scope="col" className={`px-3 py-3 font-semibold md:px-4 ${column.key === 'short_name' || column.key === 'fund_owner_name' ? 'text-left' : 'text-right'}`} aria-sort={sort.key === column.key ? sort.descending ? 'descending' : 'ascending' : 'none'}>
-                        <button className="inline-flex items-center gap-2" onClick={() => changeSort(column.key)}><span>{column.label}</span><span aria-hidden="true" className={sort.key === column.key ? 'text-blue-600' : 'text-slate-300'}>{sort.key === column.key && !sort.descending ? '▴' : '▾'}</span></button>
-                    </th>)}
+            <div className="hidden overflow-x-auto md:block"><DataTable className="min-w-[960px] table-fixed text-left">
+                <thead><tr>
+                    {columns.map(column => (
+                        <SortableHeader key={column.key}
+                            align={column.key === 'short_name' || column.key === 'fund_owner_name' ? 'left' : 'right'}
+                            direction={sort.key === column.key ? (sort.descending ? 'desc' : 'asc') : undefined}
+                            onSort={() => changeSort(column.key)}>
+                            {column.label}
+                        </SortableHeader>
+                    ))}
                 </tr></thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">{rows.map((row: FundPrice) => <tr key={row.short_name} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60">
-                    <td className="px-3 py-3.5 md:px-4"><div className="flex items-center gap-3">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">{rows.map((row: FundPrice) => <tr key={row.short_name} className="transition-colors">
+                    <td><div className="flex items-center gap-3">
                         <IssuerLogo manager={row.fund_owner_name} />
                         <div className="min-w-0"><Link prefetch={false} onMouseEnter={() => prefetchFund(row.short_name)} onFocus={() => prefetchFund(row.short_name)} onTouchStart={() => prefetchFund(row.short_name)} href={`/${lang}/funds/${encodeURIComponent(row.short_name)}`} title={formatFundDisplayName(row.name)} aria-label={`${row.short_name} — ${formatFundDisplayName(row.name)}`} className="font-semibold text-blue-600 hover:underline dark:text-blue-400">{row.short_name}</Link>
                             <div className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{typeLabel(row.fund_type)}</div>
                         </div>
                     </div></td>
-                    <td className="px-3 py-3.5 md:px-4" title={formatFundDisplayName(row.fund_owner_name)}>{fundIssuers[row.fund_owner_name]?.shortName || formatFundDisplayName(row.fund_owner_name)}</td>
-                    <td className="px-3 py-3.5 md:px-4 text-right font-medium tabular-nums">
+                    <td title={formatFundDisplayName(row.fund_owner_name)}>{fundIssuers[row.fund_owner_name]?.shortName || formatFundDisplayName(row.fund_owner_name)}</td>
+                    <td className="text-right font-medium">
                         <div>{numberFormatter.format(row.nav)}</div>
                         <div className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{t.navAsOf} {row.nav_update_at ? row.nav_update_at.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$3/$2/$1') : '—'}</div>
                     </td>
-                    {[row.nav_change_12m, row.nav_change_36m_annualized].map((value, index) => <td key={index} className="px-3 py-3.5 md:px-4 text-right font-semibold tabular-nums">{percent(value)}</td>)}
+                    {[row.nav_change_12m, row.nav_change_36m_annualized].map((value, index) => <td key={index} className="text-right font-semibold">{percent(value)}</td>)}
                 </tr>)}</tbody>
-            </table></div>
+            </DataTable></div>
             <div className="divide-y divide-slate-100 md:hidden dark:divide-slate-800">
                 <div className="flex items-center justify-between gap-2 px-3 py-1 text-xs text-slate-500 dark:text-slate-400"><span aria-live="polite">{rows.length} {t.result}</span><select aria-label={localizedCopy[lang].app_lang_funds_FundsClient.sortFunds} value={`${sort.key}:${sort.descending}`} onChange={event => { const [key, descending] = event.target.value.split(':'); setSort({ key: key as SortKey, descending: descending === 'true' }); }} className="min-w-0 max-w-[65%] bg-transparent py-2 text-right font-medium text-slate-700 dark:bg-slate-900 dark:text-slate-200">{columns.flatMap(column => [false, true].map(descending => <option key={`${column.key}:${descending}`} value={`${column.key}:${descending}`}>{mobileSortLabels[column.key]} {descending ? '↓' : '↑'}</option>))}</select></div>
                 {rows.slice(0, mobileVisible).map(row => <article key={row.short_name} className="px-3 py-3">

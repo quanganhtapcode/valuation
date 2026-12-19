@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTable } from '@/components/ui/DataTable';
 import { apiFetch } from '@/lib/apiFetch';
 
 import { useEffect, useState } from 'react';
@@ -259,7 +260,7 @@ export default function EventsPage() {
                     ) : filtered.map(event => (
                         <article key={event.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                             <div className="flex items-center justify-between gap-3">
-                                <StockLink symbol={event.ticker} href={localizedPath(`/stock/${event.ticker}`, lang)} className="flex items-center gap-2 font-bold text-slate-900 dark:text-slate-100">
+                                <StockLink symbol={event.ticker} href={localizedPath(`/stock/${event.ticker}`, lang)} className="flex items-center gap-2 font-semibold text-blue-600 dark:text-blue-400">
                                     <StockLogo ticker={event.ticker} /> {event.ticker}
                                 </StockLink>
                                 <CategoryBadge cat={event.category} lang={lang} />
@@ -278,15 +279,15 @@ export default function EventsPage() {
                 {/* Table */}
                 <div className="hidden sm:block rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
                     <div className="overflow-x-auto">
-                        <table className="w-full text-sm">
+                        <DataTable>
                             <thead>
-                                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
-                                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide w-28">{copy.ticker}</th>
-                                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">{copy.event}</th>
-                                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide w-32 hidden sm:table-cell">{copy.type}</th>
-                                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide w-32 hidden md:table-cell">{copy.exDate}</th>
-                                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide w-32 hidden lg:table-cell">{copy.date}</th>
-                                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide w-36">{copy.announced}</th>
+                                <tr>
+                                    <th className="text-left w-28">{copy.ticker}</th>
+                                    <th className="text-left">{copy.event}</th>
+                                    <th className="text-left w-32 hidden sm:table-cell">{copy.type}</th>
+                                    <th className="text-left w-32 hidden md:table-cell">{copy.exDate}</th>
+                                    <th className="text-left w-32 hidden lg:table-cell">{copy.date}</th>
+                                    <th className="text-left w-36">{copy.announced}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -308,19 +309,19 @@ export default function EventsPage() {
                                 ) : (
                                     filtered.map(event => (
                                         <tr key={event.id}
-                                            className="border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                                            className="border-b border-slate-100 dark:border-slate-800 transition-colors">
                                             {/* Ticker */}
-                                            <td className="px-4 py-3">
+                                            <td>
                                                 <StockLink symbol={event.ticker} href={localizedPath(`/stock/${event.ticker}`, lang)}
                                                     className="flex items-center gap-2 group w-fit">
                                                     <StockLogo ticker={event.ticker} />
-                                                    <span className="font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                                    <span className="font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
                                                         {event.ticker}
                                                     </span>
                                                 </StockLink>
                                             </td>
                                             {/* Event description */}
-                                            <td className="px-4 py-3">
+                                            <td>
                                                 <p className="font-medium text-slate-800 dark:text-slate-200 leading-snug">
                                                     {event.eventTitleVi}
                                                 </p>
@@ -333,25 +334,25 @@ export default function EventsPage() {
                                                 </span>
                                             </td>
                                             {/* Category */}
-                                            <td className="px-4 py-3 hidden sm:table-cell">
+                                            <td className="hidden sm:table-cell">
                                                 <CategoryBadge cat={event.category} lang={lang} />
                                             </td>
                                             {/* Ex-right date */}
-                                            <td className="px-4 py-3 text-slate-500 dark:text-slate-400 tabular-nums hidden md:table-cell">
+                                            <td className="text-slate-500 dark:text-slate-400 hidden md:table-cell">
                                                 {fmtDate(event.exrightDate, locale)}
                                             </td>
                                             {/* Exercise/display date */}
-                                            <td className="px-4 py-3 text-slate-500 dark:text-slate-400 tabular-nums hidden lg:table-cell">
+                                            <td className="text-slate-500 dark:text-slate-400 hidden lg:table-cell">
                                                 {fmtDate(event.displayDate1, locale)}
                                             </td>
-                                            <td className="px-4 py-3 whitespace-nowrap text-slate-500 dark:text-slate-400 tabular-nums">
+                                            <td className="whitespace-nowrap text-slate-500 dark:text-slate-400">
                                                 {fmtDate(event.publicDate, locale)}
                                             </td>
                                         </tr>
                                     ))
                                 )}
                             </tbody>
-                        </table>
+                        </DataTable>
                     </div>
                 </div>
 

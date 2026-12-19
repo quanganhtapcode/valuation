@@ -1,9 +1,10 @@
 'use client';
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { apiFetch } from '@/lib/apiFetch';
 
 import { useState, useEffect } from 'react';
-import { Dialog, DialogPanel, Title, Select, SelectItem, Button, Icon } from '@tremor/react';
+import { Dialog, DialogPanel, Select, SelectItem, Button, Icon } from '@tremor/react';
 import { RiCloseLine, RiDownloadLine } from '@remixicon/react';
 import { cx } from '@/lib/utils';
 import { API_BASE, INDEX_MAP } from '@/lib/api';
@@ -88,7 +89,7 @@ export default function IndexHistoryModal({ isOpen, onClose, indexId, indexName 
         <Dialog open={isOpen} onClose={onClose} static={true} className="z-[100]">
             <DialogPanel className="max-w-6xl p-4 md:p-6 bg-tremor-background dark:bg-dark-tremor-background ring-1 ring-tremor-ring dark:ring-dark-tremor-ring">
                 <div className="flex justify-between items-center mb-4">
-                    <Title className="text-xl font-bold">Lịch sử {indexName}</Title>
+                    <TableTitle as="h2">Lịch sử {indexName}</TableTitle>
                     <button onClick={onClose} className="text-tremor-content-subtle hover:text-tremor-content">
                         <Icon icon={RiCloseLine} size="lg" />
                     </button>
@@ -106,28 +107,28 @@ export default function IndexHistoryModal({ isOpen, onClose, indexId, indexName 
                 </div>
 
                 <div className="overflow-x-auto max-h-[60vh] border border-tremor-border dark:border-dark-tremor-border rounded">
-                    <table className="w-full text-sm text-left whitespace-nowrap">
-                        <thead className="sticky top-0 bg-tremor-background-muted dark:bg-dark-tremor-background-muted text-tremor-content dark:text-dark-tremor-content">
+                    <DataTable variant="compact" className="text-left whitespace-nowrap">
+                        <thead className="sticky top-0 z-10">
                             <tr>
-                                <th className="px-3 py-2 border-b dark:border-dark-tremor-border font-semibold">Ngày</th>
-                                <th colSpan={2} className="px-3 py-2 border-b dark:border-dark-tremor-border text-center border-l dark:border-dark-tremor-border font-semibold">Thay đổi</th>
-                                <th colSpan={3} className="px-3 py-2 border-b dark:border-dark-tremor-border text-center border-l dark:border-dark-tremor-border font-semibold">Giá</th>
-                                <th colSpan={2} className="px-3 py-2 border-b dark:border-dark-tremor-border text-center border-l dark:border-dark-tremor-border font-semibold">GD khớp lệnh</th>
-                                <th colSpan={2} className="px-3 py-2 border-b dark:border-dark-tremor-border text-center border-l dark:border-dark-tremor-border font-semibold">GD thỏa thuận</th>
-                                <th className="px-3 py-2 border-b dark:border-dark-tremor-border text-center border-l dark:border-dark-tremor-border font-semibold">CK Tăng giảm</th>
+                                <th>Ngày</th>
+                                <th colSpan={2} className="text-center border-l">Thay đổi</th>
+                                <th colSpan={3} className="text-center border-l">Giá</th>
+                                <th colSpan={2} className="text-center border-l">GD khớp lệnh</th>
+                                <th colSpan={2} className="text-center border-l">GD thỏa thuận</th>
+                                <th className="text-center border-l">CK Tăng giảm</th>
                             </tr>
-                            <tr className="text-[11px] uppercase tracking-wider font-medium text-tremor-content-subtle dark:text-dark-tremor-content-subtle border-b dark:border-dark-tremor-border">
-                                <th className="px-3 py-1"></th>
-                                <th className="px-3 py-1 border-l dark:border-dark-tremor-border text-right">Giá trị</th>
-                                <th className="px-3 py-1 text-right">%</th>
-                                <th className="px-3 py-1 border-l dark:border-dark-tremor-border text-right">Đóng cửa</th>
-                                <th className="px-3 py-1 text-right">Cao nhất</th>
-                                <th className="px-3 py-1 text-right">Thấp nhất</th>
-                                <th className="px-3 py-1 border-l dark:border-dark-tremor-border text-right">KLGD (CP)</th>
-                                <th className="px-3 py-1 text-right">GTGD (Triệu)</th>
-                                <th className="px-3 py-1 border-l dark:border-dark-tremor-border text-right">KLGD (CP)</th>
-                                <th className="px-3 py-1 text-right">GTGD (Triệu)</th>
-                                <th className="px-3 py-1 border-l dark:border-dark-tremor-border text-center">T/Đ/G</th>
+                            <tr>
+                                <th></th>
+                                <th className="border-l text-right">Giá trị</th>
+                                <th className="text-right">%</th>
+                                <th className="border-l text-right">Đóng cửa</th>
+                                <th className="text-right">Cao nhất</th>
+                                <th className="text-right">Thấp nhất</th>
+                                <th className="border-l text-right">KLGD (CP)</th>
+                                <th className="text-right">GTGD (Triệu)</th>
+                                <th className="border-l text-right">KLGD (CP)</th>
+                                <th className="text-right">GTGD (Triệu)</th>
+                                <th className="border-l text-center">T/Đ/G</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -149,8 +150,8 @@ export default function IndexHistoryModal({ isOpen, onClose, indexId, indexName 
                                 const colorClass = isUp ? (isZero ? 'text-amber-500' : 'text-emerald-500') : 'text-red-500';
 
                                 return (
-                                    <tr key={idx} className="border-b dark:border-dark-tremor-border hover:bg-tremor-background-muted dark:hover:bg-dark-tremor-background-muted transition-colors font-medium">
-                                        <td className="px-3 py-2 text-tremor-content-strong dark:text-dark-tremor-content-strong">{row.tradingDate}</td>
+                                    <tr key={idx} className="border-b dark:border-dark-tremor-border transition-colors font-medium">
+                                        <td className="text-tremor-content-strong dark:text-dark-tremor-content-strong">{row.tradingDate}</td>
 
                                         <td className={cx("px-3 py-2 text-right border-l dark:border-dark-tremor-border", colorClass)}>
                                             {row.indexChange?.toFixed(2) || '0.00'}
@@ -162,28 +163,28 @@ export default function IndexHistoryModal({ isOpen, onClose, indexId, indexName 
                                         <td className={cx("px-3 py-2 text-right border-l dark:border-dark-tremor-border font-bold", colorClass)}>
                                             {row.closeIndex?.toLocaleString('en-US', { maximumFractionDigits: 2 }) || '0.00'}
                                         </td>
-                                        <td className="px-3 py-2 text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
+                                        <td className="text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
                                             {row.highestIndex?.toLocaleString('en-US', { maximumFractionDigits: 2 }) || '0.00'}
                                         </td>
-                                        <td className="px-3 py-2 text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
+                                        <td className="text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
                                             {row.lowestIndex?.toLocaleString('en-US', { maximumFractionDigits: 2 }) || '0.00'}
                                         </td>
 
-                                        <td className="px-3 py-2 text-right border-l dark:border-dark-tremor-border text-tremor-content-strong dark:text-dark-tremor-content-strong">
+                                        <td className="text-right border-l dark:border-dark-tremor-border text-tremor-content-strong dark:text-dark-tremor-content-strong">
                                             {row.totalMatchVolume?.toLocaleString('en-US') || '0'}
                                         </td>
-                                        <td className="px-3 py-2 text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
+                                        <td className="text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
                                             {((row.totalMatchValue || 0) / 1000000).toLocaleString('en-US', { maximumFractionDigits: 2 })}
                                         </td>
 
-                                        <td className="px-3 py-2 text-right border-l dark:border-dark-tremor-border text-tremor-content-strong dark:text-dark-tremor-content-strong">
+                                        <td className="text-right border-l dark:border-dark-tremor-border text-tremor-content-strong dark:text-dark-tremor-content-strong">
                                             {row.totalDealVolume?.toLocaleString('en-US') || '0'}
                                         </td>
-                                        <td className="px-3 py-2 text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
+                                        <td className="text-right text-tremor-content-strong dark:text-dark-tremor-content-strong">
                                             {((row.totalDealValue || 0) / 1000000).toLocaleString('en-US', { maximumFractionDigits: 2 })}
                                         </td>
 
-                                        <td className="px-3 py-2 text-center border-l dark:border-dark-tremor-border whitespace-nowrap">
+                                        <td className="text-center border-l dark:border-dark-tremor-border whitespace-nowrap">
                                             <span className="text-emerald-500 inline-block text-right">↑{row.totalStockUpPrice || 0}</span>
                                             <span className="text-amber-500 inline-block text-center px-2">●{row.totalStockNoChangePrice || 0}</span>
                                             <span className="text-red-500 inline-block text-left">↓{row.totalStockDownPrice || 0}</span>
@@ -192,7 +193,7 @@ export default function IndexHistoryModal({ isOpen, onClose, indexId, indexName 
                                 );
                             })}
                         </tbody>
-                    </table>
+                    </DataTable>
                 </div>
             </DialogPanel>
         </Dialog>

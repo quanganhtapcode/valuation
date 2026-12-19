@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiUrl } from '@/lib/apiCore';
 
@@ -757,17 +758,17 @@ function SectionedTable({
             </div>
             <div className="hidden md:block -mx-4">
                 <div className="overflow-x-auto overscroll-x-contain">
-                    <table className="min-w-[620px] w-full text-[13px] md:min-w-[900px]" style={{ borderCollapse: 'collapse' }}>
+                    <DataTable variant="financial" className="min-w-[620px] md:min-w-[900px]">
                 <thead>
-                    <tr className="border-b border-gray-100 dark:border-slate-800">
-                        <th className="sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] bg-white px-3 py-2.5 text-left text-[12px] font-medium text-gray-500 dark:bg-[#111827] dark:text-slate-400 md:min-w-[230px] md:max-w-none md:px-4">
+                    <tr>
+                        <th className="sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] text-left md:min-w-[230px] md:max-w-none">
                             <span>{copy.metric}</span>
                             {unitLabel && <span className="ml-2 text-[10px] font-normal text-gray-400 dark:text-slate-500">{unitLabel}</span>}
                         </th>
                         {displayRows.map((row, i) => {
                             const { label, isForecast } = renderPeriod(row);
                             return (
-                                <th key={i} className={cx('min-w-[104px] px-3 py-2.5 text-right text-[12px] font-medium text-gray-500 dark:text-slate-400 md:px-4', i === 0 ? 'text-blue-600 dark:text-blue-400' : '')}>
+                                <th key={i} className="min-w-[104px] text-right">
                                     <span className="inline-flex items-center justify-end gap-1">
                                         {label}
                                         {isForecast && (
@@ -787,7 +788,7 @@ function SectionedTable({
                     {sections.map((section, sectionIdx) => (
                         <React.Fragment key={sectionIdx}>
                             <tr>
-                                <td className="sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] border-y border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-[#172031] md:min-w-[230px] md:max-w-none md:px-4">
+                                <td className="sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] border-y border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-[#172031] md:min-w-[230px] md:max-w-none">
                                     <span className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{getSectionTitle ? getSectionTitle(section.title) : section.title}</span>
                                 </td>
                                 {displayRows.length > 0 && (
@@ -831,7 +832,7 @@ function SectionedTable({
                                             isGrandTotal ? 'font-semibold text-gray-900 dark:text-white' : '',
                                             isTotal ? 'font-medium text-gray-800 dark:text-slate-100' : '',
                                             !isTotal && !isGrandTotal ? 'text-gray-700 dark:text-slate-300' : '',
-                                            isIndented ? 'pl-8 italic text-gray-500 dark:text-slate-400' : '',
+                                            isIndented ? '!pl-8 italic text-gray-500 dark:text-slate-400' : '',
                                         )}>
                                             <span className="block truncate md:whitespace-nowrap" title={label}>{label}</span>
                                         </td>
@@ -850,7 +851,7 @@ function SectionedTable({
                         </React.Fragment>
                     ))}
                 </tbody>
-                    </table>
+                    </DataTable>
                 </div>
             </div>
         </>
@@ -1211,7 +1212,7 @@ export default function FinancialsTab({
     return (
         <div className="space-y-3">
             <div className="flex w-full items-center justify-between gap-2">
-                <h3 className="min-w-0 text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong sm:text-tremor-title">{tFin.title}</h3>
+                <TableTitle className="min-w-0">{tFin.title}</TableTitle>
                 <div className="flex min-w-0 shrink-0 items-center gap-1 sm:gap-2 [&>div:first-child]:max-w-[96px] [&>div:nth-child(2)]:max-w-[66px] sm:[&>div:first-child]:max-w-none sm:[&>div:nth-child(2)]:max-w-none">
                     <StockTabDropdown label={<><span className="sm:hidden">{activeTab === 'income' ? 'I.S' : activeTabLabel}</span><span className="hidden sm:inline">{activeTabLabel}</span></>} value={activeTab} onChange={(tab) => setActiveTab(tab as ReportType)} options={TABS} ariaLabel={activeTabLabel} />
                     <StockTabDropdown label={periodLabel} value={displayMode} onChange={(mode) => setDisplayMode(mode as DisplayMode)} options={[{ id: 'annual', label: tFin.year }, { id: 'quarterly', label: tFin.quarter }]} ariaLabel={tFin.year} />

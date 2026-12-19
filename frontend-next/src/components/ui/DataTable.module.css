@@ -1,0 +1,102 @@
+.title {
+    color: #0f172a;
+    min-width: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+h2.title {
+    font-size: 1.125rem;
+}
+
+:global(.dark) .title {
+    color: #f1f5f9;
+}
+
+.table {
+    --head-bg: #f8fafc;
+    --head-text: #475569;
+    --head-rule: #e2e8f0;
+    --row-rule: #f1f5f9;
+    --row-hover: rgb(59 130 246 / 5%);
+    --gutter: 12px;
+    --row-height: 48px;
+    --row-padding: 10px;
+    width: 100%;
+    text-align: left;
+    font-size: 13px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+}
+
+:global(.dark) .table {
+    --head-bg: #1e293b;
+    --head-text: #cbd5e1;
+    --head-rule: #334155;
+    --row-rule: #1e293b;
+    --row-hover: rgb(96 165 250 / 9%);
+}
+
+.table[data-variant="compact"] {
+    --gutter: 8px;
+    --row-height: 40px;
+    --row-padding: 7px;
+}
+
+.table[data-variant="financial"] {
+    --row-height: 42px;
+    --row-padding: 8px;
+}
+
+/* Opaque cells keep pinned labels readable when scrolling in two directions. */
+.table > thead > tr > th {
+    height: 40px;
+    padding: 4px var(--gutter);
+    background-color: var(--head-bg);
+    border-color: var(--head-rule);
+    border-bottom-width: 1px;
+    color: var(--head-text);
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.table > tbody > tr > :is(td:not([colspan]), th:not([scope="rowgroup"])) {
+    height: var(--row-height);
+    padding: var(--row-padding) var(--gutter);
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.table > tbody > tr:not(:last-child) > :is(td, th) {
+    border-bottom: 1px solid var(--row-rule);
+}
+
+@media (hover: hover) {
+    .table > tbody > tr:hover > :is(td, th:not([scope="rowgroup"])) {
+        background-image: linear-gradient(var(--row-hover), var(--row-hover));
+    }
+}
+
+@media (min-width: 640px) {
+    h2.title {
+        font-size: 1.25rem;
+    }
+
+    .table {
+        --gutter: 16px;
+        font-size: 14px;
+    }
+
+    .table[data-variant="compact"] {
+        --gutter: 12px;
+    }
+
+    .table > thead > tr > th {
+        height: 44px;
+        font-size: 13px;
+    }
+}

@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import React, { useEffect, useState, useTransition } from 'react';
 import Pagination from '@/components/ui/Pagination';
 import { formatNumber } from '@/lib/api';
@@ -88,7 +89,7 @@ function PriceHistoryTab({ symbol, data: allPriceData, isLoading, hasError, onLo
 
             <div className="flex w-full items-center justify-between gap-3">
                 <div>
-                    <h3 className="text-tremor-title font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{copy.title}</h3>
+                    <TableTitle>{copy.title}</TableTitle>
                 </div>
                 {/* Toolbar */}
                     <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
@@ -113,42 +114,42 @@ function PriceHistoryTab({ symbol, data: allPriceData, isLoading, hasError, onLo
             ) : (
                 <div className="space-y-3">
                     <div className="w-full overflow-x-auto rounded-xl border border-tremor-border bg-white shadow-sm dark:border-dark-tremor-border dark:bg-gray-950">
-                        <table className="w-full border-collapse min-w-[600px]">
-                            <thead className="bg-gray-50/50 dark:bg-gray-900/50">
+                        <DataTable className="border-collapse min-w-[600px]">
+                            <thead>
                                 <tr>
-                                    <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-tremor-content dark:text-dark-tremor-content border-b border-tremor-border dark:border-dark-tremor-border">{copy.date}</th>
-                                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-tremor-content dark:text-dark-tremor-content border-b border-tremor-border dark:border-dark-tremor-border">{copy.open}</th>
-                                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-tremor-content dark:text-dark-tremor-content border-b border-tremor-border dark:border-dark-tremor-border">{copy.high}</th>
-                                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-tremor-content dark:text-dark-tremor-content border-b border-tremor-border dark:border-dark-tremor-border">{copy.low}</th>
-                                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-tremor-content dark:text-dark-tremor-content border-b border-tremor-border dark:border-dark-tremor-border">{copy.close}</th>
-                                    <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wider text-tremor-content dark:text-dark-tremor-content border-b border-tremor-border dark:border-dark-tremor-border">{copy.volume}</th>
+                                    <th className="text-left">{copy.date}</th>
+                                    <th className="text-right">{copy.open}</th>
+                                    <th className="text-right">{copy.high}</th>
+                                    <th className="text-right">{copy.low}</th>
+                                    <th className="text-right">{copy.close}</th>
+                                    <th className="text-right">{copy.volume}</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                                 {pagedData.map((item, idx) => (
-                                    <tr key={idx} className="hover:bg-gray-50/50 dark:hover:bg-gray-900/50 transition-colors">
-                                        <td className="px-4 py-3 text-sm font-medium text-tremor-content-strong dark:text-dark-tremor-content-strong">
+                                    <tr key={idx} className="transition-colors">
+                                        <td className="font-medium text-tremor-content-strong dark:text-dark-tremor-content-strong">
                                             {new Date(String(item.time).replace(' ', 'T')).toISOString().split('T')[0]}
                                         </td>
-                                        <td className="px-4 py-3 text-right text-sm text-tremor-content dark:text-dark-tremor-content">
+                                        <td className="text-right text-tremor-content dark:text-dark-tremor-content">
                                             {formatNumber(item.open)}
                                         </td>
-                                        <td className="px-4 py-3 text-right text-sm text-tremor-content dark:text-dark-tremor-content">
+                                        <td className="text-right text-tremor-content dark:text-dark-tremor-content">
                                             {formatNumber(item.high)}
                                         </td>
-                                        <td className="px-4 py-3 text-right text-sm text-tremor-content dark:text-dark-tremor-content">
+                                        <td className="text-right text-tremor-content dark:text-dark-tremor-content">
                                             {formatNumber(item.low)}
                                         </td>
-                                        <td className="px-4 py-3 text-right text-sm text-tremor-content dark:text-dark-tremor-content">
+                                        <td className="text-right text-tremor-content dark:text-dark-tremor-content">
                                             {formatNumber(item.close)}
                                         </td>
-                                        <td className="px-4 py-3 text-right text-sm font-semibold text-emerald-600 dark:text-emerald-500">
+                                        <td className="text-right font-semibold text-emerald-600 dark:text-emerald-500">
                                             {formatNumber(item.volume)}
                                         </td>
                                     </tr>
                                 ))}
                             </tbody>
-                        </table>
+                        </DataTable>
                     </div>
 
                     {/* Pagination controls */}

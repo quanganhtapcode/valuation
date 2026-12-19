@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import LabelLanguage from '@/components/Downloads/LabelLanguage';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiFetch } from '@/lib/apiFetch';
@@ -43,7 +44,7 @@ const FIELD_SECTIONS: Array<{ id: FieldCodeSection; tableId: TableId }> = [
 ];
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
-    return <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">{n}</span><h2 className="font-bold">{title}</h2></div><div className="p-5">{children}</div></section>;
+    return <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><div className="flex items-center gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800"><span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 text-xs font-bold text-white">{n}</span><TableTitle as="h2">{title}</TableTitle></div><div className="p-5">{children}</div></section>;
 }
 
 export default function DownloadsPage() {
@@ -275,7 +276,7 @@ function ExportSchema({ lang }: { lang: 'vi' | 'en' }) {
                 ['Notes', 'field_code, field_name_en, value', 'string / float', 'Non-empty note items, exported as a list rather than a matrix.', 'VND; reporting period'],
             ],
         };
-    return <Reference title={copy.title}><div className="overflow-x-auto"><table className="w-full min-w-[760px] border-collapse text-left text-sm"><thead><tr className="border-b border-slate-200 text-xs font-bold uppercase text-slate-500 dark:border-slate-800">{copy.headers.map((header) => <th key={header} className="px-3 py-3 first:pl-0">{header}</th>)}</tr></thead><tbody>{copy.rows.map((row) => <tr key={row[0]} className="border-b border-slate-100 align-top dark:border-slate-800">{row.map((value, index) => <td key={index} className="px-3 py-3 first:pl-0">{index === 1 ? <code className="text-xs text-blue-700 dark:text-blue-300">{value}</code> : value}</td>)}</tr>)}</tbody></table></div></Reference>;
+    return <Reference title={copy.title}><div className="overflow-x-auto"><DataTable className="min-w-[760px] border-collapse text-left"><thead><tr>{copy.headers.map((header) => <th key={header}>{header}</th>)}</tr></thead><tbody>{copy.rows.map((row) => <tr key={row[0]} className="border-b border-slate-100 align-top dark:border-slate-800">{row.map((value, index) => <td key={index}>{index === 1 ? <code className="text-xs text-blue-700 dark:text-blue-300">{value}</code> : value}</td>)}</tr>)}</tbody></DataTable></div></Reference>;
 }
 
 function VariablesReference({ title, lang, fieldCodes, loading, selectedSection, onSelectSection }: { title: string; lang: 'vi' | 'en'; fieldCodes: FieldCodeMap; loading: boolean; selectedSection: FieldCodeSection; onSelectSection: (section: FieldCodeSection) => void }) {
@@ -284,5 +285,5 @@ function VariablesReference({ title, lang, fieldCodes, loading, selectedSection,
 }
 
 function Reference({ title, children }: { title: string; children: React.ReactNode }) {
-    return <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 md:p-7"><h2 className="text-xl font-bold">{title}</h2><div className="mt-5">{children}</div></section>;
+    return <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 md:p-7"><TableTitle as="h2">{title}</TableTitle><div className="mt-5">{children}</div></section>;
 }

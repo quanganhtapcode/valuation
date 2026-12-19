@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiFetch } from '@/lib/apiFetch';
 
@@ -118,7 +119,7 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
         <DialogPanel className="w-full max-w-5xl overflow-hidden rounded-2xl bg-white p-0 text-slate-900 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800">
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800 sm:px-6 sm:py-4">
                 <div className="min-w-0">
-                    <h2 id="macro-history-title" className="text-base font-bold leading-snug sm:text-lg">{series.title}</h2>
+                    <TableTitle as="h2" id="macro-history-title">{series.title}</TableTitle>
                     <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{series.unit} · {series.source}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-1">
@@ -164,7 +165,7 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
                         <div id="macro-history-content">
                             {!filtered.length ? <div className="flex h-64 items-center justify-center text-center text-sm text-slate-500 dark:text-slate-400">{c.empty}</div>
                                 : view === 'chart' ? <MacroSeriesChart points={filtered} label={series.title} formatValue={series.formatValue} formatAxis={series.formatAxis} />
-                                    : <div className="space-y-4"><div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"><table className="w-full text-sm"><thead className="bg-slate-50 text-xs text-slate-500 dark:bg-slate-950 dark:text-slate-400"><tr><th className="px-3 py-3 text-left">{c.date}</th><th className="px-3 py-3 text-right">{c.value} ({series.unit})</th><th className="px-3 py-3 text-right">{c.change}</th></tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">{rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map(point => <tr key={point.date}><td className="whitespace-nowrap px-3 py-3 tabular-nums text-slate-500 dark:text-slate-400">{macroDate(point.date, lang)}</td><td className="px-3 py-3 text-right font-medium tabular-nums">{series.formatValue(point.close)}</td><td className="px-3 py-3 text-right tabular-nums text-slate-500 dark:text-slate-400">{point.change === null ? '—' : `${point.change > 0 ? '+' : ''}${series.formatValue(point.change)}`}</td></tr>)}</tbody></table></div><Pagination page={currentPage} totalPages={totalPages} onPageChange={setPage} /></div>}
+                                    : <div className="space-y-4"><div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"><DataTable variant="compact"><thead><tr><th className="text-left">{c.date}</th><th className="text-right">{c.value} ({series.unit})</th><th className="text-right">{c.change}</th></tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">{rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map(point => <tr key={point.date}><td className="whitespace-nowrap text-slate-500 dark:text-slate-400">{macroDate(point.date, lang)}</td><td className="text-right font-medium">{series.formatValue(point.close)}</td><td className="text-right text-slate-500 dark:text-slate-400">{point.change === null ? '—' : `${point.change > 0 ? '+' : ''}${series.formatValue(point.change)}`}</td></tr>)}</tbody></DataTable></div><Pagination page={currentPage} totalPages={totalPages} onPageChange={setPage} /></div>}
                         </div>
                         {points.length > 0 && <p className="text-xs text-slate-400 dark:text-slate-500">{c.available}: {macroDate(points[0].date, lang)} – {macroDate(points.at(-1)!.date, lang)}</p>}
                     </>}

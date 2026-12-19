@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { calculateValuation } from '@/lib/stockApi';
 import { isModelAvailable, reconcileModelSelection, weightedValuation, type ModelKey } from '@/lib/valuationModels';
@@ -14,7 +15,6 @@ import {
     Col,
     TextInput,
     Callout,
-    Table,
     TableHead,
     TableHeaderCell,
     TableBody,
@@ -588,10 +588,10 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
 
             {result?.valuations && (
                 <Card>
-                    <Title className="mb-0.5">{copy.modelResults}</Title>
+                    <TableTitle className="mb-0.5">{copy.modelResults}</TableTitle>
                     <Text className="mb-4">{userCustomizedModels ? copy.modelResultsHint : copy.policyWeightsHint}</Text>
                     <div className="overflow-x-auto">
-                        <Table>
+                        <div className="overflow-auto"><DataTable variant="financial" className="border-separate border-spacing-0 text-left">
                             <TableHead>
                                 <TableRow>
                                     <TableHeaderCell>{copy.model}</TableHeaderCell>
@@ -653,7 +653,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                                     <TableCell />
                                 </TableRow>
                             </TableBody>
-                        </Table>
+                        </DataTable></div>
                     </div>
                 </Card>
             )}

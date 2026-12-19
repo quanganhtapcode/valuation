@@ -1,5 +1,6 @@
 'use client';
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { fetchStockTechnical, type TechnicalApiResponse, type TechnicalPivot, type TechnicalRating, type TechnicalSignal, type TechnicalTimeframe } from '@/lib/stockTechnical';
 import { useEffect, useState } from 'react';
@@ -145,25 +146,25 @@ function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSign
         <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
                 <div className="flex items-center justify-between gap-3">
-                    <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h4>
+                    <TableTitle as="h4">{title}</TableTitle>
                     <span className="text-xs text-slate-500 dark:text-slate-400">{rows.length} {copy.signals}</span>
                 </div>
             </div>
             <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-                <thead className="bg-gray-50 text-xs font-medium uppercase tracking-wide text-gray-500 dark:bg-gray-800/70 dark:text-gray-400">
+            <DataTable variant="compact" className="text-left">
+                <thead>
                     <tr>
-                        <th className="px-4 py-2">{copy.indicator}</th>
-                        <th className="px-4 py-2 text-right">{copy.value}</th>
-                        <th className="px-4 py-2 text-right">{copy.assessment}</th>
+                        <th>{copy.indicator}</th>
+                        <th className="text-right">{copy.value}</th>
+                        <th className="text-right">{copy.assessment}</th>
                     </tr>
                 </thead>
                 <tbody>
                     {rows.length > 0 ? rows.map((row, index) => (
                         <tr key={`${row.name || 'signal'}-${index}`} className="border-t border-gray-100 dark:border-gray-800">
-                            <td className="px-4 py-3 font-medium text-gray-700 dark:text-gray-200">{row.name || '-'}</td>
-                            <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-gray-900 dark:text-gray-100">{valueText(row.value)}</td>
-                            <td className="whitespace-nowrap px-4 py-3 text-right">
+                            <td className="font-medium text-gray-700 dark:text-gray-200">{row.name || '-'}</td>
+                            <td className="whitespace-nowrap text-right text-gray-900 dark:text-gray-100">{valueText(row.value)}</td>
+                            <td className="whitespace-nowrap text-right">
                                 <span className={`inline-flex whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold ${ratingBadgeClass(row.rating)}`}>
                                     {ratingLabel(row.rating, lang)}
                                 </span>
@@ -175,7 +176,7 @@ function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSign
                         </tr>
                     )}
                 </tbody>
-            </table>
+            </DataTable>
             </div>
         </div>
     );
@@ -205,25 +206,25 @@ function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: 'vi' | 'en' 
     return (
         <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <div className="mb-3">
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{copy.pivotLevels}</h4>
+                <TableTitle as="h4">{copy.pivotLevels}</TableTitle>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{copy.pivotSubtitle}</p>
             </div>
 
             <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                    <thead className="border-y border-slate-100 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-300">
-                        <tr><th className="px-3 py-3 text-left font-medium">{localizedCopy[lang].components_StockDetail_TechnicalTab.level}</th><th className="px-3 py-3 text-right font-medium">Classic</th><th className="px-3 py-3 text-right font-medium">Fibonacci</th></tr>
+                <DataTable variant="compact">
+                    <thead>
+                        <tr><th className="text-left">{localizedCopy[lang].components_StockDetail_TechnicalTab.level}</th><th className="text-right">Classic</th><th className="text-right">Fibonacci</th></tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {classicRows.map(row => (
                             <tr key={row.label} className={row.label === 'Pivot' ? 'bg-slate-50 dark:bg-slate-800' : ''}>
-                                <th scope="row" className={`px-3 py-3 text-left font-semibold ${row.label.startsWith('R') ? 'text-rose-700 dark:text-rose-400' : row.label.startsWith('S') ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}`}>{row.label}</th>
-                                <td className="px-3 py-3 text-right tabular-nums text-slate-900 dark:text-slate-100">{valueText(row.value)}</td>
-                                <td className="px-3 py-3 text-right tabular-nums text-slate-900 dark:text-slate-100">{valueText(fibonacciRows.find(fib => fib.label === `Fib ${row.label}`)?.value)}</td>
+                                <th scope="row" className={`text-left font-semibold ${row.label.startsWith('R') ? 'text-rose-700 dark:text-rose-400' : row.label.startsWith('S') ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}`}>{row.label}</th>
+                                <td className="text-right text-slate-900 dark:text-slate-100">{valueText(row.value)}</td>
+                                <td className="text-right text-slate-900 dark:text-slate-100">{valueText(fibonacciRows.find(fib => fib.label === `Fib ${row.label}`)?.value)}</td>
                             </tr>
                         ))}
                     </tbody>
-                </table>
+                </DataTable>
                 <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{localizedCopy[lang].components_StockDetail_TechnicalTab.rResistanceSSupportPivotPivot}</p>
             </div>
         </div>
@@ -277,7 +278,7 @@ export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabPro
             {/* Header */}
             <div className="flex w-full items-center justify-between gap-3">
                 <div>
-                    <h3 className="text-tremor-title font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{copy.title}</h3>
+                    <TableTitle>{copy.title}</TableTitle>
                 </div>
                 <div className="flex shrink-0 gap-2">
                     <StockTabDropdown

@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { useEffect, useState } from 'react';
 import StockLink from '@/components/StockLink';
@@ -43,10 +44,10 @@ export default function StockComparison({ symbols, lang, onRemove }: { symbols: 
   const left = symbols.includes(pair[0]) ? pair[0] : symbols[0];
   const right = symbols.includes(pair[1]) && pair[1] !== left ? pair[1] : symbols.find(symbol => symbol !== left);
   const mobileSymbols = [left, right].filter((symbol): symbol is string => !!symbol);
-  const renderTable = (visibleSymbols: string[], mobile: boolean) => <table className="w-full table-fixed text-sm">
-    <thead><tr className="border-b border-slate-200 dark:border-slate-700">
-      <th className={`${mobile ? 'w-[42%]' : 'w-56'} px-3 py-3 text-left font-medium text-slate-500`}>{localizedCopy[lang].components_Screener_StockComparison.metric}</th>
-      {visibleSymbols.map(symbol => <th key={symbol} className="px-2 py-3 text-right"><StockLink symbol={symbol} className="text-blue-600 dark:text-blue-400" href={localizedPath(`/stock/${symbol}`, lang)}>{symbol}</StockLink></th>)}
+  const renderTable = (visibleSymbols: string[], mobile: boolean) => <DataTable variant="compact" className="table-fixed">
+    <thead><tr>
+      <th className={`${mobile ? 'w-[42%]' : 'w-56'} text-left`}>{localizedCopy[lang].components_Screener_StockComparison.metric}</th>
+      {visibleSymbols.map(symbol => <th key={symbol} className="text-right"><StockLink symbol={symbol} className="text-blue-600 dark:text-blue-400" href={localizedPath(`/stock/${symbol}`, lang)}>{symbol}</StockLink></th>)}
     </tr></thead>
     <tbody>{metrics.map(metric => {
       const values = rows.map(row => row?.[metric.key]).filter((value): value is number => typeof value === 'number' && Number.isFinite(value));
@@ -56,11 +57,11 @@ export default function StockComparison({ symbols, lang, onRemove }: { symbols: 
         {visibleSymbols.map(symbol => {
           const value = current?.items.find(item => item.ticker === symbol)?.[metric.key];
           const valid = typeof value === 'number' && Number.isFinite(value);
-          return <td key={symbol} className={`px-2 py-3 text-right font-medium tabular-nums ${valid && low !== high ? value === high ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200' : value === low ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200' : '' : ''}`}>{valid ? (value / (metric.scale ?? 1)).toLocaleString(localizedCopy[lang].components_Screener_StockComparison.enUS, { maximumFractionDigits: 2 }) : '—'}</td>;
+          return <td key={symbol} className={`text-right font-medium ${valid && low !== high ? value === high ? 'bg-blue-50 text-blue-800 dark:bg-blue-950/40 dark:text-blue-200' : value === low ? 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-200' : '' : ''}`}>{valid ? (value / (metric.scale ?? 1)).toLocaleString(localizedCopy[lang].components_Screener_StockComparison.enUS, { maximumFractionDigits: 2 }) : '—'}</td>;
         })}
       </tr>;
     })}</tbody>
-  </table>;
+  </DataTable>;
   return <section className="overflow-hidden rounded-xl border border-blue-200 bg-white dark:border-blue-900 dark:bg-slate-900" aria-label={localizedCopy[lang].components_Screener_StockComparison.stockComparison}>
     <div className="flex flex-wrap items-center gap-2 p-3">
       <span className="mr-auto text-sm font-semibold">{localizedCopy[lang].components_Screener_StockComparison.selected} {symbols.length}/5</span>
@@ -70,7 +71,7 @@ export default function StockComparison({ symbols, lang, onRemove }: { symbols: 
     </div>
     {open && symbols.length >= 2 && <div id="stock-comparison-content" className="border-t border-slate-200 dark:border-slate-700">
       <div className="p-3">
-        <h2 className="font-semibold">{localizedCopy[lang].components_Screener_StockComparison.stockComparison}</h2>
+        <TableTitle as="h2">{localizedCopy[lang].components_Screener_StockComparison.stockComparison}</TableTitle>
         <p className="mt-1 text-sm leading-5 text-slate-500">{localizedCopy[lang].components_Screener_StockComparison.blueHighestAmberLowestInYour}</p>
       </div>
       {current?.error ? <p role="alert" className="p-3">{current.error} <button className="min-h-11 px-3 underline" onClick={() => setRetry(value => value + 1)}>{localizedCopy[lang].components_Screener_StockComparison.retry}</button></p> : !current ? <p role="status" className="p-3">{localizedCopy[lang].components_Screener_StockComparison.loading}</p> : <>

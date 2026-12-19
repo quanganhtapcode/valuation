@@ -1,6 +1,7 @@
 'use client';
 
 
+import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiUrl } from '@/lib/apiCore';
 
@@ -13,7 +14,6 @@ import StockLink from '@/components/StockLink';
 import { localizedPath } from '@/lib/localePath';
 import {
     Card,
-    Table,
     TableHead,
     TableRow,
     TableHeaderCell,
@@ -183,7 +183,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
     return (
         <div className="space-y-3">
             <div className="flex w-full flex-wrap items-center justify-between gap-3">
-                <h3 className="text-tremor-title font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Peers</h3>
+                <TableTitle>Peers</TableTitle>
                 <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
                     {medianPe !== null && (
                         <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300">
@@ -209,7 +209,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                 </div>
             ) : (
                 <div className="px-4 pb-4">
-                    <Table className="max-h-[720px] [&>table]:border-separate [&>table]:border-spacing-0">
+                    <div className="max-h-[720px] overflow-auto"><DataTable variant="financial" className="border-separate border-spacing-0 text-left">
                         <TableHead>
                             <TableRow>
                                 {[
@@ -219,7 +219,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                                     <TableHeaderCell
                                         key={label}
                                         className={cx(
-                                            'sticky top-0 z-20 border-b border-tremor-border bg-white text-tremor-content-strong dark:border-dark-tremor-border dark:bg-gray-900 dark:text-dark-tremor-content-strong',
+                                            'sticky top-0 z-20',
                                             i > 0 ? 'text-right' : 'left-0 z-30'
                                         )}
                                     >
@@ -261,7 +261,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                                                 ) : (
                                                     <StockLink symbol={peer.symbol}
                                                         href={localizedPath(`/stock/${peer.symbol}`, lang)}
-                                                        className="font-bold text-tremor-default text-tremor-content-strong dark:text-dark-tremor-content-strong hover:text-blue-600 dark:hover:text-blue-400 hover:underline transition-colors"
+                                                        className="font-semibold text-blue-600 dark:text-blue-400 hover:underline transition-colors"
                                                     >
                                                         {peer.symbol}
                                                     </StockLink>
@@ -307,7 +307,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                                 );
                             })}
                         </TableBody>
-                    </Table>
+                    </DataTable></div>
                 </div>
                 )}
             </Card>
