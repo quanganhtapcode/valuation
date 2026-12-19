@@ -13,7 +13,7 @@
     --color-text-secondary: #667085;
 
     /* Primary - Blue accent */
-    --color-primary: #155eef;
+    --color-primary: #2563eb;
     --color-primary-hover: #004eeb;
     --color-primary-active: #1e40af;
     --color-primary-light: #eff6ff;
@@ -86,6 +86,7 @@
     --color-border-light: #172238;
     --color-primary: #60a5fa;
     --color-primary-hover: #93c5fd;
+    --color-primary-light: #172554;
 }
 
 /* ============================================================

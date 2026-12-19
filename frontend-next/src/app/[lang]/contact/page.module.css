@@ -93,7 +93,7 @@
 }
 
 .highlight {
-    background: rgba(13, 150, 104, 0.05);
+    background: var(--color-primary-light);
     border-left: 4px solid var(--color-primary);
     padding: 20px;
     border-radius: 0 12px 12px 0;

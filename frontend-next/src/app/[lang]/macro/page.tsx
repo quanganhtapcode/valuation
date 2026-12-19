@@ -223,16 +223,16 @@ function Sparkline({ points, tone }: { points: PricePoint[]; tone: 'up' | 'down'
     const range = max - min || 1;
     const coords = values.map((value, index) => [
         (index / (values.length - 1)) * width,
-        height - 3 - ((value - min) / range) * (height - 6),
+        min === max ? height / 2 : height - 3 - ((value - min) / range) * (height - 6),
     ]);
     const line = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-    const stroke = tone === 'up' ? '#059669' : tone === 'down' ? '#e11d48' : '#64748b';
+    const lineColor = tone === "up" ? "text-emerald-600 dark:text-emerald-400" : tone === "down" ? "text-rose-600 dark:text-rose-400" : "text-slate-500 dark:text-slate-400";
     const [lastX, lastY] = coords[coords.length - 1];
     return (
-        <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className="shrink-0 overflow-visible" aria-hidden="true">
-            <polygon points={`0,${height} ${line} ${width},${height}`} fill={stroke} opacity={0.08} />
-            <polyline points={line} fill="none" stroke={stroke} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
-            <circle cx={lastX} cy={lastY} r={2.75} fill={stroke} />
+        <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className={`shrink-0 overflow-visible ${lineColor}`} aria-hidden="true">
+            <polygon points={`0,${height} ${line} ${width},${height}`} fill="currentColor" opacity={0.08} />
+            <polyline points={line} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
+            <circle cx={lastX} cy={lastY} r={2.75} fill="currentColor" />
         </svg>
     );
 }
@@ -278,7 +278,7 @@ function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: Pr
                 </div>
                 <span aria-hidden="true" className="shrink-0 text-sm text-slate-300 transition-colors group-hover:text-blue-600 dark:text-slate-600 dark:group-hover:text-blue-400">↗</span>
             </div>
-            <div className="mt-5 flex w-full items-end justify-between gap-3">
+            <div className="mt-5 flex w-full flex-wrap items-end justify-between gap-3">
                 <div className="min-w-0">
                     <p className="flex flex-wrap items-baseline gap-x-1.5 text-slate-900 dark:text-slate-50">
                         <span className="text-2xl font-bold tabular-nums tracking-tight">{latest?.value ?? '—'}</span>
@@ -292,7 +292,7 @@ function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: Pr
                 <Sparkline points={points} tone={tone} />
             </div>
             <div className="mt-auto w-full pt-4">
-                <p className="border-t border-slate-100 pt-2.5 text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                <p className="border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
                     {copy.date}: <span className="tabular-nums">{summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span>
                 </p>
             </div>
