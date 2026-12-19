@@ -94,7 +94,7 @@ function SkeletonCard() {
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
     return (
         <div className="mb-2 sm:mb-4">
-            <h2 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">{title}</h2>
+            <h2 className="text-sm font-semibold text-slate-700 sm:text-base sm:text-slate-900 dark:text-slate-300 sm:dark:text-slate-100">{title}</h2>
             <p className="mt-0.5 hidden text-xs text-slate-500 sm:block dark:text-slate-400">{subtitle}</p>
         </div>
     );
@@ -104,25 +104,40 @@ function MarketTableColumns() {
     return <colgroup><col className="w-[28%]" /><col className="w-[18%]" /><col className="hidden w-[18%] sm:table-column" /><col className="hidden w-[18%] sm:table-column" /><col className="w-[18%]" /></colgroup>;
 }
 
-function MarketSnapshotTable({ items, snapshots, showFlags = true }: { items: readonly FFCardDef[]; snapshots: Map<string, FFPrice>; showFlags?: boolean }) {
+type SnapshotGroup = { title?: string; note?: string; items: readonly FFCardDef[] };
+
+function MarketSnapshotTable({ groups, snapshots }: { groups: SnapshotGroup[]; snapshots: Map<string, FFPrice> }) {
     const { lang } = useLanguage();
     const common = translations[lang].common;
-    const marketFlag = (channel: string) => channel.startsWith('Nikkei') ? '🇯🇵' : channel.startsWith('KOSPI') ? '🇰🇷' : channel.startsWith('ASX') ? '🇦🇺' : channel.startsWith('DAX') ? '🇩🇪' : channel.startsWith('FTSE') ? '🇬🇧' : channel.startsWith('CAC') || channel.startsWith('STOXX') ? '🇪🇺' : '🇺🇸';
     return (
         <div className="overflow-x-auto border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
             <table className="w-full table-fixed text-left text-sm">
                 <MarketTableColumns />
-                <thead className="border-b border-slate-200 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300">
+                <thead className="border-b border-slate-200 text-xs font-medium text-slate-500 sm:text-sm sm:font-semibold sm:text-slate-700 dark:border-slate-800 dark:text-slate-400 sm:dark:text-slate-300">
                     <tr><th className="px-3 py-2 sm:py-3 md:px-4">{common.name}</th><th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.latest}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.open}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.change}</th><th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.changePercent}</th></tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                    {items.map((item) => {
-                        const snap = snapshots.get(item.channel);
-                        const change = snap ? snap.price - snap.dayOpen : null;
-                        const up = (snap?.changePercent ?? 0) >= 0;
-                        return <tr key={item.channel} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"><td className="px-3 py-2.5 sm:py-3.5 font-semibold text-slate-900 md:px-4 dark:text-slate-100">{showFlags && <span className="mr-2 sm:mr-3">{marketFlag(item.channel)}</span>}{item.label}</td><td className="px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums md:px-4">{snap ? item.fmt(snap.price) : <span className="inline-block h-4 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />}</td><td className="hidden px-3 py-2.5 sm:py-3.5 text-right tabular-nums sm:table-cell md:px-4">{snap ? item.fmt(snap.dayOpen) : '—'}</td><td className={`hidden px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums sm:table-cell md:px-4 ${up ? 'text-emerald-600' : 'text-rose-600'}`}>{change === null ? '—' : `${change >= 0 ? '+' : ''}${item.fmt(change)}`}</td><td className={`px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums md:px-4 ${up ? 'text-emerald-600' : 'text-rose-600'}`}>{snap ? `${snap.changePercent >= 0 ? '+' : ''}${snap.changePercent.toFixed(2)}%` : '—'}</td></tr>;
-                    })}
-                </tbody>
+                {groups.map((group, index) => (
+                    <tbody key={group.title ?? index} className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {group.title && <tr className="bg-slate-50/80 dark:bg-slate-800/40">
+                            <th colSpan={5} scope="rowgroup" className="px-3 py-1.5 text-xs font-semibold text-slate-500 md:px-4 dark:text-slate-400">
+                                {group.title}{group.note && <span className="ml-2 hidden font-normal text-slate-400 sm:inline dark:text-slate-500">{group.note}</span>}
+                            </th>
+                        </tr>}
+                        {group.items.map((item) => {
+                            const snap = snapshots.get(item.channel);
+                            const change = snap ? snap.price - snap.dayOpen : null;
+                            const up = (snap?.changePercent ?? 0) >= 0;
+                            const tone = up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+                            return <tr key={item.channel} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60">
+                                <td className="px-3 py-2.5 font-medium text-slate-900 sm:py-3.5 md:px-4 dark:text-slate-100">{item.label}</td>
+                                <td className="px-3 py-2.5 text-right tabular-nums sm:py-3.5 md:px-4">{snap ? item.fmt(snap.price) : <span className="inline-block h-4 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />}</td>
+                                <td className="hidden px-3 py-2.5 text-right tabular-nums text-slate-500 sm:table-cell sm:py-3.5 md:px-4">{snap ? item.fmt(snap.dayOpen) : '—'}</td>
+                                <td className={`hidden px-3 py-2.5 text-right font-medium tabular-nums sm:table-cell sm:py-3.5 md:px-4 ${tone}`}>{change === null ? '—' : `${change >= 0 ? '+' : ''}${item.fmt(change)}`}</td>
+                                <td className={`px-3 py-2.5 text-right font-medium tabular-nums sm:py-3.5 md:px-4 ${tone}`}>{snap ? `${snap.changePercent >= 0 ? '+' : ''}${snap.changePercent.toFixed(2)}%` : '—'}</td>
+                            </tr>;
+                        })}
+                    </tbody>
+                ))}
             </table>
         </div>
     );
@@ -139,7 +154,7 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
             <div className="overflow-x-auto border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                 <table className="w-full table-fixed text-left text-sm">
                     <MarketTableColumns />
-                    <thead className="border-b border-slate-200 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300">
+                    <thead className="border-b border-slate-200 text-xs font-medium text-slate-500 sm:text-sm sm:font-semibold sm:text-slate-700 dark:border-slate-800 dark:text-slate-400 sm:dark:text-slate-300">
                         <tr>
                             <th className="px-3 py-2 sm:py-3 md:px-4">{common.name}</th>
                             <th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.latest}</th>
@@ -157,11 +172,11 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
                                 event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
                                 openHistory(item.symbol);
                             }} className="cursor-pointer transition-colors hover:bg-blue-50/60 dark:hover:bg-blue-950/20">
-                                <td className="px-3 py-2.5 sm:py-3.5 md:px-4"><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-semibold text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
-                                <td className="px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums md:px-4">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
+                                <td className="px-3 py-2.5 sm:py-3.5 md:px-4"><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-medium text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
+                                <td className="px-3 py-2.5 sm:py-3.5 text-right tabular-nums md:px-4">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
                                 <td className="hidden px-3 py-2.5 sm:py-3.5 text-right tabular-nums sm:table-cell md:px-4">{format(item.price - item.change)}</td>
-                                <td className={`hidden px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums sm:table-cell md:px-4 ${tone}`}>{isVnd ? fmtVndChange(item.change) : fmtUsdChange(item.change)}</td>
-                                <td className={`px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums md:px-4 ${tone}`}>{item.changePercent >= 0 ? '+' : ''}{item.changePercent.toFixed(2)}%</td>
+                                <td className={`hidden px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums sm:table-cell md:px-4 ${tone}`}>{isVnd ? fmtVndChange(item.change) : fmtUsdChange(item.change)}</td>
+                                <td className={`px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums md:px-4 ${tone}`}>{item.changePercent >= 0 ? '+' : ''}{item.changePercent.toFixed(2)}%</td>
 
                             </tr>;
                         })}
@@ -376,7 +391,6 @@ function WorldTab() {
     const { lang } = useLanguage();
     const copy = translations[lang].macro.global;
     const [view, setView]           = useState<'indices' | 'fx' | 'commodities'>('indices');
-    const [region, setRegion]       = useState<'asia' | 'europe' | 'americas'>('asia');
     const [rates, setRates]         = useState<RatesData | null>(null);
     const [ratesLoading, setRL]     = useState(true);
     const [ffForex, setFfForex]     = useState<Map<string, FFPrice>>(new Map());
@@ -415,12 +429,11 @@ function WorldTab() {
 
     const fxRates     = rates?.exchange_rates ?? [];
     const commodities = rates?.commodities    ?? [];
-    const regionItems = region === 'asia' ? FF_ASIA_CHANNELS : region === 'europe' ? FF_EUROPE_CHANNELS : FF_AMERICAS_CHANNELS;
-    const regionalCopy = region === 'asia'
-        ? { title: copy.asia, hours: 'Tokyo 7:00–13:30 · Sydney 7:00–13:00' }
-        : region === 'europe'
-            ? { title: copy.europe, hours: 'Frankfurt/London 14:00–22:30' }
-            : { title: copy.americas, hours: 'NYSE/NASDAQ 20:30–03:00' };
+    const indexGroups: SnapshotGroup[] = [
+        { title: copy.asia, note: `Tokyo 7:00–13:30 · Sydney 7:00–13:00 · ${copy.vietnamTime}`, items: FF_ASIA_CHANNELS },
+        { title: copy.europe, note: `Frankfurt/London 14:00–22:30 · ${copy.vietnamTime}`, items: FF_EUROPE_CHANNELS },
+        { title: copy.americas, note: `NYSE/NASDAQ 20:30–03:00 · ${copy.vietnamTime}`, items: FF_AMERICAS_CHANNELS },
+    ];
 
     return (
         <div className="space-y-4 sm:space-y-6">
@@ -431,18 +444,7 @@ function WorldTab() {
                 options={[{ id: 'indices', label: copy.indices }, { id: 'fx', label: copy.currencies }, { id: 'commodities', label: copy.commodities }]}
             />
 
-            {view === 'indices' && <section>
-                <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                    <SegmentedControl
-                        ariaLabel={regionalCopy.title}
-                        value={region}
-                        onChange={setRegion}
-                        options={[{ id: 'asia', label: copy.asia }, { id: 'europe', label: copy.europe }, { id: 'americas', label: copy.americas }]}
-                    />
-                    <p className="hidden shrink-0 text-xs text-slate-500 sm:block dark:text-slate-400">{regionalCopy.hours} · {copy.vietnamTime}</p>
-                </div>
-                <MarketSnapshotTable items={regionItems} snapshots={ffIndices} />
-            </section>}
+            {view === 'indices' && <MarketSnapshotTable groups={indexGroups} snapshots={ffIndices} />}
 
             {/* VND Exchange Rates */}
             {view === 'fx' && <><section>
@@ -459,7 +461,7 @@ function WorldTab() {
                 <SectionHeader title={copy.globalFx} subtitle={copy.globalFxSubtitle} />
                 <div className="space-y-4">
                     <div className="hidden md:block"><TradingViewForexTable /></div>
-                    <MarketSnapshotTable items={FF_FOREX_CHANNELS} snapshots={ffForex} showFlags={false} />
+                    <MarketSnapshotTable groups={[{ items: FF_FOREX_CHANNELS }]} snapshots={ffForex} />
                 </div>
             </section></>}
 

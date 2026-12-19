@@ -25,7 +25,7 @@ interface SegmentedControlProps<T extends string> {
  */
 export default function SegmentedControl<T extends string>({ options, value, onChange, ariaLabel, className = '' }: SegmentedControlProps<T>) {
     return (
-        <div className={`max-w-full overflow-x-auto ${className}`}>
+        <div className={`max-w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}>
             <div role="group" aria-label={ariaLabel} className="inline-flex gap-0.5 rounded-lg bg-slate-100 p-1 dark:bg-slate-800/80">
                 {options.map((option) => {
                     const active = option.id === value;
@@ -39,8 +39,8 @@ export default function SegmentedControl<T extends string>({ options, value, onC
                             onClick={() => onChange(option.id)}
                             className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                 active
-                                    ? 'bg-white text-blue-700 shadow-sm dark:bg-slate-950 dark:text-blue-400'
-                                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                                    ? 'bg-white font-semibold text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
+                                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                             }`}
                         >
                             {option.label}
