@@ -14,6 +14,7 @@ import { type FundDetail, type FundPrice, type FundSnapshot } from '@/lib/fundsA
 import { fundIssuers } from '@/lib/fundIssuers';
 import { formatFundDisplayName } from '@/lib/fundDisplayName';
 import { compareFundHistories, fundCagr, type ComparisonRange } from '@/lib/fundComparison';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 
 const colors = chartSeriesColors;
 const ranges: ComparisonRange[] = ['ytd', '1m', '3m', '6m', '1y', '3y', '5y', 'all'];
@@ -91,7 +92,7 @@ export default function FundsComparison({ funds, initialDetail }: { funds?: Fund
     const missingHistory = selected.filter(symbol => loaded[symbol] && loaded[symbol].history.length < 2);
     return <div className="space-y-4 border-y border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900">
         <section className="min-w-0" aria-label={localizedCopy[lang].components_Funds_FundsComparison.fundComparisonChart}>
-            <div className="mb-3 flex gap-1 overflow-x-auto">{ranges.map(value => <button key={value} onClick={() => setRange(value)} aria-pressed={range === value} className={`shrink-0 rounded-full border px-2.5 py-1.5 text-xs font-medium ${range === value ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700'}`}>{value === 'all' ? (localizedCopy[lang].components_Funds_FundsComparison.all) : value.toUpperCase()}</button>)}</div>
+            <SegmentedControl className="mb-3" ariaLabel={localizedCopy[lang].components_Funds_FundsComparison.fundComparisonChart} value={range} onChange={setRange} options={ranges.map(value => ({ id: value, label: value === 'all' ? localizedCopy[lang].components_Funds_FundsComparison.all : value.toUpperCase() }))} />
             {busy ? <p role="status" className="py-20 text-center text-sm text-slate-500">{localizedCopy[lang].components_Funds_FundsComparison.loadingNAVHistory}</p> : data.length > 1 ? <>
                 <div className="mb-3 flex flex-wrap items-center justify-end gap-2 text-xs text-slate-500">
                     <label className="flex items-center gap-2">{localizedCopy[lang].components_Funds_FundsComparison.from}<input type="date" value={dateLabel(first.time)} min={dateLabel(data[0].time)} max={dateLabel(data[Math.max(0, endIndex - 1)].time)} onChange={event => setDate('start', event.target.value)} className="min-w-0 rounded border border-slate-200 bg-transparent p-2 dark:border-slate-700" /></label>

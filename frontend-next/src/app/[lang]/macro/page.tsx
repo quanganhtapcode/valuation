@@ -13,6 +13,7 @@ import { getFFWS, FFPrice } from '@/lib/ffWS';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/translations';
 import TradingViewForexTable from '@/components/Macro/TradingViewForexTable';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import {
     FF_ALL_INDEX_CHANNELS,
     FF_AMERICAS_CHANNELS,
@@ -339,27 +340,16 @@ function VietnamMacroTab() {
     return (
         <div className="space-y-5">
             <section>
-                <SectionHeader title={copy.vietnamIndicators} subtitle={copy.subtitles[activeSubTab]} />
-                <div className="flex flex-wrap gap-2">
-                    {VIETNAM_SUBTABS.map((tab) => (
-                        <button
-                            key={tab.id}
-                            onClick={() => {
-                                setActiveSubTab(tab.id);
-                            }}
-                            className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                                activeSubTab === tab.id
-                                    ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-300'
-                                    : 'border-slate-200 bg-white text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 hover:border-blue-300 dark:hover:border-blue-700'
-                            }`}
-                        >
-                            {copy.tabs[tab.id]}
-                        </button>
-                    ))}
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <SegmentedControl
+                        ariaLabel={copy.vietnamIndicators}
+                        value={activeSubTab}
+                        onChange={setActiveSubTab}
+                        options={VIETNAM_SUBTABS.map(tab => ({ id: tab.id, label: copy.tabs[tab.id], hint: copy.subtitles[tab.id] }))}
+                    />
+                    <p className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{copy.subtitles[activeSubTab]}</p>
                 </div>
-
-                <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{localizedCopy[lang].app_lang_macro_page.selectAnIndicatorToViewIts}</p>
-                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                     {activeSymbols.map(sym => <VietnamIndicatorCard key={sym} sym={sym} onOpen={() => setSelected(sym)} points={history?.tab === activeSubTab ? history.data[sym] ?? [] : null} />)}
                 </div>
 
@@ -441,8 +431,15 @@ function WorldTab() {
             </div>
 
             {view === 'indices' && <section>
-                <SectionHeader title={regionalCopy.title} subtitle={`${regionalCopy.hours} · ${copy.vietnamTime}`} />
-                <div className="mb-4 flex flex-wrap gap-2">{([['asia', copy.asia], ['europe', copy.europe], ['americas', copy.americas]] as const).map(([id, label]) => <button key={id} type="button" onClick={() => setRegion(id)} className={`rounded-full border px-4 py-2 text-sm font-semibold ${region === id ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-300' : 'border-slate-200 text-slate-600 dark:border-slate-800 dark:text-slate-300'}`}>{label}</button>)}</div>
+                <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <SegmentedControl
+                        ariaLabel={regionalCopy.title}
+                        value={region}
+                        onChange={setRegion}
+                        options={[{ id: 'asia', label: copy.asia }, { id: 'europe', label: copy.europe }, { id: 'americas', label: copy.americas }]}
+                    />
+                    <p className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{regionalCopy.hours} · {copy.vietnamTime}</p>
+                </div>
                 <MarketSnapshotTable items={regionItems} snapshots={ffIndices} />
             </section>}
 

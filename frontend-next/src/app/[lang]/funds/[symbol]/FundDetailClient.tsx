@@ -9,6 +9,7 @@ import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YA
 import { useLanguage } from '@/contexts/LanguageContext';
 import { fundDetailCopy } from '@/lib/fundDetailCopy';
 import type { FundDetail } from '@/lib/fundsApi';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 
 const FundsComparison = dynamic(() => import('@/components/Funds/FundsComparison'), {
     loading: () => <div aria-busy="true" className="h-[520px] animate-pulse rounded-lg bg-slate-100 dark:bg-slate-800" />,
@@ -54,9 +55,7 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
             <section aria-labelledby="nav-history-title">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <h2 id="nav-history-title" className="text-lg font-bold">{t.history}</h2>
-                    <div className="flex flex-wrap items-center gap-2">
-                        {periods.map(period => <button key={period.key} aria-pressed={range === period.key} onClick={() => setRange(period.key)} className={`rounded-full border px-3 py-1.5 text-sm font-medium ${range === period.key ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700'}`}>{period.label}</button>)}
-                    </div>
+                    <SegmentedControl ariaLabel={t.history} value={range} onChange={setRange} options={periods.map(period => ({ id: period.key, label: period.label }))} />
                 </div>
                 {detail.history_stale && <p role="status" className="mb-3 text-sm text-amber-600">{detail.history_available ? t.stale : t.noHistory}</p>}
                 {points.length > 1 ? <div className="h-[340px] sm:h-[420px]">
