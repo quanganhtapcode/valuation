@@ -68,7 +68,7 @@ const INDEX_TABS = [
     { id: 'upcom',   label: 'UPCOM'    },
 ];
 
-const PE_COLOR  = chartColors.secondary;
+const PE_COLOR  = chartColors.primary;
 const PB_COLOR  = chartColors.tertiary;
 const AREA_COLOR = '#0E6BFF';
 

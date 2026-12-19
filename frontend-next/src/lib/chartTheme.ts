@@ -1,6 +1,6 @@
 /** Shared chart semantics. Neutral colors are defined in globals.css. */
 export const chartColors = {
-    primary: '#059669', secondary: '#2563eb', tertiary: '#7c3aed',
+    primary: '#2563eb', secondary: '#059669', tertiary: '#7c3aed',
     positive: '#059669', negative: '#e11d48', warning: '#d97706',
 };
 export const chartSeriesColors = [chartColors.primary, chartColors.secondary, chartColors.tertiary, chartColors.negative, chartColors.warning, '#0891b2', '#db2777', '#64748b'];

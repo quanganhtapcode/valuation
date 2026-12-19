@@ -27,7 +27,7 @@ interface HistoricalData {
     volume: number;
 }
 
-const CROSSHAIR_COLOR = chartColors.secondary;
+const CROSSHAIR_COLOR = chartColors.primary;
 
 interface TradingViewChartProps {
     data: HistoricalData[];

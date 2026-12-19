@@ -36,9 +36,9 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
     return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <div className="mx-auto max-w-[1600px] space-y-6 p-4 md:p-6">
             <header className="mb-5">
-                <Link href={`/${lang}/funds`} className="text-sm text-slate-500 hover:text-emerald-600">← {t.back}</Link>
-                <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{fund.short_name} <span className="text-emerald-600 dark:text-emerald-400">{t.history}</span></h1>
-                <div className="mt-2 h-1 w-32 rounded bg-emerald-500" />
+                <Link href={`/${lang}/funds`} className="text-sm text-slate-500 hover:text-blue-600">← {t.back}</Link>
+                <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{fund.short_name} <span className="text-blue-600 dark:text-blue-400">{t.history}</span></h1>
+                <div className="mt-2 h-1 w-32 rounded bg-blue-500" />
                 <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 md:text-base">{fund.name}</p>
                 <FundsTabs value={tab} onChange={value => { setTab(value); if (value === 'compare') setComparisonVisited(true); }} />
             </header>
@@ -55,7 +55,7 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <h2 id="nav-history-title" className="text-lg font-bold">{t.history}</h2>
                     <div className="flex flex-wrap items-center gap-2">
-                        {periods.map(period => <button key={period.key} aria-pressed={range === period.key} onClick={() => setRange(period.key)} className={`rounded-full border px-3 py-1.5 text-sm font-medium ${range === period.key ? 'border-emerald-600 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400' : 'border-slate-200 dark:border-slate-700'}`}>{period.label}</button>)}
+                        {periods.map(period => <button key={period.key} aria-pressed={range === period.key} onClick={() => setRange(period.key)} className={`rounded-full border px-3 py-1.5 text-sm font-medium ${range === period.key ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-400' : 'border-slate-200 dark:border-slate-700'}`}>{period.label}</button>)}
                     </div>
                 </div>
                 {detail.history_stale && <p role="status" className="mb-3 text-sm text-amber-600">{detail.history_available ? t.stale : t.noHistory}</p>}
@@ -64,7 +64,7 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
                         <CartesianGrid strokeDasharray="3 4" stroke="var(--chart-grid)" vertical={false} />
                         <XAxis dataKey="time" type="number" scale="time" domain={['dataMin', 'dataMax']} minTickGap={60} tick={chartAxisTick} axisLine={false} tickLine={false} tickFormatter={value => new Date(Number(value)).toISOString().slice(0, 7)} />
                         <YAxis width={75} domain={['auto', 'auto']} tick={chartAxisTick} axisLine={false} tickLine={false} tickFormatter={value => format(Number(value))} />
-                        <Tooltip cursor={chartCursor} content={({ active, payload, label }) => active && payload?.length ? <div className={chartTooltipClass}><p className="text-slate-500">{new Date(Number(label)).toISOString().slice(0, 10)}</p><p className="mt-1 font-semibold text-emerald-600">NAV: {format(Number(payload[0].value))} VNĐ/CCQ</p></div> : null} />
+                        <Tooltip cursor={chartCursor} content={({ active, payload, label }) => active && payload?.length ? <div className={chartTooltipClass}><p className="text-slate-500">{new Date(Number(label)).toISOString().slice(0, 10)}</p><p className="mt-1 font-semibold text-blue-600">NAV: {format(Number(payload[0].value))} VNĐ/CCQ</p></div> : null} />
                         <Line type="monotone" dataKey="nav" stroke={chartColors.primary} strokeWidth={2} dot={false} isAnimationActive={false} />
                     </LineChart></ResponsiveContainer>
                 </div> : <p className="py-12 text-center text-sm text-slate-500">{t.noHistory}</p>}

@@ -153,7 +153,7 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
                             return <tr key={item.symbol} onClick={event => {
                                 event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
                                 openHistory(item.symbol);
-                            }} className="cursor-pointer transition-colors hover:bg-emerald-50/60 dark:hover:bg-emerald-950/20">
+                            }} className="cursor-pointer transition-colors hover:bg-blue-50/60 dark:hover:bg-blue-950/20">
                                 <td className="px-3 py-3.5 md:px-4"><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-semibold text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
                                 <td className="px-3 py-3.5 text-right font-medium tabular-nums md:px-4">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
                                 <td className="hidden px-3 py-3.5 text-right tabular-nums sm:table-cell md:px-4">{format(item.price - item.change)}</td>
@@ -217,11 +217,11 @@ function VietnamTvRow({ sym, points, onOpen }: { sym: string; points: PricePoint
     return <tr onClick={event => {
         event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
         onOpen();
-    }} className="group cursor-pointer border-b border-slate-100 transition-colors hover:bg-emerald-50/60 dark:border-slate-800 dark:hover:bg-emerald-950/20">
+    }} className="group cursor-pointer border-b border-slate-100 transition-colors hover:bg-blue-50/60 dark:border-slate-800 dark:hover:bg-blue-950/20">
         <td className="px-3 py-3.5 md:px-4">
             <button type="button" aria-haspopup="dialog" aria-label={`${label}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`}
-                className="rounded text-left font-semibold outline-none transition-colors group-hover:text-emerald-700 focus-visible:underline focus-visible:underline-offset-4 dark:group-hover:text-emerald-400">
-                {label}<span aria-hidden="true" className="ml-2 inline-block text-emerald-600 dark:text-emerald-400">↗</span>
+                className="rounded text-left font-semibold outline-none transition-colors group-hover:text-blue-700 focus-visible:underline focus-visible:underline-offset-4 dark:group-hover:text-blue-400">
+                {label}<span aria-hidden="true" className="ml-2 inline-block text-blue-600 dark:text-blue-400">↗</span>
             </button>
             <p className="mt-0.5 text-xs text-slate-500">{macroUnit(cfg.unitLabel, lang)}</p>
         </td>
@@ -422,9 +422,9 @@ export default function MacroPage() {
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
                 <header className="mb-5">
                     <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
-                        {copy.pageTitle} <span className="text-emerald-600 dark:text-emerald-400">{copy.pageAccent}</span>
+                        {copy.pageTitle} <span className="text-blue-600 dark:text-blue-400">{copy.pageAccent}</span>
                     </h1>
-                    <div className="mt-2 h-1 w-32 rounded bg-emerald-500" />
+                    <div className="mt-2 h-1 w-32 rounded bg-blue-500" />
                     <p className="mt-3 max-w-4xl text-sm text-slate-600 dark:text-slate-300 md:text-base">{copy.pageSubtitle}</p>
                     <div className="mt-5 flex overflow-x-auto border-b border-slate-200 dark:border-slate-800">
                         {tabs.map(tab => (

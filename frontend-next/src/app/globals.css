@@ -12,7 +12,7 @@
     --color-text: #202124;
     --color-text-secondary: #667085;
 
-    /* Primary - Green accent */
+    /* Primary - Blue accent */
     --color-primary: #155eef;
     --color-primary-hover: #004eeb;
     --color-primary-active: #1e40af;
@@ -426,4 +426,4 @@ img {
     font-size: 12px;
 }
 .recharts-surface:focus:not(:focus-visible) { outline: none; }
-.recharts-surface:focus-visible { outline: 1px solid #059669; outline-offset: 2px; }
+.recharts-surface:focus-visible { outline: 1px solid var(--color-primary); outline-offset: 2px; }

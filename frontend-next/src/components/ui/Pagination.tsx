@@ -12,7 +12,7 @@ interface PaginationProps {
 
 export default function Pagination({ page, totalPages, onPageChange, disabled = false, hasNext = true }: PaginationProps) {
     const { messages: { pagination } } = useI18n();
-    const buttonClass = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-300 dark:disabled:hover:border-slate-700 dark:disabled:hover:bg-slate-950 dark:disabled:hover:text-slate-200';
+    const buttonClass = 'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 transition hover:border-blue-500 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:hover:text-slate-700 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200 dark:hover:bg-blue-950/30 dark:hover:text-blue-300 dark:disabled:hover:border-slate-700 dark:disabled:hover:bg-slate-950 dark:disabled:hover:text-slate-200';
 
     return (
         <nav aria-label={pagination.label} className="flex items-center justify-center gap-3">

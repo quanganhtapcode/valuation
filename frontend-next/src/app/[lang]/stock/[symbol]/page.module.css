@@ -939,7 +939,7 @@
     padding: 0 12px;
     height: 32px;
     /* Match Toggle Height */
-    background: #10b981;
+    background: #2563eb;
     color: white;
     border: none;
     border-radius: 6px;
@@ -954,7 +954,7 @@
 }
 
 .downloadBtn:hover {
-    background: #059669;
+    background: #1d4ed8;
 }
 
 /* Stock Header Compact Layout */

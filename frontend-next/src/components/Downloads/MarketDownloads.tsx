@@ -150,7 +150,7 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
                     <details className="mt-3"><summary className="cursor-pointer font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.exportedColumns}</summary><p className="mt-2 break-words font-mono text-xs text-slate-500">{columns?.join(', ')}</p></details>
                 </div>}
                 <div className="flex flex-wrap items-center gap-4">
-                    <button type="submit" disabled={!dataset?.available} className="rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? (localizedCopy[lang].components_Downloads_MarketDownloads.preparing) : (localizedCopy[lang].components_Downloads_MarketDownloads.downloadMarketData)}</button>
+                    <button type="submit" disabled={!dataset?.available} className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? (localizedCopy[lang].components_Downloads_MarketDownloads.preparing) : (localizedCopy[lang].components_Downloads_MarketDownloads.downloadMarketData)}</button>
                     <p className="text-xs text-slate-500">{localizedCopy[lang].components_Downloads_MarketDownloads.upTo100000RowsPer}</p>
                 </div>
             </fieldset>

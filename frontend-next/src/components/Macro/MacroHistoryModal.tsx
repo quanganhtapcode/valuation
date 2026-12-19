@@ -113,22 +113,22 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
     return <Dialog open onClose={close} className="fixed inset-0 z-[100]" aria-label={series.title}>
         <DialogPanel className="w-full max-w-5xl overflow-hidden rounded-2xl bg-white p-0 text-slate-900 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-4 dark:border-slate-800 sm:px-6">
-                <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">{c.detail}</p><h2 id="macro-history-title" className="mt-1 text-lg font-bold sm:text-xl">{series.title}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{series.unit}</p></div>
-                <button type="button" onClick={close} aria-label={c.close} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:hover:bg-slate-800"><RiCloseLine className="h-5 w-5" /></button>
+                <div className="min-w-0"><p className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">{c.detail}</p><h2 id="macro-history-title" className="mt-1 text-lg font-bold sm:text-xl">{series.title}</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{series.unit}</p></div>
+                <button type="button" onClick={close} aria-label={c.close} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-slate-800"><RiCloseLine className="h-5 w-5" /></button>
             </div>
             <div className="max-h-[75dvh] space-y-4 sm:space-y-5 overflow-y-auto p-4 sm:p-6">
                 <div className="flex items-center gap-2 sm:gap-3">
                     <label className="relative min-w-0 flex-1 sm:max-w-56">
                         <span className="sr-only">{c.range}</span>
                         <select value={range} onChange={event => selectRange(Number(event.target.value))} disabled={loading || error || !points.length}
-                            className="h-10 w-full min-w-0 appearance-none rounded-lg border border-slate-200 bg-slate-50 py-2 pl-3 pr-8 text-sm font-medium text-slate-700 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
+                            className="h-10 w-full min-w-0 appearance-none rounded-lg border border-slate-200 bg-slate-50 py-2 pl-3 pr-8 text-sm font-medium text-slate-700 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200">
                             {RANGES.map(days => <option key={days} value={days}>{days === 0 ? c.all : days === 365 ? localizedCopy[lang].components_Macro_MacroHistoryModal.oneYear : `${days / 365} ${c.year}`}</option>)}
                         </select>
                         <RiArrowDownSLine aria-hidden="true" className="pointer-events-none absolute right-2 top-3 h-4 w-4 text-slate-400" />
                     </label>
-                    <button type="button" onClick={download} disabled={loading || error || !filtered.length} className="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-emerald-600 px-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"><RiDownloadLine className="h-4 w-4" />{c.csv}</button>
+                    <button type="button" onClick={download} disabled={loading || error || !filtered.length} className="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-blue-600 px-3 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40 sm:px-4"><RiDownloadLine className="h-4 w-4" />{c.csv}</button>
                 </div>
-                {loading ? <div role="status" className="flex h-72 items-center justify-center text-sm text-slate-500"><span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-emerald-600" />{c.loading}</div>
+                {loading ? <div role="status" className="flex h-72 items-center justify-center text-sm text-slate-500"><span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600" />{c.loading}</div>
                     : error ? <div role="alert" className="py-12 text-center"><p className="text-sm text-rose-600 dark:text-rose-400">{c.failed}</p><button type="button" onClick={() => { setLoading(true); setError(false); setAttempt(value => value + 1); }} className="mt-3 rounded-lg border border-slate-200 px-4 py-2 text-sm dark:border-slate-700">{c.retry}</button></div>
                     : <>
                         {stats.length > 0 && <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-4">{stats.map((stat, index) => <div key={stat.label} className={`items-center justify-between gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-950 sm:block sm:p-4 ${index === 0 ? 'flex' : 'hidden'}`}><p className="text-xs text-slate-500 dark:text-slate-400">{stat.label}</p><p className="break-words text-lg font-semibold tabular-nums sm:mt-1">{series.formatValue(stat.value)}</p></div>)}</div>}
@@ -139,7 +139,7 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
                                 setView(next);
                                 document.getElementById(`macro-${next}-tab`)?.focus();
                             }
-                        }} onClick={() => setView(tab)} className={`border-b-2 px-3 py-3 text-sm font-semibold ${view === tab ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400' : 'border-transparent text-slate-500 dark:text-slate-400'}`}>{c[tab]}</button>)}</div><span className="text-xs tabular-nums text-slate-400">{filtered.length} {c.points}</span></div>
+                        }} onClick={() => setView(tab)} className={`border-b-2 px-3 py-3 text-sm font-semibold ${view === tab ? 'border-blue-600 text-blue-700 dark:text-blue-400' : 'border-transparent text-slate-500 dark:text-slate-400'}`}>{c[tab]}</button>)}</div><span className="text-xs tabular-nums text-slate-400">{filtered.length} {c.points}</span></div>
                         <div id="macro-history-content" role="tabpanel" aria-labelledby={`macro-${view}-tab`}>
                             {!filtered.length ? <div className="flex h-64 items-center justify-center text-center text-sm text-slate-500 dark:text-slate-400">{c.empty}</div>
                                 : view === 'chart' ? <MacroSeriesChart points={filtered} label={series.title} formatValue={series.formatValue} formatAxis={series.formatAxis} />

@@ -200,7 +200,7 @@ export default function EventsPage() {
                             className={`flex min-w-0 flex-col items-center rounded-lg border px-0.5 py-2 text-center transition-colors sm:min-h-36 sm:items-stretch sm:p-4 sm:text-left focus-visible:outline-2 focus-visible:outline-blue-500 ${dateInput === day.date
                                 ? 'border-blue-400 bg-blue-50 dark:border-slate-500 dark:bg-slate-700'
                                 : 'border-slate-200 bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800'}`}>
-                            <span className={`inline-block pb-1 text-xs font-bold tabular-nums sm:mb-2 sm:self-start sm:text-base ${dateInput === day.date ? 'border-b-2 border-emerald-500' : 'border-b-2 border-transparent'}`}>{shortDate(day.date)}</span>
+                            <span className={`inline-block pb-1 text-xs font-bold tabular-nums sm:mb-2 sm:self-start sm:text-base ${dateInput === day.date ? 'border-b-2 border-blue-500' : 'border-b-2 border-transparent'}`}>{shortDate(day.date)}</span>
                             <span className="mt-1 text-[10px] text-slate-500 dark:text-slate-400 sm:hidden">{loading ? "…" : error ? "—" : day.events.length}</span>
                             <div className="hidden sm:block">
                             {loading ? <div className="h-14 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />

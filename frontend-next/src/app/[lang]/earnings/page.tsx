@@ -50,8 +50,8 @@ function SortHeader({ label, column, sortKey, sortDirection, onSort }: {
     const active = sortKey === column;
     return (
         <th className="px-4 py-3 text-right">
-            <button type="button" onClick={() => onSort(column)} className="inline-flex items-center gap-1 font-semibold hover:text-emerald-600 dark:hover:text-emerald-400">
-                {label}<span aria-hidden="true" className={active ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}>{active ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span>
+            <button type="button" onClick={() => onSort(column)} className="inline-flex items-center gap-1 font-semibold hover:text-blue-600 dark:hover:text-blue-400">
+                {label}<span aria-hidden="true" className={active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}>{active ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span>
             </button>
         </th>
     );
@@ -102,9 +102,9 @@ export default function EarningsPage() {
                 <header className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                         <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
-                            {copy.title} <span className="text-emerald-600 dark:text-emerald-400">{copy.accent}</span>
+                            {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
                         </h1>
-                        <div className="mt-2 h-1 w-32 rounded bg-emerald-500" />
+                        <div className="mt-2 h-1 w-32 rounded bg-blue-500" />
                         <p className="mt-3 max-w-4xl text-sm text-slate-600 dark:text-slate-300 md:text-base">
                             {data?.quarter ? `${data.quarter} · ` : ''}{copy.description}
                         </p>
@@ -119,8 +119,8 @@ export default function EarningsPage() {
                         <table className="w-full min-w-[980px] text-sm">
                             <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-400">
                             <tr>
-                                <th className="px-4 py-3"><button type="button" onClick={() => handleSort('public_date')} className="inline-flex items-center gap-1 font-semibold hover:text-emerald-600 dark:hover:text-emerald-400">{copy.published}<span aria-hidden="true" className={sortKey === 'public_date' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}>{sortKey === 'public_date' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></button></th>
-                                <th className="px-4 py-3"><button type="button" onClick={() => handleSort('ticker')} className="inline-flex items-center gap-1 font-semibold hover:text-emerald-600 dark:hover:text-emerald-400">{copy.company}<span aria-hidden="true" className={sortKey === 'ticker' ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}>{sortKey === 'ticker' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></button></th>
+                                <th className="px-4 py-3"><button type="button" onClick={() => handleSort('public_date')} className="inline-flex items-center gap-1 font-semibold hover:text-blue-600 dark:hover:text-blue-400">{copy.published}<span aria-hidden="true" className={sortKey === 'public_date' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}>{sortKey === 'public_date' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></button></th>
+                                <th className="px-4 py-3"><button type="button" onClick={() => handleSort('ticker')} className="inline-flex items-center gap-1 font-semibold hover:text-blue-600 dark:hover:text-blue-400">{copy.company}<span aria-hidden="true" className={sortKey === 'ticker' ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}>{sortKey === 'ticker' ? (sortDirection === 'asc' ? '↑' : '↓') : '↕'}</span></button></th>
                                 <SortHeader label={copy.revenue} column="revenue" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
                                 <SortHeader label="YoY" column="revenue_yoy" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
                                 <SortHeader label="QoQ" column="revenue_qoq" sortKey={sortKey} sortDirection={sortDirection} onSort={handleSort} />
@@ -131,10 +131,10 @@ export default function EarningsPage() {
                         </thead>
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                             {sortedReleases.map(item => (
-                                <tr key={item.ticker} className="hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20">
+                                <tr key={item.ticker} className="hover:bg-blue-50/50 dark:hover:bg-blue-950/20">
                                     <td className="whitespace-nowrap px-4 py-3 text-slate-500 dark:text-slate-400">{new Date(item.public_date).toLocaleDateString(locale)}</td>
                                     <td className="px-4 py-3">
-                                        <StockLink symbol={item.ticker} href={localizedPath(`/stock/${item.ticker}`, lang)} className="font-semibold text-emerald-600 hover:underline dark:text-emerald-400">{item.ticker}</StockLink>
+                                        <StockLink symbol={item.ticker} href={localizedPath(`/stock/${item.ticker}`, lang)} className="font-semibold text-blue-600 hover:underline dark:text-blue-400">{item.ticker}</StockLink>
                                         <span className="ml-2 text-slate-600 dark:text-slate-300">{lang === 'en' ? item.name_en : item.name}</span>
                                     </td>
                                     <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{fmtBn(item.revenue, locale, translations[lang].units.billionVnd)}</td>

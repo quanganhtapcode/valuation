@@ -326,9 +326,9 @@ export default function ForeignPage() {
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-5">
                     <div>
                         <h1 className="text-3xl md:text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
-                            {copy.title} <span className="text-emerald-600 dark:text-emerald-400">{copy.accent}</span>
+                            {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
                         </h1>
-                        <div className="w-32 h-1 bg-emerald-500 rounded mt-2" />
+                        <div className="w-32 h-1 bg-blue-500 rounded mt-2" />
                         <p className="text-slate-600 dark:text-slate-300 mt-3 text-sm md:text-base max-w-4xl">
                             {copy.subtitle}
                         </p>
