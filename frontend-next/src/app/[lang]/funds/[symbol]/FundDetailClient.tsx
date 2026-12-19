@@ -38,7 +38,7 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
         <div className="mx-auto max-w-[1600px] space-y-6 p-4 md:p-6">
             <header className="mb-3 sm:mb-5">
                 <Link href={`/${lang}/funds`} className="text-sm text-slate-500 hover:text-blue-600">← {t.back}</Link>
-                <h1 className="mt-2 text-xl font-bold leading-tight tracking-tight sm:mt-4 sm:text-3xl md:text-4xl">{fund.short_name} <span className="text-blue-600 dark:text-blue-400">{t.history}</span></h1>
+                <h1 className="mt-2 text-2xl font-bold leading-tight tracking-tight sm:mt-4 sm:text-3xl md:text-4xl">{fund.short_name} <span className="text-blue-600 dark:text-blue-400">{t.history}</span></h1>
                 <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
                 <p className="mt-2 text-sm sm:mt-3 text-slate-600 dark:text-slate-300 md:text-base">{fund.name}</p>
                 <div className="mt-3 sm:mt-5" />

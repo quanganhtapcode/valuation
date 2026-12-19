@@ -488,7 +488,7 @@ export default function MacroPage() {
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
                 <header className="mb-3 sm:mb-5">
-                    <h1 className="text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">
+                    <h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">
                         {copy.pageTitle} <span className="text-blue-600 dark:text-blue-400">{copy.pageAccent}</span>
                     </h1>
                     <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />

@@ -325,7 +325,7 @@ export default function ForeignPage() {
             <div className="max-w-[1600px] mx-auto p-4 md:p-6 space-y-4">
                 <div className="sm:mb-5 sm:flex sm:flex-row sm:items-start sm:justify-between sm:gap-2">
                     <div>
-                        <h1 className="text-xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
+                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
                             {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
                         </h1>
                         <div className="hidden w-32 h-1 bg-blue-500 rounded mt-2 sm:block" />

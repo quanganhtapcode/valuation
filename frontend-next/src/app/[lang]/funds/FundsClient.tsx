@@ -93,7 +93,7 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
     return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <section className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
         <header className="mb-3 sm:mb-5">
-            <h1 className="text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">{headings.title} <span className="text-blue-600 dark:text-blue-400">{headings.accent}</span></h1>
+            <h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">{headings.title} <span className="text-blue-600 dark:text-blue-400">{headings.accent}</span></h1>
             <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
             <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 sm:block md:text-base dark:text-slate-300">{t.description}</p>
             <div className="mt-2 sm:mt-5" />

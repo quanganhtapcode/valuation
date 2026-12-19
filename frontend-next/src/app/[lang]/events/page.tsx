@@ -167,7 +167,7 @@ export default function EventsPage() {
 
                 {/* Header */}
                 <div className="mb-3 sm:mb-6">
-                    <h1 className="text-xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight">
+                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight">
                         {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
                     </h1>
                     <div className="hidden w-24 h-1 bg-blue-500 rounded mt-2 sm:block" />
