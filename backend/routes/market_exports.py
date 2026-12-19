@@ -16,6 +16,7 @@ from flask import Blueprint, jsonify, request, send_file
 from openpyxl import Workbook
 
 from backend import db_path
+from backend.services.export_labels import language, localized, variable_labels
 from backend.services.stata_export import write_stata
 from backend.market_standard import projection, select_columns
 from backend.sqlite_utils import read_connection
@@ -250,6 +251,8 @@ def export_market():
     dataset = DATASETS.get(dataset_id)
     if dataset is None:
         return jsonify({'error': 'Unknown dataset.'}), 400
+    if language() not in ('vi', 'en'):
+        return jsonify({'error': 'label_lang must be vi or en.'}), 400
     fmt = request.args.get('format', 'csv')
     if fmt not in {'csv', 'xlsx', 'dta'}:
         return jsonify({'error': 'Format must be csv, xlsx or dta.'}), 400
@@ -269,7 +272,8 @@ def export_market():
         return jsonify({'error': f'The selection exceeds {MAX_ROWS:,} rows. Narrow the date range or symbols; no data was truncated.'}), 413
     standard = request.args.get('layout') == 'standard'
     fields = list(projection(dataset.table, dataset.fields)) if standard else dataset.fields
-    note = dataset.note_en
+    labels = variable_labels(fields)
+    note = localized(dataset.note_vi, dataset.note_en)
     if standard:
         note = ("Percentages use percentage points (1 = 1%). Blank cells mean missing data. "
                 "VND values use dong. Symbols are uppercase. HSX is HOSE.")
@@ -279,12 +283,12 @@ def export_market():
             note += " Units vary by instrument."
     output = io.BytesIO()
     if fmt == 'dta':
-        write_stata(output, fields, rows)
+        write_stata(output, fields, rows, labels=labels)
         mimetype = 'application/octet-stream'
     elif fmt == 'csv':
         text = io.StringIO(newline='')
         writer = csv.writer(text)
-        writer.writerow(fields)
+        writer.writerow([f'{labels[f]} [{f}]' for f in fields] if 'label_lang' in request.args else fields)
         writer.writerows(tuple(safe_cell(v) for v in row) for row in rows)
         output.write(text.getvalue().encode('utf-8-sig'))
         mimetype = 'text/csv'
@@ -294,8 +298,14 @@ def export_market():
         sheet.append(fields)
         for row in rows:
             sheet.append([safe_cell(v) for v in row])
+        dictionary = book.create_sheet('Field Dictionary')
+        dictionary.column_dimensions['A'].width = 32
+        dictionary.column_dimensions['B'].width = 85
+        dictionary.append([localized('Mã cột', 'Field code'), localized('Nhãn', 'Display label')])
+        for field in fields:
+            dictionary.append([field, labels[field]])
         notes = book.create_sheet('About')
-        for row in [('Dataset', dataset.en), ('Source', dataset.source),
+        for row in [('Dataset', localized(dataset.vi, dataset.en)), ('Source', dataset.source),
                     ('Exported at (UTC)', datetime.now(timezone.utc).isoformat()),
                     ('Rows', len(rows)), ('Filters', request.query_string.decode('utf-8', errors='replace')),
                     ('Note', note)]:

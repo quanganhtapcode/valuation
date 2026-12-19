@@ -1,6 +1,7 @@
 'use client';
 
 
+import LabelLanguage from '@/components/Downloads/LabelLanguage';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiFetch } from '@/lib/apiFetch';
 
@@ -63,6 +64,7 @@ export default function DownloadsPage() {
     const [fromQuarter, setFromQuarter] = useState(1);
     const [toQuarter, setToQuarter] = useState(4);
     const [periodKind, setPeriodKind] = useState<PeriodKind>('year');
+    const [labelLang, setLabelLang] = useState<string>(lang);
     const [format, setFormat] = useState<ExportFormat>('csv');
     const [selectedTables, setSelectedTables] = useState<DataTableId[]>(TABLES.map((table) => table.id));
     const [status, setStatus] = useState<Status>('idle');
@@ -129,7 +131,7 @@ export default function DownloadsPage() {
     const scopeText = scope === 'ticker' ? (symbols.length > 1 ? `${symbols.length} ${c.tickers}` : symbols[0] || c.noTicker) : scope === 'industry' ? sector || c.noSector : c.allMarket;
     const canDownload = selectedTables.length > 0 && fromYear <= toYear && (scope !== 'ticker' || symbols.length > 0) && (scope !== 'industry' || !!sector) && (scope === 'ticker' || exchanges.length > 0);
     const params = (ticker?: string) => {
-        const result = new URLSearchParams({ scope, from_year: `${fromYear}`, to_year: `${toYear}`, period_kind: periodKind, format, tables: selectedTables.join(',') });
+        const result = new URLSearchParams({ scope, from_year: `${fromYear}`, to_year: `${toYear}`, period_kind: periodKind, label_lang: labelLang, format, tables: selectedTables.join(',') });
         if (scope === 'ticker') result.set('tickers', ticker ?? symbols.join(',')); else result.set('exchanges', exchanges.join(','));
         if (scope === 'industry') result.set('sectors', sector);
         if (periodKind === 'quarter') { result.set('from_quarter', `${fromQuarter}`); result.set('to_quarter', `${toQuarter}`); }
@@ -143,7 +145,7 @@ export default function DownloadsPage() {
         return result;
     };
     const individualExportParams = (ticker: string) => {
-        const result = new URLSearchParams({ scope: 'ticker', tickers: ticker, from_year: `${fromYear}`, to_year: `${toYear}`, period_kind: periodKind, format: 'xlsx', tables: selectedTables.join(','), delivery: 'individual' });
+        const result = new URLSearchParams({ scope: 'ticker', tickers: ticker, from_year: `${fromYear}`, to_year: `${toYear}`, period_kind: periodKind, label_lang: labelLang, format: 'xlsx', tables: selectedTables.join(','), delivery: 'individual' });
         if (periodKind === 'quarter') { result.set('from_quarter', `${fromQuarter}`); result.set('to_quarter', `${toQuarter}`); }
         return result;
     };
@@ -216,6 +218,9 @@ export default function DownloadsPage() {
             </Step>
             <Step n={3} title={c.data}><p className="mb-4 text-sm text-slate-500">{c.dataHint}</p><div className="grid gap-3 sm:grid-cols-2">{TABLES.map((table) => <label key={table.id} className={`flex cursor-pointer gap-3 rounded-xl border p-4 ${selectedTables.includes(table.id) ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-700'}`}><input type="checkbox" checked={selectedTables.includes(table.id)} onChange={() => toggleTable(table.id)} className="mt-1 accent-emerald-600" /><span><b>{table[lang][0]}</b><small className="mt-1 block text-slate-500">{table[lang][1]}</small></span></label>)}</div><button onClick={() => setSelectedTables(selectedTables.length === TABLES.length ? [] : TABLES.map((table) => table.id))} className="mt-4 text-xs font-semibold text-emerald-700 dark:text-emerald-400">{selectedTables.length === TABLES.length ? c.clear : c.select}</button></Step>
             <Step n={4} title={c.output}>
+                <div className="mb-4">
+                    <LabelLanguage lang={lang} format={format} value={labelLang} onChange={setLabelLang} />
+                </div>
                 <div className="grid gap-3 sm:grid-cols-3">
                     {([
                         ['csv', 'CSV / ZIP', c.csv],

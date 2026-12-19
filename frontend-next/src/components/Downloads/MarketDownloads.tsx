@@ -1,6 +1,7 @@
 'use client';
 
 
+import LabelLanguage from '@/components/Downloads/LabelLanguage';
 import { localizedCopy } from '@/lib/localizedCopy';
 import { apiFetch } from '@/lib/apiFetch';
 
@@ -29,7 +30,9 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
     const [from, setFrom] = useState('');
     const [to, setTo] = useState('');
     const [symbols, setSymbols] = useState('');
+    const [labelLang, setLabelLang] = useState<string>(lang);
     const [format, setFormat] = useState('csv');
+    const [csvLabels, setCsvLabels] = useState('');
     const [standard, setStandard] = useState(true);
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState('');
@@ -65,6 +68,8 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
         setBusy(true);
         setMessage('');
         const params = new URLSearchParams({ dataset: dataset.id, format });
+        const labels = format === 'csv' ? csvLabels : labelLang;
+        if (labels) params.set('label_lang', labels);
         if (useStandard) params.set('layout', 'standard');
         if (dataset.dated) {
             if (from) params.set('from', from);
@@ -117,6 +122,8 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
                     </select></label>
                     <label className="text-sm font-medium">{localizedCopy[lang].components_Downloads_MarketDownloads.format}<select className={inputClass} value={format} onChange={event => setFormat(event.target.value)}><option value="csv">CSV (UTF-8)</option><option value="xlsx">Excel (.xlsx)</option><option value="dta">Stata (.dta)</option></select></label>
                 </div>
+                <LabelLanguage market lang={lang} format={format} value={format === 'csv' ? csvLabels : labelLang}
+                    onChange={value => { (format === 'csv' ? setCsvLabels : setLabelLang)(value); setMessage(''); }} />
                 {dataset?.standard_columns && <label className="block text-sm font-medium">
                     {vi ? 'Cấu trúc dữ liệu' : 'Data layout'}
                     <select className={inputClass} value={standard ? 'standard' : 'raw'} onChange={event => { setStandard(event.target.value === 'standard'); setMessage(''); }}>

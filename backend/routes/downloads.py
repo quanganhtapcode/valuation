@@ -1,3 +1,4 @@
+from backend.services.export_labels import language, localized, variable_labels
 from flask import Blueprint, jsonify, request, redirect, send_file
 import logging
 import os
@@ -175,19 +176,25 @@ def _quote_identifier(identifier: str) -> str:
     return f'"{identifier.replace(chr(34), chr(34) * 2)}"'
 
 
-def _financial_labels() -> dict[str, str]:
+def _financial_field_entries(section: str | None = None) -> list[dict]:
     path = PROJECT_ROOT / "config" / "vci_field_codes.json"
     try:
         payload = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
-        return {}
+        return []
+    if section is not None:
+        return payload.get(section.upper(), [])
+    return [entry for entries in payload.values() for entry in entries]
+
+
+def _financial_labels(section: str | None = None) -> dict[str, str]:
     labels: dict[str, str] = {}
-    for entries in payload.values():
-        for entry in entries:
-            field = str(entry.get("field") or "").lower()
-            title = str(entry.get("titleVi") or entry.get("titleEn") or "").strip()
-            if field and title and title.upper() != field.upper():
-                labels[field] = title
+    title_key = localized("titleVi", "titleEn")
+    for entry in _financial_field_entries(section):
+        field = str(entry.get("field") or "").lower()
+        title = str(entry.get(title_key) or "").strip()
+        if field and title and title.upper() != field.upper():
+            labels[field] = title
     return labels
 
 
@@ -381,14 +388,17 @@ def _vietcap_field_order() -> dict[str, list[str]]:
     }
 
 
-def _database_financial_labels(connection: sqlite3.Connection) -> dict[str, str]:
+def _database_financial_labels(connection: sqlite3.Connection, section: str | None = None) -> dict[str, str]:
     """Use stored mapping labels for fields not covered by the static VCI map."""
     try:
         rows = connection.execute(
             """
-            SELECT field, COALESCE(NULLIF(full_title_en, ''), NULLIF(title_en, ''), NULLIF(name, ''))
+            SELECT field, CASE WHEN ? = 'en' THEN COALESCE(NULLIF(title_en, ''), full_title_en)
+                               ELSE COALESCE(NULLIF(title_vi, ''), full_title_vi) END
             FROM statement_metrics
-            """
+            WHERE (? IS NULL OR section = ?)
+            """,
+            (language(), section.upper() if section else None, section.upper() if section else None),
         )
         return {
             str(field).lower(): str(label).strip()
@@ -522,7 +532,7 @@ def _csv_readme(metric_tables: list[str], statement_sections: list[str]) -> str:
         "# Financial data export", "",
         "All statement CSV files use wide format: one row represents one ticker and reporting period; each financial item is a separate column.",
         "Statement-variable columns are the original Vietcap codes (`isa*`, `isb*`, `bsa*`, `cfa*`, `cfb*`). Their human-readable labels are listed under each CSV section below.",
-        "Values are reported in VND unless otherwise noted. Blank values mean the source did not provide a value for that period.",
+        "Values are reported in VND unless otherwise noted. The rtq29 net profit margin, when present, is a decimal ratio. Blank values mean the source did not provide a value for that period.",
         "For annual rows, `quarter` is empty. Annual-only Stock Metrics History exports omit `quarter_report` and `period_date`; in mixed history, annual observations use `quarter_report = 5`.",
         "",
         "## Stock metrics", "",
@@ -532,7 +542,12 @@ def _csv_readme(metric_tables: list[str], statement_sections: list[str]) -> str:
         "Multiples such as `pe` and `pb` are expressed in x. Rate fields such as `roe`, `roa`, margins, NIM, CIR, CAR, CASA, NPL and LDR are decimal ratios (for example `0.15` means 15%).",
         "",
     ]
-    metric_labels = {field: label for field, label, _ in STOCK_METRIC_COLUMNS}
+    metric_labels = variable_labels(field for field, _, _ in STOCK_METRIC_COLUMNS)
+    identifiers = variable_labels([*CSV_METADATA_HEADERS, "year_report", "quarter_report"])
+    lines.extend(["## " + localized("Cột định danh", "Identifiers"), "",
+                  "| Field | Label |", "| --- | --- |"])
+    lines.extend(f"| `{key}` | {value} |" for key, value in identifiers.items())
+    lines.append("")
     if "stock_metrics" in metric_tables:
         lines.extend(["### Stock Metrics.csv", "", "Current snapshot fields include `ticker` and the following fields when available:", "", "| CSV column | Original name |", "| --- | --- |"])
         lines.extend(f"| `{field}` | {label} |" for field, label in metric_labels.items() if field not in ("pe_ssi", "pe_vietcap", "pb_ssi", "pb_vietcap"))
@@ -550,7 +565,7 @@ def _append_metric_source_note(worksheet) -> None:
     from openpyxl.styles import Alignment, Font
 
     worksheet.append([])
-    cell = WriteOnlyCell(worksheet, value="PE/PB có hai nguồn dữ liệu: SSI và Vietcap.")
+    cell = WriteOnlyCell(worksheet, value=localized("Nguồn P/E và P/B gồm SSI và Vietcap.", "P/E and P/B sources include SSI and Vietcap."))
     cell.font = Font(name="Calibri", size=10, italic=True, color="666666")
     cell.alignment = Alignment(vertical="top")
     worksheet.append([cell])
@@ -613,6 +628,25 @@ def _selected_financial_tickers(connection: sqlite3.Connection) -> list[str]:
     )]
 
 
+def _reconciled_financial_fields(
+    connection: sqlite3.Connection,
+    table: str,
+    period_clause: str,
+    period_params: list[int | str],
+) -> list[str]:
+    """Include verified fields that older Vietcap workbook layouts may omit."""
+    available = {row[1] for row in connection.execute(f"PRAGMA table_info({table})")}
+    fields = [
+        entry["field"].lower()
+        for entry in _financial_field_entries(table)
+        if entry.get("source") and entry["source"] != "fallback_code"
+        and entry.get("field", "").lower() in available
+        and entry.get("titleVi")
+        and entry["titleVi"].lower() != entry["field"].lower()
+    ]
+    return _visible_financial_fields(connection, table, fields, period_clause, period_params)
+
+
 def _export_fields(connection: sqlite3.Connection, table: str, period_clause: str, period_params: list[int | str]) -> list[str]:
     fields = [
         row[1] for row in connection.execute(f"PRAGMA table_info({table})")
@@ -624,7 +658,10 @@ def _export_fields(connection: sqlite3.Connection, table: str, period_clause: st
         template = BANK_INCOME_FIELDS if _all_selected_tickers_are_banks(connection) else NORMAL_INCOME_FIELDS
         # Match the original Vietcap workbook: show its canonical income rows,
         # including legitimate zeroes such as diluted EPS.
-        return [field for field in template if field in available]
+        ordered = [field for field in template if field in available]
+        return list(dict.fromkeys(ordered + _reconciled_financial_fields(
+            connection, table, period_clause, period_params,
+        )))
     if len(selected_tickers) == 1 and table in {"balance_sheet", "cash_flow"}:
         is_bank = _all_selected_tickers_are_banks(connection)
         if table == "balance_sheet":
@@ -632,7 +669,10 @@ def _export_fields(connection: sqlite3.Connection, table: str, period_clause: st
         else:
             official_order = BANK_CASH_FLOW_FIELDS if is_bank else _vietcap_field_order().get("CASH_FLOW", [])
         visible = set(_visible_financial_fields(connection, table, fields, period_clause, period_params))
-        return [field for field in official_order if field in visible and field in fields]
+        ordered = [field for field in official_order if field in visible]
+        return list(dict.fromkeys(ordered + _reconciled_financial_fields(
+            connection, table, period_clause, period_params,
+        )))
     return _visible_financial_fields(connection, table, fields, period_clause, period_params)
 
 
@@ -662,7 +702,7 @@ def _financial_records(connection, table, fields, period_clause, period_params):
             yield tuple(row)
 
 
-def _write_financial_stata(target, connection, table, tickers, labels, clause, params):
+def _write_financial_stata(target, connection, table, tickers, clause, params):
     from backend.services.stata_export import write_stata, write_statement
 
     if table in {"stock_metrics", "stock_metrics_history"}:
@@ -670,13 +710,14 @@ def _write_financial_stata(target, connection, table, tickers, labels, clause, p
         fields, rows = (_stats_financial_history_rows if history else _stats_financial_rows)(tickers)
         columns = (_history_identifier_fields() if history else ["ticker"]) + fields
         write_stata(target, columns, (tuple(row[k] for k in columns) for row in rows),
-                    labels={key: label for key, label, _ in STOCK_METRIC_COLUMNS})
+                    labels=variable_labels([*columns, "period_kind"]))
     else:
         fields = _export_fields(connection, table, clause, params)
+        labels = {**_database_financial_labels(connection, table), **_financial_labels(table)}
         # Vietcap length_report is a period code (5 = year), not a count of months.
         columns = [field for field in CSV_METADATA_HEADERS if field != "period_months"]
         rows = _financial_records(connection, table, fields, clause, params)
-        write_statement(target, columns + _csv_variable_names(fields), rows, labels)
+        write_statement(target, columns + _csv_variable_names(fields), rows, {**variable_labels(columns), **labels})
 
 
 
@@ -774,10 +815,11 @@ def _style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, ti
     }.get(table, 16.4609375)
 
     metadata = (
-        ("Ngày xuất", datetime.utcnow().strftime("%d/%m/%Y")),
-        ("Mã cổ phiếu", ticker),
-        ("Kỳ", "Năm, Quý" if annual_rows and quarterly_rows else "Năm" if annual_rows else "Quý"),
-        ("Đơn vị", "VND"),
+        (localized("Ngày xuất", "Export date"), datetime.utcnow().strftime("%d/%m/%Y")),
+        (localized("Mã cổ phiếu", "Ticker"), ticker),
+        (localized("Kỳ", "Period"), localized("Năm, Quý", "Annual, quarterly") if annual_rows and quarterly_rows
+         else localized("Năm", "Annual") if annual_rows else localized("Quý", "Quarterly")),
+        (localized("Đơn vị", "Unit"), "VND"),
     )
     for row_index, (label, value) in enumerate(metadata, start=1):
         label_cell = worksheet.cell(row_index, 1, label)
@@ -794,11 +836,11 @@ def _style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, ti
 
     if annual_rows:
         worksheet.merge_cells(start_row=7, start_column=annual_start, end_row=7, end_column=annual_end)
-        cell = worksheet.cell(7, annual_start, "Năm")
+        cell = worksheet.cell(7, annual_start, localized("Năm", "Annual"))
         cell.font, cell.fill, cell.alignment, cell.border = header_font, header_fill, header_alignment, header_border
     if quarterly_rows:
         worksheet.merge_cells(start_row=7, start_column=quarterly_start, end_row=7, end_column=quarterly_end)
-        cell = worksheet.cell(7, quarterly_start, "Quý")
+        cell = worksheet.cell(7, quarterly_start, localized("Quý", "Quarterly"))
         cell.font, cell.fill, cell.alignment, cell.border = header_font, header_fill, header_alignment, header_border
     for column in range(2, last_column + 1):
         letter = get_column_letter(column)
@@ -837,7 +879,7 @@ def _style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, ti
             cell = worksheet.cell(row_index, column, value)
             cell.font, cell.alignment = body_font, number_alignment
             if isinstance(value, (int, float)):
-                cell.number_format = "#,##0"
+                cell.number_format = "0.00%" if field == "rtq29" else "#,##0"
 
 
 def _generic_worksheet_styles(worksheet):
@@ -883,7 +925,8 @@ def _write_stock_metrics_worksheet(worksheet, tickers: list[str], single_ticker:
     from openpyxl.utils import get_column_letter
 
     fields, rows = _stats_financial_rows(tickers)
-    labels = {field: (label, kind) for field, label, kind in STOCK_METRIC_COLUMNS}
+    names = variable_labels(fields)
+    labels = {field: (names[field], kind) for field, _, kind in STOCK_METRIC_COLUMNS if field in names}
     dark_blue, white = "00308C", "FFFFFF"
     side = Side(style="thin", color=dark_blue)
     border = Border(left=side, right=side, top=side, bottom=side)
@@ -894,10 +937,10 @@ def _write_stock_metrics_worksheet(worksheet, tickers: list[str], single_ticker:
     if single_ticker:
         ticker = tickers[0]
         metadata = (
-            ("Ngày xuất", datetime.utcnow().strftime("%d/%m/%Y")),
-            ("Mã cổ phiếu", ticker),
-            ("Kỳ", "TTM / mới nhất"),
-            ("Đơn vị", "VND"),
+            (localized("Ngày xuất", "Export date"), datetime.utcnow().strftime("%d/%m/%Y")),
+            (localized("Mã cổ phiếu", "Ticker"), ticker),
+            (localized("Kỳ", "Period"), localized("TTM / mới nhất", "TTM / latest")),
+            (localized("Đơn vị", "Unit"), "VND"),
         )
         for row_index, (label, value) in enumerate(metadata, start=1):
             label_cell, value_cell = worksheet.cell(row_index, 1, label), worksheet.cell(row_index, 2, value)
@@ -1013,7 +1056,7 @@ def _append_stock_metric_rows(worksheet, fields, rows, identifiers, labels) -> N
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
 
-    identifier_labels = {"ticker": "Mã", "year_report": "Năm", "quarter_report": "Quý"}
+    identifier_labels = variable_labels(identifiers)
     header = [identifier_labels[field] for field in identifiers] + [labels[field][0] for field in fields]
     side = Side(style="thin", color="00308C")
     cells = []
@@ -1040,7 +1083,8 @@ def _append_stock_metric_rows(worksheet, fields, rows, identifiers, labels) -> N
 
 def _write_stock_metrics_history_worksheet(worksheet, tickers: list[str]) -> None:
     fields, rows = _stats_financial_history_rows(tickers)
-    labels = {field: (label, kind) for field, label, kind in STOCK_METRIC_COLUMNS}
+    names = variable_labels(fields)
+    labels = {field: (names[field], kind) for field, _, kind in STOCK_METRIC_COLUMNS if field in names}
     identifiers = _history_identifier_fields()
     worksheet.freeze_panes = "C2" if len(identifiers) == 2 else "D2"
     _append_stock_metric_rows(worksheet, fields, rows, identifiers, labels)
@@ -1058,17 +1102,17 @@ def _write_stock_metrics_history_csv(handle, tickers: list[str]) -> int:
 
 def financial_bulk_export():
     """Export selected financial statements without sending thousands of API requests from the browser."""
+    if language() not in ("vi", "en"):
+        return jsonify({"success": False, "error": "label_lang must be vi or en."}), 400
     temporary_paths: list[str] = []
     try:
         tickers = _selected_market_tickers()
         if not tickers:
             return jsonify({"success": False, "error": "No tickers matched the selected scope"}), 400
         period_clause, period_params = _period_sql()
-        labels = _financial_labels()
         db_path = resolve_vci_financial_statement_db_path()
         connection = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         try:
-            labels = {**_database_financial_labels(connection), **labels}
             connection.execute("CREATE TEMP TABLE selected_financial_tickers (ticker TEXT PRIMARY KEY)")
             connection.executemany("INSERT INTO selected_financial_tickers(ticker) VALUES (?)", [(ticker,) for ticker in tickers])
             requested_format = (request.args.get("format") or "csv").lower()
@@ -1095,7 +1139,7 @@ def financial_bulk_export():
                 temporary_paths.append(output_path)
                 if single:
                     table = selected_tables[0][1]
-                    _write_financial_stata(output_path, connection, table, tickers, labels, period_clause, period_params)
+                    _write_financial_stata(output_path, connection, table, tickers, period_clause, period_params)
                     download_name = f"{table}.dta"
                     mimetype = "application/octet-stream"
                 else:
@@ -1103,7 +1147,7 @@ def financial_bulk_export():
                                          compresslevel=EXPORT_ZIP_COMPRESSLEVEL) as archive:
                         for _, table, _ in dict.fromkeys(selected_tables):
                             with tempfile.TemporaryFile() as buffer:
-                                _write_financial_stata(buffer, connection, table, tickers, labels, period_clause, period_params)
+                                _write_financial_stata(buffer, connection, table, tickers, period_clause, period_params)
                                 buffer.seek(0)
                                 with archive.open(f"{table}.dta", "w") as member:
                                     while chunk := buffer.read(1024 * 1024):
@@ -1125,6 +1169,7 @@ def financial_bulk_export():
                     if single_ticker
                     else {}
                 )
+                dictionary_rows = []
                 for _, table, sheet_name in selected_tables:
                     worksheet = workbook.create_sheet(sheet_name[:31])
                     if table == "stock_metrics":
@@ -1135,14 +1180,29 @@ def financial_bulk_export():
                         _write_stock_metrics_history_worksheet(worksheet, tickers)
                         _append_metric_source_note(worksheet)
                         continue
+                    labels = {
+                        **_database_financial_labels(connection, table),
+                        **_financial_labels(table),
+                    }
                     template_rows = template_fields.get(table, ())
-                    fields = [field for field, _, _ in template_rows] or _export_fields(
-                        connection, table, period_clause, period_params,
-                    )
+                    reconciled = set()
+                    if template_rows:
+                        supplemental = _reconciled_financial_fields(
+                            connection, table, period_clause, period_params,
+                        )
+                        reconciled = set(supplemental)
+                        fields = list(dict.fromkeys(
+                            [field for field, _, _ in template_rows] + supplemental
+                        ))
+                    else:
+                        fields = _export_fields(connection, table, period_clause, period_params)
                     if single_ticker:
                         sheet_labels = {
                             **labels,
-                            **{field: label for field, label, _ in template_rows},
+                            **{
+                                field: label for field, label, _ in template_rows
+                                if field not in reconciled and language() == "vi"
+                            },
                         }
                         template_levels = {
                             field: level for field, _, level in template_rows if level
@@ -1155,6 +1215,20 @@ def financial_bulk_export():
                         _append_financial_worksheet_rows(
                             worksheet, connection, table, fields, period_clause, period_params,
                         )
+                        dictionary_rows.extend((sheet_name, key, value)
+                                               for key, value in variable_labels(CSV_METADATA_HEADERS).items())
+                        dictionary_rows.extend(
+                            (sheet_name, name, labels.get(field, field))
+                            for name, field in zip(_csv_variable_names(fields), fields)
+                        )
+                if dictionary_rows:
+                    dictionary = workbook.create_sheet("Field Dictionary")
+                    dictionary.column_dimensions["A"].width = 24
+                    dictionary.column_dimensions["B"].width = 20
+                    dictionary.column_dimensions["C"].width = 80
+                    dictionary.append(["Sheet", "Field code", "Display label"])
+                    for row in dictionary_rows:
+                        dictionary.append(row)
                 workbook.save(output_path)
                 download_name = "financial-statements.xlsx"
                 mimetype = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -1178,6 +1252,10 @@ def financial_bulk_export():
                                     _write_stock_metrics_history_csv(handle, tickers)
                                     metric_tables.append(table)
                                 else:
+                                    labels = {
+                                        **_database_financial_labels(connection, table),
+                                        **_financial_labels(table),
+                                    }
                                     fields = _export_fields(connection, table, period_clause, period_params)
                                     _write_financial_csv(connection, table, fields, labels, period_clause, period_params, handle)
                                     statement_sections.append(_csv_readme_section(filename, fields, labels))

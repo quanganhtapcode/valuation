@@ -1,6 +1,8 @@
 """Unicode Stata 14+ exports for market and financial datasets."""
 from itertools import islice
 
+from backend.services.export_labels import stata_labels
+
 
 def write_stata(target, fields, rows, *, labels=None):
     import pandas as pd
@@ -32,8 +34,7 @@ def write_stata(target, fields, rows, *, labels=None):
     if "quarter_report" in fields:
         frame["period_kind"] = frame["quarter_report"].map({5: "YEAR"}).fillna("QUARTER")
         frame.loc[frame["quarter_report"] == 5, "quarter_report"] = float("nan")
-    variable_labels = {field: str(label)[:80] for field, label in (labels or {}).items()
-                       if field in fields and label}
+    variable_labels = stata_labels(frame.columns, labels) if labels is not None else {}
     frame.to_stata(target, version=118, write_index=False, convert_dates=dates,
                    variable_labels=variable_labels)
 
@@ -89,6 +90,6 @@ def write_statement(target, fields, rows, labels):
             self._write_header(data_label=self._data_label, time_stamp=self._time_stamp)
             stream.seek(end)
 
-    variable_labels = {key: str(value)[:80] for key, value in labels.items() if key in fields and value}
+    variable_labels = stata_labels(fields, labels)
     StatementWriter(target, seed, version=118, write_index=False, convert_dates={"public_date": "td"},
                     variable_labels=variable_labels).write_file()

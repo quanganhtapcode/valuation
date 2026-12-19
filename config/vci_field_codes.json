@@ -741,11 +741,16 @@
       "name": "BSA74"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Reserves (Before 2014)",
+      "titleVi": "Dự phòng nghiệp vụ (áp dụng cho Cty Bảo hiểm)",
+      "fullTitleVi": "Dự phòng nghiệp vụ (áp dụng cho Cty Bảo hiểm)",
+      "fullTitleEn": "Reserves (Before 2014)",
       "field": "bsa75",
       "name": "BSA75",
-      "titleVi": "BSA75",
-      "titleEn": "BSA75",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 2,
@@ -1228,11 +1233,15 @@
       "name": "BSA277"
     },
     {
+      "level": 2,
+      "parent": "BSA79",
+      "titleEn": "Capital expenditure fund",
+      "titleVi": "Nguồn vốn đầu tư xây dựng cơ bản",
+      "fullTitleVi": "Nguồn vốn đầu tư xây dựng cơ bản",
+      "fullTitleEn": "Capital expenditure fund",
       "field": "bsa278",
       "name": "BSA278",
-      "titleVi": "BSA278",
-      "titleEn": "BSA278",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
       "level": 1,
@@ -1485,67 +1494,112 @@
       "name": "BSB121"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Letters of credit (L/C)",
+      "titleVi": "Thư tín dụng",
+      "fullTitleVi": "Thư tín dụng",
+      "fullTitleEn": "Letters of credit (L/C)",
       "field": "bsb122",
       "name": "BSB122",
-      "titleVi": "BSB122",
-      "titleEn": "BSB122",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSB122",
+      "titleEn": "Letters of credit at sight",
+      "titleVi": "Thư tín dụng trả ngay",
+      "fullTitleVi": "Thư tín dụng trả ngay",
+      "fullTitleEn": "Letters of credit at sight",
       "field": "bsb123",
       "name": "BSB123",
-      "titleVi": "BSB123",
-      "titleEn": "BSB123",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSB122",
+      "titleEn": "Deferred letters of credit",
+      "titleVi": "Thư tín dụng trả chậm",
+      "fullTitleVi": "Thư tín dụng trả chậm",
+      "fullTitleEn": "Deferred letters of credit",
       "field": "bsb124",
       "name": "BSB124",
-      "titleVi": "BSB124",
-      "titleEn": "BSB124",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSB122",
+      "titleEn": "Other letters of credit",
+      "titleVi": "Thư tín dụng khác",
+      "fullTitleVi": "Thư tín dụng khác",
+      "fullTitleEn": "Other letters of credit",
       "field": "bsb125",
       "name": "BSB125",
-      "titleVi": "BSB125",
-      "titleEn": "BSB125",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Credit guarantee",
+      "titleVi": "Bảo lãnh tín dụng",
+      "fullTitleVi": "Bảo lãnh tín dụng",
+      "fullTitleEn": "Credit guarantee",
       "field": "bsb126",
       "name": "BSB126",
-      "titleVi": "BSB126",
-      "titleEn": "BSB126",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSB126",
+      "titleEn": "Payment guarantee",
+      "titleVi": "Bảo lãnh thanh toán",
+      "fullTitleVi": "Bảo lãnh thanh toán",
+      "fullTitleEn": "Payment guarantee",
       "field": "bsb127",
       "name": "BSB127",
-      "titleVi": "BSB127",
-      "titleEn": "BSB127",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSB126",
+      "titleEn": "Performance guarantee",
+      "titleVi": "Bảo lãnh thực hiện hợp đồng",
+      "fullTitleVi": "Bảo lãnh thực hiện hợp đồng",
+      "fullTitleEn": "Performance guarantee",
       "field": "bsb128",
       "name": "BSB128",
-      "titleVi": "BSB128",
-      "titleEn": "BSB128",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSB126",
+      "titleEn": "Tender guarantee",
+      "titleVi": "Bảo lãnh dự thầu",
+      "fullTitleVi": "Bảo lãnh dự thầu",
+      "fullTitleEn": "Tender guarantee",
       "field": "bsb129",
       "name": "BSB129",
-      "titleVi": "BSB129",
-      "titleEn": "BSB129",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSB126",
+      "titleEn": "Export guarantee",
+      "titleVi": "Bảo lãnh xuất khẩu",
+      "fullTitleVi": "Bảo lãnh xuất khẩu",
+      "fullTitleEn": "Export guarantee",
       "field": "bsb130",
       "name": "BSB130",
-      "titleVi": "BSB130",
-      "titleEn": "BSB130",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 2,
@@ -1558,18 +1612,28 @@
       "name": "BSB131"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "CREDIT COMMITMENTS",
+      "titleVi": "Cam kết tín dụng",
+      "fullTitleVi": "Cam kết tín dụng",
+      "fullTitleEn": "CREDIT COMMITMENTS",
       "field": "bsb132",
       "name": "BSB132",
-      "titleVi": "BSB132",
-      "titleEn": "BSB132",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "CONTINGENT LIABILITIES",
+      "titleVi": "Nợ tiềm tàng và các cam kết tín dụng",
+      "fullTitleVi": "Nợ tiềm tàng và các cam kết tín dụng",
+      "fullTitleEn": "CONTINGENT LIABILITIES",
       "field": "bsb157",
       "name": "BSB157",
-      "titleVi": "BSB157",
-      "titleEn": "BSB157",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 2,
@@ -1582,11 +1646,15 @@
       "name": "BSB179"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Foreign exchange transaction commitments",
+      "titleVi": "Cam kết giao dịch hối đoái",
+      "fullTitleVi": "Cam kết giao dịch hối đoái",
+      "fullTitleEn": "Foreign exchange transaction commitments",
       "field": "bsb179",
       "name": "BSB179",
-      "titleVi": "BSB179",
-      "titleEn": "BSB179",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
       "level": 3,
@@ -1959,46 +2027,76 @@
       "name": "BSI150"
     },
     {
+      "level": 2,
+      "parent": "BSA75",
+      "titleEn": "Unearned premium reserve (before 2014)",
+      "titleVi": "Dự phòng phí chưa được hưởng (trước 2014)",
+      "fullTitleVi": "Dự phòng phí chưa được hưởng (trước 2014)",
+      "fullTitleEn": "Unearned premium reserve (before 2014)",
       "field": "bsi151",
       "name": "BSI151",
-      "titleVi": "BSI151",
-      "titleEn": "BSI151",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSA75",
+      "titleEn": "Technical reserve (before 2014)",
+      "titleVi": "Dự phòng toán học (trước 2014)",
+      "fullTitleVi": "Dự phòng toán học (trước 2014)",
+      "fullTitleEn": "Technical reserve (before 2014)",
       "field": "bsi152",
       "name": "BSI152",
-      "titleVi": "BSI152",
-      "titleEn": "BSI152",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSA75",
+      "titleEn": "Claim reserve (before 2014)",
+      "titleVi": "Dự phòng bồi thường (trước 2014)",
+      "fullTitleVi": "Dự phòng bồi thường (trước 2014)",
+      "fullTitleEn": "Claim reserve (before 2014)",
       "field": "bsi153",
       "name": "BSI153",
-      "titleVi": "BSI153",
-      "titleEn": "BSI153",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSA75",
+      "titleEn": "Catastrophe reserve (before 2014)",
+      "titleVi": "Dự phòng dao động lớn (trước 2014)",
+      "fullTitleVi": "Dự phòng dao động lớn (trước 2014)",
+      "fullTitleEn": "Catastrophe reserve (before 2014)",
       "field": "bsi154",
       "name": "BSI154",
-      "titleVi": "BSI154",
-      "titleEn": "BSI154",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSA75",
+      "titleEn": "Dividend reserve (before 2014)",
+      "titleVi": "Dự phòng chia lãi (trước 2014)",
+      "fullTitleVi": "Dự phòng chia lãi (trước 2014)",
+      "fullTitleEn": "Dividend reserve (before 2014)",
       "field": "bsi155",
       "name": "BSI155",
-      "titleVi": "BSI155",
-      "titleEn": "BSI155",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSA75",
+      "titleEn": "Equalization reserve (before 2014)",
+      "titleVi": "Dự phòng đảm bảo cân đối (trước 2014)",
+      "fullTitleVi": "Dự phòng đảm bảo cân đối (trước 2014)",
+      "fullTitleEn": "Equalization reserve (before 2014)",
       "field": "bsi156",
       "name": "BSI156",
-      "titleVi": "BSI156",
-      "titleEn": "BSI156",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 2,
@@ -2191,67 +2289,112 @@
       "name": "BSI208"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Operating lease assets",
+      "titleVi": "Tài sản thuê ngoài",
+      "fullTitleVi": "Tài sản thuê ngoài",
+      "fullTitleEn": "Operating lease assets",
       "field": "bsi279",
       "name": "BSI279",
-      "titleVi": "BSI279",
-      "titleEn": "BSI279",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Goods held under trust or for processing",
+      "titleVi": "Vật tư, hàng hóa nhận giữ hộ, nhận gia công",
+      "fullTitleVi": "Vật tư, hàng hóa nhận giữ hộ, nhận gia công",
+      "fullTitleEn": "Goods held under trust or for processing",
       "field": "bsi280",
       "name": "BSI280",
-      "titleVi": "BSI280",
-      "titleEn": "BSI280",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Bad debt written off",
+      "titleVi": "Nợ khó đòi đã xử lý",
+      "fullTitleVi": "Nợ khó đòi đã xử lý",
+      "fullTitleEn": "Bad debt written off",
       "field": "bsi281",
       "name": "BSI281",
-      "titleVi": "BSI281",
-      "titleEn": "BSI281",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Insurance contracts for which coverage has not commenced",
+      "titleVi": "Hợp đồng bảo hiểm chưa phát sinh trách nhiệm",
+      "fullTitleVi": "Hợp đồng bảo hiểm chưa phát sinh trách nhiệm",
+      "fullTitleEn": "Insurance contracts for which coverage has not commenced",
       "field": "bsi282",
       "name": "BSI282",
-      "titleVi": "BSI282",
-      "titleEn": "BSI282",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Foreign currencies",
+      "titleVi": "Ngoại tệ các loại",
+      "fullTitleVi": "Ngoại tệ các loại",
+      "fullTitleEn": "Foreign currencies",
       "field": "bsi283",
       "name": "BSI283",
-      "titleVi": "BSI283",
-      "titleEn": "BSI283",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSI283",
+      "titleEn": "US dollar (USD)",
+      "titleVi": "Ngoại tệ USD",
+      "fullTitleVi": "Ngoại tệ USD",
+      "fullTitleEn": "US dollar (USD)",
       "field": "bsi284",
       "name": "BSI284",
-      "titleVi": "BSI284",
-      "titleEn": "BSI284",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSI283",
+      "titleEn": "Euro (EUR)",
+      "titleVi": "Ngoại tệ EUR",
+      "fullTitleVi": "Ngoại tệ EUR",
+      "fullTitleEn": "Euro (EUR)",
       "field": "bsi285",
       "name": "BSI285",
-      "titleVi": "BSI285",
-      "titleEn": "BSI285",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSI283",
+      "titleEn": "Japanese yen (JPY)",
+      "titleVi": "Ngoại tệ JPY",
+      "fullTitleVi": "Ngoại tệ JPY",
+      "fullTitleEn": "Japanese yen (JPY)",
       "field": "bsi286",
       "name": "BSI286",
-      "titleVi": "BSI286",
-      "titleEn": "BSI286",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSI283",
+      "titleEn": "Other foreign currencies",
+      "titleVi": "Ngoại tệ khác",
+      "fullTitleVi": "Ngoại tệ khác",
+      "fullTitleEn": "Other foreign currencies",
       "field": "bsi287",
       "name": "BSI287",
-      "titleVi": "BSI287",
-      "titleEn": "BSI287",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 3,
@@ -2314,18 +2457,28 @@
       "name": "BSS138"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Cash deposited by investors for securities trading",
+      "titleVi": "Tiền gửi của nhà đầu tư về giao dịch chứng khoán",
+      "fullTitleVi": "Tiền gửi của nhà đầu tư về giao dịch chứng khoán",
+      "fullTitleEn": "Cash deposited by investors for securities trading",
       "field": "bss187",
       "name": "BSS187",
-      "titleVi": "BSS187",
-      "titleEn": "BSS187",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Long-term securities investment",
+      "titleVi": "Đầu tư chứng khoán dài hạn",
+      "fullTitleVi": "Đầu tư chứng khoán dài hạn",
+      "fullTitleEn": "Long-term securities investment",
       "field": "bss189",
       "name": "BSS189",
-      "titleVi": "BSS189",
-      "titleEn": "BSS189",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 2,
@@ -2338,11 +2491,16 @@
       "name": "BSS212"
     },
     {
+      "level": 2,
+      "parent": "BSS189",
+      "titleEn": "Available-for-sales securities",
+      "titleVi": "Chứng khoán sẵn sàng để bán",
+      "fullTitleVi": "Chứng khoán sẵn sàng để bán",
+      "fullTitleEn": "Available-for-sales securities",
       "field": "bss213",
       "name": "BSS213",
-      "titleVi": "BSS213",
-      "titleEn": "BSS213",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 1,
@@ -2765,18 +2923,28 @@
       "name": "BSS255"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Distributed profit to investor",
+      "titleVi": "LỢI NHUẬN ĐÃ PHÂN PHỐI CHO NHÀ ĐẦU TƯ",
+      "fullTitleVi": "LỢI NHUẬN ĐÃ PHÂN PHỐI CHO NHÀ ĐẦU TƯ",
+      "fullTitleEn": "Distributed profit to investor",
       "field": "bss256",
       "name": "BSS256",
-      "titleVi": "BSS256",
-      "titleEn": "BSS256",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
+      "level": 2,
+      "parent": "BSS256",
+      "titleEn": "Distributed profit to investor during the year",
+      "titleVi": "Lợi nhuận đã phân phối cho Nhà đầu tư trong năm",
+      "fullTitleVi": "Lợi nhuận đã phân phối cho Nhà đầu tư trong năm",
+      "fullTitleEn": "Distributed profit to investor during the year",
       "field": "bss257",
       "name": "BSS257",
-      "titleVi": "BSS257",
-      "titleEn": "BSS257",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-hop-nhat/bang-can-doi-ke-toan-hop-nhat"
     },
     {
       "level": 2,
@@ -4261,67 +4429,112 @@
       "name": "ISI114"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Unused field (source documentation)",
+      "titleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleEn": "Unused field (source documentation)",
       "field": "isi168",
       "name": "ISI168",
-      "titleVi": "ISI168",
-      "titleEn": "ISI168",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Unused field (source documentation)",
+      "titleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleEn": "Unused field (source documentation)",
       "field": "isi169",
       "name": "ISI169",
-      "titleVi": "ISI169",
-      "titleEn": "ISI169",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Unused field (source documentation)",
+      "titleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleEn": "Unused field (source documentation)",
       "field": "isi170",
       "name": "ISI170",
-      "titleVi": "ISI170",
-      "titleEn": "ISI170",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Unused field (source documentation)",
+      "titleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleEn": "Unused field (source documentation)",
       "field": "isi171",
       "name": "ISI171",
-      "titleVi": "ISI171",
-      "titleEn": "ISI171",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Unused field (source documentation)",
+      "titleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleEn": "Unused field (source documentation)",
       "field": "isi172",
       "name": "ISI172",
-      "titleVi": "ISI172",
-      "titleEn": "ISI172",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Unused field (source documentation)",
+      "titleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleVi": "Trường không sử dụng theo tài liệu nguồn",
+      "fullTitleEn": "Unused field (source documentation)",
       "field": "isi173",
       "name": "ISI173",
-      "titleVi": "ISI173",
-      "titleEn": "ISI173",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Increase/(decrease) in Reinsurance premium ceded",
+      "titleVi": "Tăng (giảm) dự phòng phí nhượng tái bảo hiểm",
+      "fullTitleVi": "Tăng (giảm) dự phòng phí nhượng tái bảo hiểm",
+      "fullTitleEn": "Increase/(decrease) in Reinsurance premium ceded",
       "field": "isi175",
       "name": "ISI175",
-      "titleVi": "ISI175",
-      "titleEn": "ISI175",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Compensation",
+      "titleVi": "Chi bồi thường",
+      "fullTitleVi": "Chi bồi thường",
+      "fullTitleEn": "Compensation",
       "field": "isi176",
       "name": "ISI176",
-      "titleVi": "ISI176",
-      "titleEn": "ISI176",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Total Compensation",
+      "titleVi": "Tổng chi bồi thường",
+      "fullTitleVi": "Tổng chi bồi thường",
+      "fullTitleEn": "Total Compensation",
       "field": "isi177",
       "name": "ISI177",
-      "titleVi": "ISI177",
-      "titleEn": "ISI177",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
       "level": 1,
@@ -4384,11 +4597,16 @@
       "name": "ISS44"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Revenue in Issuance agency services",
+      "titleVi": "Doanh thu đại lý phát hành chứng khoán",
+      "fullTitleVi": "Doanh thu đại lý phát hành chứng khoán",
+      "fullTitleEn": "Revenue in Issuance agency services",
       "field": "iss45",
       "name": "ISS45",
-      "titleVi": "ISS45",
-      "titleEn": "ISS45",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-ket-qua-kinh-doanh-nganh-theo-icb"
     },
     {
       "level": 2,
@@ -4989,6 +5207,29 @@
       "fullTitleEn": "OTHER COMPREHENSIVE INCOME (LOSS) AFTER TAX",
       "field": "iss174",
       "name": "ISS174"
+    },
+    {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Depreciation and amortization",
+      "titleVi": "Khấu hao TSCĐ và BĐSĐT",
+      "fullTitleVi": "Khấu hao TSCĐ và BĐSĐT",
+      "fullTitleEn": "Depreciation and amortization",
+      "field": "cfa2",
+      "name": "CFA2",
+      "source": "vietcap_field_code_reconciliation"
+    },
+    {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Trailing four-quarter net profit margin attributable to parent shareholders",
+      "titleVi": "Biên lợi nhuận thuần (LNST cổ đông công ty mẹ / doanh thu thuần, 4 quý gần nhất)",
+      "fullTitleVi": "Biên lợi nhuận thuần (LNST cổ đông công ty mẹ / doanh thu thuần, 4 quý gần nhất)",
+      "fullTitleEn": "Trailing four-quarter net profit margin attributable to parent shareholders",
+      "field": "rtq29",
+      "name": "RTQ29",
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/chi-so-tai-chinh-doanh-nghiep/chi-so-tai-chinh-doanh-nghiep/ty-le-ttm"
     }
   ],
   "CASH_FLOW": [
@@ -5373,32 +5614,48 @@
       "name": "CFA38"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Cash receipts from sales of goods, services and other revenue",
+      "titleVi": "Tiền thu từ bán hàng, cung cấp dịch vụ và doanh thu khác",
+      "fullTitleVi": "Tiền thu từ bán hàng, cung cấp dịch vụ và doanh thu khác",
+      "fullTitleEn": "Cash receipts from sales of goods, services and other revenue",
       "field": "cfa39",
       "name": "CFA39",
-      "titleVi": "CFA39",
-      "titleEn": "CFA39",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Cash payments to suppliers of goods and services",
+      "titleVi": "Tiền chi trả cho người cung cấp hàng hóa và dịch vụ",
+      "fullTitleVi": "Tiền chi trả cho người cung cấp hàng hóa và dịch vụ",
+      "fullTitleEn": "Cash payments to suppliers of goods and services",
       "field": "cfa40",
       "name": "CFA40",
-      "titleVi": "CFA40",
-      "titleEn": "CFA40",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Cash payments to employees",
+      "titleVi": "Tiền chi trả cho người lao động",
+      "fullTitleVi": "Tiền chi trả cho người lao động",
+      "fullTitleEn": "Cash payments to employees",
       "field": "cfa41",
       "name": "CFA41",
-      "titleVi": "CFA41",
-      "titleEn": "CFA41",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Interest paid (direct method)",
+      "titleVi": "Tiền lãi vay đã trả (phương pháp trực tiếp)",
+      "fullTitleVi": "Tiền lãi vay đã trả (phương pháp trực tiếp)",
+      "fullTitleEn": "Interest paid (direct method)",
       "field": "cfa42",
       "name": "CFA42",
-      "titleVi": "CFA42",
-      "titleEn": "CFA42",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
       "level": 2,
@@ -5411,18 +5668,26 @@
       "name": "CFA43"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Other cash receipts from operating activities (direct method)",
+      "titleVi": "Tiền thu khác từ hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleVi": "Tiền thu khác từ hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleEn": "Other cash receipts from operating activities (direct method)",
       "field": "cfa44",
       "name": "CFA44",
-      "titleVi": "CFA44",
-      "titleEn": "CFA44",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Other cash payments from operating activities (direct method)",
+      "titleVi": "Tiền chi khác cho hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleVi": "Tiền chi khác cho hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleEn": "Other cash payments from operating activities (direct method)",
       "field": "cfa45",
       "name": "CFA45",
-      "titleVi": "CFA45",
-      "titleEn": "CFA45",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
       "level": 1,
@@ -5455,18 +5720,28 @@
       "name": "CFA105"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Gain/(loss) in disposal of investment properties (Indirect)",
+      "titleVi": "Lãi/lỗ do bán/thanh lý bất động sản đầu tư",
+      "fullTitleVi": "Lãi/lỗ do bán/thanh lý bất động sản đầu tư",
+      "fullTitleEn": "Gain/(loss) in disposal of investment properties (Indirect)",
       "field": "cfb46",
       "name": "CFB46",
-      "titleVi": "CFB46",
-      "titleEn": "CFB46",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Other adjustments (Indirect)",
+      "titleVi": "Các điều chỉnh khác",
+      "fullTitleVi": "Các điều chỉnh khác",
+      "fullTitleEn": "Other adjustments (Indirect)",
       "field": "cfb47",
       "name": "CFB47",
-      "titleVi": "CFB47",
-      "titleEn": "CFB47",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
       "level": 1,
@@ -5929,123 +6204,202 @@
       "name": "CFI98"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Premium and interest income received (direct method)",
+      "titleVi": "Tiền thu phí bảo hiểm và thu lãi (phương pháp trực tiếp)",
+      "fullTitleVi": "Tiền thu phí bảo hiểm và thu lãi (phương pháp trực tiếp)",
+      "fullTitleEn": "Premium and interest income received (direct method)",
       "field": "cfi99",
       "name": "CFI99",
-      "titleVi": "CFI99",
-      "titleEn": "CFI99",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 2,
+      "parent": "CFA_INVESTING_ACTIVITIES",
+      "titleEn": "Sums received in Trust (Direct)",
+      "titleVi": "Tiền ủy thác đầu tư",
+      "fullTitleVi": "Tiền ủy thác đầu tư",
+      "fullTitleEn": "Sums received in Trust (Direct)",
       "field": "cfi100",
       "name": "CFI100",
-      "titleVi": "CFI100",
-      "titleEn": "CFI100",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 2,
+      "parent": "CFA_INVESTING_ACTIVITIES",
+      "titleEn": "Cash withdrawal from entrusted investment (Direct)",
+      "titleVi": "Tiền rút vốn ủy thác đầu tư",
+      "fullTitleVi": "Tiền rút vốn ủy thác đầu tư",
+      "fullTitleEn": "Cash withdrawal from entrusted investment (Direct)",
       "field": "cfi101",
       "name": "CFI101",
-      "titleVi": "CFI101",
-      "titleEn": "CFI101",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 2,
+      "parent": "CFA_FINANCING_ACTIVITIES",
+      "titleEn": "Cash returned for investors and MOF from Additional paid in capital (Direct)",
+      "titleVi": "Tiền trả lại các nhà đầu tư và chuyển trả Bộ tài chính về thặng dư vốn thu từ cổ phần hóa",
+      "fullTitleVi": "Tiền trả lại các nhà đầu tư và chuyển trả Bộ tài chính về thặng dư vốn thu từ cổ phần hóa",
+      "fullTitleEn": "Cash returned for investors and MOF from Additional paid in capital (Direct)",
       "field": "cfi102",
       "name": "CFI102",
-      "titleVi": "CFI102",
-      "titleEn": "CFI102",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Operating cash receipts (direct method)",
+      "titleVi": "Tiền thu từ hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleVi": "Tiền thu từ hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleEn": "Operating cash receipts (direct method)",
       "field": "cfs82",
       "name": "CFS82",
-      "titleVi": "CFS82",
-      "titleEn": "CFS82",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Operating cash payments (direct method)",
+      "titleVi": "Tiền chi hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleVi": "Tiền chi hoạt động kinh doanh (phương pháp trực tiếp)",
+      "fullTitleEn": "Operating cash payments (direct method)",
       "field": "cfs83",
       "name": "CFS83",
-      "titleVi": "CFS83",
-      "titleEn": "CFS83",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Payments to the Settlement Assistance Fund",
+      "titleVi": "Tiền chi nộp Quỹ Hỗ trợ thanh toán",
+      "fullTitleVi": "Tiền chi nộp Quỹ Hỗ trợ thanh toán",
+      "fullTitleEn": "Payments to the Settlement Assistance Fund",
       "field": "cfs84",
       "name": "CFS84",
-      "titleVi": "CFS84",
-      "titleEn": "CFS84",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Receipts from securities trading of customers (Direct)",
+      "titleVi": "Tiền thu giao dịch chứng khoán khách hàng",
+      "fullTitleVi": "Tiền thu giao dịch chứng khoán khách hàng",
+      "fullTitleEn": "Receipts from securities trading of customers (Direct)",
       "field": "cfs85",
       "name": "CFS85",
-      "titleVi": "CFS85",
-      "titleEn": "CFS85",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Payments to securities trading of customers (Direct)",
+      "titleVi": "Tiền chi trả giao dịch chứng khoán khách hàng",
+      "fullTitleVi": "Tiền chi trả giao dịch chứng khoán khách hàng",
+      "fullTitleEn": "Payments to securities trading of customers (Direct)",
       "field": "cfs86",
       "name": "CFS86",
-      "titleVi": "CFS86",
-      "titleEn": "CFS86",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Receipts from listed securities trading (Direct)",
+      "titleVi": "Tiền thu bán chứng khoán phát hành",
+      "fullTitleVi": "Tiền thu bán chứng khoán phát hành",
+      "fullTitleEn": "Receipts from listed securities trading (Direct)",
       "field": "cfs87",
       "name": "CFS87",
-      "titleVi": "CFS87",
-      "titleEn": "CFS87",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Payments to securities issuers (Direct)",
+      "titleVi": "Tiền chi trả tổ chức phát hành chứng khoán",
+      "fullTitleVi": "Tiền chi trả tổ chức phát hành chứng khoán",
+      "fullTitleEn": "Payments to securities issuers (Direct)",
       "field": "cfs88",
       "name": "CFS88",
-      "titleVi": "CFS88",
-      "titleEn": "CFS88",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Cash payments for purchases of financial assets",
+      "titleVi": "Tiền chi mua các tài sản tài chính",
+      "fullTitleVi": "Tiền chi mua các tài sản tài chính",
+      "fullTitleEn": "Cash payments for purchases of financial assets",
       "field": "cfs107",
       "name": "CFS107",
-      "titleVi": "CFS107",
-      "titleEn": "CFS107",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Cash receipts from sales of financial assets",
+      "titleVi": "Tiền thu từ bán các tài sản tài chính",
+      "fullTitleVi": "Tiền thu từ bán các tài sản tài chính",
+      "fullTitleEn": "Cash receipts from sales of financial assets",
       "field": "cfs108",
       "name": "CFS108",
-      "titleVi": "CFS108",
-      "titleEn": "CFS108",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Dividends received",
+      "titleVi": "Tiền cổ tức đã nhận",
+      "fullTitleVi": "Tiền cổ tức đã nhận",
+      "fullTitleEn": "Dividends received",
       "field": "cfs109",
       "name": "CFS109",
-      "titleVi": "CFS109",
-      "titleEn": "CFS109",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Interest received",
+      "titleVi": "Tiền lãi đã thu",
+      "fullTitleVi": "Tiền lãi đã thu",
+      "fullTitleEn": "Interest received",
       "field": "cfs110",
       "name": "CFS110",
-      "titleVi": "CFS110",
-      "titleEn": "CFS110",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Cash payments to securities company service providers",
+      "titleVi": "Tiền chi trả tổ chức cung cấp dịch vụ cho công ty chứng khoán",
+      "fullTitleVi": "Tiền chi trả tổ chức cung cấp dịch vụ cho công ty chứng khoán",
+      "fullTitleEn": "Cash payments to securities company service providers",
       "field": "cfs111",
       "name": "CFS111",
-      "titleVi": "CFS111",
-      "titleEn": "CFS111",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Cash payments for costs of trading financial assets",
+      "titleVi": "Tiền chi thanh toán chi phí mua, bán tài sản tài chính",
+      "fullTitleVi": "Tiền chi thanh toán chi phí mua, bán tài sản tài chính",
+      "fullTitleEn": "Cash payments for costs of trading financial assets",
       "field": "cfs112",
       "name": "CFS112",
-      "titleVi": "CFS112",
-      "titleEn": "CFS112",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
       "level": 2,
@@ -7098,18 +7452,28 @@
       "name": "CFS217"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Interest paid (indirect method)",
+      "titleVi": "Lãi vay đã trả (phương pháp gián tiếp)",
+      "fullTitleVi": "Lãi vay đã trả (phương pháp gián tiếp)",
+      "fullTitleEn": "Interest paid (indirect method)",
       "field": "cfs218",
       "name": "CFS218",
-      "titleVi": "CFS218",
-      "titleEn": "CFS218",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Corporate income tax paid (indirect method)",
+      "titleVi": "Thuế TNDN đã nộp (phương pháp gián tiếp)",
+      "fullTitleVi": "Thuế TNDN đã nộp (phương pháp gián tiếp)",
+      "fullTitleEn": "Corporate income tax paid (indirect method)",
       "field": "cfs219",
       "name": "CFS219",
-      "titleVi": "CFS219",
-      "titleEn": "CFS219",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/bao-cao-luu-chuyen-tien-te-nganh-theo-icb"
     },
     {
       "level": 2,
@@ -7122,11 +7486,15 @@
       "name": "CFS220"
     },
     {
+      "level": 2,
+      "parent": "CFA_OPERATING_ACTIVITIES",
+      "titleEn": "Tax payments related to securities company operations",
+      "titleVi": "Tiền chi nộp thuế liên quan đến hoạt động công ty chứng khoán",
+      "fullTitleVi": "Tiền chi nộp thuế liên quan đến hoạt động công ty chứng khoán",
+      "fullTitleEn": "Tax payments related to securities company operations",
       "field": "cfs222",
       "name": "CFS222",
-      "titleVi": "CFS222",
-      "titleEn": "CFS222",
-      "source": "fallback_code"
+      "source": "financial_statement_reconciliation"
     },
     {
       "level": 2,
@@ -10801,11 +11169,16 @@
       "name": "NOC145"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Other information",
+      "titleVi": "Những thông tin khác",
+      "fullTitleVi": "Những thông tin khác",
+      "fullTitleEn": "Other information",
       "field": "noc146",
       "name": "NOC146",
-      "titleVi": "NOC146",
-      "titleEn": "NOC146",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-doanh-nghiep-san-xuat-rieng-le/thuyet-minh-bctc-rieng-le-nhom-doanh-nghiep-san-xuat"
     },
     {
       "level": 1,
@@ -10928,60 +11301,92 @@
       "name": "NOC158"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Investment property - Historical cost",
+      "titleVi": "Nguyên giá tài sản đầu tư",
+      "fullTitleVi": "Nguyên giá tài sản đầu tư",
+      "fullTitleEn": "Investment property - Historical cost",
       "field": "noc159",
       "name": "NOC159",
-      "titleVi": "NOC159",
-      "titleEn": "NOC159",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOC159",
+      "titleEn": "Investment property - Opening historical cost",
+      "titleVi": "Nguyên giá tài sản đầu tư đầu kỳ",
+      "fullTitleVi": "Nguyên giá tài sản đầu tư đầu kỳ",
+      "fullTitleEn": "Investment property - Opening historical cost",
       "field": "noc160",
       "name": "NOC160",
-      "titleVi": "NOC160",
-      "titleEn": "NOC160",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOC159",
+      "titleEn": "Investment property - Additions to historical cost",
+      "titleVi": "Nguyên giá tài sản đầu tư tăng trong kỳ",
+      "fullTitleVi": "Nguyên giá tài sản đầu tư tăng trong kỳ",
+      "fullTitleEn": "Investment property - Additions to historical cost",
       "field": "noc161",
       "name": "NOC161",
-      "titleVi": "NOC161",
-      "titleEn": "NOC161",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOC159",
+      "titleEn": "Investment property - Decreases in historical cost",
+      "titleVi": "Nguyên giá tài sản đầu tư giảm trong kỳ",
+      "fullTitleVi": "Nguyên giá tài sản đầu tư giảm trong kỳ",
+      "fullTitleEn": "Investment property - Decreases in historical cost",
       "field": "noc162",
       "name": "NOC162",
-      "titleVi": "NOC162",
-      "titleEn": "NOC162",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Investment property - Accumulated depreciation",
+      "titleVi": "Khấu hao lũy kế tài sản đầu tư",
+      "fullTitleVi": "Khấu hao lũy kế tài sản đầu tư",
+      "fullTitleEn": "Investment property - Accumulated depreciation",
       "field": "noc163",
       "name": "NOC163",
-      "titleVi": "NOC163",
-      "titleEn": "NOC163",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOC163",
+      "titleEn": "Investment property - Opening accumulated depreciation",
+      "titleVi": "Khấu hao lũy kế tài sản đầu tư đầu kỳ",
+      "fullTitleVi": "Khấu hao lũy kế tài sản đầu tư đầu kỳ",
+      "fullTitleEn": "Investment property - Opening accumulated depreciation",
       "field": "noc164",
       "name": "NOC164",
-      "titleVi": "NOC164",
-      "titleEn": "NOC164",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOC163",
+      "titleEn": "Investment property - Additions to accumulated depreciation",
+      "titleVi": "Khấu hao lũy kế tài sản đầu tư tăng trong kỳ",
+      "fullTitleVi": "Khấu hao lũy kế tài sản đầu tư tăng trong kỳ",
+      "fullTitleEn": "Investment property - Additions to accumulated depreciation",
       "field": "noc165",
       "name": "NOC165",
-      "titleVi": "NOC165",
-      "titleEn": "NOC165",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOC163",
+      "titleEn": "Investment property - Decreases in accumulated depreciation",
+      "titleVi": "Khấu hao lũy kế tài sản đầu tư giảm trong kỳ",
+      "fullTitleVi": "Khấu hao lũy kế tài sản đầu tư giảm trong kỳ",
+      "fullTitleEn": "Investment property - Decreases in accumulated depreciation",
       "field": "noc166",
       "name": "NOC166",
-      "titleVi": "NOC166",
-      "titleEn": "NOC166",
-      "source": "fallback_code"
+      "source": "vietcap_balance_sheet_reconciliation"
     },
     {
       "level": 1,
@@ -13484,25 +13889,37 @@
       "name": "NOI250"
     },
     {
+      "level": 2,
+      "parent": "NOI250",
+      "titleEn": "Labor cost",
+      "titleVi": "Chi phí nhân công",
+      "fullTitleVi": "Chi phí nhân công",
+      "fullTitleEn": "Labor cost",
       "field": "noi251",
       "name": "NOI251",
-      "titleVi": "NOI251",
-      "titleEn": "NOI251",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOI250",
+      "titleEn": "Material cost",
+      "titleVi": "Chi phí nguyên liệu, vật liệu",
+      "fullTitleVi": "Chi phí nguyên liệu, vật liệu",
+      "fullTitleEn": "Material cost",
       "field": "noi252",
       "name": "NOI252",
-      "titleVi": "NOI252",
-      "titleEn": "NOI252",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOI250",
+      "titleEn": "Fixed asset depreciation",
+      "titleVi": "Chi phí khấu hao tài sản cố định",
+      "fullTitleVi": "Chi phí khấu hao tài sản cố định",
+      "fullTitleEn": "Fixed asset depreciation",
       "field": "noi253",
       "name": "NOI253",
-      "titleVi": "NOI253",
-      "titleEn": "NOI253",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
       "level": 2,
@@ -13525,11 +13942,15 @@
       "name": "NOI255"
     },
     {
+      "level": 2,
+      "parent": "NOI250",
+      "titleEn": "Outside purchasing services cost",
+      "titleVi": "Chi phí dịch vụ mua ngoài",
+      "fullTitleVi": "Chi phí dịch vụ mua ngoài",
+      "fullTitleEn": "Outside purchasing services cost",
       "field": "noi256",
       "name": "NOI256",
-      "titleVi": "NOI256",
-      "titleEn": "NOI256",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
       "level": 2,
@@ -13702,151 +14123,255 @@
       "name": "NOI273"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Revenue",
+      "titleVi": "Doanh thu",
+      "fullTitleVi": "Doanh thu",
+      "fullTitleEn": "Revenue",
       "field": "noi274",
       "name": "NOI274",
-      "titleVi": "NOI274",
-      "titleEn": "NOI274",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI274",
+      "titleEn": "Goods sale",
+      "titleVi": "Doanh thu bán hàng",
+      "fullTitleVi": "Doanh thu bán hàng",
+      "fullTitleEn": "Goods sale",
       "field": "noi275",
       "name": "NOI275",
-      "titleVi": "NOI275",
-      "titleEn": "NOI275",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI274",
+      "titleEn": "Services sale",
+      "titleVi": "Doanh thu cung cấp dịch vụ",
+      "fullTitleVi": "Doanh thu cung cấp dịch vụ",
+      "fullTitleEn": "Services sale",
       "field": "noi276",
       "name": "NOI276",
-      "titleVi": "NOI276",
-      "titleEn": "NOI276",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI274",
+      "titleEn": "Construction contract revenue",
+      "titleVi": "Doanh thu hợp đồng xây dựng",
+      "fullTitleVi": "Doanh thu hợp đồng xây dựng",
+      "fullTitleEn": "Construction contract revenue",
       "field": "noi277",
       "name": "NOI277",
-      "titleVi": "NOI277",
-      "titleEn": "NOI277",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Revenue deductions",
+      "titleVi": "Giảm trừ doanh thu",
+      "fullTitleVi": "Giảm trừ doanh thu",
+      "fullTitleEn": "Revenue deductions",
       "field": "noi278",
       "name": "NOI278",
-      "titleVi": "NOI278",
-      "titleEn": "NOI278",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI278",
+      "titleEn": "Sale discount",
+      "titleVi": "Chiết khấu thương mại",
+      "fullTitleVi": "Chiết khấu thương mại",
+      "fullTitleEn": "Sale discount",
       "field": "noi279",
       "name": "NOI279",
-      "titleVi": "NOI279",
-      "titleEn": "NOI279",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI278",
+      "titleEn": "Devaluation of sale",
+      "titleVi": "Giảm giá hàng bán",
+      "fullTitleVi": "Giảm giá hàng bán",
+      "fullTitleEn": "Devaluation of sale",
       "field": "noi280",
       "name": "NOI280",
-      "titleVi": "NOI280",
-      "titleEn": "NOI280",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI278",
+      "titleEn": "Sale returns",
+      "titleVi": "Hàng bán bị trả lại",
+      "fullTitleVi": "Hàng bán bị trả lại",
+      "fullTitleEn": "Sale returns",
       "field": "noi281",
       "name": "NOI281",
-      "titleVi": "NOI281",
-      "titleEn": "NOI281",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI278",
+      "titleEn": "Value Added Tax (VAT)",
+      "titleVi": "Thuế GTGT phải nộp",
+      "fullTitleVi": "Thuế GTGT phải nộp",
+      "fullTitleEn": "Value Added Tax (VAT)",
       "field": "noi282",
       "name": "NOI282",
-      "titleVi": "NOI282",
-      "titleEn": "NOI282",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI278",
+      "titleEn": "Special consumption tax",
+      "titleVi": "Thuế tiêu thụ đặc biệt",
+      "fullTitleVi": "Thuế tiêu thụ đặc biệt",
+      "fullTitleEn": "Special consumption tax",
       "field": "noi283",
       "name": "NOI283",
-      "titleVi": "NOI283",
-      "titleEn": "NOI283",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI278",
+      "titleEn": "Export duties",
+      "titleVi": "Thuế xuất khẩu",
+      "fullTitleVi": "Thuế xuất khẩu",
+      "fullTitleEn": "Export duties",
       "field": "noi284",
       "name": "NOI284",
-      "titleVi": "NOI284",
-      "titleEn": "NOI284",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Cost price",
+      "titleVi": "Giá vốn",
+      "fullTitleVi": "Giá vốn",
+      "fullTitleEn": "Cost price",
       "field": "noi285",
       "name": "NOI285",
-      "titleVi": "NOI285",
-      "titleEn": "NOI285",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Cost of goods sold",
+      "titleVi": "Giá vốn hàng hóa đã bán",
+      "fullTitleVi": "Giá vốn hàng hóa đã bán",
+      "fullTitleEn": "Cost of goods sold",
       "field": "noi286",
       "name": "NOI286",
-      "titleVi": "NOI286",
-      "titleEn": "NOI286",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Cost of finished goods sold",
+      "titleVi": "Giá vốn thành phẩm đã bán",
+      "fullTitleVi": "Giá vốn thành phẩm đã bán",
+      "fullTitleEn": "Cost of finished goods sold",
       "field": "noi287",
       "name": "NOI287",
-      "titleVi": "NOI287",
-      "titleEn": "NOI287",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Cost of service offered",
+      "titleVi": "Giá vốn của dịch vụ cung cấp",
+      "fullTitleVi": "Giá vốn của dịch vụ cung cấp",
+      "fullTitleEn": "Cost of service offered",
       "field": "noi288",
       "name": "NOI288",
-      "titleVi": "NOI288",
-      "titleEn": "NOI288",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Remaing value, selling expenses, sold real estate investment liquidation",
+      "titleVi": "Giá trị còn lại, chi phí nhượng bán, Thanh lý BĐS đầu tư đã bán",
+      "fullTitleVi": "Giá trị còn lại, chi phí nhượng bán, Thanh lý BĐS đầu tư đã bán",
+      "fullTitleEn": "Remaing value, selling expenses, sold real estate investment liquidation",
       "field": "noi289",
       "name": "NOI289",
-      "titleVi": "NOI289",
-      "titleEn": "NOI289",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Real estate investment costs",
+      "titleVi": "Chi phí kinh doanh BĐS đầu tư",
+      "fullTitleVi": "Chi phí kinh doanh BĐS đầu tư",
+      "fullTitleEn": "Real estate investment costs",
       "field": "noi290",
       "name": "NOI290",
-      "titleVi": "NOI290",
-      "titleEn": "NOI290",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Loss of inventory",
+      "titleVi": "Hao hụt, mất mát hàng tồn kho",
+      "fullTitleVi": "Hao hụt, mất mát hàng tồn kho",
+      "fullTitleEn": "Loss of inventory",
       "field": "noi291",
       "name": "NOI291",
-      "titleVi": "NOI291",
-      "titleEn": "NOI291",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Excess expense",
+      "titleVi": "Các khoản chi phí vượt mức bình thường",
+      "fullTitleVi": "Các khoản chi phí vượt mức bình thường",
+      "fullTitleEn": "Excess expense",
       "field": "noi292",
       "name": "NOI292",
-      "titleVi": "NOI292",
-      "titleEn": "NOI292",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 2,
+      "parent": "NOI285",
+      "titleEn": "Provision",
+      "titleVi": "Dự phòng",
+      "fullTitleVi": "Dự phòng",
+      "fullTitleEn": "Provision",
       "field": "noi293",
       "name": "NOI293",
-      "titleVi": "NOI293",
-      "titleEn": "NOI293",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "General & administration expenses",
+      "titleVi": "Chi phí quản lý doanh nghiệp",
+      "fullTitleVi": "Chi phí quản lý doanh nghiệp",
+      "fullTitleEn": "General & administration expenses",
       "field": "noi294",
       "name": "NOI294",
-      "titleVi": "NOI294",
-      "titleEn": "NOI294",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
       "level": 2,
@@ -13899,11 +14424,16 @@
       "name": "NOI299"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Other information",
+      "titleVi": "Những thông tin khác",
+      "fullTitleVi": "Những thông tin khác",
+      "fullTitleEn": "Other information",
       "field": "noi300",
       "name": "NOI300",
-      "titleVi": "NOI300",
-      "titleEn": "NOI300",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-bao-hiem-hop-nhat/thuyet-minh-bctc-hop-nhat-nhom-bao-hiem"
     },
     {
       "level": 2,
@@ -17506,424 +18036,686 @@
       "name": "NOS353"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Other information",
+      "titleVi": "Những thông tin khác",
+      "fullTitleVi": "Những thông tin khác",
+      "fullTitleEn": "Other information",
       "field": "nos354",
       "name": "NOS354",
-      "titleVi": "NOS354",
-      "titleEn": "NOS354",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Leased fixed assets",
+      "titleVi": "Tài sản cố định thuê ngoài",
+      "fullTitleVi": "Tài sản cố định thuê ngoài",
+      "fullTitleEn": "Leased fixed assets",
       "field": "nos355",
       "name": "NOS355",
-      "titleVi": "NOS355",
-      "titleEn": "NOS355",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Valuable papers kept on behalf of other parties",
+      "titleVi": "Chứng chỉ có giá nhận giữ hộ",
+      "fullTitleVi": "Chứng chỉ có giá nhận giữ hộ",
+      "fullTitleEn": "Valuable papers kept on behalf of other parties",
       "field": "nos356",
       "name": "NOS356",
-      "titleVi": "NOS356",
-      "titleEn": "NOS356",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Collaterals received",
+      "titleVi": "Tài sản nhận thế chấp",
+      "fullTitleVi": "Tài sản nhận thế chấp",
+      "fullTitleEn": "Collaterals received",
       "field": "nos357",
       "name": "NOS357",
-      "titleVi": "NOS357",
-      "titleEn": "NOS357",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Doubtful debts written-off",
+      "titleVi": "Nợ khó đòi đã xử lý",
+      "fullTitleVi": "Nợ khó đòi đã xử lý",
+      "fullTitleEn": "Doubtful debts written-off",
       "field": "nos358",
       "name": "NOS358",
-      "titleVi": "NOS358",
-      "titleEn": "NOS358",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Foreign currencies",
+      "titleVi": "Ngoại tệ các loại",
+      "fullTitleVi": "Ngoại tệ các loại",
+      "fullTitleEn": "Foreign currencies",
       "field": "nos359",
       "name": "NOS359",
-      "titleVi": "NOS359",
-      "titleEn": "NOS359",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Outstanding Shares (Volume)",
+      "titleVi": "Cổ phiếu đang lưu hành (Số lượng)",
+      "fullTitleVi": "Cổ phiếu đang lưu hành (Số lượng)",
+      "fullTitleEn": "Outstanding Shares (Volume)",
       "field": "nos360",
       "name": "NOS360",
-      "titleVi": "NOS360",
-      "titleEn": "NOS360",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Treasury stocks (Volume)",
+      "titleVi": "Cổ phiếu quỹ (Số lượng)",
+      "fullTitleVi": "Cổ phiếu quỹ (Số lượng)",
+      "fullTitleEn": "Treasury stocks (Volume)",
       "field": "nos361",
       "name": "NOS361",
-      "titleVi": "NOS361",
-      "titleEn": "NOS361",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets of company listed on Stock Exchanges or registered at the VSD",
+      "titleVi": "Tài sản tài chính niêm yết/đăng ký giao dịch tại VSD của CTCK",
+      "fullTitleVi": "Tài sản tài chính niêm yết/đăng ký giao dịch tại VSD của CTCK",
+      "fullTitleEn": "Financial assets of company listed on Stock Exchanges or registered at the VSD",
       "field": "nos362",
       "name": "NOS362",
-      "titleVi": "NOS362",
-      "titleEn": "NOS362",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS362",
+      "titleEn": "Freely tradable financial assets of the securities company",
+      "titleVi": "Tài sản tài chính giao dịch tự do chuyển nhượng của CTCK",
+      "fullTitleVi": "Tài sản tài chính giao dịch tự do chuyển nhượng của CTCK",
+      "fullTitleEn": "Freely tradable financial assets of the securities company",
       "field": "nos363",
       "name": "NOS363",
-      "titleVi": "NOS363",
-      "titleEn": "NOS363",
-      "source": "fallback_code"
+      "source": "vietcap_workbook_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS362",
+      "titleEn": "Financial assets of which trading is restricted (Outside FS)",
+      "titleVi": "Tài sản tài chính hạn chế chuyển nhượng",
+      "fullTitleVi": "Tài sản tài chính hạn chế chuyển nhượng",
+      "fullTitleEn": "Financial assets of which trading is restricted (Outside FS)",
       "field": "nos364",
       "name": "NOS364",
-      "titleVi": "NOS364",
-      "titleEn": "NOS364",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS362",
+      "titleEn": "Collateral financial assets (Outside FS)",
+      "titleVi": "Tài sản tài chính giao dịch cầm cố",
+      "fullTitleVi": "Tài sản tài chính giao dịch cầm cố",
+      "fullTitleEn": "Collateral financial assets (Outside FS)",
       "field": "nos365",
       "name": "NOS365",
-      "titleVi": "NOS365",
-      "titleEn": "NOS365",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS362",
+      "titleEn": "Financial assets frozen/on custody (Outside FS)",
+      "titleVi": "Tài sản tài chính phong tỏa, tạm giữ",
+      "fullTitleVi": "Tài sản tài chính phong tỏa, tạm giữ",
+      "fullTitleEn": "Financial assets frozen/on custody (Outside FS)",
       "field": "nos366",
       "name": "NOS366",
-      "titleVi": "NOS366",
-      "titleEn": "NOS366",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS362",
+      "titleEn": "Financial assets with pending payment (Outside FS)",
+      "titleVi": "Tài sản tài chính chờ thanh toán",
+      "fullTitleVi": "Tài sản tài chính chờ thanh toán",
+      "fullTitleEn": "Financial assets with pending payment (Outside FS)",
       "field": "nos367",
       "name": "NOS367",
-      "titleVi": "NOS367",
-      "titleEn": "NOS367",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS362",
+      "titleEn": "Financial assets waiting for lending (Outside FS)",
+      "titleVi": "Tài sản tài chính chờ cho vay",
+      "fullTitleVi": "Tài sản tài chính chờ cho vay",
+      "fullTitleEn": "Financial assets waiting for lending (Outside FS)",
       "field": "nos368",
       "name": "NOS368",
-      "titleVi": "NOS368",
-      "titleEn": "NOS368",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS362",
+      "titleEn": "Financial assets collateralized for loans (Outside FS)",
+      "titleVi": "Tài sản tài chính ký quỹ đảm bảo khoản vay",
+      "fullTitleVi": "Tài sản tài chính ký quỹ đảm bảo khoản vay",
+      "fullTitleEn": "Financial assets collateralized for loans (Outside FS)",
       "field": "nos369",
       "name": "NOS369",
-      "titleVi": "NOS369",
-      "titleEn": "NOS369",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets deposited at VSD and not yet available for transaction",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch của CTCK",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch của CTCK",
+      "fullTitleEn": "Financial assets deposited at VSD and not yet available for transaction",
       "field": "nos370",
       "name": "NOS370",
-      "titleVi": "NOS370",
-      "titleEn": "NOS370",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS370",
+      "titleEn": "Freely tradable financial assets deposited at VSD and not yet available for trading, of the securities company",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, tự do chuyển nhượng của CTCK",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, tự do chuyển nhượng của CTCK",
+      "fullTitleEn": "Freely tradable financial assets deposited at VSD and not yet available for trading, of the securities company",
       "field": "nos371",
       "name": "NOS371",
-      "titleVi": "NOS371",
-      "titleEn": "NOS371",
-      "source": "fallback_code"
+      "source": "vietcap_workbook_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS370",
+      "titleEn": "FA deposited at VSD and not yet available for transaction, trading restricted (Outside FS)",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, hạn chế chuyển nhượng",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, hạn chế chuyển nhượng",
+      "fullTitleEn": "FA deposited at VSD and not yet available for transaction, trading restricted (Outside FS)",
       "field": "nos372",
       "name": "NOS372",
-      "titleVi": "NOS372",
-      "titleEn": "NOS372",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS370",
+      "titleEn": "FA deposited at VSD and not yet available for transaction, collateral (Outside FS)",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, cầm cố",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, cầm cố",
+      "fullTitleEn": "FA deposited at VSD and not yet available for transaction, collateral (Outside FS)",
       "field": "nos373",
       "name": "NOS373",
-      "titleVi": "NOS373",
-      "titleEn": "NOS373",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS370",
+      "titleEn": "FA deposited at VSD and not yet available for transaction, frozen and on custody (Outside FS)",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, phong tỏa, tạm giữ",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, phong tỏa, tạm giữ",
+      "fullTitleEn": "FA deposited at VSD and not yet available for transaction, frozen and on custody (Outside FS)",
       "field": "nos374",
       "name": "NOS374",
-      "titleVi": "NOS374",
-      "titleEn": "NOS374",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets with pending receipt (of the assets)",
+      "titleVi": "Tài sản tài chính chờ về của CTCK",
+      "fullTitleVi": "Tài sản tài chính chờ về của CTCK",
+      "fullTitleEn": "Financial assets with pending receipt (of the assets)",
       "field": "nos375",
       "name": "NOS375",
-      "titleVi": "NOS375",
-      "titleEn": "NOS375",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets for correcting transaction errors",
+      "titleVi": "Tài sản tài chính sửa lỗi giao dịch của CTCK",
+      "fullTitleVi": "Tài sản tài chính sửa lỗi giao dịch của CTCK",
+      "fullTitleEn": "Financial assets for correcting transaction errors",
       "field": "nos376",
       "name": "NOS376",
-      "titleVi": "NOS376",
-      "titleEn": "NOS376",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets which have not been registered at VSD of the Securities company",
+      "titleVi": "Tài sản tài chính chưa lưu ký tại VSD của CTCK",
+      "fullTitleVi": "Tài sản tài chính chưa lưu ký tại VSD của CTCK",
+      "fullTitleEn": "Financial assets which have not been registered at VSD of the Securities company",
       "field": "nos377",
       "name": "NOS377",
-      "titleVi": "NOS377",
-      "titleEn": "NOS377",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets with rights entitled of the Securities company",
+      "titleVi": "Tài sản tài chính được hưởng quyền của CTCK",
+      "fullTitleVi": "Tài sản tài chính được hưởng quyền của CTCK",
+      "fullTitleEn": "Financial assets with rights entitled of the Securities company",
       "field": "nos378",
       "name": "NOS378",
-      "titleVi": "NOS378",
-      "titleEn": "NOS378",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets listed/registered at VSD of the investor",
+      "titleVi": "Tài sản tài chính niêm yết/đăng ký giao dịch tại VSD của NĐT",
+      "fullTitleVi": "Tài sản tài chính niêm yết/đăng ký giao dịch tại VSD của NĐT",
+      "fullTitleEn": "Financial assets listed/registered at VSD of the investor",
       "field": "nos379",
       "name": "NOS379",
-      "titleVi": "NOS379",
-      "titleEn": "NOS379",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS379",
+      "titleEn": "Financial assets that can be freely traded",
+      "titleVi": "Tài sản tài chính giao dịch tự do chuyển nhượng",
+      "fullTitleVi": "Tài sản tài chính giao dịch tự do chuyển nhượng",
+      "fullTitleEn": "Financial assets that can be freely traded",
       "field": "nos380",
       "name": "NOS380",
-      "titleVi": "NOS380",
-      "titleEn": "NOS380",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS379",
+      "titleEn": "Financial assets of which trading is restricted",
+      "titleVi": "Tài sản tài chính hạn chế chuyển nhượng",
+      "fullTitleVi": "Tài sản tài chính hạn chế chuyển nhượng",
+      "fullTitleEn": "Financial assets of which trading is restricted",
       "field": "nos381",
       "name": "NOS381",
-      "titleVi": "NOS381",
-      "titleEn": "NOS381",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS379",
+      "titleEn": "Collateral financial assets",
+      "titleVi": "Tài sản tài chính giao dịch cầm cố",
+      "fullTitleVi": "Tài sản tài chính giao dịch cầm cố",
+      "fullTitleEn": "Collateral financial assets",
       "field": "nos382",
       "name": "NOS382",
-      "titleVi": "NOS382",
-      "titleEn": "NOS382",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS379",
+      "titleEn": "Financial assets frozen/on custody",
+      "titleVi": "Tài sản tài chính phong tỏa, tạm giữ",
+      "fullTitleVi": "Tài sản tài chính phong tỏa, tạm giữ",
+      "fullTitleEn": "Financial assets frozen/on custody",
       "field": "nos383",
       "name": "NOS383",
-      "titleVi": "NOS383",
-      "titleEn": "NOS383",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS379",
+      "titleEn": "Financial assets with pending payment",
+      "titleVi": "Tài sản tài chính chờ thanh toán",
+      "fullTitleVi": "Tài sản tài chính chờ thanh toán",
+      "fullTitleEn": "Financial assets with pending payment",
       "field": "nos384",
       "name": "NOS384",
-      "titleVi": "NOS384",
-      "titleEn": "NOS384",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS379",
+      "titleEn": "Financial assets waiting for lending",
+      "titleVi": "Tài sản tài chính chờ cho vay",
+      "fullTitleVi": "Tài sản tài chính chờ cho vay",
+      "fullTitleEn": "Financial assets waiting for lending",
       "field": "nos385",
       "name": "NOS385",
-      "titleVi": "NOS385",
-      "titleEn": "NOS385",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets deposited at VSD, not yet available for transaction",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch của NĐT",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch của NĐT",
+      "fullTitleEn": "Financial assets deposited at VSD, not yet available for transaction",
       "field": "nos386",
       "name": "NOS386",
-      "titleVi": "NOS386",
-      "titleEn": "NOS386",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS386",
+      "titleEn": "FA deposited at VSD, not yet available for transaction, freely traded",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, tự do chuyển nhượng",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, tự do chuyển nhượng",
+      "fullTitleEn": "FA deposited at VSD, not yet available for transaction, freely traded",
       "field": "nos387",
       "name": "NOS387",
-      "titleVi": "NOS387",
-      "titleEn": "NOS387",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS386",
+      "titleEn": "FA deposited at VSD, not yet available for transaction, trading restricted",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, hạn chế chuyển nhượng",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, hạn chế chuyển nhượng",
+      "fullTitleEn": "FA deposited at VSD, not yet available for transaction, trading restricted",
       "field": "nos388",
       "name": "NOS388",
-      "titleVi": "NOS388",
-      "titleEn": "NOS388",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS386",
+      "titleEn": "Financial assets deposited at VSD, not yet available for transaction, collateral",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, cầm cố",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, cầm cố",
+      "fullTitleEn": "Financial assets deposited at VSD, not yet available for transaction, collateral",
       "field": "nos389",
       "name": "NOS389",
-      "titleVi": "NOS389",
-      "titleEn": "NOS389",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS386",
+      "titleEn": "FA deposited at VSD, not yet available for transaction, frozen and on custody",
+      "titleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, phong tỏa, tạm giữ",
+      "fullTitleVi": "Tài sản tài chính đã lưu ký tại VSD và chưa giao dịch, phong tỏa, tạm giữ",
+      "fullTitleEn": "FA deposited at VSD, not yet available for transaction, frozen and on custody",
       "field": "nos390",
       "name": "NOS390",
-      "titleVi": "NOS390",
-      "titleEn": "NOS390",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets with pending receipt (of the assets)",
+      "titleVi": "Tài sản tài chính chờ về của NĐT",
+      "fullTitleVi": "Tài sản tài chính chờ về của NĐT",
+      "fullTitleEn": "Financial assets with pending receipt (of the assets)",
       "field": "nos391",
       "name": "NOS391",
-      "titleVi": "NOS391",
-      "titleEn": "NOS391",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets for correcting transaction errors",
+      "titleVi": "Tài sản tài chính sửa lỗi giao dịch của NĐT",
+      "fullTitleVi": "Tài sản tài chính sửa lỗi giao dịch của NĐT",
+      "fullTitleEn": "Financial assets for correcting transaction errors",
       "field": "nos392",
       "name": "NOS392",
-      "titleVi": "NOS392",
-      "titleEn": "NOS392",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets which have not been registered at VSD of investor",
+      "titleVi": "Tài sản tài chính chưa lưu ký tại VSD của NĐT",
+      "fullTitleVi": "Tài sản tài chính chưa lưu ký tại VSD của NĐT",
+      "fullTitleEn": "Financial assets which have not been registered at VSD of investor",
       "field": "nos393",
       "name": "NOS393",
-      "titleVi": "NOS393",
-      "titleEn": "NOS393",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Enititled financial assets of investors",
+      "titleVi": "Tài sản tài chính được hưởng quyền của Nhà đầu tư",
+      "fullTitleVi": "Tài sản tài chính được hưởng quyền của Nhà đầu tư",
+      "fullTitleEn": "Enititled financial assets of investors",
       "field": "nos394",
       "name": "NOS394",
-      "titleVi": "NOS394",
-      "titleEn": "NOS394",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Customers's deposits",
+      "titleVi": "Tiền gửi của khách hàng",
+      "fullTitleVi": "Tiền gửi của khách hàng",
+      "fullTitleEn": "Customers's deposits",
       "field": "nos395",
       "name": "NOS395",
-      "titleVi": "NOS395",
-      "titleEn": "NOS395",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS395",
+      "titleEn": "Customers's deposits for securities trading",
+      "titleVi": "Tiền gửi của Nhà đầu tư về giao dịch chứng khoán",
+      "fullTitleVi": "Tiền gửi của Nhà đầu tư về giao dịch chứng khoán",
+      "fullTitleEn": "Customers's deposits for securities trading",
       "field": "nos396",
       "name": "NOS396",
-      "titleVi": "NOS396",
-      "titleEn": "NOS396",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS396",
+      "titleEn": "Investor' deposit for securities transaction by Securities company method (Outside FS)",
+      "titleVi": "Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleVi": "Tiền gửi của Nhà đầu tư về giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleEn": "Investor' deposit for securities transaction by Securities company method (Outside FS)",
       "field": "nos397",
       "name": "NOS397",
-      "titleVi": "NOS397",
-      "titleEn": "NOS397",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS396",
+      "titleEn": "Securities trading deposits held by commercial banks",
+      "titleVi": "Tiền gửi giao dịch chứng khoán của nhà đầu tư theo phương thức ngân hàng thương mại quản lý",
+      "fullTitleVi": "Tiền gửi giao dịch chứng khoán của nhà đầu tư theo phương thức ngân hàng thương mại quản lý",
+      "fullTitleEn": "Securities trading deposits held by commercial banks",
       "field": "nos398",
       "name": "NOS398",
-      "titleVi": "NOS398",
-      "titleEn": "NOS398",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS395",
+      "titleEn": "Investors' synthesizing deposits for securities trading activities",
+      "titleVi": "Tiền gửi tổng hợp giao dịch chứng khoán cho khách hàng",
+      "fullTitleVi": "Tiền gửi tổng hợp giao dịch chứng khoán cho khách hàng",
+      "fullTitleEn": "Investors' synthesizing deposits for securities trading activities",
       "field": "nos399",
       "name": "NOS399",
-      "titleVi": "NOS399",
-      "titleEn": "NOS399",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 2,
+      "parent": "NOS395",
+      "titleEn": "Domestic investor deposit for securities clearing (Outside FS)",
+      "titleVi": "Tiền gửi bù trừ và thanh toán giao dịch chứng khoán",
+      "fullTitleVi": "Tiền gửi bù trừ và thanh toán giao dịch chứng khoán",
+      "fullTitleEn": "Domestic investor deposit for securities clearing (Outside FS)",
       "field": "nos400",
       "name": "NOS400",
-      "titleVi": "NOS400",
-      "titleEn": "NOS400",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS400",
+      "titleEn": "Domestic investor deposit for securities clearing (Outside FS)",
+      "titleVi": "Tiền gửi bù trừ và thanh toán giao dịch chứng khoán của Nhà đầu tư trong nước",
+      "fullTitleVi": "Tiền gửi bù trừ và thanh toán giao dịch chứng khoán của Nhà đầu tư trong nước",
+      "fullTitleEn": "Domestic investor deposit for securities clearing (Outside FS)",
       "field": "nos401",
       "name": "NOS401",
-      "titleVi": "NOS401",
-      "titleEn": "NOS401",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS400",
+      "titleEn": "Foreign investors’ clearing and settlement deposits",
+      "titleVi": "Tiền gửi bù trừ và thanh toán giao dịch chứng khoán của nhà đầu tư nước ngoài",
+      "fullTitleVi": "Tiền gửi bù trừ và thanh toán giao dịch chứng khoán của nhà đầu tư nước ngoài",
+      "fullTitleEn": "Foreign investors’ clearing and settlement deposits",
       "field": "nos402",
       "name": "NOS402",
-      "titleVi": "NOS402",
-      "titleEn": "NOS402",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS395",
+      "titleEn": "Issuing organization's deposit (Outside FS)",
+      "titleVi": "Tiền gửi của Tổ chức phát hành chứng khoán",
+      "fullTitleVi": "Tiền gửi của Tổ chức phát hành chứng khoán",
+      "fullTitleEn": "Issuing organization's deposit (Outside FS)",
       "field": "nos403",
       "name": "NOS403",
-      "titleVi": "NOS403",
-      "titleEn": "NOS403",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Payable to investor on deposit for securities transaction by Securities company method (Outside FS)",
+      "titleVi": "Phải trả Nhà đầu tư về tiền gửi giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleVi": "Phải trả Nhà đầu tư về tiền gửi giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleEn": "Payable to investor on deposit for securities transaction by Securities company method (Outside FS)",
       "field": "nos404",
       "name": "NOS404",
-      "titleVi": "NOS404",
-      "titleEn": "NOS404",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS404",
+      "titleEn": "Payable to DI on deposit for securities transaction by Securities company method (Outside FS)",
+      "titleVi": "Phải trả Nhà đầu tư trong nước về tiền gửi giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleVi": "Phải trả Nhà đầu tư trong nước về tiền gửi giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleEn": "Payable to DI on deposit for securities transaction by Securities company method (Outside FS)",
       "field": "nos405",
       "name": "NOS405",
-      "titleVi": "NOS405",
-      "titleEn": "NOS405",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS404",
+      "titleEn": "Payable to FI on deposit for securities transaction by Securities company method (Outside FS)",
+      "titleVi": "Phải trả Nhà đầu tư nước ngoài về tiền gửi giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleVi": "Phải trả Nhà đầu tư nước ngoài về tiền gửi giao dịch chứng khoán theo phương thức CTCK quản lý",
+      "fullTitleEn": "Payable to FI on deposit for securities transaction by Securities company method (Outside FS)",
       "field": "nos406",
       "name": "NOS406",
-      "titleVi": "NOS406",
-      "titleEn": "NOS406",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Payable to investor on deposit for securities transaction by commercial bank method (Outside FS)",
+      "titleVi": "Phải trả Nhà đầu tư về tiền gửi giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý",
+      "fullTitleVi": "Phải trả Nhà đầu tư về tiền gửi giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý",
+      "fullTitleEn": "Payable to investor on deposit for securities transaction by commercial bank method (Outside FS)",
       "field": "nos407",
       "name": "NOS407",
-      "titleVi": "NOS407",
-      "titleEn": "NOS407",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS407",
+      "titleEn": "Payable to domestic investor on deposit for securities transaction by bank method (Outside FS)",
+      "titleVi": "Phải trả Nhà đầu tư trong nước về tiền gửi giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý",
+      "fullTitleVi": "Phải trả Nhà đầu tư trong nước về tiền gửi giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý",
+      "fullTitleEn": "Payable to domestic investor on deposit for securities transaction by bank method (Outside FS)",
       "field": "nos408",
       "name": "NOS408",
-      "titleVi": "NOS408",
-      "titleEn": "NOS408",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 2,
+      "parent": "NOS407",
+      "titleEn": "Payable to foreign investor on deposit for securities transaction by bank method (Outside FS)",
+      "titleVi": "Phải trả Nhà đầu tư nước ngoài về tiền gửi giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý",
+      "fullTitleVi": "Phải trả Nhà đầu tư nước ngoài về tiền gửi giao dịch chứng khoán theo phương thức Ngân hàng thương mại quản lý",
+      "fullTitleEn": "Payable to foreign investor on deposit for securities transaction by bank method (Outside FS)",
       "field": "nos409",
       "name": "NOS409",
-      "titleVi": "NOS409",
-      "titleEn": "NOS409",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Payable to securities issuers",
+      "titleVi": "Phải trả Tổ chức phát hành chứng khoán",
+      "fullTitleVi": "Phải trả Tổ chức phát hành chứng khoán",
+      "fullTitleEn": "Payable to securities issuers",
       "field": "nos410",
       "name": "NOS410",
-      "titleVi": "NOS410",
-      "titleEn": "NOS410",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Receivables from /Payables to customers for error of financial asset transaction",
+      "titleVi": "Phải thu/phải trả của khách hàng về lỗi giao dịch các tài sản tài chính",
+      "fullTitleVi": "Phải thu/phải trả của khách hàng về lỗi giao dịch các tài sản tài chính",
+      "fullTitleEn": "Receivables from /Payables to customers for error of financial asset transaction",
       "field": "nos411",
       "name": "NOS411",
-      "titleVi": "NOS411",
-      "titleEn": "NOS411",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Payable for securities company",
+      "titleVi": "Phải trả vay CTCK",
+      "fullTitleVi": "Phải trả vay CTCK",
+      "fullTitleEn": "Payable for securities company",
       "field": "nos412",
       "name": "NOS412",
-      "titleVi": "NOS412",
-      "titleEn": "NOS412",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Dividend, bond principal and interest payables",
+      "titleVi": "Phải trả cổ tức, gốc và lãi trái phiếu",
+      "fullTitleVi": "Phải trả cổ tức, gốc và lãi trái phiếu",
+      "fullTitleEn": "Dividend, bond principal and interest payables",
       "field": "nos413",
       "name": "NOS413",
-      "titleVi": "NOS413",
-      "titleEn": "NOS413",
-      "source": "fallback_code"
+      "source": "vietcap_field_code_reconciliation"
     },
     {
       "level": 2,
@@ -18306,11 +19098,16 @@
       "name": "NOS451"
     },
     {
+      "level": 2,
+      "parent": "NOS119",
+      "titleEn": "Other investments – historical cost",
+      "titleVi": "Đầu tư khác – giá gốc",
+      "fullTitleVi": "Đầu tư khác – giá gốc",
+      "fullTitleEn": "Other investments – historical cost",
       "field": "nos452",
       "name": "NOS452",
-      "titleVi": "NOS452",
-      "titleEn": "NOS452",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
       "level": 2,
@@ -18713,11 +19510,16 @@
       "name": "NOS492"
     },
     {
+      "level": 2,
+      "parent": "NOS146",
+      "titleEn": "Other investments – market value",
+      "titleVi": "Đầu tư khác – giá thị trường",
+      "fullTitleVi": "Đầu tư khác – giá thị trường",
+      "fullTitleEn": "Other investments – market value",
       "field": "nos493",
       "name": "NOS493",
-      "titleVi": "NOS493",
-      "titleEn": "NOS493",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
       "level": 1,
@@ -18770,46 +19572,76 @@
       "name": "NOS498"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Monetary market instrument",
+      "titleVi": "Công cụ thị trường tiền tệ",
+      "fullTitleVi": "Công cụ thị trường tiền tệ",
+      "fullTitleEn": "Monetary market instrument",
       "field": "nos499",
       "name": "NOS499",
-      "titleVi": "NOS499",
-      "titleEn": "NOS499",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Listed derivatives",
+      "titleVi": "TSTC phái sinh niêm yết",
+      "fullTitleVi": "TSTC phái sinh niêm yết",
+      "fullTitleEn": "Listed derivatives",
       "field": "nos500",
       "name": "NOS500",
-      "titleVi": "NOS500",
-      "titleEn": "NOS500",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Unlisted derivatives",
+      "titleVi": "TSTC phái sinh chưa niêm yết",
+      "fullTitleVi": "TSTC phái sinh chưa niêm yết",
+      "fullTitleEn": "Unlisted derivatives",
       "field": "nos501",
       "name": "NOS501",
-      "titleVi": "NOS501",
-      "titleEn": "NOS501",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets for loans",
+      "titleVi": "TSTC cho vay",
+      "fullTitleVi": "TSTC cho vay",
+      "fullTitleEn": "Financial assets for loans",
       "field": "nos502",
       "name": "NOS502",
-      "titleVi": "NOS502",
-      "titleEn": "NOS502",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Collateralized financial assets",
+      "titleVi": "TSTC đem thế chấp",
+      "fullTitleVi": "TSTC đem thế chấp",
+      "fullTitleEn": "Collateralized financial assets",
       "field": "nos503",
       "name": "NOS503",
-      "titleVi": "NOS503",
-      "titleEn": "NOS503",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
+      "level": 1,
+      "parent": null,
+      "titleEn": "Financial assets where ownership has not been transferred",
+      "titleVi": "TSTS mua chưa chuyển QSH",
+      "fullTitleVi": "TSTS mua chưa chuyển QSH",
+      "fullTitleEn": "Financial assets where ownership has not been transferred",
       "field": "nos504",
       "name": "NOS504",
-      "titleVi": "NOS504",
-      "titleEn": "NOS504",
-      "source": "fallback_code"
+      "source": "fiingroup_field_dictionary",
+      "sourceUrl": "https://datafeed.fiingroup.vn/api-doanh-nghiep/bao-cao-tai-chinh-bctc/bctc-nhom-nganh/thuyet-minh-bctc-nganh-theo-icb-nganh-chung-khoan"
     },
     {
       "level": 1,
