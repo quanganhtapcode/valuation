@@ -100,10 +100,6 @@ function SectionHeader({ title, subtitle }: { title: string; subtitle: string })
     );
 }
 
-function MarketTableColumns() {
-    return <colgroup><col className="w-[28%]" /><col className="w-[18%]" /><col className="hidden w-[18%] sm:table-column" /><col className="hidden w-[18%] sm:table-column" /><col className="w-[18%]" /></colgroup>;
-}
-
 type SnapshotGroup = { title?: string; note?: string; items: readonly FFCardDef[] };
 
 function MarketSnapshotTable({ groups, snapshots }: { groups: SnapshotGroup[]; snapshots: Map<string, FFPrice> }) {
@@ -111,10 +107,10 @@ function MarketSnapshotTable({ groups, snapshots }: { groups: SnapshotGroup[]; s
     const common = translations[lang].common;
     return (
         <div className="overflow-x-auto border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <table className="w-full table-fixed text-left text-sm">
-                <MarketTableColumns />
+            <table className="w-full table-auto text-left text-sm sm:table-fixed">
+                
                 <thead className="border-b border-slate-200 text-xs font-medium text-slate-500 sm:text-sm sm:font-semibold sm:text-slate-700 dark:border-slate-800 dark:text-slate-400 sm:dark:text-slate-300">
-                    <tr><th className="px-3 py-2 sm:py-3 md:px-4">{common.name}</th><th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.latest}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.open}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.change}</th><th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.changePercent}</th></tr>
+                    <tr><th className="px-3 py-2 sm:py-3 md:px-4 sm:w-[28%]">{common.name}</th><th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.latest}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.open}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.change}</th><th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.changePercent}</th></tr>
                 </thead>
                 {groups.map((group, index) => (
                     <tbody key={group.title ?? index} className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -152,15 +148,15 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
     return (
         <div>
             <div className="overflow-x-auto border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                <table className="w-full table-fixed text-left text-sm">
-                    <MarketTableColumns />
+                <table className="w-full table-auto text-left text-sm sm:table-fixed">
+                    
                     <thead className="border-b border-slate-200 text-xs font-medium text-slate-500 sm:text-sm sm:font-semibold sm:text-slate-700 dark:border-slate-800 dark:text-slate-400 sm:dark:text-slate-300">
                         <tr>
-                            <th className="px-3 py-2 sm:py-3 md:px-4">{common.name}</th>
-                            <th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.latest}</th>
-                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.open}</th>
-                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.change}</th>
-                            <th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.changePercent}</th>
+                            <th className="px-3 py-2 sm:py-3 md:px-4 sm:w-[28%]">{common.name}</th>
+                            <th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.latest}</th>
+                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.open}</th>
+                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4 sm:w-[18%]">{common.change}</th>
+                            <th className="w-px whitespace-nowrap px-3 py-2 sm:py-3 text-right md:px-4 sm:w-[18%]">{common.changePercent}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -491,16 +487,12 @@ export default function MacroPage() {
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-                <header className="mb-3 sm:mb-5">
-                    <h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl md:text-4xl">
-                        {copy.pageTitle} <span className="text-blue-600 dark:text-blue-400">{copy.pageAccent}</span>
-                    </h1>
-                    <div className="mt-1.5 h-1 w-20 rounded bg-blue-500 sm:mt-2 sm:w-32" />
-                    <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 dark:text-slate-300 sm:block md:text-base">{copy.pageSubtitle}</p>
-                    <div className="mt-3 flex overflow-x-auto border-b border-slate-200 sm:mt-5 dark:border-slate-800">
+                <header>
+                    <h1 className="sr-only">{copy.pageTitle} {copy.pageAccent}</h1>
+                    <div className="flex overflow-x-auto border-b border-slate-200 dark:border-slate-800">
                         {tabs.map(tab => (
                             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                                className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3 sm:text-base
+                                className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3 sm:text-base outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500
                                     ${activeTab === tab.id
                                         ? 'border-blue-600 text-blue-700 dark:text-blue-400'
                                         : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'}`}>

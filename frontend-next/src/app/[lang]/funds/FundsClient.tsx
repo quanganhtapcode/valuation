@@ -92,12 +92,8 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
     ];
     return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <section className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-        <header className="mb-3 sm:mb-5">
-            <div className="flex flex-wrap items-start justify-between gap-4">
-                <div><h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">{headings.title} <span className="text-blue-600 dark:text-blue-400">{headings.accent}</span></h1>
-                    <div className="mt-1.5 h-1 w-20 rounded bg-blue-500 sm:mt-2 sm:w-32" />
-                    <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 sm:block md:text-base dark:text-slate-300">{t.description}</p></div>
-            </div>
+        <header>
+            <h1 className="sr-only">{headings.title} {headings.accent}</h1>
             <FundsTabs value={tab} onChange={value => { setTab(value); if (value === 'compare') setComparisonVisited(true); }} />
         </header>
         {(error || snapshot?.stale) && <p role="status" className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">{snapshot ? t.stale : t.error}</p>}

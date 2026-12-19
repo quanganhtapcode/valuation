@@ -41,6 +41,7 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
                 <h1 className="mt-2 text-2xl font-bold leading-tight tracking-tight sm:mt-4 sm:text-3xl md:text-4xl">{fund.short_name} <span className="text-blue-600 dark:text-blue-400">{t.history}</span></h1>
                 <div className="mt-1.5 h-1 w-20 rounded bg-blue-500 sm:mt-2 sm:w-32" />
                 <p className="mt-2 text-sm sm:mt-3 text-slate-600 dark:text-slate-300 md:text-base">{fund.name}</p>
+                <div className="mt-3 sm:mt-5" />
                 <FundsTabs value={tab} onChange={value => { setTab(value); if (value === 'compare') setComparisonVisited(true); }} />
             </header>
             <div id="fund-panel-compare" role="tabpanel" aria-labelledby="fund-tab-compare" hidden={tab !== 'compare'}>{comparisonVisited && <FundsComparison initialDetail={detail} />}</div>
