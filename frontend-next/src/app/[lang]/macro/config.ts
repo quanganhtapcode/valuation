@@ -43,10 +43,10 @@ export function fmtUsdChange(val: number) {
 
 const fmtPct = (v: number) => `${v.toFixed(2)}%`;
 const fmtBillUSD = (v: number) => `${(v / 1e9).toFixed(1)} tỷ $`;
-const fmtTrVND = (v: number) => `${(v / 1e12).toFixed(0)} nghìn tỷ ₫`;
+const fmtTrVND = (v: number) => `${(v / 1e12).toLocaleString('en-US', { maximumFractionDigits: 0 })} nghìn tỷ ₫`;
 const fmtMilVND = (v: number) => `${(v / 1e6).toFixed(1)} triệu ₫`;
 const fmtMilPpl = (v: number) => `${(v / 1e6).toFixed(1)}M người`;
-const fmtUSD = (v: number) => `$${v.toFixed(0)}`;
+const fmtUSD = (v: number) => `$${v.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
 const fmtUSDL = (v: number) => `$${v.toFixed(2)}/L`;
 const fmtIdx = (v: number) => v.toFixed(2);
 

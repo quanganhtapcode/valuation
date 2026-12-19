@@ -34,6 +34,8 @@ import {
     type VietnamSubTabId,
 } from './config';
 
+const SPARKLINE_POINTS = 24;
+
 const MacroHistoryModal = dynamic(() => import('@/components/Macro/MacroHistoryModal'), { ssr: false });
 
 const MACRO_LABELS_EN: Record<string, string> = {
@@ -206,29 +208,96 @@ function buildTvSummary(sym: string, points: PricePoint[], lang: 'vi' | 'en') {
     };
 }
 
-function VietnamTvRow({ sym, points, onOpen }: { sym: string; points: PricePoint[] | null; onOpen: () => void }) {
+function splitMacroValue(text: string) {
+    const match = text.match(/^([+-]?\$?[\d.,]+%?)(.*)$/);
+    return match ? { value: match[1], suffix: match[2].trim() } : { value: text, suffix: '' };
+}
+
+function Sparkline({ points, tone }: { points: PricePoint[]; tone: 'up' | 'down' | 'flat' }) {
+    const values = points.slice(-SPARKLINE_POINTS).map(point => point.close).filter(Number.isFinite);
+    if (values.length < 2) return null;
+    const width = 112;
+    const height = 40;
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const range = max - min || 1;
+    const coords = values.map((value, index) => [
+        (index / (values.length - 1)) * width,
+        height - 3 - ((value - min) / range) * (height - 6),
+    ]);
+    const line = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+    const stroke = tone === 'up' ? '#059669' : tone === 'down' ? '#e11d48' : '#64748b';
+    const [lastX, lastY] = coords[coords.length - 1];
+    return (
+        <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className="shrink-0 overflow-visible" aria-hidden="true">
+            <polygon points={`0,${height} ${line} ${width},${height}`} fill={stroke} opacity={0.08} />
+            <polyline points={line} fill="none" stroke={stroke} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
+            <circle cx={lastX} cy={lastY} r={2.75} fill={stroke} />
+        </svg>
+    );
+}
+
+function VietnamIndicatorSkeleton() {
+    return (
+        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+            <div className="h-4 w-2/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="mt-6 h-8 w-1/2 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="mt-4 h-3 w-1/4 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+        </div>
+    );
+}
+
+function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: PricePoint[] | null; onOpen: () => void }) {
     const { lang } = useLanguage();
+    const copy = translations[lang].macro;
     const cfg = TV_CONFIGS[sym];
     const label = macroLabel(sym, cfg.titleVN, lang);
-    if (!points) return <tr><td colSpan={4} className="px-4 py-4"><div className="h-4 w-full animate-pulse rounded bg-slate-100 dark:bg-slate-800" /></td></tr>;
+    if (!points) return <VietnamIndicatorSkeleton />;
     const summary = buildTvSummary(sym, points, lang);
     const tone = getDeltaDirection(summary.delta);
-    const toneClass = tone === 'up' ? 'text-emerald-600' : tone === 'down' ? 'text-rose-600' : 'text-slate-500';
-    return <tr onClick={event => {
-        event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
-        onOpen();
-    }} className="group cursor-pointer border-b border-slate-100 transition-colors hover:bg-blue-50/60 dark:border-slate-800 dark:hover:bg-blue-950/20">
-        <td className="px-3 py-3.5 md:px-4">
-            <button type="button" aria-haspopup="dialog" aria-label={`${label}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`}
-                className="rounded text-left font-semibold outline-none transition-colors group-hover:text-blue-700 focus-visible:underline focus-visible:underline-offset-4 dark:group-hover:text-blue-400">
-                {label}<span aria-hidden="true" className="ml-2 inline-block text-blue-600 dark:text-blue-400">↗</span>
-            </button>
-            <p className="mt-0.5 text-xs text-slate-500">{macroUnit(cfg.unitLabel, lang)}</p>
-        </td>
-        <td className="px-3 py-3.5 text-right font-medium tabular-nums md:px-4">{summary.latest === null ? '—' : macroValue(summary.latest, sym, lang)}</td>
-        <td className={`px-3 py-3.5 text-right font-semibold tabular-nums md:px-4 ${toneClass}`}>{summary.delta === null ? '—' : `${summary.delta >= 0 ? '+' : '-'}${macroValue(Math.abs(summary.delta), sym, lang)}`}</td>
-        <td className="px-3 py-3.5 text-right text-sm text-slate-500 md:px-4">{summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</td>
-    </tr>;
+    const chipClass = tone === 'up'
+        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400'
+        : tone === 'down'
+            ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400'
+            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+    const latest = summary.latest === null ? null : splitMacroValue(macroValue(summary.latest, sym, lang));
+    const deltaText = summary.delta === null ? null : `${summary.delta >= 0 ? '+' : '-'}${macroValue(Math.abs(summary.delta), sym, lang)}`;
+    return (
+        <button
+            type="button"
+            onClick={onOpen}
+            aria-haspopup="dialog"
+            aria-label={`${label}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`}
+            className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm outline-none transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
+        >
+            <div className="flex w-full items-start justify-between gap-3">
+                <div className="min-w-0">
+                    <p className="text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">{label}</p>
+                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{macroUnit(cfg.unitLabel, lang)} · {cfg.source.split(' · ')[0]}</p>
+                </div>
+                <span aria-hidden="true" className="shrink-0 text-sm text-slate-300 transition-colors group-hover:text-blue-600 dark:text-slate-600 dark:group-hover:text-blue-400">↗</span>
+            </div>
+            <div className="mt-5 flex w-full items-end justify-between gap-3">
+                <div className="min-w-0">
+                    <p className="flex flex-wrap items-baseline gap-x-1.5 text-slate-900 dark:text-slate-50">
+                        <span className="text-2xl font-bold tabular-nums tracking-tight">{latest?.value ?? '—'}</span>
+                        {latest?.suffix && <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{latest.suffix}</span>}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1" title={summary.comparisonText}>
+                        <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums ${chipClass}`}>{deltaText ?? '—'}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">{deltaText ? `${copy.versus} ${summary.comparisonLabel}` : copy.insufficient}</span>
+                    </div>
+                </div>
+                <Sparkline points={points} tone={tone} />
+            </div>
+            <div className="mt-auto w-full pt-4">
+                <p className="border-t border-slate-100 pt-2.5 text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
+                    {copy.date}: <span className="tabular-nums">{summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span>
+                </p>
+            </div>
+        </button>
+    );
 }
 
 function formatMacroAxisValue(value: number, sym: string) {
@@ -290,7 +359,9 @@ function VietnamMacroTab() {
                 </div>
 
                 <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{localizedCopy[lang].app_lang_macro_page.selectAnIndicatorToViewIts}</p>
-                <div className="mt-3 overflow-x-auto border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"><table className="min-w-full text-left text-sm"><thead className="border-b border-slate-200 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300"><tr><th className="px-3 py-3 md:px-4">{copy.indicator}</th><th className="px-3 py-3 text-right md:px-4">{copy.latest}</th><th className="px-3 py-3 text-right md:px-4">{copy.change}</th><th className="px-3 py-3 text-right md:px-4">{copy.date}</th></tr></thead><tbody>{activeSymbols.map(sym => <VietnamTvRow key={sym} sym={sym} onOpen={() => setSelected(sym)} points={history?.tab === activeSubTab ? history.data[sym] ?? [] : null} />)}</tbody></table></div>
+                <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                    {activeSymbols.map(sym => <VietnamIndicatorCard key={sym} sym={sym} onOpen={() => setSelected(sym)} points={history?.tab === activeSubTab ? history.data[sym] ?? [] : null} />)}
+                </div>
 
 
             </section>
