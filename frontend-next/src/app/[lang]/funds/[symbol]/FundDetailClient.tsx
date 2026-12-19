@@ -33,7 +33,12 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
         return detail.history.filter(point => point.date >= start);
     }, [detail.history, range]);
     const chartPoints = useMemo(() => points.map(point => ({ ...point, time: Date.parse(`${point.date}T00:00:00Z`) })), [points]);
-    const periods = [{ key: '1', label: t.one }, { key: '3', label: t.three }, { key: '5', label: t.five }, { key: 'all', label: t.all }];
+    const periods = [
+        { id: '1', label: '1Y', ariaLabel: t.one },
+        { id: '3', label: '3Y', ariaLabel: t.three },
+        { id: '5', label: '5Y', ariaLabel: t.five },
+        { id: 'all', label: t.all },
+    ];
     return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <div className="mx-auto max-w-[1600px] space-y-6 p-4 md:p-6">
             <header className="mb-3 sm:mb-5">
@@ -54,16 +59,17 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
                     <div key={item.label}><dt className="text-xs text-slate-500">{item.label}</dt><dd className="mt-1 text-sm font-semibold">{item.value}</dd></div>)}
             </dl>
             <section aria-labelledby="nav-history-title">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                    <h2 id="nav-history-title" className="text-lg font-bold">{t.history}</h2>
-                    <SegmentedControl ariaLabel={t.history} value={range} onChange={setRange} options={periods.map(period => ({ id: period.key, label: period.label }))} />
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h2 id="nav-history-title" className="text-base font-bold sm:text-lg">{t.history}</h2>
+                    <SegmentedControl ariaLabel={t.history} value={range} onChange={setRange} options={periods}
+                        className="[&_button]:px-2 [&_button]:py-1 [&_button]:text-xs" />
                 </div>
                 {detail.history_stale && <p role="status" className="mb-3 text-sm text-amber-600">{detail.history_available ? t.stale : t.noHistory}</p>}
-                {points.length > 1 ? <div className="h-[340px] sm:h-[420px]">
-                    <ResponsiveContainer width="100%" height="100%"><LineChart data={chartPoints} margin={{ top: 20, right: 16, left: 5, bottom: 12 }}>
+                {points.length > 1 ? <div className="h-[340px] rounded-xl bg-white ring-1 ring-slate-200 [--chart-grid:#e2e8f0] [--chart-muted:#475569] sm:h-[420px] dark:ring-slate-700">
+                    <ResponsiveContainer width="100%" height="100%"><LineChart data={chartPoints} margin={{ top: 20, right: 16, left: 6, bottom: 12 }}>
                         <CartesianGrid strokeDasharray="3 4" stroke="var(--chart-grid)" vertical={false} />
                         <XAxis dataKey="time" type="number" scale="time" domain={['dataMin', 'dataMax']} minTickGap={60} tick={chartAxisTick} axisLine={false} tickLine={false} tickFormatter={value => new Date(Number(value)).toISOString().slice(0, 7)} />
-                        <YAxis width={75} domain={['auto', 'auto']} tick={chartAxisTick} axisLine={false} tickLine={false} tickFormatter={value => format(Number(value))} />
+                        <YAxis width="auto" tickMargin={6} domain={['auto', 'auto']} tick={chartAxisTick} axisLine={false} tickLine={false} tickFormatter={value => format(Number(value))} />
                         <Tooltip cursor={chartCursor} content={({ active, payload, label }) => active && payload?.length ? <div className={chartTooltipClass}><p className="text-slate-500">{new Date(Number(label)).toISOString().slice(0, 10)}</p><p className="mt-1 font-semibold text-blue-600">NAV: {format(Number(payload[0].value))} VNĐ/CCQ</p></div> : null} />
                         <Line type="monotone" dataKey="nav" stroke={chartColors.primary} strokeWidth={2} dot={false} isAnimationActive={false} />
                     </LineChart></ResponsiveContainer>
