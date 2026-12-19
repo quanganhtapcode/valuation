@@ -2,6 +2,7 @@
 
 
 import { localizedCopy } from '@/lib/localizedCopy';
+import { RiFilterLine, RiSearchLine } from '@remixicon/react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
@@ -40,6 +41,12 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
     const [mobileVisible, setMobileVisible] = useState(12);
     const [fundType, setFundType] = useState('');
     const [fundManager, setFundManager] = useState('');
+    const [filtersOpen, setFiltersOpen] = useState(false);
+    const filterCount = Number(Boolean(fundType)) + Number(Boolean(fundManager));
+    const mobileSortLabels: Record<SortKey, string> = {
+        short_name: t.sortName, fund_owner_name: t.sortManager, nav: 'NAV',
+        nav_change_12m: t.sortYear, nav_change_36m_annualized: t.sortThree,
+    };
     const [sort, setSort] = useState<{ key: SortKey; descending: boolean }>({ key: 'nav_change_12m', descending: true });
     const load = useCallback(async () => {
         setLoading(true);
@@ -102,14 +109,28 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
         {(error || snapshot?.stale) && <p role="status" className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">{snapshot ? t.stale : t.error}</p>}
         <div id="fund-panel-compare" role="tabpanel" aria-labelledby="fund-tab-compare" hidden={tab !== 'compare'}>{comparisonVisited && <FundsComparison funds={snapshot?.data ?? []} />}</div>
         <div id="fund-panel-nav" role="tabpanel" aria-labelledby="fund-tab-nav" hidden={tab !== 'nav'} className="overflow-hidden border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-            <div className="grid grid-cols-2 gap-2 border-b border-slate-100 p-3 sm:flex sm:flex-wrap sm:gap-3 sm:p-4 dark:border-slate-800">
-                <input aria-label={t.search} value={search} onChange={event => { setSearch(event.target.value); setMobileVisible(12); }} placeholder={t.search} className="col-span-2 w-full min-w-0 rounded-lg sm:w-80 border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:border-blue-500 dark:border-slate-700" />
-                <select aria-label={t.type} value={fundType} onChange={event => { setFundType(event.target.value); setMobileVisible(12); }} className="min-w-0 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900">
-                    <option value="">{t.allTypes}</option>{types.map(type => <option key={type} value={type}>{typeLabel(type)}</option>)}
-                </select>
-                <select aria-label={t.manager} value={fundManager} onChange={event => { setFundManager(event.target.value); setMobileVisible(12); }} className="w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-80 dark:border-slate-700 dark:bg-slate-900">
-                    <option value="">{t.allManagers}</option>{managers.map(manager => <option key={manager} value={manager}>{fundIssuers[manager]?.shortName || formatFundDisplayName(manager)}</option>)}
-                </select>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 px-3 pt-3 sm:flex sm:flex-wrap sm:gap-3 sm:border-b sm:border-slate-100 sm:p-4 dark:sm:border-slate-800">
+                <div className="relative min-w-0 sm:w-80">
+                    <RiSearchLine aria-hidden="true" className="pointer-events-none absolute left-3 top-3 size-4 text-slate-400 sm:hidden" />
+                    <input type="search" aria-label={t.search} value={search} onChange={event => { setSearch(event.target.value); setMobileVisible(12); }}
+                        placeholder={t.search} className="peer h-10 w-full rounded-lg border border-slate-200 bg-transparent py-2 pl-9 pr-2 text-base outline-none placeholder:text-transparent focus:border-blue-500 sm:h-auto sm:px-3 sm:text-sm sm:placeholder:text-slate-400 dark:border-slate-700" />
+                    <span aria-hidden="true" className="pointer-events-none absolute left-9 top-2.5 hidden text-sm text-slate-500 peer-placeholder-shown:max-sm:block dark:text-slate-400">{t.quickSearch}</span>
+                </div>
+                <button type="button" aria-expanded={filtersOpen} aria-controls="fund-filters" onClick={() => setFiltersOpen(open => !open)}
+                    className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-medium sm:hidden ${filtersOpen || filterCount ? 'border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'border-slate-200 dark:border-slate-700'}`}>
+                    <RiFilterLine aria-hidden="true" className="size-4" />{t.filters}
+                    {filterCount > 0 && <span className="rounded-full bg-blue-600 px-1.5 text-xs text-white">{filterCount}</span>}
+                </button>
+                <div id="fund-filters" className={`col-span-2 min-w-0 gap-2 sm:contents ${filtersOpen ? 'grid' : 'hidden'}`}>
+                    <select aria-label={t.type} value={fundType} onChange={event => { setFundType(event.target.value); setMobileVisible(12); }} className="min-w-0 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900">
+                        <option value="">{t.allTypes}</option>{types.map(type => <option key={type} value={type}>{typeLabel(type)}</option>)}
+                    </select>
+                    <select aria-label={t.manager} value={fundManager} onChange={event => { setFundManager(event.target.value); setMobileVisible(12); }} className="w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-80 dark:border-slate-700 dark:bg-slate-900">
+                        <option value="">{t.allManagers}</option>{managers.map(manager => <option key={manager} value={manager}>{fundIssuers[manager]?.shortName || formatFundDisplayName(manager)}</option>)}
+                    </select>
+                    {filterCount > 0 && <button type="button" className="justify-self-end py-1 text-sm font-medium text-blue-600 sm:hidden dark:text-blue-400"
+                        onClick={() => { setFundType(''); setFundManager(''); setMobileVisible(12); }}>{t.reset}</button>}
+                </div>
             </div>
             <div className="hidden overflow-x-auto md:block"><table className="w-full min-w-[960px] table-fixed text-left text-sm">
                 <thead className="border-b border-slate-200 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300"><tr>
@@ -133,7 +154,7 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
                 </tr>)}</tbody>
             </table></div>
             <div className="divide-y divide-slate-100 md:hidden dark:divide-slate-800">
-                <div className="flex items-center justify-between gap-2 px-3 py-2 text-xs text-slate-500"><span>{rows.length} {t.result}</span><select aria-label={localizedCopy[lang].app_lang_funds_FundsClient.sortFunds} value={`${sort.key}:${sort.descending}`} onChange={event => { const [key, descending] = event.target.value.split(':'); setSort({ key: key as SortKey, descending: descending === 'true' }); }} className="min-w-0 max-w-[65%] rounded border border-slate-200 bg-white px-2 py-2 dark:border-slate-700 dark:bg-slate-900">{columns.flatMap(column => [false, true].map(descending => <option key={`${column.key}:${descending}`} value={`${column.key}:${descending}`}>{column.label} {descending ? '↓' : '↑'}</option>))}</select></div>
+                <div className="flex items-center justify-between gap-2 px-3 py-1 text-xs text-slate-500 dark:text-slate-400"><span aria-live="polite">{rows.length} {t.result}</span><select aria-label={localizedCopy[lang].app_lang_funds_FundsClient.sortFunds} value={`${sort.key}:${sort.descending}`} onChange={event => { const [key, descending] = event.target.value.split(':'); setSort({ key: key as SortKey, descending: descending === 'true' }); }} className="min-w-0 max-w-[65%] bg-transparent py-2 text-right font-medium text-slate-700 dark:bg-slate-900 dark:text-slate-200">{columns.flatMap(column => [false, true].map(descending => <option key={`${column.key}:${descending}`} value={`${column.key}:${descending}`}>{mobileSortLabels[column.key]} {descending ? '↓' : '↑'}</option>))}</select></div>
                 {rows.slice(0, mobileVisible).map(row => <article key={row.short_name} className="px-3 py-3">
                     <div className="flex items-center justify-between gap-3"><div className="flex min-w-0 items-center gap-2"><IssuerLogo manager={row.fund_owner_name} /><div className="min-w-0"><Link prefetch={false} onMouseEnter={() => prefetchFund(row.short_name)} onFocus={() => prefetchFund(row.short_name)} onTouchStart={() => prefetchFund(row.short_name)} href={`/${lang}/funds/${encodeURIComponent(row.short_name)}`} title={formatFundDisplayName(row.name)} className="text-sm font-semibold text-blue-600 dark:text-blue-400">{row.short_name}</Link><p className="truncate text-[11px] text-slate-500">{fundIssuers[row.fund_owner_name]?.shortName || formatFundDisplayName(row.fund_owner_name)}</p></div></div><div className="shrink-0 text-right"><p className="text-sm font-semibold tabular-nums">{numberFormatter.format(row.nav)}</p><p className="text-[10px] text-slate-400">{row.nav_update_at || '—'}</p></div></div>
                     <div className="mt-2 flex items-center justify-between gap-2 text-[11px]"><span className="text-slate-500">{typeLabel(row.fund_type)}</span><span className="whitespace-nowrap">{localizedCopy[lang].app_lang_funds_FundsClient.text1y} <span className="font-semibold">{percent(row.nav_change_12m)}</span></span><span className="whitespace-nowrap">{localizedCopy[lang].app_lang_funds_FundsClient.text3yAnn} <span className="font-semibold">{percent(row.nav_change_36m_annualized)}</span></span></div>

@@ -1,5 +1,6 @@
 export const fundsCopy = {
     vi: {
+        quickSearch: 'Tìm quỹ…', filters: 'Bộ lọc', reset: 'Xóa bộ lọc', sortYear: 'Lợi nhuận 1 năm', sortThree: 'LN/năm (3 năm)', sortName: 'Mã quỹ', sortManager: 'Công ty quản lý',
         eyebrow: 'THỊ TRƯỜNG QUỸ MỞ', title: 'Quỹ đầu tư',
         description: 'Theo dõi NAV và hiệu suất quỹ mở tại Việt Nam.',
         search: 'Tìm mã quỹ, tên quỹ hoặc công ty quản lý…', allTypes: 'Tất cả loại quỹ',
@@ -14,6 +15,7 @@ export const fundsCopy = {
         source: 'Nguồn: Fmarket · NAV cập nhật theo lịch công bố của từng quỹ.',
     },
     en: {
+        quickSearch: 'Find funds…', filters: 'Filters', reset: 'Clear filters', sortYear: '1Y return', sortThree: '3Y annualized', sortName: 'Fund code', sortManager: 'Manager',
         eyebrow: 'VIETNAM MUTUAL FUNDS', title: 'Investment funds',
         description: 'Track published NAV and performance of Vietnamese mutual funds.',
         search: 'Search fund code, name or fund manager…', allTypes: 'All fund types',
