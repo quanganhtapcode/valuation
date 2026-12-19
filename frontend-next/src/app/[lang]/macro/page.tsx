@@ -93,15 +93,15 @@ function SkeletonCard() {
 }
 function SectionHeader({ title, subtitle }: { title: string; subtitle: string }) {
     return (
-        <div className="mb-4">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{title}</h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{subtitle}</p>
+        <div className="mb-2 sm:mb-4">
+            <h2 className="text-base font-bold text-slate-900 sm:text-lg dark:text-slate-100">{title}</h2>
+            <p className="mt-0.5 hidden text-xs text-slate-500 sm:block dark:text-slate-400">{subtitle}</p>
         </div>
     );
 }
 
 function MarketTableColumns() {
-    return <colgroup><col className="w-[28%]" /><col className="w-[18%]" /><col className="hidden w-[18%] sm:table-column" /><col className="w-[18%]" /><col className="w-[18%]" /></colgroup>;
+    return <colgroup><col className="w-[28%]" /><col className="w-[18%]" /><col className="hidden w-[18%] sm:table-column" /><col className="hidden w-[18%] sm:table-column" /><col className="w-[18%]" /></colgroup>;
 }
 
 function MarketSnapshotTable({ items, snapshots, showFlags = true }: { items: readonly FFCardDef[]; snapshots: Map<string, FFPrice>; showFlags?: boolean }) {
@@ -113,14 +113,14 @@ function MarketSnapshotTable({ items, snapshots, showFlags = true }: { items: re
             <table className="w-full table-fixed text-left text-sm">
                 <MarketTableColumns />
                 <thead className="border-b border-slate-200 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300">
-                    <tr><th className="px-3 py-3 md:px-4">{common.name}</th><th className="px-3 py-3 text-right md:px-4">{common.latest}</th><th className="hidden px-3 py-3 text-right sm:table-cell md:px-4">{common.open}</th><th className="px-3 py-3 text-right md:px-4">{common.change}</th><th className="px-3 py-3 text-right md:px-4">{common.changePercent}</th></tr>
+                    <tr><th className="px-3 py-2 sm:py-3 md:px-4">{common.name}</th><th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.latest}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.open}</th><th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.change}</th><th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.changePercent}</th></tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {items.map((item) => {
                         const snap = snapshots.get(item.channel);
                         const change = snap ? snap.price - snap.dayOpen : null;
                         const up = (snap?.changePercent ?? 0) >= 0;
-                        return <tr key={item.channel} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"><td className="px-3 py-3.5 font-semibold text-slate-900 md:px-4 dark:text-slate-100">{showFlags && <span className="mr-3">{marketFlag(item.channel)}</span>}{item.label}</td><td className="px-3 py-3.5 text-right font-medium tabular-nums md:px-4">{snap ? item.fmt(snap.price) : <span className="inline-block h-4 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />}</td><td className="hidden px-3 py-3.5 text-right tabular-nums sm:table-cell md:px-4">{snap ? item.fmt(snap.dayOpen) : '—'}</td><td className={`px-3 py-3.5 text-right font-semibold tabular-nums md:px-4 ${up ? 'text-emerald-600' : 'text-rose-600'}`}>{change === null ? '—' : `${change >= 0 ? '+' : ''}${item.fmt(change)}`}</td><td className={`px-3 py-3.5 text-right font-semibold tabular-nums md:px-4 ${up ? 'text-emerald-600' : 'text-rose-600'}`}>{snap ? `${snap.changePercent >= 0 ? '+' : ''}${snap.changePercent.toFixed(2)}%` : '—'}</td></tr>;
+                        return <tr key={item.channel} className="transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/60"><td className="px-3 py-2.5 sm:py-3.5 font-semibold text-slate-900 md:px-4 dark:text-slate-100">{showFlags && <span className="mr-2 sm:mr-3">{marketFlag(item.channel)}</span>}{item.label}</td><td className="px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums md:px-4">{snap ? item.fmt(snap.price) : <span className="inline-block h-4 w-16 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />}</td><td className="hidden px-3 py-2.5 sm:py-3.5 text-right tabular-nums sm:table-cell md:px-4">{snap ? item.fmt(snap.dayOpen) : '—'}</td><td className={`hidden px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums sm:table-cell md:px-4 ${up ? 'text-emerald-600' : 'text-rose-600'}`}>{change === null ? '—' : `${change >= 0 ? '+' : ''}${item.fmt(change)}`}</td><td className={`px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums md:px-4 ${up ? 'text-emerald-600' : 'text-rose-600'}`}>{snap ? `${snap.changePercent >= 0 ? '+' : ''}${snap.changePercent.toFixed(2)}%` : '—'}</td></tr>;
                     })}
                 </tbody>
             </table>
@@ -141,11 +141,11 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
                     <MarketTableColumns />
                     <thead className="border-b border-slate-200 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:text-slate-300">
                         <tr>
-                            <th className="px-3 py-3 md:px-4">{common.name}</th>
-                            <th className="px-3 py-3 text-right md:px-4">{common.latest}</th>
-                            <th className="hidden px-3 py-3 text-right sm:table-cell md:px-4">{common.open}</th>
-                            <th className="px-3 py-3 text-right md:px-4">{common.change}</th>
-                            <th className="px-3 py-3 text-right md:px-4">{common.changePercent}</th>
+                            <th className="px-3 py-2 sm:py-3 md:px-4">{common.name}</th>
+                            <th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.latest}</th>
+                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.open}</th>
+                            <th className="hidden px-3 py-2 sm:py-3 text-right sm:table-cell md:px-4">{common.change}</th>
+                            <th className="px-3 py-2 sm:py-3 text-right md:px-4">{common.changePercent}</th>
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -157,11 +157,11 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
                                 event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
                                 openHistory(item.symbol);
                             }} className="cursor-pointer transition-colors hover:bg-blue-50/60 dark:hover:bg-blue-950/20">
-                                <td className="px-3 py-3.5 md:px-4"><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-semibold text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
-                                <td className="px-3 py-3.5 text-right font-medium tabular-nums md:px-4">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
-                                <td className="hidden px-3 py-3.5 text-right tabular-nums sm:table-cell md:px-4">{format(item.price - item.change)}</td>
-                                <td className={`px-3 py-3.5 text-right font-semibold tabular-nums md:px-4 ${tone}`}>{isVnd ? fmtVndChange(item.change) : fmtUsdChange(item.change)}</td>
-                                <td className={`px-3 py-3.5 text-right font-semibold tabular-nums md:px-4 ${tone}`}>{item.changePercent >= 0 ? '+' : ''}{item.changePercent.toFixed(2)}%</td>
+                                <td className="px-3 py-2.5 sm:py-3.5 md:px-4"><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-semibold text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
+                                <td className="px-3 py-2.5 sm:py-3.5 text-right font-medium tabular-nums md:px-4">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
+                                <td className="hidden px-3 py-2.5 sm:py-3.5 text-right tabular-nums sm:table-cell md:px-4">{format(item.price - item.change)}</td>
+                                <td className={`hidden px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums sm:table-cell md:px-4 ${tone}`}>{isVnd ? fmtVndChange(item.change) : fmtUsdChange(item.change)}</td>
+                                <td className={`px-3 py-2.5 sm:py-3.5 text-right font-semibold tabular-nums md:px-4 ${tone}`}>{item.changePercent >= 0 ? '+' : ''}{item.changePercent.toFixed(2)}%</td>
 
                             </tr>;
                         })}
@@ -423,22 +423,23 @@ function WorldTab() {
             : { title: copy.americas, hours: 'NYSE/NASDAQ 20:30–03:00' };
 
     return (
-        <div className="space-y-6">
-            <div className="border-b border-slate-200 dark:border-slate-800">
-                <div className="flex gap-1 overflow-x-auto" role="tablist" aria-label={copy.aria}>
-                    {([['indices', copy.indices], ['fx', copy.currencies], ['commodities', copy.commodities]] as const).map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={view === id} onClick={() => setView(id)} className={`shrink-0 border-b-2 px-4 py-3 text-sm font-semibold ${view === id ? 'border-blue-600 text-blue-700 dark:text-blue-400' : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-slate-100'}`}>{label}</button>)}
-                </div>
-            </div>
+        <div className="space-y-4 sm:space-y-6">
+            <SegmentedControl
+                ariaLabel={copy.aria}
+                value={view}
+                onChange={setView}
+                options={[{ id: 'indices', label: copy.indices }, { id: 'fx', label: copy.currencies }, { id: 'commodities', label: copy.commodities }]}
+            />
 
             {view === 'indices' && <section>
-                <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="mb-3 flex flex-col gap-2 sm:mb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                     <SegmentedControl
                         ariaLabel={regionalCopy.title}
                         value={region}
                         onChange={setRegion}
                         options={[{ id: 'asia', label: copy.asia }, { id: 'europe', label: copy.europe }, { id: 'americas', label: copy.americas }]}
                     />
-                    <p className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{regionalCopy.hours} · {copy.vietnamTime}</p>
+                    <p className="hidden shrink-0 text-xs text-slate-500 sm:block dark:text-slate-400">{regionalCopy.hours} · {copy.vietnamTime}</p>
                 </div>
                 <MarketSnapshotTable items={regionItems} snapshots={ffIndices} />
             </section>}
@@ -457,7 +458,7 @@ function WorldTab() {
             <section>
                 <SectionHeader title={copy.globalFx} subtitle={copy.globalFxSubtitle} />
                 <div className="space-y-4">
-                    <TradingViewForexTable />
+                    <div className="hidden md:block"><TradingViewForexTable /></div>
                     <MarketSnapshotTable items={FF_FOREX_CHANNELS} snapshots={ffForex} showFlags={false} />
                 </div>
             </section></>}

@@ -4,8 +4,6 @@
 import { localizedCopy } from '@/lib/localizedCopy';
 import { useEffect, useMemo, useState } from 'react';
 import StockLink from '@/components/StockLink';
-import { sharedRange, sharedSymbols } from '@/lib/screenerState';
-import SavedScreens from '@/components/Screener/SavedScreens';
 import StockComparison from '@/components/Screener/StockComparison';
 import Pagination from '@/components/ui/Pagination';
 import {
@@ -196,31 +194,6 @@ export default function ScreenerPage() {
 
   const [selectedSymbols, setSelectedSymbols] = useState<string[]>([]);
   const [receivedAt, setReceivedAt] = useState('');
-  const applyQuery = (query: string) => {
-    const params = new URLSearchParams(query);
-    const controls = [
-      ['pe', PE_RANGE, setPeRange, 1], ['pb', PB_RANGE, setPbRange, 1],
-      ['price', PRICE_RANGE, setPriceRange, 1], ['market_cap', MARKET_CAP_BN_RANGE, setMcapRange, 1e9],
-      ['upside_pct', UPSIDE_PCT_RANGE, setUpsideRange, 1], ['roe', ROE_RANGE, setRoeRange, 1],
-      ['net_margin', NET_MARGIN_RANGE, setNetMarginRange, 1], ['gross_margin', GROSS_MARGIN_RANGE, setGrossMarginRange, 1],
-      ['revenue_growth', REVENUE_GROWTH_RANGE, setRevGrowthRange, 1], ['net_profit_growth', NET_PROFIT_GROWTH_RANGE, setNpGrowthRange, 1],
-    ] as const;
-    for (const [prefix, bounds, setter, scale] of controls) {
-      setter(sharedRange(params, prefix, bounds, scale));
-    }
-    const exchanges = (params.get('exchange') ?? 'HSX,HNX,UPCOM').split(',').filter(value => ['HSX', 'HNX', 'UPCOM'].includes(value));
-    setExchanges(new Set(exchanges.length ? exchanges : ['HSX', 'HNX', 'UPCOM']));
-    setSelectedSector((params.get('sector') ?? '').slice(0, 200));
-    setSortBy(SORT_OPTIONS.find(option => option.value === params.get('sort'))?.value ?? 'market_cap');
-    setSortOrder(params.get('order') === 'asc' ? 'asc' : 'desc');
-    setSelectedSymbols(sharedSymbols(params.get('compare')));
-    setPage(1);
-  };
-  const shareParams = new URLSearchParams();
-  for (const [key, value] of Object.entries(liveFilters)) if (value !== undefined) shareParams.set(key, String(value));
-  shareParams.set('sort', sortBy);
-  shareParams.set('order', sortOrder);
-  if (selectedSymbols.length) shareParams.set('compare', selectedSymbols.join(','));
   const toggleComparison = (symbol: string) => setSelectedSymbols(previous => previous.includes(symbol) ? previous.filter(value => value !== symbol) : previous.length < 5 ? [...previous, symbol] : previous);
 
   // Per-tab active counts for badges
@@ -322,10 +295,10 @@ export default function ScreenerPage() {
       <div className="mx-auto max-w-[1600px] p-4 md:p-6 space-y-4">
 
         {/* Header */}
-        <div className="flex flex-col items-start justify-between gap-3 mb-5 sm:flex-row">
+        <div className="flex flex-col items-start justify-between gap-3 sm:mb-5 sm:flex-row">
           <div>
             <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight md:text-4xl">{t.title} <span className="text-blue-600 dark:text-blue-400">{t.titleAccent}</span></h1>
-            <div className="mt-2 h-1 w-32 rounded bg-blue-500" />
+            <div className="mt-1.5 h-1 w-20 rounded bg-blue-500 sm:mt-2 sm:w-32" />
             <p className="mt-3 hidden text-sm text-slate-600 dark:text-slate-300 md:block">
               {t.subtitle}
             </p>
@@ -340,10 +313,11 @@ export default function ScreenerPage() {
                   <button
                     key={value}
                     onClick={() => toggleExchange(value)}
-                    className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition-colors ${
+                    aria-pressed={on}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                       on
-                        ? 'bg-blue-600 text-white border-blue-600 dark:bg-blue-500 dark:border-blue-500'
-                        : 'bg-white dark:bg-slate-900 text-slate-400 border-slate-200 dark:border-slate-700'
+                        ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+                        : 'border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900'
                     }`}
                   >
                     {label}
@@ -355,7 +329,7 @@ export default function ScreenerPage() {
             {/* Mobile filter toggle */}
             <button
               onClick={() => setFiltersOpen((o) => !o)}
-              className="flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-medium md:hidden"
+              className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium md:hidden dark:border-slate-700 dark:bg-slate-900"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 4h18M7 12h10M11 20h2" />
@@ -368,25 +342,18 @@ export default function ScreenerPage() {
           </div>
         </div>
 
-        <SavedScreens query={shareParams.toString()} apply={applyQuery} lang={lang} />
         <StockComparison symbols={selectedSymbols} lang={lang} onRemove={toggleComparison} />
         {/* Filter panel */}
-        <div className={`overflow-hidden rounded-3xl border border-slate-200/80 bg-white/95 shadow-sm dark:border-slate-800 dark:bg-slate-900 ${filtersOpen ? 'block' : 'hidden md:block'}`}>
+        <div className={`rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${filtersOpen ? 'block' : 'hidden md:block'}`}>
           {/* Industry filter — the dataset exposes ICB levels 1 and 2; filtering uses level 2. */}
           {icbSectors.length > 0 && (
-          <div className="relative z-10 flex flex-col gap-3 border-b border-slate-200 px-4 py-4 dark:border-slate-800 md:flex-row md:items-center md:justify-between">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">{t.industry}</span>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">{t.icbLevel2}</span>
-                </div>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{t.industryHint}</p>
-              </div>
-              <div className="relative w-full md:w-[330px]">
+          <div className="relative z-10 flex items-center gap-3 border-b border-slate-200 px-3 py-3 md:px-4 dark:border-slate-800">
+              <span className="shrink-0 text-sm font-semibold text-slate-800 dark:text-slate-100">{t.industry}</span>
+              <div className="relative min-w-0 flex-1 md:max-w-[330px]">
                 <button
                   type="button"
                   onClick={() => setSectorOpen((open) => !open)}
-                  className="flex w-full items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-left text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-blue-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-medium text-slate-700 transition-colors hover:border-blue-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                   aria-expanded={sectorOpen}
                 >
                   <span className="truncate">{selectedSector || t.allIndustries}</span>
@@ -420,7 +387,7 @@ export default function ScreenerPage() {
                   </div>
                 )}
               </div>
-              {selectedSector && <button onClick={() => { setSelectedSector(''); setPage(1); }} className="absolute bottom-2 right-5 text-xs font-medium text-slate-400 hover:text-rose-500 dark:hover:text-rose-400">{t.clearIndustry}</button>}
+              {selectedSector && <button type="button" onClick={() => { setSelectedSector(''); setPage(1); }} className="shrink-0 text-xs font-medium text-slate-400 hover:text-rose-500 dark:hover:text-rose-400">{t.clearIndustry}</button>}
             </div>
           )}
 
@@ -466,14 +433,7 @@ export default function ScreenerPage() {
                 <QuickRangeFilter label="P/B" range={PB_RANGE} value={pbRange} onChange={setPbRange} valueFormatter={(n) => n.toFixed(1)} presets={[{ label: 'Tất cả', ...PB_RANGE }, { label: '< 1', min: 0, max: 1 }, { label: '1–3', min: 1, max: 3 }, { label: '> 3', min: 3, max: 10 }]} />
                 <QuickRangeFilter label={t.price} range={PRICE_RANGE} value={priceRange} onChange={setPriceRange} valueFormatter={(n) => n >= 1000 ? `${(n / 1000).toFixed(0)}k` : String(n)} presets={[{ label: 'Tất cả', ...PRICE_RANGE }, { label: '< 20k', min: 0, max: 20000 }, { label: '20–50k', min: 20000, max: 50000 }, { label: '> 50k', min: 50000, max: 200000 }]} />
                 <QuickRangeFilter label={t.marketCap} range={MARKET_CAP_BN_RANGE} value={mcapRange} onChange={setMcapRange} valueFormatter={(n) => n >= 1000 ? `${(n / 1000).toFixed(0)} ${translations[lang].units.trillionVnd}` : `${n} ${translations[lang].units.billionVnd}`} presets={[{ label: 'Tất cả', ...MARKET_CAP_BN_RANGE }, { label: '< 10k', min: 0, max: 10000 }, { label: '10–100k', min: 10000, max: 100000 }, { label: '> 100k', min: 100000, max: 1200000 }]} />
-                {hasValuationData
-                  ? <QuickRangeFilter label={t.upside} range={UPSIDE_PCT_RANGE} value={upsideRange} onChange={setUpsideRange} valueFormatter={(n) => `${n > 0 ? '+' : ''}${n}%`} presets={[{ label: 'Tất cả', ...UPSIDE_PCT_RANGE }, { label: 'Âm', min: -100, max: 0 }, { label: '0–20%', min: 0, max: 20 }, { label: '> 20%', min: 20, max: 300 }]} />
-                  : (
-                    <div className="rounded-xl border border-dashed border-slate-200 dark:border-slate-800 p-3 flex items-center justify-center text-center text-xs text-slate-400">
-                      {t.upsidePending}
-                    </div>
-                  )
-                }
+                {hasValuationData && <QuickRangeFilter label={t.upside} range={UPSIDE_PCT_RANGE} value={upsideRange} onChange={setUpsideRange} valueFormatter={(n) => `${n > 0 ? '+' : ''}${n}%`} presets={[{ label: 'Tất cả', ...UPSIDE_PCT_RANGE }, { label: 'Âm', min: -100, max: 0 }, { label: '0–20%', min: 0, max: 20 }, { label: '> 20%', min: 20, max: 300 }]} />}
               </div>
             )}
             {activeTab === 'quality' && (
@@ -500,12 +460,9 @@ export default function ScreenerPage() {
         </div>
 
         {/* Results */}
-        <div className="rounded-3xl border border-slate-200/80 bg-white/95 p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-5">
+        <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 md:p-5">
           <div className="flex items-center justify-between gap-2 mb-3">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400">{t.results}</p>
-              <div className="mt-0.5 text-sm font-semibold text-slate-600 tabular-nums dark:text-slate-300">{summary}</div>
-            </div>
+            <p className="text-sm font-semibold text-slate-600 tabular-nums dark:text-slate-300">{summary}</p>
             <div className="flex gap-2">
               <select aria-label={localizedCopy[lang].app_lang_screener_page.sortBy} className="input" value={sortBy} onChange={(e) => setSortBy(e.target.value as ScreenerSortKey)}>
                 {SORT_OPTIONS.map((x) => <option key={x.value} value={x.value}>{(localizedCopy[lang].app_lang_screener_page.sortLabels as Partial<Record<ScreenerSortKey, string>>)[x.value] ?? x.label}</option>)}
@@ -517,7 +474,6 @@ export default function ScreenerPage() {
             </div>
           </div>
 
-          <p className="mb-3 text-sm text-slate-500 sm:hidden">{localizedCopy[lang].app_lang_screener_page.select25StocksForA}</p>
           <div className="divide-y divide-slate-200 dark:divide-slate-800 sm:hidden">
             {items.map(row => {
               const selected = selectedSymbols.includes(row.ticker);
@@ -635,45 +591,8 @@ export default function ScreenerPage() {
           font-size: 0.8rem;
           min-width: 0;
         }
-        .single-slider {
-          width: 100%;
-          appearance: none;
-          background: transparent;
-        }
-        .single-slider::-webkit-slider-thumb {
-          appearance: none;
-          height: 14px;
-          width: 14px;
-          margin-top: -4px;
-          border-radius: 9999px;
-          background: rgb(37 99 235);
-          border: 2px solid white;
-          box-shadow: 0 0 0 1px rgb(148 163 184);
-          cursor: pointer;
-        }
-        .single-slider::-moz-range-thumb {
-          height: 14px;
-          width: 14px;
-          border-radius: 9999px;
-          background: rgb(37 99 235);
-          border: 2px solid white;
-          box-shadow: 0 0 0 1px rgb(148 163 184);
-          cursor: pointer;
-        }
-        .single-slider::-webkit-slider-runnable-track {
-          height: 5px;
-          border-radius: 9999px;
-          background: rgb(226 232 240);
-        }
-        .single-slider::-moz-range-track {
-          height: 5px;
-          border-radius: 9999px;
-          background: rgb(226 232 240);
-        }
         @media (prefers-color-scheme: dark) {
           .input { border-color: rgb(51 65 85); background: rgb(15 23 42); color: rgb(241 245 249); }
-          .single-slider::-webkit-slider-runnable-track { background: rgb(51 65 85); }
-          .single-slider::-moz-range-track { background: rgb(51 65 85); }
         }
       `}</style>
     </div>

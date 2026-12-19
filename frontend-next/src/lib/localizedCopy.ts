@@ -139,22 +139,6 @@ const vi = {
     "components_Macro_macroData": {
         "enGB": "vi-VN"
     },
-    "components_Screener_SavedScreens": {
-        "unableToReadSavedScreens": "Không đọc được bộ lọc đã lưu.",
-        "browserStorageIsUnavailable": "Trình duyệt không cho phép lưu.",
-        "saveShareScreens": "Lưu & chia sẻ bộ lọc",
-        "screenName": "Tên bộ lọc",
-        "screenName2": "Tên bộ lọc…",
-        "savedInThisBrowser": "Đã lưu trên trình duyệt này.",
-        "saveScreen": "Lưu bộ lọc",
-        "linkCopied": "Đã sao chép liên kết.",
-        "copyTheLinkBelow": "Sao chép liên kết trong ô bên dưới.",
-        "shareScreenComparison": "Chia sẻ bộ lọc & so sánh",
-        "presetRevenueProfitGrowth20": "Mẫu: tăng trưởng doanh thu & lợi nhuận ≥20%",
-        "upTo20ScreensInThis": "Tối đa 20 bộ lọc trên trình duyệt này; lưu cùng tên sẽ thay thế. Mẫu tăng trưởng dùng chỉ tiêu YoY của nguồn dữ liệu.",
-        "shareLink": "Liên kết chia sẻ",
-        "delete": "Xóa"
-    },
     "components_Screener_StockComparison": {
         "unableToLoadComparison": "Không tải được dữ liệu so sánh.",
         "metric": "Chỉ tiêu",
@@ -366,22 +350,6 @@ const en = {
     },
     "components_Macro_macroData": {
         "enGB": "en-GB"
-    },
-    "components_Screener_SavedScreens": {
-        "unableToReadSavedScreens": "Unable to read saved screens.",
-        "browserStorageIsUnavailable": "Browser storage is unavailable.",
-        "saveShareScreens": "Save & share screens",
-        "screenName": "Screen name",
-        "screenName2": "Screen name…",
-        "savedInThisBrowser": "Saved in this browser.",
-        "saveScreen": "Save screen",
-        "linkCopied": "Link copied.",
-        "copyTheLinkBelow": "Copy the link below.",
-        "shareScreenComparison": "Share screen & comparison",
-        "presetRevenueProfitGrowth20": "Preset: revenue & profit growth ≥20%",
-        "upTo20ScreensInThis": "Up to 20 screens in this browser; saving the same name replaces it. Growth preset uses source YoY metrics.",
-        "shareLink": "Share link",
-        "delete": "Delete"
     },
     "components_Screener_StockComparison": {
         "unableToLoadComparison": "Unable to load comparison.",
