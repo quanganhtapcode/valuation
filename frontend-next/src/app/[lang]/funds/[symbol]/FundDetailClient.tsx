@@ -36,11 +36,11 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
     const periods = [{ key: '1', label: t.one }, { key: '3', label: t.three }, { key: '5', label: t.five }, { key: 'all', label: t.all }];
     return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <div className="mx-auto max-w-[1600px] space-y-6 p-4 md:p-6">
-            <header className="mb-5">
+            <header className="mb-3 sm:mb-5">
                 <Link href={`/${lang}/funds`} className="text-sm text-slate-500 hover:text-blue-600">← {t.back}</Link>
-                <h1 className="mt-4 text-3xl font-bold leading-tight tracking-tight md:text-4xl">{fund.short_name} <span className="text-blue-600 dark:text-blue-400">{t.history}</span></h1>
-                <div className="mt-2 h-1 w-32 rounded bg-blue-500" />
-                <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 md:text-base">{fund.name}</p>
+                <h1 className="mt-2 text-2xl font-bold leading-tight tracking-tight sm:mt-4 sm:text-3xl md:text-4xl">{fund.short_name} <span className="text-blue-600 dark:text-blue-400">{t.history}</span></h1>
+                <div className="mt-1.5 h-1 w-20 rounded bg-blue-500 sm:mt-2 sm:w-32" />
+                <p className="mt-2 text-sm sm:mt-3 text-slate-600 dark:text-slate-300 md:text-base">{fund.name}</p>
                 <FundsTabs value={tab} onChange={value => { setTab(value); if (value === 'compare') setComparisonVisited(true); }} />
             </header>
             <div id="fund-panel-compare" role="tabpanel" aria-labelledby="fund-tab-compare" hidden={tab !== 'compare'}>{comparisonVisited && <FundsComparison initialDetail={detail} />}</div>
