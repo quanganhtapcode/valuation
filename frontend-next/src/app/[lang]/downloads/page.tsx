@@ -204,7 +204,7 @@ export default function DownloadsPage() {
     };
 
     return <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"><div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-        <header className="sr-only sm:not-sr-only sm:mb-5"><h1 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">{c.title.split(' ')[0]} <span className="text-blue-600 dark:text-blue-400">{c.title.split(' ').slice(1).join(' ')}</span></h1><div className="mt-2 h-1 w-32 rounded bg-blue-500" /><p className="mt-3 max-w-4xl text-sm text-slate-600 dark:text-slate-300 md:text-base">{c.intro}</p></header>
+        <header className="sm:mb-5"><h1 className="text-xl font-bold sm:text-3xl leading-tight tracking-tight md:text-4xl">{c.title.split(' ')[0]} <span className="text-blue-600 dark:text-blue-400">{c.title.split(' ').slice(1).join(' ')}</span></h1><div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" /><p className="mt-3 hidden max-w-4xl sm:block text-sm text-slate-600 dark:text-slate-300 md:text-base">{c.intro}</p></header>
         <nav className="overflow-x-auto border-b border-slate-200 dark:border-slate-800"><div className="flex min-w-max">{TABS.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`border-b-2 px-5 py-3 text-sm font-semibold ${activeTab === tab.id ? 'border-blue-600 text-blue-700 dark:text-blue-300' : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400'}`}>{tab[lang]}</button>)}</div></nav>
         {activeTab === 'query' && <SegmentedControl
             ariaLabel={localizedCopy[lang].app_lang_downloads_page.downloadCategory}

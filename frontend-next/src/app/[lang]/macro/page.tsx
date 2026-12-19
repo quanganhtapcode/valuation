@@ -487,9 +487,13 @@ export default function MacroPage() {
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-                <header>
-                    <h1 className="sr-only">{copy.pageTitle} {copy.pageAccent}</h1>
-                    <div className="flex overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+                <header className="mb-3 sm:mb-5">
+                    <h1 className="text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">
+                        {copy.pageTitle} <span className="text-blue-600 dark:text-blue-400">{copy.pageAccent}</span>
+                    </h1>
+                    <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
+                    <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 sm:block md:text-base dark:text-slate-300">{copy.pageSubtitle}</p>
+                    <div className="mt-2 flex overflow-x-auto border-b border-slate-200 sm:mt-5 dark:border-slate-800">
                         {tabs.map(tab => (
                             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                                 className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3 sm:text-base outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500

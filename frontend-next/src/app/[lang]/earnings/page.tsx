@@ -100,13 +100,12 @@ export default function EarningsPage() {
         <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
                 <header className="sm:mb-5 sm:flex sm:flex-row sm:items-start sm:justify-between sm:gap-2">
-                    {data?.quarter && <p className="text-sm font-semibold text-slate-700 sm:hidden dark:text-slate-200">{data.quarter}</p>}
-                    <div className="sr-only sm:not-sr-only">
-                        <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
-                            {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
+                    <div>
+                        <h1 className="text-xl font-bold sm:text-3xl leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
+                            {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>{data?.quarter && <span className="ml-2 text-sm font-semibold text-slate-500 sm:hidden dark:text-slate-400">{data.quarter}</span>}
                         </h1>
-                        <div className="mt-2 h-1 w-32 rounded bg-blue-500" />
-                        <p className="mt-3 max-w-4xl text-sm text-slate-600 dark:text-slate-300 md:text-base">
+                        <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
+                        <p className="mt-3 hidden max-w-4xl sm:block text-sm text-slate-600 dark:text-slate-300 md:text-base">
                             {data?.quarter ? `${data.quarter} · ` : ''}{copy.description}
                         </p>
                     </div>
