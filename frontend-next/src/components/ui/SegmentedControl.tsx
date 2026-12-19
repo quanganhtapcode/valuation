@@ -1,10 +1,14 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 export interface SegmentedOption<T extends string> {
     id: T;
-    label: string;
+    label: ReactNode;
     /** Optional longer description, shown as a native tooltip. */
     hint?: string;
+    /** Accessible name; required when label is an icon only. */
+    ariaLabel?: string;
 }
 
 interface SegmentedControlProps<T extends string> {
@@ -30,9 +34,10 @@ export default function SegmentedControl<T extends string>({ options, value, onC
                             key={option.id}
                             type="button"
                             aria-pressed={active}
-                            title={option.hint}
+                            title={option.hint ?? option.ariaLabel}
+                            aria-label={option.ariaLabel}
                             onClick={() => onChange(option.id)}
-                            className={`shrink-0 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                            className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                                 active
                                     ? 'bg-white text-blue-700 shadow-sm dark:bg-slate-950 dark:text-blue-400'
                                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
