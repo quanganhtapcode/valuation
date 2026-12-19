@@ -230,9 +230,9 @@ function Sparkline({ points, tone }: { points: PricePoint[]; tone: 'up' | 'down'
     const lineColor = tone === "up" ? "text-emerald-600 dark:text-emerald-400" : tone === "down" ? "text-rose-600 dark:text-rose-400" : "text-slate-500 dark:text-slate-400";
     const [lastX, lastY] = coords[coords.length - 1];
     return (
-        <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className={`shrink-0 overflow-visible ${lineColor}`} aria-hidden="true">
+        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className={`h-8 w-20 shrink-0 overflow-visible sm:h-10 sm:w-28 ${lineColor}`} aria-hidden="true">
             <polygon points={`0,${height} ${line} ${width},${height}`} fill="currentColor" opacity={0.08} />
-            <polyline points={line} fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
+            <polyline points={line} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
             <circle cx={lastX} cy={lastY} r={2.75} fill="currentColor" />
         </svg>
     );
@@ -240,11 +240,11 @@ function Sparkline({ points, tone }: { points: PricePoint[]; tone: 'up' | 'down'
 
 function VietnamIndicatorSkeleton() {
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:rounded-xl sm:p-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="h-4 w-2/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
             <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
-            <div className="mt-6 h-8 w-1/2 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
-            <div className="mt-4 h-3 w-1/4 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="mt-3 h-7 w-1/2 animate-pulse sm:mt-6 sm:h-8 rounded bg-slate-100 dark:bg-slate-800" />
+            <div className="mt-4 hidden h-3 w-1/4 animate-pulse rounded bg-slate-100 sm:block dark:bg-slate-800" />
         </div>
     );
 }
@@ -270,29 +270,29 @@ function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: Pr
             onClick={onOpen}
             aria-haspopup="dialog"
             aria-label={`${label}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`}
-            className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm outline-none transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
+            className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm sm:rounded-xl sm:p-4 outline-none transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
         >
             <div className="flex w-full items-start justify-between gap-3">
                 <div className="min-w-0">
                     <p className="text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">{label}</p>
-                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{macroUnit(cfg.unitLabel, lang)} · {cfg.source.split(' · ')[0]}</p>
+                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{macroUnit(cfg.unitLabel, lang)} · {cfg.source.split(' · ')[0]}<span className="sm:hidden"> · {summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span></p>
                 </div>
-                <span aria-hidden="true" className="shrink-0 text-sm text-slate-300 transition-colors group-hover:text-blue-600 dark:text-slate-600 dark:group-hover:text-blue-400">↗</span>
+                <span aria-hidden="true" className="hidden shrink-0 text-sm text-slate-300 sm:inline transition-colors group-hover:text-blue-600 dark:text-slate-600 dark:group-hover:text-blue-400">↗</span>
             </div>
-            <div className="mt-5 flex w-full flex-wrap items-end justify-between gap-3">
+            <div className="mt-2 flex w-full items-end justify-between gap-3 sm:mt-5">
                 <div className="min-w-0">
                     <p className="flex flex-wrap items-baseline gap-x-1.5 text-slate-900 dark:text-slate-50">
-                        <span className="text-2xl font-bold tabular-nums tracking-tight">{latest?.value ?? '—'}</span>
+                        <span className="text-xl font-bold tabular-nums tracking-tight sm:text-2xl">{latest?.value ?? '—'}</span>
                         {latest?.suffix && <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{latest.suffix}</span>}
                     </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1" title={summary.comparisonText}>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 sm:mt-2" title={summary.comparisonText}>
                         <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums ${chipClass}`}>{deltaText ?? '—'}</span>
                         <span className="text-xs text-slate-500 dark:text-slate-400">{deltaText ? `${copy.versus} ${summary.comparisonLabel}` : copy.insufficient}</span>
                     </div>
                 </div>
                 <Sparkline points={points} tone={tone} />
             </div>
-            <div className="mt-auto w-full pt-4">
+            <div className="mt-auto hidden w-full pt-4 sm:block">
                 <p className="border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
                     {copy.date}: <span className="tabular-nums">{summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span>
                 </p>
@@ -347,9 +347,9 @@ function VietnamMacroTab() {
                         onChange={setActiveSubTab}
                         options={VIETNAM_SUBTABS.map(tab => ({ id: tab.id, label: copy.tabs[tab.id], hint: copy.subtitles[tab.id] }))}
                     />
-                    <p className="shrink-0 text-xs text-slate-500 dark:text-slate-400">{copy.subtitles[activeSubTab]}</p>
+                    <p className="hidden shrink-0 text-xs text-slate-500 sm:block dark:text-slate-400">{copy.subtitles[activeSubTab]}</p>
                 </div>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                <div className="mt-3 grid grid-cols-1 gap-2 sm:mt-4 sm:gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                     {activeSymbols.map(sym => <VietnamIndicatorCard key={sym} sym={sym} onOpen={() => setSelected(sym)} points={history?.tab === activeSubTab ? history.data[sym] ?? [] : null} />)}
                 </div>
 
@@ -488,16 +488,16 @@ export default function MacroPage() {
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-                <header className="mb-5">
-                    <h1 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
+                <header className="mb-3 sm:mb-5">
+                    <h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl md:text-4xl">
                         {copy.pageTitle} <span className="text-blue-600 dark:text-blue-400">{copy.pageAccent}</span>
                     </h1>
-                    <div className="mt-2 h-1 w-32 rounded bg-blue-500" />
-                    <p className="mt-3 max-w-4xl text-sm text-slate-600 dark:text-slate-300 md:text-base">{copy.pageSubtitle}</p>
-                    <div className="mt-5 flex overflow-x-auto border-b border-slate-200 dark:border-slate-800">
+                    <div className="mt-1.5 h-1 w-20 rounded bg-blue-500 sm:mt-2 sm:w-32" />
+                    <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 dark:text-slate-300 sm:block md:text-base">{copy.pageSubtitle}</p>
+                    <div className="mt-3 flex overflow-x-auto border-b border-slate-200 sm:mt-5 dark:border-slate-800">
                         {tabs.map(tab => (
                             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                                className={`shrink-0 border-b-2 px-5 py-3 text-base font-semibold transition-colors
+                                className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3 sm:text-base
                                     ${activeTab === tab.id
                                         ? 'border-blue-600 text-blue-700 dark:text-blue-400'
                                         : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'}`}>
