@@ -72,10 +72,13 @@ export function colLetter(col: number): string {
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 
-/** Consistent financial-model typography, navigation and print layout. */
+/**
+ * Plain look shared with the financial statement export: Calibri, gridlines,
+ * navy header cells with white bold text, no other fills or borders, bold
+ * parent rows and #,##0 numbers. Yellow input cells stay yellow so editable
+ * assumptions remain visible.
+ */
 export function styleWorkbook(workbook: ExcelJS.Workbook) {
-    const moneyFormat = '#,##0;[Red](#,##0);"—"';
-    const decimalFormat = '#,##0.00;[Red](#,##0.00);"—"';
     workbook.views = [{ x: 0, y: 0, width: 16000, height: 10000, visibility: 'visible', activeTab: 0, firstSheet: 0 }];
     workbook.eachSheet(sheet => {
         const peers = sheet.name === 'Sector Peers';
@@ -98,9 +101,8 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
                 }
             });
         }
-        sheet.properties.defaultRowHeight = 21;
-        sheet.properties.tabColor = { argb: sheet.name.includes('Model') || sheet.name === 'Assumptions' ? '007F6D' : ACCENT };
-        sheet.views = [{ state: 'frozen', xSplit: peers ? 2 : 1, ySplit: peers ? 10 : 4, showGridLines: false, zoomScale: 90 }];
+        sheet.properties.defaultRowHeight = 15;
+        sheet.views = [{ state: 'frozen', xSplit: peers ? 2 : 1, ySplit: peers ? 10 : 4, showGridLines: true }];
         sheet.pageSetup = {
             orientation: 'landscape', paperSize: 9, fitToPage: true,
             fitToWidth: 1, fitToHeight: 0, horizontalCentered: true,
@@ -119,24 +121,30 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
             mergedWidths.set(first.address, width);
         }
         sheet.eachRow(row => {
-            let height = row.height ?? 21;
-            row.eachCell(cell => {
+            let height = 15;
+            row.eachCell({ includeEmpty: true }, cell => {
                 if (cell.isMerged && cell.master.address !== cell.address) return;
                 const fill = cell.fill;
-                const header = fill?.type === 'pattern' && fill.fgColor?.argb === HEADER_BG;
+                const title = row.number === 1;
+                const header = !title && fill?.type === 'pattern' && fill.fgColor?.argb === HEADER_BG;
                 const formula = cell.type === ExcelJS.ValueType.Formula;
                 const input = fill?.type === 'pattern' && fill.fgColor?.argb === INPUT_YLW && !formula;
-                const linked = formula && cell.formula.includes('!');
+                if (!header && !input) cell.fill = { type: 'pattern', pattern: 'none' };
+                cell.border = {};
+                const { color, ...rest } = cell.font ?? {};
+                delete rest.name;
+                delete rest.size;
+                const muted = !header && !title && (rest.italic || color?.argb === '64748B' || color?.argb === '475569');
                 cell.font = {
-                    ...cell.font, name: 'Calibri', size: row.number === 1 ? 18 : (header ? 11 : (cell.font?.size ?? 11)),
-                    ...(header ? { color: { argb: 'FFFFFF' }, bold: true } : input ? { color: { argb: '00308C' } } : linked ? { color: { argb: '007F6D' } } : {}),
+                    ...rest, name: 'Calibri',
+                    size: title ? 14 : header ? 12 : muted ? 10 : 11,
+                    ...(title ? { bold: true, color: { argb: ACCENT } } : header ? { bold: true, color: { argb: 'FFFFFF' } }
+                        : muted ? { color: { argb: '64748B' } } : {}),
                 };
-                cell.alignment = { ...cell.alignment, vertical: 'middle', wrapText: true };
+                if (title) cell.alignment = { horizontal: 'left' };
+                cell.alignment = { ...cell.alignment, vertical: 'middle', wrapText: !title && typeof cell.value === 'string' };
                 if (!header && cell.alignment.horizontal !== 'center' && (typeof cell.value === 'number' || formula)) cell.alignment = { ...cell.alignment, horizontal: 'right' };
-                if (cell.numFmt === '#,##0') cell.numFmt = moneyFormat;
-                if (cell.numFmt === '#,##0.00') cell.numFmt = decimalFormat;
-                if (cell.numFmt === '+0.00%;-0.00%') cell.numFmt = '+0.00%;[Red](0.00%);"—"';
-                if (cell.numFmt === '0.00%') cell.numFmt = '0.00%;[Red](0.00%);"—"';
+                if (cell.numFmt === '+0.00%;-0.00%') cell.numFmt = '+0.00%;-0.00%';
                 if (formula && cell.formula.startsWith('=')) cell.value = { formula: cell.formula.slice(1), result: cell.result };
                 if (input) {
                     cell.protection = { locked: false };
@@ -144,11 +152,12 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
                 }
                 if (typeof cell.value === 'string' || cell.type === ExcelJS.ValueType.Hyperlink) {
                     const width = mergedWidths.get(cell.address) ?? sheet.getColumn(Number(cell.col)).width ?? 12;
-                    const lines = Math.max(1, Math.ceil(cell.text.length / Math.max(1, width - 3)));
-                    height = Math.max(height, Math.min(72, lines * (cell.font.size ?? 11) * 1.4 + 6));
+                    let lines = Math.max(1, Math.ceil(cell.text.length / Math.max(1, width - 3)));
+                    if (header || title) lines = 1;
+                    height = Math.max(height, Math.min(72, lines * 15 + (header ? 1 : 0)));
                 }
             });
-            row.height = row.number === 1 ? 38 : height;
+            row.height = row.number === 1 ? 20 : height;
         });
     });
     const assumptions = workbook.getWorksheet('Assumptions');
