@@ -119,11 +119,11 @@ def _to_float(v: Any) -> float | None:
     if isinstance(v, (int, float)):
         return float(v)
     if isinstance(v, str):
-        s = v.strip().replace(",", "")
-        if not s:
+        text = v.strip().replace(",", "")
+        if not text:
             return None
         try:
-            return float(s)
+            return float(text)
         except ValueError:
             return None
     return None
@@ -221,7 +221,7 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
 
 def _table_columns(conn: sqlite3.Connection, table: str) -> set[str]:
     rows = conn.execute(f"PRAGMA table_info({table})").fetchall()
-    return {r[1] for r in rows}
+    return {row[1] for row in rows}
 
 
 def _migrate_from_legacy_schema_if_needed(conn: sqlite3.Connection) -> None:
@@ -401,10 +401,10 @@ def upsert_items(
         "indexChangeValue",
         "fetched_at",
     ]
-    pk = {"symbol", "tradingDate"}
+    key_columns = {"symbol", "tradingDate"}
     placeholders = ",".join(["?"] * len(columns))
     col_list = ",".join(columns)
-    update_cols = [c for c in columns if c not in pk]
+    update_cols = [c for c in columns if c not in key_columns]
     update_set = ",".join([f"{c}=excluded.{c}" for c in update_cols])
     sql = (
         f"INSERT INTO market_index_history ({col_list}) VALUES ({placeholders}) "
@@ -424,15 +424,15 @@ def upsert_items(
         for c in columns:
             if c in ("symbol", "tradingDate", "fetched_at"):
                 continue
-            v = item.get(c)
-            if v is None and c == "comGroupCode":
-                v = item.get("comGroupCode") or item.get("symbol")
+            value = item.get(c)
+            if value is None and c == "comGroupCode":
+                value = item.get("comGroupCode") or item.get("symbol")
             if c == "id":
-                row[c] = str(v) if v is not None else None
+                row[c] = str(value) if value is not None else None
             elif c == "indexChangeValue":
-                row[c] = str(v) if v is not None else None
+                row[c] = str(value) if value is not None else None
             else:
-                row[c] = _to_float(v)
+                row[c] = _to_float(value)
 
         cur.execute(sql, tuple(row.get(c) for c in columns))
         changed += 1
@@ -553,8 +553,8 @@ def fetch_pages_to_sqlite(
                 if sleep_between_pages_s > 0 and page != end_page:
                     time.sleep(sleep_between_pages_s)
         else:
-            with ThreadPoolExecutor(max_workers=workers) as ex:
-                future_map = {ex.submit(fetch_page, p): p for p in pages}
+            with ThreadPoolExecutor(max_workers=workers) as error:
+                future_map = {error.submit(fetch_page, p): p for p in pages}
                 for fut in as_completed(future_map):
                     page, content = fut.result()
                     fetched_at = _utc_now_iso()
@@ -573,54 +573,54 @@ def fetch_pages_to_sqlite(
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Fetch Vietcap index history and store into SQLite")
-    p.add_argument(
+    parser = argparse.ArgumentParser(description="Fetch Vietcap index history and store into SQLite")
+    parser.add_argument(
         "--index",
         action="append",
         default=None,
         help="Index code (repeatable). Example: --index VNINDEX --index VN30",
     )
-    p.add_argument(
+    parser.add_argument(
         "--indexes",
         default=None,
         help="Comma-separated indexes. Example: VNINDEX,VN30,HNXIndex",
     )
-    p.add_argument("--start-page", type=int, default=0, help="Start page (inclusive)")
-    p.add_argument("--end-page", type=int, default=45, help="End page (inclusive)")
-    p.add_argument("--size", type=int, default=50, help="Page size")
-    p.add_argument(
+    parser.add_argument("--start-page", type=int, default=0, help="Start page (inclusive)")
+    parser.add_argument("--end-page", type=int, default=45, help="End page (inclusive)")
+    parser.add_argument("--size", type=int, default=50, help="Page size")
+    parser.add_argument(
         "--incremental",
         action="store_true",
         help="Fetch newest-first until existing history is reached, refreshing seven overlapping days",
     )
-    p.add_argument(
+    parser.add_argument(
         "--db",
         default=None,
         help="SQLite db file for single-index runs. If omitted, defaults to <INDEX>.sqlite",
     )
-    p.add_argument(
+    parser.add_argument(
         "--db-dir",
         default="data/sqlite",
         help="Directory to write per-index SQLite files when fetching multiple indexes",
     )
-    p.add_argument(
+    parser.add_argument(
         "--device-id",
         default=None,
         help="Optional device-id header value (hex string). If omitted, random per run.",
     )
-    p.add_argument("--timeout", type=int, default=30, help="HTTP timeout (seconds)")
-    p.add_argument("--retries", type=int, default=6, help="Retry count for transient errors")
-    p.add_argument("--backoff", type=float, default=0.8, help="Backoff base seconds")
-    p.add_argument(
+    parser.add_argument("--timeout", type=int, default=30, help="HTTP timeout (seconds)")
+    parser.add_argument("--retries", type=int, default=6, help="Retry count for transient errors")
+    parser.add_argument("--backoff", type=float, default=0.8, help="Backoff base seconds")
+    parser.add_argument(
         "--workers",
         type=int,
         default=10,
         help="Parallel fetch workers (threads). SQLite writes remain single-threaded.",
     )
-    p.add_argument(
+    parser.add_argument(
         "--sleep", type=float, default=0.05, help="Sleep seconds between pages (reduce rate-limit)"
     )
-    return p.parse_args()
+    return parser.parse_args()
 
 
 def _sanitize_filename(stem: str) -> str:

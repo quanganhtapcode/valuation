@@ -38,10 +38,10 @@ def _fetch_one(sym: str) -> dict | None:
     """Fetch a single Yahoo Finance symbol. Returns None on failure."""
     try:
         url = f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1d'
-        r = http_requests.get(url, timeout=_FETCH_TIMEOUT, headers=_YAHOO_HEADERS)
-        if r.status_code != 200:
+        response = http_requests.get(url, timeout=_FETCH_TIMEOUT, headers=_YAHOO_HEADERS)
+        if response.status_code != 200:
             return None
-        data = r.json()
+        data = response.json()
         meta = data['chart']['result'][0]['meta']
         price = float(meta.get('regularMarketPrice') or 0)
         prev = float(meta.get('chartPreviousClose') or meta.get('previousClose') or price)
@@ -88,7 +88,7 @@ def register(market_bp: Blueprint) -> None:
                     logger.warning('world-indices: total fetch timeout; returning partial/stale data')
                     for future in future_to_idx:
                         future.cancel()
-            fresh = [r for r in results if r is not None]
+            fresh = [row for row in results if row is not None]
             if fresh:
                 _STALE_WORLD_INDICES = fresh
                 _STALE_WORLD_INDICES_AT = time.time()

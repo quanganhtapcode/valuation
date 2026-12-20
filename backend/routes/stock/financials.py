@@ -8,7 +8,7 @@ import os
 import sqlite3
 from pathlib import Path
 from flask import Blueprint, jsonify, request
-from backend.db_path import resolve_vci_financial_statement_db_path, resolve_vci_stats_financial_db_path
+from backend.db_path import db_file
 from backend.market_standard import report_filter
 from backend.utils import validate_stock_symbol
 from .cache import _cache_get, _cache_set
@@ -50,15 +50,7 @@ def register(stock_bp: Blueprint) -> None:
         if cached is not None:
             return jsonify(cached)
 
-        table_map = {
-            "income": "income_statement",
-            "balance": "balance_sheet",
-            "cashflow": "cash_flow_statement",
-            "ratio": "financial_ratios",
-            "note": None,
-        }
-        table = table_map.get(report_type)
-        if report_type not in table_map:
+        if report_type not in {"income", "balance", "cashflow", "ratio", "note"}:
             return jsonify({"error": f"Unknown report type '{report_type}'"}), 400
 
         # Prefer VCI financial-statement SQLite for statement tabs.
@@ -80,7 +72,7 @@ def register(stock_bp: Blueprint) -> None:
             "public_date", "create_date", "update_date", "fetched_at",
         })
         if report_type in ("income", "balance", "cashflow", "note"):
-            fs_db_path = resolve_vci_financial_statement_db_path()
+            fs_db_path = db_file("financials")
             logger.info(f"Note report debug: report_type={report_type}, fs_db_path={fs_db_path}, exists={os.path.exists(fs_db_path) if fs_db_path else False}")
             if fs_db_path and os.path.exists(fs_db_path):
                 try:
@@ -110,12 +102,12 @@ def register(stock_bp: Blueprint) -> None:
                         if rows:
                             data: list[dict] = []
                             for r in rows:
-                                rd = {k: r[k] for k in r.keys()}
+                                record = {k: r[k] for k in r.keys()}
                                 out: dict = {
-                                    "year": rd.get("year_report"),
-                                    "quarter": rd.get("quarter_report", 0),
+                                    "year": record.get("year_report"),
+                                    "quarter": record.get("quarter_report", 0),
                                 }
-                                for k, v in rd.items():
+                                for k, v in record.items():
                                     if k not in _WIDE_EXCLUDE_COLS and v is not None:
                                         out[k] = v
                                 data.append(out)
@@ -168,7 +160,7 @@ def register(stock_bp: Blueprint) -> None:
 
         # ── Ratio tab: read from vci_stats_financial_history ──────────────── #
         if report_type == "ratio":
-            sf_path = resolve_vci_stats_financial_db_path()
+            sf_path = db_file("stats_financial")
             if sf_path and os.path.exists(sf_path):
                 try:
                     conn = sqlite3.connect(sf_path, timeout=5)
@@ -250,40 +242,8 @@ def register(stock_bp: Blueprint) -> None:
                     logger.warning(f"vci_stats_financial ratio query failed for {clean_symbol}: {exc}")
             return jsonify([])
 
-        try:
-            conn = sqlite3.connect(db_path)
-            conn.row_factory = sqlite3.Row
-
-            # Check table exists
-            exists = conn.execute(
-                "SELECT name FROM sqlite_master WHERE type='table' AND name=?", (table,)
-            ).fetchone()
-            if not exists:
-                conn.close()
-                return jsonify([])
-
-            if period == "year":
-                period_filter = "(quarter IS NULL OR quarter = 0)"
-            else:
-                period_filter = "quarter IN (1,2,3,4)"
-
-            rows = conn.execute(
-                f"""
-                SELECT * FROM {table}
-                WHERE symbol = ? AND {period_filter}
-                ORDER BY year DESC, quarter DESC
-                LIMIT ?
-                """,
-                (clean_symbol, limit),
-            ).fetchall()
-            conn.close()
-
-            data = [dict(r) for r in rows]
-            _cache_set(cache_key, data)
-            return jsonify(data)
-        except Exception as exc:
-            logger.error(f"GET /financial-report/{clean_symbol} error: {exc}")
-            return jsonify({"error": str(exc)}), 500
+        # No source has this report for the symbol.
+        return jsonify([])
 
     @stock_bp.route("/financial-report-metrics/<symbol>")
     @stock_bp.route("/stock/<symbol>/financial-report-metrics")
@@ -309,7 +269,7 @@ def register(stock_bp: Blueprint) -> None:
         if cached is not None:
             return jsonify(cached)
 
-        fs_db_path = resolve_vci_financial_statement_db_path()
+        fs_db_path = db_file("financials")
         if not fs_db_path or not os.path.exists(fs_db_path):
             return jsonify({"data": [], "field_map": {}})
 
@@ -376,21 +336,21 @@ def register(stock_bp: Blueprint) -> None:
             data = []
             field_map = {}
             field_map_en = {}
-            for r in rows:
-                field = str(r["field"] or "").strip().lower()
+            for row in rows:
+                field = str(row["field"] or "").strip().lower()
                 if not field:
                     continue
-                title_vi = str(r["title_vi"] or "").strip()
-                title_en = str(r["title_en"] or "").strip()
-                name = str(r["name"] or "").strip()
+                title_vi = str(row["title_vi"] or "").strip()
+                title_en = str(row["title_en"] or "").strip()
+                name = str(row["name"] or "").strip()
                 label_vi = title_vi or name or field.upper()
                 label_en = title_en or name or field.upper()
                 if label_vi.upper() == field.upper():
                     label_vi = _FALLBACK_METRIC_LABELS.get(field, label_vi)
                 if label_en.upper() == field.upper():
                     label_en = _FALLBACK_METRIC_LABELS.get(field, label_en)
-                parent = str(r["parent"] or "").strip().lower() or None
-                level = int(r["level"] or 0) if r["level"] is not None else None
+                parent = str(row["parent"] or "").strip().lower() or None
+                level = int(row["level"] or 0) if row["level"] is not None else None
                 data.append({"field": field, "label": label_vi, "label_en": label_en, "parent": parent, "level": level})
                 field_map[field] = label_vi
                 field_map_en[field] = label_en

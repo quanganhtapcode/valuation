@@ -12,7 +12,7 @@ load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 
 import pandas as pd
 from datetime import datetime
-from backend.db_path import resolve_vci_screening_db_path
+from backend.db_path import db_file
 from backend.market_standard import chart_percent
 from backend.vci_data_access import VCIDataAccess
 from backend.services.source_priority import apply_peer_source_priority, get_screening_metrics_map, get_stats_financial_metrics_map, get_ratio_daily_metrics_map
@@ -24,7 +24,7 @@ class StockDataProvider:
         self._stock_data_cache = {} # In-memory cache for stock details (TTL 15s)
         self._price_cache = {} # Short-term cache for realtime prices (TTL 30s)
         self._company_profiles_cache = None  # Memoized company_profile_export.json
-        self.db_path = resolve_vci_screening_db_path()
+        self.db_path = db_file("screening")
         self.vci = VCIDataAccess()
         
         # Load ticker metadata from public/ticker_data.json
@@ -79,7 +79,7 @@ class StockDataProvider:
 
             # Final fallback: vci_screening.viSector
             try:
-                screening_db = resolve_vci_screening_db_path()
+                screening_db = db_file("screening")
                 if screening_db and os.path.exists(screening_db):
                     sconn = sqlite3.connect(screening_db)
                     scur = sconn.cursor()
@@ -199,12 +199,12 @@ class StockDataProvider:
                 rows = self.vci.get_ratio_history(symbol, period)[-12:]
                 data["history"] = [
                     {
-                        "period": str(r["year"]) if period == "year" else f"{r['year']} Q{r['quarter']}",
-                        "pe": r["pe"], "pb": r["pb"], "ps": r["ps"],
-                        "roe": chart_percent(r["roe"]), "roa": chart_percent(r["roa"]),
-                        "nim": chart_percent(r["nim"]), "debtToEquity": r["debt_to_equity"],
+                        "period": str(row["year"]) if period == "year" else f"{row['year']} Q{row['quarter']}",
+                        "pe": row["pe"], "pb": row["pb"], "ps": row["ps"],
+                        "roe": chart_percent(row["roe"]), "roa": chart_percent(row["roa"]),
+                        "nim": chart_percent(row["nim"]), "debtToEquity": row["debt_to_equity"],
                     }
-                    for r in rows
+                    for row in rows
                 ]
 
             # 5. Company description from JSON export (exported from stocks_optimized.db)
@@ -219,9 +219,9 @@ class StockDataProvider:
                         self._company_profiles_cache = {}
                 profile_data = self._company_profiles_cache.get(symbol, {})
                 if profile_data:
-                    cp = profile_data.get("company_profile") or ""
-                    if cp:
-                        data['overview'] = {'description': cp}
+                    company_profile = profile_data.get("company_profile") or ""
+                    if company_profile:
+                        data['overview'] = {'description': company_profile}
             except Exception:
                 pass
 

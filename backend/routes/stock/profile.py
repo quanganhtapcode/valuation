@@ -7,13 +7,13 @@ from flask import Blueprint, jsonify
 
 from backend.utils import validate_stock_symbol
 from backend.cache_utils import cache_get, cache_set
-from backend.db_path import _project_root
+from backend.db_path import ROOT
 
 
 logger = logging.getLogger(__name__)
 
 # Load company profile data from exported JSON
-_PROFILE_JSON_PATH = _project_root() / "exports" / "company_profile_export.json"
+_PROFILE_JSON_PATH = ROOT / "exports" / "company_profile_export.json"
 
 _company_profiles = {}
 

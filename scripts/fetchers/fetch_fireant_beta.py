@@ -70,7 +70,7 @@ def _get_all_tickers(screening_db: str) -> list[str]:
     conn = sqlite3.connect(screening_db)
     rows = conn.execute("SELECT ticker FROM screening_data ORDER BY ticker").fetchall()
     conn.close()
-    return [r[0] for r in rows if r[0]]
+    return [row[0] for row in rows if row[0]]
 
 
 def _fetch_beta(ticker: str, retries: int = 3, delay: float = 1.0) -> tuple[str, float | None]:

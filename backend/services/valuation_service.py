@@ -4,7 +4,7 @@ import time
 import logging
 from datetime import datetime
 from typing import Dict, Any
-from backend.db_path import resolve_vci_screening_db_path, resolve_vci_stats_financial_db_path, resolve_vci_company_db_path, resolve_valuation_cache_db_path
+from backend.db_path import db_file
 from backend.services.financials import (
     has_vci_financial_db,
     load_eps_history_yearly as vci_load_eps_history,
@@ -51,7 +51,7 @@ def _load_stats_financial_row(symbol: str) -> dict | None:
 
     Returns dict with keys: pe, pb, ps, roe, shares, market_cap — or None if not found.
     """
-    sf_path = resolve_vci_stats_financial_db_path()
+    sf_path = db_file("stats_financial")
     conn = sqlite3.connect(sf_path)
     conn.row_factory = sqlite3.Row
     try:
@@ -84,7 +84,7 @@ def _load_symbol_overview_from_vci(symbol: str, sf_row: dict | None) -> dict | N
 
     # Industry + isbank + target_price from vci_company
     try:
-        conn = sqlite3.connect(resolve_vci_company_db_path())
+        conn = sqlite3.connect(db_file("company"))
         conn.row_factory = sqlite3.Row
         row = conn.execute(
             "SELECT icb_name4, icb_name3, icb_name2, isbank, target_price FROM companies WHERE UPPER(ticker) = ?",
@@ -101,7 +101,7 @@ def _load_symbol_overview_from_vci(symbol: str, sf_row: dict | None) -> dict | N
     if industry == 'Unknown':
         # Try sector name from screening as secondary fallback
         try:
-            conn = sqlite3.connect(resolve_vci_screening_db_path())
+            conn = sqlite3.connect(db_file("screening"))
             conn.row_factory = sqlite3.Row
             row = conn.execute(
                 "SELECT viSector, enSector FROM screening_data WHERE UPPER(ticker) = ?",
@@ -120,7 +120,7 @@ def _load_symbol_overview_from_vci(symbol: str, sf_row: dict | None) -> dict | N
 
     # Market price from screening (live, updated every few minutes)
     try:
-        conn = sqlite3.connect(resolve_vci_screening_db_path())
+        conn = sqlite3.connect(db_file("screening"))
         conn.row_factory = sqlite3.Row
         row = conn.execute(
             "SELECT marketPrice FROM screening_data WHERE UPPER(ticker) = ?",
@@ -176,7 +176,7 @@ class ScreeningIndustryComparablesCache:
             if entry and (now - entry.created_at) < self._ttl_seconds:
                 return entry.rows
 
-            sf_path = resolve_vci_stats_financial_db_path()
+            sf_path = db_file("stats_financial")
             rows: list[tuple[str, float, float, float]] = []
             conn = sqlite3.connect(screening_db_path)
             conn.row_factory = sqlite3.Row
@@ -192,12 +192,12 @@ class ScreeningIndustryComparablesCache:
                     """,
                     (icb_code_lv2,),
                 )
-                for r in cur:
+                for row in cur:
                     rows.append((
-                        str(r['ticker']).upper(),
-                        _to_float(r['pe']),
-                        _to_float(r['pb']),
-                        _to_float(r['marketCap']),
+                        str(row['ticker']).upper(),
+                        _to_float(row['pe']),
+                        _to_float(row['pb']),
+                        _to_float(row['marketCap']),
                     ))
             except Exception:
                 rows = []
@@ -227,7 +227,7 @@ def _load_vci_forecast_inputs(symbol: str) -> dict:
     if not symbol:
         return empty
     try:
-        conn = sqlite3.connect(f"file:{resolve_valuation_cache_db_path()}?mode=ro", uri=True)
+        conn = sqlite3.connect(f"file:{db_file("valuation_cache")}?mode=ro", uri=True)
         conn.row_factory = sqlite3.Row
         rows = conn.execute(
             """SELECT year, is_forecast, revenue_growth, profit_growth, pe, pb,
@@ -279,7 +279,7 @@ def _load_screening_peer_details(screening_db_path: str, icb_code_lv2: str, symb
     symbol = symbol.upper()
     icb_code_lv2 = str(icb_code_lv2)
 
-    sf_path = resolve_vci_stats_financial_db_path()
+    sf_path = db_file("stats_financial")
     conn = sqlite3.connect(screening_db_path)
     conn.row_factory = sqlite3.Row
     peers: list[dict] = []
@@ -300,19 +300,19 @@ def _load_screening_peer_details(screening_db_path: str, icb_code_lv2: str, symb
             """,
             (icb_code_lv2, symbol),
         )
-        for r in rows:
-            sym = str(r['ticker']).upper()
-            roe_raw = _to_float(r['roe'])
-            roa_raw = _to_float(r['roa'])
+        for row in rows:
+            sym = str(row['ticker']).upper()
+            roe_raw = _to_float(row['roe'])
+            roa_raw = _to_float(row['roa'])
             peers.append({
                 'symbol': sym,
-                'pe': _to_float(r['pe']),
-                'pb': _to_float(r['pb']),
-                'ps': _to_float(r['ps']),
+                'pe': _to_float(row['pe']),
+                'pb': _to_float(row['pb']),
+                'ps': _to_float(row['ps']),
                 'roe': roe_raw * 100.0 if 0 < abs(roe_raw) <= 1 else roe_raw,
                 'roa': roa_raw * 100.0 if 0 < abs(roa_raw) <= 1 else roa_raw,
-                'market_cap': _to_float(r['marketCap']),
-                'sector': (r['viSector'] or r['enSector'] or ''),
+                'market_cap': _to_float(row['marketCap']),
+                'sector': (row['viSector'] or row['enSector'] or ''),
             })
     except Exception:
         peers = []
@@ -329,23 +329,23 @@ def _load_screening_peer_details(screening_db_path: str, icb_code_lv2: str, symb
 def _merge_peer_details(screening_peers: list[dict], overview_peers: list[dict]) -> list[dict]:
     merged: dict[str, dict] = {}
 
-    for p in overview_peers:
-        sym = str(p.get('symbol') or '').upper()
+    for peer in overview_peers:
+        sym = str(peer.get('symbol') or '').upper()
         if not sym:
             continue
         merged[sym] = {
             'symbol': sym,
-            'pe': _to_float(p.get('pe')),
-            'pb': _to_float(p.get('pb')),
+            'pe': _to_float(peer.get('pe')),
+            'pb': _to_float(peer.get('pb')),
             'ps': 0.0,
-            'roe': _to_float(p.get('roe')),
-            'roa': _to_float(p.get('roa')),
-            'market_cap': _to_float(p.get('market_cap')),
-            'sector': p.get('sector') or '',
+            'roe': _to_float(peer.get('roe')),
+            'roa': _to_float(peer.get('roa')),
+            'market_cap': _to_float(peer.get('market_cap')),
+            'sector': peer.get('sector') or '',
         }
 
-    for p in screening_peers:
-        sym = str(p.get('symbol') or '').upper()
+    for peer in screening_peers:
+        sym = str(peer.get('symbol') or '').upper()
         if not sym:
             continue
         base = merged.get(sym, {
@@ -356,13 +356,13 @@ def _merge_peer_details(screening_peers: list[dict], overview_peers: list[dict])
             'roe': 0.0,
             'roa': 0.0,
             'market_cap': 0.0,
-            'sector': p.get('sector') or '',
+            'sector': peer.get('sector') or '',
         })
 
-        pe = _to_float(p.get('pe'))
-        pb = _to_float(p.get('pb'))
-        roe = _to_float(p.get('roe'))
-        mcap = _to_float(p.get('market_cap'))
+        pe = _to_float(peer.get('pe'))
+        pb = _to_float(peer.get('pb'))
+        roe = _to_float(peer.get('roe'))
+        mcap = _to_float(peer.get('market_cap'))
 
         if pe > 0:
             base['pe'] = pe
@@ -372,8 +372,8 @@ def _merge_peer_details(screening_peers: list[dict], overview_peers: list[dict])
             base['roe'] = roe
         if mcap > 0:
             base['market_cap'] = mcap
-        if p.get('sector'):
-            base['sector'] = p.get('sector')
+        if peer.get('sector'):
+            base['sector'] = peer.get('sector')
 
         merged[sym] = base
 
@@ -391,13 +391,13 @@ def load_inputs_from_sqlite(symbol: str, current_price_override: float | None = 
     symbol = symbol.upper()
 
     sf_row = _load_stats_financial_row(symbol)
-    ov = _load_symbol_overview_from_vci(symbol, sf_row)
-    if not ov:
+    overview = _load_symbol_overview_from_vci(symbol, sf_row)
+    if not overview:
         return {'success': False, 'error': f'Symbol {symbol} not found in overview'}
 
-    industry = (ov['industry'] or 'Unknown')
+    industry = (overview['industry'] or 'Unknown')
 
-    screening_db_path = resolve_vci_screening_db_path()
+    screening_db_path = db_file("screening")
     screening_row = None
     try:
         screening_conn = sqlite3.connect(screening_db_path)
@@ -423,7 +423,7 @@ def load_inputs_from_sqlite(symbol: str, current_price_override: float | None = 
 
     screening_market_price = _to_float(screening_row['marketPrice']) if screening_row else 0.0
 
-    current_price = _to_float(current_price_override) if current_price_override and current_price_override > 0 else _to_float(ov['current_price'])
+    current_price = _to_float(current_price_override) if current_price_override and current_price_override > 0 else _to_float(overview['current_price'])
     current_price_source = 'request.currentPrice' if current_price_override and current_price_override > 0 else 'vci_screening.marketPrice'
 
     # Use VCI marketPrice as current_price fallback (updated every 5-15 min)
@@ -431,10 +431,10 @@ def load_inputs_from_sqlite(symbol: str, current_price_override: float | None = 
         current_price = screening_market_price
         current_price_source = 'vci_screening.marketPrice'
 
-    ov_eps_ttm = _to_float(ov['eps_ttm'])
-    ov_bvps = _to_float(ov['bvps'])
-    ov_pe = _to_float(ov['pe'])
-    ov_pb = _to_float(ov['pb'])
+    ov_eps_ttm = _to_float(overview['eps_ttm'])
+    ov_bvps = _to_float(overview['bvps'])
+    ov_pe = _to_float(overview['pe'])
+    ov_pb = _to_float(overview['pb'])
 
     eps = 0.0
     bvps = 0.0
@@ -509,10 +509,10 @@ def load_inputs_from_sqlite(symbol: str, current_price_override: float | None = 
         'industry': industry,
         'industry_screening_key': screening_industry_key,
         'industry_screening_name': screening_industry_name,
-        'is_bank': ov.get('is_bank', False),
+        'is_bank': overview.get('is_bank', False),
         'current_price': float(current_price),
         'current_price_source': current_price_source,
-        'target_price': ov.get('target_price'),
+        'target_price': overview.get('target_price'),
         'eps_ttm': float(eps),
         'eps_source': eps_source,
         'bvps': float(bvps),
@@ -617,7 +617,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     required_return = required_return_from_request if required_return_from_request > 0 else wacc_suggestion['ke']
 
     # Industry comparables: VCI screening industry peers (cached).
-    screening_db_path = resolve_vci_screening_db_path()
+    screening_db_path = db_file("screening")
     screening_key = inputs.get('industry_screening_key')
     screening_name = inputs.get('industry_screening_name')
 
@@ -753,17 +753,17 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
 
         peers_detailed = _merge_peer_details(screening_peers, [])
         selected_symbols = {str(sym).upper() for sym, _pe, _pb, _mcap in comparable_rows if str(sym).upper() != inputs['symbol']}
-        peers_detailed = [p for p in peers_detailed if str(p.get('symbol') or '').upper() in selected_symbols]
+        peers_detailed = [peer for peer in peers_detailed if str(peer.get('symbol') or '').upper() in selected_symbols]
 
         pe_peers = [
-            {'symbol': str(p['symbol']).upper(), 'pe': float(_to_float(p.get('pe')))}
-            for p in peers_detailed
-            if _to_float(p.get('pe')) > 0 and _to_float(p.get('pe')) <= 80
+            {'symbol': str(peer['symbol']).upper(), 'pe': float(_to_float(peer.get('pe')))}
+            for peer in peers_detailed
+            if _to_float(peer.get('pe')) > 0 and _to_float(peer.get('pe')) <= 80
         ]
         pb_peers = [
-            {'symbol': str(p['symbol']).upper(), 'pb': float(_to_float(p.get('pb')))}
-            for p in peers_detailed
-            if _to_float(p.get('pb')) > 0 and _to_float(p.get('pb')) <= 20
+            {'symbol': str(peer['symbol']).upper(), 'pb': float(_to_float(peer.get('pb')))}
+            for peer in peers_detailed
+            if _to_float(peer.get('pb')) > 0 and _to_float(peer.get('pb')) <= 20
         ]
 
     cashflow_components = inputs.get('cashflow_components') or {}

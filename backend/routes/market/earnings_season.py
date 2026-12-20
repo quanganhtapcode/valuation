@@ -8,7 +8,7 @@ from typing import Any
 from flask import Blueprint, jsonify, request
 
 from .deps import cache_func
-from .paths import company_db_path, financials_db_path, screener_db_path
+from backend.db_path import db_file
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +50,7 @@ def _load_company_names(company_db: str) -> dict[str, str]:
         conn = sqlite3.connect(f"file:{company_db}?mode=ro", uri=True)
         rows = conn.execute("SELECT ticker, short_name FROM companies").fetchall()
         conn.close()
-        return {r[0]: r[1] for r in rows}
+        return {row[0]: row[1] for row in rows}
     except Exception:
         return {}
 
@@ -62,7 +62,7 @@ def _load_company_names_en(company_db: str) -> dict[str, str]:
             "SELECT ticker, COALESCE(en_short_name, en_organ_name, short_name, organ_name) FROM companies"
         ).fetchall()
         conn.close()
-        return {r[0]: r[1] for r in rows}
+        return {row[0]: row[1] for row in rows}
     except Exception:
         return {}
 
@@ -74,7 +74,7 @@ def _load_hose_hnx_tickers(screener_db: str) -> dict[str, float]:
         "SELECT ticker, marketCap FROM screening_data WHERE exchange IN ('HSX', 'HNX')"
     ).fetchall()
     conn.close()
-    return {r[0]: float(r[1] or 0) for r in rows}
+    return {row[0]: float(row[1] or 0) for row in rows}
 
 
 def _top_growers(
@@ -126,9 +126,9 @@ def _top_growers(
 
 
 def compute_earnings_season() -> dict[str, Any]:
-    fin_db = financials_db_path()
-    scr_db = screener_db_path()
-    cmp_db = company_db_path()
+    fin_db = db_file("financials")
+    scr_db = db_file("screening")
+    cmp_db = db_file("company")
 
     fin_conn = sqlite3.connect(f"file:{fin_db}?mode=ro", uri=True)
 
@@ -144,13 +144,13 @@ def compute_earnings_season() -> dict[str, Any]:
             "SELECT DISTINCT ticker FROM income_statement WHERE year_report=? AND quarter_report=?",
             (cur_year, cur_q),
         ).fetchall()
-        reported_tickers = {r[0] for r in reported_rows} & allowed
+        reported_tickers = {row[0] for row in reported_rows} & allowed
 
         reported_count = len(reported_tickers)
         total_count = len(allowed)
         reported_pct = round(reported_count / total_count * 100, 1) if total_count else 0
 
-        reported_cap = sum(hose_hnx.get(t, 0) for t in reported_tickers)
+        reported_cap = sum(hose_hnx.get(ticker, 0) for ticker in reported_tickers)
         market_cap_pct = round(reported_cap / total_market_cap * 100, 1) if total_market_cap else 0
 
         py_year, py_q = _prev_year_quarter(cur_year, cur_q)
@@ -180,7 +180,7 @@ def compute_earnings_releases(year: int | None = None, quarter: int | None = Non
     `public_date` comes from Vietcap's statement metadata, so it is the
     disclosure date rather than the time our importer happened to run.
     """
-    fin_conn = sqlite3.connect(f"file:{financials_db_path()}?mode=ro", uri=True)
+    fin_conn = sqlite3.connect(f"file:{db_file("financials")}?mode=ro", uri=True)
     fin_conn.row_factory = sqlite3.Row
     try:
         if year is None or quarter is None:
@@ -200,8 +200,8 @@ def compute_earnings_releases(year: int | None = None, quarter: int | None = Non
                 return {"quarter": None, "releases": [], "updated_at": datetime.now(timezone.utc).isoformat()}
             year, quarter = int(latest["year_report"]), int(latest["quarter_report"])
 
-        names = _load_company_names(company_db_path())
-        names_en = _load_company_names_en(company_db_path())
+        names = _load_company_names(db_file("company"))
+        names_en = _load_company_names_en(db_file("company"))
         previous_year, previous_quarter = (year - 1, 4) if quarter == 1 else (year, quarter - 1)
         rows = fin_conn.execute(
             """

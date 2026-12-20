@@ -9,7 +9,7 @@ from backend.sqlite_utils import read_connection
 from flask import Blueprint, jsonify, request
 
 from .deps import cache_func, cache_ttl
-from .paths import screener_db_path
+from backend.db_path import db_file
 from backend.data_sources.vci import VCIClient
 
 logger = logging.getLogger(__name__)
@@ -55,7 +55,7 @@ def resolve_quote(row, realtime):
 
 
 def fetch_heatmap(exchange: str, limit: int):
-    db = screener_db_path()
+    db = db_file("screening")
     if not db or not os.path.exists(db):
         return {'sectors': []}
 
@@ -74,30 +74,30 @@ def fetch_heatmap(exchange: str, limit: int):
     realtime_cache = VCIClient.get_all_prices() if VCIClient._is_trading_hours() else {}
 
     sector_map: dict[str, list] = {}
-    for r in rows:
-        ticker = r['ticker']
-        s = r['viSector'] or 'Khác'
+    for row in rows:
+        ticker = row['ticker']
+        sector = row['viSector'] or 'Khác'
 
         rt_item = realtime_cache.get(ticker, {})
-        price, change = resolve_quote(r, rt_item)
+        price, change = resolve_quote(row, rt_item)
 
-        name = r['viOrganShortName'] or r['enOrganShortName'] or ticker
-        if s not in sector_map:
-            sector_map[s] = []
-        sector_map[s].append({
+        name = row['viOrganShortName'] or row['enOrganShortName'] or ticker
+        if sector not in sector_map:
+            sector_map[sector] = []
+        sector_map[sector].append({
             'ticker': ticker,
-            'cap': r['marketCap'],
+            'cap': row['marketCap'],
             'change': change,
             'price': price,
             'name': name,
-            'sector': s,
+            'sector': sector,
         })
 
     sectors = []
     for name, stocks in sector_map.items():
-        total_cap = sum(s['cap'] for s in stocks)
+        total_cap = sum(stock['cap'] for stock in stocks)
         avg_change = (
-            sum(s['change'] * s['cap'] for s in stocks) / total_cap
+            sum(stock['change'] * stock['cap'] for stock in stocks) / total_cap
             if total_cap > 0 else 0
         )
         sectors.append({

@@ -36,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from backend.db_path import resolve_vci_company_db_path
+from backend.db_path import db_file
 from backend.security_master import refresh_security_master
 
 OUTPUT = ROOT / "frontend-next" / "public" / "ticker_data.json"
@@ -53,7 +53,7 @@ def _connect(path: str):
 
 
 def build_ticker_data() -> list[dict]:
-    company_db = resolve_vci_company_db_path()
+    company_db = db_file("company")
     refresh_security_master(company_db_path=company_db)
 
     conn = _connect(company_db)
@@ -72,17 +72,17 @@ def build_ticker_data() -> list[dict]:
     log.info("Loaded %d companies from vci_company", len(rows))
 
     tickers: list[dict] = []
-    for r in rows:
-        ticker = r["ticker"]
+    for row in rows:
+        ticker = row["ticker"]
 
         tickers.append({
             "symbol":    ticker,
-            "name":      r["organ_name"] or r["short_name"] or ticker,
-            "en_name":   r["en_organ_name"] or r["short_name"] or ticker,
-            "sector":    r["icb_name3"] or "Unknown",
-            "en_sector": r["en_icb_name3"] or "Unknown",
-            "exchange":  r["exchange"],
-            "isbank":    bool(r["isbank"]),
+            "name":      row["organ_name"] or row["short_name"] or ticker,
+            "en_name":   row["en_organ_name"] or row["short_name"] or ticker,
+            "sector":    row["icb_name3"] or "Unknown",
+            "en_sector": row["en_icb_name3"] or "Unknown",
+            "exchange":  row["exchange"],
+            "isbank":    bool(row["isbank"]),
         })
 
     log.info("Included %d active stocks from security_master", len(tickers))

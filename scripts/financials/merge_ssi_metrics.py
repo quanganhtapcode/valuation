@@ -26,7 +26,7 @@ def restore_ssi_history(conn: sqlite3.Connection, ticker: str | None = None) -> 
     """Fill absent periods/cells; caller owns transaction and database write lock."""
     if not conn.execute("SELECT 1 FROM sqlite_master WHERE name=? AND type='table'", (FALLBACK,)).fetchone():
         return {'inserted_periods': 0, 'filled_cells': 0}
-    fields = [r[1] for r in conn.execute(f'PRAGMA table_info({FALLBACK})')]
+    fields = [row[1] for row in conn.execute(f'PRAGMA table_info({FALLBACK})')]
     metrics = [f for f in fields if f not in (*KEYS, 'period_date', 'fetched_at')]
     where, args = ('WHERE ticker=?', (ticker.upper(),)) if ticker else ('', ())
     columns = ','.join(map(quote, fields))

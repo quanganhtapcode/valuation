@@ -33,7 +33,7 @@ class FinancialDownloadLabelTests(unittest.TestCase):
 
     def export(self, format_name, tickers):
         with (
-            patch.object(downloads, "resolve_vci_financial_statement_db_path", return_value=self.db),
+            patch.object(downloads, "db_file", return_value=self.db),
             patch.object(downloads, "_selected_market_tickers", return_value=tickers),
             patch.object(
                 downloads, "_vietcap_template_fields",

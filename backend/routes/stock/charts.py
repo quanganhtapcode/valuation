@@ -9,7 +9,7 @@ from backend.sqlite_utils import read_connection
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import resolve_vci_ratio_daily_db_path, resolve_vci_stats_financial_db_path
+from backend.db_path import db_file
 from backend.utils import validate_stock_symbol
 from backend.cache_utils import cache_get, cache_set
 
@@ -39,7 +39,7 @@ def register(stock_bp: Blueprint) -> None:
             if cached:
                 return jsonify(cached)
 
-            db_path = resolve_vci_ratio_daily_db_path()
+            db_path = db_file("ratio_daily")
             records = _query_ratio_daily_history(db_path, symbol, limit)
 
             if not records:
@@ -76,7 +76,7 @@ def register(stock_bp: Blueprint) -> None:
             if cached:
                 return jsonify(cached)
 
-            db_path = resolve_vci_stats_financial_db_path()
+            db_path = db_file("stats_financial")
             records = _query_vci_history(db_path, symbol, period)
 
             if not records:

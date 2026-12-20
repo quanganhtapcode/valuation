@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from flask import Blueprint, jsonify, request
-from backend.db_path import resolve_vci_company_db_path, resolve_vci_stats_financial_db_path
+from backend.db_path import db_file
 from backend.extensions import get_provider
 from backend.utils import validate_stock_symbol
 import statistics
@@ -44,7 +44,7 @@ def register(stock_bp: Blueprint) -> None:
             if mode not in ("quarter", "year"):
                 mode = "quarter"
 
-            company_db = resolve_vci_company_db_path()
+            company_db = db_file("company")
             with read_connection(company_db) as conn:
                 row = conn.execute(
                     "SELECT icb_name2, organ_name FROM companies WHERE UPPER(ticker) = ?",
@@ -68,7 +68,7 @@ def register(stock_bp: Blueprint) -> None:
             if not peer_tickers:
                 return jsonify({"success": True, "data": [], "medianPe": None, "industry": sector, "period": None})
 
-            stats_db = resolve_vci_stats_financial_db_path()
+            stats_db = db_file("stats_financial")
             placeholders = ",".join(["?" for _ in peer_tickers])
 
             if mode == "year":
@@ -115,10 +115,10 @@ def register(stock_bp: Blueprint) -> None:
                     if raw and raw[0]:
                         try:
                             raw_data = json.loads(raw[0])
-                            yr = raw_data.get("year") or raw_data.get("yearReport")
-                            qt = raw_data.get("quarter")
-                            if yr and qt:
-                                period = f"TTM Q{qt}/{yr}"
+                            year = raw_data.get("year") or raw_data.get("yearReport")
+                            quarter = raw_data.get("quarter")
+                            if year and quarter:
+                                period = f"TTM Q{quarter}/{year}"
                         except Exception:
                             pass
 
@@ -145,7 +145,7 @@ def register(stock_bp: Blueprint) -> None:
 
             peers.sort(key=lambda x: (x["marketCap"] or 0), reverse=True)
 
-            pe_values = sorted(p["pe"] for p in peers if p["pe"] and p["pe"] > 0)
+            pe_values = sorted(peer["pe"] for peer in peers if peer["pe"] and peer["pe"] > 0)
             median_pe: float | None = None
             if pe_values:
                 median_pe = statistics.median(pe_values)

@@ -15,7 +15,7 @@ from backend.sqlite_utils import read_connection
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import resolve_vci_news_events_db_path
+from backend.db_path import db_file
 from backend.services.news_service import NewsService
 from backend.utils import validate_stock_symbol
 from backend.services.vci_news_sqlite import compact_news_item, query_news_for_symbol, default_news_db_path
@@ -38,7 +38,7 @@ def _snapshot(symbol: str, tabs: tuple[str, ...]) -> dict:
     timestamps = []
     missing = []
     stale = False
-    with read_connection(resolve_vci_news_events_db_path(), timeout=0.25) as conn:
+    with read_connection(db_file("news_events"), timeout=0.25) as conn:
         # Keep rows and their fetch metadata in the same read snapshot.
         conn.execute("BEGIN")
         for tab in tabs:
@@ -85,7 +85,7 @@ def _refresh_symbol(symbol: str) -> None:
     from backend.updater.batch_news import _fetch_tab, _init_db, _store_result
 
     try:
-        db_path = Path(resolve_vci_news_events_db_path())
+        db_path = Path(db_file("news_events"))
         for tab in _TABS:
             try:
                 # Fetch outside SQLite and the maintenance lock.

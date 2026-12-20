@@ -24,7 +24,7 @@ from backend.cache_utils import cache_stats, cache_invalidate_namespaces
 from backend.services.vci_news_sqlite import news_freshness_minutes
 from backend.telemetry import get_latency_metrics
 from backend.sqlite_utils import read_connection
-from backend.db_path import resolve_vci_screening_db_path
+from backend.db_path import db_file
 from .stock.cache import _cache_get, _cache_set
 
 logger = logging.getLogger(__name__)
@@ -211,17 +211,17 @@ def _check_pipeline_log() -> dict:
     last_failed = "Stopping pipeline because" in tail or "exit code" in tail.lower()
 
     if last_success:
-        st = "ok"
+        status = "ok"
         msg = "Last run: SUCCESS"
     elif last_failed:
-        st = "warn"
+        status = "warn"
         msg = "Last run: FAILED (see tail)"
     else:
-        st = "ok"
+        status = "ok"
         msg = "Running or unknown state"
 
     return {
-        "status": st,
+        "status": status,
         "last_modified": _file_mtime_iso(log),
         "age_minutes": age,
         "last_run_result": msg,
@@ -246,14 +246,14 @@ def _check_systemd_timer() -> dict:
     )
     service_result = _run("systemctl show stock-fetch.service --property=Result --value 2>/dev/null")
 
-    st = "ok"
+    status = "ok"
     if timer_status not in ("active", "waiting", ""):
-        st = "warn"
+        status = "warn"
     if service_result and service_result not in ("success", ""):
-        st = "warn"
+        status = "warn"
 
     return {
-        "status": st,
+        "status": status,
         "timer": timer_status or "unknown",
         "last_trigger": last_trigger or "unknown",
         "next_trigger": next_trigger or "unknown",
@@ -267,9 +267,9 @@ def _check_cron_screener_log() -> dict:
     if not log.exists():
         return {"status": "warn", "message": "cron_screener.log not found"}
     freshness_minutes = 15 if _is_vn_market_session() else 72 * 60
-    st = "ok" if (age is not None and age < freshness_minutes) else "warn"
+    status = "ok" if (age is not None and age < freshness_minutes) else "warn"
     return {
-        "status": st,
+        "status": status,
         "age_minutes": age,
         "last_modified": _file_mtime_iso(log),
         "freshness_minutes": freshness_minutes,
@@ -282,8 +282,8 @@ def _check_cron_news_log() -> dict:
     age = _file_age_minutes(log)
     if not log.exists():
         return {"status": "warn", "message": "cron_vci_market_news.log not found"}
-    st = "ok" if (age is not None and age < news_freshness_minutes()) else "warn"
-    return {"status": st, "age_minutes": age, "last_modified": _file_mtime_iso(log)}
+    status = "ok" if (age is not None and age < news_freshness_minutes()) else "warn"
+    return {"status": status, "age_minutes": age, "last_modified": _file_mtime_iso(log)}
 
 
 # ─── Main route ───────────────────────────────────────────────────────────────
@@ -399,7 +399,7 @@ def api_db_stats():
         return jsonify(cached)
 
     try:
-        screening_path = resolve_vci_screening_db_path()
+        screening_path = db_file("screening")
         stats: dict = {}
         with sqlite3.connect(screening_path) as conn:
             row = conn.execute("SELECT COUNT(DISTINCT ticker) FROM screening_data").fetchone()

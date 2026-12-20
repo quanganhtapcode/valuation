@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 load_dotenv(ROOT / ".env")
 
-from backend.db_path import resolve_valuation_cache_db_path, resolve_vci_screening_db_path
+from backend.db_path import db_file
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s", datefmt="%H:%M:%S")
 log = logging.getLogger(__name__)
@@ -86,9 +86,9 @@ def _send_telegram(bot_token: str, chat_id: str, text: str, reply_markup: dict |
     payload: dict = {"chat_id": chat_id, "text": text}
     if reply_markup:
         payload["reply_markup"] = json.dumps(reply_markup, ensure_ascii=False)
-    r = requests.post(f"https://api.telegram.org/bot{bot_token}/sendMessage", data=payload, timeout=20)
-    r.raise_for_status()
-    return r.json().get("result") or {}
+    response = requests.post(f"https://api.telegram.org/bot{bot_token}/sendMessage", data=payload, timeout=20)
+    response.raise_for_status()
+    return response.json().get("result") or {}
 
 
 def _answer_callback(bot_token: str, cb_id: str) -> None:
@@ -102,12 +102,12 @@ def _extract_token(text: str) -> str | None:
     s = text.strip()
     for pattern in [r"(?i)\bbearer\s+([A-Za-z0-9\-._~+/=]+)",
                     r"(?i)^/token\s+([A-Za-z0-9\-._~+/=]+)$"]:
-        m = re.search(pattern, s)
-        if m and len(m.group(1)) >= 80:
-            return m.group(1).strip()
-    m = re.search(r"\b([A-Za-z0-9\-_]{20,}\.[A-Za-z0-9\-_]{20,}\.[A-Za-z0-9\-_]{20,})\b", s.replace("\n", " "))
-    if m:
-        return m.group(1).strip()
+        match = re.search(pattern, s)
+        if match and len(match.group(1)) >= 80:
+            return match.group(1).strip()
+    match = re.search(r"\b([A-Za-z0-9\-_]{20,}\.[A-Za-z0-9\-_]{20,}\.[A-Za-z0-9\-_]{20,})\b", s.replace("\n", " "))
+    if match:
+        return match.group(1).strip()
     if len(s) >= 80 and " " not in s:
         return s
     return None
@@ -125,11 +125,11 @@ def _wait_for_token(bot_token: str, chat_id: str, offset: int, sent_after: int) 
             uid = update.get("update_id")
             if isinstance(uid, int):
                 offset = max(offset, uid + 1)
-            cb = update.get("callback_query")
-            if isinstance(cb, dict) and not prompted:
-                cb_chat = str(((cb.get("message") or {}).get("chat") or {}).get("id", ""))
-                if cb_chat == str(chat_id) and cb.get("data") == "send_token":
-                    _answer_callback(bot_token, str(cb.get("id", "")))
+            callback = update.get("callback_query")
+            if isinstance(callback, dict) and not prompted:
+                cb_chat = str(((callback.get("message") or {}).get("chat") or {}).get("id", ""))
+                if cb_chat == str(chat_id) and callback.get("data") == "send_token":
+                    _answer_callback(bot_token, str(callback.get("id", "")))
                     _send_telegram(bot_token, chat_id, "👇 Dán Bearer token VCI vào đây:",
                                    {"force_reply": True, "input_field_placeholder": "eyJ0eXAiOiJKV1QiLCJhbGciOi..."})
                     prompted = True
@@ -250,9 +250,9 @@ def parse_response(raw: dict, ticker: str, fetched_at: str) -> tuple[dict, list[
     target_price = None
     for src in (raw, data_block):
         for k in ("targetPrice", "target_price", "priceTarget"):
-            v = _float(src.get(k))
-            if v:
-                target_price = v
+            value = _float(src.get(k))
+            if value:
+                target_price = value
                 break
         if target_price:
             break
@@ -260,9 +260,9 @@ def parse_response(raw: dict, ticker: str, fetched_at: str) -> tuple[dict, list[
     recommendation = None
     for src in (raw, data_block):
         for k in ("recommendation", "rating", "action"):
-            v = src.get(k)
-            if v and isinstance(v, str):
-                recommendation = v.upper()
+            value = src.get(k)
+            if value and isinstance(value, str):
+                recommendation = value.upper()
                 break
         if recommendation:
             break
@@ -278,14 +278,14 @@ def parse_response(raw: dict, ticker: str, fetched_at: str) -> tuple[dict, list[
     # Collect all year keys from the pe metric dict (skip TTM)
     all_year_keys: list[str] = []
     for metric in ("pe", "revenue", "NPATMI", "eps", "roe", "pb"):
-        m = data_block.get(metric) or {}
-        if m:
-            all_year_keys = [k for k in m if k != "TTM"]
+        metric_data = data_block.get(metric) or {}
+        if metric_data:
+            all_year_keys = [k for k in metric_data if k != "TTM"]
             break
 
     def get_metric(metric_name: str, year_key: str) -> float | None:
-        m = data_block.get(metric_name) or {}
-        return _float(m.get(year_key))
+        metric_data = data_block.get(metric_name) or {}
+        return _float(metric_data.get(year_key))
 
     year_rows = []
     for yk in all_year_keys:
@@ -353,7 +353,7 @@ def get_tickers(override: list[str] | None) -> list[str]:
     same analyst EPS, ROE and forward-multiple inputs.  Keep a supplied
     ticker override exact, otherwise include every non-empty screening ticker.
     """
-    scr_path = resolve_vci_screening_db_path()
+    scr_path = db_file("screening")
     conn = sqlite3.connect(f"file:{scr_path}?mode=ro", uri=True)
     if override:
         rows = conn.execute(
@@ -365,7 +365,7 @@ def get_tickers(override: list[str] | None) -> list[str]:
             "SELECT ticker FROM screening_data WHERE ticker IS NOT NULL AND TRIM(ticker) != '' ORDER BY ticker"
         ).fetchall()
     conn.close()
-    return [r[0] for r in rows]
+    return [row[0] for row in rows]
 
 
 def run(tickers_override: list[str] | None, limit: int, dry_run: bool, bearer: str | None = None) -> None:
@@ -383,7 +383,7 @@ def run(tickers_override: list[str] | None, limit: int, dry_run: bool, bearer: s
         log.info("DRY RUN — would fetch %d tickers", len(tickers))
         return
 
-    cache_path = resolve_valuation_cache_db_path()
+    cache_path = db_file("valuation_cache")
     cache = sqlite3.connect(cache_path)
     ensure_tables(cache)
 

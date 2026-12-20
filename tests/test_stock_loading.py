@@ -68,10 +68,10 @@ class StockLoadingTests(unittest.TestCase):
         yesterday = (date.today() - timedelta(days=1)).isoformat()
         rows = [dict(date=yesterday, open=1, close=1, high=1, low=1, volume=1)]
         with (tempfile.TemporaryDirectory() as tmp,
-              patch.object(history, "resolve_price_history_db_path", return_value=Path(tmp) / "prices.db"),
+              patch.object(history, "db_file", return_value=Path(tmp) / "prices.db"),
               patch.object(history, "cache_get_ns", lambda ns, key: rows if ns == "vietcapHistory" else True),
               patch.object(history, "_history_is_behind", return_value=False)):
-            conn = sqlite3.connect(history.resolve_price_history_db_path())
+            conn = sqlite3.connect(history.db_file("prices", ))
             try:
                 conn.execute("CREATE TABLE stock_price_history(symbol, time, open, high, low, close, volume)")
                 for day, source in [(yesterday, "vietcap"), (date.today().isoformat(), "sqlite")]:
@@ -101,13 +101,13 @@ class StockLoadingTests(unittest.TestCase):
 
         with (tempfile.TemporaryDirectory() as tmp,
               patch.object(history, "_HISTORY_CACHE_DIR", Path(tmp)),
-              patch.object(history, "resolve_price_history_db_path", return_value=Path(tmp) / "empty.sqlite"),
+              patch.object(history, "db_file", return_value=Path(tmp) / "empty.sqlite"),
               patch.object(history, "cache_get_ns", return_value=None),
               patch.object(history, "cache_set_ns"),
               patch.object(history, "_history_is_behind", return_value=False),
               patch.object(history, "_fetch_gap_chart", side_effect=fetch) as upstream,
               ThreadPoolExecutor(6) as pool):
-            conn = sqlite3.connect(history.resolve_price_history_db_path())
+            conn = sqlite3.connect(history.db_file("prices", ))
             conn.execute("CREATE TABLE stock_price_history(symbol, time, open, high, low, close, volume)")
             conn.close()
             self.assertEqual(list(pool.map(request_chart, range(6))), [200] * 6)

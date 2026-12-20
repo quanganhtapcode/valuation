@@ -102,7 +102,7 @@ class ApiPayloadTests(unittest.TestCase):
             blueprint = Blueprint("test_ai", __name__)
             register_ai(blueprint)
             app.register_blueprint(blueprint, url_prefix="/api")
-            with patch("backend.routes.stock.ai_analysis.resolve_valuation_cache_db_path", return_value=str(path)):
+            with patch("backend.routes.stock.ai_analysis.db_file", return_value=str(path)):
                 client = app.test_client()
                 full = client.get("/api/VCB/ai-analysis")
                 compact = client.get("/api/VCB/ai-analysis?compact=1")

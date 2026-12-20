@@ -23,7 +23,7 @@ from .cache import _cache_get, _cache_set
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import resolve_vci_company_db_path
+from backend.db_path import db_file
 from backend.extensions import get_provider
 
 
@@ -32,7 +32,7 @@ logger = logging.getLogger(__name__)
 
 def _read_vci_company(symbol: str) -> dict:
     """Read target_price and company_profile from vci_company.sqlite."""
-    db = resolve_vci_company_db_path()
+    db = db_file("company")
     if not db or not os.path.exists(db):
         return {}
     try:
@@ -311,7 +311,7 @@ def register(stock_bp: Blueprint) -> None:
         if not symbols_param:
             return jsonify({"error": "Missing 'symbols' parameter"}), 400
 
-        symbols = [s.strip().upper() for s in symbols_param.split(",") if s.strip()][:20]
+        symbols = [symbol.strip().upper() for symbol in symbols_param.split(",") if symbol.strip()][:20]
 
         cache_key = f"batch_overview_{'_'.join(sorted(symbols))}"
         cached = _cache_get(cache_key)

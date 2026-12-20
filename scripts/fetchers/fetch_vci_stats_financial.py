@@ -273,9 +273,9 @@ def _extract_latest_row(entries: list[dict[str, Any]]) -> dict[str, Any] | None:
     if "yearReport" in entries[0] or "year" in entries[0]:
         try:
             def _yq_key(x: dict) -> tuple:
-                yr = x.get("yearReport") or x.get("year") or 0
-                qt = x.get("quarter") or x.get("quarterReport") or 0
-                return (int(yr), int(qt))
+                year = x.get("yearReport") or x.get("year") or 0
+                quarter = x.get("quarter") or x.get("quarterReport") or 0
+                return (int(year), int(quarter))
             return sorted(entries, key=_yq_key, reverse=True)[0]
         except Exception:
             pass
@@ -293,9 +293,9 @@ def _extract_latest_row(entries: list[dict[str, Any]]) -> dict[str, Any] | None:
 
 def _parse_period_date(row: dict[str, Any]) -> str | None:
     for key in ("date", "period", "reportDate", "periodDate"):
-        v = row.get(key)
-        if v is not None:
-            return str(v)
+        value = row.get(key)
+        if value is not None:
+            return str(value)
     return None
 
 
@@ -313,10 +313,10 @@ def _parse_year_quarter(row: dict[str, Any]) -> tuple[int, int] | None:
     # Fall back to parsing from a date string
     date_str = _parse_period_date(row)
     if date_str:
-        m = _re.match(r"(\d{4})-(\d{2})", str(date_str))
-        if m:
-            year = int(m.group(1))
-            month = int(m.group(2))
+        match = _re.match(r"(\d{4})-(\d{2})", str(date_str))
+        if match:
+            year = int(match.group(1))
+            month = int(match.group(2))
             quarter = (month - 1) // 3 + 1
             return year, quarter
     return None
@@ -539,7 +539,7 @@ def _get_symbols_from_screening(screening_db: str) -> list[str]:
             "SELECT UPPER(ticker) FROM screening_data WHERE ticker IS NOT NULL"
         ).fetchall()
         conn.close()
-        return [r[0] for r in rows if r[0]]
+        return [row[0] for row in rows if row[0]]
     except Exception as e:
         log.warning(f"Could not read symbols from screening DB: {e}")
         return []
@@ -557,7 +557,7 @@ def _get_symbols_from_stocks_db(stocks_db: str) -> list[str]:
                 ).fetchall()
                 if rows:
                     conn.close()
-                    return [r[0] for r in rows if r[0]]
+                    return [row[0] for row in rows if row[0]]
             except Exception:
                 continue
         conn.close()
@@ -570,7 +570,7 @@ def collect_symbols(args: argparse.Namespace) -> list[str]:
     symbols: list[str] = []
 
     if getattr(args, "symbols", None):
-        return [s.strip().upper() for s in args.symbols.split(",") if s.strip()]
+        return [symbol.strip().upper() for symbol in args.symbols.split(",") if symbol.strip()]
 
     # 1. VCI screening SQLite (most reliable — refreshed every 5 min)
     root = Path(__file__).resolve().parents[2]

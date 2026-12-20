@@ -23,9 +23,9 @@ class NewsService:
         }
         
         try:
-            r = requests.get(url, headers=headers, timeout=5, verify=False)
-            r.raise_for_status()
-            data = r.json()
+            response = requests.get(url, headers=headers, timeout=5, verify=False)
+            response.raise_for_status()
+            data = response.json()
             
             news_data = []
             for item in data.get('news_info', []):

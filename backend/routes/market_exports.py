@@ -8,6 +8,7 @@ import os
 import re
 import sqlite3
 from dataclasses import dataclass
+from functools import partial
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable
@@ -67,7 +68,7 @@ DATASETS = {
     'index-valuations': Dataset(
         'P/E, P/B và giá VNINDEX',
         'VNINDEX valuations and prices',
-        db_path.resolve_vci_valuation_db_path,
+        partial(db_path.db_file, "valuation"),
         'valuation_history',
         'date,pe,pb,vnindex,open,high,low,close,volume,ema50',
         'date',
@@ -75,7 +76,7 @@ DATASETS = {
     'index-prices': Dataset(
         'Lịch sử chỉ số thị trường',
         'Market index history',
-        db_path.resolve_index_history_db_path,
+        partial(db_path.db_file, "index_history"),
         'market_index_history',
         'symbol,tradingDate,openIndex,highestIndex,lowestIndex,closeIndex,totalVolume,totalValue,indexChange,percentIndexChange',
         'tradingDate',
@@ -84,7 +85,7 @@ DATASETS = {
     'stock-prices': Dataset(
         'Lịch sử giá cổ phiếu',
         'Stock price history',
-        db_path.resolve_price_history_db_path,
+        partial(db_path.db_file, "prices"),
         'stock_price_history',
         'symbol,time,open,high,low,close,volume',
         'time',
@@ -96,7 +97,7 @@ DATASETS = {
     'daily-ratios': Dataset(
         'P/E, P/B cổ phiếu theo ngày',
         'Daily stock PE and PB',
-        db_path.resolve_vci_ratio_daily_db_path,
+        partial(db_path.db_file, "ratio_daily"),
         'ratio_daily_history',
         'ticker,trading_date,pe,pb',
         'trading_date',
@@ -105,7 +106,7 @@ DATASETS = {
     'companies': Dataset(
         'Danh mục doanh nghiệp và ngành',
         'Company and sector directory',
-        db_path.resolve_vci_company_db_path,
+        partial(db_path.db_file, "company"),
         'companies',
         'ticker,organ_name,en_organ_name,floor,icb_code1,icb_name1,icb_code2,icb_name2,icb_code3,icb_name3,icb_code4,icb_name4,fetched_at',
         symbol_column='ticker',
@@ -113,7 +114,7 @@ DATASETS = {
     'screener': Dataset(
         'Bộ lọc cổ phiếu — bản mới nhất',
         'Latest stock screener snapshot',
-        db_path.resolve_vci_screening_db_path,
+        partial(db_path.db_file, "screening"),
         'screening_data',
         'ticker,exchange,marketPrice,marketCap,accumulatedVolume,accumulatedValue,dailyPriceChangePercent,ttmPe,ttmPb,ttmRoe,netMargin,grossMargin,revenueGrowthYoy,npatmiGrowthYoyQm1,viSector,enSector,fetched_at',
         symbol_column='ticker',
@@ -141,7 +142,7 @@ DATASETS = {
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
         'Company news and events',
-        db_path.resolve_vci_news_events_db_path,
+        partial(db_path.db_file, "news_events"),
         'items',
         'symbol,tab,public_date,title',
         'public_date',
@@ -160,7 +161,7 @@ DATASETS = {
     'market-breadth': Dataset(
         'Độ rộng thị trường trên EMA50',
         'Market breadth above EMA50',
-        db_path.resolve_vci_valuation_db_path,
+        partial(db_path.db_file, "valuation"),
         'ema_breadth_history',
         'trading_date,above_count,total_count,above_percent',
         'trading_date',
@@ -211,18 +212,18 @@ def export_query(dataset: Dataset, args) -> tuple[str, list]:
         params.append(raw)
     if all(dates) and dates[0] > dates[1]:
         raise ValueError('The start date must not exceed the end date.')
-    symbols = [s.strip().upper() for s in args.get('symbols', '').split(',') if s.strip()]
+    symbols = [symbol.strip().upper() for symbol in args.get('symbols', '').split(',') if symbol.strip()]
     if dataset.require_symbols and not symbols:
         raise ValueError('Select at least one symbol (up to 50).')
     if symbols:
         if not dataset.symbol_column:
             raise ValueError('Symbol filters are unsupported for this dataset.')
-        if len(symbols) > 50 or any(not re.fullmatch(r'[A-Z0-9^][A-Z0-9.^=:_-]{0,39}', s) for s in symbols):
+        if len(symbols) > 50 or any(not re.fullmatch(r'[A-Z0-9^][A-Z0-9.^=:_-]{0,39}', symbol) for symbol in symbols):
             raise ValueError('Invalid symbols; select up to 50 symbols.')
         # NOCASE permits provider-specific index spelling (e.g. HNXIndex).
         where.append(f'{dataset.symbol_column} COLLATE NOCASE IN ({",".join("?" for _ in symbols)})')
         params.extend(symbols)
-    order = ','.join(c for c in (dataset.symbol_column, dataset.date_column) if c)
+    order = ','.join(column for column in (dataset.symbol_column, dataset.date_column) if column)
     layout = args.get('layout', 'raw')
     if layout not in ('raw', 'standard'):
         raise ValueError('Unknown export layout')

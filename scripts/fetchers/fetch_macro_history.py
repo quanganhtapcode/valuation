@@ -83,7 +83,7 @@ def _normalize_unit_change(rows: list[tuple[str, float]]) -> list[tuple[str, flo
         return rows
     last = rows[-1][1]
     # Use median of last-10 to last-2 as the 'old unit' reference
-    recent = sorted(r[1] for r in rows[-10:-1])
+    recent = sorted(row[1] for row in rows[-10:-1])
     median_prev = recent[len(recent) // 2]
     if last <= 0 or median_prev <= 0:
         return rows

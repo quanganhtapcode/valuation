@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from flask import Blueprint, jsonify, request
-from backend.db_path import resolve_vci_company_db_path, resolve_vci_stats_financial_db_path
+from backend.db_path import db_file
 from backend.utils import validate_stock_symbol
 from backend.sqlite_utils import read_connection
 
@@ -19,7 +19,7 @@ def register(stock_bp: Blueprint) -> None:
             if not is_valid:
                 return jsonify({"success": False, "error": clean_symbol}), 400
 
-            stats_db = resolve_vci_stats_financial_db_path()
+            stats_db = db_file("stats_financial")
             with read_connection(stats_db) as conn:
                 row = conn.execute(
                     """
@@ -53,7 +53,7 @@ def register(stock_bp: Blueprint) -> None:
     def api_stats_financial_icb_l3_sectors():
         """Return available ICB level-3 sectors from vci_company.sqlite."""
         try:
-            company_db = resolve_vci_company_db_path()
+            company_db = db_file("company")
             with read_connection(company_db) as conn:
                 rows = conn.execute(
                     """
@@ -63,7 +63,7 @@ def register(stock_bp: Blueprint) -> None:
                     ORDER BY icb_l3
                     """
                 ).fetchall()
-            sectors = [r[0] for r in rows if r and r[0]]
+            sectors = [row[0] for row in rows if row and row[0]]
             return jsonify({"success": True, "sectors": sectors})
         except Exception as exc:
             logger.exception("stats-financial icb-l3 sectors error")
@@ -76,8 +76,8 @@ def register(stock_bp: Blueprint) -> None:
             icb_l3 = (request.args.get("icb_l3") or "").strip()
             include_raw = (request.args.get("include_raw") or "").strip().lower() in {"1", "true", "yes"}
 
-            company_db = resolve_vci_company_db_path()
-            stats_db = resolve_vci_stats_financial_db_path()
+            company_db = db_file("company")
+            stats_db = db_file("stats_financial")
 
             with read_connection(stats_db) as conn:
                 conn.execute(f"ATTACH DATABASE '{company_db}' AS cmp")

@@ -126,19 +126,19 @@ def _request_json(
 def _str(item: dict, *keys: str) -> str | None:
     """Return the first non-empty string found under any of the given keys."""
     for k in keys:
-        v = item.get(k)
-        if v is not None and str(v).strip():
-            return str(v).strip()
+        value = item.get(k)
+        if value is not None and str(value).strip():
+            return str(value).strip()
     return None
 
 
 def _float(item: dict, *keys: str) -> float | None:
     for k in keys:
-        v = item.get(k)
-        if v is None:
+        value = item.get(k)
+        if value is None:
             continue
         try:
-            return float(v)
+            return float(value)
         except (TypeError, ValueError):
             continue
     return None
@@ -148,10 +148,10 @@ def _icb_code_name(item: dict[str, Any], level: int) -> tuple[str | None, str | 
     """Extract ICB code/name for a given level from both legacy and nested shapes."""
     # New shape from search-bar:
     #   icbLv1: {"code":"3000","name":"Hàng Tiêu dùng",...}
-    lv = item.get(f"icbLv{level}")
-    if isinstance(lv, dict):
-        code = _str(lv, "code")
-        name = _str(lv, "name")
+    level_name = item.get(f"icbLv{level}")
+    if isinstance(level_name, dict):
+        code = _str(level_name, "code")
+        name = _str(level_name, "name")
         if code or name:
             return code, name
 
@@ -351,7 +351,7 @@ def _ensure_companies_schema(conn: sqlite3.Connection) -> None:
         conn.executescript(_COMPANIES_DDL)
         return
 
-    cols = [r[1] for r in conn.execute("PRAGMA table_info(companies)").fetchall()]
+    cols = [row[1] for row in conn.execute("PRAGMA table_info(companies)").fetchall()]
     if cols == _COMPANY_COLUMNS:
         conn.executescript(
             """
@@ -364,7 +364,7 @@ def _ensure_companies_schema(conn: sqlite3.Connection) -> None:
     log.info("Migrating companies schema to remove obsolete columns and add new fields...")
     conn.execute("ALTER TABLE companies RENAME TO companies_old")
     conn.executescript(_COMPANIES_DDL)
-    shared = [c for c in _COMPANY_COLUMNS if c in cols]
+    shared = [column for column in _COMPANY_COLUMNS if column in cols]
     if shared:
         sel = ",".join(shared)
         conn.execute(f"INSERT INTO companies ({sel}) SELECT {sel} FROM companies_old")

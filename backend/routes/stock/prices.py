@@ -123,7 +123,7 @@ def register(stock_bp: Blueprint) -> None:
             if not symbols_param:
                 return jsonify({"error": "Missing 'symbols' parameter"}), 400
 
-            symbols = [s.strip().upper() for s in symbols_param.split(",") if s.strip()]
+            symbols = [symbol.strip().upper() for symbol in symbols_param.split(",") if symbol.strip()]
             if len(symbols) > 20:
                 symbols = symbols[:20]
 

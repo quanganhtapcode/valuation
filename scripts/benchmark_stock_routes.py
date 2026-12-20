@@ -18,10 +18,10 @@ from backend.stock_provider import StockDataProvider
 
 def main():
     app = Flask(__name__)
-    bp = Blueprint("bench", __name__)
-    history.register(bp)
-    prices.register(bp)
-    app.register_blueprint(bp)
+    blueprint = Blueprint("bench", __name__)
+    history.register(blueprint)
+    prices.register(blueprint)
+    app.register_blueprint(blueprint)
     provider = StockDataProvider.__new__(StockDataProvider)
     provider._stock_data_cache = {}
     calls = Counter()
@@ -71,11 +71,11 @@ def main():
         report("cold x10", times)
         report("warm", [measure("/price/FPT") for _ in range(200)])
 
-    db = history.resolve_price_history_db_path()
+    db = history.db_file("prices", )
     with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as conn:
         conn.row_factory = sqlite3.Row
         for period, count in [("1M", 25), ("1Y", 260), ("ALL", 2520)]:
-            rows = [dict(r) for r in conn.execute(
+            rows = [dict(row) for row in conn.execute(
                 "SELECT time AS date, open, high, low, close, volume FROM stock_price_history "
                 "WHERE symbol='FPT' ORDER BY time DESC LIMIT ?", (count,))][::-1]
             assert rows

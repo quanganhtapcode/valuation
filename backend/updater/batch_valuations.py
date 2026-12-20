@@ -15,7 +15,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from backend.db_path import resolve_valuation_cache_db_path
+from backend.db_path import db_file
 
 logger = logging.getLogger(__name__)
 
@@ -39,7 +39,7 @@ def _get_symbols() -> list[str]:
 
 
 def _ensure_cache_db() -> str:
-    cache_db = Path(resolve_valuation_cache_db_path())
+    cache_db = Path(db_file("valuation_cache"))
     cache_db.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(str(cache_db)) as conn:
         conn.execute(_CREATE_TABLE)

@@ -6,7 +6,7 @@ from backend.sqlite_utils import read_connection, row_dict
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import resolve_vci_financial_statement_db_path
+from backend.db_path import db_file
 from backend.utils import validate_stock_symbol
 
 logger = logging.getLogger(__name__)
@@ -60,7 +60,7 @@ def register(stock_bp: Blueprint) -> None:
         if not is_valid:
             return jsonify({"error": clean_symbol}), 400
 
-        db_path = resolve_vci_financial_statement_db_path()
+        db_path = db_file("financials")
         if not db_path or not os.path.exists(db_path):
             return jsonify({"error": "Financial DB not available"}), 503
 
@@ -98,13 +98,13 @@ def register(stock_bp: Blueprint) -> None:
             if not row:
                 return jsonify({"years": years, "year": year, "industry": [], "npl": []})
 
-            rd = row_dict(row)
+            record = row_dict(row)
 
             # Industry breakdown — top N + "Khác"
             industry_raw = [
-                {"name": label, "value": _to_int(rd.get(field))}
+                {"name": label, "value": _to_int(record.get(field))}
                 for field, label in INDUSTRY_FIELDS.items()
-                if _to_int(rd.get(field)) > 0
+                if _to_int(record.get(field)) > 0
             ]
             industry_raw.sort(key=lambda x: x["value"], reverse=True)
             if len(industry_raw) > _TOP_N_INDUSTRY:
@@ -118,9 +118,9 @@ def register(stock_bp: Blueprint) -> None:
 
             # NPL breakdown
             npl = [
-                {"name": label, "value": _to_int(rd.get(field))}
+                {"name": label, "value": _to_int(record.get(field))}
                 for field, label in NPL_FIELDS.items()
-                if _to_int(rd.get(field)) > 0
+                if _to_int(record.get(field)) > 0
             ]
 
             return jsonify({"years": years, "year": year, "industry": industry, "npl": npl})

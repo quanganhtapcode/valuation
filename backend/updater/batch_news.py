@@ -318,8 +318,8 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
         logger.error("vci_screening.sqlite not found at %s", screen_db)
         sys.exit(1)
 
-    with read_connection(screen_db) as sc:
-        universe = [r[0] for r in sc.execute("SELECT DISTINCT ticker FROM screening_data WHERE ticker IS NOT NULL AND ticker != ''").fetchall()]
+    with read_connection(screen_db) as screen_conn:
+        universe = [row[0] for row in screen_conn.execute("SELECT DISTINCT ticker FROM screening_data WHERE ticker IS NOT NULL AND ticker != ''").fetchall()]
     scope = 'subset' if symbols is not None else ('batch' if batch_size else 'full')
     symbols = sorted(set(symbols if symbols is not None else universe))
     if not symbols:
@@ -342,7 +342,7 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
             rows = conn.execute(
                 "SELECT symbol, tab FROM fetch_meta WHERE last_fetched >= ?", (cutoff,)
             ).fetchall()
-            already_fetched = {(r[0], r[1]) for r in rows}
+            already_fetched = {(row[0], row[1]) for row in rows}
             logger.info("Skipping %d already-fetched (symbol, tab) pairs", len(already_fetched))
 
         previous = None
@@ -455,22 +455,22 @@ def run(incremental: bool = False, *, symbols: list[str] | None = None, workers:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--incremental", action="store_true", help="Skip symbols fetched today")
-    ap.add_argument("--symbols", help="Comma-separated tickers; default is the full universe")
-    ap.add_argument("--workers", type=int, default=MAX_WORKERS)
-    ap.add_argument("--retries", type=int, default=2)
-    ap.add_argument("--max-runtime", type=float, default=1800, help="Stop after this many seconds of ingestion (default: 1800)")
-    ap.add_argument("--max-consecutive-errors", type=int, default=20, help="Stop after this many consecutive failed tasks")
-    ap.add_argument("--interval", type=float, default=1.0, help="Minimum seconds between request starts")
-    ap.add_argument("--batch-size", type=int, default=0, help="Maximum pairs per run (0 for all)")
-    ap.add_argument("--refresh-hours", type=int, default=0, help="Rolling incremental window (0 for UTC day)")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--incremental", action="store_true", help="Skip symbols fetched today")
+    parser.add_argument("--symbols", help="Comma-separated tickers; default is the full universe")
+    parser.add_argument("--workers", type=int, default=MAX_WORKERS)
+    parser.add_argument("--retries", type=int, default=2)
+    parser.add_argument("--max-runtime", type=float, default=1800, help="Stop after this many seconds of ingestion (default: 1800)")
+    parser.add_argument("--max-consecutive-errors", type=int, default=20, help="Stop after this many consecutive failed tasks")
+    parser.add_argument("--interval", type=float, default=1.0, help="Minimum seconds between request starts")
+    parser.add_argument("--batch-size", type=int, default=0, help="Maximum pairs per run (0 for all)")
+    parser.add_argument("--refresh-hours", type=int, default=0, help="Rolling incremental window (0 for UTC day)")
+    args = parser.parse_args()
     if args.max_runtime <= 0 or args.max_consecutive_errors < 1:
-        ap.error("runtime and consecutive-error limits must be positive")
+        parser.error("runtime and consecutive-error limits must be positive")
     if not 1 <= args.workers <= 20 or not 0 <= args.retries <= 5:
-        ap.error("workers must be 1..20 and retries must be 0..5")
-    symbols = [s.strip().upper() for s in args.symbols.split(',') if s.strip()] if args.symbols is not None else None
+        parser.error("workers must be 1..20 and retries must be 0..5")
+    symbols = [symbol.strip().upper() for symbol in args.symbols.split(',') if symbol.strip()] if args.symbols is not None else None
     return run(incremental=args.incremental, symbols=symbols, workers=args.workers, retries=args.retries,
                max_runtime=args.max_runtime, max_consecutive_errors=args.max_consecutive_errors,
                interval=args.interval, batch_size=args.batch_size, refresh_hours=args.refresh_hours)

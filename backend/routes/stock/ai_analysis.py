@@ -6,7 +6,7 @@ import sqlite3
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import resolve_valuation_cache_db_path
+from backend.db_path import db_file
 
 logger = logging.getLogger(__name__)
 
@@ -15,7 +15,7 @@ def register(stock_bp: Blueprint) -> None:
     @stock_bp.route("/<symbol>/ai-analysis")
     def api_stock_ai_analysis(symbol: str):
         ticker = symbol.upper()
-        db_path = resolve_valuation_cache_db_path()
+        db_path = db_file("valuation_cache")
         conn = None
         try:
             conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=1)

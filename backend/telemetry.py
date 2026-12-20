@@ -40,7 +40,7 @@ def record_request_latency(route_key: str, duration_ms: float) -> None:
     parts = key.split(" ", 1)
     if len(parts) == 2 and parts[1].startswith(("/ws/", "/v1/valuation/ws/")):
         return
-    ms = max(0.0, float(duration_ms or 0.0))
+    duration = max(0.0, float(duration_ms or 0.0))
     now = time.time()
 
     with _LOCK:
@@ -52,7 +52,7 @@ def record_request_latency(route_key: str, duration_ms: float) -> None:
             bucket = _LatencyBucket()
             _ROUTE_LATENCY[key] = bucket
 
-        bucket.samples.append(ms)
+        bucket.samples.append(duration)
         bucket.last_seen = now
 
 

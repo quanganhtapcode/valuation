@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import List, Dict
 
 from backend.data_sources.vci import VCIClient
-from backend.db_path import resolve_price_history_db_path, resolve_vci_screening_db_path
+from backend.db_path import db_file
 
 os.makedirs('logs', exist_ok=True)
 logging.basicConfig(
@@ -74,8 +74,8 @@ class PriceHistoryUpdater:
             raise ValueError("Workers/pages must be positive; delay/retries non-negative")
         self._request_lock = threading.Lock()
         self._next_request_at = 0.0
-        self.price_db_path = resolve_price_history_db_path()
-        self.screening_db_path = resolve_vci_screening_db_path()
+        self.price_db_path = db_file("prices")
+        self.screening_db_path = db_file("screening")
         self.max_workers = max_workers
         self.delay = delay
         self.pages_per_symbol = pages_per_symbol
@@ -197,8 +197,8 @@ class PriceHistoryUpdater:
                     date_text = str(record.get('tradingDate') or record.get('time') or record.get('date') or '')[:10]
                     datetime.strptime(date_text, '%Y-%m-%d')
                     dates.append(date_text)
-                records.extend(r for r, d in zip(batch, dates) if not latest_date or d >= latest_date)
-                if latest_date and any(d <= latest_date for d in dates):
+                records.extend(row for row, day in zip(batch, dates) if not latest_date or day >= latest_date)
+                if latest_date and any(day <= latest_date for day in dates):
                     break
                 if len(batch) < self.recent_page_size:
                     break
@@ -328,7 +328,7 @@ def _parse_args() -> argparse.Namespace:
 def main() -> int:
     os.makedirs('logs', exist_ok=True)
     args = _parse_args()
-    symbols = [s.strip().upper() for s in args.symbols.split(',') if s.strip()] if args.symbols else None
+    symbols = [symbol.strip().upper() for symbol in args.symbols.split(',') if symbol.strip()] if args.symbols else None
     incremental = not args.full
     pages_per_symbol = args.pages if args.pages is not None else (1 if incremental else 25)
 

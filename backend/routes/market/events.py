@@ -49,15 +49,15 @@ def _fetch_events(date: str, to_date: str | None = None) -> list:
         remaining = deadline - monotonic()
         if remaining <= 0:
             raise http_requests.Timeout('Events pagination timed out')
-        r = http_requests.get(
+        response = http_requests.get(
             _EVENTS_URL,
             params={'fromDate': date, 'toDate': to_date or date, 'language': 1,
                     'page': page, 'size': 1000},
             headers=_VCI_HEADERS,
             timeout=(min(3, remaining), remaining),
         )
-        r.raise_for_status()
-        body = r.json()
+        response.raise_for_status()
+        body = response.json()
         if (not isinstance(body, dict) or body.get('successful') is False
                 or body.get('status') not in (None, 200, '200')):
             raise ValueError('Unsuccessful Vietcap events response')

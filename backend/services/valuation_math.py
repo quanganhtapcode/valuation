@@ -74,32 +74,32 @@ def _dcf_per_share(
         details['notes'].append('discount_rate<=0 (invalid)')
         return 0.0, details
 
-    tg = terminal_growth_rate
-    if tg >= discount_rate:
-        tg = max(0.0, discount_rate - 0.01)
+    growth = terminal_growth_rate
+    if growth >= discount_rate:
+        growth = max(0.0, discount_rate - 0.01)
         details['notes'].append('terminal_growth adjusted to keep (r > g)')
-    if tg < 0:
-        tg = 0.0
+    if growth < 0:
+        growth = 0.0
         details['notes'].append('terminal_growth clamped to 0')
 
     pv_sum = 0.0
     cashflows = []
-    for t in range(1, years + 1):
-        cf_t = float(base_cashflow_per_share * ((1.0 + annual_growth) ** t))
-        pv_t = float(cf_t / ((1.0 + discount_rate) ** t))
+    for year in range(1, years + 1):
+        cf_t = float(base_cashflow_per_share * ((1.0 + annual_growth) ** year))
+        pv_t = float(cf_t / ((1.0 + discount_rate) ** year))
         pv_sum += pv_t
-        cashflows.append({'t': t, 'cashflow': cf_t, 'pv': pv_t})
+        cashflows.append({'t': year, 'cashflow': cf_t, 'pv': pv_t})
 
     cf_n = float(base_cashflow_per_share * ((1.0 + annual_growth) ** years))
-    tv = float((cf_n * (1.0 + tg)) / (discount_rate - tg))
-    tv_disc = float(tv / ((1.0 + discount_rate) ** years))
+    terminal_value = float((cf_n * (1.0 + growth)) / (discount_rate - growth))
+    tv_disc = float(terminal_value / ((1.0 + discount_rate) ** years))
     result = float(pv_sum + tv_disc)
 
     details['pv_sum'] = float(pv_sum)
-    details['terminal_value'] = float(tv)
+    details['terminal_value'] = float(terminal_value)
     details['terminal_value_discounted'] = float(tv_disc)
     details['cashflows'] = cashflows
-    details['terminal_growth_used'] = float(tg)
+    details['terminal_growth_used'] = float(growth)
     details['result'] = float(result)
     details['terminal_value_share'] = tv_disc / result if result > 0 else 0.0
     return result, details
@@ -110,22 +110,22 @@ def _compute_weighted_average(valuations: dict, weights: dict) -> float:
     total_weight = 0.0
     for key, weight in (weights or {}).items():
         val = _to_float(valuations.get(key))
-        w = _to_float(weight)
-        if val > 0 and w > 0:
-            total_val += val * w
-            total_weight += w
+        weight_value = _to_float(weight)
+        if val > 0 and weight_value > 0:
+            total_val += val * weight_value
+            total_weight += weight_value
     return (total_val / total_weight) if total_weight > 0 else 0.0
 
 
 def _quality_grade(score: float) -> str:
-    s = _to_float(score)
-    if s >= 85:
+    score_value = _to_float(score)
+    if score_value >= 85:
         return 'A'
-    if s >= 70:
+    if score_value >= 70:
         return 'B'
-    if s >= 55:
+    if score_value >= 55:
         return 'C'
-    if s >= 40:
+    if score_value >= 40:
         return 'D'
     return 'F'
 
@@ -156,8 +156,8 @@ def _build_quality_score(inputs: dict, pe_count: int, pb_count: int) -> dict:
     add_check('pb_peer_sample_ge_10', int(pb_count) >= 10, 15, f'count={int(pb_count)}')
     add_check('screening_industry_group_available', screening_group_ok, 10, str(inputs.get('industry_screening_key') or ''))
 
-    total_points = int(sum(int(c.get('points', 0)) for c in checks))
-    max_points = int(sum(int(c.get('max_points', 0)) for c in checks))
+    total_points = int(sum(int(check.get('points', 0)) for check in checks))
+    max_points = int(sum(int(check.get('max_points', 0)) for check in checks))
     pct = (100.0 * total_points / max_points) if max_points > 0 else 0.0
 
     return {

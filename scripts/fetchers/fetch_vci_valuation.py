@@ -85,10 +85,10 @@ def fetch_valuation_series(metric: str) -> tuple[list[dict[str, Any]], dict[str,
             continue
     stats: dict[str, Any] = {}
     for key in ("average", "plusOneSD", "plusTwoSD", "minusOneSD", "minusTwoSD"):
-        v = data.get(key)
-        if v is not None:
+        value = data.get(key)
+        if value is not None:
             try:
-                stats[key] = float(v)
+                stats[key] = float(value)
             except (TypeError, ValueError):
                 pass
     return out, stats
@@ -328,21 +328,21 @@ def upsert(conn: sqlite3.Connection, rows: list[dict]) -> None:
         """,
         [
             {
-                "date": r["date"],
-                "pe": r.get("pe"),
-                "pb": r.get("pb"),
-                "vnindex": r.get("vnindex"),
-                "open": r.get("open"),
-                "high": r.get("high"),
-                "low": r.get("low"),
-                "close": r.get("close"),
-                "ema50": r.get("ema50"),
-                "volume": r.get("volume"),
-                "accumulated_volume": r.get("accumulated_volume"),
-                "accumulated_value": r.get("accumulated_value"),
+                "date": row["date"],
+                "pe": row.get("pe"),
+                "pb": row.get("pb"),
+                "vnindex": row.get("vnindex"),
+                "open": row.get("open"),
+                "high": row.get("high"),
+                "low": row.get("low"),
+                "close": row.get("close"),
+                "ema50": row.get("ema50"),
+                "volume": row.get("volume"),
+                "accumulated_volume": row.get("accumulated_volume"),
+                "accumulated_value": row.get("accumulated_value"),
                 "now": now,
             }
-            for r in rows
+            for row in rows
         ],
     )
     conn.commit()
@@ -366,7 +366,7 @@ def upsert_ema_breadth(conn: sqlite3.Connection, rows: list[dict]) -> None:
             above_percent = excluded.above_percent,
             updated_at   = excluded.updated_at
         """,
-        [{**r, "now": now} for r in rows],
+        [{**row, "now": now} for row in rows],
     )
     conn.commit()
 
@@ -420,7 +420,7 @@ def main() -> None:
         if item.get("accumulated_value") is not None:
             row["accumulated_value"] = item["accumulated_value"]
 
-    rows = [{"date": d, **v} for d, v in sorted(by_date.items())]
+    rows = [{"date": day, **v} for day, v in sorted(by_date.items())]
     attach_ema50(rows, period=50)
     print(f"[{ts()}] Merged: {len(rows)} rows total")
 

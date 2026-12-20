@@ -5,7 +5,7 @@ import logging
 import requests as http_requests
 from flask import Blueprint, jsonify, request
 
-from backend.routes.handlers.lottery_rss import parse_lottery_rss
+from backend.services.lottery import parse_lottery_rss
 from .deps import cache_func
 
 

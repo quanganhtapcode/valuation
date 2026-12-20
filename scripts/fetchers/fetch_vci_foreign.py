@@ -67,13 +67,13 @@ def _vci_unix_window() -> tuple[int, int]:
 
 
 def _net_body() -> dict[str, object]:
-    frm, to = _vci_unix_window()
-    return {"from": frm, "to": to, "group": "ALL", "timeFrame": "ONE_DAY"}
+    frm, end_time = _vci_unix_window()
+    return {"from": frm, "to": end_time, "group": "ALL", "timeFrame": "ONE_DAY"}
 
 
 def _volume_body() -> dict[str, object]:
-    frm, to = _vci_unix_window()
-    return {"from": frm, "to": to, "group": "ALL", "timeFrame": "ONE_MINUTE"}
+    frm, end_time = _vci_unix_window()
+    return {"from": frm, "to": end_time, "group": "ALL", "timeFrame": "ONE_MINUTE"}
 
 
 # ─── SQLite setup ─────────────────────────────────────────────────────────────
@@ -137,19 +137,19 @@ def _parse_minute(raw_point: dict) -> str | None:
     """Extract HH:MM VN from a VCI volume point.
     VCI ForeignVolumeChart/getAll uses 'truncTime' (unix seconds as string).
     """
-    t = (raw_point.get("truncTime") or raw_point.get("time")
+    raw_time = (raw_point.get("truncTime") or raw_point.get("time")
          or raw_point.get("t") or raw_point.get("timestamp") or "")
-    if t:
+    if raw_time:
         try:
-            ts = float(t)
+            ts = float(raw_time)
             # unix seconds → VN local time
-            d = dt.datetime.fromtimestamp(ts, tz=_VN_TZ)
-            return f"{d.hour:02d}:{d.minute:02d}"
+            moment = dt.datetime.fromtimestamp(ts, tz=_VN_TZ)
+            return f"{moment.hour:02d}:{moment.minute:02d}"
         except (ValueError, TypeError, OSError):
             pass
-    s = str(t)
-    if ":" in s:
-        return s[:5]
+    text = str(raw_time)
+    if ":" in text:
+        return text[:5]
     return None
 
 
@@ -195,17 +195,17 @@ def fetch_volume(conn: sqlite3.Connection, trading_date: str) -> bool:
 
     now = utc_now()
     rows = []
-    for p in points:
-        minute = _parse_minute(p)
+    for point in points:
+        minute = _parse_minute(point)
         if not minute or not ("09:00" <= minute <= "15:05"):
             continue
         rows.append((
             trading_date,
             minute,
-            float(p.get("buyVolume")  or p.get("foreignBuyVolume")  or p.get("fBuyVol")  or 0),
-            float(p.get("sellVolume") or p.get("foreignSellVolume") or p.get("fSellVol") or 0),
-            float(p.get("buyValue")   or p.get("foreignBuyValue")   or p.get("fBuyVal")  or 0),
-            float(p.get("sellValue")  or p.get("foreignSellValue")  or p.get("fSellVal") or 0),
+            float(point.get("buyVolume")  or point.get("foreignBuyVolume")  or point.get("fBuyVol")  or 0),
+            float(point.get("sellVolume") or point.get("foreignSellVolume") or point.get("fSellVol") or 0),
+            float(point.get("buyValue")   or point.get("foreignBuyValue")   or point.get("fBuyVal")  or 0),
+            float(point.get("sellValue")  or point.get("foreignSellValue")  or point.get("fSellVal") or 0),
             now,
         ))
 

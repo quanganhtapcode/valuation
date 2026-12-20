@@ -114,11 +114,11 @@ def _parse_date(raw: Any) -> str | None:
         return None
     if isinstance(raw, (int, float)) and not isinstance(raw, bool):
         return str(int(raw))
-    s = str(raw).strip()
+    text = str(raw).strip()
     # ISO date: keep YYYY-MM-DD, drop time
-    if len(s) >= 10 and s[4] == '-':
-        return s[:10]
-    return s  # already formatted (Q2/25, 11/25, etc.)
+    if len(text) >= 10 and text[4] == '-':
+        return text[:10]
+    return text  # already formatted (Q2/25, 11/25, etc.)
 
 
 def _parse_indicators(raw_list: list, macro_type: str) -> list[dict]:
@@ -127,12 +127,12 @@ def _parse_indicators(raw_list: list, macro_type: str) -> list[dict]:
     for item in raw_list:
         hist_raw = item.get('historicalValue') or []
         data_points = []
-        for pt in hist_raw:
-            d = _parse_date(pt.get('Date') or pt.get('date'))
-            v = pt.get('Value') or pt.get('value')
-            if d and v is not None:
+        for point in hist_raw:
+            day = _parse_date(point.get('Date') or point.get('date'))
+            value = point.get('Value') or point.get('value')
+            if day and value is not None:
                 try:
-                    data_points.append({'date': d, 'value': float(v)})
+                    data_points.append({'date': day, 'value': float(value)})
                 except (ValueError, TypeError):
                     pass
 
@@ -157,11 +157,11 @@ def _parse_indicators(raw_list: list, macro_type: str) -> list[dict]:
 def fetch_type(macro_type: str, timeout: int = 15) -> list[dict]:
     url = f'https://restv2.fireant.vn/macro-data/{macro_type}/info'
     try:
-        r = requests.get(url, headers=_HEADERS, timeout=timeout)
-        if r.status_code != 200:
-            logger.warning('%s: HTTP %s', macro_type, r.status_code)
+        response = requests.get(url, headers=_HEADERS, timeout=timeout)
+        if response.status_code != 200:
+            logger.warning('%s: HTTP %s', macro_type, response.status_code)
             return []
-        raw = r.json()
+        raw = response.json()
         if not isinstance(raw, list):
             logger.warning('%s: unexpected response shape', macro_type)
             return []
@@ -202,14 +202,14 @@ def store_indicators(conn: sqlite3.Connection, indicators: list[dict], dry_run: 
         )
         ind_count += 1
 
-        for pt in ind['data']:
+        for point in ind['data']:
             conn.execute(
                 """
                 INSERT INTO macro_data (indicator_id, date, value)
                 VALUES (?, ?, ?)
                 ON CONFLICT(indicator_id, date) DO UPDATE SET value=excluded.value
                 """,
-                (ind['id'], pt['date'], pt['value']),
+                (ind['id'], point['date'], point['value']),
             )
             data_count += 1
 
@@ -241,7 +241,7 @@ def main() -> None:
     _ensure_schema(conn)
 
     total_ind = total_data = 0
-    t0 = time.time()
+    started = time.time()
 
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(fetch_type, t): t for t in types_to_fetch}
@@ -254,7 +254,7 @@ def main() -> None:
                 total_data += data_c
 
     conn.close()
-    elapsed = time.time() - t0
+    elapsed = time.time() - started
     logger.info('Done in %.1fs — %d indicators, %d data points upserted', elapsed, total_ind, total_data)
 
 

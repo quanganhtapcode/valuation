@@ -5,10 +5,10 @@ import os
 
 from flask import Blueprint, jsonify, request
 
-from backend.routes.handlers.top_movers import top_movers_from_screener_sqlite
+from backend.services.top_movers import top_movers_from_screener_sqlite
 
 from .deps import cache_func
-from .paths import screener_db_path
+from backend.db_path import db_file
 
 
 logger = logging.getLogger(__name__)
@@ -22,7 +22,7 @@ def register(market_bp: Blueprint) -> None:
         cache_key = f"top_movers_vci_hsx_{move_type}_sqlite"
 
         def fetch_top_movers():
-            return top_movers_from_screener_sqlite(db_path=screener_db_path(), move_type=move_type, exchange="HSX", limit=10)
+            return top_movers_from_screener_sqlite(db_path=db_file("screening"), move_type=move_type, exchange="HSX", limit=10)
 
         try:
             data, is_cached = cache_func()(cache_key, _TOP_MOVERS_CACHE_SECONDS, fetch_top_movers)

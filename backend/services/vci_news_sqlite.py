@@ -58,11 +58,11 @@ def news_freshness_minutes(now: dt.datetime | None = None) -> int:
 
 def is_fresh(db_path: str, max_age_seconds: int = 600) -> bool:
     """Return True when cache exists and was updated recently."""
-    v = get_meta_value(db_path, "last_fetch_utc")
-    if not v:
+    value = get_meta_value(db_path, "last_fetch_utc")
+    if not value:
         return False
     try:
-        fetched_at = dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
+        fetched_at = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
         if fetched_at.tzinfo is None:
             fetched_at = fetched_at.replace(tzinfo=dt.timezone.utc)
         age = dt.datetime.now(tz=dt.timezone.utc) - fetched_at
@@ -102,8 +102,8 @@ def query_market_news(
         ).fetchall()
 
     result: list[dict[str, Any]] = []
-    for r in rows:
-        raw = r[0]
+    for row in rows:
+        raw = row[0]
         if not raw:
             continue
         try:
@@ -288,8 +288,8 @@ def query_news_for_symbol(
         ).fetchall()
 
     result: list[dict[str, Any]] = []
-    for r in rows:
-        raw = r[0]
+    for row in rows:
+        raw = row[0]
         if not raw:
             continue
         try:

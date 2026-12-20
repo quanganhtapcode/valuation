@@ -21,7 +21,7 @@ class PriceHistoryPageTests(unittest.TestCase):
     def test_retry_and_pagination_validate_once_per_response(self):
         row = dict(tradingDate="2026-01-05", open=10, high=12, low=9, close=11, volume=100)
         with (tempfile.TemporaryDirectory() as tmp,
-              patch.object(updater, "resolve_price_history_db_path", return_value=str(Path(tmp) / "prices.db")),
+              patch.object(updater, "db_file", return_value=str(Path(tmp) / "prices.db")),
               patch.object(VCIClient._session, "get") as get,
               patch.object(VCIClient, "price_history_records", wraps=VCIClient.price_history_records) as parse,
               patch.object(updater.time, "sleep")):

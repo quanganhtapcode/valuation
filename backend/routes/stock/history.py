@@ -20,7 +20,7 @@ from backend.services.api_payloads import column_history
 from backend.singleflight import singleflight
 
 from backend.utils import validate_stock_symbol
-from backend.db_path import resolve_price_history_db_path
+from backend.db_path import db_file
 from backend.data_sources.vci import VCIClient
 from backend.cache_utils import cache_get_ns, cache_set_ns
 
@@ -59,13 +59,13 @@ def _fetch_gap_chart(url: str, headers: dict, payload: bytes) -> list:
 
 
 def _expected_session_date() -> str:
-    vn = datetime.now(timezone(timedelta(hours=7)))
+    vn_now = datetime.now(timezone(timedelta(hours=7)))
     # Before opening, yesterday is the latest possible session.
-    if vn.hour < 9:
-        vn -= timedelta(days=1)
-    while vn.weekday() >= 5:
-        vn -= timedelta(days=1)
-    return vn.strftime('%Y-%m-%d')
+    if vn_now.hour < 9:
+        vn_now -= timedelta(days=1)
+    while vn_now.weekday() >= 5:
+        vn_now -= timedelta(days=1)
+    return vn_now.strftime('%Y-%m-%d')
 
 
 def _history_is_behind(rows: list[dict]) -> bool:
@@ -100,17 +100,17 @@ def _write_chart_cache(key: str, rows: list[dict]) -> None:
 
 
 def _vietcap_cache_ttl(now: datetime | None = None) -> int:
-    vn = (now or datetime.now(timezone.utc)).astimezone(timezone(timedelta(hours=7)))
-    minute = vn.hour * 60 + vn.minute
-    if vn.weekday() < 5 and 540 <= minute <= 930:
+    vn_now = (now or datetime.now(timezone.utc)).astimezone(timezone(timedelta(hours=7)))
+    minute = vn_now.hour * 60 + vn_now.minute
+    if vn_now.weekday() < 5 and 540 <= minute <= 930:
         return 15 * 60
     # Do not let an overnight cache survive into the next opening session.
-    opening = vn.replace(hour=9, minute=0, second=0, microsecond=0)
-    if opening <= vn:
+    opening = vn_now.replace(hour=9, minute=0, second=0, microsecond=0)
+    if opening <= vn_now:
         opening += timedelta(days=1)
     while opening.weekday() >= 5:
         opening += timedelta(days=1)
-    return max(1, min(3600, int((opening - vn).total_seconds())))
+    return max(1, min(3600, int((opening - vn_now).total_seconds())))
 
 
 def _valid_candles(rows: list[dict]) -> list[dict]:
@@ -140,7 +140,7 @@ def register(stock_bp: Blueprint) -> None:
             List of price records
         """
         try:
-            db_path = resolve_price_history_db_path()
+            db_path = db_file("prices")
             bounds = (symbol, start_date.strftime('%Y-%m-%d'), end_date.strftime('%Y-%m-%d'))
             where = "FROM stock_price_history WHERE symbol = ? AND time BETWEEN ? AND ?"
             with closing(sqlite3.connect(db_path)) as conn:
@@ -439,7 +439,7 @@ def register(stock_bp: Blueprint) -> None:
             if history_data:
                 start_str_filter = start_date.strftime("%Y-%m-%d")
                 end_str_filter = end_date.strftime("%Y-%m-%d")
-                history_data = [r for r in history_data if start_str_filter <= r["date"] <= end_str_filter]
+                history_data = [row for row in history_data if start_str_filter <= row["date"] <= end_str_filter]
 
             # Fallback to DB
             if not history_data:

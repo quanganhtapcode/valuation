@@ -93,24 +93,24 @@ def build_combined_prompt(
         ]
         for label, val in model_map:
             if val:
-                up = ((val - current_price) / current_price * 100) if current_price and current_price > 0 else None
-                parts.append(f"{label}: {val:,.0f}" + (f"({pct(up)})" if up is not None else ""))
+                upside = ((val - current_price) / current_price * 100) if current_price and current_price > 0 else None
+                parts.append(f"{label}: {val:,.0f}" + (f"({pct(upside)})" if upside is not None else ""))
         if v.get("fair_value_range"):
-            r = v["fair_value_range"]
-            if r.get("low_pe") and r.get("high_pe"):
-                parts.append(f"PE-range: {r['low_pe']:,.0f}-{r['high_pe']:,.0f}")
+            fair_range = v["fair_value_range"]
+            if fair_range.get("low_pe") and fair_range.get("high_pe"):
+                parts.append(f"PE-range: {fair_range['low_pe']:,.0f}-{fair_range['high_pe']:,.0f}")
         models_block = "\nMô hình: " + " | ".join(parts)
 
     # ── Forecast ──────────────────────────────────────────────────────────
     forecast_block = ""
     if forecast_years:
         rows = []
-        for yr in forecast_years[-4:]:
-            tag = "[F]" if yr.get("is_forecast") else ""
-            rg = f"{yr['revenue_growth']:+.1f}%" if yr.get("revenue_growth") is not None else "N/A"
-            pg = f"{yr['profit_growth']:+.1f}%" if yr.get("profit_growth") is not None else "N/A"
-            pe_ = f"{yr['pe']:.1f}x" if yr.get("pe") else "N/A"
-            rows.append(f"{yr['year']}{tag} DT:{rg} LN:{pg} PE:{pe_}")
+        for year in forecast_years[-4:]:
+            tag = "[F]" if year.get("is_forecast") else ""
+            revenue_growth = f"{year['revenue_growth']:+.1f}%" if year.get("revenue_growth") is not None else "N/A"
+            profit_growth = f"{year['profit_growth']:+.1f}%" if year.get("profit_growth") is not None else "N/A"
+            pe_ = f"{year['pe']:.1f}x" if year.get("pe") else "N/A"
+            rows.append(f"{year['year']}{tag} DT:{revenue_growth} LN:{profit_growth} PE:{pe_}")
         forecast_block = "\nForecast: " + " | ".join(rows)
 
     # ── Technical ─────────────────────────────────────────────────────────
@@ -320,11 +320,11 @@ def build_valuation_prompt(
                 upside_str = f" ({pct(upside)})" if upside is not None else ""
                 lines.append(f"- {label}: {val:,.0f}{upside_str}")
         if v.get("fair_value_range"):
-            r = v["fair_value_range"]
-            if r.get("low_pe") and r.get("high_pe"):
-                lines.append(f"- Vùng hợp lý PE-based: {r['low_pe']:,.0f} – {r['high_pe']:,.0f}")
-            if r.get("low_pb") and r.get("high_pb"):
-                lines.append(f"- Vùng hợp lý PB-based: {r['low_pb']:,.0f} – {r['high_pb']:,.0f}")
+            fair_range = v["fair_value_range"]
+            if fair_range.get("low_pe") and fair_range.get("high_pe"):
+                lines.append(f"- Vùng hợp lý PE-based: {fair_range['low_pe']:,.0f} – {fair_range['high_pe']:,.0f}")
+            if fair_range.get("low_pb") and fair_range.get("high_pb"):
+                lines.append(f"- Vùng hợp lý PB-based: {fair_range['low_pb']:,.0f} – {fair_range['high_pb']:,.0f}")
         models_block = "\n".join(lines)
 
     # ── Forecast PE/PB ────────────────────────────────────────────────────
@@ -332,13 +332,13 @@ def build_valuation_prompt(
     if forecast_years:
         lines = ["\nDữ liệu dự báo analyst:"]
         lines.append(f"{'Năm':<8} {'DT tăng':>12} {'LN tăng':>12} {'P/E':>7} {'P/B':>7}")
-        for yr in forecast_years[-4:]:
-            tag = "[F]" if yr.get("is_forecast") else "   "
-            rg = f"{yr['revenue_growth']:+.1f}%" if yr.get("revenue_growth") is not None else "N/A"
-            pg = f"{yr['profit_growth']:+.1f}%" if yr.get("profit_growth") is not None else "N/A"
-            pe_ = f"{yr['pe']:.1f}x" if yr.get("pe") else "N/A"
-            pb_ = f"{yr['pb']:.1f}x" if yr.get("pb") else "N/A"
-            lines.append(f"{yr['year']}{tag:<3} {rg:>12} {pg:>12} {pe_:>7} {pb_:>7}")
+        for year in forecast_years[-4:]:
+            tag = "[F]" if year.get("is_forecast") else "   "
+            revenue_growth = f"{year['revenue_growth']:+.1f}%" if year.get("revenue_growth") is not None else "N/A"
+            profit_growth = f"{year['profit_growth']:+.1f}%" if year.get("profit_growth") is not None else "N/A"
+            pe_ = f"{year['pe']:.1f}x" if year.get("pe") else "N/A"
+            pb_ = f"{year['pb']:.1f}x" if year.get("pb") else "N/A"
+            lines.append(f"{year['year']}{tag:<3} {revenue_growth:>12} {profit_growth:>12} {pe_:>7} {pb_:>7}")
         forecast_block = "\n".join(lines)
 
     # ── Technical ─────────────────────────────────────────────────────────
@@ -510,14 +510,14 @@ def build_financial_prompt(
     if forecast_years:
         lines = ["\nDữ liệu tài chính nhiều năm (actuals + dự báo analyst):"]
         lines.append(f"{'Năm':<8} {'DT tăng trưởng':>16} {'LNST tăng trưởng':>18} {'P/E':>7} {'P/B':>7} {'ROE':>7}")
-        for yr in forecast_years:
-            tag = "[F]" if yr.get("is_forecast") else "   "
-            rg = f"{yr['revenue_growth']:+.1f}%" if yr.get("revenue_growth") is not None else "N/A"
-            pg = f"{yr['profit_growth']:+.1f}%" if yr.get("profit_growth") is not None else "N/A"
-            pe_ = f"{yr['pe']:.1f}x" if yr.get("pe") else "N/A"
-            pb_ = f"{yr['pb']:.1f}x" if yr.get("pb") else "N/A"
-            roe_ = f"{yr['roe']:.1f}%" if yr.get("roe") else "N/A"
-            lines.append(f"{yr['year']}{tag:<3} {rg:>16} {pg:>18} {pe_:>7} {pb_:>7} {roe_:>7}")
+        for year in forecast_years:
+            tag = "[F]" if year.get("is_forecast") else "   "
+            revenue_growth = f"{year['revenue_growth']:+.1f}%" if year.get("revenue_growth") is not None else "N/A"
+            profit_growth = f"{year['profit_growth']:+.1f}%" if year.get("profit_growth") is not None else "N/A"
+            pe_ = f"{year['pe']:.1f}x" if year.get("pe") else "N/A"
+            pb_ = f"{year['pb']:.1f}x" if year.get("pb") else "N/A"
+            roe_ = f"{year['roe']:.1f}%" if year.get("roe") else "N/A"
+            lines.append(f"{year['year']}{tag:<3} {revenue_growth:>16} {profit_growth:>18} {pe_:>7} {pb_:>7} {roe_:>7}")
         forecast_block = "\n".join(lines)
 
     # ── Section 5: News ───────────────────────────────────────────────────

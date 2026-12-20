@@ -8,7 +8,7 @@ import sqlite3
 from flask import Blueprint, jsonify
 
 from backend.cache_utils import cache_get, cache_set
-from backend.db_path import resolve_vci_shareholders_db_path
+from backend.db_path import db_file
 from backend.utils import validate_stock_symbol
 
 
@@ -35,7 +35,7 @@ def _to_json_number(value, default: float = 0.0) -> float:
 
 def _load_vci_shareholders(symbol: str) -> list[dict] | None:
     """Load shareholders from vci_shareholders.sqlite. Returns None if DB/symbol missing."""
-    db_path = resolve_vci_shareholders_db_path()
+    db_path = db_file("shareholders")
     if not db_path or not os.path.exists(db_path):
         return None
     try:
@@ -55,7 +55,7 @@ def _load_vci_shareholders(symbol: str) -> list[dict] | None:
         conn.close()
         if rows is None:
             return None
-        return [dict(r) for r in rows]
+        return [dict(row) for row in rows]
     except Exception as exc:
         logger.debug(f"vci_shareholders lookup failed for {symbol}: {exc}")
         return None
@@ -86,7 +86,7 @@ def _fetch_vci_shareholders_live(symbol: str) -> list[dict] | None:
                 return None
 
         # Persist to SQLite for next request
-        db_path = resolve_vci_shareholders_db_path()
+        db_path = db_file("shareholders")
         if db_path:
             try:
                 import datetime as _dt
@@ -104,8 +104,8 @@ def _fetch_vci_shareholders_live(symbol: str) -> list[dict] | None:
                     )
                 """)
                 sconn.execute("DELETE FROM shareholders WHERE ticker = ?", (symbol.upper(),))
-                for h in holders:
-                    owner_code = str(h.get("ownerCode") or h.get("ownerName") or "")[:50]
+                for holder in holders:
+                    owner_code = str(holder.get("ownerCode") or holder.get("ownerName") or "")[:50]
                     if not owner_code:
                         continue
                     sconn.execute("""
@@ -116,15 +116,15 @@ def _fetch_vci_shareholders_live(symbol: str) -> list[dict] | None:
                         VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
                     """, (
                         symbol.upper(), owner_code,
-                        str(h.get("ownerName") or "").strip() or None,
-                        str(h.get("ownerNameEn") or "").strip() or None,
-                        str(h.get("positionName") or "").strip() or None,
-                        str(h.get("positionNameEn") or "").strip() or None,
-                        int(h["quantity"]) if h.get("quantity") is not None else None,
-                        float(h["percentage"]) if h.get("percentage") is not None else None,
-                        str(h.get("ownerType") or "").strip() or None,
-                        str(h.get("updateDate") or "")[:10] or None,
-                        str(h.get("publicDate") or "")[:10] or None,
+                        str(holder.get("ownerName") or "").strip() or None,
+                        str(holder.get("ownerNameEn") or "").strip() or None,
+                        str(holder.get("positionName") or "").strip() or None,
+                        str(holder.get("positionNameEn") or "").strip() or None,
+                        int(holder["quantity"]) if holder.get("quantity") is not None else None,
+                        float(holder["percentage"]) if holder.get("percentage") is not None else None,
+                        str(holder.get("ownerType") or "").strip() or None,
+                        str(holder.get("updateDate") or "")[:10] or None,
+                        str(holder.get("publicDate") or "")[:10] or None,
                         fetched_at,
                     ))
                 sconn.commit()
@@ -134,18 +134,18 @@ def _fetch_vci_shareholders_live(symbol: str) -> list[dict] | None:
 
         return [
             {
-                "owner_name": h.get("ownerName"),
-                "owner_name_en": h.get("ownerNameEn"),
-                "owner_code": h.get("ownerCode"),
-                "position_name": h.get("positionName"),
-                "position_name_en": h.get("positionNameEn"),
-                "quantity": h.get("quantity"),
-                "percentage": h.get("percentage"),
-                "owner_type": h.get("ownerType"),
-                "update_date": str(h.get("updateDate") or "")[:10] or None,
-                "public_date": str(h.get("publicDate") or "")[:10] or None,
+                "owner_name": holder.get("ownerName"),
+                "owner_name_en": holder.get("ownerNameEn"),
+                "owner_code": holder.get("ownerCode"),
+                "position_name": holder.get("positionName"),
+                "position_name_en": holder.get("positionNameEn"),
+                "quantity": holder.get("quantity"),
+                "percentage": holder.get("percentage"),
+                "owner_type": holder.get("ownerType"),
+                "update_date": str(holder.get("updateDate") or "")[:10] or None,
+                "public_date": str(holder.get("publicDate") or "")[:10] or None,
             }
-            for h in holders
+            for holder in holders
         ]
     except Exception as exc:
         logger.debug(f"VCI live shareholders fetch failed for {symbol}: {exc}")
@@ -185,9 +185,9 @@ def register(stock_bp: Blueprint) -> None:
                 pass
 
             outstanding_shares = 0.0
-            for h in raw_holders:
-                qty = h.get("quantity") or 0
-                pct = h.get("percentage") or 0
+            for holder in raw_holders:
+                qty = holder.get("quantity") or 0
+                pct = holder.get("percentage") or 0
                 if qty > 0 and pct > 0:
                     inferred = qty / pct
                     if inferred > outstanding_shares:
@@ -196,18 +196,18 @@ def register(stock_bp: Blueprint) -> None:
             institutional: list[dict] = []
             individuals: list[dict] = []
 
-            for h in raw_holders:
-                quantity = _to_json_number(h.get("quantity"))
+            for holder in raw_holders:
+                quantity = _to_json_number(holder.get("quantity"))
                 if quantity <= 0:
                     continue
 
-                pct = h.get("percentage")
-                name_vi = str(h.get("owner_name") or "").strip()
-                name_en = str(h.get("owner_name_en") or "").strip()
-                display_name = name_en or name_vi or str(h.get("owner_code") or "")
-                position_en = str(h.get("position_name_en") or "").strip() or None
-                position_vi = str(h.get("position_name") or "").strip() or None
-                update_date = str(h.get("update_date") or "").strip() or None
+                pct = holder.get("percentage")
+                name_vi = str(holder.get("owner_name") or "").strip()
+                name_en = str(holder.get("owner_name_en") or "").strip()
+                display_name = name_en or name_vi or str(holder.get("owner_code") or "")
+                position_en = str(holder.get("position_name_en") or "").strip() or None
+                position_vi = str(holder.get("position_name") or "").strip() or None
+                update_date = str(holder.get("update_date") or "").strip() or None
 
                 item = {
                     "manager": display_name,
@@ -222,7 +222,7 @@ def register(stock_bp: Blueprint) -> None:
                     "update_date": update_date,
                 }
 
-                owner_type = str(h.get("owner_type") or "").upper()
+                owner_type = str(holder.get("owner_type") or "").upper()
                 if owner_type == "CORPORATE":
                     institutional.append(item)
                 else:

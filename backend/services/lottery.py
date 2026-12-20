@@ -31,10 +31,10 @@ def parse_lottery_rss(*, content: bytes, region: str) -> dict[str, Any]:
         }
 
         for key, pattern in prizes.items():
-            m = re.search(pattern, description)
-            if not m:
+            match = re.search(pattern, description)
+            if not match:
                 continue
-            val = m.group(1).strip().replace(" - ", ", ").split(", ")
+            val = match.group(1).strip().replace(" - ", ", ").split(", ")
             results[key] = [v.strip() for v in val]
     else:
         parts = re.split(r"\[([^\]]+)\]", description)
@@ -59,10 +59,10 @@ def parse_lottery_rss(*, content: bytes, region: str) -> dict[str, Any]:
                 }
 
                 for key, pattern in prizes_ptr.items():
-                    m = re.search(pattern, p_data)
-                    if not m:
+                    match = re.search(pattern, p_data)
+                    if not match:
                         continue
-                    val = m.group(1).strip().replace(" - ", ", ").split(", ")
+                    val = match.group(1).strip().replace(" - ", ", ").split(", ")
                     p_res[key] = [v.strip() for v in val]
 
                 if p_res:

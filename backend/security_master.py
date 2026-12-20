@@ -8,10 +8,7 @@ import os
 import sqlite3
 from typing import Any
 
-from backend.db_path import (
-    resolve_vci_company_db_path,
-    resolve_vci_screening_db_path,
-)
+from backend.db_path import db_file
 
 
 _EXCHANGE_MAP = {
@@ -121,8 +118,8 @@ def refresh_security_master(
     screening_db_path: str | None = None,
 ) -> dict[str, int]:
     """Refresh the canonical security universe without mutating source tables."""
-    company_path = company_db_path or resolve_vci_company_db_path()
-    screening_path = screening_db_path or resolve_vci_screening_db_path()
+    company_path = company_db_path or db_file("company")
+    screening_path = screening_db_path or db_file("screening")
     active_exchanges = _load_active_exchanges(screening_path)
     synced_at = dt.datetime.now(tz=dt.timezone.utc).replace(microsecond=0).isoformat()
 
@@ -214,7 +211,7 @@ def refresh_security_master(
 
 def active_stock_symbols(company_db_path: str | None = None) -> list[str]:
     """Load the active stock universe from the canonical security master."""
-    company_path = company_db_path or resolve_vci_company_db_path()
+    company_path = company_db_path or db_file("company")
     uri = f"file:{os.path.abspath(company_path)}?mode=ro"
     with sqlite3.connect(uri, uri=True) as conn:
         return [

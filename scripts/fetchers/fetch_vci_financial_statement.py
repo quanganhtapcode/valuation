@@ -527,9 +527,9 @@ def _quarter_value(row: dict[str, Any], period_kind: str) -> int:
     if period_kind == "YEAR":
         return 0
     for key in ("quarterReport", "quarter", "lengthReport"):
-        qv = _to_int(row.get(key), 0)
-        if 0 <= qv <= 4 and qv != 0:
-            return qv
+        quarter = _to_int(row.get(key), 0)
+        if 0 <= quarter <= 4 and quarter != 0:
+            return quarter
     return 0
 
 
@@ -667,7 +667,7 @@ def upsert_symbol_statements(
                         raw_key = row_key_map.get(field)
                         if not raw_key:
                             continue
-                        fv = _to_float(row.get(raw_key))
+                        number = _to_float(row.get(raw_key))
                         conn.execute(
                             """
                             INSERT OR REPLACE INTO statement_values(
@@ -681,7 +681,7 @@ def upsert_symbol_statements(
                                 year_report,
                                 quarter_report,
                                 field,
-                                fv,
+                                number,
                                 fetched_at,
                             ),
                         )
@@ -808,11 +808,11 @@ def convert_normalized_to_wide(conn: sqlite3.Connection) -> None:
         upserted = 0
         for i in range(0, len(tickers_in_section), TICKER_BATCH):
             ticker_batch = tickers_in_section[i : i + TICKER_BATCH]
-            ph = ",".join("?" for _ in ticker_batch)
+            placeholders = ",".join("?" for _ in ticker_batch)
             val_map: dict[tuple[str, str, int, int], dict[str, Any]] = {}
             for row in conn.execute(
                 f"SELECT ticker, period_kind, year_report, quarter_report, field, value "
-                f"FROM statement_values WHERE section = ? AND ticker IN ({ph})",
+                f"FROM statement_values WHERE section = ? AND ticker IN ({placeholders})",
                 [section, *ticker_batch],
             ):
                 key = (row[0], row[1], row[2], row[3])
@@ -821,12 +821,12 @@ def convert_normalized_to_wide(conn: sqlite3.Connection) -> None:
                 val_map[key][row[4]] = row[5]
 
             batch = []
-            for ticker, pk, yr, qr, lr, pub, cre, upd, fat in periods:
+            for ticker, pk, year, quarter, length, pub, cre, upd, fat in periods:
                 if ticker not in ticker_batch:
                     continue
-                fvs = val_map.get((ticker, pk, yr, qr), {})
+                fvs = val_map.get((ticker, pk, year, quarter), {})
                 if any(value is not None for value in fvs.values()):
-                    batch.append([ticker, pk, yr, qr, lr, pub, cre, upd, fat, *[fvs.get(f) for f in fields]])
+                    batch.append([ticker, pk, year, quarter, length, pub, cre, upd, fat, *[fvs.get(f) for f in fields]])
 
             if batch:
                 for values in batch:
@@ -1184,8 +1184,8 @@ def _run(args: argparse.Namespace, opener: requests.Session) -> int:
             stop_reason = 'time_budget'
             break
         batch = symbols[bstart : bstart + batch_size]
-        with ThreadPoolExecutor(max_workers=max_workers) as ex:
-            fut_map = {ex.submit(_fetch_symbol_all_sections, sym): sym for sym in batch}
+        with ThreadPoolExecutor(max_workers=max_workers) as error:
+            fut_map = {error.submit(_fetch_symbol_all_sections, sym): sym for sym in batch}
             for fut in as_completed(fut_map):
                 if time.monotonic() >= REQUEST_DEADLINE:
                     stop_reason = 'time_budget'

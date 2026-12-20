@@ -19,7 +19,7 @@ import sqlite3
 import time
 import urllib.request
 
-from backend.db_path import resolve_index_history_db_path, resolve_price_history_db_path, resolve_fireant_macro_db_path
+from backend.db_path import db_file
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +53,7 @@ _CACHE_TTL = 86400  # 24 hours
 def _get_beta_from_sqlite(ticker: str, max_age_days: int = 8) -> float | None:
     """Read beta from beta_cache table in fireant_macro.sqlite."""
     try:
-        db_path = resolve_fireant_macro_db_path()
+        db_path = db_file("macro")
         conn = sqlite3.connect(db_path)
         row = conn.execute(
             "SELECT beta, fetched_at FROM beta_cache WHERE symbol = ?",
@@ -128,8 +128,8 @@ def _aligned_returns(stock: dict[str, float], index: dict[str, float],
                      lookback: int) -> tuple[list[float], list[float]]:
     # Both returns must cover exactly the same start/end trading dates.
     days = sorted(stock.keys() & index.keys())[-(lookback + 1):]
-    return (_log_returns([stock[d] for d in days]),
-            _log_returns([index[d] for d in days]))
+    return (_log_returns([stock[day] for day in days]),
+            _log_returns([index[day] for day in days]))
 
 
 def _log_returns(prices: list[float]) -> list[float]:
@@ -183,12 +183,12 @@ def calculate_beta(ticker: str, lookback_days: int = 252) -> dict:
 
     # 3. OLS on the most recent common trading dates.
     stock_prices = _get_dated_closes(
-        resolve_price_history_db_path(), 'stock_price_history', 'time', 'close',
+        db_file("prices"), 'stock_price_history', 'time', 'close',
         ticker, lookback_days + 20,
     )
     for index_sym in ('VN30', 'VNINDEX'):
         index_prices = _get_dated_closes(
-            resolve_index_history_db_path(), 'market_index_history', 'tradingDate',
+            db_file("index_history"), 'market_index_history', 'tradingDate',
             'closeIndex', index_sym, lookback_days + 20,
         )
         stock_ret, index_ret = _aligned_returns(stock_prices, index_prices, lookback_days)
@@ -223,16 +223,16 @@ def suggest_wacc(
     beta_result = calculate_beta(ticker)
     beta = beta_result['beta']
     erp_used = ERP * 1.1 if is_bank else ERP
-    ke = RF_RATE + beta * erp_used
+    cost_of_equity = RF_RATE + beta * erp_used
     if debt_weight > 0:
         equity_weight = 1.0 - debt_weight
-        wacc = equity_weight * ke + debt_weight * cost_of_debt * (1.0 - tax_rate)
+        wacc = equity_weight * cost_of_equity + debt_weight * cost_of_debt * (1.0 - tax_rate)
     else:
-        wacc = ke
+        wacc = cost_of_equity
     wacc = max(0.08, min(0.35, wacc))
     return {
         'wacc': float(round(wacc, 4)),
-        'ke': float(round(ke, 4)),
+        'ke': float(round(cost_of_equity, 4)),
         'beta': beta,
         'rf': RF_RATE,
         'erp': float(round(erp_used, 4)),

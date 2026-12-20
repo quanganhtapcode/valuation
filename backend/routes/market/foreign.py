@@ -101,13 +101,13 @@ def _read_volume_from_sqlite() -> list[dict] | None:
             return None
         return [
             {
-                "time":       r["minute"],
-                "buyVolume":  r["buy_volume"],
-                "sellVolume": r["sell_volume"],
-                "buyValue":   r["buy_value"],
-                "sellValue":  r["sell_value"],
+                "time":       row["minute"],
+                "buyVolume":  row["buy_volume"],
+                "sellVolume": row["sell_volume"],
+                "buyValue":   row["buy_value"],
+                "sellValue":  row["sell_value"],
             }
-            for r in rows
+            for row in rows
         ]
     except Exception as exc:
         logger.warning("foreign_vol SQLite read error: %s", exc)
@@ -176,19 +176,19 @@ def _vci_unix_window() -> tuple[int, int]:
 
 
 def _net_body() -> dict[str, Any]:
-    frm, to = _vci_unix_window()
-    return {"from": frm, "to": to, "group": "ALL", "timeFrame": "ONE_DAY"}
+    frm, end_time = _vci_unix_window()
+    return {"from": frm, "to": end_time, "group": "ALL", "timeFrame": "ONE_DAY"}
 
 
 def _volume_body() -> dict[str, Any]:
-    frm, to = _vci_unix_window()
-    return {"from": frm, "to": to, "group": "ALL", "timeFrame": "ONE_MINUTE"}
+    frm, end_time = _vci_unix_window()
+    return {"from": frm, "to": end_time, "group": "ALL", "timeFrame": "ONE_MINUTE"}
 
 
 def _fetch_net_live() -> dict[str, Any]:
-    r = http_requests.post(_VCI_FOREIGN_NET_URL, json=_net_body(), timeout=10, headers=VCI_HEADERS)
-    r.raise_for_status()
-    return r.json()
+    response = http_requests.post(_VCI_FOREIGN_NET_URL, json=_net_body(), timeout=10, headers=VCI_HEADERS)
+    response.raise_for_status()
+    return response.json()
 
 
 # ─── Route registration ───────────────────────────────────────────────────────
@@ -275,9 +275,9 @@ def register(market_bp: Blueprint) -> None:
             if db_points:
                 return {"success": True, "data": db_points, "source": "sqlite"}
             # 2. Live fallback
-            r = http_requests.post(_VCI_FOREIGN_VOLUME_URL, json=_volume_body(), timeout=10, headers=VCI_HEADERS)
-            r.raise_for_status()
-            raw = r.json()
+            response = http_requests.post(_VCI_FOREIGN_VOLUME_URL, json=_volume_body(), timeout=10, headers=VCI_HEADERS)
+            response.raise_for_status()
+            raw = response.json()
             # VCI returns raw list for volume chart
             if isinstance(raw, list):
                 points = raw

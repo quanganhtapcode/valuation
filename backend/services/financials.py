@@ -9,7 +9,7 @@ import sqlite3
 import logging
 from typing import Optional
 
-from backend.db_path import resolve_vci_financial_statement_db_path
+from backend.db_path import db_file
 
 logger = logging.getLogger(__name__)
 
@@ -23,7 +23,7 @@ _INCOME_COLS = [
 ]
 
 def _get_db_path() -> Optional[str]:
-    path = resolve_vci_financial_statement_db_path()
+    path = db_file("financials")
     if path:
         return path
     return None
@@ -60,15 +60,15 @@ def get_income_statement(
         conn.close()
 
         result = []
-        for r in rows:
-            rd = dict(r)
+        for row in rows:
+            record = dict(row)
             out = {
-                'year': rd.get('year_report'),
-                'quarter': rd.get('quarter_report'),
+                'year': record.get('year_report'),
+                'quarter': record.get('quarter_report'),
             }
             # Return raw VCI codes without translation
             for col in _INCOME_COLS:
-                val = rd.get(col)
+                val = record.get(col)
                 out[col] = float(val) if val is not None and val != '' else None
             result.append(out)
         return result
@@ -81,9 +81,9 @@ def load_eps_history_yearly(symbol: str, limit: int = 10) -> list[dict]:
     """EPS history from annual income statements (isa23 = EPS basic)."""
     rows = get_income_statement(symbol, annual_only=True, limit=limit)
     cleaned = []
-    for r in rows:
-        eps = r.get('isa23')
-        year = r.get('year')
+    for row in rows:
+        eps = row.get('isa23')
+        year = row.get('year')
         if year is None or eps is None:
             continue
         eps_val = float(eps)
@@ -97,7 +97,7 @@ def load_eps_history_yearly(symbol: str, limit: int = 10) -> list[dict]:
 def _consecutive_quarters(rows: list[dict]) -> bool:
     if len(rows) != 4:
         return False
-    periods = [int(r['year_report']) * 4 + int(r['quarter_report']) for r in rows]
+    periods = [int(row['year_report']) * 4 + int(row['quarter_report']) for row in rows]
     return all(periods[i] - periods[i + 1] == 1 for i in range(3))
 
 
@@ -179,8 +179,8 @@ def load_ttm_eps(symbol: str) -> float | None:
     None means unavailable; a reported loss must not trigger a positive fallback.
     """
     rows = _statement_rows(symbol, 'income_statement', 'isa23')
-    if _consecutive_quarters(rows) and all(r['isa23'] is not None for r in rows):
-        return sum(float(r['isa23']) for r in rows)
+    if _consecutive_quarters(rows) and all(row['isa23'] is not None for row in rows):
+        return sum(float(row['isa23']) for row in rows)
     annual = _statement_rows(symbol, 'income_statement', 'isa23', annual=True)
     if annual and annual[0]['isa23'] is not None:
         return float(annual[0]['isa23'])
@@ -192,10 +192,10 @@ def load_ttm_financial_components(symbol: str) -> dict:
     income = _statement_rows(symbol, 'income_statement', _INCOME_COMPONENTS)
     cashflow = _statement_rows(symbol, 'cash_flow', _CASHFLOW_COMPONENTS)
     def periods(rows):
-        return [(r['year_report'], r['quarter_report']) for r in rows]
+        return [(row['year_report'], row['quarter_report']) for row in rows]
     if (not _consecutive_quarters(income) or not _consecutive_quarters(cashflow)
             or periods(income) != periods(cashflow)
-            or any(r['cfa18'] is None for r in cashflow)):
+            or any(row['cfa18'] is None for row in cashflow)):
         return load_latest_financial_components(symbol)
     return _financial_components(income, cashflow, 'vci_fs.ttm (4 matched quarters)')
 
@@ -263,14 +263,14 @@ def load_eps_cagr(symbol: str, years: int = 5) -> dict:
     eps_end = history[-1]['eps']
     n_years = history[-1]['year'] - history[0]['year']
     if n_years <= 0 or eps_start <= 0 or eps_end <= 0:
-        return {'cagr': None, 'n_years': n_years, 'eps_start': eps_start, 'eps_end': eps_end, 'years_used': [h['year'] for h in history]}
+        return {'cagr': None, 'n_years': n_years, 'eps_start': eps_start, 'eps_end': eps_end, 'years_used': [entry['year'] for entry in history]}
     cagr = (eps_end / eps_start) ** (1.0 / n_years) - 1.0
     return {
         'cagr': float(round(cagr, 4)),
         'n_years': int(n_years),
         'eps_start': float(eps_start),
         'eps_end': float(eps_end),
-        'years_used': [h['year'] for h in history],
+        'years_used': [entry['year'] for entry in history],
     }
 
 

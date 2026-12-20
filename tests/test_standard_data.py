@@ -65,7 +65,7 @@ class StandardDataTests(unittest.TestCase):
         fields = projection("screening_data", ["ticker", "exchange", "ttmRoe", "netMargin"])
         row = self.db.execute(f"SELECT {select_columns(fields)} FROM screening_data").fetchone()
         self.assertEqual(row, ("FPT", "HOSE", .5, 0))
-        with patch("backend.services.source_priority.resolve_vci_screening_db_path", return_value=self.path):
+        with patch("backend.services.source_priority.db_file", return_value=self.path):
             self.assertEqual(_load_screening_rows(["FPT"])["FPT"]["roe"], .5)
         self.assertEqual(chart_percent(1.25), 125)
         self.assertEqual(chart_percent(-1.2), -120)
@@ -86,7 +86,7 @@ class StandardDataTests(unittest.TestCase):
         provider = StockDataProvider.__new__(StockDataProvider)
         provider.vci = VCIDataAccess()
         provider._company_profiles_cache = {}
-        with (patch("backend.vci_data_access.resolve_vci_stats_financial_db_path", return_value=self.path),
+        with (patch("backend.vci_data_access.db_file", return_value=self.path),
               patch.object(provider.vci, "get_overview_data", return_value={"name": "FPT", "floor_price": 44})):
             data = provider._get_data_from_db("FPT", "year")
         self.assertEqual(data["floor"], 44)

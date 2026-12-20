@@ -238,11 +238,11 @@ def after_request(response):
 def _build_indices_payload() -> dict:
     items = VCIClient.get_market_indices() or []
     by_symbol = {}
-    for it in items:
+    for item in items:
         try:
-            sym = str(it.get('symbol') or '').upper()
+            sym = str(item.get('symbol') or '').upper()
             if sym:
-                by_symbol[sym] = it
+                by_symbol[sym] = item
         except Exception:
             continue
 
@@ -255,21 +255,21 @@ def _build_indices_payload() -> dict:
 
     data = {}
     for index_id, symbol in symbol_map.items():
-        it = by_symbol.get(symbol)
-        if not it:
+        item = by_symbol.get(symbol)
+        if not item:
             continue
-        price = float(it.get('price') or 0)
-        ref = float(it.get('refPrice') or 0)
+        price = float(item.get('price') or 0)
+        ref = float(item.get('refPrice') or 0)
         data[index_id] = {
             'CurrentIndex': price,
             'PrevIndex': ref,
-            'Volume': float(it.get('totalShares') or 0),
-            'Value': float(it.get('totalValue') or 0),
-            'Advances': float(it.get('totalStockIncrease') or 0),
-            'Declines': float(it.get('totalStockDecline') or 0),
-            'NoChanges': float(it.get('totalStockNoChange') or 0),
-            'Ceilings': float(it.get('totalStockCeiling') or 0),
-            'Floors': float(it.get('totalStockFloor') or 0),
+            'Volume': float(item.get('totalShares') or 0),
+            'Value': float(item.get('totalValue') or 0),
+            'Advances': float(item.get('totalStockIncrease') or 0),
+            'Declines': float(item.get('totalStockDecline') or 0),
+            'NoChanges': float(item.get('totalStockNoChange') or 0),
+            'Ceilings': float(item.get('totalStockCeiling') or 0),
+            'Floors': float(item.get('totalStockFloor') or 0),
             'symbol': symbol,
         }
 
@@ -343,15 +343,15 @@ def _handle_prices_ws(ws):
         current_prices = VCIClient.get_all_prices()
         init_data = {
             sym: {
-                'c': d.get('c'),
-                'ref': d.get('ref'),
-                'cei': d.get('cei'),
-                'flo': d.get('flo'),
-                'vo': d.get('vo', 0),
-                'orderbook': _orderbook_from_raw(d),
+                'c': day.get('c'),
+                'ref': day.get('ref'),
+                'cei': day.get('cei'),
+                'flo': day.get('flo'),
+                'vo': day.get('vo', 0),
+                'orderbook': _orderbook_from_raw(day),
             }
-            for sym, d in current_prices.items()
-            if d.get('c') and d.get('ref')
+            for sym, day in current_prices.items()
+            if day.get('c') and day.get('ref')
         }
         ws.send(json.dumps({'type': 'prices_init', 'data': init_data}, ensure_ascii=False, separators=(",", ":")))
     except Exception:
@@ -365,14 +365,14 @@ def _handle_prices_ws(ws):
                 if updates:
                     formatted = {
                         sym: {
-                            'c': d.get('c'),
-                            'ref': d.get('ref'),
-                            'cei': d.get('cei'),
-                            'flo': d.get('flo'),
-                            'vo': float(d.get('vo', 0)),
-                            'orderbook': _orderbook_from_raw(d),
+                            'c': day.get('c'),
+                            'ref': day.get('ref'),
+                            'cei': day.get('cei'),
+                            'flo': day.get('flo'),
+                            'vo': float(day.get('vo', 0)),
+                            'orderbook': _orderbook_from_raw(day),
                         }
-                        for sym, d in updates.items()
+                        for sym, day in updates.items()
                     }
                     ws.send(json.dumps({'type': 'prices_update', 'data': formatted}, ensure_ascii=False, separators=(",", ":")))
             except queue.Empty:

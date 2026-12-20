@@ -7,7 +7,7 @@ from backend.sqlite_utils import read_connection
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import resolve_vci_financial_statement_db_path, resolve_vci_company_db_path
+from backend.db_path import db_file
 from backend.utils import validate_stock_symbol
 
 
@@ -29,7 +29,7 @@ _BANK_FIELDS = {
 
 def _is_bank(symbol: str) -> bool:
     """Check if a symbol is a bank using vci_company.sqlite."""
-    db_path = resolve_vci_company_db_path()
+    db_path = db_file("company")
     if not db_path or not os.path.exists(db_path):
         return False
     try:
@@ -49,7 +49,7 @@ def _get_income_data(
 
     Automatically detects bank vs non-bank field codes.
     """
-    db_path = resolve_vci_financial_statement_db_path()
+    db_path = db_file("financials")
     if not db_path or not os.path.exists(db_path):
         return []
 
@@ -90,11 +90,11 @@ def _get_income_data(
                 return []
 
             periods = []
-            for r in rows:
-                year = r["year_report"]
-                quarter = r["quarter_report"]
-                revenue = r["revenue"]
-                net_profit = r["net_profit"]
+            for row in rows:
+                year = row["year_report"]
+                quarter = row["quarter_report"]
+                revenue = row["revenue"]
+                net_profit = row["net_profit"]
 
                 if revenue is None or revenue == 0:
                     continue

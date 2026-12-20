@@ -95,11 +95,11 @@ def to_float(v: Any) -> float | None:
     if isinstance(v, (int, float)):
         return float(v)
     if isinstance(v, str):
-        s = v.strip().replace(",", "")
-        if not s:
+        text = v.strip().replace(",", "")
+        if not text:
             return None
         try:
-            return float(s)
+            return float(text)
         except ValueError:
             return None
     return None
@@ -318,8 +318,8 @@ def upsert_items(conn: sqlite3.Connection, items: list[dict[str, Any]], fetched_
         for c in cols:
             if c in ("ticker", "raw_json", "fetched_at"):
                 continue
-            v = item.get(c)
-            row[c] = to_float(v) if c in numeric_cols else (str(v) if v is not None else None)
+            value = item.get(c)
+            row[c] = to_float(value) if c in numeric_cols else (str(value) if value is not None else None)
 
         cur.execute(sql, tuple(row.get(c) for c in cols))
         changed += 1
@@ -366,10 +366,10 @@ def fetch_to_sqlite(
 
         def _fetch_single_page(p: int) -> tuple[int, list[dict[str, Any]], int | None]:
             # Use a new openener per thread to avoid state conflicts
-            op = build_opener()
+            opener = build_opener()
             body = build_payload(page=p, page_size=page_size, filters=filters)
             payload = request_post_json(
-                opener=op,
+                opener=opener,
                 url=API_URL,
                 headers=headers,
                 body=body,
@@ -417,8 +417,8 @@ def fetch_to_sqlite(
                 if sleep_between_pages_s > 0:
                     time.sleep(sleep_between_pages_s)
         else:
-            with ThreadPoolExecutor(max_workers=workers) as ex:
-                future_map = {ex.submit(_fetch_single_page, p): p for p in pages_to_fetch}
+            with ThreadPoolExecutor(max_workers=workers) as error:
+                future_map = {error.submit(_fetch_single_page, p): p for p in pages_to_fetch}
                 for fut in as_completed(future_map):
                     p, p_content, _ = fut.result()
                     f_at = utc_now_iso()
@@ -517,33 +517,33 @@ def sync_financial_metrics(db_path: str) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Fetch VCI screening/paging and store into SQLite")
-    p.add_argument("--start-page", type=int, default=0, help="Start page (inclusive)")
-    p.add_argument(
+    parser = argparse.ArgumentParser(description="Fetch VCI screening/paging and store into SQLite")
+    parser.add_argument("--start-page", type=int, default=0, help="Start page (inclusive)")
+    parser.add_argument(
         "--end-page",
         type=int,
         default=None,
         help="Optional end page (inclusive). If omitted, fetch until API returns last=true.",
     )
-    p.add_argument("--page-size", type=int, default=50, help="Page size")
-    p.add_argument("--db", default="data/sqlite/vci_screening.sqlite", help="SQLite db file path")
-    p.add_argument("--device-id", default=None, help="Optional device-id header")
-    p.add_argument("--timeout", type=int, default=30, help="HTTP timeout in seconds")
-    p.add_argument("--retries", type=int, default=6, help="Retry count for transient errors")
-    p.add_argument("--backoff", type=float, default=0.8, help="Retry backoff base seconds")
-    p.add_argument("--sleep", type=float, default=0.05, help="Sleep seconds between pages")
-    p.add_argument(
+    parser.add_argument("--page-size", type=int, default=50, help="Page size")
+    parser.add_argument("--db", default="data/sqlite/vci_screening.sqlite", help="SQLite db file path")
+    parser.add_argument("--device-id", default=None, help="Optional device-id header")
+    parser.add_argument("--timeout", type=int, default=30, help="HTTP timeout in seconds")
+    parser.add_argument("--retries", type=int, default=6, help="Retry count for transient errors")
+    parser.add_argument("--backoff", type=float, default=0.8, help="Retry backoff base seconds")
+    parser.add_argument("--sleep", type=float, default=0.05, help="Sleep seconds between pages")
+    parser.add_argument(
         "--no-filter",
         action="store_true",
         help="Send empty filter list (filter: [])",
     )
-    p.add_argument(
+    parser.add_argument(
         "--workers",
         type=int,
         default=1,
         help="Number of threads to use for fetching",
     )
-    return p.parse_args()
+    return parser.parse_args()
 
 
 def main() -> int:

@@ -116,10 +116,10 @@ _rates_cache_lock = threading.Lock()
 def _fetch_yahoo(sym: str) -> dict | None:
     try:
         url = f'https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=5d'
-        r = http_requests.get(url, timeout=7, headers=_YAHOO_HEADERS)
-        if r.status_code != 200:
+        response = http_requests.get(url, timeout=7, headers=_YAHOO_HEADERS)
+        if response.status_code != 200:
             return None
-        data = r.json()
+        data = response.json()
         result = data['chart']['result'][0]
         meta = result['meta']
         price = float(meta.get('regularMarketPrice') or 0)
@@ -177,11 +177,11 @@ def _fetch_investing(event_id: int, limit: int) -> list[dict]:
     """Generic fetch from investing.com sbcharts API."""
     try:
         url = f'https://sbcharts.investing.com/events_charts/eu/{event_id}.json'
-        r = http_requests.get(url, timeout=8, headers=_YAHOO_HEADERS)
-        if r.status_code != 200:
-            logger.warning('macro: investing.com event %s status %s', event_id, r.status_code)
+        response = http_requests.get(url, timeout=8, headers=_YAHOO_HEADERS)
+        if response.status_code != 200:
+            logger.warning('macro: investing.com event %s status %s', event_id, response.status_code)
             return []
-        raw = r.json().get('data', [])
+        raw = response.json().get('data', [])
         results = []
         for entry in raw:
             try:
@@ -203,9 +203,9 @@ def _fetch_investing(event_id: int, limit: int) -> list[dict]:
 def _add_quarter_labels(points: list[dict]) -> list[dict]:
     """Enrich GDP points with a human-readable quarter label."""
     out = []
-    for p in points:
-        year, month = int(p['date'][:4]), int(p['date'][5:7])
-        out.append({**p, 'quarter': _date_to_quarter(year, month)})
+    for point in points:
+        year, month = int(point['date'][:4]), int(point['date'][5:7])
+        out.append({**point, 'quarter': _date_to_quarter(year, month)})
     return out
 
 
@@ -563,7 +563,7 @@ def register(market_bp: Blueprint) -> None:
                 ).fetchall()
                 rows = list(reversed(rows))
             conn.close()
-            return [{'date': r[0], 'close': r[1]} for r in rows]
+            return [{'date': row[0], 'close': row[1]} for row in rows]
 
         try:
             data, _ = cache_func()(cache_key, 3600, _read)

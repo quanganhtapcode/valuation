@@ -12,14 +12,7 @@ from typing import Any
 import requests as http_requests
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import (
-    resolve_vci_company_db_path,
-    resolve_vci_ratio_daily_db_path,
-    resolve_vci_screening_db_path,
-    resolve_vci_stats_financial_db_path,
-    resolve_vci_valuation_db_path,
-    resolve_valuation_cache_db_path,
-)
+from backend.db_path import db_file
 from backend.sqlite_utils import read_connection
 
 from backend.services.market_sessions import expected_session_date
@@ -38,7 +31,7 @@ _VCI_OHLC_URL = "https://trading.vietcap.com.vn/api/chart/OHLCChart/gap-chart"
 _VCI_BREADTH_URL = "https://iq.vietcap.com.vn/api/iq-insight-service/v1/market-watch/breadth"
 
 # SQLite written daily by scripts/fetchers/fetch_vci_valuation.py
-_VALUATION_SQLITE = Path(resolve_vci_valuation_db_path())
+_VALUATION_SQLITE = Path(db_file("valuation"))
 
 
 _INDEX_ID_TO_VCI_SYMBOL = {
@@ -104,10 +97,10 @@ def _normalize_metric(metric: str | None) -> str:
 def _parse_float_or_none(value: str | None):
     if value is None:
         return None
-    s = str(value).strip()
-    if not s:
+    text = str(value).strip()
+    if not text:
         return None
-    result = float(s)
+    result = float(text)
     if not math.isfinite(result):
         raise ValueError('Numeric filters must be finite')
     return result
@@ -323,19 +316,19 @@ def _read_valuation_from_sqlite(
 
         data = [
             {
-                "date":    r["date"],
-                "vnindex": r["vnindex"],
-                "open":    r["open"],
-                "high":    r["high"],
-                "low":     r["low"],
-                "close":   r["close"],
-                "ema50":   r["ema50"],
-                "pe":      r["pe"],
-                "pb":      r["pb"],
-                "volume":  r["volume"],
+                "date":    row["date"],
+                "vnindex": row["vnindex"],
+                "open":    row["open"],
+                "high":    row["high"],
+                "low":     row["low"],
+                "close":   row["close"],
+                "ema50":   row["ema50"],
+                "pe":      row["pe"],
+                "pb":      row["pb"],
+                "volume":  row["volume"],
             }
-            for r in rows
-            if r["vnindex"] is not None or r["pe"] is not None or r["pb"] is not None
+            for row in rows
+            if row["vnindex"] is not None or row["pe"] is not None or row["pb"] is not None
         ]
 
         stats: dict[str, Any] = {}
@@ -674,7 +667,7 @@ def register(market_bp: Blueprint) -> None:
     @market_bp.route('/screener/icb-sectors')
     def api_market_screener_icb_sectors():
         """Return distinct ICB sector hierarchy from vci_company.sqlite."""
-        company_db_path = resolve_vci_company_db_path()
+        company_db_path = db_file("company")
         if not company_db_path or not os.path.exists(company_db_path):
             return jsonify({"success": False, "error": "Company DB not found"}), 500
         try:
@@ -690,12 +683,12 @@ def register(market_bp: Blueprint) -> None:
                 ).fetchall()
             sectors = [
                 {
-                    "icb_name1": r["icb_name1"],
-                    "icb_name2": r["icb_name2"],
-                    "icb_code1": r["icb_code1"],
-                    "icb_code2": r["icb_code2"],
+                    "icb_name1": row["icb_name1"],
+                    "icb_name2": row["icb_name2"],
+                    "icb_code1": row["icb_code1"],
+                    "icb_code2": row["icb_code2"],
                 }
-                for r in rows
+                for row in rows
             ]
             return jsonify({"success": True, "sectors": sectors})
         except Exception as exc:
@@ -704,17 +697,17 @@ def register(market_bp: Blueprint) -> None:
 
     @market_bp.route('/screener')
     def api_market_screener():
-        db_path = resolve_vci_screening_db_path()
+        db_path = db_file("screening")
         if not db_path or not os.path.exists(db_path):
             return jsonify({"success": False, "error": "Screener DB not found"}), 500
 
-        val_cache_path = resolve_valuation_cache_db_path()
+        val_cache_path = db_file("valuation_cache")
         has_valuation_cache = bool(val_cache_path and os.path.exists(val_cache_path))
-        ratio_db_path = resolve_vci_ratio_daily_db_path()
+        ratio_db_path = db_file("ratio_daily")
         has_ratio_db = bool(ratio_db_path and os.path.exists(ratio_db_path))
-        stats_db_path = resolve_vci_stats_financial_db_path()
+        stats_db_path = db_file("stats_financial")
         has_stats_db = bool(stats_db_path and os.path.exists(stats_db_path))
-        company_db_path = resolve_vci_company_db_path()
+        company_db_path = db_file("company")
         has_company_db = bool(company_db_path and os.path.exists(company_db_path))
 
 
@@ -758,7 +751,7 @@ def register(market_bp: Blueprint) -> None:
 
         tickers_param = (request.args.get("tickers", "") or "").strip()
         if tickers_param:
-            tickers_list = [t.strip().upper() for t in tickers_param.split(",") if t.strip()]
+            tickers_list = [ticker.strip().upper() for ticker in tickers_param.split(",") if ticker.strip()]
             if tickers_list:
                 placeholders = ",".join(["?"] * len(tickers_list))
                 where_clauses.append(f"UPPER(s.ticker) IN ({placeholders})")
@@ -876,35 +869,35 @@ def register(market_bp: Blueprint) -> None:
 
             # Convert Row objects to dicts before connection closes (cache-safe)
             items_out = []
-            for r in rows:
+            for row in rows:
                 items_out.append(
                     {
-                        "ticker": r["ticker"],
-                        "name": r["viOrganShortName"] or r["enOrganShortName"] or r["ticker"],
-                        "exchange": r["exchange"],
-                        "sector": r["sector"] or r["enSector"],
-                        "icbName1": r["icb_name1"],
-                        "icbName2": r["icb_name2"],
-                        "icbName3": r["icb_name3"],
-                        "icbName4": r["icb_name4"],
-                        "icbCode1": r["icb_code1"],
-                        "icbCode2": r["icb_code2"],
-                        "icbCode3": r["icb_code3"],
-                        "icbCode4": r["icb_code4"],
-                        "marketPrice": r["marketPrice"],
-                        "marketCap": r["marketCap"],
-                        "dailyPriceChangePercent": r["dailyPriceChangePercent"],
-                        "ttmPe": r["ttmPe"],
-                        "ttmPb": r["ttmPb"],
-                        "ttmRoe": r["ttmRoe"],
-                        "netMargin": r["netMargin"],
-                        "grossMargin": r["grossMargin"],
-                        "npatmiGrowthYoyQm1": r["npatmiGrowthYoyQm1"],
-                        "revenueGrowthYoy": r["revenueGrowthYoy"],
-                        "accumulatedValue": r["accumulatedValue"],
-                        "accumulatedVolume": r["accumulatedVolume"],
-                        "intrinsicValue": r["intrinsic_value"],
-                        "upsidePct": r["upside_pct"],
+                        "ticker": row["ticker"],
+                        "name": row["viOrganShortName"] or row["enOrganShortName"] or row["ticker"],
+                        "exchange": row["exchange"],
+                        "sector": row["sector"] or row["enSector"],
+                        "icbName1": row["icb_name1"],
+                        "icbName2": row["icb_name2"],
+                        "icbName3": row["icb_name3"],
+                        "icbName4": row["icb_name4"],
+                        "icbCode1": row["icb_code1"],
+                        "icbCode2": row["icb_code2"],
+                        "icbCode3": row["icb_code3"],
+                        "icbCode4": row["icb_code4"],
+                        "marketPrice": row["marketPrice"],
+                        "marketCap": row["marketCap"],
+                        "dailyPriceChangePercent": row["dailyPriceChangePercent"],
+                        "ttmPe": row["ttmPe"],
+                        "ttmPb": row["ttmPb"],
+                        "ttmRoe": row["ttmRoe"],
+                        "netMargin": row["netMargin"],
+                        "grossMargin": row["grossMargin"],
+                        "npatmiGrowthYoyQm1": row["npatmiGrowthYoyQm1"],
+                        "revenueGrowthYoy": row["revenueGrowthYoy"],
+                        "accumulatedValue": row["accumulatedValue"],
+                        "accumulatedVolume": row["accumulatedVolume"],
+                        "intrinsicValue": row["intrinsic_value"],
+                        "upsidePct": row["upside_pct"],
                     }
                 )
             return total_count, items_out

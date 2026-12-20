@@ -34,10 +34,7 @@ load_dotenv(ROOT / ".env")
 from backend.services.ai_prompts import build_news_prompt
 from backend.services.ai_providers import generate
 from backend.services.ai_providers import ProvidersUnavailableError
-from backend.db_path import (
-    resolve_vci_news_events_db_path,
-    resolve_vci_technical_db_path,
-)
+from backend.db_path import db_file
 from backend.services.technicals import query_technical_snapshot
 
 FINANCIALS_DB = os.environ.get(
@@ -104,7 +101,7 @@ def get_listed_tickers(scr: sqlite3.Connection) -> set[str]:
     rows = scr.execute(
         "SELECT ticker FROM screening_data WHERE exchange IN ('HSX', 'HNX', 'UPCOM')"
     ).fetchall()
-    return {r[0] for r in rows}
+    return {row[0] for row in rows}
 
 
 def company_news_quarter(items: list[dict]) -> tuple[int, int] | None:
@@ -201,18 +198,18 @@ def fetch_recent_news(news_conn: sqlite3.Connection, ticker: str, names: tuple, 
            FROM news_items WHERE ticker=? ORDER BY update_date DESC LIMIT ?""",
         (ticker, limit * 5),
     ).fetchall()
-    rows = [r for r in rows if r[0] and company_mentioned(ticker, names, r[0], r[1] or "")][:limit]
+    rows = [row for row in rows if row[0] and company_mentioned(ticker, names, row[0], row[1] or "")][:limit]
     return [
         {
             "id": i,
-            "title": r[0] or "",
-            "summary": r[1] or "",
-            "sentiment": r[2] or "",
-            "date": (r[3] or "")[:10],
-            "source": r[4] or "",
+            "title": row[0] or "",
+            "summary": row[1] or "",
+            "sentiment": row[2] or "",
+            "date": (row[3] or "")[:10],
+            "source": row[4] or "",
         }
-        for i, r in enumerate(rows)
-        if r[0]
+        for i, row in enumerate(rows)
+        if row[0]
     ]
 
 
@@ -310,12 +307,12 @@ def fetch_pe_pb_averages(stats_conn: sqlite3.Connection, ticker: str) -> dict:
         vs = [v for v in vals if v is not None]
         return round(sum(vs) / len(vs), 2) if vs else None
 
-    pe_2yr = avg([r[0] for r in rows_2yr])
-    pb_2yr = avg([r[1] for r in rows_2yr])
-    pe_5yr = avg([r[0] for r in rows_5yr])
-    pb_5yr = avg([r[1] for r in rows_5yr])
-    roe_raw = avg([r[2] for r in rows_5yr if r[2]])
-    div_raw = avg([r[3] for r in rows_5yr if r[3]])
+    pe_2yr = avg([row[0] for row in rows_2yr])
+    pb_2yr = avg([row[1] for row in rows_2yr])
+    pe_5yr = avg([row[0] for row in rows_5yr])
+    pb_5yr = avg([row[1] for row in rows_5yr])
+    roe_raw = avg([row[2] for row in rows_5yr if row[2]])
+    div_raw = avg([row[3] for row in rows_5yr if row[3]])
     # DB stores as decimals (0.23 = 23%) — convert to %
     roe_avg = round(roe_raw * 100, 1) if roe_raw else None
     div_avg = round(div_raw * 100, 1) if div_raw else None
@@ -407,7 +404,7 @@ def fetch_market_context(scr_conn: sqlite3.Connection, cmp_conn: sqlite3.Connect
 
 def fetch_technical_summary(ticker: str) -> dict:
     """Return MA rating, oscillator rating, and top MA values for support/resistance context."""
-    tech_db = resolve_vci_technical_db_path()
+    tech_db = db_file("technical")
     snapshot = query_technical_snapshot(tech_db, ticker, "ONE_DAY")
     if not snapshot or not snapshot.get("success"):
         return {}
@@ -451,17 +448,17 @@ def fetch_forecast_years(cache_conn: sqlite3.Connection, ticker: str) -> list[di
         return []  # Table not yet created
     return [
         {
-            "year": r[0],
-            "is_forecast": bool(r[1]),
-            "revenue_growth": r[2],
-            "profit_growth": r[3],
-            "pe": r[4],
-            "pb": r[5],
-            "roe": r[6],
-            "eps": r[7],
-            "dividend_yield": r[8],
+            "year": row[0],
+            "is_forecast": bool(row[1]),
+            "revenue_growth": row[2],
+            "profit_growth": row[3],
+            "pe": row[4],
+            "pb": row[5],
+            "roe": row[6],
+            "eps": row[7],
+            "dividend_yield": row[8],
         }
-        for r in reversed(rows)  # chronological order
+        for row in reversed(rows)  # chronological order
     ]
 
 
@@ -501,7 +498,7 @@ def build_rule_based_analysis(
     def _assess(ttm: float | None, hist: float | None, sect: float | None) -> str:
         if ttm is None:
             return "hợp lý"
-        refs = [r for r in (hist, sect) if r]
+        refs = [row for row in (hist, sect) if row]
         if not refs:
             return "hợp lý"
         avg_ref = sum(refs) / len(refs)
@@ -748,7 +745,7 @@ def run(
     cmp = sqlite3.connect(f"file:{COMPANY_DB}?mode=ro", uri=True)
     cache = sqlite3.connect(CACHE_DB)
     news_conn = sqlite3.connect(f"file:{MARKET_NEWS_DB}?mode=ro", uri=True) if MARKET_NEWS_DB else None
-    disclosures_path = resolve_vci_news_events_db_path()
+    disclosures_path = db_file("news_events")
     disclosures_conn = (
         sqlite3.connect(f"file:{disclosures_path}?mode=ro", uri=True)
         if Path(disclosures_path).is_file() else None

@@ -52,15 +52,15 @@ def _request_json(
     last_err: Exception | None = None
     for attempt in range(retries + 1):
         try:
-            r = requests.get(
+            response = requests.get(
                 url,
                 params=params,
                 headers=_headers(),
                 timeout=timeout_s,
                 verify=verify_ssl,
             )
-            r.raise_for_status()
-            return r.json()
+            response.raise_for_status()
+            return response.json()
         except Exception as e:  # noqa: BLE001 - keep CLI resilient
             last_err = e
             if attempt >= retries:
@@ -271,8 +271,8 @@ def fetch_to_sqlite(
                 total_skipped += skipped
                 print(f"Page {p}: {len(items)} items | upserted {changed} | skipped {skipped}")
         else:
-            with ThreadPoolExecutor(max_workers=workers) as ex:
-                fut_map = {ex.submit(_fetch, p): p for p in tasks}
+            with ThreadPoolExecutor(max_workers=workers) as error:
+                fut_map = {error.submit(_fetch, p): p for p in tasks}
                 for fut in as_completed(fut_map):
                     p, items = fut.result()
                     changed, skipped = upsert_items(conn, items, fetched_at)
@@ -308,28 +308,28 @@ def fetch_to_sqlite(
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Fetch VCI market news and store into SQLite")
-    p.add_argument("--db", default="data/sqlite/vci_market_news.sqlite", help="SQLite db file path")
-    p.add_argument("--ticker", default="", help="Ticker symbol (empty for general market news)")
-    p.add_argument("--pages", type=int, default=5, help="Number of pages to fetch (starting from page=1)")
-    p.add_argument("--page-size", type=int, default=50, help="Page size")
-    p.add_argument("--days-back", type=int, default=30, help="How many days back to query")
-    p.add_argument(
+    parser = argparse.ArgumentParser(description="Fetch VCI market news and store into SQLite")
+    parser.add_argument("--db", default="data/sqlite/vci_market_news.sqlite", help="SQLite db file path")
+    parser.add_argument("--ticker", default="", help="Ticker symbol (empty for general market news)")
+    parser.add_argument("--pages", type=int, default=5, help="Number of pages to fetch (starting from page=1)")
+    parser.add_argument("--page-size", type=int, default=50, help="Page size")
+    parser.add_argument("--days-back", type=int, default=30, help="How many days back to query")
+    parser.add_argument(
         "--prune-days",
         type=int,
         default=0,
         help="Delete rows whose fetched_at_utc is older than N days (0 disables pruning)",
     )
-    p.add_argument("--workers", type=int, default=1, help="Number of threads for fetching pages")
-    p.add_argument("--timeout", type=int, default=15, help="HTTP timeout in seconds")
-    p.add_argument("--retries", type=int, default=4, help="Retry count for transient errors")
-    p.add_argument("--backoff", type=float, default=0.8, help="Retry backoff base seconds")
-    p.add_argument(
+    parser.add_argument("--workers", type=int, default=1, help="Number of threads for fetching pages")
+    parser.add_argument("--timeout", type=int, default=15, help="HTTP timeout in seconds")
+    parser.add_argument("--retries", type=int, default=4, help="Retry count for transient errors")
+    parser.add_argument("--backoff", type=float, default=0.8, help="Retry backoff base seconds")
+    parser.add_argument(
         "--insecure",
         action="store_true",
         help="Disable SSL verification (matches backend NewsService behavior)",
     )
-    return p.parse_args()
+    return parser.parse_args()
 
 
 def main() -> int:

@@ -6,7 +6,7 @@ from datetime import date
 
 from flask import Blueprint, jsonify, request
 
-from backend.routes.handlers.index_history import resolve_index_db_path, read_index_history
+from backend.services.index_history import resolve_index_db_path, read_index_history
 
 
 logger = logging.getLogger(__name__)

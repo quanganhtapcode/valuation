@@ -6,7 +6,7 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
-from backend.db_path import resolve_price_history_db_path, resolve_vci_technical_db_path
+from backend.db_path import db_file
 from backend.sqlite_utils import read_connection
 
 MARKET_TZ = timezone(timedelta(hours=7))
@@ -14,7 +14,7 @@ MAX_AGE = {"ONE_HOUR": timedelta(hours=2), "ONE_DAY": timedelta(days=4), "ONE_WE
 
 
 def default_technical_db_path() -> str:
-    return resolve_vci_technical_db_path()
+    return db_file("technical")
 
 
 def _provider_snapshot(db_path: str, clean_symbol: str, clean_timeframe: str) -> Optional[dict[str, Any]]:
@@ -69,7 +69,7 @@ def _daily_pivots(symbol: str, now: datetime) -> Optional[dict[str, Any]]:
     today = now.date()
     last_day = today if now.hour >= 15 else today - timedelta(days=1)
     try:
-        with read_connection(resolve_price_history_db_path()) as conn:
+        with read_connection(db_file("prices")) as conn:
             row = conn.execute(
                 """SELECT time, high, low, close FROM stock_price_history
                    WHERE symbol = ? AND time BETWEEN ? AND ?

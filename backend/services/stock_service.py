@@ -2,7 +2,7 @@
 from pathlib import Path
 from typing import Any
 
-from backend.db_path import resolve_vci_company_db_path, resolve_vci_screening_db_path
+from backend.db_path import db_file
 from backend.market_standard import exchange_code
 from backend.sqlite_utils import read_connection, row_dict
 
@@ -18,13 +18,13 @@ class StockService:
     ) -> list[dict[str, Any]]:
         # Use a read-only URI for the attachment as well: a missing snapshot
         # must fail rather than create an empty database on disk.
-        screening_uri = Path(resolve_vci_screening_db_path()).resolve().as_uri() + '?mode=ro'
+        screening_uri = Path(db_file("screening")).resolve().as_uri() + '?mode=ro'
         order = (
             "CASE WHEN c.ticker = ? COLLATE NOCASE THEN 0 ELSE 1 END, c.ticker"
             if exact_ticker else "c.ticker"
         )
         order_params = [exact_ticker] if exact_ticker else []
-        with read_connection(resolve_vci_company_db_path()) as conn:
+        with read_connection(db_file("company")) as conn:
             conn.execute('ATTACH DATABASE ? AS scr', (screening_uri,))
             rows = conn.execute(
                 f"""

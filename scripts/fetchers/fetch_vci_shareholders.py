@@ -162,11 +162,11 @@ def upsert_shareholders(
     """Delete old rows for symbol then insert fresh ones. Returns count inserted."""
     conn.execute("DELETE FROM shareholders WHERE ticker = ?", (symbol.upper(),))
     count = 0
-    for h in holders:
-        owner_code = str(h.get("ownerCode") or "").strip()
+    for holder in holders:
+        owner_code = str(holder.get("ownerCode") or "").strip()
         if not owner_code:
             # Use name as fallback key if ownerCode missing
-            owner_code = str(h.get("ownerName") or h.get("ownerNameEn") or "").strip()[:50]
+            owner_code = str(holder.get("ownerName") or holder.get("ownerNameEn") or "").strip()[:50]
         if not owner_code:
             continue
         conn.execute("""
@@ -179,15 +179,15 @@ def upsert_shareholders(
         """, (
             symbol.upper(),
             owner_code,
-            str(h.get("ownerName") or "").strip() or None,
-            str(h.get("ownerNameEn") or "").strip() or None,
-            str(h.get("positionName") or "").strip() or None,
-            str(h.get("positionNameEn") or "").strip() or None,
-            int(h["quantity"]) if h.get("quantity") is not None else None,
-            float(h["percentage"]) if h.get("percentage") is not None else None,
-            str(h.get("ownerType") or "").strip() or None,
-            str(h.get("updateDate") or "")[:10] or None,
-            str(h.get("publicDate") or "")[:10] or None,
+            str(holder.get("ownerName") or "").strip() or None,
+            str(holder.get("ownerNameEn") or "").strip() or None,
+            str(holder.get("positionName") or "").strip() or None,
+            str(holder.get("positionNameEn") or "").strip() or None,
+            int(holder["quantity"]) if holder.get("quantity") is not None else None,
+            float(holder["percentage"]) if holder.get("percentage") is not None else None,
+            str(holder.get("ownerType") or "").strip() or None,
+            str(holder.get("updateDate") or "")[:10] or None,
+            str(holder.get("publicDate") or "")[:10] or None,
             fetched_at,
         ))
         count += 1
@@ -207,7 +207,7 @@ def _symbols_from_screening(db: str) -> list[str]:
             "SELECT UPPER(ticker) FROM screening_data WHERE ticker IS NOT NULL"
         ).fetchall()
         conn.close()
-        return [r[0] for r in rows if r[0]]
+        return [row[0] for row in rows if row[0]]
     except Exception as e:
         log.warning(f"Cannot read screening DB: {e}")
         return []
@@ -225,7 +225,7 @@ def _symbols_from_stocks_db(db: str) -> list[str]:
                 ).fetchall()
                 if rows:
                     conn.close()
-                    return [r[0] for r in rows if r[0]]
+                    return [row[0] for row in rows if row[0]]
             except Exception:
                 continue
         conn.close()
@@ -236,7 +236,7 @@ def _symbols_from_stocks_db(db: str) -> list[str]:
 
 def collect_symbols(args: argparse.Namespace) -> list[str]:
     if getattr(args, "symbols", None):
-        return [s.strip().upper() for s in args.symbols.split(",") if s.strip()]
+        return [symbol.strip().upper() for symbol in args.symbols.split(",") if symbol.strip()]
 
     root = Path(__file__).resolve().parents[2]
     sqlite_dir = root / "data" / "sqlite"
@@ -264,17 +264,17 @@ def collect_symbols(args: argparse.Namespace) -> list[str]:
 # ---------------------------------------------------------------------------
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Fetch VCI shareholder data per symbol into SQLite")
-    p.add_argument("--db", default=None, help="Output SQLite path (default: data/sqlite/vci_shareholders.sqlite)")
-    p.add_argument("--screening-db", default=None, help="Path to vci_screening.sqlite for symbol list")
-    p.add_argument("--symbols", default=None, help="Comma-separated symbol list (overrides auto-discovery)")
-    p.add_argument("--workers", type=int, default=10, help="Concurrent HTTP workers (default: 10)")
-    p.add_argument("--timeout", type=int, default=15, help="Per-request timeout seconds (default: 15)")
-    p.add_argument("--retries", type=int, default=3, help="Retries per symbol (default: 3)")
-    p.add_argument("--delay", type=float, default=0.05, help="Extra delay between requests (default: 0.05)")
-    p.add_argument("--batch-commit", type=int, default=100, help="Commit every N symbols (default: 100)")
-    p.add_argument("-v", "--verbose", action="store_true")
-    return p.parse_args()
+    parser = argparse.ArgumentParser(description="Fetch VCI shareholder data per symbol into SQLite")
+    parser.add_argument("--db", default=None, help="Output SQLite path (default: data/sqlite/vci_shareholders.sqlite)")
+    parser.add_argument("--screening-db", default=None, help="Path to vci_screening.sqlite for symbol list")
+    parser.add_argument("--symbols", default=None, help="Comma-separated symbol list (overrides auto-discovery)")
+    parser.add_argument("--workers", type=int, default=10, help="Concurrent HTTP workers (default: 10)")
+    parser.add_argument("--timeout", type=int, default=15, help="Per-request timeout seconds (default: 15)")
+    parser.add_argument("--retries", type=int, default=3, help="Retries per symbol (default: 3)")
+    parser.add_argument("--delay", type=float, default=0.05, help="Extra delay between requests (default: 0.05)")
+    parser.add_argument("--batch-commit", type=int, default=100, help="Commit every N symbols (default: 100)")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    return parser.parse_args()
 
 
 def main() -> None:

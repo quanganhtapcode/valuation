@@ -17,10 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from backend.utils import get_client_ip, validate_stock_symbol
 from backend.r2_client import get_r2_client
-from backend.db_path import (
-    resolve_vci_financial_statement_db_path,
-    resolve_vci_stats_financial_db_path,
-)
+from backend.db_path import db_file
 
 download_bp = Blueprint('download', __name__)
 logger = logging.getLogger(__name__)
@@ -461,7 +458,7 @@ def _selected_market_tickers() -> list[str]:
 @download_bp.route("/api/financial-year-range")
 def financial_year_range():
     """Return the available statement years from the same DB used by exports."""
-    db_path = Path(resolve_vci_financial_statement_db_path()).resolve()
+    db_path = Path(db_file("financials")).resolve()
     try:
         with sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True) as connection:
             queries = [
@@ -912,7 +909,7 @@ def _generic_worksheet_styles(worksheet):
 
 def _stats_financial_rows(tickers: list[str]) -> tuple[list[str], list[sqlite3.Row]]:
     """Read the latest stock metrics collected by fetch_vci_stats_financial.py."""
-    db_path = resolve_vci_stats_financial_db_path()
+    db_path = db_file("stats_financial")
     if not db_path or not os.path.exists(db_path):
         return [], []
     try:
@@ -997,7 +994,7 @@ def _write_stock_metrics_csv(handle, tickers: list[str]) -> int:
 
 def _stats_financial_history_rows(tickers: list[str]) -> tuple[list[str], list[sqlite3.Row]]:
     """Read quarterly and annual metric history selected by the export period."""
-    db_path = resolve_vci_stats_financial_db_path()
+    db_path = db_file("stats_financial")
     if not db_path or not os.path.exists(db_path):
         return [], []
     kind = (request.args.get("period_kind") or "year").strip().lower()
@@ -1128,7 +1125,7 @@ def financial_bulk_export():
         if not tickers:
             return jsonify({"success": False, "error": "No tickers matched the selected scope"}), 400
         period_clause, period_params = _period_sql()
-        db_path = resolve_vci_financial_statement_db_path()
+        db_path = db_file("financials")
         connection = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
         try:
             connection.execute("CREATE TEMP TABLE selected_financial_tickers (ticker TEXT PRIMARY KEY)")
@@ -1561,17 +1558,17 @@ def download_financial_data(ticker):
         if r2_client.is_configured:
             if proxy_mode:
                 # Same-origin proxy mode for browser fetch/XHR (avoids R2 CORS issues)
-                dl = r2_client.download_excel(ticker)
-                if dl.get('success') and dl.get('content'):
+                download = r2_client.download_excel(ticker)
+                if download.get('success') and download.get('content'):
                     logger.info(f"R2 proxy download for {ticker} to {client_ip}")
                     return send_file(
-                        io.BytesIO(dl['content']),
+                        io.BytesIO(download['content']),
                         as_attachment=True,
                         download_name=f'{ticker}.xlsx',
                         mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
                     )
-                if not dl.get('not_found'):
-                    logger.warning(f"R2 proxy download failed for {ticker}: {dl.get('error')}")
+                if not download.get('not_found'):
+                    logger.warning(f"R2 proxy download failed for {ticker}: {download.get('error')}")
 
             # Redirect to pre-signed URL (user downloads directly from R2 CDN)
             # CORS is configured on R2 bucket to allow valuation.quanganh.org

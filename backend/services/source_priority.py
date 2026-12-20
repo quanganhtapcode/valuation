@@ -8,11 +8,7 @@ import numpy as np
 
 from backend.market_standard import percentage_points
 from backend.cache_utils import cache_get_ns, cache_set_ns
-from backend.db_path import (
-    resolve_vci_screening_db_path,
-    resolve_vci_stats_financial_db_path,
-    resolve_vci_ratio_daily_db_path,
-)
+from backend.db_path import db_file
 
 logger = logging.getLogger(__name__)
 
@@ -55,7 +51,7 @@ def _cache_set(cache_set: CacheSet | None, key: str, value):
 
 
 def _load_screening_rows(symbols: list[str]) -> dict[str, dict]:
-    db_path = resolve_vci_screening_db_path()
+    db_path = db_file("screening")
     if not db_path or not os.path.exists(db_path):
         return {}
 
@@ -125,7 +121,7 @@ def _load_screening_rows(symbols: list[str]) -> dict[str, dict]:
 
 def _load_stats_financial_rows(symbols: list[str]) -> dict[str, dict]:
     """Load the latest TTM financial ratios from vci_stats_financial.sqlite."""
-    db_path = resolve_vci_stats_financial_db_path()
+    db_path = db_file("stats_financial")
     if not db_path or not os.path.exists(db_path):
         return {}
 
@@ -183,14 +179,14 @@ def _load_stats_financial_rows(symbols: list[str]) -> dict[str, dict]:
                 return percentage_points(row[key])
 
             def _abs_pct(key: str) -> float | None:
-                v = _pct(key)
-                return abs(v) if v is not None else None
+                value = _pct(key)
+                return abs(value) if value is not None else None
 
             def _raw_num(key: str) -> float | None:
                 if key not in row_keys:
                     return None
-                v = _to_json_number(row[key])
-                return v if v != 0.0 else None
+                value = _to_json_number(row[key])
+                return value if value != 0.0 else None
 
             # Parse raw_json for extra banking fields not stored as columns
             extra: dict = {}
@@ -266,7 +262,7 @@ def _load_stats_financial_rows(symbols: list[str]) -> dict[str, dict]:
 
 def _load_ratio_daily_rows(symbols: list[str]) -> dict[str, dict]:
     """Load the latest daily PE/PB TTM from vci_ratio_daily.sqlite."""
-    db_path = resolve_vci_ratio_daily_db_path()
+    db_path = db_file("ratio_daily")
     if not db_path or not os.path.exists(db_path):
         return {}
 
@@ -422,9 +418,9 @@ def _apply_peer_overlay(out: dict, src: dict) -> None:
         ("roa", "roa"),
         ("net_interest_margin", "net_interest_margin"),
     ):
-        v = src.get(src_key)
-        if v:  # skip None and 0 — 0 means no data from source
-            out[dest_key] = v
+        value = src.get(src_key)
+        if value:  # skip None and 0 — 0 means no data from source
+            out[dest_key] = value
 
     out["fresh_metrics_source"] = src.get("source", VCI_METRICS_SOURCE)
 

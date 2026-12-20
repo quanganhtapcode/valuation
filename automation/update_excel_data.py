@@ -742,13 +742,13 @@ def run_update_with_notifications(
     chat_id: str | None,
 ) -> int:
     notify_telegram_progress(bot_token, chat_id, "🚀 Bắt đầu job cập nhật Excel tuần...")
-    rc = run_update(
+    exit_code = run_update(
         bearer_token=bearer_token,
         state=state,
         bot_token=bot_token,
         chat_id=chat_id,
     )
-    if rc == 0:
+    if exit_code == 0:
         notify_telegram_progress(
             bot_token,
             chat_id,
@@ -770,7 +770,7 @@ def run_update_with_notifications(
                 f"- Upload Fail: {r2_fail_count}"
             ),
         )
-    return rc
+    return exit_code
 
 
 def listen_mode() -> int:
@@ -914,8 +914,8 @@ def listen_mode() -> int:
                         job_running = False
                         print("[JOB] Done.", flush=True)
 
-                t = threading.Thread(target=run_job, args=(token, state), daemon=True)
-                t.start()
+                worker = threading.Thread(target=run_job, args=(token, state), daemon=True)
+                worker.start()
 
         except KeyboardInterrupt:
             print("\n👋 Listen mode stopped.")

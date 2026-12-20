@@ -30,14 +30,14 @@ def sources():
     for key, dataset in DATASETS.items():
         yield key.replace("-", "_"), dataset.path(), dataset.table, dataset.fields
     for table in ("stats_financial", "stats_financial_history", "stock_metrics_provenance"):
-        yield table, db_path.resolve_vci_stats_financial_db_path(), table, None
-    yield "shareholders", db_path.resolve_vci_shareholders_db_path(), "shareholders", None
+        yield table, db_path.db_file("stats_financial"), table, None
+    yield "shareholders", db_path.db_file("shareholders"), "shareholders", None
     for table in (*STATEMENTS, "statement_metrics", "statement_provenance"):
-        yield table, db_path.resolve_vci_financial_statement_db_path(), table, None
+        yield table, db_path.db_file("financials"), table, None
 
 
 def copy_table(conn, name, table, fields, *, refresh=False):
-    available = {r[1]: r[2].upper() for r in conn.execute(f'PRAGMA src.table_info("{table}")')}
+    available = {row[1]: row[2].upper() for row in conn.execute(f'PRAGMA src.table_info("{table}")')}
     if not available:
         raise ValueError(f"Missing source table {table}")
     if fields is None:
@@ -59,7 +59,7 @@ def copy_table(conn, name, table, fields, *, refresh=False):
         types[field] = kind
     columns = ", ".join(f'"{field}" {kind}' for field, kind in types.items())
     if refresh:
-        existing = {r[1]: r[2] for r in conn.execute(f'PRAGMA main.table_info("{name}")')}
+        existing = {row[1]: row[2] for row in conn.execute(f'PRAGMA main.table_info("{name}")')}
         if name == "statement_metrics":
             existing.pop("label_source", None)
         if existing != types:

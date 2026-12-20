@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
-from backend.db_path import resolve_valuation_cache_db_path
+from backend.db_path import db_file
 from backend.services.ai_providers import generate
 from backend.services.market_sessions import VN_TZ, expected_session_date
 from backend.services.vci_news_sqlite import (
@@ -62,13 +62,12 @@ def _compact_mover(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def _load_movers_with_news(now: datetime | None = None) -> list[dict[str, Any]]:
-    from backend.routes.handlers.top_movers import top_movers_from_screener_sqlite
-    from backend.routes.market.paths import screener_db_path
+    from backend.services.top_movers import top_movers_from_screener_sqlite
 
     movers = []
     for direction, move_type in (("up", "UP"), ("down", "DOWN")):
         rows = top_movers_from_screener_sqlite(
-            db_path=screener_db_path(), move_type=move_type,
+            db_path=db_file("screening"), move_type=move_type,
             exchange="HSX", limit=_MOVE_LIMIT, now=now,
         ).get("Data", [])
         movers.extend({**_compact_mover(raw), "direction": direction, "news": []} for raw in rows)
@@ -379,7 +378,7 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
 
 def read_market_ai_takeaways() -> dict[str, Any] | None:
     """Read the latest persisted snapshot. This path never calls an AI provider."""
-    db_path = resolve_valuation_cache_db_path()
+    db_path = db_file("valuation_cache")
     try:
         with closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=1)) as conn:
             table = conn.execute(
@@ -412,12 +411,12 @@ def read_market_ai_takeaways() -> dict[str, Any] | None:
         # Repair older fallback snapshots without calling a provider on reads.
         for index, source in enumerate(payload.get('news_sources', [])):
             fallback_en, fallback_vi, _ = _news_fallback(source)
-            en = payload.get('news_summary', [])
-            vi = payload.get('news_summary_vi', [])
-            if index < len(en) and (en[index] == source.get('title') or _has_vietnamese(en[index])):
-                en[index] = fallback_en
-            if index < len(vi) and vi[index] == source.get('title'):
-                vi[index] = fallback_vi
+            news_en = payload.get('news_summary', [])
+            news_vi = payload.get('news_summary_vi', [])
+            if index < len(news_en) and (news_en[index] == source.get('title') or _has_vietnamese(news_en[index])):
+                news_en[index] = fallback_en
+            if index < len(news_vi) and news_vi[index] == source.get('title'):
+                news_vi[index] = fallback_vi
             if _has_vietnamese(source.get('title_en', '')):
                 source.pop('title_en', None)
         # Reformat existing valid snapshots without another provider call.
@@ -456,7 +455,7 @@ def refresh_market_ai_takeaways() -> dict[str, Any]:
         data['summary'] = (data.get('market_summary', []) + data['news_summary'])[:5]
         data['summary_vi'] = (data.get('market_summary_vi', []) + data['news_summary_vi'])[:5]
     now = datetime.now(timezone.utc).isoformat()
-    db_path = resolve_valuation_cache_db_path()
+    db_path = db_file("valuation_cache")
     conn = sqlite3.connect(db_path, timeout=30)
     try:
         _ensure_schema(conn)

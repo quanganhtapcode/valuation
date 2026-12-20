@@ -166,10 +166,10 @@ class VCIClient:
         shift = 0
         i = offset
         while i < len(buf):
-            b = buf[i]
+            byte = buf[i]
             i += 1
-            value |= (b & 0x7F) << shift
-            if (b & 0x80) == 0:
+            value |= (byte & 0x7F) << shift
+            if (byte & 0x80) == 0:
                 return value, i
             shift += 7
         raise ValueError("Unexpected EOF while reading varint")
@@ -193,9 +193,9 @@ class VCIClient:
                 i += 8
                 fields.append((field_no, wire_type, struct.unpack("<d", raw)[0]))
             elif wire_type == 2:  # length-delimited
-                ln, i = cls._read_varint(buf, i)
-                raw = buf[i:i + ln]
-                i += ln
+                length, i = cls._read_varint(buf, i)
+                raw = buf[i:i + length]
+                i += length
                 fields.append((field_no, wire_type, raw))
             elif wire_type == 5:  # fixed32
                 if i + 4 > len(buf):
@@ -257,12 +257,12 @@ class VCIClient:
             return None
 
         for idx in range(3):
-            bp, bv = bids[idx] if idx < len(bids) else (0.0, 0.0)
-            ap, av = asks[idx] if idx < len(asks) else (0.0, 0.0)
-            update[f"bp{idx + 1}"] = bp
-            update[f"bv{idx + 1}"] = bv
-            update[f"ap{idx + 1}"] = ap
-            update[f"av{idx + 1}"] = av
+            bid_price, bid_volume = bids[idx] if idx < len(bids) else (0.0, 0.0)
+            ask_price, ask_volume = asks[idx] if idx < len(asks) else (0.0, 0.0)
+            update[f"bp{idx + 1}"] = bid_price
+            update[f"bv{idx + 1}"] = bid_volume
+            update[f"ap{idx + 1}"] = ask_price
+            update[f"av{idx + 1}"] = ask_volume
 
         return cls._normalize_price_item(update)
 
@@ -502,11 +502,11 @@ class VCIClient:
             if not sym or val is None:
                 continue
             try:
-                fv = float(val)
+                number = float(val)
             except Exception:
                 continue
             history = cls._indices_history.setdefault(str(sym), [])
-            history.append(fv)
+            history.append(number)
             if len(history) > cls._HISTORY_SIZE:
                 cls._indices_history[str(sym)] = history[-cls._HISTORY_SIZE:]
 
@@ -531,8 +531,8 @@ class VCIClient:
         now = datetime.now(cls._VN_TZ)
         if now.weekday() >= 5:  # Saturday=5, Sunday=6
             return False
-        t = now.hour * 60 + now.minute  # minutes since midnight
-        return 9 * 60 <= t <= 15 * 60 + 5  # 09:00 – 15:05
+        minutes = now.hour * 60 + now.minute  # minutes since midnight
+        return 9 * 60 <= minutes <= 15 * 60 + 5  # 09:00 – 15:05
 
     @classmethod
     def _background_refresh_loop(cls):
@@ -1018,7 +1018,7 @@ class VCIClient:
             raise ValueError('Unexpected price-history status')
         data = payload.get('data')
         records = data.get('content') if isinstance(data, dict) else data
-        if not isinstance(records, list) or any(not isinstance(r, dict) for r in records):
+        if not isinstance(records, list) or any(not isinstance(row, dict) for row in records):
             raise ValueError('Invalid price-history page')
         return records
 

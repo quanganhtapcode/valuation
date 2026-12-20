@@ -24,7 +24,7 @@ class TechnicalPivotTests(unittest.TestCase):
         clock = patch.object(technical, 'datetime', wraps=datetime)
         clock.start().now.return_value = self.now
         self.addCleanup(clock.stop)
-        history = patch.object(technical, 'resolve_price_history_db_path', return_value=self.path)
+        history = patch.object(technical, 'db_file', return_value=self.path)
         history.start()
         self.addCleanup(history.stop)
 

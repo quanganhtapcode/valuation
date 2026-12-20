@@ -248,7 +248,7 @@ def _symbols_from_screening(db: str) -> list[str]:
             "SELECT UPPER(ticker) FROM screening_data WHERE ticker IS NOT NULL"
         ).fetchall()
         conn.close()
-        return [r[0] for r in rows if r[0]]
+        return [row[0] for row in rows if row[0]]
     except Exception as e:
         log.warning(f"Cannot read screening DB: {e}")
         return []
@@ -266,7 +266,7 @@ def _symbols_from_stocks_db(db: str) -> list[str]:
                 ).fetchall()
                 if rows:
                     conn.close()
-                    return [r[0] for r in rows if r[0]]
+                    return [row[0] for row in rows if row[0]]
             except Exception:
                 continue
         conn.close()
@@ -277,7 +277,7 @@ def _symbols_from_stocks_db(db: str) -> list[str]:
 
 def collect_symbols(args: argparse.Namespace) -> list[str]:
     if getattr(args, "symbols", None):
-        return [s.strip().upper() for s in args.symbols.split(",") if s.strip()]
+        return [symbol.strip().upper() for symbol in args.symbols.split(",") if symbol.strip()]
 
     root = Path(__file__).resolve().parents[2]
     sqlite_dir = root / "data" / "sqlite"
@@ -305,18 +305,18 @@ def collect_symbols(args: argparse.Namespace) -> list[str]:
 # ---------------------------------------------------------------------------
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Fetch VCI daily PE/PB TTM per symbol into SQLite")
-    p.add_argument("--db", default=None, help="Output SQLite path (default: data/sqlite/vci_ratio_daily.sqlite)")
-    p.add_argument("--screening-db", default=None, help="Path to vci_screening.sqlite for symbol list")
-    p.add_argument("--symbols", default=None, help="Comma-separated symbol list (overrides auto-discovery)")
-    p.add_argument("--workers", type=int, default=10, help="Concurrent HTTP workers (default: 10)")
-    p.add_argument("--timeout", type=int, default=15, help="Per-request timeout seconds (default: 15)")
-    p.add_argument("--retries", type=int, default=3, help="Retries per symbol (default: 3)")
-    p.add_argument("--length-report", type=int, default=10, help="Recent daily entries per symbol (default: 10)")
-    p.add_argument("--delay", type=float, default=0.05, help="Extra delay between requests (default: 0.05)")
-    p.add_argument("--batch-commit", type=int, default=200, help="Commit every N symbols (default: 200)")
-    p.add_argument("-v", "--verbose", action="store_true")
-    return p.parse_args()
+    parser = argparse.ArgumentParser(description="Fetch VCI daily PE/PB TTM per symbol into SQLite")
+    parser.add_argument("--db", default=None, help="Output SQLite path (default: data/sqlite/vci_ratio_daily.sqlite)")
+    parser.add_argument("--screening-db", default=None, help="Path to vci_screening.sqlite for symbol list")
+    parser.add_argument("--symbols", default=None, help="Comma-separated symbol list (overrides auto-discovery)")
+    parser.add_argument("--workers", type=int, default=10, help="Concurrent HTTP workers (default: 10)")
+    parser.add_argument("--timeout", type=int, default=15, help="Per-request timeout seconds (default: 15)")
+    parser.add_argument("--retries", type=int, default=3, help="Retries per symbol (default: 3)")
+    parser.add_argument("--length-report", type=int, default=10, help="Recent daily entries per symbol (default: 10)")
+    parser.add_argument("--delay", type=float, default=0.05, help="Extra delay between requests (default: 0.05)")
+    parser.add_argument("--batch-commit", type=int, default=200, help="Commit every N symbols (default: 200)")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    return parser.parse_args()
 
 
 def main() -> None:

@@ -19,14 +19,7 @@ from contextlib import contextmanager
 from backend.market_standard import exchange_code, report_filter
 from backend.sqlite_utils import open_readonly, row_dict
 
-from backend.db_path import (
-    resolve_vci_screening_db_path,
-    resolve_vci_stats_financial_db_path,
-    resolve_vci_company_db_path,
-    resolve_vci_financial_statement_db_path,
-    resolve_vci_shareholders_db_path,
-    resolve_price_history_db_path,
-)
+from backend.db_path import db_file
 
 logger = logging.getLogger(__name__)
 
@@ -53,42 +46,42 @@ class VCIDataAccess:
     def get_company_info(self, symbol: str) -> dict | None:
         """Get company name, sector, exchange from vci_company + screening."""
         # Primary: vci_company.sqlite
-        db_path = resolve_vci_company_db_path()
+        db_path = db_file("company")
         with _connect(db_path) as conn:
             if conn is not None:
                 row = conn.execute(
                     "SELECT * FROM companies WHERE ticker = ?", (symbol,)
                 ).fetchone()
                 if row:
-                    d = row_dict(row)
+                    record = row_dict(row)
                     return {
-                        "symbol": d["ticker"],
-                        "name": d.get("organ_name") or d.get("short_name") or symbol,
-                        "en_name": d.get("en_organ_name") or d.get("en_short_name"),
-                        "short_name": d.get("short_name"),
-                        "exchange": exchange_code(d.get("floor")),
-                        "sector": d.get("en_icb_name3") or d.get("icb_name3") or "Unknown",
-                        "sector_lv2": d.get("en_icb_name2") or d.get("icb_name2"),
-                        "sector_lv4": d.get("en_icb_name4") or d.get("icb_name4"),
-                        "icb_code": d.get("icb_code4") or d.get("icb_code3"),
-                        "logo_url": d.get("logo_url"),
-                        "isbank": bool(d.get("isbank")),
+                        "symbol": record["ticker"],
+                        "name": record.get("organ_name") or record.get("short_name") or symbol,
+                        "en_name": record.get("en_organ_name") or record.get("en_short_name"),
+                        "short_name": record.get("short_name"),
+                        "exchange": exchange_code(record.get("floor")),
+                        "sector": record.get("en_icb_name3") or record.get("icb_name3") or "Unknown",
+                        "sector_lv2": record.get("en_icb_name2") or record.get("icb_name2"),
+                        "sector_lv4": record.get("en_icb_name4") or record.get("icb_name4"),
+                        "icb_code": record.get("icb_code4") or record.get("icb_code3"),
+                        "logo_url": record.get("logo_url"),
+                        "isbank": bool(record.get("isbank")),
                     }
 
         # Fallback: vci_screening.sqlite
-        screen_db = resolve_vci_screening_db_path()
+        screen_db = db_file("screening")
         with _connect(screen_db) as conn:
             if conn is not None:
                 row = conn.execute(
                     "SELECT * FROM screening_data WHERE ticker = ?", (symbol,)
                 ).fetchone()
                 if row:
-                    d = row_dict(row)
+                    record = row_dict(row)
                     return {
-                        "symbol": d["ticker"],
-                        "name": d.get("enOrganName") or d.get("viOrganName") or symbol,
-                        "exchange": exchange_code(d.get("exchange")),
-                        "sector": d.get("enSector") or d.get("viSector") or "Unknown",
+                        "symbol": record["ticker"],
+                        "name": record.get("enOrganName") or record.get("viOrganName") or symbol,
+                        "exchange": exchange_code(record.get("exchange")),
+                        "sector": record.get("enSector") or record.get("viSector") or "Unknown",
                     }
 
         return None
@@ -96,7 +89,7 @@ class VCIDataAccess:
     # ── Current ratios (TTM) ────────────────────────────────────────────
     def get_current_ratios(self, symbol: str) -> dict | None:
         """Get latest PE, PB, ROE, ROA, market_cap from vci_stats_financial."""
-        db_path = resolve_vci_stats_financial_db_path()
+        db_path = db_file("stats_financial")
         with _connect(db_path) as conn:
             if conn is None:
                 return None
@@ -104,39 +97,39 @@ class VCIDataAccess:
                 "SELECT * FROM stats_financial WHERE ticker = ?", (symbol,)
             ).fetchone()
             if row:
-                d = row_dict(row)
+                record = row_dict(row)
                 return {
-                    "pe": d.get("pe"),
-                    "pb": d.get("pb"),
-                    "ps": d.get("ps"),
-                    "roe": d.get("roe"),
-                    "roa": d.get("roa"),
-                    "gross_margin": d.get("gross_margin"),
-                    "net_margin": d.get("after_tax_margin"),
-                    "ebit_margin": d.get("ebit_margin"),
-                    "current_ratio": d.get("current_ratio"),
-                    "quick_ratio": d.get("quick_ratio"),
-                    "cash_ratio": d.get("cash_ratio"),
-                    "debt_to_equity": d.get("debt_to_equity"),
-                    "financial_leverage": d.get("financial_leverage"),
-                    "asset_turnover": d.get("asset_turnover"),
-                    "inventory_turnover": d.get("inventory_turnover"),
-                    "market_cap": d.get("market_cap"),
-                    "shares": d.get("shares"),
+                    "pe": record.get("pe"),
+                    "pb": record.get("pb"),
+                    "ps": record.get("ps"),
+                    "roe": record.get("roe"),
+                    "roa": record.get("roa"),
+                    "gross_margin": record.get("gross_margin"),
+                    "net_margin": record.get("after_tax_margin"),
+                    "ebit_margin": record.get("ebit_margin"),
+                    "current_ratio": record.get("current_ratio"),
+                    "quick_ratio": record.get("quick_ratio"),
+                    "cash_ratio": record.get("cash_ratio"),
+                    "debt_to_equity": record.get("debt_to_equity"),
+                    "financial_leverage": record.get("financial_leverage"),
+                    "asset_turnover": record.get("asset_turnover"),
+                    "inventory_turnover": record.get("inventory_turnover"),
+                    "market_cap": record.get("market_cap"),
+                    "shares": record.get("shares"),
                     # Banking KPIs
-                    "nim": d.get("net_interest_margin"),
-                    "car": d.get("car"),
-                    "casa": d.get("casa_ratio"),
-                    "npl": d.get("npl"),
-                    "ldr": d.get("ldr"),
-                    "cir": d.get("cir"),
+                    "nim": record.get("net_interest_margin"),
+                    "car": record.get("car"),
+                    "casa": record.get("casa_ratio"),
+                    "npl": record.get("npl"),
+                    "ldr": record.get("ldr"),
+                    "cir": record.get("cir"),
                 }
         return None
 
     # ── Ratio history (quarterly) ───────────────────────────────────────
     def get_ratio_history(self, symbol: str, period: str = "quarter") -> list[dict]:
         """Get reported quarterly or annual ratios, never mixing period types."""
-        db_path = resolve_vci_stats_financial_db_path()
+        db_path = db_file("stats_financial")
         with _connect(db_path) as conn:
             if conn is None:
                 return []
@@ -154,24 +147,24 @@ class VCIDataAccess:
                 (symbol,),
             ).fetchall()
             result = []
-            for r in rows:
-                d = row_dict(r)
+            for row in rows:
+                record = row_dict(row)
                 result.append({
-                    "year": d.get("year_report"),
-                    "quarter": None if period == "year" else d.get("quarter_report"),
-                    "ps": d.get("ps"),
-                    "debt_to_equity": d.get("debt_to_equity"),
-                    "pe": d.get("pe"),
-                    "pb": d.get("pb"),
-                    "roe": d.get("roe"),
-                    "roa": d.get("roa"),
-                    "gross_margin": d.get("gross_margin"),
-                    "net_margin": d.get("after_tax_margin"),
-                    "nim": d.get("net_interest_margin"),
-                    "car": d.get("car"),
-                    "casa_ratio": d.get("casa_ratio"),
-                    "npl": d.get("npl"),
-                    "ldr": d.get("ldr"),
+                    "year": record.get("year_report"),
+                    "quarter": None if period == "year" else record.get("quarter_report"),
+                    "ps": record.get("ps"),
+                    "debt_to_equity": record.get("debt_to_equity"),
+                    "pe": record.get("pe"),
+                    "pb": record.get("pb"),
+                    "roe": record.get("roe"),
+                    "roa": record.get("roa"),
+                    "gross_margin": record.get("gross_margin"),
+                    "net_margin": record.get("after_tax_margin"),
+                    "nim": record.get("net_interest_margin"),
+                    "car": record.get("car"),
+                    "casa_ratio": record.get("casa_ratio"),
+                    "npl": record.get("npl"),
+                    "ldr": record.get("ldr"),
                 })
             return result
 
@@ -193,7 +186,7 @@ class VCIDataAccess:
         if not table:
             return []
 
-        db_path = resolve_vci_financial_statement_db_path()
+        db_path = db_file("financials")
         with _connect(db_path) as conn:
             if conn is None:
                 return []
@@ -206,12 +199,12 @@ class VCIDataAccess:
                 """,
                 (symbol, limit),
             ).fetchall()
-            return [row_dict(r) for r in rows] if rows else []
+            return [row_dict(row) for row in rows] if rows else []
 
     # ── Shareholders ────────────────────────────────────────────────────
     def get_shareholders(self, symbol: str) -> list[dict]:
         """Get shareholders from vci_shareholders.sqlite."""
-        db_path = resolve_vci_shareholders_db_path()
+        db_path = db_file("shareholders")
         with _connect(db_path) as conn:
             if conn is None:
                 return []
@@ -227,12 +220,12 @@ class VCIDataAccess:
                 """,
                 (symbol,),
             ).fetchall()
-            return [row_dict(r) for r in rows] if rows else []
+            return [row_dict(row) for row in rows] if rows else []
 
     # ── Price history ───────────────────────────────────────────────────
     def get_price_history(self, symbol: str, limit: int = 250) -> list[dict]:
         """Get daily OHLCV from vci_price_history.sqlite."""
-        db_path = resolve_price_history_db_path()
+        db_path = db_file("prices")
         with _connect(db_path) as conn:
             if conn is None:
                 return []
@@ -246,7 +239,7 @@ class VCIDataAccess:
                 """,
                 (symbol, limit),
             ).fetchall()
-            return [row_dict(r) for r in rows] if rows else []
+            return [row_dict(row) for row in rows] if rows else []
 
     # ── Combined overview (replaces old 'overview' table) ───────────────
     def get_overview_data(self, symbol: str) -> dict:
@@ -261,36 +254,36 @@ class VCIDataAccess:
         result: dict = {"symbol": symbol}
 
         # 1. Stats financial (PE, PB, ROE, etc.) as primary metrics source
-        stats_db = resolve_vci_stats_financial_db_path()
+        stats_db = db_file("stats_financial")
         with _connect(stats_db) as conn:
             if conn is not None:
                 row = conn.execute(
                     "SELECT * FROM stats_financial WHERE ticker = ?", (symbol,)
                 ).fetchone()
                 if row:
-                    d = row_dict(row)
+                    record = row_dict(row)
                     result.update({
-                        "pe": d.get("pe"),
-                        "pb": d.get("pb"),
-                        "ps": d.get("ps"),
-                        "roe": d.get("roe"),
-                        "roa": d.get("roa"),
-                        "eps": d.get("eps"),
-                        "bvps": d.get("bvps"),
-                        "shares_outstanding": d.get("shares"),
-                        "net_margin": d.get("after_tax_margin"),
-                        "gross_margin": d.get("gross_margin"),
-                        "current_ratio": d.get("current_ratio"),
-                        "quick_ratio": d.get("quick_ratio"),
-                        "debt_to_equity": d.get("debt_to_equity"),
-                        "nim": d.get("net_interest_margin"),
-                        "car": d.get("car"),
-                        "casa": d.get("casa_ratio"),
-                        "npl": d.get("npl"),
-                        "ldr": d.get("ldr"),
+                        "pe": record.get("pe"),
+                        "pb": record.get("pb"),
+                        "ps": record.get("ps"),
+                        "roe": record.get("roe"),
+                        "roa": record.get("roa"),
+                        "eps": record.get("eps"),
+                        "bvps": record.get("bvps"),
+                        "shares_outstanding": record.get("shares"),
+                        "net_margin": record.get("after_tax_margin"),
+                        "gross_margin": record.get("gross_margin"),
+                        "current_ratio": record.get("current_ratio"),
+                        "quick_ratio": record.get("quick_ratio"),
+                        "debt_to_equity": record.get("debt_to_equity"),
+                        "nim": record.get("net_interest_margin"),
+                        "car": record.get("car"),
+                        "casa": record.get("casa_ratio"),
+                        "npl": record.get("npl"),
+                        "ldr": record.get("ldr"),
                         # VCI stores costToIncome as negative (net-income/total-income sign),
                         # take abs() so frontend can display it as a positive CIR %.
-                        "cir": abs(d.get("cir")) if d.get("cir") is not None else None,
+                        "cir": abs(record.get("cir")) if record.get("cir") is not None else None,
                     })
 
         # 2. Company info (name, sector detail) as primary identity source
@@ -309,28 +302,28 @@ class VCIDataAccess:
             })
 
         # 3. Screening snapshot fallback (only fill missing fields)
-        screen_db = resolve_vci_screening_db_path()
+        screen_db = db_file("screening")
         with _connect(screen_db) as conn:
             if conn is not None:
                 row = conn.execute(
                     "SELECT * FROM screening_data WHERE ticker = ?", (symbol,)
                 ).fetchone()
                 if row:
-                    d = row_dict(row)
+                    record = row_dict(row)
                     # The live listing supersedes outdated OTC/OTHER company codes.
-                    if exchange := exchange_code(d.get("exchange")):
+                    if exchange := exchange_code(record.get("exchange")):
                         result["exchange"] = exchange
                     snapshot = {
-                        "current_price": d.get("marketPrice"),
-                        "ref_price": d.get("refPrice"),
-                        "ceiling": d.get("ceiling"),
-                        "floor_price": d.get("floor"),
-                        "market_cap": d.get("marketCap"),
-                        "price_change_pct": d.get("dailyPriceChangePercent"),
-                        "accumulated_volume": d.get("accumulatedVolume"),
-                        "accumulated_value": d.get("accumulatedValue"),
-                        "sector": d.get("enSector") or d.get("viSector"),
-                        "icb_code": d.get("icbCodeLv4") or d.get("icbCodeLv2"),
+                        "current_price": record.get("marketPrice"),
+                        "ref_price": record.get("refPrice"),
+                        "ceiling": record.get("ceiling"),
+                        "floor_price": record.get("floor"),
+                        "market_cap": record.get("marketCap"),
+                        "price_change_pct": record.get("dailyPriceChangePercent"),
+                        "accumulated_volume": record.get("accumulatedVolume"),
+                        "accumulated_value": record.get("accumulatedValue"),
+                        "sector": record.get("enSector") or record.get("viSector"),
+                        "icb_code": record.get("icbCodeLv4") or record.get("icbCodeLv2"),
                     }
                     for key, value in snapshot.items():
                         if result.get(key) is None and value is not None:

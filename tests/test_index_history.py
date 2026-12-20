@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from backend.routes.handlers.index_history import read_index_history
+from backend.services.index_history import read_index_history
 
 
 class IndexHistoryTests(unittest.TestCase):

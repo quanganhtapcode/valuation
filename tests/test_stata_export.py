@@ -31,7 +31,7 @@ class StataExportTests(unittest.TestCase):
             db = Path(tmp) / "statement.sqlite"
             sqlite3.connect(db).close()
             with (patch.object(downloads, "_selected_market_tickers", return_value=["FPT", "VCB"]),
-                  patch.object(downloads, "resolve_vci_financial_statement_db_path", return_value=db),
+                  patch.object(downloads, "db_file", return_value=db),
                   patch.object(downloads, "_database_financial_labels", return_value={}),
                   patch.object(downloads, "_financial_labels", return_value={"isb1": "Doanh thu"}),
                   patch.object(downloads, "_export_fields", return_value=["isb1"]),
