@@ -356,6 +356,9 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
 
             {errorMessage && <Callout color="rose" title={copy.calculationFailed}>{errorMessage}</Callout>}
             {inputsChanged && <Callout color="amber" title={copy.inputsChanged}>{copy.recalculateHint}</Callout>}
+            {result?.model_coverage?.low && (
+                <Callout color="amber" title={copy.lowCoverageTitle}>{copy.lowCoverageHint}</Callout>
+            )}
             {result?.model_diagnostics && Object.values(result.model_diagnostics).some(model => model && (!model.applicable || model.notes.length > 0)) && (
                 <Callout color="amber" title={copy.modelLimitations}>{result.model_diagnostics.fcfe?.applicable === false ? copy.bankModelHint : copy.cashflowModelHint}</Callout>
             )}

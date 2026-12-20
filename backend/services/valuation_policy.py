@@ -21,7 +21,9 @@ MODEL_WEIGHTS: dict[str, dict[str, int]] = {
     "securities": {"fcfe": 0, "fcff": 0, "justified_pe": 35, "justified_pb": 65, "graham": 0},
     "insurance": {"fcfe": 0, "fcff": 0, "justified_pe": 30, "justified_pb": 70, "graham": 0},
     "financial": {"fcfe": 0, "fcff": 0, "justified_pe": 30, "justified_pb": 70, "graham": 0},
-    "real_estate": {"fcfe": 15, "fcff": 20, "justified_pe": 15, "justified_pb": 50, "graham": 0},
+    # Developer cash flow follows project handovers and land payments, so a
+    # DCF on reported cash flow is not meaningful without an RNAV build-up.
+    "real_estate": {"fcfe": 0, "fcff": 0, "justified_pe": 30, "justified_pb": 70, "graham": 0},
     "utility": {"fcfe": 25, "fcff": 50, "justified_pe": 25, "justified_pb": 0, "graham": 0},
     "cyclical": {"fcfe": 20, "fcff": 35, "justified_pe": 30, "justified_pb": 15, "graham": 0},
     "general": {"fcfe": 25, "fcff": 35, "justified_pe": 30, "justified_pb": 10, "graham": 0},

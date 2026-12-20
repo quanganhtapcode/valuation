@@ -31,7 +31,7 @@ export function buildDCFSheet(sheet: ExcelJS.Worksheet, type: 'FCFE' | 'FCFF', v
     sheet.getRow(1).height = 30;
 
     sheet.mergeCells('A2:F2');
-    sheet.getCell('A2').value = applicable ? 'Formulas reference the Assumptions sheet. To change assumptions, edit yellow cells in Assumptions.' : 'Not applicable: corporate CFO-based DCF is excluded for banks. Use the equity valuation models.';
+    sheet.getCell('A2').value = applicable ? 'Formulas reference the Assumptions sheet. To change assumptions, edit yellow cells in Assumptions.' : 'Not applicable: CFO-based DCF is excluded for banks, brokers, insurers and funds. Use the equity valuation models.';
     sheet.getCell('A2').font  = { italic: true, color: { argb: '64748B' }, size: 9 };
     sheet.getCell('A2').alignment = { horizontal: 'center' };
 
@@ -124,7 +124,7 @@ export function buildDCFSheet(sheet: ExcelJS.Worksheet, type: 'FCFE' | 'FCFF', v
     r++;
 
     const growthHighRow = r;
-    sheet.getCell(r, 1).value = `High-Growth Rate (g₁) — Years 1–${years}`;
+    sheet.getCell(r, 1).value = `Year-1 Growth (g₁), fading toward gₙ`;
     const ghCell = sheet.getCell(r, 2);
     ghCell.value  = { formula: `=Assumptions!B${I.growthHigh}` };
     ghCell.numFmt = '0.00%';
@@ -162,11 +162,13 @@ export function buildDCFSheet(sheet: ExcelJS.Worksheet, type: 'FCFE' | 'FCFF', v
         applyBorders(sheet.getCell(r, 1));
 
         const fcfCell = sheet.getCell(r, 2);
-        fcfCell.value  = { formula: `=B${baseRow}*(1+B${growthHighRow})^A${r}` };
+        // Growth fades linearly from g₁ (year 1) toward gₙ, as in the backend.
+        const prev = yr === 1 ? `B${baseRow}` : `B${r - 1}`;
+        fcfCell.value  = { formula: `=${prev}*(1+B${growthHighRow}+(B${growthTermRow}-B${growthHighRow})*(A${r}-1)/${years})` };
         fcfCell.numFmt = '#,##0';
         applyBorders(fcfCell);
 
-        sheet.getCell(r, 3).value = `BaseFCF × (1+g₁)^${yr}`;
+        sheet.getCell(r, 3).value = `Prior × (1 + g₁ + (gₙ − g₁) × ${yr - 1}/${years})`;
         sheet.getCell(r, 3).font  = { color: { argb: '64748B' }, size: 9, italic: true };
 
         const dfCell = sheet.getCell(r, 4);

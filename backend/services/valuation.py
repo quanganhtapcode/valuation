@@ -26,6 +26,9 @@ from backend.services.valuation_inputs import load_inputs, load_peer_details, me
 
 logger = logging.getLogger(__name__)
 
+# Pseudo-count of full-cohort peers mixed into a size-band peer median.
+PEER_SHRINK_WEIGHT = 5
+
 
 
 class ValuationService:
@@ -172,8 +175,21 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     pe_values_all = [pe for _sym, pe, _pb, _mcap in comparable_rows if 0 < pe <= 80]
     pb_values_all = [pb for _sym, _pe, pb, _mcap in comparable_rows if 0 < pb <= 20]
 
-    industry_median_pe = _median(pe_values_all)
-    industry_median_pb = _median(pb_values_all)
+    # A size band can leave only a handful of peers, whose median is easily
+    # skewed by one or two outliers (seven property peers gave P/B 2.85
+    # against 0.73 for the full cohort). Shrink the band median toward the
+    # full ICB cohort median, weighting the band by its sample size.
+    def shrunk_median(values: list[float], full_values: list[float]) -> float | None:
+        band, full = _median(values), _median(full_values)
+        if band is None or full is None or comparable_rows is eligible_rows:
+            return band if band is not None else full
+        n = len(values)
+        return (n * band + PEER_SHRINK_WEIGHT * full) / (n + PEER_SHRINK_WEIGHT)
+
+    pe_values_cohort = [pe for _sym, pe, _pb, _mcap in eligible_rows if 0 < pe <= 80]
+    pb_values_cohort = [pb for _sym, _pe, pb, _mcap in eligible_rows if 0 < pb <= 20]
+    industry_median_pe = shrunk_median(pe_values_all, pe_values_cohort)
+    industry_median_pb = shrunk_median(pb_values_all, pb_values_cohort)
 
     pe_sample_size = len(pe_values_all)
     pb_sample_size = len(pb_values_all)
@@ -288,8 +304,34 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
 
     # FCFE = Operating CF (cfa18) - Capex + Net New Borrowing
     # FCFF = Operating CF (cfa18) + After-tax Interest - Capex
-    fcfe_base_total = operating_cf_base - capex_net_base + net_borrowing_base
-    fcff_base_total = operating_cf_base - capex_net_base + interest_after_tax_base
+    # One trailing year swings with working capital, capex timing and
+    # one-off borrowing, so the DCF base is the average of the trailing year
+    # and up to two prior fiscal years.
+    def fcfe_of(c):
+        return _to_float(c.get('operating_cf')) - _to_float(c.get('capex_net')) + _to_float(c.get('net_borrowing'))
+
+    def fcff_of(c):
+        interest = abs(_to_float(c.get('financial_expense'))) * (1.0 - tax_rate)
+        return _to_float(c.get('operating_cf')) - _to_float(c.get('capex_net')) + interest
+
+    base_periods = [cashflow_components] if cashflow_components.get('source', 'missing') != 'missing' else []
+    base_periods += list(inputs.get('cashflow_history') or [])
+    if base_periods:
+        fcfe_base_total = sum(fcfe_of(c) for c in base_periods) / len(base_periods)
+        fcff_base_total = sum(fcff_of(c) for c in base_periods) / len(base_periods)
+    else:
+        fcfe_base_total = operating_cf_base - capex_net_base + net_borrowing_base
+        fcff_base_total = operating_cf_base - capex_net_base + interest_after_tax_base
+    base_period_labels = [str(c.get('source')) for c in base_periods]
+    if base_periods:
+        # Report the averaged components, so the Excel model rebuilds the
+        # same base from them.
+        n = len(base_periods)
+        operating_cf_base = sum(_to_float(c.get('operating_cf')) for c in base_periods) / n
+        capex_net_base = sum(_to_float(c.get('capex_net')) for c in base_periods) / n
+        net_borrowing_base = sum(_to_float(c.get('net_borrowing')) for c in base_periods) / n
+        interest_expense_base = sum(abs(_to_float(c.get('financial_expense'))) for c in base_periods) / n
+        interest_after_tax_base = interest_expense_base * (1.0 - tax_rate)
 
     fcfe_base_per_share = (fcfe_base_total / shares_outstanding) if shares_outstanding > 0 else 0.0
     fcff_base_per_share = (fcff_base_total / shares_outstanding) if shares_outstanding > 0 else 0.0
@@ -360,6 +402,17 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                for key, value in weights.items()}
 
     weighted_avg = _compute_weighted_average(valuations, weights)
+    # How much of the intended model mix actually produced a value. A blend
+    # resting on one model, or on a small share of the policy weight, is
+    # flagged so the interface can say so.
+    intended_weight = sum(_to_float(w) for w in (valuation_policy['model_weights'] if not request_data.get('useCustomWeights') else (request_data.get('modelWeights') or {})).values())
+    models_used = [key for key, w in weights.items() if _to_float(w) > 0 and _to_float(valuations.get(key)) > 0]
+    used_weight = sum(_to_float(weights[key]) for key in models_used)
+    model_coverage = {
+        'models_used': models_used,
+        'weight_share': round(used_weight / intended_weight, 4) if intended_weight > 0 else 0.0,
+    }
+    model_coverage['low'] = len(models_used) <= 1 or model_coverage['weight_share'] < 0.5
     valuations['weighted_average'] = float(weighted_avg)
     news_overlay = summarize_symbol_news_signal(default_news_db_path(), inputs['symbol'])
     news_context_target = float(weighted_avg * (1.0 + _to_float(news_overlay.get('adjustment_pct')))) if weighted_avg > 0 else 0.0
@@ -402,6 +455,11 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
 
     pe_summary = _summarize(pe_values_all, industry_median_pe)
     pb_summary = _summarize(pb_values_all, industry_median_pb)
+    for summary, band, cohort in ((pe_summary, pe_values_all, pe_values_cohort), (pb_summary, pb_values_all, pb_values_cohort)):
+        summary['median_size_band'] = _median(band)
+        summary['median_full_cohort'] = _median(cohort)
+        summary['full_cohort_count'] = len(cohort)
+        summary['shrink_weight'] = PEER_SHRINK_WEIGHT if comparable_rows is not eligible_rows else 0
 
     if pe_sample_size > pe_summary.get('count', 0):
         pe_summary['count'] = int(pe_sample_size)
@@ -468,6 +526,8 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         'calculation': {
             'dcf_fcfe': {
                 'cashflow_proxy': 'FCFE = operating_cf (cfa18) - capex_net + net_borrowing',
+                'base_method': 'average of trailing year and up to two prior fiscal years',
+                'base_periods': base_period_labels,
                 'operating_cf': float(operating_cf_base),
                 'net_income': float(net_income_base),
                 'shares_outstanding': float(shares_outstanding),
@@ -487,6 +547,8 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
             },
             'dcf_fcff': {
                 'cashflow_proxy': 'FCFF = operating_cf (cfa18) - capex_net + interest_after_tax',
+                'base_method': 'average of trailing year and up to two prior fiscal years',
+                'base_periods': base_period_labels,
                 'operating_cf': float(operating_cf_base),
                 'net_income': float(net_income_base),
                 'depreciation': float(depreciation_base),
@@ -517,6 +579,9 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'roe_used_pct': float(roe_pct_used),
                 'roe_source': roe_source,
                 'pe_used': float(pe_used),
+                'peer_median_pe': float(industry_median_pe or 0.0),
+                'fundamental_applies': archetype in {'technology', 'general', 'utility'},
+                'stable_growth': float(stable_growth),
                 'fundamental_pe': float(justified_pe_fundamental),
                 'method': pe_method,
                 'formula': f'{pe_metric_label} * pe_used',
@@ -526,6 +591,8 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'bvps': float(bvps),
                 'bvps_source': inputs['bvps_source'],
                 'pb_used': float(pb_used),
+                'peer_median_pb': float(industry_median_pb or 0.0),
+                'fundamental_applies': archetype in NO_CASHFLOW_MODELS,
                 'fundamental_pb': float(justified_pb_fundamental),
                 'method': pb_method,
                 'formula': 'bvps * pb_used',
@@ -627,6 +694,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
             'wacc_used': float(round(wacc * 100, 2)),
             'model_weights': weights,
         },
+        'model_coverage': model_coverage,
         'export': export,
     }
 
@@ -653,8 +721,19 @@ def calculate_sensitivity(symbol: str, request_data: dict) -> dict:
     shares = float(inputs.get('shares_outstanding') or 0.0)
     operating_cf = _to_float(cashflow_components.get('operating_cf'))
     capex = _to_float(cashflow_components.get('capex_net'))
-    interest_after_tax = abs(_to_float(cashflow_components.get('financial_expense'))) * (1.0 - _to_float(request_data.get('taxRate'), 20.0) / 100.0)
-    fcff_per_share = ((operating_cf - capex + interest_after_tax) / shares) if shares > 0 else 0.0
+    tax = _to_float(request_data.get('taxRate'), 20.0) / 100.0
+    periods = [cashflow_components] if cashflow_components.get('source', 'missing') != 'missing' else []
+    periods += list(inputs.get('cashflow_history') or [])
+    if periods:
+        # Same normalized base as calculate_valuation.
+        fcff_total = sum(
+            _to_float(c.get('operating_cf')) - _to_float(c.get('capex_net'))
+            + abs(_to_float(c.get('financial_expense'))) * (1.0 - tax)
+            for c in periods
+        ) / len(periods)
+    else:
+        fcff_total = operating_cf - capex + abs(_to_float(cashflow_components.get('financial_expense'))) * (1.0 - tax)
+    fcff_per_share = (fcff_total / shares) if shares > 0 else 0.0
     if fcff_per_share <= 0:
         return {
             'success': False,

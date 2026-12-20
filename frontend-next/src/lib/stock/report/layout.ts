@@ -92,6 +92,7 @@ export const I = {
     fcff_workingCapital: 46, fcff_capex: 47,
     grahamValue: 52, peEPS: 25,
     wFCFE: 57, wFCFF: 58, wPE: 59, wPB: 60, wGraham: 61, wPS: 62,
+    peerPE: 66, peerPB: 67, roeUsed: 68, stableGrowth: 69, fundPE: 70, fundPB: 71, fundPEOn: 72, fundPBOn: 73,
 };
 
 // Keep the downloadable model aligned with the platform DCF horizon.

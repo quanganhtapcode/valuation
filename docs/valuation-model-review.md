@@ -21,6 +21,39 @@
   Zero WACC/Ke retains the existing automatic-rate convention. An explicitly empty
   custom allocation stays empty instead of silently restoring sector defaults.
 
+### December 2026 revision
+
+- **Cost of equity.** Raw one-year betas are Blume adjusted (0.67 × β + 0.33) and
+  clamped to 0.6–2.0, so Ke = 4.5% + β × ERP is at least 9.9%. A raw beta of
+  0.22 had produced Ke 6.5%, below the 8% WACC floor.
+- **Justified P/E.** Two-stage multiple on next-year EPS: the forecast growth
+  for the projection years, then the stable rate (min(gₙ, Ke − 1%)), with payout
+  1 − g/ROE in each stage. The old single-stage form used high growth as a
+  perpetuity and jumped to the 40× cap as Ke approached it.
+- **Sector archetypes.** Looked up from ICB level-4, then level-2 names, instead
+  of substring matching. Insurers and funds/asset managers/consumer finance get
+  their own groups; banks, brokers, insurers and funds are valued on ROE-based
+  P/E and P/B only. Property uses P/E and P/B only until an RNAV model exists.
+- **EPS.** Trailing parent-company profit (isa22, four quarters) over current
+  shares. VCI quarterly basic EPS is often stored as 0 and is on each quarter's
+  own share count; the four-quarter sum was off by more than 10% for 28 of 61
+  large caps (ACB summed to 542 VND).
+- **DCF base and growth.** The base is the average of the trailing year and up
+  to two prior fiscal years. Growth fades linearly from g₁ toward gₙ.
+- **Peer medians.** A size-band median is shrunk toward the full ICB cohort
+  median with a pseudo-count of 5 peers.
+- **Coverage.** `model_coverage` reports which models produced the blend and
+  the share of intended weight they carry; the website warns when it is low.
+- **Excel.** P/E and P/B multiples are formulas of Ke, g and ROE; the DCF sheets
+  apply the same growth fade; a Sensitivity sheet lists model coverage and a
+  5 × 5 DCF table. Editing Ke or g in the workbook reproduces the platform result
+  for the same overrides.
+
+On 61 large caps the median absolute gap between fair value and price fell from
+45% to 31%, and cases beyond ±100% from 15 to 3. Remaining large gaps mostly
+reflect one-off profits, holding structures (VEA) or property, where book value
+and P/E are weak anchors without RNAV.
+
 Financial rationale: [Damodaran on financial service firms](https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/finfirm09.pdf)
 explains why corporate debt, reinvestment and cash-flow proxies do not carry over
 to banks; [terminal-value guidance](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/termvalapproaches.htm)
@@ -63,7 +96,7 @@ entry points and unrelated operational files were retained.
 In `frontend-next`, run `npm run lint` and `npm run build -- --webpack`. Run
 `npx tsc --noEmit` after the build because Next.js replaces generated types.
 
-This is still a simplified valuation toolkit. Flat cash-flow growth does not
+This is still a simplified valuation toolkit. Faded cash-flow growth does not
 replace a forecast tied to reinvestment, segment economics and cyclicality.
 Property RNAV/SOTP, regulatory-capital forecasts for banks, and normalized
 mid-cycle earnings need additional data and separate models. The changes do not

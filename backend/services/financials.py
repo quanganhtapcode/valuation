@@ -200,6 +200,37 @@ def load_ttm_financial_components(symbol: str) -> dict:
     return _financial_components(income, cashflow, 'vci_fs.ttm (4 matched quarters)')
 
 
+def load_prior_year_components(symbol: str, before_year: int, limit: int = 2) -> list[dict]:
+    """Annual components for up to ``limit`` fiscal years before ``before_year``.
+
+    Used to normalize a single trailing year of cash flow, which swings with
+    working capital, capex timing and one-off borrowing.
+    """
+    path = _get_db_path()
+    if not path or not before_year:
+        return []
+    conn = None
+    try:
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        query = ("SELECT year_report, quarter_report, {cols} FROM {table} "
+                 "WHERE ticker = ? AND period_kind = 'YEAR' AND year_report < ? "
+                 "ORDER BY year_report DESC LIMIT ?")
+        args = (symbol.upper(), int(before_year), int(limit))
+        income = {r['year_report']: dict(r) for r in conn.execute(
+            query.format(cols=_INCOME_COMPONENTS, table='income_statement'), args)}
+        cashflow = {r['year_report']: dict(r) for r in conn.execute(
+            query.format(cols=_CASHFLOW_COMPONENTS, table='cash_flow'), args)}
+    except sqlite3.Error as exc:
+        logger.debug("Prior-year read failed for %s: %s", symbol, exc)
+        return []
+    finally:
+        if conn is not None:
+            conn.close()
+    years = sorted((y for y in income if y in cashflow and cashflow[y]['cfa18'] is not None), reverse=True)
+    return [_financial_components([income[y]], [cashflow[y]], f'vci_fs.annual {y}') for y in years]
+
+
 def load_latest_balance_sheet_components(symbol: str) -> dict:
     """Load the latest reported cash and interest-bearing debt for an EV bridge.
 

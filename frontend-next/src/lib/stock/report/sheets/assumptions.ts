@@ -140,14 +140,14 @@ export function createAssumptionsSheet(
     const peCalculation = (((valuationResults.export as Record<string, unknown>)?.calculation as Record<string, unknown>)?.justified_pe ?? {}) as Record<string, unknown>;
     set(I.peEPS, 'EPS Used for P/E (VND)', toNumber(peCalculation.eps_metric_used, eps), '#,##0', String(peCalculation.eps_metric_label ?? 'EPS TTM'));
     set(I.revPerShare, 'Revenue / Share (VND)', revPerShare, '#,##0', 'Used by P/S valuation');
-    setAssumption(I.peMultiple, 'P/E Multiple Used', peMultiple, '0.00', 'Justified or sector median');
-    setAssumption(I.pbMultiple, 'P/B Multiple Used', pbMultiple, '0.00', 'Justified or sector median');
+    setAssumption(I.peMultiple, 'P/E Multiple Used', peMultiple, '0.00', 'Formula: see multiple drivers below');
+    setAssumption(I.pbMultiple, 'P/B Multiple Used', pbMultiple, '0.00', 'Formula: see multiple drivers below');
     setAssumption(I.psMultiple, 'P/S Multiple Used', psMultiple, '0.00', 'Justified or sector median');
 
     // ── FCFE Inputs (seeded from latest historical CF) ────────────────
     sectionHeader(sheet, 30, '  FCFE RAW INPUTS (from latest financial statements)', 5);
     sheet.mergeCells('A31:E31');
-    sheet.getCell('A31').value = 'Base FCFE = Operating Cash Flow − CapEx + Net Borrowing (TTM when available)';
+    sheet.getCell('A31').value = 'Base FCFE = Operating Cash Flow − CapEx + Net Borrowing (average of TTM and up to two prior fiscal years)';
     sheet.getCell('A31').font  = { italic: true, color: { argb: '475569' }, size: 9 };
 
     // The backend valuation uses TTM cash-flow components.  Use the exact
@@ -167,7 +167,8 @@ export function createAssumptionsSheet(
     const fcfeDepr      = 0;
     const fcfeCapex     = toNumber(fcffCalc['capex_net'], Math.abs(toNumber(latestCF['cfa19'], 0)));
     const fcfeNB        = toNumber(fcfeCalc['net_borrowing'], toNumber(latestCF['cfa29'], 0) + toNumber(latestCF['cfa30'], 0));
-    const cfaPeriodLabel = fcfeCalc['operating_cf'] != null ? 'Audited valuation cash-flow inputs (TTM)' : latestCF['year'] ? `Year ${latestCF['year']}` : 'Latest available report';
+    const basePeriods = Array.isArray(fcfeCalc['base_periods']) ? (fcfeCalc['base_periods'] as unknown[]).length : 0;
+    const cfaPeriodLabel = fcfeCalc['operating_cf'] != null ? (basePeriods > 1 ? `Average of ${basePeriods} periods (TTM + prior years)` : 'Valuation cash-flow inputs (TTM)') : latestCF['year'] ? `Year ${latestCF['year']}` : 'Latest available report';
 
     set(I.fcfe_netIncome,     'Operating Cash Flow / CFO (Bn VND)',     fcfeNetIncome / 1e9, '#,##0.00', cfaPeriodLabel);
     set(I.fcfe_depreciation,  'Additional D&A adjustment (Bn VND)',     fcfeDepr / 1e9,      '#,##0.00', 'Already included in CFO');
@@ -228,6 +229,49 @@ export function createAssumptionsSheet(
     sheet.getCell(sumRow, 2).numFmt = '0.00';
     sheet.getCell(sumRow, 2).font   = { bold: true };
     applyBorders(sheet.getCell(sumRow, 2), 'medium');
+
+    // ── Multiple drivers ──────────────────────────────────────────────
+    // P/E and P/B multiples are rebuilt from Ke, growth and ROE exactly as
+    // the platform does, so editing those assumptions moves every model.
+    sectionHeader(sheet, 65, '  P/E AND P/B MULTIPLE DRIVERS', 5);
+    const peCalc = (calculation['justified_pe'] ?? {}) as Record<string, unknown>;
+    const pbCalc = (calculation['justified_pb'] ?? {}) as Record<string, unknown>;
+    const roeUsed = toNumber(peCalc.roe_used_pct, 0) / 100;
+    set(I.peerPE, 'Peer Median P/E (ICB)', toNumber(peCalc.peer_median_pe, 0), '0.00', 'Size-band median shrunk toward full cohort');
+    set(I.peerPB, 'Peer Median P/B (ICB)', toNumber(pbCalc.peer_median_pb, 0), '0.00', 'Size-band median shrunk toward full cohort');
+    setAssumption(I.roeUsed, 'ROE Used', roeUsed, '0.00%', String(peCalc.roe_source ?? 'ROE'));
+    set(I.stableGrowth, 'Stable Growth (after projection)', toNumber(peCalc.stable_growth, growthTerm), '0.00%', 'MIN(gₙ, Ke − 1%)');
+    sheet.getCell(I.stableGrowth, 2).value = {
+        formula: `MIN(B${I.growthTerminal},MAX(0,B${I.ke}-0.01))`, result: toNumber(peCalc.stable_growth, growthTerm),
+    };
+    set(I.fundPEOn, 'Use ROE-justified P/E (1 = yes)', peCalc.fundamental_applies ? 1 : 0, '0', 'Technology, general and utility companies');
+    set(I.fundPBOn, 'Use ROE-justified P/B (1 = yes)', pbCalc.fundamental_applies ? 1 : 0, '0', 'Banks, brokers, insurers and funds');
+
+    // Two-stage forward P/E: payout = 1 − g/ROE in each stage; growth g₁ for
+    // N years, then the stable rate. Capped at 40×, as on the platform.
+    const R = `B${I.roeUsed}`, K = `B${I.ke}`, G = `B${I.growthHigh}`, S = `B${I.stableGrowth}`, N = `B${I.dcfYears}`;
+    const x = `((1+${G})/(1+${K}))`;
+    const stage1 = `MAX(0,MIN(1,1-${G}/${R}))/(1+${K})*IF(ABS(${x}-1)<1E-9,${N},(1-${x}^${N})/(1-${x}))`;
+    const stage2 = `MAX(0,MIN(1,1-${S}/${R}))*(1+${G})^(${N}-1)*(1+${S})/((${K}-${S})*(1+${K})^${N})`;
+    set(I.fundPE, 'ROE-justified P/E (two-stage)', toNumber(peCalc.fundamental_pe, 0), '0.00');
+    sheet.getCell(I.fundPE, 2).value = {
+        formula: `IF(AND(B${I.fundPEOn}=1,${R}>0,${R}>MAX(${G},${S}),${K}>${S}),MAX(0,MIN(40,${stage1}+${stage2})),0)`,
+        result: toNumber(peCalc.fundamental_pe, 0),
+    };
+    set(I.fundPB, 'ROE-justified P/B = (ROE − g)/(Ke − g)', toNumber(pbCalc.fundamental_pb, 0), '0.00');
+    sheet.getCell(I.fundPB, 2).value = {
+        formula: `IF(AND(B${I.fundPBOn}=1,${R}>${S},${K}>${S}),MAX(0,MIN(8,(${R}-${S})/(${K}-${S}))),0)`,
+        result: toNumber(pbCalc.fundamental_pb, 0),
+    };
+    // 60% fundamental + 40% peer when both exist, else whichever exists.
+    sheet.getCell(I.peMultiple, 2).value = {
+        formula: `IF(B${I.fundPE}>0,IF(B${I.peerPE}>0,0.6*B${I.fundPE}+0.4*B${I.peerPE},B${I.fundPE}),B${I.peerPE})`,
+        result: peMultiple,
+    };
+    sheet.getCell(I.pbMultiple, 2).value = {
+        formula: `IF(B${I.fundPB}>0,IF(B${I.peerPB}>0,0.6*B${I.fundPB}+0.4*B${I.peerPB},B${I.fundPB}),B${I.peerPB})`,
+        result: pbMultiple,
+    };
 
     sheet.getColumn(1).width = 44;
     sheet.getColumn(2).width = 22;

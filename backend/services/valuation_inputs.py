@@ -12,6 +12,7 @@ from backend.services.financials import (
     load_ttm_eps as vci_load_ttm_eps,
     load_ttm_financial_components as vci_load_ttm_financial_components,
     load_latest_balance_sheet_components as vci_load_balance_sheet_components,
+    load_prior_year_components,
     load_eps_cagr as vci_load_eps_cagr,
 )
 from backend.services.valuation_math import _to_float
@@ -499,6 +500,14 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
     if net_income_source == 'missing' and eps > 0 and outstanding_share > 0:
         net_income_ttm = float(eps * outstanding_share)
         net_income_source = 'derived: eps_ttm * shares_outstanding'
+    # Quarterly basic EPS (isa23) is often blank-as-zero in VCI data and is
+    # reported on each quarter's own share count, so the four-quarter sum can
+    # be far off (ACB summed to 542 VND). Parent-company profit over the
+    # current share count is consistent with price and market cap.
+    if net_income_source.startswith('vci_fs') and net_income_ttm != 0 and outstanding_share > 0:
+        eps_reported = eps
+        eps = net_income_ttm / outstanding_share
+        eps_source = f"{net_income_source}: parent net income / shares (isa23 sum was {eps_reported:,.0f})"
     implied_price_rw = (market_cap_raw / outstanding_share) if outstanding_share > 0 else 0.0
     eps_history_yearly = load_eps_history(symbol, limit=10)
     eps_cagr_3y = vci_load_eps_cagr(symbol, years=3) if has_vci_financial_db() else {'cagr': None, 'n_years': 0}
@@ -525,6 +534,7 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
         'net_income_ttm': float(net_income_ttm),
         'net_income_source': net_income_source,
         'cashflow_components': financial_components,
+        'cashflow_history': load_prior_year_components(symbol, financial_components.get('period_year')),
         'balance_sheet_components': balance_sheet_components,
         'eps_history_yearly': eps_history_yearly,
         'eps_growth_3y': eps_cagr_3y,

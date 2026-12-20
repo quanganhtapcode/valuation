@@ -11,6 +11,7 @@ import { buildDCFSheet } from './sheets/dcf';
 import { createForecastDriversSheet, createModelAuditSheet } from './sheets/drivers';
 import { createKeyRatiosSheet } from './sheets/ratios';
 import { createCFSheet, createStatementsSheet } from './sheets/statements';
+import { createSensitivitySheet } from './sheets/sensitivity';
 import { createSummarySheet } from './sheets/summary';
 import { styleWorkbook, toNumber } from './style';
 
@@ -117,6 +118,7 @@ export class ReportGenerator {
         const wsPeers   = wb.addWorksheet('Sector Peers',     noGrid);
         const wsDrivers = wb.addWorksheet('Forecast Drivers', noGrid);
         const wsAudit   = wb.addWorksheet('Model Audit',      noGrid);
+        const wsSens    = wb.addWorksheet('Sensitivity',      noGrid);
 
         // Build financial statement sheets and collect coord registry
         const coordReg: CoordRegistry = {};
@@ -144,6 +146,7 @@ export class ReportGenerator {
         createSectorPeersSheet(wsPeers, valuationResults);
         createForecastDriversSheet(wsDrivers, historical, valuationResults, symbol, years);
         createModelAuditSheet(wsAudit, valuationResults, symbol);
+        createSensitivitySheet(wsSens, valuationResults, symbol, years);
 
         // Sheet order is already set by worksheet creation order above
 

@@ -418,6 +418,7 @@ export interface WaccSuggestion {
 
 export interface ValuationResult {
     model_diagnostics?: Partial<Record<'fcfe' | 'fcff' | 'justified_pe' | 'justified_pb' | 'graham', { applicable: boolean; available: boolean; notes: string[] }>>;
+    model_coverage?: { models_used: string[]; weight_share: number; low: boolean };
     success: boolean;
     symbol?: string;
     wacc_used?: number;

@@ -82,15 +82,20 @@ def _dcf_per_share(
         growth = 0.0
         details['notes'].append('terminal_growth clamped to 0')
 
+    # Growth fades linearly from the forecast rate in year 1 toward the
+    # terminal rate, instead of holding the high rate and then dropping to
+    # the perpetuity rate in one step.
     pv_sum = 0.0
     cashflows = []
+    cf_t = float(base_cashflow_per_share)
     for year in range(1, years + 1):
-        cf_t = float(base_cashflow_per_share * ((1.0 + annual_growth) ** year))
+        growth_t = annual_growth + (growth - annual_growth) * (year - 1) / years
+        cf_t = float(cf_t * (1.0 + growth_t))
         pv_t = float(cf_t / ((1.0 + discount_rate) ** year))
         pv_sum += pv_t
-        cashflows.append({'t': year, 'cashflow': cf_t, 'pv': pv_t})
+        cashflows.append({'t': year, 'growth': growth_t, 'cashflow': cf_t, 'pv': pv_t})
 
-    cf_n = float(base_cashflow_per_share * ((1.0 + annual_growth) ** years))
+    cf_n = cf_t
     terminal_value = float((cf_n * (1.0 + growth)) / (discount_rate - growth))
     tv_disc = float(terminal_value / ((1.0 + discount_rate) ** years))
     result = float(pv_sum + tv_disc)
