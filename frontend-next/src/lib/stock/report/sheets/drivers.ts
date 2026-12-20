@@ -60,7 +60,7 @@ export function createForecastDriversSheet(
         }
     });
     sheet.mergeCells(12, 1, 12, lastColumn);
-    sheet.getCell('A12').value = 'Revenue follows Assumptions growth. Yellow margin and CapEx ratio cells affect this illustrative schedule only.';
+    sheet.getCell('A12').value = 'Revenue follows Assumptions growth. Boxed margin and CapEx ratio cells affect this illustrative schedule only.';
     sheet.getCell('A12').font = { italic: true, color: { argb: '64748B' }, size: 9 };
     sheet.getColumn(1).width = 30;
     for (let c = 2; c <= lastColumn; c++) sheet.getColumn(c).width = 16;

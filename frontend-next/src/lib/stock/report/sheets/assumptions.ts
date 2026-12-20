@@ -3,7 +3,7 @@ import { type HistoricalData, I } from '../layout';
 import { DARK, INPUT_YLW, TOTAL_BG, applyBorders, labelValue, normalizePercentValue, sectionHeader, setNote, toNumber } from '../style';
 
 // ═══════════════════════════════════════════════════════════════════════
-// ASSUMPTIONS SHEET (replaces old Inputs sheet — yellow editable cells)
+// ASSUMPTIONS SHEET (replaces old Inputs sheet — blue boxed input cells)
 // ═══════════════════════════════════════════════════════════════════════
 export function createAssumptionsSheet(
     sheet: ExcelJS.Worksheet,
@@ -40,7 +40,7 @@ export function createAssumptionsSheet(
     sheet.getRow(1).height = 32;
 
     sheet.mergeCells('A2:E2');
-    sheet.getCell('A2').value = 'Yellow cells are editable assumptions. All model sheets reference this sheet via formulas.';
+    sheet.getCell('A2').value = 'Blue boxed cells are editable inputs. All model sheets reference this sheet via formulas.';
     sheet.getCell('A2').font  = { italic: true, color: { argb: '64748B' }, size: 9 };
     sheet.getCell('A2').alignment = { horizontal: 'center' };
 
@@ -88,7 +88,7 @@ export function createAssumptionsSheet(
     // ── DCF Assumptions ───────────────────────────────────────────────
     sectionHeader(sheet, 16, '  DCF / GROWTH ASSUMPTIONS', 5);
     sheet.mergeCells('A17:E17');
-    sheet.getCell('A17').value = 'Highlighted cells below are key assumptions — edit to recalculate all model sheets.';
+    sheet.getCell('A17').value = 'Boxed cells below are key assumptions — edit to recalculate all model sheets.';
     sheet.getCell('A17').font  = { italic: true, color: { argb: '92400E' }, size: 9 };
 
     const a = assumptions ?? {};

@@ -1,7 +1,7 @@
 import ExcelJS from 'exceljs';
 import { I } from '../layout';
 import { comparablesFairRow } from '../sheets/comparables';
-import { computeDCFIntrinsicRow } from '../sheets/dcf';
+import type { DCFRows } from '../sheets/dcf';
 import { ACCENT, DARK, HEADER_BG, LIGHT_BG, TOTAL_BG, applyBorders, sectionHeader, toNumber } from '../style';
 
 export function createSummarySheet(
@@ -10,7 +10,8 @@ export function createSummarySheet(
     valuationResults: Record<string, unknown>,
     modelWeights: Record<string, unknown>,
     symbol: string,
-    years: number
+    years: number,
+    dcf: { fcfe: DCFRows; fcff: DCFRows },
 ) {
     sheet.mergeCells('A1:F1');
     const t = sheet.getCell('A1');
@@ -78,8 +79,8 @@ export function createSummarySheet(
     sheet.getRow(r).height = 30;
     r++;
 
-    const fcfeIR = computeDCFIntrinsicRow('FCFE', years);
-    const fcffIR = computeDCFIntrinsicRow('FCFF', years);
+    const fcfeIR = dcf.fcfe.value;
+    const fcffIR = dcf.fcff.value;
 
     const snapshotCp = toNumber(
         ((valuationResults?.['export'] as Record<string, unknown>)?.['market'] as Record<string, unknown>)?.['current_price']
@@ -209,7 +210,7 @@ export function createSummarySheet(
     applyBorders(sigV, 'medium');
 
     sheet.mergeCells('A32:F33');
-    sheet.getCell('A32').value = 'MODEL GUIDE  |  Yellow / blue text: editable inputs. Green text: linked formulas. Weights are normalized across models with positive values. All prices are VND/share; cash-flow inputs are billion VND.';
+    sheet.getCell('A32').value = 'MODEL GUIDE  |  Blue: hard-coded inputs and historical data (edit boxed cells in Assumptions). Black: formulas. Weights are normalized across models with positive values. All prices are VND/share; cash-flow inputs are billion VND.';
     sheet.getCell('A32').font = { size: 10, color: { argb: '475569' } };
     sheet.getCell('A32').fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: TOTAL_BG } };
     sheet.getRow(32).height = 28;

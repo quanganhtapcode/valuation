@@ -14,6 +14,7 @@ import { createCFSheet, createStatementsSheet } from './sheets/statements';
 import { createSensitivitySheet } from './sheets/sensitivity';
 import { createSummarySheet } from './sheets/summary';
 import { styleWorkbook, toNumber } from './style';
+import { createCoverSheet } from './sheets/cover';
 
 export class ReportGenerator {
     private toast: { show?: (msg: string, type: string) => void; hide?: () => void };
@@ -106,6 +107,7 @@ export class ReportGenerator {
         const noGrid = { views: [{ showGridLines: false }] };
 
         // Sheet order: Summary first (visible), then statements, then models
+        const wsCover   = wb.addWorksheet('Cover',            noGrid);
         const wsSummary = wb.addWorksheet('Summary',          noGrid);
         const wsIS      = wb.addWorksheet('Income Statement', noGrid);
         const wsBS      = wb.addWorksheet('Balance Sheet',    noGrid);
@@ -133,14 +135,14 @@ export class ReportGenerator {
             symbol, cashflowRow, historical, years);
 
         // DCF sheets
-        buildDCFSheet(wsFCFE, 'FCFE', valuationResults, years);
-        buildDCFSheet(wsFCFF, 'FCFF', valuationResults, years);
+        const fcfeRows = buildDCFSheet(wsFCFE, 'FCFE', valuationResults, years);
+        const fcffRows = buildDCFSheet(wsFCFF, 'FCFF', valuationResults, years);
 
         // Comparables (combined P/E + P/B)
         createComparablesSheet(wsComp, valuationResults);
 
         // Summary first sheet
-        createSummarySheet(wsSummary, stockData, valuationResults, modelWeights, symbol, years);
+        createSummarySheet(wsSummary, stockData, valuationResults, modelWeights, symbol, years, { fcfe: fcfeRows, fcff: fcffRows });
 
         // Sector peers
         createSectorPeersSheet(wsPeers, valuationResults);
@@ -150,6 +152,7 @@ export class ReportGenerator {
 
         // Sheet order is already set by worksheet creation order above
 
+        createCoverSheet(wsCover, symbol, coordReg);
         styleWorkbook(wb);
         return wb;
     }
