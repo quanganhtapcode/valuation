@@ -1,9 +1,8 @@
 'use client';
 
 import { memo, useState, useCallback, useEffect } from 'react';
-import {
-    Card,
-} from '@tremor/react';
+import { Card } from '@tremor/react';
+import MarketChange from './MarketChange';
 import StockLink from '@/components/StockLink';
 import { TopMoverItem } from '@/lib/api';
 import { siteConfig } from '@/config/siteConfig';
@@ -61,7 +60,7 @@ function MarketPulse({
     }, [lang]);
 
     return (
-        <Card className="p-0 overflow-hidden bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-sm rounded-xl">
+        <Card className="p-0 overflow-hidden border-tremor-border dark:border-dark-tremor-border shadow-sm">
             {/* Content Area */}
             <div className="p-0">
                 <MarketList
@@ -69,7 +68,6 @@ function MarketPulse({
                     items2={losers}
                     label1={translations[lang].common.gainers}
                     label2={translations[lang].common.losers}
-                    type="movers"
                     isLoading={isLoading}
                     companyNames={lang === 'en' ? englishNames : undefined}
                     lang={lang}
@@ -92,7 +90,6 @@ function MarketList({
     items2,
     label1,
     label2,
-    type,
     isLoading,
     companyNames,
     lang,
@@ -101,7 +98,6 @@ function MarketList({
     items2: TopMoverItem[],
     label1: string,
     label2: string,
-    type: 'movers' | 'foreign',
     isLoading?: boolean,
     companyNames?: Record<string, string>,
     lang: 'vi' | 'en',
@@ -116,7 +112,7 @@ function MarketList({
     return (
         <div className="flex flex-col">
             {/* Flat header, matching the Watchlist card rather than a separate tab panel. */}
-            <div className="flex items-center gap-2 border-b border-gray-100 px-4 py-3 dark:border-gray-800">
+            <div className="flex items-center gap-2 px-4 py-3">
                 <button
                     onClick={() => handleSubTabChange(0)}
                     className={`flex-1 rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${subTab === 0
@@ -138,94 +134,55 @@ function MarketList({
             </div>
 
             {/* List */}
-            <div className="min-h-[300px]">
+            <div className="min-h-[300px] px-4 pb-2">
                 {isLoading ? (
                     <div className="flex items-center justify-center h-40">
                         <div className="animate-spin rounded-full h-5 w-5 border-2 border-gray-300 border-t-blue-600" />
                     </div>
                 ) : items.length > 0 ? (
-                    <div className="divide-y divide-gray-100 dark:divide-gray-800">
-                        {items.slice(0, 5).map((item) => {
-                            const isUp = item.ChangePricePercent > 0;
-                            const isDown = item.ChangePricePercent < 0;
-                            const valueFormatted = type === 'foreign'
-                                ? `${(Math.abs(item.Value || 0) / 1000000000).toFixed(1)}B`
-                                : null;
-
-                            return (
-                                <StockLink symbol={item.Symbol}
-                                    key={item.Symbol}
-                                    href={localizedPath(`/stock/${item.Symbol}`, lang)}
-                                    className="flex min-w-0 items-center justify-between px-4 py-3 hover:bg-gray-50/80 dark:hover:bg-gray-800/40 transition-colors group"
-                                >
-                                    <div className="flex min-w-0 items-center gap-3 overflow-hidden flex-1 mr-2">
-                                        <div className="shrink-0 relative size-9 rounded-full bg-white border border-tremor-border dark:border-dark-tremor-border dark:bg-gray-800 flex items-center justify-center p-0.5 group-hover:border-blue-200 transition-colors overflow-hidden">
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
-                                                src={siteConfig.stockLogoUrl(item.Symbol)}
-                                                alt={item.Symbol}
-                                                className="w-full h-full object-contain"
-                                                onError={(e) => {
-                                                    const target = e.target as HTMLImageElement;
-                                                    if (!target.src.includes('/logos/')) {
-                                                        target.src = `/logos/${item.Symbol}.jpg`;
-                                                    } else {
-                                                        target.style.display = 'none';
-                                                        target.nextElementSibling?.classList.remove('hidden');
-                                                    }
-                                                }}
-                                            />
-                                            <span className="hidden w-full h-full bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-500">
-                                                {item.Symbol[0]}
-                                            </span>
-                                        </div>
-                                        <div className="flex flex-col min-w-0 flex-1">
-                                            <span className="text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong truncate w-full" title={companyNames?.[item.Symbol] || item.CompanyName}>
-                                                {companyNames?.[item.Symbol] || item.CompanyName}
-                                            </span>
-                                            <div className="flex items-center gap-1.5 text-xs text-tremor-content-subtle">
-                                                <span className="font-medium text-tremor-content-emphasis dark:text-dark-tremor-content-emphasis">{item.Symbol}</span>
-                                                <span className="text-tremor-content-subtle">·</span>
-                                                <span>HOSE</span>
-                                            </div>
-                                        </div>
+                    <div className="flex flex-col">
+                        {items.slice(0, 5).map((item) => (
+                            <StockLink symbol={item.Symbol}
+                                key={item.Symbol}
+                                href={localizedPath(`/stock/${item.Symbol}`, lang)}
+                                className="flex min-w-0 items-center justify-between gap-2 py-3 border-b border-gray-100 dark:border-gray-800/50 last:border-0 hover:bg-gray-50/80 dark:hover:bg-gray-800/40 transition-colors group"
+                            >
+                                <div className="flex min-w-0 items-center gap-2">
+                                    <div className="shrink-0 relative size-9 rounded-full bg-white border border-tremor-border dark:border-dark-tremor-border dark:bg-gray-800 flex items-center justify-center p-0.5 group-hover:border-blue-200 transition-colors overflow-hidden">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                            src={siteConfig.stockLogoUrl(item.Symbol)}
+                                            alt=""
+                                            className="w-full h-full object-contain"
+                                            onError={(e) => {
+                                                const target = e.target as HTMLImageElement;
+                                                if (!target.src.includes('/logos/')) {
+                                                    target.src = `/logos/${item.Symbol}.jpg`;
+                                                } else {
+                                                    target.style.display = 'none';
+                                                    target.nextElementSibling?.classList.remove('hidden');
+                                                }
+                                            }}
+                                        />
+                                        <span className="hidden w-full h-full bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center text-[10px] font-bold text-gray-500">
+                                            {item.Symbol[0]}
+                                        </span>
                                     </div>
-
-                                    <div className="flex flex-col items-end shrink-0">
-                                        {type === 'movers' ? (
-                                            <>
-                                                <div className="text-sm font-semibold text-gray-900 dark:text-gray-100 tabular-nums">
-                                                    {item.CurrentPrice?.toLocaleString('en-US')}
-                                                </div>
-
-                                                {isUp ? (
-                                                    <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400 tabular-nums">
-                                                        +{item.ChangePricePercent.toFixed(2)}%
-                                                    </span>
-                                                ) : isDown ? (
-                                                    <span className="text-xs font-medium text-red-500 dark:text-red-400 tabular-nums">
-                                                        -{Math.abs(item.ChangePricePercent).toFixed(2)}%
-                                                    </span>
-                                                ) : (
-                                                    <span className="text-xs font-medium text-gray-500 dark:text-gray-400 tabular-nums">
-                                                        0.00%
-                                                    </span>
-                                                )}
-                                            </>
-                                        ) : (
-                                            <>
-                                                <div className={`text-sm font-semibold ${subTab === 0 ? 'text-emerald-600' : 'text-red-500'} tabular-nums`}>
-                                                    {subTab === 0 ? '+' : '-'}{valueFormatted}
-                                                </div>
-                                                <div className="text-[10px] font-medium text-gray-400">
-                                                    VND
-                                                </div>
-                                            </>
-                                        )}
-                                    </div>
-                                </StockLink>
-                            );
-                        })}
+                                    <span
+                                        className="min-w-0 text-sm font-medium text-gray-700 dark:text-gray-300"
+                                        title={companyNames?.[item.Symbol] || item.CompanyName}
+                                    >
+                                        {item.Symbol}
+                                    </span>
+                                </div>
+                                <div className="flex shrink-0 items-center gap-2">
+                                    <span className="text-sm font-semibold tabular-nums text-gray-900 dark:text-gray-100">
+                                        {item.CurrentPrice?.toLocaleString('en-US')}
+                                    </span>
+                                    <MarketChange value={item.ChangePricePercent} />
+                                </div>
+                            </StockLink>
+                        ))}
                     </div>
                 ) : (
                     <div className="flex flex-col items-center justify-center h-32 text-gray-400">
