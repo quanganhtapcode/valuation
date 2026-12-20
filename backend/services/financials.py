@@ -231,6 +231,34 @@ def load_prior_year_components(symbol: str, before_year: int, limit: int = 2) ->
     return [_financial_components([income[y]], [cashflow[y]], f'vci_fs.annual {y}') for y in years]
 
 
+def load_parent_equity(symbol: str) -> float | None:
+    """Latest equity attributable to the parent: owner's equity less minority.
+
+    Fallback for book value and ROE when the VCI ratio snapshot has none.
+    Matches VCI's book value within 10% for about 88% of listed companies.
+    """
+    path = _get_db_path()
+    if not path:
+        return None
+    conn = None
+    try:
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        row = conn.execute(
+            "SELECT bsa78, bsa210 FROM balance_sheet WHERE ticker = ? AND bsa78 IS NOT NULL "
+            "ORDER BY year_report * 10 + COALESCE(quarter_report, 0) DESC, period_kind = 'QUARTER' DESC LIMIT 1",
+            (symbol.upper(),),
+        ).fetchone()
+    except sqlite3.Error as exc:
+        logger.debug("Equity read failed for %s: %s", symbol, exc)
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
+    if not row:
+        return None
+    return float(row[0]) - float(row[1] or 0.0)
+
+
 def load_latest_balance_sheet_components(symbol: str) -> dict:
     """Load the latest reported cash and interest-bearing debt for an EV bridge.
 

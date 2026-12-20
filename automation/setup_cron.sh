@@ -35,13 +35,13 @@ CRON_STATS_FINANCIAL="5 16 * * 1-5 cd /var/www/valuation && bash automation/safe
 
 # ── Daily jobs ────────────────────────────────────────────────────────────────
 
-CRON_PRICE_HISTORY="30 16 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name price_history --db data/sqlite/vci_price_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python -m backend.updater.price_history\" >> logs/price_history_update.log 2>&1"
+CRON_PRICE_HISTORY="0 18 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name price_history --db data/sqlite/vci_price_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python -m backend.updater.price_history\" >> logs/price_history_update.log 2>&1"
 
-CRON_RATIO_DAILY="35 16 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name ratio_daily --db data/sqlite/vci_ratio_daily.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.20 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_ratio_daily.py --db data/sqlite/vci_ratio_daily.sqlite --workers 1 --delay 1 --retries 2\" >> logs/cron_ratio_daily.log 2>&1"
+CRON_RATIO_DAILY="10 18 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name ratio_daily --db data/sqlite/vci_ratio_daily.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.20 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_ratio_daily.py --db data/sqlite/vci_ratio_daily.sqlite --workers 1 --delay 1 --retries 2\" >> logs/cron_ratio_daily.log 2>&1"
 
 CRON_SHAREHOLDERS="10 13 * * 0 cd /var/www/valuation && bash automation/safe_run.sh --name shareholders --db data/sqlite/vci_shareholders.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_shareholders.py --db data/sqlite/vci_shareholders.sqlite --workers 1 --delay 1 --retries 2\" >> logs/cron_shareholders.log 2>&1"
 
-CRON_INDEX_HISTORY="45 15 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name index_history --db data/sqlite/vci_index_history.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/vci_index_history.py --incremental --indexes VNINDEX,HNXIndex,HNXUpcomIndex,VN30 --start-page 0 --end-page 45 --size 50 --db data/sqlite/vci_index_history.sqlite --retries 3 --backoff 0.8\" >> logs/cron_index_history.log 2>&1"
+CRON_INDEX_HISTORY="45 17 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name index_history --db data/sqlite/vci_index_history.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/vci_index_history.py --incremental --indexes VNINDEX,HNXIndex,HNXUpcomIndex,VN30 --start-page 0 --end-page 45 --size 50 --db data/sqlite/vci_index_history.sqlite --retries 3 --backoff 0.8\" >> logs/cron_index_history.log 2>&1"
 
 CRON_VALUATION="30 18 * * * cd /var/www/valuation && bash automation/safe_run.sh --name valuation --db data/sqlite/vci_valuation.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_valuation.py --db data/sqlite/vci_valuation.sqlite\" >> logs/cron_valuation.log 2>&1"
 

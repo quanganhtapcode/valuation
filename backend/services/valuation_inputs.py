@@ -12,6 +12,7 @@ from backend.services.financials import (
     load_ttm_eps as vci_load_ttm_eps,
     load_ttm_financial_components as vci_load_ttm_financial_components,
     load_latest_balance_sheet_components as vci_load_balance_sheet_components,
+    load_parent_equity,
     load_prior_year_components,
     load_eps_cagr as vci_load_eps_cagr,
 )
@@ -475,6 +476,7 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
     # Normalize sf_roe: VCI returns decimal (0.15 = 15%)
     if 0 < abs(sf_roe) <= 1:
         sf_roe = sf_roe * 100.0
+    roe_source = 'vci_stats_financial.roe' if sf_roe != 0 else 'missing'
 
     screening_industry_key = None
     screening_industry_name = None
@@ -508,6 +510,17 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
         eps_reported = eps
         eps = net_income_ttm / outstanding_share
         eps_source = f"{net_income_source}: parent net income / shares (isa23 sum was {eps_reported:,.0f})"
+    # VCI's ratio snapshot has no P/B or ROE for some companies (48 with
+    # positive equity had no P/B). Derive them from the statements, so the
+    # P/B and ROE-based models are not dropped.
+    parent_equity = load_parent_equity(symbol)
+    if parent_equity and parent_equity > 0:
+        if bvps <= 0 and outstanding_share > 0:
+            bvps = parent_equity / outstanding_share
+            bvps_source = 'vci_fs: parent equity (bsa78 - bsa210) / shares'
+        if sf_roe == 0 and net_income_source.startswith('vci_fs') and net_income_ttm != 0:
+            sf_roe = net_income_ttm / parent_equity * 100.0
+            roe_source = 'vci_fs: trailing parent net income / parent equity'
     implied_price_rw = (market_cap_raw / outstanding_share) if outstanding_share > 0 else 0.0
     eps_history_yearly = load_eps_history(symbol, limit=10)
     eps_cagr_3y = vci_load_eps_cagr(symbol, years=3) if has_vci_financial_db() else {'cagr': None, 'n_years': 0}
@@ -541,6 +554,8 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
         'eps_growth_suggestion': eps_cagr_5y,
         'analyst_forecast': analyst_forecast,
         'screening_roe': float(sf_roe),
+        'roe_source': roe_source,
+        'parent_equity': parent_equity,
         'sf_pe': float(sf_pe),
         'sf_pb': float(sf_pb),
     }

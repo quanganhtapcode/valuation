@@ -209,7 +209,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     # was only slightly above it. Cyclicals and property keep peer anchors.
     roe_pct_used = forecast_roe_pct if forecast_roe_pct > 0 else _to_float(inputs.get('screening_roe'))
     roe_decimal = roe_pct_used / 100.0
-    roe_source = 'vci_analyst_forecast_roe' if forecast_roe_pct > 0 else 'vci_stats_financial.roe_ttm'
+    roe_source = 'vci_analyst_forecast_roe' if forecast_roe_pct > 0 else str(inputs.get('roe_source') or 'vci_stats_financial.roe_ttm')
     stable_growth = min(terminal_growth, max(0.0, required_return - 0.01))
     justified_pe_fundamental = 0.0
     if archetype in {'technology', 'general', 'utility'} and roe_decimal > max(growth, stable_growth):
@@ -367,8 +367,14 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     model_diagnostics = {}
     for key, base, details in [('fcfe', fcfe_base_per_share, fcfe_details), ('fcff', fcff_base_per_share, fcff_details)]:
         applicable = archetype not in NO_CASHFLOW_MODELS
-        available = applicable and shares_outstanding > 0 and base > 0 and details['result'] > 0
+        # With negative book equity the company is in distress: a going-concern
+        # perpetuity on its cash flow overstates equity value (AGM: 37,181 VND
+        # fair value against a 1,400 VND price and negative equity).
+        distressed = _to_float(inputs.get('parent_equity'), 0.0) < 0
+        available = applicable and not distressed and shares_outstanding > 0 and base > 0 and details['result'] > 0
         notes = list(details.get('notes') or [])
+        if distressed:
+            notes.append('negative_equity_going_concern_dcf_excluded')
         if not applicable:
             notes.append(f'{archetype}_cashflow_proxy_not_applicable')
         if shares_outstanding <= 0:
