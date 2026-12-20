@@ -12,7 +12,7 @@ from flask import Flask
 from openpyxl import load_workbook
 
 from backend.market_standard import projection
-from backend.routes import downloads
+from backend.services.financial_export import fields as field_config
 from backend.routes.market_exports import DATASETS, export_market
 from backend.services.export_labels import stata_labels, variable_labels
 
@@ -23,13 +23,13 @@ class ExportLanguageTests(unittest.TestCase):
     def test_all_registered_fields_have_both_labels(self):
         for lang in ("vi", "en"):
             with self.app.test_request_context("/?label_lang=" + lang):
-                for table, _, _ in downloads.FINANCIAL_TABLES:
-                    labels = downloads._financial_labels(table)
-                    fields = [entry["field"].lower() for entry in downloads._financial_field_entries(table)]
+                for table, _, _ in field_config.FINANCIAL_TABLES:
+                    labels = field_config.financial_labels(table)
+                    fields = [entry["field"].lower() for entry in field_config.financial_field_entries(table)]
                     self.assertTrue(fields)
                     self.assertEqual(set(stata_labels(fields, labels)), set(fields))
-                fields = [key for key, _, _ in downloads.STOCK_METRIC_COLUMNS]
-                fields += downloads.CSV_METADATA_HEADERS + ["year_report", "quarter_report"]
+                fields = [key for key, _, _ in field_config.STOCK_METRIC_COLUMNS]
+                fields += field_config.CSV_METADATA_HEADERS + ["year_report", "quarter_report"]
                 for dataset in DATASETS.values():
                     fields.extend(dataset.fields)
                     fields.extend(projection(dataset.table, dataset.fields))

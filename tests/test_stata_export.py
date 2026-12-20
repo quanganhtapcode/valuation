@@ -10,6 +10,7 @@ import pandas as pd
 from flask import Flask
 
 from backend.routes import downloads
+from backend.services.financial_export import statements
 from backend.services.stata_export import write_stata
 
 
@@ -32,10 +33,13 @@ class StataExportTests(unittest.TestCase):
             sqlite3.connect(db).close()
             with (patch.object(downloads, "_selected_market_tickers", return_value=["FPT", "VCB"]),
                   patch.object(downloads, "db_file", return_value=db),
-                  patch.object(downloads, "_database_financial_labels", return_value={}),
-                  patch.object(downloads, "_financial_labels", return_value={"isb1": "Doanh thu"}),
-                  patch.object(downloads, "_export_fields", return_value=["isb1"]),
-                  patch.object(downloads, "_financial_records",
+                  patch.object(downloads, "database_financial_labels", return_value={}),
+                  patch.object(statements, "database_financial_labels", return_value={}),
+                  patch.object(downloads, "financial_labels", return_value={"isb1": "Doanh thu"}),
+                  patch.object(statements, "financial_labels", return_value={"isb1": "Doanh thu"}),
+                  patch.object(downloads, "export_fields", return_value=["isb1"]),
+                  patch.object(statements, "export_fields", return_value=["isb1"]),
+                  patch.object(statements, "financial_records",
                                return_value=[("FPT", "YEAR", 2025, 0, 5, "2026-01-31", 12),
                                              ("VCB", "QUARTER", 2025, 4, 4, None, None)])):
                 for tables in ["income_statement", "income_statement,balance_sheet"]:

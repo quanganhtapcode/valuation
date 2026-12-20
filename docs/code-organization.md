@@ -79,10 +79,20 @@ Các tên file Python hiện có đã dùng snake_case. Những thay đổi cấ
 trung vào tên crawler chỉ số, ranh giới crawler/importer và cách phân loại
 hook/context/layout của React. Import và CLI đã được cập nhật đồng bộ.
 
-Một số module còn lớn: `lib/stock/report.ts`, `FinancialsTab.tsx`,
-`downloads.py`, `valuation.py`, `vci_financials.py`.
-Chúng cần một đợt tách theo trách nhiệm và kiểm tra hợp đồng dữ liệu riêng;
-không nên chỉ chia file theo số dòng. Các nhóm route đã được tách theo trách nhiệm: `companies.py`, `financials.py`,
+Các module lớn đã được tách theo trách nhiệm:
+
+- `lib/stock/report/`: `index.ts` (class), `data`, `style`, `layout`, `sheets/*`.
+- `StockDetail/FinancialsTab.tsx` + `StockDetail/financials/*`.
+- `routes/downloads.py` (route, rate limit) + `services/financial_export/`
+  (`fields`: chọn trường và nhãn, `statements`: CSV/Stata/worksheet BCTC,
+  `metrics`: chỉ số cổ phiếu).
+- `services/valuation.py` (mô hình) + `services/valuation_inputs.py`
+  (đọc SQLite, cache nhóm ngành).
+- `scripts/fetch/vci_financials.py` (CLI) + `vci_financials_api.py` (HTTP)
+  + `vci_financials_db.py` (schema, ghi SQLite).
+
+`calculate_valuation` vẫn là một hàm dài; muốn tách tiếp cần bộ test kết quả
+định giá cố định. Các nhóm route đã được tách theo trách nhiệm: `companies.py`, `financials.py`,
 `metrics.py`, `peers.py`, `freshness.py`; định giá và độ nhạy nằm trong `valuation.py`.
 `stock/overview.py` phục vụ overview cổ phiếu; `market/overview.py` phục vụ tổng quan thị trường.
 `downloads.py` và `health.py` đặt ở cấp routes; `stock/cache.py` chứa cache response dùng chung.

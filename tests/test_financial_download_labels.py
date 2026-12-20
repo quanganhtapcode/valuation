@@ -11,6 +11,7 @@ from flask import Flask
 from openpyxl import load_workbook
 
 from backend.routes import downloads
+from backend.services.financial_export import fields
 
 
 class FinancialDownloadLabelTests(unittest.TestCase):
@@ -29,14 +30,14 @@ class FinancialDownloadLabelTests(unittest.TestCase):
                 "INSERT INTO note VALUES (?, 'YEAR', 2025, 0, 5, '2026-03-01', 20, 12, 10, 2)",
                 [("FPT",), ("GEX",)],
             )
-        self.labels = downloads._financial_labels("NOTE")
+        self.labels = fields.financial_labels("NOTE")
 
     def export(self, format_name, tickers):
         with (
             patch.object(downloads, "db_file", return_value=self.db),
             patch.object(downloads, "_selected_market_tickers", return_value=tickers),
             patch.object(
-                downloads, "_vietcap_template_fields",
+                downloads, "vietcap_template_fields",
                 return_value={"note": (("noc35", "Nguyên giá TSCĐHH", 1),)},
             ),
             self.app.test_request_context(

@@ -21,7 +21,7 @@ if not __package__:
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.fetch.vci_financials import SECTION_TABLE_MAP, _ensure_wide_table, ensure_schema, upsert_metrics
+from scripts.fetch.vci_financials import SECTION_TABLE_MAP, ensure_wide_table, ensure_schema, upsert_metrics
 from scripts.financials.storage import write_statement
 
 
@@ -145,7 +145,7 @@ def main() -> int:
             )
         fields_by_section[section].update(extra_fields)
         fields = sorted(fields_by_section.get(section, set()))
-        _ensure_wide_table(conn, table, fields)
+        ensure_wide_table(conn, table, fields)
         wide_columns[section] = set(fields)
         # This separate archive is explicitly SSI-only; the mixed runtime DB is not.
         conn.execute(f"""INSERT OR IGNORE INTO statement_provenance

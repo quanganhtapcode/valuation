@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.fetch import vci_financials as fetch
+from scripts.fetch import vci_financials_api as api
 
 
 class IngestionTests(unittest.TestCase):
@@ -19,9 +20,9 @@ class IngestionTests(unittest.TestCase):
             snapshot.write_text("previous")
             argv = ["fetch", "--db-path", str(db), "--out-dir", tmp, "--symbols", "FPT",
                     "--symbols-file", str(snapshot), "--resume-missing"]
-            with (patch.object(fetch, "_archive_notes") as archive,
-                  patch.object(fetch, "_request_json") as http,
-                  patch.object(fetch, "REQUEST_DEADLINE", None)):
+            with (patch.object(fetch, "archive_notes") as archive,
+                  patch.object(api, "request_json") as http,
+                  patch.object(api, "REQUEST_DEADLINE", None)):
                 with patch("sys.argv", argv + ["--check-pending"]):
                     self.assertEqual(fetch.main(), 3)
                     conn.execute("INSERT INTO fetch_log VALUES ('FPT','error','','2026-01-02')")
@@ -37,8 +38,8 @@ class IngestionTests(unittest.TestCase):
             conn.close()
 
     def test_rate_limit_includes_queue_time(self):
-        with (patch.object(fetch, "_next_start", 12),
-              patch.object(fetch, "REQUEST_DEADLINE", 11),
-              patch.object(fetch.time, "monotonic", return_value=10)):
+        with (patch.object(api, "_next_start", 12),
+              patch.object(api, "REQUEST_DEADLINE", 11),
+              patch.object(api.time, "monotonic", return_value=10)):
             with self.assertRaises(TimeoutError):
-                fetch._reserve_request(20)
+                api.reserve_request(20)

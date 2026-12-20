@@ -70,7 +70,6 @@ CRON_FIREANT_BETA="0 3 * * 0 cd /var/www/valuation && bash automation/safe_run.s
 
 # ── Monitoring ────────────────────────────────────────────────────────────────
 
-CRON_TELEGRAM="*/30 * * * * /var/www/valuation/scripts/telegram_uptime_report.sh /var/www/valuation/.telegram_uptime.env >> /var/www/valuation/logs/telegram_uptime.log 2>&1"
 
 # ── Install ───────────────────────────────────────────────────────────────────
 
@@ -86,7 +85,7 @@ render_crontab() {
     "$CRON_PRICE_HISTORY" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
     "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" \
-    "$CRON_COMPANY" "$CRON_FIREANT_BETA" "$CRON_TELEGRAM"; do
+    "$CRON_COMPANY" "$CRON_FIREANT_BETA"; do
     read -r minute hour day month weekday command <<< "$line"
     printf '%s %s %s %s %s systemd-run --scope --quiet --collect --slice=valuation.slice /bin/bash -lc %q\n' \
       "$minute" "$hour" "$day" "$month" "$weekday" "$command"
