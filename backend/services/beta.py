@@ -7,7 +7,8 @@ Source priority:
 3. OLS regression       → vci_price_history.sqlite vs vci_index_history.sqlite (VN30)
 4. Fallback 1.0
 
-WACC = Rf + β × ERP  (CAPM, simplified — no debt structure)
+Ke = Rf + β_adj × ERP, β_adj = 0.67 × β + 0.33 clamped to 0.6–2.0
+WACC blends Ke with after-tax cost of debt by market-value weights
   Rf  = 4.5%  (VN 10-year government bond)
   ERP = 9.0%  (Vietnam equity risk premium); banks get +10% premium
 """
@@ -25,6 +26,12 @@ logger = logging.getLogger(__name__)
 
 RF_RATE = 0.045
 ERP = 0.09
+# Raw one-year betas are noisy: blend toward the market (Blume adjustment)
+# and keep the result in a plausible range, so a very low beta cannot drive
+# the cost of equity below the cost of debt.
+BETA_BLEND = 0.67
+BETA_MIN = 0.6
+BETA_MAX = 2.0
 FALLBACK_BETA = 1.0
 
 _FIREANT_BEARER = (
@@ -221,7 +228,9 @@ def suggest_wacc(
 ) -> dict:
     """CAPM-based WACC. Banks get 10% ERP premium for regulatory leverage risk."""
     beta_result = calculate_beta(ticker)
-    beta = beta_result['beta']
+    raw_beta = float(beta_result['beta'])
+    beta = BETA_BLEND * raw_beta + (1.0 - BETA_BLEND) * 1.0
+    beta = max(BETA_MIN, min(BETA_MAX, beta))
     erp_used = ERP * 1.1 if is_bank else ERP
     cost_of_equity = RF_RATE + beta * erp_used
     if debt_weight > 0:
@@ -233,7 +242,9 @@ def suggest_wacc(
     return {
         'wacc': float(round(wacc, 4)),
         'ke': float(round(cost_of_equity, 4)),
-        'beta': beta,
+        'beta': float(round(beta, 3)),
+        'raw_beta': raw_beta,
+        'beta_method': f'{BETA_BLEND:g} x raw + {1 - BETA_BLEND:g} x 1.0, clamped {BETA_MIN:g}-{BETA_MAX:g}',
         'rf': RF_RATE,
         'erp': float(round(erp_used, 4)),
         'debt_weight': float(round(debt_weight, 4)),

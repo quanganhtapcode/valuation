@@ -15,12 +15,20 @@ MODEL_WEIGHTS: dict[str, dict[str, int]] = {
     # high-ROE technology businesses; P/B and Graham are not decision models.
     "technology": {"fcfe": 15, "fcff": 40, "justified_pe": 45, "justified_pb": 0, "graham": 0},
     "bank": {"fcfe": 0, "fcff": 0, "justified_pe": 30, "justified_pb": 70, "graham": 0},
-    "securities": {"fcfe": 15, "fcff": 0, "justified_pe": 30, "justified_pb": 55, "graham": 0},
+    # Brokers, insurers and other financials hold client money and investment
+    # portfolios: operating cash flow is not distributable cash, so they are
+    # valued on book value and earnings only.
+    "securities": {"fcfe": 0, "fcff": 0, "justified_pe": 35, "justified_pb": 65, "graham": 0},
+    "insurance": {"fcfe": 0, "fcff": 0, "justified_pe": 30, "justified_pb": 70, "graham": 0},
+    "financial": {"fcfe": 0, "fcff": 0, "justified_pe": 30, "justified_pb": 70, "graham": 0},
     "real_estate": {"fcfe": 15, "fcff": 20, "justified_pe": 15, "justified_pb": 50, "graham": 0},
     "utility": {"fcfe": 25, "fcff": 50, "justified_pe": 25, "justified_pb": 0, "graham": 0},
     "cyclical": {"fcfe": 20, "fcff": 35, "justified_pe": 30, "justified_pb": 15, "graham": 0},
     "general": {"fcfe": 25, "fcff": 35, "justified_pe": 30, "justified_pb": 10, "graham": 0},
 }
+
+# Archetypes whose operating cash flow is not a usable FCFE/FCFF base.
+NO_CASHFLOW_MODELS = frozenset({"bank", "securities", "insurance", "financial"})
 
 GROWTH_POLICY: dict[str, tuple[float, float, float]] = {
     # (fallback, floor, ceiling). These are guardrails around observed EPS
@@ -28,11 +36,74 @@ GROWTH_POLICY: dict[str, tuple[float, float, float]] = {
     "technology": (0.10, 0.03, 0.25),
     "bank": (0.08, 0.03, 0.15),
     "securities": (0.08, 0.02, 0.18),
+    "insurance": (0.08, 0.02, 0.15),
+    "financial": (0.08, 0.02, 0.15),
     "real_estate": (0.08, 0.02, 0.18),
     "utility": (0.05, 0.02, 0.10),
     "cyclical": (0.05, 0.00, 0.10),
     "general": (0.08, 0.02, 0.15),
 }
+
+# ICB level-4 industry names (as stored by VCI) mapped to an archetype.
+# Anything not listed falls back to the level-2 sector, then to "general".
+INDUSTRY_ARCHETYPE: dict[str, str] = {
+    "ngân hàng": "bank",
+    "môi giới chứng khoán": "securities",
+    "bảo hiểm nhân thọ": "insurance",
+    "bảo hiểm phi nhân thọ": "insurance",
+    "tái bảo hiểm": "insurance",
+    "quỹ đầu tư": "financial",
+    "quản lý tài sản": "financial",
+    "tài chính cá nhân": "financial",
+    "tài chính đặc biệt": "financial",
+    "bất động sản": "real_estate",
+    "tư vấn, định giá, môi giới bất động sản": "real_estate",
+    "sản xuất & phân phối điện": "utility",
+    "nước": "utility",
+    "phân phối xăng dầu & khí đốt": "utility",
+    "tiện ích khác": "utility",
+    "sản xuất và khai thác dầu khí": "cyclical",
+    "thiết bị và dịch vụ dầu khí": "cyclical",
+    "khai thác than": "cyclical",
+    "khai khoáng": "cyclical",
+    "khai thác vàng": "cyclical",
+    "kim loại màu": "cyclical",
+    "nhôm": "cyclical",
+    "thép và sản phẩm thép": "cyclical",
+    "sản xuất giấy": "cyclical",
+    "lâm sản và chế biến gỗ": "cyclical",
+    "vật liệu xây dựng & nội thất": "cyclical",
+    "nhựa, cao su & sợi": "cyclical",
+    "sản phẩm hóa dầu, nông dược & hóa chất khác": "cyclical",
+    "vận tải thủy": "cyclical",
+    "dịch vụ vận tải": "cyclical",
+    "vận tải hành khách & du lịch": "cyclical",
+    "hàng không": "cyclical",
+}
+
+# ICB level-2 sector names, used when the level-4 name is unknown.
+SECTOR_ARCHETYPE: dict[str, str] = {
+    "ngân hàng": "bank",
+    "bảo hiểm": "insurance",
+    "dịch vụ tài chính": "financial",
+    "bất động sản": "real_estate",
+    "công nghệ thông tin": "technology",
+    "điện, nước & xăng dầu khí đốt": "utility",
+    "dầu khí": "cyclical",
+    "hóa chất": "cyclical",
+}
+
+# English fallbacks (enSector) checked in order; whole-phrase matches only.
+KEYWORD_ARCHETYPE: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("bank", ("bank",)),
+    ("insurance", ("insurance",)),
+    ("securities", ("securities", "brokerage")),
+    ("financial", ("financial services", "asset management")),
+    ("real_estate", ("real estate",)),
+    ("technology", ("information technology", "software")),
+    ("utility", ("utilities", "electricity")),
+    ("cyclical", ("oil & gas", "oil and gas", "steel", "mining", "chemicals", "basic resources")),
+)
 
 
 def market_cap_tier(market_cap_vnd: float) -> str:
@@ -47,21 +118,18 @@ def market_cap_tier(market_cap_vnd: float) -> str:
 
 
 def sector_archetype(*labels: object, is_bank: bool = False) -> str:
+    """Archetype from ICB labels, most specific first (level 4, then level 2)."""
     if is_bank:
         return "bank"
-    text = " ".join(str(label or "").lower() for label in labels)
-    if any(x in text for x in ("ngân hàng", "bank")):
-        return "bank"
-    if any(x in text for x in ("chứng khoán", "securities", "financial services")):
-        return "securities"
-    if any(x in text for x in ("bất động sản", "real estate", "property")):
-        return "real_estate"
-    if any(x in text for x in ("công nghệ", "technology", "software", "phần mềm", "điện tử", "thiết bị và phần cứng")):
-        return "technology"
-    if any(x in text for x in ("điện", "nước", "gas", "utility", "utilities")):
-        return "utility"
-    if any(x in text for x in ("thép", "steel", "khai khoáng", "mining", "hóa chất", "chemicals", "vận tải", "transport")):
-        return "cyclical"
+    names = [str(label).strip().lower() for label in labels if label]
+    for table in (INDUSTRY_ARCHETYPE, SECTOR_ARCHETYPE):
+        for name in names:
+            if name in table:
+                return table[name]
+    text = " ".join(names)
+    for archetype, keywords in KEYWORD_ARCHETYPE:
+        if any(keyword in text for keyword in keywords):
+            return archetype
     return "general"
 
 
@@ -141,7 +209,9 @@ def build_valuation_policy(
         "required_models": {
             "technology": ["segment/SOTP or forward P/E", "FCFF DCF"],
             "bank": ["justified P/B / excess-return", "forward P/E"],
-            "securities": ["justified P/B / ROE", "FCFE"],
+            "securities": ["justified P/B / ROE", "forward P/E"],
+            "insurance": ["P/EV or justified P/B / ROE", "forward P/E"],
+            "financial": ["NAV / justified P/B", "forward P/E"],
             "real_estate": ["RNAV / SOTP", "recurring-income DCF"],
             "utility": ["FCFF DCF", "dividend model"],
             "cyclical": ["mid-cycle earnings", "normalized EV/EBITDA"],

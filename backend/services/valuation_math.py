@@ -105,6 +105,34 @@ def _dcf_per_share(
     return result, details
 
 
+def justified_forward_pe(
+    roe: float,
+    cost_of_equity: float,
+    high_growth: float,
+    stable_growth: float,
+    years: int,
+) -> float:
+    """Two-stage justified P/E on next-year EPS.
+
+    Earnings grow at ``high_growth`` for ``years`` years, then at
+    ``stable_growth`` forever. Payout in each stage is what the growth
+    requires: 1 - g / ROE. Only the stable rate enters the perpetuity, so
+    the multiple stays finite when high growth is close to Ke. Returns 0
+    when the inputs do not support a meaningful multiple.
+    """
+    ke, g1, gs = float(cost_of_equity), float(high_growth), float(stable_growth)
+    if roe <= 0 or ke <= gs or gs < 0 or years < 1 or g1 <= -1:
+        return 0.0
+    payout_high = max(0.0, min(1.0, 1.0 - g1 / roe))
+    payout_stable = max(0.0, min(1.0, 1.0 - gs / roe))
+    value = 0.0
+    for t in range(1, years + 1):
+        value += payout_high * (1.0 + g1) ** (t - 1) / (1.0 + ke) ** t
+    eps_after = (1.0 + g1) ** (years - 1) * (1.0 + gs)
+    value += payout_stable * eps_after / (ke - gs) / (1.0 + ke) ** years
+    return max(0.0, value)
+
+
 def _compute_weighted_average(valuations: dict, weights: dict) -> float:
     total_val = 0.0
     total_weight = 0.0

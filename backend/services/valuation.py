@@ -3,7 +3,12 @@ from typing import Dict, Any
 from backend.db import db_file
 from backend.services.beta import suggest_wacc as _suggest_wacc
 from backend.services.valuation_validation import validate_valuation_request
-from backend.services.valuation_policy import build_valuation_policy, sector_archetype, suggest_growth
+from backend.services.valuation_policy import (
+    NO_CASHFLOW_MODELS,
+    build_valuation_policy,
+    sector_archetype,
+    suggest_growth,
+)
 from backend.services.vci_news_sqlite import default_news_db_path, summarize_symbol_news_signal
 from backend.services.valuation_math import (
     _build_default_scenarios,
@@ -11,6 +16,7 @@ from backend.services.valuation_math import (
     _compute_weighted_average,
     _dcf_per_share,
     _median,
+    justified_forward_pe,
     _summarize,
     _to_float,
 )
@@ -179,17 +185,25 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     pb_used = float(industry_median_pb) if industry_median_pb is not None else 0.0
     archetype = valuation_policy['archetype']
 
-    # Sustainable-growth justified P/E is an ROE-based quality adjustment,
-    # not a blanket leader premium: P/E = payout × (1+g) / (Ke-g), where
-    # payout is implied by g / ROE. It is only used for businesses whose ROE
-    # and earnings are meaningful; cyclicals and property retain peer anchors.
+    # ROE-based justified P/E is a quality adjustment, not a blanket leader
+    # premium. It is a two-stage multiple on next-year EPS: the forecast
+    # growth applies for the projection years, then the stable rate forever,
+    # with payout implied by g / ROE in each stage. Using the high-growth
+    # rate as a perpetuity made the multiple jump toward the cap whenever Ke
+    # was only slightly above it. Cyclicals and property keep peer anchors.
     roe_pct_used = forecast_roe_pct if forecast_roe_pct > 0 else _to_float(inputs.get('screening_roe'))
     roe_decimal = roe_pct_used / 100.0
     roe_source = 'vci_analyst_forecast_roe' if forecast_roe_pct > 0 else 'vci_stats_financial.roe_ttm'
+    stable_growth = min(terminal_growth, max(0.0, required_return - 0.01))
     justified_pe_fundamental = 0.0
-    if archetype in {'technology', 'general', 'utility'} and roe_decimal > growth and required_return > growth:
-        payout_ratio = max(0.0, min(1.0, 1.0 - (growth / roe_decimal)))
-        justified_pe_fundamental = payout_ratio * (1.0 + growth) / (required_return - growth)
+    if archetype in {'technology', 'general', 'utility'} and roe_decimal > max(growth, stable_growth):
+        justified_pe_fundamental = justified_forward_pe(
+            roe=roe_decimal,
+            cost_of_equity=required_return,
+            high_growth=growth,
+            stable_growth=stable_growth,
+            years=projection_years,
+        )
         justified_pe_fundamental = max(0.0, min(justified_pe_fundamental, 40.0))
     if justified_pe_fundamental > 0 and pe_used > 0:
         pe_used = 0.60 * justified_pe_fundamental + 0.40 * pe_used
@@ -203,7 +217,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     # Operating businesses are valued on next-twelve-month earnings when the
     # model has a growth forecast. Property/cyclical earnings remain trailing
     # because their reported EPS is often lumpy or non-normalized.
-    use_forward_eps = archetype in {'technology', 'general', 'bank', 'securities', 'utility'}
+    use_forward_eps = archetype in {'technology', 'general', 'utility'} | NO_CASHFLOW_MODELS
     if use_forward_eps and forecast_eps > 0:
         eps_for_pe = float(forecast_eps)
         pe_metric_label = f"vci_analyst_eps_{int(selected_forecast.get('year') or 0)}f"
@@ -218,9 +232,8 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     # For banks and securities, a sustainable ROE / cost-of-equity P/B is a
     # better anchor than blindly applying an ICB median. Blend it with peers
     # only when both are available. P/B = (ROE - g) / (Ke - g).
-    stable_growth = min(terminal_growth, max(0.0, required_return - 0.01))
     justified_pb_fundamental = 0.0
-    if archetype in {'bank', 'securities'} and roe_decimal > stable_growth and required_return > stable_growth:
+    if archetype in NO_CASHFLOW_MODELS and roe_decimal > stable_growth and required_return > stable_growth:
         justified_pb_fundamental = (roe_decimal - stable_growth) / (required_return - stable_growth)
         justified_pb_fundamental = max(0.0, min(justified_pb_fundamental, 8.0))
     if justified_pb_fundamental > 0 and pb_used > 0:
@@ -311,11 +324,11 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     # Missing/non-positive operating cash flows do not imply liquidation value.
     model_diagnostics = {}
     for key, base, details in [('fcfe', fcfe_base_per_share, fcfe_details), ('fcff', fcff_base_per_share, fcff_details)]:
-        applicable = archetype != 'bank'
+        applicable = archetype not in NO_CASHFLOW_MODELS
         available = applicable and shares_outstanding > 0 and base > 0 and details['result'] > 0
         notes = list(details.get('notes') or [])
         if not applicable:
-            notes.append('bank_cashflow_proxy_not_applicable')
+            notes.append(f'{archetype}_cashflow_proxy_not_applicable')
         if shares_outstanding <= 0:
             notes.append('shares_outstanding_missing')
         model_diagnostics[key] = {'applicable': applicable, 'available': available, 'notes': notes}
@@ -367,7 +380,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         required_return=float(required_return),
         wacc=float(wacc),
         current_price=float(current_price),
-        cashflow_models_applicable=archetype != 'bank',
+        cashflow_models_applicable=archetype not in NO_CASHFLOW_MODELS,
     )
 
     quality = None
@@ -630,8 +643,11 @@ def calculate_sensitivity(symbol: str, request_data: dict) -> dict:
     if not inputs.get('success'):
         return inputs
 
-    if inputs.get('is_bank'):
-        return {'success': False, 'symbol': inputs['symbol'], 'error': 'Enterprise cash-flow DCF is not applicable to banks'}
+    archetype = sector_archetype(
+        inputs.get('industry'), inputs.get('industry_screening_name'), is_bank=bool(inputs.get('is_bank')),
+    )
+    if archetype in NO_CASHFLOW_MODELS:
+        return {'success': False, 'symbol': inputs['symbol'], 'error': f'Enterprise cash-flow DCF is not applicable to {archetype} companies'}
 
     cashflow_components = inputs.get('cashflow_components') or {}
     shares = float(inputs.get('shares_outstanding') or 0.0)
