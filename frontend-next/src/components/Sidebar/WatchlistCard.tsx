@@ -13,6 +13,7 @@ import { getTickerData } from '@/lib/stock/tickerCache';
 import { siteConfig } from '@/config/siteConfig';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
+import MarketChange from './MarketChange';
 import StockLink from '@/components/StockLink';
 import { localizedPath } from '@/lib/i18n/localePath';
 
@@ -188,7 +189,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
         <Card className="p-0 overflow-hidden border-tremor-border dark:border-dark-tremor-border shadow-sm">
             <div className="px-4 py-3">
                 <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</span>
+                    <span className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</span>
                     <button type="button" onClick={() => setModalOpen(true)} className="p-1.5 rounded-md text-tremor-content hover:bg-tremor-background-muted dark:hover:bg-dark-tremor-background-muted transition-colors">
                         <RiEqualizerLine className="h-4 w-4" />
                     </button>
@@ -204,7 +205,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                 <Card className="p-0 overflow-hidden border-tremor-border dark:border-dark-tremor-border shadow-sm">
                     <div className="flex items-center gap-1 px-4 py-3">
                         <button type="button" onClick={() => setCollapsed(v => !v)} className="flex items-center gap-1 flex-1 min-w-0 text-left">
-                            <span className="text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</span>
+                            <span className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</span>
                             <RiArrowRightSLine className={`h-4 w-4 text-tremor-content dark:text-dark-tremor-content transition-transform duration-200 ${collapsed ? '' : 'rotate-90'}`} />
                         </button>
                         <button type="button" onClick={() => setModalOpen(true)} title={t.editWatchlist}
@@ -213,38 +214,36 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                         </button>
                     </div>
                     {!collapsed && (
-                        <div className="divide-y divide-tremor-border dark:divide-dark-tremor-border">
+                        <div className="flex flex-col px-4 pb-2">
                             {items.map(item => (
-                                <div key={item.symbol} className="flex items-center gap-2 px-4 py-2.5">
-                                    <StockLogo symbol={item.symbol} />
-                                    <StockLink symbol={item.symbol}
-                                        href={localizedPath(`/stock/${item.symbol}`, lang)}
-                                        className="flex-1 min-w-0 hover:opacity-75 transition-opacity"
-                                    >
-                                        <div className="text-sm font-medium text-tremor-content-strong dark:text-dark-tremor-content-strong truncate leading-tight">{item.name}</div>
-                                        <div className="flex items-center gap-1.5 text-xs text-tremor-content dark:text-dark-tremor-content">
-                                            <span className="font-medium text-tremor-content-emphasis dark:text-dark-tremor-content-emphasis">{item.symbol}</span>
-                                            {item.exchange && <><span>·</span><span>{item.exchange}</span></>}
-                                        </div>
-                                    </StockLink>
-                                    <div className="flex-shrink-0 text-right">
+                                <StockLink
+                                    key={item.symbol}
+                                    symbol={item.symbol}
+                                    href={localizedPath(`/stock/${item.symbol}`, lang)}
+                                    className="flex min-w-0 items-center justify-between gap-2 py-3 border-b border-gray-100 dark:border-gray-800/50 last:border-0 hover:bg-gray-50/80 dark:hover:bg-gray-800/40 transition-colors"
+                                >
+                                    <div className="flex min-w-0 items-center gap-2">
+                                        <StockLogo symbol={item.symbol} />
+                                        <span className="min-w-0 truncate text-sm font-medium text-gray-700 dark:text-gray-300" title={item.name}>
+                                            {item.symbol}
+                                        </span>
+                                    </div>
+                                    <div className="flex shrink-0 items-center gap-2">
                                         {item.loading ? (
-                                            <div className="space-y-1">
+                                            <>
                                                 <div className="h-3 w-14 bg-tremor-background-muted dark:bg-dark-tremor-background-muted rounded animate-pulse" />
-                                                <div className="h-2.5 w-10 bg-tremor-background-muted dark:bg-dark-tremor-background-muted rounded animate-pulse ml-auto" />
-                                            </div>
+                                                <div className="h-2.5 w-10 bg-tremor-background-muted dark:bg-dark-tremor-background-muted rounded animate-pulse" />
+                                            </>
                                         ) : (
                                             <>
-                                                <div className="text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong tabular-nums">
-                                                    {item.price > 0 ? formatNumber(item.price) : '--'}
-                                                </div>
-                                                <div className={`text-xs font-medium tabular-nums ${item.changePercent >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'}`}>
-                                                    {item.price > 0 ? `${item.changePercent > 0 ? '+' : ''}${item.changePercent.toFixed(2)}%` : '--'}
-                                                </div>
+                                                <span className="text-sm font-semibold tabular-nums text-gray-900 dark:text-gray-100">
+                                                    {item.price > 0 ? formatNumber(item.price) : '—'}
+                                                </span>
+                                                <MarketChange value={item.price > 0 ? item.changePercent : null} />
                                             </>
                                         )}
                                     </div>
-                                </div>
+                                </StockLink>
                             ))}
                         </div>
                     )}
