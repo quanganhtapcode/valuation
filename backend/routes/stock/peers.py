@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 import logging
 from flask import Blueprint, jsonify, request
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.extensions import get_provider
 from backend.utils import validate_stock_symbol
 import statistics
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 
 logger = logging.getLogger(__name__)
 

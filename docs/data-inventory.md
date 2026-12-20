@@ -30,7 +30,7 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 
 API kỹ thuật đọc snapshot Vietcap từ `vci_technical.sqlite`. Với khung ngày, khi snapshot cũ hoặc thiếu, API tính pivot từ giá cao, thấp và đóng cửa của phiên đã kết thúc trong bảng `stock_price_history` của `vci_price_history.sqlite`. Thẻ hiển thị ngày của phiên dùng để tính. Dữ liệu ngày quá bốn ngày lịch sẽ không được dùng để tính mức mới. Khung giờ và khung tuần cần snapshot riêng.
 
-Cron chạy `backend.updater.update_price_history` lúc 16:30 từ thứ Hai đến thứ Sáu theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
+Cron chạy `backend.updater.price_history` lúc 16:30 từ thứ Hai đến thứ Sáu theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
 
 Bài AI dùng tin đã đối chiếu với doanh nghiệp. Khi thiếu tin phù hợp, bộ tạo bài tìm công bố trong vòng một năm từ `vci_news_events.sqlite`, kiểm tra cả mã và tên pháp nhân. Bài dựa trên công bố lưu tiêu đề và ngày nguồn trong `news_json.sources`. Phần tóm tắt ghi ngày công bố gần nhất được sử dụng.
 
@@ -47,7 +47,7 @@ là một cột. Không được nhầm `cash_flow_statement` rỗng với `cash
 Các bảng nghiệp vụ còn lại phù hợp với schema cũ dùng chung nhiều loại dữ liệu.
 Chúng đã có trong bản sao trước khi trộn SSI. Không tìm thấy lệnh tạo chúng trong
 code hiện tại; chưa xác định được script lịch sử nào đã tạo ra chúng. Fetcher
-`scripts/fetchers/fetch_vci_financial_statement.py` hiện tại không nạp các bảng này.
+`scripts/fetch/vci_financials.py` hiện tại không nạp các bảng này.
 Vì vậy sự hiện diện của chúng không chứng minh có dữ liệu tỷ số, cổ đông hay tin tức
 trong financials. Dữ liệu đó hiện nằm trong các file chuyên biệt ở bảng trên.
 

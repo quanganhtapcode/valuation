@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import os
 
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 
 
 def _normalize_index_token(index: str) -> str:

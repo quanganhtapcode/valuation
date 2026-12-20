@@ -8,7 +8,7 @@ from flask import Blueprint, jsonify, request
 from backend.services.top_movers import top_movers_from_screener_sqlite
 
 from .deps import cache_func
-from backend.db_path import db_file
+from backend.db import db_file
 
 
 logger = logging.getLogger(__name__)

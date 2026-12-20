@@ -8,7 +8,7 @@ import os
 import sqlite3
 from typing import Any
 
-from backend.db_path import db_file
+from backend.db import db_file
 
 
 _EXCHANGE_MAP = {

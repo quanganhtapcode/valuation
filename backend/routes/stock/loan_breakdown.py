@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import logging
 import os
-from backend.sqlite_utils import read_connection, row_dict
+from backend.db import read_connection, row_dict
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.utils import validate_stock_symbol
 
 logger = logging.getLogger(__name__)

@@ -1,7 +1,7 @@
 # Valuation data backup and restoration
 
 Application source belongs in GitHub. Production data is backed up separately to
-`onedrive:valuation-backups/valuation-data` by `automation.backup_valuation_data`.
+`onedrive:valuation-backups/valuation-data` by `automation.backup`.
 Each archive records the deployed Git commit, creation time, file hashes, and
 which files are SQLite snapshots.
 
@@ -55,7 +55,7 @@ check its contents in a new empty directory:
 
 ```sh
 mkdir /var/tmp/valuation-restore-check
-python -m automation.backup_valuation_data \
+python -m automation.backup \
   --verify-archive /path/to/valuation-data-TIMESTAMP.tar.gz \
   --restore-to /var/tmp/valuation-restore-check
 ```
@@ -75,7 +75,7 @@ configured by this backup. Review backup age and service status periodically.
 ## Hourly backup health monitoring
 
 `valuation-backup-health.timer` checks the latest success record every hour.
-`automation/check_valuation_backup.py` fails if verification is older than
+`automation/backup_check.py` fails if verification is older than
 36 hours, timestamp/metadata is invalid, the local archive is missing or changed
 in size, or its checksum sidecar disagrees with the verified status. It does not
 rehash or download the full archive hourly; full remote roundtrip verification
@@ -86,5 +86,5 @@ this monitor does not send email or Telegram notifications.
 systemctl status valuation-backup-health.service
 systemctl list-timers valuation-backup-health.timer
 journalctl -u valuation-backup-health.service -n 20
-python3 automation/check_valuation_backup.py
+python3 automation/backup_check.py
 ```

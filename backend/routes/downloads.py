@@ -16,8 +16,8 @@ from functools import wraps
 from datetime import datetime
 from pathlib import Path
 from backend.utils import get_client_ip, validate_stock_symbol
-from backend.r2_client import get_r2_client
-from backend.db_path import db_file
+from backend.r2 import get_r2_client
+from backend.db import db_file
 
 download_bp = Blueprint('download', __name__)
 logger = logging.getLogger(__name__)
@@ -908,7 +908,7 @@ def _generic_worksheet_styles(worksheet):
 
 
 def _stats_financial_rows(tickers: list[str]) -> tuple[list[str], list[sqlite3.Row]]:
-    """Read the latest stock metrics collected by fetch_vci_stats_financial.py."""
+    """Read the latest stock metrics collected by vci_stats_financial.py."""
     db_path = db_file("stats_financial")
     if not db_path or not os.path.exists(db_path):
         return [], []

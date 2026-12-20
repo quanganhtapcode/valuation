@@ -10,8 +10,8 @@ from pathlib import Path
 import requests
 from flask import Blueprint, jsonify, request, send_file
 
-from backend.cache_utils import cache_get_ns, cache_set_ns
-from backend.services.polymarket_selection import select_polymarket_events
+from backend.cache import cache_get_ns, cache_set_ns
+from backend.services.polymarket import select_polymarket_events
 from backend.services.api_payloads import project_field_codes
 
 logger = logging.getLogger(__name__)

@@ -1,8 +1,8 @@
 import threading
 
 from backend.stock_provider import StockDataProvider
-from backend.services.valuation_service import ValuationService
-from backend.services.stock_service import StockService
+from backend.services.valuation import ValuationService
+from backend.services.stocks import StockService
 
 # Global instances — protected by _init_lock to prevent race conditions
 _init_lock = threading.Lock()

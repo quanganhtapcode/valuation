@@ -17,7 +17,7 @@ báo cáo tài chính, lịch sử giá, định giá, dữ liệu vĩ mô và t
 | --- | --- |
 | `frontend-next/` | Giao diện, API proxy và kiểm thử frontend |
 | `backend/` | API, nghiệp vụ, client dữ liệu và batch updater |
-| `scripts/fetchers/` | Bộ thu thập dữ liệu theo nguồn |
+| `scripts/fetch/` | Bộ thu thập dữ liệu theo nguồn |
 | `scripts/financials/` | Nhập và ghép dữ liệu báo cáo tài chính |
 | `automation/` | Cron, systemd, backup và công cụ bảo trì |
 | `data/sqlite/` | Database production; không commit hoặc xoá khi dọn source |
@@ -69,13 +69,13 @@ crontab -l
 Health check có thể trả `207` khi dịch vụ hoạt động nhưng dữ liệu hoặc ingestion
 cần được kiểm tra. Xem từng mục trong JSON; không coi cảnh báo dữ liệu cũ là lỗi CPU/RAM.
 
-- `automation/setup_cron_vps.sh --dry-run` chỉ hiển thị cron dự kiến.
-- `automation/vci_safe_run.sh` dùng khóa database, SQLite snapshot và kiểm tra chất lượng.
+- `automation/setup_cron.sh --dry-run` chỉ hiển thị cron dự kiến.
+- `automation/safe_run.sh` dùng khóa database, SQLite snapshot và kiểm tra chất lượng.
 - Exit code `75` của ingestion nghĩa là còn phần chưa hoàn tất; dữ liệu thành công được giữ.
 - Financials dùng `--resume-missing --resume-since-hours 144`; có lịch lấy bù các đêm tiếp theo.
 - News/events lưu vị trí tiếp tục để lỗi ở một số mã không chặn mọi mã phía sau.
 - `run_pipeline.py` cập nhật dữ liệu dẫn xuất và có ghi database; đây không phải lệnh test offline.
-- `fetch_vci_financial_data.py` vẫn được bot Excel import cho dữ liệu dự báo có bearer token.
+- `vci_forecasts.py` vẫn được bot Excel import cho dữ liệu dự báo có bearer token.
 
 ## Quy ước tên và endpoint
 

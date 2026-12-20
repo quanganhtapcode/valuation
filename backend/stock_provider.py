@@ -12,9 +12,9 @@ load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 
 import pandas as pd
 from datetime import datetime
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.market_standard import chart_percent
-from backend.vci_data_access import VCIDataAccess
+from backend.vci_db import VCIDataAccess
 from backend.services.source_priority import apply_peer_source_priority, get_screening_metrics_map, get_stats_financial_metrics_map, get_ratio_daily_metrics_map
 
 logger = logging.getLogger(__name__)

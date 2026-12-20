@@ -4,7 +4,7 @@ import logging
 
 from flask import Blueprint, jsonify, request
 
-from backend.services.news_service import NewsService
+from backend.services.news import NewsService
 from backend.services.vci_news_sqlite import compact_news_item, default_news_db_path, get_meta_value, is_fresh, news_freshness_minutes, query_market_news
 
 from .deps import cache_func, cache_ttl

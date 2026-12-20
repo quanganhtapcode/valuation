@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from backend.services.vci_news_sqlite import news_freshness_minutes
-from backend.updater.batch_news import RequestPacer, TABS, pending_batch
+from backend.updater.news import RequestPacer, TABS, pending_batch
 
 
 class NewsPacingTests(unittest.TestCase):
@@ -13,7 +13,7 @@ class NewsPacingTests(unittest.TestCase):
         self.assertEqual(tasks, [("BBB", t) for t in list(TABS)[:2]])
         self.assertEqual(deferred, 2 * len(TABS) - 3)
 
-    @patch("backend.updater.batch_news.time.monotonic", return_value=100)
+    @patch("backend.updater.news.time.monotonic", return_value=100)
     def test_retry_after_and_deadline(self, clock):
         pacer = RequestPacer(4, 120)
         self.assertTrue(pacer.wait())

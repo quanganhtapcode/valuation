@@ -4,6 +4,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+UNIT_DIR="$SCRIPT_DIR/systemd"
 
 echo "=============================================="
 echo "SETUP SYSTEMD SERVICE & TIMER"
@@ -11,17 +12,17 @@ echo "=============================================="
 
 # 1. Copy service & timer files to systemd
 echo "1. Installing service & timer files..."
-sudo cp "$SCRIPT_DIR/stock-fetch.service" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/stock-fetch.timer" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/market-ai-takeaways.service" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/market-ai-takeaways.timer" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/earnings-telegram.service" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/earnings-telegram.timer" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/vps-storage-clean.service" "$SCRIPT_DIR/vps-storage-clean.timer" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/vps-storage-monitor.service" "$SCRIPT_DIR/vps-storage-monitor.timer" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/valuation-data-backup.service" "$SCRIPT_DIR/valuation-data-backup.timer" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/valuation-backup-health.service" "$SCRIPT_DIR/valuation-backup-health.timer" /etc/systemd/system/
-sudo cp "$SCRIPT_DIR/p2p-history.service" "$SCRIPT_DIR/p2p-history.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/stock-fetch.service" /etc/systemd/system/
+sudo cp "$UNIT_DIR/stock-fetch.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/market-ai-takeaways.service" /etc/systemd/system/
+sudo cp "$UNIT_DIR/market-ai-takeaways.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/earnings-telegram.service" /etc/systemd/system/
+sudo cp "$UNIT_DIR/earnings-telegram.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/vps-storage-clean.service" "$UNIT_DIR/vps-storage-clean.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/vps-storage-monitor.service" "$UNIT_DIR/vps-storage-monitor.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/valuation-data-backup.service" "$UNIT_DIR/valuation-data-backup.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/valuation-backup-health.service" "$UNIT_DIR/valuation-backup-health.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR/p2p-history.service" "$UNIT_DIR/p2p-history.timer" /etc/systemd/system/
 
 # 2. Reload systemd
 echo "2. Reloading systemd daemon..."

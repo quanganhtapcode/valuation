@@ -5,7 +5,7 @@ NO vnstock quota used - completely free
 """
 
 import requests
-from backend.cache_utils import cache_get, cache_set
+from backend.cache import cache_get, cache_set
 from backend.singleflight import singleflight
 import logging
 import time

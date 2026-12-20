@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 from flask import Blueprint, Flask
 
-from backend.cache_utils import _global_cache
+from backend.cache import _global_cache
 from backend.data_sources.vci import VCIClient as VCI
 from backend.routes.stock import history
 

@@ -22,7 +22,7 @@ Run from the repository root:
 ```
 
 The default command only reports redundant indexes. `--apply` acquires the same
-per-database lock as `vci_safe_run.sh`, creates and verifies a compressed SQLite
+per-database lock as `safe_run.sh`, creates and verifies a compressed SQLite
 snapshot in `data/backups/sqlite-optimization/<UTC timestamp>/`, then migrates
 and compacts each of the explicitly listed databases. Run during a quiet
 period: VACUUM needs temporary disk space and a writer lock. Do not run standalone
@@ -94,7 +94,7 @@ Price history, news/events and financial statements now distinguish:
 - Exit 0: every requested task completed successfully (valid existing data may
   need no new rows).
 - Exit 75: partial/incomplete ingestion with old snapshots and committed
-  successes retained. `vci_safe_run.sh` retries without restoring the pre-run
+  successes retained. `safe_run.sh` retries without restoring the pre-run
   snapshot; after exhausted retries it validates row-count/quality thresholds,
   retains good progress and still returns 75. A partial run never prints
   `health check passed` as its final result.
@@ -138,10 +138,10 @@ Both paths record `last_run_reason` (`time_budget` or `consecutive_errors`) and
 For example, a limited news recovery under the usual backup/writer lock:
 
 ```sh
-bash automation/vci_safe_run.sh --name news_recovery --db data/sqlite/vci_news_events.sqlite --retries 0 --command '.venv/bin/python -m backend.updater.batch_news --incremental --workers 1 --retries 0 --max-runtime 90 --max-consecutive-errors 5'
+bash automation/safe_run.sh --name news_recovery --db data/sqlite/vci_news_events.sqlite --retries 0 --command '.venv/bin/python -m backend.updater.news --incremental --workers 1 --retries 0 --max-runtime 90 --max-consecutive-errors 5'
 ```
 
-`fetch_vci_financial_statement.py --resume-missing` now checks the **latest**
+`vci_financials.py --resume-missing` now checks the **latest**
 fetch_log entry per ticker. A recent error is retried even when an older fetch
 succeeded. It skips current successful tickers and is intended for continuing an
 interrupted recovery, not as a permanent replacement for periodic full refreshes.

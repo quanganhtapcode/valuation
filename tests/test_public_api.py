@@ -11,7 +11,7 @@ from flask import Flask, jsonify
 
 from backend.routes.public_resources import public_resources_bp
 from backend.services.api_http import cache_policy, register_api_http
-from backend.services.polymarket_selection import select_polymarket_events
+from backend.services.polymarket import select_polymarket_events
 
 
 class PublicApiTests(unittest.TestCase):

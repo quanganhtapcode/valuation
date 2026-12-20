@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from automation.update_p2p_history import save_snapshot
+from automation.p2p_history import save_snapshot
 
 
 class P2PHistoryTest(unittest.TestCase):

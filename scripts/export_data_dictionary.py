@@ -9,7 +9,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from backend.routes.market_exports import safe_cell
-from backend.sqlite_utils import open_readonly
+from backend.db import open_readonly
 from scripts.build_standard_data import OUTPUT
 
 

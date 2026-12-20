@@ -113,7 +113,7 @@ def main() -> None:
                                   * conn.execute('PRAGMA page_size').fetchone()[0],
                                   'redundant_indexes': [n for n in INDEXES[filename] if verify_index(conn, n)]}))
             continue
-        # Same lock as vci_safe_run.sh; never race a scheduled pipeline job.
+        # Same lock as safe_run.sh; never race a scheduled pipeline job.
         with Path(str(path) + '.safe-run.lock').open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
             backup = snapshot(path, archive)

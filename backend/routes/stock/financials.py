@@ -8,7 +8,7 @@ import os
 import sqlite3
 from pathlib import Path
 from flask import Blueprint, jsonify, request
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.market_standard import report_filter
 from backend.utils import validate_stock_symbol
 from .cache import _cache_get, _cache_set

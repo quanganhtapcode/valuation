@@ -204,7 +204,7 @@ def register(market_bp: Blueprint) -> None:
         cache_key = f"foreign_net_vci_{flow_type}"
 
         def fetch():
-            # 1. Try SQLite (written by fetch_vci_foreign.py cron)
+            # 1. Try SQLite (written by vci_foreign.py cron)
             db = _read_net_from_sqlite()
             if db and _is_fresh(db.get("fetched_at")):
                 raw_list = db["buyList"] if flow_type == "buy" else db["sellList"]

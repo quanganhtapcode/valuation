@@ -6,8 +6,8 @@ import logging
 from flask import Blueprint, jsonify
 
 from backend.utils import validate_stock_symbol
-from backend.cache_utils import cache_get, cache_set
-from backend.db_path import ROOT
+from backend.cache import cache_get, cache_set
+from backend.db import ROOT
 
 
 logger = logging.getLogger(__name__)

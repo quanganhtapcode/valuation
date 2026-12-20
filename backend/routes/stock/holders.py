@@ -7,8 +7,8 @@ import sqlite3
 
 from flask import Blueprint, jsonify
 
-from backend.cache_utils import cache_get, cache_set
-from backend.db_path import db_file
+from backend.cache import cache_get, cache_set
+from backend.db import db_file
 from backend.utils import validate_stock_symbol
 
 

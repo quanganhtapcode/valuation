@@ -35,33 +35,38 @@ frontend-next/src/
 
 ```text
 backend/
+  db.py                 Đường dẫn SQLite (db_file("screening")) và kết nối chỉ đọc
   routes/               Flask route registration và HTTP handlers
-  services/             Nghiệp vụ và dịch vụ dữ liệu
+  services/             Nghiệp vụ và dịch vụ dữ liệu (không phụ thuộc Flask)
   data_sources/         Các client thị trường
-  updater/              Batch jobs dùng trực tiếp dịch vụ backend
+  updater/              Batch jobs: price_history, news, valuations, market_ai_takeaways
 scripts/
-  fetchers/             Crawler theo nguồn và loại dữ liệu
+  fetch/                Crawler theo nguồn: vci_<dữ liệu>.py, fireant_<dữ liệu>.py
+  ai_analysis.py        Sinh phân tích AI cho báo cáo mới
+  ticker_catalog.py     Tạo frontend-next/public/ticker_data.json
   financials/
     storage.py          Ghi báo cáo tài chính, provenance và quyền sở hữu dữ liệu
     import_ssi.py       Nhập JSONL SSI vào SQLite
     merge_ssi.py        Ghép dữ liệu SSI vào dữ liệu Vietcap
-automation/             Lịch chạy, service/timer, backup và script vận hành
+automation/             Job vận hành: safe_run.sh, backup.py, excel_updater.py...
+  systemd/              File service/timer/slice; setup_systemd.sh cài từ đây
+  nginx/                Cấu hình rate limit
 ```
 
 - Tên module, hàm và biến dùng snake_case; class dùng PascalCase, hằng số dùng
   UPPER_SNAKE_CASE; thụt đầu dòng bằng 4 dấu cách.
-- Crawler dùng `fetch_<source>_<dataset>.py`. Ví dụ crawler chỉ số nằm trong
-  `scripts/fetchers/fetch_vci_index_history.py`; cron và installer đều gọi tên cụ thể.
+- Crawler dùng `scripts/fetch/<source>_<dataset>.py`. Ví dụ crawler chỉ số nằm trong
+  `scripts/fetch/vci_index_history.py`; cron và installer đều gọi tên cụ thể.
 - Job chỉ số hằng ngày trong installer dùng `--incremental`: bắt đầu từ trang
   mới nhất, đọc đến mốc dữ liệu đã có và làm mới chồng lấn 7 ngày. Crawler kiểm
   tra thứ tự ngày, không báo thành công khi phản hồi API lỗi hoặc giới hạn trang
   chưa phủ được khoảng thiếu. Chạy không có cờ để backfill/refresh lịch sử cũ.
-- Công cụ xử lý dữ liệu offline không đặt lẫn trong `fetchers`. CLI mới:
+- Công cụ xử lý dữ liệu offline không đặt lẫn trong `fetch`. CLI mới:
 
   ```bash
   .venv/bin/python -m scripts.financials.import_ssi --help
   .venv/bin/python -m scripts.financials.merge_ssi --help
-  .venv/bin/python scripts/fetchers/fetch_vci_index_history.py --help
+  .venv/bin/python scripts/fetch/vci_index_history.py --help
   ```
 
 - Service/timer giữ tên đã triển khai. Đổi tên script mà systemd/cron đang gọi
@@ -75,7 +80,7 @@ trung vào tên crawler chỉ số, ranh giới crawler/importer và cách phân
 hook/context/layout của React. Import và CLI đã được cập nhật đồng bộ.
 
 Một số module còn lớn: `reportGenerator.ts`, `FinancialsTab.tsx`,
-`downloads.py`, `valuation_service.py`, `fetch_vci_financial_statement.py`.
+`downloads.py`, `valuation.py`, `vci_financials.py`.
 Chúng cần một đợt tách theo trách nhiệm và kiểm tra hợp đồng dữ liệu riêng;
 không nên chỉ chia file theo số dòng. Các nhóm route đã được tách theo trách nhiệm: `companies.py`, `financials.py`,
 `metrics.py`, `peers.py`, `freshness.py`; định giá và độ nhạy nằm trong `valuation.py`.

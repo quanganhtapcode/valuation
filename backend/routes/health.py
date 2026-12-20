@@ -20,11 +20,11 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from flask import Blueprint, jsonify, request
-from backend.cache_utils import cache_stats, cache_invalidate_namespaces
+from backend.cache import cache_stats, cache_invalidate_namespaces
 from backend.services.vci_news_sqlite import news_freshness_minutes
 from backend.telemetry import get_latency_metrics
-from backend.sqlite_utils import read_connection
-from backend.db_path import db_file
+from backend.db import read_connection
+from backend.db import db_file
 from .stock.cache import _cache_get, _cache_set
 
 logger = logging.getLogger(__name__)

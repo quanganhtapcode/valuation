@@ -6,7 +6,7 @@ import logging
 import sqlite3
 from datetime import datetime
 from flask import Blueprint, jsonify
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.utils import validate_stock_symbol
 
 logger = logging.getLogger(__name__)

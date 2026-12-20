@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh derived data that is not owned by the ingestion cron jobs.
 
-Canonical SQLite fetchers are scheduled by automation/setup_cron_vps.sh.
+Canonical SQLite fetchers are scheduled by automation/setup_cron.sh.
 This systemd entrypoint only rebuilds the security universe and valuation cache,
 so it does not duplicate price, news, company, or financial-statement fetches.
 """
@@ -11,9 +11,9 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from backend.cache_utils import cache_invalidate_namespaces
+from backend.cache import cache_invalidate_namespaces
 from backend.security_master import refresh_security_master
-from backend.updater.batch_valuations import run_batch_valuations
+from backend.updater.valuations import run_batch_valuations
 
 
 BASE_DIR = Path(__file__).resolve().parent

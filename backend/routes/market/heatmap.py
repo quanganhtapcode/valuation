@@ -4,12 +4,12 @@ import logging
 import math
 import os
 
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 
 from flask import Blueprint, jsonify, request
 
 from .deps import cache_func, cache_ttl
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.data_sources.vci import VCIClient
 
 logger = logging.getLogger(__name__)

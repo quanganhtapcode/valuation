@@ -4,7 +4,7 @@ import unittest
 from contextlib import closing
 from datetime import date, timedelta
 
-from scripts.fetchers.generate_ai_analysis import company_mentioned, company_news_quarter, fetch_disclosures
+from scripts.ai_analysis import company_mentioned, company_news_quarter, fetch_disclosures
 
 
 class NewsIdentityTests(unittest.TestCase):

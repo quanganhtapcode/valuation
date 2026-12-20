@@ -21,7 +21,7 @@ if not __package__:
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from scripts.fetchers.fetch_vci_financial_statement import SECTION_TABLE_MAP, _ensure_wide_table, ensure_schema, upsert_metrics
+from scripts.fetch.vci_financials import SECTION_TABLE_MAP, _ensure_wide_table, ensure_schema, upsert_metrics
 from scripts.financials.storage import write_statement
 
 

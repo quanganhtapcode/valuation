@@ -11,15 +11,15 @@ from threading import BoundedSemaphore, Lock
 import time
 from pathlib import Path
 
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import db_file
-from backend.services.news_service import NewsService
+from backend.db import db_file
+from backend.services.news import NewsService
 from backend.utils import validate_stock_symbol
 from backend.services.vci_news_sqlite import compact_news_item, query_news_for_symbol, default_news_db_path
-from backend.cache_utils import cache_get, cache_set
+from backend.cache import cache_get, cache_set
 
 
 logger = logging.getLogger(__name__)
@@ -82,7 +82,7 @@ def _snapshot(symbol: str, tabs: tuple[str, ...]) -> dict:
 
 
 def _refresh_symbol(symbol: str) -> None:
-    from backend.updater.batch_news import _fetch_tab, _init_db, _store_result
+    from backend.updater.news import _fetch_tab, _init_db, _store_result
 
     try:
         db_path = Path(db_file("news_events"))

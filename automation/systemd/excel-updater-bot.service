@@ -1,0 +1,21 @@
+[Unit]
+Description=VietCap Excel Updater Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/valuation
+Slice=valuation.slice
+Environment="PYTHONUNBUFFERED=1"
+Environment="EXCEL_DOWNLOAD_WORKERS=5"
+Environment="EXCEL_UPLOAD_WORKERS=5"
+EnvironmentFile=/var/www/valuation/.env
+ExecStart=/var/www/valuation/.venv/bin/python3 /var/www/valuation/automation/excel_updater.py --listen
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

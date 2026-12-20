@@ -9,7 +9,7 @@ import sqlite3
 import logging
 from typing import Optional
 
-from backend.db_path import db_file
+from backend.db import db_file
 
 logger = logging.getLogger(__name__)
 

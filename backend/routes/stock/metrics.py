@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import logging
 from flask import Blueprint, jsonify, request
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.utils import validate_stock_symbol
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 
 logger = logging.getLogger(__name__)
 

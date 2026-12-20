@@ -12,8 +12,8 @@ from typing import Any
 import requests as http_requests
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import db_file
-from backend.sqlite_utils import read_connection
+from backend.db import db_file
+from backend.db import read_connection
 
 from backend.services.market_sessions import expected_session_date
 
@@ -30,7 +30,7 @@ _VCI_INDEX_VALUATION_URL = (
 _VCI_OHLC_URL = "https://trading.vietcap.com.vn/api/chart/OHLCChart/gap-chart"
 _VCI_BREADTH_URL = "https://iq.vietcap.com.vn/api/iq-insight-service/v1/market-watch/breadth"
 
-# SQLite written daily by scripts/fetchers/fetch_vci_valuation.py
+# SQLite written daily by scripts/fetch/vci_valuation.py
 _VALUATION_SQLITE = Path(db_file("valuation"))
 
 

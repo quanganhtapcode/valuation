@@ -9,7 +9,7 @@ from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 
-from backend import db_path
+from backend.db import db_file
 from backend.market_standard import projection, select_columns
 from backend.routes.market_exports import DATASETS
 
@@ -30,10 +30,10 @@ def sources():
     for key, dataset in DATASETS.items():
         yield key.replace("-", "_"), dataset.path(), dataset.table, dataset.fields
     for table in ("stats_financial", "stats_financial_history", "stock_metrics_provenance"):
-        yield table, db_path.db_file("stats_financial"), table, None
-    yield "shareholders", db_path.db_file("shareholders"), "shareholders", None
+        yield table, db_file("stats_financial"), table, None
+    yield "shareholders", db_file("shareholders"), "shareholders", None
     for table in (*STATEMENTS, "statement_metrics", "statement_provenance"):
-        yield table, db_path.db_file("financials"), table, None
+        yield table, db_file("financials"), table, None
 
 
 def copy_table(conn, name, table, fields, *, refresh=False):

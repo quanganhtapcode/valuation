@@ -17,7 +17,7 @@ from backend.routes.stock.details import _clean_stock_response
 from backend.routes.stock.overview import _build_ratio_history
 from backend.services.source_priority import _load_screening_rows
 from backend.stock_provider import StockDataProvider
-from backend.vci_data_access import VCIDataAccess
+from backend.vci_db import VCIDataAccess
 from scripts.build_standard_data import build
 
 
@@ -86,7 +86,7 @@ class StandardDataTests(unittest.TestCase):
         provider = StockDataProvider.__new__(StockDataProvider)
         provider.vci = VCIDataAccess()
         provider._company_profiles_cache = {}
-        with (patch("backend.vci_data_access.db_file", return_value=self.path),
+        with (patch("backend.vci_db.db_file", return_value=self.path),
               patch.object(provider.vci, "get_overview_data", return_value={"name": "FPT", "floor_price": 44})):
             data = provider._get_data_from_db("FPT", "year")
         self.assertEqual(data["floor"], 44)

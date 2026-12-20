@@ -16,11 +16,11 @@ from typing import Callable
 from flask import Blueprint, jsonify, request, send_file
 from openpyxl import Workbook
 
-from backend import db_path
+from backend.db import db_file
 from backend.services.export_labels import language, localized, variable_labels
 from backend.services.stata_export import write_stata
 from backend.market_standard import projection, select_columns
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 from backend.routes.downloads import rate_limit_download
 
 logger = logging.getLogger(__name__)
@@ -68,7 +68,7 @@ DATASETS = {
     'index-valuations': Dataset(
         'P/E, P/B và giá VNINDEX',
         'VNINDEX valuations and prices',
-        partial(db_path.db_file, "valuation"),
+        partial(db_file, "valuation"),
         'valuation_history',
         'date,pe,pb,vnindex,open,high,low,close,volume,ema50',
         'date',
@@ -76,7 +76,7 @@ DATASETS = {
     'index-prices': Dataset(
         'Lịch sử chỉ số thị trường',
         'Market index history',
-        partial(db_path.db_file, "index_history"),
+        partial(db_file, "index_history"),
         'market_index_history',
         'symbol,tradingDate,openIndex,highestIndex,lowestIndex,closeIndex,totalVolume,totalValue,indexChange,percentIndexChange',
         'tradingDate',
@@ -85,7 +85,7 @@ DATASETS = {
     'stock-prices': Dataset(
         'Lịch sử giá cổ phiếu',
         'Stock price history',
-        partial(db_path.db_file, "prices"),
+        partial(db_file, "prices"),
         'stock_price_history',
         'symbol,time,open,high,low,close,volume',
         'time',
@@ -97,7 +97,7 @@ DATASETS = {
     'daily-ratios': Dataset(
         'P/E, P/B cổ phiếu theo ngày',
         'Daily stock PE and PB',
-        partial(db_path.db_file, "ratio_daily"),
+        partial(db_file, "ratio_daily"),
         'ratio_daily_history',
         'ticker,trading_date,pe,pb',
         'trading_date',
@@ -106,7 +106,7 @@ DATASETS = {
     'companies': Dataset(
         'Danh mục doanh nghiệp và ngành',
         'Company and sector directory',
-        partial(db_path.db_file, "company"),
+        partial(db_file, "company"),
         'companies',
         'ticker,organ_name,en_organ_name,floor,icb_code1,icb_name1,icb_code2,icb_name2,icb_code3,icb_name3,icb_code4,icb_name4,fetched_at',
         symbol_column='ticker',
@@ -114,7 +114,7 @@ DATASETS = {
     'screener': Dataset(
         'Bộ lọc cổ phiếu — bản mới nhất',
         'Latest stock screener snapshot',
-        partial(db_path.db_file, "screening"),
+        partial(db_file, "screening"),
         'screening_data',
         'ticker,exchange,marketPrice,marketCap,accumulatedVolume,accumulatedValue,dailyPriceChangePercent,ttmPe,ttmPb,ttmRoe,netMargin,grossMargin,revenueGrowthYoy,npatmiGrowthYoyQm1,viSector,enSector,fetched_at',
         symbol_column='ticker',
@@ -142,7 +142,7 @@ DATASETS = {
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
         'Company news and events',
-        partial(db_path.db_file, "news_events"),
+        partial(db_file, "news_events"),
         'items',
         'symbol,tab,public_date,title',
         'public_date',
@@ -161,7 +161,7 @@ DATASETS = {
     'market-breadth': Dataset(
         'Độ rộng thị trường trên EMA50',
         'Market breadth above EMA50',
-        partial(db_path.db_file, "valuation"),
+        partial(db_file, "valuation"),
         'ema_breadth_history',
         'trading_date,above_count,total_count,above_percent',
         'trading_date',

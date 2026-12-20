@@ -9,7 +9,7 @@ from typing import Any
 from flask import Blueprint, jsonify, request
 
 from backend.data_sources.vci import VCIClient
-from backend.services.news_service import NewsService
+from backend.services.news import NewsService
 from backend.services.vci_news_sqlite import compact_news_item, default_news_db_path, query_market_news
 
 from .valuation_chart import fetch_vci_index_valuation_payload

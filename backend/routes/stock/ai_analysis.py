@@ -6,7 +6,7 @@ import sqlite3
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import db_file
+from backend.db import db_file
 
 logger = logging.getLogger(__name__)
 

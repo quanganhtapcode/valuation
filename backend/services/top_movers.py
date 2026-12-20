@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from backend.services.market_sessions import VN_TZ, expected_session_date
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 
 
 def top_movers_from_screener_sqlite(

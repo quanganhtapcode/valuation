@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 from urllib.parse import urlsplit, urlunsplit
 
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.services.ai_providers import generate
 from backend.services.market_sessions import VN_TZ, expected_session_date
 from backend.services.vci_news_sqlite import (

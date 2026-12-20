@@ -16,14 +16,14 @@ from __future__ import annotations
 import logging
 import os
 
-from backend.sqlite_utils import read_connection
+from backend.db import read_connection
 
 import pandas as pd
 from .cache import _cache_get, _cache_set
 
 from flask import Blueprint, jsonify, request
 
-from backend.db_path import db_file
+from backend.db import db_file
 from backend.extensions import get_provider
 
 

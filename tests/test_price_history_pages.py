@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from backend.data_sources.vci import VCIClient
-from backend.updater import update_price_history as updater
+from backend.updater import price_history as updater
 
 
 class PriceHistoryPageTests(unittest.TestCase):

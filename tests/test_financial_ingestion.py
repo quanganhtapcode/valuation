@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from scripts.fetchers import fetch_vci_financial_statement as fetch
+from scripts.fetch import vci_financials as fetch
 
 
 class IngestionTests(unittest.TestCase):

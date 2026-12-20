@@ -1,6 +1,6 @@
-from .stock_service import StockService
-from .valuation_service import ValuationService
-from .news_service import NewsService
+from .stocks import StockService
+from .valuation import ValuationService
+from .news import NewsService
 from .gold import GoldService
 
 __all__ = ['StockService', 'ValuationService', 'NewsService', 'GoldService']

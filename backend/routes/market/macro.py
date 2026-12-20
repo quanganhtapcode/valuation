@@ -517,7 +517,7 @@ def register(market_bp: Blueprint) -> None:
         """All FireAnt macro indicators from SQLite, grouped by type.
         ?types=GDP,Trade  — filter by type
         ?full=1           — return all indicators (no _FA_EXPOSED filter)
-        Cache 6h — refreshed by scripts/fetchers/fetch_fireant_macro.py cron."""
+        Cache 6h — refreshed by scripts/fetch/fireant_macro.py cron."""
         try:
             types_param = request.args.get('types', '')
             full = request.args.get('full', '0') == '1'
