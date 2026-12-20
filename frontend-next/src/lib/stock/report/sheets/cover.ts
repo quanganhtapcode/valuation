@@ -2,20 +2,21 @@ import ExcelJS from 'exceljs';
 import { I, type CoordRegistry } from '../layout';
 import { BLUE, FONT, MUTED, TITLE_BAND, colLetter } from '../style';
 
-const CONTENTS: [string, string][] = [
-    ['Summary', 'Fair value by model, weights and verdict'],
-    ['Assumptions', 'All model inputs: price, rates, growth, weights'],
-    ['Income Statement', 'Five-year historical income statement'],
-    ['Balance Sheet', 'Five-year historical balance sheet'],
-    ['Cash Flow', 'Five-year historical cash flow statement'],
-    ['Key Ratios', 'Margins, returns and leverage'],
-    ['FCFE Model', 'Free cash flow to equity DCF'],
-    ['FCFF Model', 'Free cash flow to firm DCF'],
-    ['Comparables', 'Justified P/E and P/B'],
-    ['Sensitivity', 'Model coverage and DCF sensitivity'],
-    ['Sector Peers', 'Peer multiples used for the medians'],
-    ['Forecast Drivers', 'Historical growth and forecast inputs'],
-    ['Model Audit', 'Data sources and valuation policy'],
+const CONTENTS: [string, string, string][] = [
+    ['Summary', 'Summary', 'Fair value by model, weights and verdict'],
+    ['Sensitivity', '   Sensitivity', 'Model coverage and DCF sensitivity'],
+    ['Assumptions', 'Assumptions', 'All model inputs: price, rates, growth, weights'],
+    ['Sector Peers', '   Sector Peers', 'Peer multiples used for the medians'],
+    ['Model Audit', '   Model Audit', 'Data sources and valuation policy'],
+    ['Income Statement', 'Model', 'Statements and valuation schedules, stacked'],
+    ['Income Statement', '   Income Statement', 'Five-year historical income statement'],
+    ['Balance Sheet', '   Balance Sheet', 'Five-year historical balance sheet'],
+    ['Cash Flow', '   Cash Flow', 'Five-year historical cash flow statement'],
+    ['Key Ratios', '   Key Ratios', 'Margins, returns and leverage'],
+    ['Forecast Drivers', '   Forecast Drivers', 'Historical growth and forecast inputs'],
+    ['FCFE Model', '   FCFE Model', 'Free cash flow to equity DCF'],
+    ['FCFF Model', '   FCFF Model', 'Free cash flow to firm DCF'],
+    ['Comparables', '   Comparables', 'Justified P/E and P/B'],
 ];
 
 /** Cover: title, table of contents with links, and model checks (0 = OK). */
@@ -52,11 +53,12 @@ export function createCoverSheet(sheet: ExcelJS.Worksheet, symbol: string, coord
     heading(7, 2, 'Table of Contents');
     heading(7, 5, 'Model Checks');
 
-    CONTENTS.forEach(([target, text], i) => {
+    CONTENTS.forEach(([target, label, text], i) => {
         const r = 9 + i;
+        const top = !label.startsWith(' ');
         const link = sheet.getCell(r, 2);
-        link.value = { text: target, hyperlink: `#'${target}'!A1`, tooltip: `Open ${target}` };
-        link.font = font(11, { color: { argb: BLUE }, underline: true });
+        link.value = { text: label, hyperlink: `#'${target}'!A1`, tooltip: `Go to ${label.trim()}` };
+        link.font = font(top ? 11 : 10, { color: { argb: BLUE }, underline: true, bold: top });
         const desc = sheet.getCell(r, 3);
         desc.value = text;
         desc.font = font(10, { color: { argb: '000000' } });

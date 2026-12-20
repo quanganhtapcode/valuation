@@ -15,6 +15,7 @@ import { createSensitivitySheet } from './sheets/sensitivity';
 import { createSummarySheet } from './sheets/summary';
 import { styleWorkbook, toNumber } from './style';
 import { createCoverSheet } from './sheets/cover';
+import { consolidate } from './merge';
 
 export class ReportGenerator {
     private toast: { show?: (msg: string, type: string) => void; hide?: () => void };
@@ -153,6 +154,13 @@ export class ReportGenerator {
         // Sheet order is already set by worksheet creation order above
 
         createCoverSheet(wsCover, symbol, coordReg);
+        // Four sheets like a banking model: Cover, Summary (outputs),
+        // Assumptions (inputs) and one Model sheet with every schedule stacked.
+        consolidate(wb, [
+            ['Summary', ['Summary', 'Sensitivity']],
+            ['Assumptions', ['Assumptions', 'Sector Peers', 'Model Audit']],
+            ['Model', ['Income Statement', 'Balance Sheet', 'Cash Flow', 'Key Ratios', 'Forecast Drivers', 'FCFE Model', 'FCFF Model', 'Comparables'], `FINANCIAL MODEL — ${symbol}`],
+        ]);
         styleWorkbook(wb);
         return wb;
     }

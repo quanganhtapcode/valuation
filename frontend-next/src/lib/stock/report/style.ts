@@ -1,5 +1,6 @@
 import ExcelJS from 'exceljs';
 import { I } from './layout';
+import { parts } from './merge';
 
 // ─── Color constants ─────────────────────────────────────────────────────────
 export const DARK         = '00308C';
@@ -100,13 +101,27 @@ const MEDIUM: ExcelJS.Border = { style: 'medium', color: { argb: '000000' } };
 const BLUE_RULE: ExcelJS.Border = { style: 'medium', color: { argb: BLUE } };
 
 /** Section band in the house style (light blue, blue bold text). */
-export function band(sheet: ExcelJS.Worksheet, row: number, text: string, cols: number) {
+export function band(sheet: ExcelJS.Worksheet, row: number, text: string, cols: number, size = 12) {
     for (let c = 1; c <= cols; c++) sheet.getCell(row, c).fill = solid(SECTION_BG);
     const cell = sheet.getCell(row, 1);
     cell.value = text;
-    cell.font = { name: FONT, size: 12, bold: true, color: { argb: BLUE } };
+    cell.font = { name: FONT, size, bold: true, color: { argb: BLUE } };
     cell.alignment = { horizontal: 'left', vertical: 'middle' };
-    sheet.getRow(row).height = 19;
+    sheet.getRow(row).height = size + 8;
+}
+
+/** Sub-section heading inside a part: bold navy text, no fill. */
+function subheading(sheet: ExcelJS.Worksheet, row: number, text: string, cols: number) {
+    for (let c = 1; c <= cols; c++) {
+        const cell = sheet.getCell(row, c);
+        cell.fill = { type: 'pattern', pattern: 'none' };
+        cell.border = {};
+    }
+    const cell = sheet.getCell(row, 1);
+    cell.value = text;
+    cell.font = { name: FONT, size: 10, bold: true, color: { argb: TITLE_BAND } };
+    cell.alignment = { horizontal: 'left', vertical: 'middle' };
+    sheet.getRow(row).height = 18;
 }
 
 /** Restyles every sheet into the house style after the builders run. */
@@ -126,6 +141,7 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
             sheet.getColumn(5).width = 12;
         }
         const lastCol = Math.max(6, sheet.columnCount);
+        const meta = parts.get(sheet);
         // Section bands are full-width merges starting in column A below the title.
         const sectionRows = new Set<number>();
         for (const range of sheet.model.merges) {
@@ -163,12 +179,20 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
                 row.height = 42;
                 return;
             }
-            if (sectionRows.has(r)) {
+            if (meta?.titles.has(r)) {
                 const text = String(sheet.getCell(r, 1).value ?? '').trim();
-                band(sheet, r, text, lastCol);
+                band(sheet, r, text, lastCol, 13);
                 for (let c = 1; c <= lastCol; c++) sheet.getCell(r, c).border = {};
                 return;
             }
+            if (sectionRows.has(r)) {
+                const text = String(sheet.getCell(r, 1).value ?? '').trim();
+                if (meta) subheading(sheet, r, text, lastCol);
+                else band(sheet, r, text, lastCol);
+                for (let c = 1; c <= lastCol && !meta; c++) sheet.getCell(r, c).border = {};
+                return;
+            }
+            const noteRow = r === 2 || !!meta?.notes.has(r);
             let height = 15;
             row.eachCell({ includeEmpty: true }, cell => {
                 if (cell.isMerged && cell.master.address !== cell.address) {
@@ -196,9 +220,9 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
                 else if (input || (number && !muted)) fontColor = BLUE;
                 else if (muted) fontColor = MUTED;
                 cell.font = {
-                    ...rest, name: FONT, size: r === 2 || muted ? 9 : 10,
+                    ...rest, name: FONT, size: noteRow || muted ? 9 : 10,
                     ...(header || total || grand ? { bold: true } : {}),
-                    ...(r === 2 ? { italic: true } : {}),
+                    ...(noteRow ? { italic: true } : {}),
                     color: { argb: fontColor },
                 };
                 if (header) {
@@ -210,8 +234,8 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
                 if ((total || grand) && Number(cell.col) > 1 && (number || formula)) cell.border = grand ? { top: THIN, bottom: MEDIUM } : { top: THIN };
                 const mapped = NUM_FORMATS[cell.numFmt ?? ''];
                 if (mapped) cell.numFmt = mapped;
-                if (r === 2) cell.alignment = { horizontal: 'left' };
-                cell.alignment = { ...cell.alignment, vertical: 'middle', wrapText: r !== 2 && typeof cell.value === 'string' };
+                if (noteRow) cell.alignment = { horizontal: 'left' };
+                cell.alignment = { ...cell.alignment, vertical: 'middle', wrapText: !noteRow && typeof cell.value === 'string' };
                 if (!header && cell.alignment.horizontal !== 'center' && (number || formula)) cell.alignment = { ...cell.alignment, horizontal: 'right' };
                 if (formula && cell.formula.startsWith('=')) cell.value = { formula: cell.formula.slice(1), result: cell.result };
                 if (input) {
@@ -221,7 +245,7 @@ export function styleWorkbook(workbook: ExcelJS.Workbook) {
                 if (typeof cell.value === 'string' || hyperlink) {
                     const width = mergedWidths.get(cell.address) ?? sheet.getColumn(Number(cell.col)).width ?? 12;
                     let lines = Math.max(1, Math.ceil(cell.text.length / Math.max(1, width - 3)));
-                    if (header || r === 2) lines = 1;
+                    if (header || noteRow) lines = 1;
                     height = Math.max(height, Math.min(72, lines * 14 + 2));
                 }
             });
