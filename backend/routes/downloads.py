@@ -53,6 +53,24 @@ STOCK_METRICS_SOURCE_NOTE_EN = (
 # public market API, so keeping this path CPU-light matters more than a
 # marginally smaller download.
 EXPORT_ZIP_COMPRESSLEVEL = 1
+# Bulk exports are built in their own folder so files that outlive a request
+# (worker killed mid-export, direct calls from scripts) can be swept later.
+EXPORT_TEMP_DIR = Path(tempfile.gettempdir()) / "valuation-exports"
+# Longer than the gunicorn --timeout (600s), so no in-flight export is removed.
+EXPORT_TEMP_MAX_AGE_SECONDS = 60 * 60
+
+
+def _new_export_temp_path(prefix: str, suffix: str) -> str:
+    """Create an empty export file and remove stale ones left by earlier requests."""
+    EXPORT_TEMP_DIR.mkdir(mode=0o700, exist_ok=True)
+    cutoff = time.time() - EXPORT_TEMP_MAX_AGE_SECONDS
+    for stale in EXPORT_TEMP_DIR.iterdir():
+        try:
+            if stale.is_file() and stale.stat().st_mtime < cutoff:
+                stale.unlink()
+        except OSError:
+            pass
+    return tempfile.NamedTemporaryFile(prefix=prefix, suffix=suffix, dir=EXPORT_TEMP_DIR, delete=False).name
 STOCK_METRIC_COLUMNS = (
     ("period_date", "Kỳ dữ liệu", "text"),
     ("pe", "P/E", "multiple"),
@@ -1135,7 +1153,7 @@ def financial_bulk_export():
             if requested_format == "dta":
                 single = len(selected_tables) == 1
                 suffix = ".dta" if single else ".zip"
-                output_path = tempfile.NamedTemporaryFile(prefix="financial-export-", suffix=suffix, delete=False).name
+                output_path = _new_export_temp_path("financial-export-", suffix)
                 temporary_paths.append(output_path)
                 if single:
                     table = selected_tables[0][1]
@@ -1156,7 +1174,7 @@ def financial_bulk_export():
                     mimetype = "application/zip"
             elif requested_format == "xlsx":
                 from openpyxl import Workbook
-                output_path = tempfile.NamedTemporaryFile(prefix="financial-export-", suffix=".xlsx", delete=False).name
+                output_path = _new_export_temp_path("financial-export-", ".xlsx")
                 temporary_paths.append(output_path)
                 single_ticker = len(tickers) == 1
                 workbook = Workbook(write_only=not single_ticker)
@@ -1233,7 +1251,7 @@ def financial_bulk_export():
                 download_name = "financial-statements.xlsx"
                 mimetype = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             else:
-                output_path = tempfile.NamedTemporaryFile(prefix="financial-export-", suffix=".zip", delete=False).name
+                output_path = _new_export_temp_path("financial-export-", ".zip")
                 temporary_paths.append(output_path)
                 with zipfile.ZipFile(
                     output_path, "w", compression=zipfile.ZIP_DEFLATED,
@@ -1291,6 +1309,14 @@ def financial_bulk_export():
             except OSError:
                 pass
         return jsonify({"success": False, "error": str(exc)}), 500
+    except BaseException:
+        # Greenlet kill or worker shutdown while building: don't leave the file.
+        for path in temporary_paths:
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+        raise
 
 # Download rate limiting - track downloads per IP
 download_tracker = defaultdict(list)
@@ -1424,7 +1450,7 @@ def stock_excel_bulk():
         r2_client = get_r2_client()
         if not r2_client.is_configured:
             return jsonify({"success": False, "error": "R2 is not configured"}), 503
-        temporary_path = tempfile.NamedTemporaryFile(prefix="vietcap-excel-", suffix=".zip", delete=False).name
+        temporary_path = _new_export_temp_path("vietcap-excel-", ".zip")
         found = 0
         with zipfile.ZipFile(temporary_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
             for ticker in tickers:
