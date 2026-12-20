@@ -1,14 +1,14 @@
 'use client';
 
 
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { useCallback, useState } from 'react';
 import Image from 'next/image';
 import { Card } from '@tremor/react';
 import { siteConfig } from '@/config/siteConfig';
 import { fetchMarketTakeaways, MarketTakeawaysData } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import { useVisiblePolling } from '@/hooks/useVisiblePolling';
 import NewsSourceLogos from './NewsSourceLogos';
 

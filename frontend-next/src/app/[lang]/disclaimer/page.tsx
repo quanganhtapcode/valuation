@@ -1,5 +1,5 @@
 import LegalDocument from '@/components/LegalDocument/LegalDocument';
-import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/disclaimer', {
     vi: { title: 'Tuyên Bố Miễn Trừ Trách Nhiệm', description: 'Giới hạn trách nhiệm khi sử dụng dữ liệu, công cụ định giá và phân tích cổ phiếu trên Quang Anh Stocks.' },

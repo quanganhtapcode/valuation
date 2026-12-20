@@ -1,5 +1,5 @@
 
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 export interface MacroPoint {
     date: string;
     close: number;

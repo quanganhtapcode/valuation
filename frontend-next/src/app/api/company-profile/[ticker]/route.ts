@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { getCompanyProfile } from '@/lib/companyProfile.server';
-import { apiError } from '@/lib/apiResponse';
+import { getCompanyProfile } from '@/lib/stock/companyProfile.server';
+import { apiError } from '@/lib/api/response';
 
 export async function GET(
     request: Request,

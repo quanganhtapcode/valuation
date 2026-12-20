@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import SidebarCard from './SidebarCard';
-import { fetchPolymarketEvents, PolymarketEvent } from '@/lib/polymarketApi';
+import { fetchPolymarketEvents, PolymarketEvent } from '@/lib/api/polymarket';
 import MarketChange from './MarketChange';
 import { useVisiblePolling } from '@/hooks/useVisiblePolling';
 import { useI18n } from '@/contexts/LanguageContext';

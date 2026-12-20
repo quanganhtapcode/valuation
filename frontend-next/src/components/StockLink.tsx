@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { ComponentProps } from 'react';
-import { prefetchStockData } from '@/lib/stockNavigationData';
-import { startStockNavigation } from '@/lib/stockNavigation';
+import { prefetchStockData } from '@/lib/stock/navigationData';
+import { startStockNavigation } from '@/lib/stock/navigation';
 
 /** Warm one intended destination, without fetching data for entire stock lists. */
 export default function StockLink({ symbol, prefetch = false, onMouseEnter, onFocus, onTouchStart, onNavigate, ...props }:

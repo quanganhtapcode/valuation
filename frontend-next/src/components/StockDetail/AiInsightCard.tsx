@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import type { TechnicalApiResponse } from '@/lib/stockTechnical';
+import type { TechnicalApiResponse } from '@/lib/stock/technical';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 
 // ── Types ────────────────────────────────────────────────────────────────
 

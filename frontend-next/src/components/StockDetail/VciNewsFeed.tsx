@@ -1,10 +1,10 @@
 'use client';
 
-import { apiUrl } from '@/lib/apiCore';
+import { apiUrl } from '@/lib/api/core';
 
 import { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import { fetchAPI } from '@/lib/api';
 import { StockTabDropdown } from './StockTabControls';
 

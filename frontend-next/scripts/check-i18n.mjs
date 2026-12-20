@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 
 const root = join(process.cwd(), 'src');
 const strict = process.argv.includes('--strict');
-const ignored = new Set(['lib/translations.ts', 'lib/i18nRouting.ts', 'lib/legalContent.ts']);
+const ignored = new Set(['lib/i18n/translations.ts', 'lib/i18n/routing.ts', 'lib/i18n/legal.ts']);
 const findings = [];
 
 function visit(path) {

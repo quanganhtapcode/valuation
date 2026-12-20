@@ -1,15 +1,15 @@
 'use client';
 
 import { DataTable, SortableHeader } from '@/components/ui/DataTable';
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 
-import { apiUrl } from '@/lib/apiCore';
+import { apiUrl } from '@/lib/api/core';
 
 import StockLink from '@/components/StockLink';
 import { useEffect, useMemo, useState } from 'react';
 import { useI18n } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
-import { localizedPath } from '@/lib/localePath';
+import { translations } from '@/lib/i18n/translations';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 type Release = {
     ticker: string;

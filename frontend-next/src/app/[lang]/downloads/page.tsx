@@ -3,15 +3,15 @@
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import LabelLanguage from '@/components/Downloads/LabelLanguage';
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiFetch } from '@/lib/apiFetch';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiFetch } from '@/lib/api/fetch';
 
-import { apiUrl, resolveApiLink } from '@/lib/apiCore';
+import { apiUrl, resolveApiLink } from '@/lib/api/core';
 
 import { ChangeEvent, useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import MarketDownloads from '@/components/Downloads/MarketDownloads';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 
 type Scope = 'ticker' | 'industry' | 'market';

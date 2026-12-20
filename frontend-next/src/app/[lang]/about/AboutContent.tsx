@@ -1,9 +1,9 @@
 'use client';
 
 
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import styles from './page.module.css';
 
 export default function AboutContent() {

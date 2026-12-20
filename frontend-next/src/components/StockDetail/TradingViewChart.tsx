@@ -1,6 +1,6 @@
 'use client';
 
-import { mergeLiveCandle, type LiveQuote, type DailyCandle } from '@/lib/liveCandle';
+import { mergeLiveCandle, type LiveQuote, type DailyCandle } from '@/lib/market/liveCandle';
 
 import { chartColors, getChartTheme, chartTooltipClass } from '@/lib/chartTheme';
 

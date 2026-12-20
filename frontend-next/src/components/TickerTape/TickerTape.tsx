@@ -1,10 +1,10 @@
 'use client';
 
-import { isStockDetailPath } from '@/lib/localePath';
+import { isStockDetailPath } from '@/lib/i18n/localePath';
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { getFFWS, FFPrice } from '@/lib/ffWS';
+import { getFFWS, FFPrice } from '@/lib/market/ffWS';
 
 interface TapeItem {
   channel: string;

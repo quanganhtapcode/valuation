@@ -1,6 +1,6 @@
 'use client';
 
-import { isStockDetailPath } from '@/lib/localePath';
+import { isStockDetailPath } from '@/lib/i18n/localePath';
 
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';

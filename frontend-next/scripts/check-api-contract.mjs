@@ -22,14 +22,14 @@ function load(name) {
         process: { env: { NODE_ENV: 'production' } },
         fetch: async (url, options) => { calls.push({ url, options }); return responseFactory(); },
         require: (id) => id.endsWith('.json')
-            ? JSON.parse(fs.readFileSync(path.join(root, 'src/lib', id), 'utf8'))
-            : load(id.replace('./', '')),
+            ? JSON.parse(fs.readFileSync(path.join(root, 'src/lib', path.dirname(name), id), 'utf8'))
+            : load(path.join(path.dirname(name), id)),
     }, { filename });
     memo.set(name, sandboxModule.exports);
     return sandboxModule.exports;
 }
-const { apiFetch, decodeApiEnvelope, withApiSchema } = load('apiFetch');
-const { apiUrl } = load('apiConfig');
+const { apiFetch, decodeApiEnvelope, withApiSchema } = load('api/fetch');
+const { apiUrl } = load('api/config');
 const plain = value => JSON.parse(JSON.stringify(value));
 for (const fixture of fixtures) {
     assert.deepEqual(plain(decodeApiEnvelope(fixture.envelope, fixture.shape)), fixture.payload, fixture.name);
@@ -60,7 +60,7 @@ assert.equal(calls.at(-1).options.method, 'POST');
 assert(!Object.keys(calls.at(-1).options.headers).some(key => key.toLowerCase().startsWith('x-api')));
 assert.throws(() => decodeApiEnvelope({ meta: {} }, 'object'), /missing data/);
 assert.throws(() => decodeApiEnvelope({ data: {} }, 'unknown'), /Unknown API shape/);
-const { fetchNews } = load('newsApi');
+const { fetchNews } = load('api/news');
 responseFactory = () => new Response(JSON.stringify({ data: [{ title: 'Test' }] }), {
     headers: { 'X-API-Schema': '2', 'X-API-Shape': 'data' },
 });

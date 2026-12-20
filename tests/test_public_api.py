@@ -90,7 +90,7 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/stocks/VCB/news").headers["Cache-Control"], "no-store")
 
     def test_canonical_and_legacy_cache_contracts(self):
-        aliases = json.loads((Path(__file__).resolve().parents[1] / "frontend-next/src/lib/apiRouteAliases.json").read_text())
+        aliases = json.loads((Path(__file__).resolve().parents[1] / "frontend-next/src/lib/api/routeAliases.json").read_text())
         for canonical, legacy in aliases.items():
             for query in ({}, {"snapshot": "1"}, {"realtime": "0"}, {"pretty": "1"}):
                 with self.subTest(canonical=canonical, query=query):

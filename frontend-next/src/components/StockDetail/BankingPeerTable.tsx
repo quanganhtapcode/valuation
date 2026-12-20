@@ -2,16 +2,16 @@
 
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiUrl } from '@/lib/apiCore';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiUrl } from '@/lib/api/core';
 
 import { StockTabDropdown } from './StockTabControls';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import StockLink from '@/components/StockLink';
-import { localizedPath } from '@/lib/localePath';
+import { localizedPath } from '@/lib/i18n/localePath';
 import {
     Card,
     TableHead,

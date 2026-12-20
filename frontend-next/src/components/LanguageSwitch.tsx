@@ -2,8 +2,8 @@
 import { useLanguage } from "@/contexts/LanguageContext"
 import { RadioGroup, RadioGroupItem } from "@/components/ThemeSwitch"
 import { usePathname, useRouter } from "next/navigation"
-import { localizedPath } from "@/lib/localePath"
-import { startStockNavigation } from "@/lib/stockNavigation"
+import { localizedPath } from "@/lib/i18n/localePath"
+import { startStockNavigation } from "@/lib/stock/navigation"
 
 function ViIcon() { return <span className="text-[11px] font-bold leading-none">VI</span> }
 function EnIcon() { return <span className="text-[11px] font-bold leading-none">EN</span> }

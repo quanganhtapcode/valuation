@@ -1,6 +1,6 @@
 'use client';
 
-import { apiUrl } from '@/lib/apiCore';
+import { apiUrl } from '@/lib/api/core';
 
 import { chartSeriesColors, chartTooltipClass } from '@/lib/chartTheme';
 import { useEffect, useState } from 'react';

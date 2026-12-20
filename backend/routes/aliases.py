@@ -11,7 +11,7 @@ from flask import Flask
 
 
 API_ALIASES = json.loads(
-    (Path(__file__).resolve().parents[2] / "frontend-next/src/lib/apiRouteAliases.json").read_text(encoding="utf-8")
+    (Path(__file__).resolve().parents[2] / "frontend-next/src/lib/api/routeAliases.json").read_text(encoding="utf-8")
 )
 
 

@@ -1,5 +1,5 @@
-import { BACKEND_API } from '@/lib/backendApi.server';
-import { proxyApiRequest } from '@/lib/apiProxy';
+import { BACKEND_API } from '@/lib/api/backend.server';
+import { proxyApiRequest } from '@/lib/api/proxy';
 
 type RouteContext = { params: Promise<{ path: string[] }> };
 

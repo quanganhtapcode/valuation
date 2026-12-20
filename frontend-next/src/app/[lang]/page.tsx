@@ -3,8 +3,8 @@ import { HeatmapVN30 } from '@/components/HeatmapVN30';
 import { NewsPanel, MoversPanel, GoldPanel, PanelSkeleton, OverviewEarnings, OverviewForex, OverviewWatchlist, OverviewWidgets, OverviewPredictions } from './OverviewClient';
 import styles from './page.module.css';
 import { Suspense } from 'react';
-import { getOverviewSnapshots } from '@/lib/overviewSnapshot.server';
-import { createLocalizedMetadata, getRequestLang, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { getOverviewSnapshots } from '@/lib/market/snapshot.server';
+import { createLocalizedMetadata, getRequestLang, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 // Live updates remain client-side; a bounded snapshot supplies the initial HTML.
 export const revalidate = 15;

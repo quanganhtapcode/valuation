@@ -10,7 +10,7 @@ Frontend gọi REST trực tiếp tới `https://trading-api.quanganh.org/v1/val
 - Dùng query cho bộ lọc, khoảng thời gian và phân trang. GET đọc dữ liệu; POST tính định giá với giả định trong JSON body.
 - Các URL dài trước đây (`/stocks/{symbol}/financial-statements`, `/financial-statements/exports`, `/financial-statements/workbooks/manifest`) tiếp tục hoạt động. Tên hiện hành lần lượt là `/stocks/{symbol}/financials`, `/exports/financials` và `/workbooks`.
 - Giữ URL cũ làm alias để client đang chạy tiếp tục hoạt động. Alias dùng cùng handler, HTTP method, validation và giới hạn tải; không chuyển hướng HTTP.
-- Code mới chỉ dùng đường dẫn chuẩn. Không thêm đường dẫn cũ vào component hoặc tạo thêm tên đồng nghĩa. Manifest chung nằm tại [apiRouteAliases.json](../frontend-next/src/lib/apiRouteAliases.json), được cả backend và proxy đọc; URL của frontend tập trung tại [apiCore.ts](../frontend-next/src/lib/apiCore.ts).
+- Code mới chỉ dùng đường dẫn chuẩn. Không thêm đường dẫn cũ vào component hoặc tạo thêm tên đồng nghĩa. Manifest chung nằm tại [lib/api/routeAliases.json](../frontend-next/src/lib/apiRouteAliases.json), được cả backend và proxy đọc; URL của frontend tập trung tại [lib/api/core.ts](../frontend-next/src/lib/apiCore.ts).
 
 ## Cổ phiếu và doanh nghiệp
 
@@ -129,7 +129,7 @@ Heatmap dùng cache ngắn để giảm lần đi qua function tới backend khi
 
 ## Triển khai
 
-Browser mới gọi trực tiếp các URL chuẩn; proxy tương thích và các fetch server-side vẫn dịch URL theo manifest chung. Triển khai backend trước frontend khi thêm định dạng response hoặc tham số mới. Backend và proxy cần `frontend-next/src/lib/apiRouteAliases.json` cùng `apiCacheRules.json`; backend không cần cài hay build Node để đọc chúng.
+Browser mới gọi trực tiếp các URL chuẩn; proxy tương thích và các fetch server-side vẫn dịch URL theo manifest chung. Triển khai backend trước frontend khi thêm định dạng response hoặc tham số mới. Backend và proxy cần `frontend-next/src/lib/apiRouteAliases.json` cùng `lib/api/cacheRules.json`; backend không cần cài hay build Node để đọc chúng.
 
 Không xóa alias trong cùng đợt chuyển đổi. Trước khi bỏ một URL cũ, cần kiểm tra các client còn dùng nó và công bố thay đổi hợp đồng. Các tối ưu Python có hiệu lực khi tiến trình backend nạp phiên bản mới.
 

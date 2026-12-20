@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { getNewsPublishers, type NewsPublisher } from '@/lib/newsPublishers';
+import { getNewsPublishers, type NewsPublisher } from '@/lib/market/newsPublishers';
 
 function PublisherLogo({ publisher }: { publisher: NewsPublisher }) {
     const [failed, setFailed] = useState(false);

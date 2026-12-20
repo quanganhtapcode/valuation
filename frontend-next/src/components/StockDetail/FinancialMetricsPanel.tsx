@@ -1,6 +1,6 @@
 import styles from '../../app/[lang]/stock/[symbol]/page.module.css';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 
 interface FinancialData {
     pe?: number;

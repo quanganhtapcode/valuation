@@ -14,9 +14,9 @@ const BankLoanBreakdown = dynamic(() => import('./BankLoanBreakdown'), {
 import AiInsightCard from './AiInsightCard';
 import FinancialMetricsPanel from './FinancialMetricsPanel';
 import { fetchAiAnalysis } from '@/lib/api';
-import type { TechnicalApiResponse } from '@/lib/stockTechnical';
+import type { TechnicalApiResponse } from '@/lib/stock/technical';
 import { useLanguage } from "@/contexts/LanguageContext"
-import { translations } from "@/lib/translations"
+import { translations } from "@/lib/i18n/translations"
 
 function formatRelativeTime(dateStr: string, tOv: typeof translations.vi.overview): string {
     if (!dateStr) return '';

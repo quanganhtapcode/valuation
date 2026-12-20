@@ -2,8 +2,8 @@
 
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiFetch } from '@/lib/apiFetch';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiFetch } from '@/lib/api/fetch';
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';

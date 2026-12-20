@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { siteConfig } from '@/config/siteConfig';
-import { localizedPath } from '@/lib/localePath';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 export const revalidate = 86400;
 

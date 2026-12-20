@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { useState } from 'react';
-import { fundIssuers } from '@/lib/fundIssuers';
+import { fundIssuers } from '@/lib/funds/issuers';
 
 export default function IssuerLogo({ manager, compact = false }: { manager: string; compact?: boolean }) {
     const issuer = fundIssuers[manager];

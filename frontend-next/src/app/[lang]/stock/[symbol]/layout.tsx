@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { siteConfig } from '@/config/siteConfig';
 import { STOCK_PRERENDER_SYMBOLS } from '@/config/stockPrerender';
 import { findTicker, tickers } from './tickerCatalog';
-import { getRequestLang, localizedPath } from '@/lib/i18nRouting';
-import type { Lang } from '@/lib/translations';
+import { getRequestLang, localizedPath } from '@/lib/i18n/routing';
+import type { Lang } from '@/lib/i18n/translations';
 
 type Props = { params: Promise<{ lang: string; symbol: string }> };
 

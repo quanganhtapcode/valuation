@@ -1,10 +1,10 @@
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { cache } from 'react';
-import { BACKEND_API } from '@/lib/backendApi.server';
-import { backendRequestHeaders } from '@/lib/backendRequestHeaders';
-import { createLocalizedMetadata, getRequestLang, localizedPath } from '@/lib/i18nRouting';
-import type { FundDetail } from '@/lib/fundsApi';
+import { BACKEND_API } from '@/lib/api/backend.server';
+import { backendRequestHeaders } from '@/lib/api/headers';
+import { createLocalizedMetadata, getRequestLang, localizedPath } from '@/lib/i18n/routing';
+import type { FundDetail } from '@/lib/api/funds';
 import FundDetailClient from './FundDetailClient';
 
 type Props = { params: Promise<{ lang: string; symbol: string }> };

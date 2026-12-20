@@ -2,21 +2,21 @@
 
 
 import { DataTable, SortableHeader } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { RiFilterLine, RiSearchLine } from '@remixicon/react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
 import FundsTabs from '@/components/Funds/FundsTabs';
 import IssuerLogo from '@/components/Funds/IssuerLogo';
-import { fundIssuers } from '@/lib/fundIssuers';
-import { fundDetailCopy } from '@/lib/fundDetailCopy';
+import { fundIssuers } from '@/lib/funds/issuers';
+import { fundDetailCopy } from '@/lib/funds/detailCopy';
 import { useCallback, useMemo, useState } from 'react';
 import { useVisiblePolling } from '@/hooks/useVisiblePolling';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { formatFundDisplayName } from '@/lib/fundDisplayName';
-import { fundsCopy } from '@/lib/fundsCopy';
-import { fetchFundPrices, type FundPrice, type FundSnapshot } from '@/lib/fundsApi';
+import { formatFundDisplayName } from '@/lib/funds/displayName';
+import { fundsCopy } from '@/lib/funds/copy';
+import { fetchFundPrices, type FundPrice, type FundSnapshot } from '@/lib/api/funds';
 
 type SortKey = 'short_name' | 'fund_owner_name' | 'nav' | 'nav_change_12m' | 'nav_change_36m_annualized';
 

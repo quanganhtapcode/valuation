@@ -1,4 +1,4 @@
-import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/news', {
     vi: { title: 'Tin Tức Chứng Khoán Việt Nam Mới Nhất | HOSE, HNX, UPCOM', description: 'Tin tức doanh nghiệp, kết quả kinh doanh, cổ tức và diễn biến thị trường chứng khoán Việt Nam cập nhật liên tục.' },

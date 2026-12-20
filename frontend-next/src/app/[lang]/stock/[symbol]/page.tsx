@@ -1,5 +1,5 @@
 import { findTicker } from './tickerCatalog';
-import { getRequestLang } from '@/lib/i18nRouting';
+import { getRequestLang } from '@/lib/i18n/routing';
 import StockDetailClient from './StockDetailClient';
 import { notFound } from 'next/navigation';
 

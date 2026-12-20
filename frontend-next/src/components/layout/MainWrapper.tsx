@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { isStockDetailPath } from '@/lib/localePath';
+import { isStockDetailPath } from '@/lib/i18n/localePath';
 import { cancelStockNavigation, completeStockNavigation, getServerStockNavigation,
-  getStockNavigation, subscribeStockNavigation } from '@/lib/stockNavigation';
+  getStockNavigation, subscribeStockNavigation } from '@/lib/stock/navigation';
 import StockPageShell from '@/components/StockPageShell';
 import { usePathname } from 'next/navigation';
 

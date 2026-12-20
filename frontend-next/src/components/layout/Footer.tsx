@@ -2,9 +2,9 @@
 import { RiArrowRightUpLine } from "@remixicon/react"
 import Link from "next/link"
 import { useLanguage } from "@/contexts/LanguageContext"
-import { translations } from "@/lib/translations"
-import { localizedPath } from "@/lib/localePath"
-import { startStockNavigation } from "@/lib/stockNavigation"
+import { translations } from "@/lib/i18n/translations"
+import { localizedPath } from "@/lib/i18n/localePath"
+import { startStockNavigation } from "@/lib/stock/navigation"
 
 export default function Footer() {
     const { lang } = useLanguage()

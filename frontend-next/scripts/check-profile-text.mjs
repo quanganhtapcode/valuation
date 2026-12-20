@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-const source = readFileSync(new URL('../src/lib/profileText.ts', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../src/lib/stock/profileText.ts', import.meta.url), 'utf8');
 const { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 });

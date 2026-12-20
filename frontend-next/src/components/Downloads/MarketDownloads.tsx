@@ -2,11 +2,11 @@
 
 
 import LabelLanguage from '@/components/Downloads/LabelLanguage';
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiFetch } from '@/lib/apiFetch';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiFetch } from '@/lib/api/fetch';
 
-import { apiUrl } from '@/lib/apiCore';
-import { translations } from '@/lib/translations';
+import { apiUrl } from '@/lib/api/core';
+import { translations } from '@/lib/i18n/translations';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
 

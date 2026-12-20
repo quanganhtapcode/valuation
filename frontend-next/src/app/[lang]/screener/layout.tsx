@@ -1,4 +1,4 @@
-import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/screener', {
     vi: { title: 'Lọc Cổ Phiếu Việt Nam: P/E, P/B, ROE, Tăng Trưởng', description: 'Bộ lọc cổ phiếu HOSE, HNX và UPCOM theo P/E, P/B, ROE, biên lợi nhuận, tăng trưởng và vốn hóa.' },

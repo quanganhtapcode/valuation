@@ -2,15 +2,15 @@
 
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiUrl } from '@/lib/apiCore';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiUrl } from '@/lib/api/core';
 
 import React, { useEffect, useState, useRef } from 'react';
 import { fetchAPI, formatNumber } from '@/lib/api';
 import { cx } from '@/lib/utils';
 import { useLanguage } from "@/contexts/LanguageContext"
-import { translations } from "@/lib/translations"
-import { getFieldCodes } from "@/lib/fieldCodesCache"
+import { translations } from "@/lib/i18n/translations"
+import { getFieldCodes } from "@/lib/stock/fieldCodes"
 import { DownloadIcon, StockTabDropdown, StockTabIconButton } from './StockTabControls'
 
 // ── Types ─────────────────────────────────────────────────────────────────────

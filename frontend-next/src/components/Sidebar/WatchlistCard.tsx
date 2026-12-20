@@ -1,20 +1,20 @@
 'use client';
 
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 
-import { apiUrl } from '@/lib/apiCore';
+import { apiUrl } from '@/lib/api/core';
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Card } from '@tremor/react';
 import { RiEqualizerLine, RiCloseLine, RiArrowRightSLine, RiSearchLine } from '@remixicon/react';
 import { useWatchlist } from '@/contexts/WatchlistContext';
 import { formatNumber, isTradingHours, PRICE_SYNC_INTERVAL_MS, IDLE_REFRESH_INTERVAL_MS } from '@/lib/api';
-import { getTickerData } from '@/lib/tickerCache';
+import { getTickerData } from '@/lib/stock/tickerCache';
 import { siteConfig } from '@/config/siteConfig';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import StockLink from '@/components/StockLink';
-import { localizedPath } from '@/lib/localePath';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 interface ExternalWatchlistPrice {
     price: number;

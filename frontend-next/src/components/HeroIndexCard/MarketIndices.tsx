@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 // Keep the index chart in the initial render for the above-the-fold content.
 import HeroIndexCard from '@/components/HeroIndexCard';
-import { resolveMarketIndexQuote } from '@/lib/marketIndexQuote';
+import { resolveMarketIndexQuote } from '@/lib/market/indexQuote';
 import {
     fetchAllIndices,
     subscribeIndicesStream,

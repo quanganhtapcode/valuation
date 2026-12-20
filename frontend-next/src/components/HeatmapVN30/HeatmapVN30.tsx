@@ -1,18 +1,18 @@
 'use client';
 
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 
 import { getChartTheme } from '@/lib/chartTheme';
 
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { API_BASE, isTradingHours, PRICE_SYNC_INTERVAL_MS } from '@/lib/api';
-import type { HeatmapData, HeatmapExchange } from '@/lib/heatmapTypes';
-import { heatmapRefreshDelay, heatmapRetryDelay } from '@/lib/heatmapRefresh';
-import { heatmapSectorName } from '@/lib/heatmapLabels';
+import type { HeatmapData, HeatmapExchange } from '@/lib/heatmap/types';
+import { heatmapRefreshDelay, heatmapRetryDelay } from '@/lib/heatmap/refresh';
+import { heatmapSectorName } from '@/lib/heatmap/labels';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
-import { localizedPath } from '@/lib/localePath';
-import { prefetchStockData } from '@/lib/stockNavigationData';
+import { translations } from '@/lib/i18n/translations';
+import { localizedPath } from '@/lib/i18n/localePath';
+import { prefetchStockData } from '@/lib/stock/navigationData';
 
 //  Types
 interface TileRect { x: number; y: number; w: number; h: number }

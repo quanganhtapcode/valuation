@@ -1,19 +1,19 @@
 'use client';
 
 
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiUrl } from '@/lib/apiCore';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiUrl } from '@/lib/api/core';
 
 import IssuerLogo from '@/components/Funds/IssuerLogo';
 import { chartSeriesColors, chartAxisTick, chartCursor, chartTooltipStyle } from '@/lib/chartTheme';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { fetchAPI } from '@/lib/apiCore';
-import { type FundDetail, type FundPrice, type FundSnapshot } from '@/lib/fundsApi';
-import { fundIssuers } from '@/lib/fundIssuers';
-import { formatFundDisplayName } from '@/lib/fundDisplayName';
-import { compareFundHistories, fundCagr, type ComparisonRange } from '@/lib/fundComparison';
+import { fetchAPI } from '@/lib/api/core';
+import { type FundDetail, type FundPrice, type FundSnapshot } from '@/lib/api/funds';
+import { fundIssuers } from '@/lib/funds/issuers';
+import { formatFundDisplayName } from '@/lib/funds/displayName';
+import { compareFundHistories, fundCagr, type ComparisonRange } from '@/lib/funds/comparison';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 
 const colors = chartSeriesColors;

@@ -1,8 +1,8 @@
 'use client';
 
 
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiFetch } from '@/lib/apiFetch';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiFetch } from '@/lib/api/fetch';
 
 import { chartColors, getChartTheme } from '@/lib/chartTheme';
 
@@ -21,8 +21,8 @@ import {
     MouseEventParams,
 } from 'lightweight-charts';
 import { API_BASE, INDEX_MAP, PEChartData, isTradingHours } from '@/lib/api';
-import { fetchPEChartPage, mergeValuationHistory, parseValuationPagination, parsePEChartPayload } from '@/lib/valuationChartApi';
-import { createFrameStore } from '@/lib/frameStore';
+import { fetchPEChartPage, mergeValuationHistory, parseValuationPagination, parsePEChartPayload } from '@/lib/api/valuationChart';
+import { createFrameStore } from '@/lib/market/frameStore';
 import { cx } from '@/lib/utils';
 import { RiHistoryLine } from '@remixicon/react';
 import dynamic from 'next/dynamic';

@@ -1,7 +1,7 @@
 'use client';
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 
 import { useState, useEffect } from 'react';
 import { Dialog, DialogPanel, Select, SelectItem, Button, Icon } from '@tremor/react';

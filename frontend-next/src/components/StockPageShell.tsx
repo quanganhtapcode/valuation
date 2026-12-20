@@ -1,4 +1,4 @@
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 
 export default function StockPageShell({ symbol, lang }: { symbol: string; lang: 'vi' | 'en' }) {
     return (

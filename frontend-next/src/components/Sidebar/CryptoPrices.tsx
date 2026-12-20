@@ -1,7 +1,7 @@
 'use client';
 
 
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 import Image from 'next/image';
 import { useCallback, useState } from 'react';
 import MarketChange from './MarketChange';
@@ -9,8 +9,8 @@ import SidebarCard from './SidebarCard';
 import { OKX_INSTRUMENTS, useOkxTickers } from '@/hooks/useOkxTickers';
 import { useVisiblePolling } from '@/hooks/useVisiblePolling';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { apiUrl } from '@/lib/apiCore';
-import { apiFetch } from '@/lib/apiFetch';
+import { apiUrl } from '@/lib/api/core';
+import { apiFetch } from '@/lib/api/fetch';
 
 const p2pDelay = () => 60_000;
 type P2POffer = { price: number; seller: string; completionRate: number; positiveRate: number | null; available: number; orders: number; id: string };

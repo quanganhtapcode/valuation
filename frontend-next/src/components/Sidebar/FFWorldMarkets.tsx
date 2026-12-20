@@ -5,9 +5,9 @@ import Image from 'next/image';
 
 import SidebarCard from './SidebarCard';
 import { useEffect, useState } from 'react';
-import { getFFWS, FFPrice } from '@/lib/ffWS';
+import { getFFWS, FFPrice } from '@/lib/market/ffWS';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 
 const ITEMS = [
     { channel: 'SPX/USD',    label: 'S&P 500',    fmt: (p: number) => p.toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) },

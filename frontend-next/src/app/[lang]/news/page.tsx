@@ -1,8 +1,8 @@
 'use client';
 
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 
-import { apiUrl } from '@/lib/apiCore';
+import { apiUrl } from '@/lib/api/core';
 
 import { useState, useEffect } from 'react';
 import { NewsItem, formatRelativeTime } from '@/lib/api';
@@ -10,10 +10,10 @@ import styles from './page.module.css';
 import Pagination from '@/components/ui/Pagination';
 import { siteConfig } from '@/config/siteConfig';
 import { useI18n } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import { useRouter } from 'next/navigation';
-import { localizedPath } from '@/lib/localePath';
-import { startStockNavigation } from '@/lib/stockNavigation';
+import { localizedPath } from '@/lib/i18n/localePath';
+import { startStockNavigation } from '@/lib/stock/navigation';
 
 export default function NewsPage() {
     const router = useRouter();

@@ -1,13 +1,13 @@
 'use client';
 
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 
-import { apiUrl } from '@/lib/apiCore';
+import { apiUrl } from '@/lib/api/core';
 
 import { useState, useEffect, useTransition, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { completeStockNavigation } from '@/lib/stockNavigation';
+import { completeStockNavigation } from '@/lib/stock/navigation';
 import { formatNumber, formatPercentChange, getExcelExportUrl, subscribePricesStream } from '@/lib/api';
 import type { StockApiData } from '@/lib/types';
 import { useWatchlist } from '@/contexts/WatchlistContext';
@@ -15,12 +15,12 @@ import { RiStarFill, RiStarLine } from '@remixicon/react';
 import styles from './page.module.css';
 import { siteConfig } from '@/config/siteConfig';
 import { useLanguage } from "@/contexts/LanguageContext";
-import { translations } from "@/lib/translations";
-import { profileToText } from '@/lib/profileText';
-import { quoteSessionDate } from '@/lib/liveCandle';
-import { requestStockQuote } from '@/lib/stockQuoteRequest';
-import { peekStockHistory, requestStockHistory, requestStockSummary } from '@/lib/stockNavigationData';
-import { useDailyTechnical } from '@/lib/stockTechnical';
+import { translations } from "@/lib/i18n/translations";
+import { profileToText } from '@/lib/stock/profileText';
+import { quoteSessionDate } from '@/lib/market/liveCandle';
+import { requestStockQuote } from '@/lib/stock/quoteRequest';
+import { peekStockHistory, requestStockHistory, requestStockSummary } from '@/lib/stock/navigationData';
+import { useDailyTechnical } from '@/lib/stock/technical';
 import OverviewTab from '@/components/StockDetail/OverviewTab';
 
 type StockTabId = 'overview' | 'financials' | 'holders' | 'valuation' | 'priceHistory' | 'analysis' | 'news' | 'technical';

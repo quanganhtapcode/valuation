@@ -20,8 +20,8 @@ storage downloads and vendor-operated streams are separate asset/feed transports
 
 Components use `API`, `API_BASE` or `apiUrl()` from `src/lib/apiCore.ts`.
 Requests use `apiFetch()` to negotiate the structured `schema=2` response contract.
-API location configuration lives in `apiConfig.ts`; wire grouping and legacy
-adaptation are shared through `apiContract.json`. See `api-response-schema.md`.
+API location configuration lives in `lib/api/config.ts`; wire grouping and legacy
+adaptation are shared through `lib/api/contract.json`. See `api-response-schema.md`.
 `resolveApiLink()` resolves relative `/api/...` links returned in workbook
 responses to the public API base and leaves signed storage URLs intact.
 Static ticker files remain a local fallback and build-time SEO catalogue.
@@ -34,8 +34,8 @@ data, valuations and exports. Next.js `/api` routes remain compatibility adapter
 for already-open clients and rollback; they no longer independently fetch these
 external resources.
 
-`apiRouteAliases.json` defines canonical/legacy resource aliases.
-`apiCacheRules.json` defines default HTTP cache policies, read by both Flask and
+`lib/api/routeAliases.json` defines canonical/legacy resource aliases.
+`lib/api/cacheRules.json` defines default HTTP cache policies, read by both Flask and
 the compatibility proxy. Live quotes, exports, unknown resources, mutations and
 errors are `no-store`. Existing endpoint freshness/privacy headers take priority
 for cacheable responses. No database migration is required.

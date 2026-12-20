@@ -70,7 +70,7 @@ than treating nesting or shorter field names as a savings percentage.
 
 ## Compatibility and implementation
 
-`apiContract.json` declares grouping, collection names and duplicate sets shared
+`lib/api/contract.json` declares grouping, collection names and duplicate sets shared
 by the Python serializer and TypeScript adapter. The server emits
 `X-API-Schema: 2` and a compact `X-API-Shape` compatibility hint; CORS exposes
 both. New consumers read the envelope directly or use `response.payload<T>()`.

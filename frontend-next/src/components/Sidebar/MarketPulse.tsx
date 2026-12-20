@@ -8,9 +8,9 @@ import StockLink from '@/components/StockLink';
 import { TopMoverItem } from '@/lib/api';
 import { siteConfig } from '@/config/siteConfig';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
-import { getTickerData } from '@/lib/tickerCache';
-import { localizedPath } from '@/lib/localePath';
+import { translations } from '@/lib/i18n/translations';
+import { getTickerData } from '@/lib/stock/tickerCache';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 interface MarketPulseProps {
     gainers: TopMoverItem[];

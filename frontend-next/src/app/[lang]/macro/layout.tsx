@@ -1,4 +1,4 @@
-import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/macro', {
     vi: { title: 'Kinh Tế Vĩ Mô Việt Nam: Tỷ Giá, CPI, GDP, Hàng Hóa', description: 'Theo dõi tỷ giá USD/VND, CPI, GDP, lãi suất, vàng và hàng hóa ảnh hưởng đến thị trường chứng khoán Việt Nam.' },

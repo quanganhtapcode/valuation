@@ -2,17 +2,17 @@
 
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
-import { apiFetch } from '@/lib/apiFetch';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { apiFetch } from '@/lib/api/fetch';
 
 import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { API } from '@/lib/api';
 import type { MacroSeries } from '@/components/Macro/MacroHistoryModal';
 import { macroDate } from '@/components/Macro/macroData';
-import { getFFWS, FFPrice } from '@/lib/ffWS';
+import { getFFWS, FFPrice } from '@/lib/market/ffWS';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import TradingViewForexTable from '@/components/Macro/TradingViewForexTable';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import {

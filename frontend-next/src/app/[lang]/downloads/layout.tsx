@@ -1,4 +1,4 @@
-import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/downloads', {
     vi: { title: 'Tải Dữ Liệu Tài Chính Cổ Phiếu Việt Nam (Excel/CSV/Stata)', description: 'Tải báo cáo tài chính và dữ liệu cổ phiếu Việt Nam dạng Excel, CSV hoặc Stata theo mã, ngành hoặc toàn thị trường.' },

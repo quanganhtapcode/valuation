@@ -1,5 +1,5 @@
 import AboutContent from './AboutContent';
-import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 /*export const metadata = {
     title: 'Về Chúng Tôi – Nền Tảng Phân Tích Cổ Phiếu Việt Nam',

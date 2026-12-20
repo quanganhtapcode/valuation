@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { legalContent, type LegalDocumentId } from '@/lib/legalContent';
+import { legalContent, type LegalDocumentId } from '@/lib/i18n/legal';
 import styles from './LegalDocument.module.css';
 
 export default function LegalDocument({ document }: { document: LegalDocumentId }) {

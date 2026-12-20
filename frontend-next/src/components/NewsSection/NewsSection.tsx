@@ -5,7 +5,7 @@ import { Card, Icon } from '@tremor/react';
 import { RiArrowRightUpLine, RiNewspaperLine } from '@remixicon/react';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 
 interface NewsSectionProps {
     news: NewsItem[];

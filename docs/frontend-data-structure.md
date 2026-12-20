@@ -7,18 +7,18 @@ not import the compatibility entry point.
 
 | Module | Responsibility |
 | --- | --- |
-| `apiCore.ts` | Endpoint configuration and shared HTTP requests |
-| `stockApi.ts` | Stock requests |
-| `marketRealtime.ts` | Domestic market streams |
-| `overviewApi.ts` | Overview snapshots and top movers |
-| `newsApi.ts` | Market news |
-| `foreignFlowApi.ts` | Foreign investor flow and intraday volume |
-| `valuationChartApi.ts` | P/E and P/B history, parsing and statistics |
-| `screenerApi.ts` | Screener filters, results and sectors |
-| `goldApi.ts`, `lotteryApi.ts` | Gold prices and lottery results |
-| `earningsApi.ts`, `aiInsightsApi.ts` | Earnings and generated analysis |
-| `polymarketApi.ts` | Polymarket event selection and probability normalization |
-| `dateFormatters.ts`, `numberFormatters.ts` | Shared presentation helpers |
+| `lib/api/core.ts` | Endpoint configuration and shared HTTP requests |
+| `lib/api/stock.ts` | Stock requests |
+| `lib/market/realtime.ts` | Domestic market streams |
+| `lib/api/overview.ts` | Overview snapshots and top movers |
+| `lib/api/news.ts` | Market news |
+| `lib/api/foreignFlow.ts` | Foreign investor flow and intraday volume |
+| `lib/api/valuationChart.ts` | P/E and P/B history, parsing and statistics |
+| `lib/api/screener.ts` | Screener filters, results and sectors |
+| `lib/api/gold.ts`, `lib/api/lottery.ts` | Gold prices and lottery results |
+| `lib/api/earnings.ts`, `lib/api/aiInsights.ts` | Earnings and generated analysis |
+| `lib/api/polymarket.ts` | Polymarket event selection and probability normalization |
+| `lib/format/date.ts`, `lib/format/number.ts` | Shared presentation helpers |
 
 ## Sidebar
 
@@ -29,7 +29,7 @@ values. Zero is neutral; missing or non-finite values render as a dash.
 
 `useOkxTickers` owns the OKX subscription, ticker state, reconnect backoff and
 connection cleanup. `CryptoPrices` owns presentation. World markets and forex
-continue to use the shared connection in `ffWS.ts`.
+continue to use the shared connection in `lib/market/ffWS.ts`.
 
 ## Polymarket
 

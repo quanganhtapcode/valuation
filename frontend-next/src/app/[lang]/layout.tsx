@@ -10,7 +10,7 @@ import { ClientErrorBoundary } from "@/components/ui/ClientErrorBoundary";
 import { siteConfig } from "@/config/siteConfig";
 import { WatchlistProvider } from "@/contexts/WatchlistContext"
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { getRequestLang } from "@/lib/i18nRouting";
+import { getRequestLang } from "@/lib/i18n/routing";
 
 const manrope = localFont({
   src: "../../assets/fonts/Manrope-Variable.ttf",

@@ -1,6 +1,6 @@
 "use client"
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react"
-import { assertTranslationParity, translations, type Lang } from "@/lib/translations"
+import { assertTranslationParity, translations, type Lang } from "@/lib/i18n/translations"
 
 interface LanguageContextValue {
     lang: Lang

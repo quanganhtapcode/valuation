@@ -2,7 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 
-const sourceUrl = new URL('../frontend-next/src/lib/p2pSource.ts', import.meta.url);
+const sourceUrl = new URL('../frontend-next/src/lib/market/p2p.ts', import.meta.url);
 const require = createRequire(new URL('../frontend-next/package.json', import.meta.url));
 const typescript = require('typescript');
 const source = await readFile(sourceUrl, 'utf8');

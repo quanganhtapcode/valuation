@@ -1,4 +1,4 @@
-import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18nRouting';
+import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/earnings', {
     vi: { title: 'Doanh Nghiệp Vừa Công Bố Báo Cáo Tài Chính', description: 'Theo dõi doanh thu, lợi nhuận và tăng trưởng của các doanh nghiệp Việt Nam vừa công bố báo cáo tài chính.' },

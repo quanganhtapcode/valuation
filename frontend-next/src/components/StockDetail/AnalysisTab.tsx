@@ -1,7 +1,7 @@
 'use client';
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { apiUrl } from '@/lib/apiCore';
+import { apiUrl } from '@/lib/api/core';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import StockLink from '@/components/StockLink';
@@ -15,9 +15,9 @@ import {
 } from '@tremor/react';
 import { cx } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import BankingPeerTable from './BankingPeerTable';
-import { localizedPath } from '@/lib/localePath';
+import { localizedPath } from '@/lib/i18n/localePath';
 import { fetchAPI } from '@/lib/api';
 
 interface Peer {

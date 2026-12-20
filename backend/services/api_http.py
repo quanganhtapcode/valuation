@@ -8,9 +8,9 @@ from pathlib import Path
 
 from flask import Flask, request
 
-_LIB = Path(__file__).resolve().parents[2] / "frontend-next" / "src" / "lib"
-_CONFIG = json.loads((_LIB / "apiCacheRules.json").read_text(encoding="utf-8"))
-_ALIASES = json.loads((_LIB / "apiRouteAliases.json").read_text(encoding="utf-8"))
+_LIB = Path(__file__).resolve().parents[2] / "frontend-next" / "src" / "lib" / "api"
+_CONFIG = json.loads((_LIB / "cacheRules.json").read_text(encoding="utf-8"))
+_ALIASES = json.loads((_LIB / "routeAliases.json").read_text(encoding="utf-8"))
 _RULES = [(re.compile(rule["pattern"]), rule) for rule in _CONFIG["rules"]]
 _CANONICAL = {}
 for _canonical, _legacy in _ALIASES.items():

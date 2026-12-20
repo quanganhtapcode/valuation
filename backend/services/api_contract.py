@@ -10,7 +10,7 @@ from flask import Flask, request
 
 from backend.services.api_http import canonical_api_route
 
-_CONFIG = json.loads((Path(__file__).resolve().parents[2] / "frontend-next/src/lib/apiContract.json").read_text())
+_CONFIG = json.loads((Path(__file__).resolve().parents[2] / "frontend-next/src/lib/api/contract.json").read_text())
 _RESOURCES = [(name, re.compile(spec["pattern"]), spec["groups"])
               for name, spec in _CONFIG["resources"].items()]
 

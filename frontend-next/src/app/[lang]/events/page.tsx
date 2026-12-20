@@ -1,7 +1,7 @@
 'use client';
 
 import { DataTable } from '@/components/ui/DataTable';
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
@@ -10,9 +10,9 @@ import { DownloadIcon, StockTabIconButton } from '@/components/StockDetail/Stock
 import { API } from '@/lib/api';
 import { siteConfig } from '@/config/siteConfig';
 import { useI18n } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
-import { localizedPath } from '@/lib/localePath';
-import { calendarWeek, shiftCalendarDate, summarizeEventDay } from '@/lib/eventCalendar';
+import { translations } from '@/lib/i18n/translations';
+import { localizedPath } from '@/lib/i18n/localePath';
+import { calendarWeek, shiftCalendarDate, summarizeEventDay } from '@/lib/market/eventCalendar';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

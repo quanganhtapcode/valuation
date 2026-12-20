@@ -21,8 +21,8 @@ import {
 } from '@/lib/api';
 import { siteConfig } from '@/config/siteConfig';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
-import { localizedPath } from '@/lib/localePath';
+import { translations } from '@/lib/i18n/translations';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 const REFRESH_MS = 60_000;
 const refreshDelay = () => REFRESH_MS;

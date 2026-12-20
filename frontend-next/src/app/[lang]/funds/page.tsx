@@ -1,10 +1,10 @@
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 import type { Metadata } from 'next';
-import { BACKEND_API } from '@/lib/backendApi.server';
-import { backendRequestHeaders } from '@/lib/backendRequestHeaders';
-import { createLocalizedMetadata } from '@/lib/i18nRouting';
-import { fundsCopy } from '@/lib/fundsCopy';
-import type { FundSnapshot } from '@/lib/fundsApi';
+import { BACKEND_API } from '@/lib/api/backend.server';
+import { backendRequestHeaders } from '@/lib/api/headers';
+import { createLocalizedMetadata } from '@/lib/i18n/routing';
+import { fundsCopy } from '@/lib/funds/copy';
+import type { FundSnapshot } from '@/lib/api/funds';
 import FundsClient from './FundsClient';
 import { Suspense } from 'react';
 import Loading from '../loading';

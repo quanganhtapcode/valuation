@@ -79,7 +79,7 @@ Các tên file Python hiện có đã dùng snake_case. Những thay đổi cấ
 trung vào tên crawler chỉ số, ranh giới crawler/importer và cách phân loại
 hook/context/layout của React. Import và CLI đã được cập nhật đồng bộ.
 
-Một số module còn lớn: `reportGenerator.ts`, `FinancialsTab.tsx`,
+Một số module còn lớn: `lib/stock/report.ts`, `FinancialsTab.tsx`,
 `downloads.py`, `valuation.py`, `vci_financials.py`.
 Chúng cần một đợt tách theo trách nhiệm và kiểm tra hợp đồng dữ liệu riêng;
 không nên chỉ chia file theo số dòng. Các nhóm route đã được tách theo trách nhiệm: `companies.py`, `financials.py`,

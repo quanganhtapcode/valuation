@@ -2,8 +2,8 @@
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { calculateValuation } from '@/lib/stockApi';
-import { isModelAvailable, reconcileModelSelection, weightedValuation, type ModelKey } from '@/lib/valuationModels';
+import { calculateValuation } from '@/lib/api/stock';
+import { isModelAvailable, reconcileModelSelection, weightedValuation, type ModelKey } from '@/lib/stock/valuationModels';
 import {
     Card,
     Title,
@@ -32,7 +32,7 @@ import {
 } from '@remixicon/react';
 import type { ValuationResult, StockApiData } from '@/lib/types';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 
 function classNames(...classes: Array<string | false | undefined | null>) {
     return classes.filter(Boolean).join(' ');
@@ -195,7 +195,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                 return;
             }
 
-            const { ReportGenerator } = await import('@/lib/reportGenerator');
+            const { ReportGenerator } = await import('@/lib/stock/report');
             const generator = new ReportGenerator();
             await generator.exportReport(
                 (stockData || result.metrics || result) as unknown as Record<string, unknown>,

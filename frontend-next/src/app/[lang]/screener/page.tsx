@@ -2,7 +2,7 @@
 
 
 import { DataTable } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { useEffect, useMemo, useState } from 'react';
 import StockLink from '@/components/StockLink';
 import StockComparison from '@/components/Screener/StockComparison';
@@ -16,8 +16,8 @@ import {
   ScreenerSortKey,
 } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
-import { localizedPath } from '@/lib/localePath';
+import { translations } from '@/lib/i18n/translations';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 const PAGE_SIZE = 50;
 

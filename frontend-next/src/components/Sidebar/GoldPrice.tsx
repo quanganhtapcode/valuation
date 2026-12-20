@@ -1,9 +1,9 @@
 'use client';
 
 import SidebarCard from './SidebarCard';
-import type { GoldPriceItem } from '@/lib/goldApi';
+import type { GoldPriceItem } from '@/lib/api/gold';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 
 interface GoldPriceProps {
     prices: GoldPriceItem[];

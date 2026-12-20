@@ -2,11 +2,11 @@
 
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { useEffect, useState } from 'react';
 import StockLink from '@/components/StockLink';
-import { fetchScreener, type ScreenerItem } from '@/lib/screenerApi';
-import { localizedPath } from '@/lib/localePath';
+import { fetchScreener, type ScreenerItem } from '@/lib/api/screener';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 const metrics: { key: keyof typeof localizedCopy.vi.components_Screener_StockComparison.metricLabels; unit: string; scale?: number }[] = [
   { key: 'marketPrice', unit: 'VND' },

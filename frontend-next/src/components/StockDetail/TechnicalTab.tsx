@@ -1,13 +1,13 @@
 'use client';
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
-import { localizedCopy } from '@/lib/localizedCopy';
-import { fetchStockTechnical, type TechnicalApiResponse, type TechnicalPivot, type TechnicalRating, type TechnicalSignal, type TechnicalTimeframe } from '@/lib/stockTechnical';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { fetchStockTechnical, type TechnicalApiResponse, type TechnicalPivot, type TechnicalRating, type TechnicalSignal, type TechnicalTimeframe } from '@/lib/stock/technical';
 import { useEffect, useState } from 'react';
 import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { fetchCurrentPrice } from '@/lib/stockApi';
-import { translations } from '@/lib/translations';
+import { fetchCurrentPrice } from '@/lib/api/stock';
+import { translations } from '@/lib/i18n/translations';
 import { StockTabDropdown } from './StockTabControls';
 
 const TIMEFRAMES: TechnicalTimeframe[] = ['1h', '1d', '1w'];

@@ -6,7 +6,7 @@ import Pagination from '@/components/ui/Pagination';
 import { formatNumber } from '@/lib/api';
 import type { PriceData } from '@/lib/types';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { translations } from '@/lib/translations';
+import { translations } from '@/lib/i18n/translations';
 import { DownloadIcon, StockTabDropdown, StockTabIconButton } from './StockTabControls';
 
 interface PriceHistoryTabProps {

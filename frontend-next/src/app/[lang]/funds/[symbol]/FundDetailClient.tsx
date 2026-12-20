@@ -7,8 +7,8 @@ import FundsTabs from '@/components/Funds/FundsTabs';
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { fundDetailCopy } from '@/lib/fundDetailCopy';
-import type { FundDetail } from '@/lib/fundsApi';
+import { fundDetailCopy } from '@/lib/funds/detailCopy';
+import type { FundDetail } from '@/lib/api/funds';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 
 const FundsComparison = dynamic(() => import('@/components/Funds/FundsComparison'), {

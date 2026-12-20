@@ -4,7 +4,7 @@ import { siteConfig } from "@/config/siteConfig"
 import useScroll from "@/hooks/useScroll"
 import { cx, focusInput } from "@/lib/utils"
 import { useLanguage } from "@/contexts/LanguageContext"
-import { translations } from "@/lib/translations"
+import { translations } from "@/lib/i18n/translations"
 import {
     RiArrowDownSLine,
     RiBuilding2Line,
@@ -23,12 +23,12 @@ import { useRouter, usePathname } from "next/navigation"
 import React, { useState, useEffect, useRef, useCallback, useMemo, useDeferredValue } from "react"
 import { DatabaseLogo } from "@/components/DatabaseLogo"
 import { Button } from "@/components/ui/Button"
-import { getTickerData } from "@/lib/tickerCache"
-import { prefetchStockData } from '@/lib/stockNavigationData'
-import { startStockNavigation } from '@/lib/stockNavigation'
+import { getTickerData } from "@/lib/stock/tickerCache"
+import { prefetchStockData } from '@/lib/stock/navigationData'
+import { startStockNavigation } from '@/lib/stock/navigation'
 import ThemeSwitch from "@/components/ThemeSwitch"
 import LanguageSwitch from "@/components/LanguageSwitch"
-import { localizedPath } from "@/lib/localePath"
+import { localizedPath } from "@/lib/i18n/localePath"
 
 interface Ticker {
     symbol: string;

@@ -1,8 +1,8 @@
-import { apiFetch } from '@/lib/apiFetch';
+import { apiFetch } from '@/lib/api/fetch';
 import { ImageResponse } from 'next/og';
-import { BACKEND_API } from '@/lib/backendApi.server';
-import { backendRequestHeaders } from '@/lib/backendRequestHeaders';
-import { backendApiPath } from '@/lib/apiRouteRegistry';
+import { BACKEND_API } from '@/lib/api/backend.server';
+import { backendRequestHeaders } from '@/lib/api/headers';
+import { backendApiPath } from '@/lib/api/routes';
 
 type Props = {
   params: Promise<{ lang: string; symbol: string }>;
