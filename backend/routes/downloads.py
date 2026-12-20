@@ -937,7 +937,6 @@ def _stats_financial_rows(tickers: list[str]) -> tuple[list[str], list[sqlite3.R
 def _write_stock_metrics_worksheet(worksheet, tickers: list[str], single_ticker: bool) -> None:
     """Write current valuation and financial ratios into a dedicated export sheet."""
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
-    from openpyxl.utils import get_column_letter
 
     fields, rows = _stats_financial_rows(tickers)
     names = variable_labels(fields)

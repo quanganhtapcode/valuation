@@ -5,7 +5,7 @@ Uses S3-compatible API via boto3
 import os
 import boto3
 from botocore.config import Config
-from botocore.exceptions import ClientError, NoCredentialsError
+from botocore.exceptions import ClientError
 import logging
 from datetime import datetime
 

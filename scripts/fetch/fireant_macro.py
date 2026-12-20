@@ -246,7 +246,6 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futures = {pool.submit(fetch_type, t): t for t in types_to_fetch}
         for future in as_completed(futures):
-            macro_type = futures[future]
             indicators = future.result()
             if indicators:
                 ind_c, data_c = store_indicators(conn, indicators, dry_run=args.dry_run)

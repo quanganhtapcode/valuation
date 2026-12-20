@@ -14,6 +14,7 @@ import os
 import random
 import json
 import struct
+from queue import Queue
 from datetime import datetime, timezone, timedelta
 from typing import Optional, Dict, Any, List
 
@@ -339,7 +340,6 @@ class VCIClient:
                 return symbols
 
         # Fallback: warm symbols list from REST groups.
-        baseline = cls._price_cache
         groups = ['HOSE', 'HNX', 'UPCOM']
         combined: Dict[str, Dict[str, Any]] = {}
         for group in groups:
@@ -991,7 +991,7 @@ class VCIClient:
         cls._apply_price_updates(new_cache, source='REST', baseline=baseline)
 
     @classmethod
-    def register_ws_client(cls) -> 'queue.Queue':
+    def register_ws_client(cls) -> 'Queue':
         """Register a queue to receive price diffs after each poll."""
         import queue as _queue
         q = _queue.Queue(maxsize=100)

@@ -327,7 +327,7 @@ def _refresh_rates_cache() -> None:
 
 def _get_rates_stale_while_revalidate() -> dict:
     """Serve cached/local data now; refresh Yahoo quotes outside the request path."""
-    global _rates_cache, _rates_cache_updated_at, _rates_cache_refreshing
+    global _rates_cache, _rates_cache_refreshing
     with _rates_cache_lock:
         if _rates_cache is None:
             _rates_cache = _read_rates_seed()

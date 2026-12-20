@@ -67,13 +67,12 @@ def register(market_bp: Blueprint) -> None:
     @market_bp.route('/world-indices', methods=['GET', 'HEAD'])
     def api_world_indices():
         """World stock indices from Yahoo Finance with fast stale fallback."""
-        global _STALE_WORLD_INDICES, _STALE_WORLD_INDICES_AT
-
         if request.method == 'HEAD':
             resp = jsonify([])
             resp.headers['X-Cache'] = 'HEAD'
             return resp
         def fetch_world_indices():
+            global _STALE_WORLD_INDICES, _STALE_WORLD_INDICES_AT
             results: list[dict] = [None] * len(_WORLD_SYMBOLS)  # type: ignore[list-item]
             with ThreadPoolExecutor(max_workers=len(_WORLD_SYMBOLS)) as executor:
                 future_to_idx = {executor.submit(_fetch_one, sym): i for i, sym in enumerate(_WORLD_SYMBOLS)}
