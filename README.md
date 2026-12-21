@@ -104,6 +104,11 @@ npm run lint
 npm run build
 ```
 
+Nếu môi trường chặn mở cổng nội bộ và Turbopack báo `binding to a port`
+kèm `Operation not permitted`, chạy `npm run build:webpack` trong `frontend-next/`.
+Lệnh này tạo bản production bằng Webpack và kiểm tra kiểu qua API TypeScript
+để tránh lỗi đọc kết quả `tsc --showConfig` từ tiến trình con.
+
 ## Dữ liệu và khôi phục
 
 Xem [backup/restore](docs/valuation-data-backup.md),

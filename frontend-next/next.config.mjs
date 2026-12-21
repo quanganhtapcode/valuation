@@ -26,6 +26,10 @@ const immutableAssetHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The Webpack fallback must also work where child-process stdout is unavailable.
+  ...(process.env.npm_lifecycle_event === 'build:webpack' && {
+    experimental: { useTypeScriptCli: false },
+  }),
   compress: true,
   poweredByHeader: false,
   turbopack: {
