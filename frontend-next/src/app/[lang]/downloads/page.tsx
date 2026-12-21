@@ -21,7 +21,7 @@ type Status = 'idle' | 'loading' | 'done' | 'error';
 type Ticker = { symbol: string; name: string; en_name?: string; sector?: string; exchange?: string };
 type TableId = 'income_statement' | 'balance_sheet' | 'cash_flow' | 'note';
 type DataTableId = TableId | 'stock_metrics' | 'stock_metrics_history';
-type DownloadTab = 'query' | 'variables' | 'manuals' | 'faqs' | 'datasets';
+type DownloadTab = 'variables' | 'manuals' | 'faqs' | 'datasets';
 type FieldCodeSection = 'INCOME_STATEMENT' | 'BALANCE_SHEET' | 'CASH_FLOW' | 'NOTE';
 type FieldCode = { field: string; level?: number; titleVi?: string; titleEn?: string; fullTitleVi?: string; fullTitleEn?: string };
 type FieldCodeMap = Partial<Record<FieldCodeSection, FieldCode[]>>;
@@ -34,8 +34,8 @@ const TABLES: Array<{ id: DataTableId; vi: string[]; en: string[] }> = [
     { id: 'stock_metrics', vi: [...localizedCopy.vi.app_lang_downloads_page.stockMetrics], en: [...localizedCopy.en.app_lang_downloads_page.stockMetrics] },
     { id: 'stock_metrics_history', vi: [...localizedCopy.vi.app_lang_downloads_page.stockMetricsHistory], en: [...localizedCopy.en.app_lang_downloads_page.stockMetricsHistory] },
 ];
-const TAB_IDS: DownloadTab[] = ['query', 'variables', 'manuals', 'faqs', 'datasets'];
-const TABS = TAB_IDS.map((id) => ({ id, vi: translations.vi.downloads.tabs[id], en: translations.en.downloads.tabs[id] }));
+const TAB_IDS: DownloadTab[] = ['variables', 'manuals', 'faqs', 'datasets'];
+
 const FIELD_SECTIONS: Array<{ id: FieldCodeSection; tableId: TableId }> = [
     { id: 'INCOME_STATEMENT', tableId: 'income_statement' },
     { id: 'BALANCE_SHEET', tableId: 'balance_sheet' },
@@ -73,7 +73,7 @@ export default function DownloadsPage() {
     const [originalStatus, setOriginalStatus] = useState<Status>('idle');
     const [progress, setProgress] = useState([0, 0]);
     const [message, setMessage] = useState('');
-    const [activeTab, setActiveTab] = useState<DownloadTab>('query');
+    const [activeTab, setActiveTab] = useState<DownloadTab | null>(null);
     const [downloadKind, setDownloadKind] = useState<'financials' | 'market'>('financials');
     const [fieldCodes, setFieldCodes] = useState<FieldCodeMap>({});
     const [fieldSection, setFieldSection] = useState<FieldCodeSection>('INCOME_STATEMENT');
@@ -206,8 +206,8 @@ export default function DownloadsPage() {
 
     return <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"><div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
         <header className="sm:mb-5"><h1 className="text-2xl font-bold sm:text-3xl leading-tight tracking-tight md:text-4xl">{c.title.split(' ')[0]} <span className="text-teal-700 dark:text-teal-400">{c.title.split(' ').slice(1).join(' ')}</span></h1><div className="mt-2 hidden h-1 w-32 rounded bg-teal-500 sm:block" /><p className="mt-3 hidden max-w-4xl sm:block text-sm text-slate-600 dark:text-slate-300 md:text-base">{c.intro}</p></header>
-        <nav className="overflow-x-auto border-b border-slate-200 dark:border-slate-800"><div className="flex min-w-max">{TABS.map((tab) => <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`border-b-2 px-5 py-3 text-sm font-semibold ${activeTab === tab.id ? 'border-teal-600 text-teal-700 dark:text-teal-300' : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400'}`}>{tab[lang]}</button>)}</div></nav>
-        {activeTab === 'query' && <SegmentedControl
+
+        <SegmentedControl
             ariaLabel={localizedCopy[lang].app_lang_downloads_page.downloadCategory}
             value={downloadKind}
             onChange={setDownloadKind}
@@ -215,8 +215,8 @@ export default function DownloadsPage() {
                 { id: 'financials', label: localizedCopy[lang].app_lang_downloads_page.financialReportsMetrics },
                 { id: 'market', label: localizedCopy[lang].app_lang_downloads_page.marketData },
             ]}
-        />}
-        {activeTab === 'query' && downloadKind === 'financials' && <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]"><div className="min-w-0 space-y-4">
+        />
+        {downloadKind === 'financials' && <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]"><div className="min-w-0 space-y-4">
             <Step n={1} title={c.time}><div className="grid grid-cols-3 gap-2 sm:gap-4"><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.type}<select className="h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={periodKind} onChange={(event) => setPeriodKind(event.target.value as PeriodKind)}><option value="year">{c.year}</option><option value="quarter">{c.quarter}</option><option value="all">{c.all}</option></select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.from}<select className="h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={fromYear} onChange={(event) => setFromYear(+event.target.value)}>{years.map((year) => <option key={year}>{year}</option>)}</select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.to}<select className="h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={toYear} onChange={(event) => setToYear(+event.target.value)}>{years.map((year) => <option key={year}>{year}</option>)}</select></label>{periodKind === 'quarter' && <><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.fromQ}<select className="h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={fromQuarter} onChange={(event) => setFromQuarter(+event.target.value)}>{[1, 2, 3, 4].map((quarter) => <option key={quarter} value={quarter}>Q{quarter}</option>)}</select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.toQ}<select className="h-11 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={toQuarter} onChange={(event) => setToQuarter(+event.target.value)}>{[1, 2, 3, 4].map((quarter) => <option key={quarter} value={quarter}>Q{quarter}</option>)}</select></label></>}</div></Step>
             <Step n={2} title={c.scope}>
                 <SegmentedControl ariaLabel={c.scope} value={scope} onChange={(id) => { setScope(id); setShowSuggestions(false); }} options={[{ id: 'ticker', label: c.ticker }, { id: 'industry', label: c.industry }, { id: 'market', label: c.market }]} />
@@ -261,11 +261,25 @@ export default function DownloadsPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-xl bg-slate-50 p-4 dark:bg-slate-950"><span className="text-sm text-slate-500">{scopeText} · {fromYear}–{toYear} · {selectedTables.length} {c.tables}</span><button onClick={download} disabled={!canDownload || status === 'loading'} className="rounded-lg bg-teal-700 w-full px-6 py-3 text-sm font-bold text-white disabled:opacity-50 sm:w-auto">{status === 'loading' ? c.creating : status === 'done' ? `✓ ${c.done}` : `↓ ${c.create}`}</button></div>{message && <p className="p-4 text-sm text-rose-600">{message}</p>}
             </section>
         </div><aside className="h-fit space-y-4 lg:sticky lg:top-5"><section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{c.summary}</p><dl className="mt-4 space-y-3 text-sm"><div className="flex justify-between gap-3"><dt className="text-slate-500">{c.scope}</dt><dd className="text-right font-semibold">{scopeText}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.period}</dt><dd>{fromYear}–{toYear}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.tables}</dt><dd>{selectedTables.length}/{TABLES.length}</dd></div></dl></section><section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><b>{c.original}</b><p className="mt-2 text-xs leading-5 text-slate-500">{c.originalHint}</p><button onClick={downloadOriginal} disabled={!originalSymbols.length || originalStatus === 'loading'} className="mt-4 w-full rounded-lg border border-teal-500 px-3 py-2.5 text-sm font-semibold text-teal-700 disabled:opacity-50 dark:text-teal-300">{originalStatus === 'loading' ? (progress[1] ? `${progress[0]}/${progress[1]}` : c.preparing) : originalSymbols.length > 1 ? c.many : c.one}</button></section></aside></div>}
-        {((activeTab === 'query' && downloadKind === 'market') || activeTab === 'datasets') && <MarketDownloads lang={lang} />}
-        {activeTab === 'variables' && <><ExportSchema lang={lang} /><VariablesReference title={c.tabs.variables} lang={lang} fieldCodes={fieldCodes} loading={fieldCodesLoading} selectedSection={fieldSection} onSelectSection={setFieldSection} /></>}
-        {activeTab === 'manuals' && <Reference title={c.tabs.manuals}><div className="grid gap-4 md:grid-cols-3">{c.guides.map(([title, description]) => <div key={title} className="rounded-xl bg-slate-50 p-4 dark:bg-slate-950"><b>{title}</b><p className="mt-2 text-sm text-slate-500">{description}</p></div>)}</div></Reference>}
-        {activeTab === 'faqs' && <Reference title={c.tabs.faqs}>{c.faqItems.map(([question, answer]) => <details key={question} className="border-b border-slate-100 py-3 dark:border-slate-800"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-2 text-sm text-slate-500">{answer}</p></details>)}</Reference>}
-        {activeTab === 'datasets' && <Reference title={c.tabs.datasets}><div className="grid gap-3 sm:grid-cols-2">{TABLES.map((table) => <div key={table.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800"><b>{table[lang][0]}</b><p className="mt-1 font-sans text-xs text-teal-700 dark:text-teal-400">{table.id}</p><p className="mt-3 text-sm text-slate-500">{table[lang][1]}</p></div>)}</div></Reference>}
+        {downloadKind === 'market' && <MarketDownloads lang={lang} />}
+        <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+            {TAB_IDS.map((id) => (
+                <div key={id}>
+                    <button type="button" aria-expanded={activeTab === id}
+                        onClick={() => setActiveTab(activeTab === id ? null : id)}
+                        className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left text-sm font-medium hover:text-teal-700 dark:hover:text-teal-300">
+                        {c.tabs[id]}
+                        <span aria-hidden="true" className="text-lg text-teal-700 dark:text-teal-300">{activeTab === id ? '−' : '+'}</span>
+                    </button>
+                    {activeTab === id && <>
+                        {id === 'variables' && <><ExportSchema lang={lang} /><VariablesReference title={c.tabs.variables} lang={lang} fieldCodes={fieldCodes} loading={fieldCodesLoading} selectedSection={fieldSection} onSelectSection={setFieldSection} /></>}
+                        {id === 'manuals' && <Reference title={c.tabs.manuals}><div className="grid gap-4 md:grid-cols-3">{c.guides.map(([title, description]) => <div key={title} className="rounded-xl bg-slate-50 p-4 dark:bg-slate-950"><b>{title}</b><p className="mt-2 text-sm text-slate-500">{description}</p></div>)}</div></Reference>}
+                        {id === 'faqs' && <Reference title={c.tabs.faqs}>{c.faqItems.map(([question, answer]) => <details key={question} className="border-b border-slate-100 py-3 dark:border-slate-800"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-2 text-sm text-slate-500">{answer}</p></details>)}</Reference>}
+                        {id === 'datasets' && <Reference title={c.tabs.datasets}><div className="grid gap-3 sm:grid-cols-2">{TABLES.map((table) => <div key={table.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800"><b>{table[lang][0]}</b><p className="mt-1 font-sans text-xs text-teal-700 dark:text-teal-400">{table.id}</p><p className="mt-3 text-sm text-slate-500">{table[lang][1]}</p></div>)}</div></Reference>}
+                    </>}
+                </div>
+            ))}
+        </div>
         <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">{localizedCopy[lang].app_lang_downloads_page.stockMetricSourceVietcapWithSSI}</p>
     </div></main>;
 }
