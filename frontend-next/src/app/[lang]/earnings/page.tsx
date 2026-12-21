@@ -98,9 +98,9 @@ export default function EarningsPage() {
                 <header className="sm:mb-5 sm:flex sm:flex-row sm:items-start sm:justify-between sm:gap-2">
                     <div>
                         <h1 className="text-2xl font-bold sm:text-3xl leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
-                            {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>{data?.quarter && <span className="ml-2 text-sm font-semibold text-slate-500 sm:hidden dark:text-slate-400">{data.quarter}</span>}
+                            {copy.title} <span className="text-emerald-700 dark:text-emerald-400">{copy.accent}</span>{data?.quarter && <span className="ml-2 text-sm font-semibold text-slate-500 sm:hidden dark:text-slate-400">{data.quarter}</span>}
                         </h1>
-                        <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
+                        <div className="mt-2 hidden h-1 w-32 rounded bg-emerald-500 sm:block" />
                         <p className="mt-3 hidden max-w-4xl sm:block text-sm text-slate-600 dark:text-slate-300 md:text-base">
                             {data?.quarter ? `${data.quarter} · ` : ''}{copy.description}
                         </p>
@@ -128,7 +128,7 @@ export default function EarningsPage() {
                                 <tr key={item.ticker}>
                                     <td className="whitespace-nowrap text-slate-500 dark:text-slate-400">{new Date(item.public_date).toLocaleDateString(locale)}</td>
                                     <td>
-                                        <StockLink symbol={item.ticker} href={localizedPath(`/stock/${item.ticker}`, lang)} className="font-semibold text-blue-600 hover:underline dark:text-blue-400">{item.ticker}</StockLink>
+                                        <StockLink symbol={item.ticker} href={localizedPath(`/stock/${item.ticker}`, lang)} className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">{item.ticker}</StockLink>
                                         <span className="ml-2 text-slate-600 dark:text-slate-300">{lang === 'en' ? item.name_en : item.name}</span>
                                     </td>
                                     <td className="whitespace-nowrap text-right">{fmtBn(item.revenue, locale, translations[lang].units.billionVnd)}</td>

@@ -168,7 +168,7 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
                             return <tr key={item.symbol} onClick={event => {
                                 event.currentTarget.querySelector('button')?.focus({ preventScroll: true });
                                 openHistory(item.symbol);
-                            }} className="cursor-pointer transition-colors hover:bg-blue-50/60 dark:hover:bg-blue-950/20">
+                            }} className="cursor-pointer transition-colors hover:bg-cyan-50/60 dark:hover:bg-cyan-950/20">
                                 <td><button type="button" aria-haspopup="dialog" aria-label={`${item.name}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`} className="text-left font-medium text-slate-900 dark:text-slate-100">{item.name}</button>{!isVnd && item.unit && <p className="mt-0.5 text-xs text-slate-500">{item.unit}</p>}</td>
                                 <td className="text-right">{format(item.price)}{!isVnd && item.updatedAt && <p className="mt-0.5 whitespace-nowrap text-xs font-normal text-slate-400">{macroDate(item.updatedAt, lang)}</p>}</td>
                                 <td className="hidden text-right sm:table-cell">{format(item.price - item.change)}</td>
@@ -282,14 +282,14 @@ function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: Pr
             onClick={onOpen}
             aria-haspopup="dialog"
             aria-label={`${label}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`}
-            className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm sm:rounded-xl sm:p-4 outline-none transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-700"
+            className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm sm:rounded-xl sm:p-4 outline-none transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-700"
         >
             <div className="flex w-full items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <p className="text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-blue-700 dark:text-slate-100 dark:group-hover:text-blue-400">{label}</p>
+                    <p className="text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-cyan-700 dark:text-slate-100 dark:group-hover:text-cyan-400">{label}</p>
                     <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{macroUnit(cfg.unitLabel, lang)} · {cfg.source.split(' · ')[0]}<span className="sm:hidden"> · {summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span></p>
                 </div>
-                <span aria-hidden="true" className="hidden shrink-0 text-sm text-slate-300 sm:inline transition-colors group-hover:text-blue-600 dark:text-slate-600 dark:group-hover:text-blue-400">↗</span>
+                <span aria-hidden="true" className="hidden shrink-0 text-sm text-slate-300 sm:inline transition-colors group-hover:text-cyan-700 dark:text-slate-600 dark:group-hover:text-cyan-400">↗</span>
             </div>
             <div className="mt-2 flex w-full items-end justify-between gap-3 sm:mt-5">
                 <div className="min-w-0">
@@ -490,16 +490,16 @@ export default function MacroPage() {
             <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
                 <header className="mb-3 sm:mb-5">
                     <h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">
-                        {copy.pageTitle} <span className="text-blue-600 dark:text-blue-400">{copy.pageAccent}</span>
+                        {copy.pageTitle} <span className="text-cyan-700 dark:text-cyan-400">{copy.pageAccent}</span>
                     </h1>
-                    <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
+                    <div className="mt-2 hidden h-1 w-32 rounded bg-cyan-500 sm:block" />
                     <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 sm:block md:text-base dark:text-slate-300">{copy.pageSubtitle}</p>
                     <div className="mt-2 flex overflow-x-auto border-b border-slate-200 sm:mt-5 dark:border-slate-800">
                         {tabs.map(tab => (
                             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                                className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3 sm:text-base outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500
+                                className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3 sm:text-base outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500
                                     ${activeTab === tab.id
-                                        ? 'border-blue-600 text-blue-700 dark:text-blue-400'
+                                        ? 'border-cyan-600 text-cyan-700 dark:text-cyan-400'
                                         : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'}`}>
                                 {tab.label}
                             </button>

@@ -92,15 +92,15 @@ function QuickRangeFilter({
   const copy = translations[lang].screenerPage;
 
   return (
-    <section className={`rounded-xl border p-3 ${isActive(value, range) ? 'border-blue-300 bg-blue-50/40 dark:border-blue-800 dark:bg-blue-950/20' : 'border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/50'}`}>
+    <section className={`rounded-xl border p-3 ${isActive(value, range) ? 'border-indigo-300 bg-indigo-50/40 dark:border-indigo-800 dark:bg-indigo-950/20' : 'border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/50'}`}>
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{label}</h3>
-        {isActive(value, range) && <span className="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">{selectedPreset ? translatePreset(selectedPreset, lang) : copy.custom}</span>}
+        {isActive(value, range) && <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">{selectedPreset ? translatePreset(selectedPreset, lang) : copy.custom}</span>}
       </div>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {presets.map((preset) => {
           const active = preset.min === value.min && preset.max === value.max;
-          return <button key={preset.label} type="button" onClick={() => onChange({ min: preset.min, max: preset.max })} className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${active ? 'bg-blue-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:border-blue-300 hover:text-blue-700 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'}`}>{translatePreset(preset.label, lang)}</button>;
+          return <button key={preset.label} type="button" onClick={() => onChange({ min: preset.min, max: preset.max })} className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:border-indigo-300 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'}`}>{translatePreset(preset.label, lang)}</button>;
         })}
         <button type="button" onClick={() => setAdvanced((open) => !open)} className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${advanced || isCustom ? 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'}`}>{copy.custom}</button>
       </div>
@@ -110,7 +110,7 @@ function QuickRangeFilter({
             <input type="number" min={range.min} max={range.max} step={range.step} value={value[side]} onChange={(event) => {
               const next = Number(event.target.value);
               onChange(side === 'min' ? { min: Math.min(next, value.max), max: value.max } : { min: value.min, max: Math.max(next, value.min) });
-            }} className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium tabular-nums text-slate-700 outline-none focus:border-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" />
+            }} className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium tabular-nums text-slate-700 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" />
           </label>)}
           <p className="col-span-2 text-[10px] text-slate-400">{copy.filtering}: {format(value.min)} – {format(value.max)}</p>
         </div>
@@ -298,8 +298,8 @@ export default function ScreenerPage() {
         {/* Header */}
         <div className="flex flex-col items-start justify-between gap-3 sm:mb-5 sm:flex-row">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight md:text-4xl">{t.title} <span className="text-blue-600 dark:text-blue-400">{t.titleAccent}</span></h1>
-            <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
+            <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight md:text-4xl">{t.title} <span className="text-indigo-600 dark:text-indigo-400">{t.titleAccent}</span></h1>
+            <div className="mt-2 hidden h-1 w-32 rounded bg-indigo-500 sm:block" />
             <p className="mt-3 hidden text-sm text-slate-600 dark:text-slate-300 md:block">
               {t.subtitle}
             </p>
@@ -317,7 +317,7 @@ export default function ScreenerPage() {
                     aria-pressed={on}
                     className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                       on
-                        ? 'border-blue-600 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300'
                         : 'border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900'
                     }`}
                   >
@@ -337,7 +337,7 @@ export default function ScreenerPage() {
               </svg>
               {t.filters}
               {totalActiveFilters > 0 && (
-                <span className="rounded-full bg-blue-600 text-white text-xs px-1.5 py-0.5 leading-none">{totalActiveFilters}</span>
+                <span className="rounded-full bg-indigo-600 text-white text-xs px-1.5 py-0.5 leading-none">{totalActiveFilters}</span>
               )}
             </button>
           </div>
@@ -354,7 +354,7 @@ export default function ScreenerPage() {
                 <button
                   type="button"
                   onClick={() => setSectorOpen((open) => !open)}
-                  className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-medium text-slate-700 transition-colors hover:border-blue-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+                  className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-sm font-medium text-slate-700 transition-colors hover:border-indigo-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                   aria-expanded={sectorOpen}
                 >
                   <span className="truncate">{selectedSector || t.allIndustries}</span>
@@ -368,16 +368,16 @@ export default function ScreenerPage() {
                         value={sectorQuery}
                         onChange={(event) => setSectorQuery(event.target.value)}
                         placeholder={t.searchIndustry}
-                        className="w-full rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 dark:bg-slate-800 dark:text-slate-100"
+                        className="w-full rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-indigo-500 dark:bg-slate-800 dark:text-slate-100"
                       />
                     </div>
                     <div className="max-h-72 overflow-y-auto p-1.5">
-                      <button type="button" onClick={() => { setSelectedSector(''); setSectorOpen(false); setSectorQuery(''); setPage(1); }} className="flex w-full items-center rounded-lg px-2.5 py-2 text-left text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-blue-950/40 dark:hover:text-blue-300">{t.allIndustries}</button>
+                      <button type="button" onClick={() => { setSelectedSector(''); setSectorOpen(false); setSectorQuery(''); setPage(1); }} className="flex w-full items-center rounded-lg px-2.5 py-2 text-left text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 dark:text-slate-200 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-300">{t.allIndustries}</button>
                       {sectorGroups.map(([group, sectors]) => (
                         <div key={group} className="py-1">
                           <p className="px-2.5 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{group}</p>
                           {sectors.map((sector) => (
-                            <button key={sector.icb_code2} type="button" onClick={() => { setSelectedSector(sector.icb_name2); setSectorOpen(false); setSectorQuery(''); setPage(1); }} className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${selectedSector === sector.icb_name2 ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950/40 dark:text-blue-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800'}`}>
+                            <button key={sector.icb_code2} type="button" onClick={() => { setSelectedSector(sector.icb_name2); setSectorOpen(false); setSectorQuery(''); setPage(1); }} className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${selectedSector === sector.icb_name2 ? 'bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800'}`}>
                               <span>{sector.icb_name2}</span><span className="text-[10px] text-slate-400">ICB 2</span>
                             </button>
                           ))}
@@ -403,13 +403,13 @@ export default function ScreenerPage() {
                   onClick={() => setActiveTab(id)}
                   className={`flex items-center gap-1.5 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                     active
-                      ? 'border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400'
+                      ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400'
                       : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
                   }`}
                 >
                   {label}
                   {count > 0 && (
-                    <span className={`rounded-full text-xs px-1.5 py-0.5 leading-none ${active ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
+                    <span className={`rounded-full text-xs px-1.5 py-0.5 leading-none ${active ? 'bg-indigo-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
                       {count}
                     </span>
                   )}
@@ -454,7 +454,7 @@ export default function ScreenerPage() {
 
           {/* Mobile done button */}
           <div className="px-3 pb-3 flex md:hidden">
-            <button onClick={() => setFiltersOpen(false)} className="ml-auto rounded-lg bg-blue-600 text-white px-5 py-1.5 text-sm font-medium">
+            <button onClick={() => setFiltersOpen(false)} className="ml-auto rounded-lg bg-indigo-600 text-white px-5 py-1.5 text-sm font-medium">
               {t.done}
             </button>
           </div>
@@ -481,14 +481,14 @@ export default function ScreenerPage() {
               return <article key={row.ticker} className="py-4 first:pt-1">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="text-lg font-bold text-blue-700 dark:text-blue-400">{row.ticker}</StockLink>
+                    <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="text-lg font-bold text-indigo-700 dark:text-indigo-400">{row.ticker}</StockLink>
                     <p className="mt-0.5 truncate text-sm text-slate-600 dark:text-slate-300">{row.name || row.ticker}</p>
                     <p className="mt-1 truncate text-xs text-slate-500">{row.exchange || '—'} · {row.sector || '—'}</p>
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="text-lg font-semibold tabular-nums">{fmtNum(row.marketPrice, 0)}<span className="ml-1 text-xs font-normal text-slate-500">₫</span></p>
-                    <label className={`mt-1 flex min-h-11 cursor-pointer items-center justify-end gap-2 rounded-lg px-2 text-sm ${selected ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300' : 'text-slate-600 dark:text-slate-300'}`}>
-                      <input type="checkbox" className="h-4 w-4 accent-blue-600" checked={selected} disabled={!selected && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} />{selected ? (localizedCopy[lang].app_lang_screener_page.selected) : (localizedCopy[lang].app_lang_screener_page.compare)}
+                    <label className={`mt-1 flex min-h-11 cursor-pointer items-center justify-end gap-2 rounded-lg px-2 text-sm ${selected ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300' : 'text-slate-600 dark:text-slate-300'}`}>
+                      <input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={selected} disabled={!selected && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} />{selected ? (localizedCopy[lang].app_lang_screener_page.selected) : (localizedCopy[lang].app_lang_screener_page.compare)}
                     </label>
                   </div>
                 </div>
@@ -534,7 +534,7 @@ export default function ScreenerPage() {
                     <tr key={row.ticker} className="border-b border-slate-100 dark:border-slate-800/60">
                       <td><input type="checkbox" checked={selectedSymbols.includes(row.ticker)} disabled={!selectedSymbols.includes(row.ticker) && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} /></td>
                       <td>
-                        <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                        <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
                           {row.ticker}
                         </StockLink>
                         <div className="text-xs text-slate-400 truncate max-w-[90px] sm:max-w-none">

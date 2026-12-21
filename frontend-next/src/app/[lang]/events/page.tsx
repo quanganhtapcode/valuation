@@ -169,9 +169,9 @@ export default function EventsPage() {
                 {/* Header */}
                 <div className="mb-3 sm:mb-6">
                     <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight">
-                        {copy.title} <span className="text-blue-600 dark:text-blue-400">{copy.accent}</span>
+                        {copy.title} <span className="text-violet-600 dark:text-violet-400">{copy.accent}</span>
                     </h1>
-                    <div className="hidden w-24 h-1 bg-blue-500 rounded mt-2 sm:block" />
+                    <div className="hidden w-24 h-1 bg-violet-500 rounded mt-2 sm:block" />
                     <p className="hidden text-slate-600 dark:text-slate-300 mt-3 text-sm max-w-2xl sm:block">
                         {copy.subtitle}
                     </p>
@@ -188,7 +188,7 @@ export default function EventsPage() {
                     </div>
                     <input type="date" aria-label={copy.chooseDate} value={dateInput}
                         onChange={e => { if (e.target.value) setDateInput(e.target.value); }}
-                        className="h-10 w-[7.5rem] min-w-0 rounded-lg border border-slate-200 bg-white px-1 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:w-auto sm:px-3 sm:text-sm" />
+                        className="h-10 w-[7.5rem] min-w-0 rounded-lg border border-slate-200 bg-white px-1 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:w-auto sm:px-3 sm:text-sm" />
                     <div className="shrink-0">
                         <StockTabIconButton onClick={handleExport} title={copy.download}><DownloadIcon /></StockTabIconButton>
                     </div>
@@ -198,10 +198,10 @@ export default function EventsPage() {
                     {days.map(day => (
                         <button type="button" key={day.date} aria-pressed={dateInput === day.date}
                             onClick={() => setDateInput(day.date)}
-                            className={`flex min-w-0 flex-col items-center rounded-lg border px-0.5 py-2 text-center transition-colors sm:min-h-36 sm:items-stretch sm:p-4 sm:text-left focus-visible:outline-2 focus-visible:outline-blue-500 ${dateInput === day.date
-                                ? 'border-blue-400 bg-blue-50 dark:border-slate-500 dark:bg-slate-700'
+                            className={`flex min-w-0 flex-col items-center rounded-lg border px-0.5 py-2 text-center transition-colors sm:min-h-36 sm:items-stretch sm:p-4 sm:text-left focus-visible:outline-2 focus-visible:outline-violet-500 ${dateInput === day.date
+                                ? 'border-violet-400 bg-violet-50 dark:border-slate-500 dark:bg-slate-700'
                                 : 'border-slate-200 bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800'}`}>
-                            <span className={`inline-block pb-1 text-xs font-bold tabular-nums sm:mb-2 sm:self-start sm:text-base ${dateInput === day.date ? 'border-b-2 border-blue-500' : 'border-b-2 border-transparent'}`}>{shortDate(day.date)}</span>
+                            <span className={`inline-block pb-1 text-xs font-bold tabular-nums sm:mb-2 sm:self-start sm:text-base ${dateInput === day.date ? 'border-b-2 border-violet-500' : 'border-b-2 border-transparent'}`}>{shortDate(day.date)}</span>
                             <span className="mt-1 text-[10px] text-slate-500 dark:text-slate-400 sm:hidden">{loading ? "…" : error ? "—" : day.events.length}</span>
                             <div className="hidden sm:block">
                             {loading ? <div className="h-14 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
@@ -229,14 +229,14 @@ export default function EventsPage() {
                             onClick={() => setCategory(cat.id)}
                             className={`flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-3 text-sm font-semibold sm:px-5 sm:text-base transition-colors ${
                                 category === cat.id
-                                    ? 'border-blue-600 text-blue-700 dark:text-blue-400'
+                                    ? 'border-violet-600 text-violet-700 dark:text-violet-400'
                                     : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                             }`}
                         >
                             {copy.categories[cat.label]}
                             {counts[cat.id] !== undefined && (
                                 <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                                    category === cat.id ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
+                                    category === cat.id ? 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
                                 }`}>
                                     {counts[cat.id]}
                                 </span>
@@ -251,7 +251,7 @@ export default function EventsPage() {
                         Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-32 animate-pulse rounded-xl bg-slate-200 dark:bg-slate-800" />)
                     ) : error ? (
                         <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
-                            {copy.failed} <button type="button" onClick={() => setRetry(value => value + 1)} className="font-semibold text-blue-600 dark:text-blue-400">{copy.retry}</button>
+                            {copy.failed} <button type="button" onClick={() => setRetry(value => value + 1)} className="font-semibold text-violet-600 dark:text-violet-400">{copy.retry}</button>
                         </div>
                     ) : filtered.length === 0 ? (
                         <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900">
@@ -260,7 +260,7 @@ export default function EventsPage() {
                     ) : filtered.map(event => (
                         <article key={event.id} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                             <div className="flex items-center justify-between gap-3">
-                                <StockLink symbol={event.ticker} href={localizedPath(`/stock/${event.ticker}`, lang)} className="flex items-center gap-2 font-semibold text-blue-600 dark:text-blue-400">
+                                <StockLink symbol={event.ticker} href={localizedPath(`/stock/${event.ticker}`, lang)} className="flex items-center gap-2 font-semibold text-violet-600 dark:text-violet-400">
                                     <StockLogo ticker={event.ticker} /> {event.ticker}
                                 </StockLink>
                                 <CategoryBadge cat={event.category} lang={lang} />
@@ -297,7 +297,7 @@ export default function EventsPage() {
                                     <tr>
                                         <td colSpan={6} className="px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
                                             {copy.failed}
-                                            <button type="button" onClick={() => setRetry(value => value + 1)} className="ml-3 font-semibold text-blue-600 dark:text-blue-400">{copy.retry}</button>
+                                            <button type="button" onClick={() => setRetry(value => value + 1)} className="ml-3 font-semibold text-violet-600 dark:text-violet-400">{copy.retry}</button>
                                         </td>
                                     </tr>
                                 ) : filtered.length === 0 ? (
@@ -315,7 +315,7 @@ export default function EventsPage() {
                                                 <StockLink symbol={event.ticker} href={localizedPath(`/stock/${event.ticker}`, lang)}
                                                     className="flex items-center gap-2 group w-fit">
                                                     <StockLogo ticker={event.ticker} />
-                                                    <span className="font-semibold text-blue-600 dark:text-blue-400 group-hover:underline">
+                                                    <span className="font-semibold text-violet-600 dark:text-violet-400 group-hover:underline">
                                                         {event.ticker}
                                                     </span>
                                                 </StockLink>
