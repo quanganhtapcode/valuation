@@ -4,7 +4,7 @@ import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/rou
 /*export const metadata = {
     title: 'Về Chúng Tôi – Nền Tảng Phân Tích Cổ Phiếu Việt Nam',
     description:
-        'Quang Anh là nền tảng phân tích và định giá cổ phiếu Việt Nam dành cho nhà đầu tư cá nhân: công cụ DCF, P/E, P/B, lọc cổ phiếu và dữ liệu tài chính 1.700+ cổ phiếu HOSE, HNX, UPCOM.',
+        'Quang Anh là nền tảng phân tích và định giá cổ phiếu Việt Nam dành cho nhà đầu tư cá nhân: công cụ DCF, P/E, P/B, lọc cổ phiếu và dữ liệu tài chính 1.700+ cổ phiếu HOSE, UPCOM.',
     keywords: [
         'về Quang Anh',
         'nền tảng phân tích cổ phiếu',

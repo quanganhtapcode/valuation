@@ -1,3 +1,4 @@
+import { currentExchange } from '@/lib/market/exchange';
 import type { Metadata } from 'next';
 import { cache } from 'react';
 import { notFound } from 'next/navigation';
@@ -61,7 +62,7 @@ const getStockSeoData = cache((symbol: string, lang: Lang): StockSeoData | null 
 
   const name = String((lang === 'en' ? ticker.en_name : ticker.name) || ticker.name || symbol).trim() || symbol;
   const sector = String((lang === 'en' ? ticker.en_sector : ticker.sector) || ticker.sector || 'N/A').trim() || 'N/A';
-  const exchange = String(ticker.exchange || 'N/A').trim() || 'N/A';
+  const exchange = currentExchange(ticker.exchange) || 'N/A';
 
   return {
     symbol,

@@ -125,6 +125,7 @@ const vi = {
     },
     "components_HeroIndexCard_HeroIndexCard": {
         "referencePrice": "Giá tham chiếu",
+        "hnxDiscontinued": "Ngừng tính từ 28/12/2026, khi cổ phiếu niêm yết HNX chuyển sang HOSE. Biểu đồ chỉ còn dữ liệu lịch sử.",
         "indexHistory": "Lịch sử chỉ số",
         "loadingHistory": "Đang tải lịch sử…",
         "earlierHistoryIsUnavailable": "Chưa tải được đoạn lịch sử trước.",
@@ -337,6 +338,7 @@ const en = {
     },
     "components_HeroIndexCard_HeroIndexCard": {
         "referencePrice": "Reference price",
+        "hnxDiscontinued": "Discontinued on 28 Dec 2026, when HNX-listed shares moved to HOSE. The chart shows historical data only.",
         "indexHistory": "Index history",
         "loadingHistory": "Loading history…",
         "earlierHistoryIsUnavailable": "Earlier history is unavailable.",

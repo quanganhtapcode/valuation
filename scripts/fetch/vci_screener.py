@@ -9,12 +9,17 @@ import gzip
 import json
 import random
 import sqlite3
+import sys
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from http.cookiejar import CookieJar
+from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from backend.security_master import hnx_merged
 
 
 API_URL = "https://iq.vietcap.com.vn/api/iq-insight-service/v1/screening/paging"
@@ -303,6 +308,8 @@ def upsert_items(conn: sqlite3.Connection, items: list[dict[str, Any]], fetched_
     changed = 0
     skipped = 0
     cur = conn.cursor()
+    # The provider may keep the old exchange code for a while after the move.
+    merged = hnx_merged()
 
     for item in items:
         ticker = item.get("ticker")
@@ -320,6 +327,9 @@ def upsert_items(conn: sqlite3.Connection, items: list[dict[str, Any]], fetched_
                 continue
             value = item.get(c)
             row[c] = to_float(value) if c in numeric_cols else (str(value) if value is not None else None)
+
+        if merged and str(row["exchange"] or "").strip().upper() == "HNX":
+            row["exchange"] = "HSX"
 
         cur.execute(sql, tuple(row.get(c) for c in cols))
         changed += 1
@@ -426,6 +436,11 @@ def fetch_to_sqlite(
                     total_changed += c
                     total_skipped += s
                     print(f"Page {p}: {len(p_content)} rows | upserted {c} | skipped {s}")
+
+        if hnx_merged():
+            # Tickers missing from this feed would otherwise stay on HNX.
+            conn.execute("UPDATE screening_data SET exchange = 'HSX' WHERE exchange = 'HNX'")
+            conn.commit()
 
         print(
             f"Done. upserted {total_changed} "

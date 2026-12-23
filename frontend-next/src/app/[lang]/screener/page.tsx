@@ -18,6 +18,9 @@ import {
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import { localizedPath } from '@/lib/i18n/localePath';
+import { useHnxPhase } from '@/lib/market/useHnxPhase';
+
+const EXCHANGES = [['HSX', 'HOSE'], ['HNX', 'HNX'], ['UPCOM', 'UPCOM']] as const;
 
 const PAGE_SIZE = 50;
 
@@ -131,6 +134,13 @@ export default function ScreenerPage() {
   const [activeTab, setActiveTab]             = useState<FilterTab>('valuation');
   const [filtersOpen, setFiltersOpen]         = useState(false);
   const [exchanges, setExchanges]             = useState<Set<string>>(new Set(['HSX', 'HNX', 'UPCOM']));
+  const hnxMerged = useHnxPhase() === 'merged';
+  const exchangeOptions = EXCHANGES.filter(([value]) => !hnxMerged || value !== 'HNX');
+  const exchangeFilter = useMemo(() => {
+    const options = EXCHANGES.map(([value]) => value).filter(value => !hnxMerged || value !== 'HNX');
+    const active = options.filter(value => exchanges.has(value));
+    return active.length && active.length < options.length ? active.join(',') : undefined;
+  }, [exchanges, hnxMerged]);
   const [sortBy, setSortBy]                   = useState<ScreenerSortKey>('market_cap');
   const [sortOrder, setSortOrder]             = useState<'asc' | 'desc'>('desc');
   const [selectedSector, setSelectedSector]   = useState('');
@@ -179,7 +189,7 @@ export default function ScreenerPage() {
     market_cap_max:       mcapRange.max < MARKET_CAP_BN_RANGE.max ? mcapRange.max * 1e9    : undefined,
     upside_pct_min:       upsideRange.min > UPSIDE_PCT_RANGE.min ? upsideRange.min         : undefined,
     upside_pct_max:       upsideRange.max < UPSIDE_PCT_RANGE.max ? upsideRange.max         : undefined,
-    exchange:             exchanges.size < 3 ? [...exchanges].join(',') : undefined,
+    exchange:             exchangeFilter,
     sector:               selectedSector || undefined,
     roe_min:              roeRange.min > ROE_RANGE.min           ? roeRange.min            : undefined,
     roe_max:              roeRange.max < ROE_RANGE.max           ? roeRange.max            : undefined,
@@ -191,7 +201,7 @@ export default function ScreenerPage() {
     revenue_growth_max:   revGrowthRange.max < REVENUE_GROWTH_RANGE.max    ? revGrowthRange.max    : undefined,
     net_profit_growth_min: npGrowthRange.min > NET_PROFIT_GROWTH_RANGE.min ? npGrowthRange.min     : undefined,
     net_profit_growth_max: npGrowthRange.max < NET_PROFIT_GROWTH_RANGE.max ? npGrowthRange.max     : undefined,
-  }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, exchanges, selectedSector]);
+  }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, exchangeFilter, selectedSector]);
 
   const [selectedSymbols, setSelectedSymbols] = useState<string[]>([]);
   const [receivedAt, setReceivedAt] = useState('');
@@ -255,6 +265,7 @@ export default function ScreenerPage() {
   const toggleExchange = (ex: string) => {
     setExchanges((prev) => {
       const next = new Set(prev);
+      if (hnxMerged) next.delete('HNX');
       if (next.has(ex) && next.size > 1) next.delete(ex);
       else next.add(ex);
       return next;
@@ -308,7 +319,7 @@ export default function ScreenerPage() {
           <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-end">
             {/* Exchange pills — always visible */}
             <div className="flex gap-1">
-              {([['HSX', 'HOSE'], ['HNX', 'HNX'], ['UPCOM', 'UPCOM']] as const).map(([value, label]) => {
+              {exchangeOptions.map(([value, label]) => {
                 const on = exchanges.has(value);
                 return (
                   <button

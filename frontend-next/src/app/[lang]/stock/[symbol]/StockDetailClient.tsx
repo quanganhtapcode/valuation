@@ -22,6 +22,7 @@ import { requestStockQuote } from '@/lib/stock/quoteRequest';
 import { peekStockHistory, requestStockHistory, requestStockSummary } from '@/lib/stock/navigationData';
 import { useDailyTechnical } from '@/lib/stock/technical';
 import OverviewTab from '@/components/StockDetail/OverviewTab';
+import { useHnxPhase } from '@/lib/market/useHnxPhase';
 
 type StockTabId = 'overview' | 'financials' | 'holders' | 'valuation' | 'priceHistory' | 'analysis' | 'news' | 'technical';
 
@@ -126,6 +127,7 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
     }, [pathname, symbol]);
     const { lang } = useLanguage()
     const t = translations[lang]
+    const hnxPhase = useHnxPhase();
 
     const [stockInfo, setStockInfo] = useState<StockInfo | null>(initialStockInfo);
     const [storedPriceData, setPriceData] = useState<PriceData | null>(null);
@@ -535,6 +537,11 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
 
     return (
         <div className={styles.container}>
+            {hnxPhase === 'halted' && stockInfo?.exchange === 'HNX' && (
+                <p role="status" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+                    {t.stock.hnxHalted}
+                </p>
+            )}
             {/* ── Stock quote header ───────────────────────────────── */}
             <section aria-busy={isLoading} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-[#111827]">
                 <div className="flex items-start justify-between gap-3 px-3 py-2 sm:gap-4 sm:px-6 sm:py-3 md:py-2.5">

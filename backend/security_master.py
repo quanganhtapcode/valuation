@@ -7,6 +7,7 @@ import argparse
 import os
 import sqlite3
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from backend.db import db_file
 
@@ -18,11 +19,25 @@ _EXCHANGE_MAP = {
     "UPCOM": "UPCOM",
 }
 
+# All HNX-listed shares move to HOSE on this day (last HNX session: 2026-12-23).
+HNX_MERGE_DATE = dt.date(2026, 12, 28)
+
+
+def hnx_merged(today: dt.date | None = None) -> bool:
+    """Whether HNX-listed shares now trade on HOSE, by Vietnam's calendar."""
+    return (today or dt.datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date()) >= HNX_MERGE_DATE
+
 
 def normalize_exchange(value: Any) -> str | None:
     """Return the canonical exchange name used across the application."""
     text = str(value or "").strip().upper()
     return _EXCHANGE_MAP.get(text)
+
+
+def current_exchange(value: Any) -> str | None:
+    """Like normalize_exchange, but resolve HNX to HOSE once the move is effective."""
+    exchange = normalize_exchange(value)
+    return "HOSE" if exchange == "HNX" and hnx_merged() else exchange
 
 
 def _load_active_exchanges(screening_db_path: str) -> dict[str, str]:
@@ -42,7 +57,7 @@ def _load_active_exchanges(screening_db_path: str) -> dict[str, str]:
     active = {
         ticker: exchange
         for ticker, raw_exchange in rows
-        if (exchange := normalize_exchange(raw_exchange))
+        if (exchange := current_exchange(raw_exchange))
     }
     if not active:
         raise RuntimeError("Screening DB contains no active listed securities")

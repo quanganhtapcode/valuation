@@ -140,7 +140,7 @@ export default async function RootLayout({
       "availableLanguage": ["Vietnamese", "English"],
     },
     "areaServed": "VN",
-    "knowsAbout": ["Vietnam stock market", "Stock valuation", "DCF analysis", "HOSE", "HNX", "UPCOM"],
+    "knowsAbout": ["Vietnam stock market", "Stock valuation", "DCF analysis", "HOSE", "UPCOM"],
   };
 
   return (

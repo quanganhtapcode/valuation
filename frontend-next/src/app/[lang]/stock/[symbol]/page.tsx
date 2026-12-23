@@ -1,3 +1,4 @@
+import { currentExchange } from '@/lib/market/exchange';
 import { findTicker } from './tickerCatalog';
 import { getRequestLang } from '@/lib/i18n/routing';
 import StockDetailClient from './StockDetailClient';
@@ -19,7 +20,7 @@ export default async function StockDetailPage({ params }: { params: Promise<{ la
                 symbol,
                 companyName: (lang === 'en' ? ticker.en_name : ticker.name) || ticker.name || symbol,
                 sector: (lang === 'en' ? ticker.en_sector : ticker.sector) || ticker.sector || 'N/A',
-                exchange: ticker.exchange || 'N/A',
+                exchange: currentExchange(ticker.exchange) || 'N/A',
                 overview: { description: '' },
             }}
         />

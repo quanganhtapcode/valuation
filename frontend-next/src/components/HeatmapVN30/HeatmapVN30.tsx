@@ -7,6 +7,7 @@ import { getChartTheme } from '@/lib/chartTheme';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { API_BASE, isTradingHours, PRICE_SYNC_INTERVAL_MS } from '@/lib/api';
 import type { HeatmapData, HeatmapExchange } from '@/lib/heatmap/types';
+import { useHnxPhase } from '@/lib/market/useHnxPhase';
 import { heatmapRefreshDelay, heatmapRetryDelay } from '@/lib/heatmap/refresh';
 import { heatmapSectorName } from '@/lib/heatmap/labels';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -137,7 +138,10 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
     return data ? { exchange: 'HSX', data, fetchedAt: initialFetchedAt } : null;
   });
   const snapshotRef = useRef(snapshot);
-  const [exchange, setExchange] = useState<HeatmapExchange>('HSX');
+  const [selectedExchange, setExchange] = useState<HeatmapExchange>('HSX');
+  const hnxMerged = useHnxPhase() === 'merged';
+  const exchange = hnxMerged && selectedExchange === 'HNX' ? 'HSX' : selectedExchange;
+  const exchangeTabs = HEATMAP_EXCHANGES.filter(item => !hnxMerged || item.value !== 'HNX');
   const activeExchangeRef = useRef<HeatmapExchange>('HSX');
   const polledExchangeRef = useRef<HeatmapExchange>('HSX');
   const [cw, setCw] = useState(800);
@@ -282,8 +286,8 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
       {!useExternalOnly && (
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
           <h2 className="min-w-0 text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{labels.heatmap}</h2>
-          <div className="grid grid-cols-3 rounded-md border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-900">
-            {HEATMAP_EXCHANGES.map(item => (
+          <div className="grid grid-flow-col auto-cols-fr rounded-md border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-900">
+            {exchangeTabs.map(item => (
               <button
                 key={item.value}
                 type="button"

@@ -16,6 +16,7 @@ import gzip
 import json
 import random
 import sqlite3
+import sys
 import re
 import time
 import urllib.error
@@ -23,7 +24,11 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from http.cookiejar import CookieJar
+from pathlib import Path
 from typing import Any, Iterable
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from backend.security_master import hnx_merged
 
 
 BASE_URL = "https://iq.vietcap.com.vn/api/iq-insight-service/v1/market-indices/history"
@@ -646,6 +651,10 @@ def main() -> int:
     indexes = _resolve_indexes(args)
 
     for index_code in indexes:
+        if args.incremental and index_code.upper() == "HNXINDEX" and hnx_merged():
+            # Discontinued index: a dead endpoint must not roll back the others.
+            print("Skip HNXIndex: discontinued since the HNX-HOSE merger")
+            continue
         if args.db:
             db_path = str(args.db)
         else:

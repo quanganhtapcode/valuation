@@ -15,6 +15,7 @@ from pathlib import Path
 from backend.utils import get_client_ip, validate_stock_symbol
 from backend.r2 import get_r2_client
 from backend.db import ROOT, db_file
+from backend.market_standard import exchange_code
 from backend.services.financial_export.fields import (
     CSV_METADATA_HEADERS,
     FINANCIAL_TABLES,
@@ -94,7 +95,7 @@ def _selected_market_tickers() -> list[str]:
         return []
     items = payload.get("tickers", []) if isinstance(payload, dict) else []
     scope = (request.args.get("scope") or "ticker").strip().lower()
-    exchanges = {item.strip().upper() for item in (request.args.get("exchanges") or "").split(",") if item.strip()}
+    exchanges = {exchange_code(item) for item in (request.args.get("exchanges") or "").split(",") if item.strip()}
     sectors = {item.strip() for item in (request.args.get("sectors") or "").split(",") if item.strip()}
     requested = {item.strip().upper() for item in (request.args.get("tickers") or "").split(",") if item.strip()}
     result: list[str] = []
@@ -106,7 +107,7 @@ def _selected_market_tickers() -> list[str]:
             continue
         if scope == "ticker" and requested and ticker not in requested:
             continue
-        if scope in {"market", "industry"} and exchanges and str(item.get("exchange") or "").upper() not in exchanges:
+        if scope in {"market", "industry"} and exchanges and exchange_code(item.get("exchange")) not in exchanges:
             continue
         if scope == "industry" and sectors and str(item.get("sector") or "") not in sectors:
             continue

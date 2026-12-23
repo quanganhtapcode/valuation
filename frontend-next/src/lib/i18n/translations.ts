@@ -60,6 +60,7 @@ export const translations = {
             loading: (sym: string) => `Đang tải dữ liệu ${sym}...`,
             addWatchlist: "Thêm vào Watchlist",
             removeWatchlist: "Xoá khỏi Watchlist",
+            hnxHalted: "Tạm ngừng giao dịch ngày 24–25/12/2026 để chuyển từ HNX sang HOSE. Giao dịch trở lại trên HOSE từ 28/12.",
             upside: "Mức Sinh Lời",
             shares: "KLCP",
         },
@@ -102,7 +103,7 @@ export const translations = {
             valuation: "Định giá", quality: "Chất lượng", growth: "Tăng trưởng", filters: "Bộ lọc", industry: "Ngành", icbLevel2: "ICB cấp 2",
             industryHint: "Lọc theo ngành chi tiết; ICB cấp 1 chỉ dùng để phân nhóm.", allIndustries: "Tất cả ngành", searchIndustry: "Tìm ngành ICB cấp 2…",
             noIndustries: "Không tìm thấy ngành phù hợp.", clearIndustry: "Xóa ngành đã chọn", clearFilters: "Xóa bộ lọc", title: "Bộ lọc", titleAccent: "cổ phiếu",
-            subtitle: "Lọc cổ phiếu đang giao dịch trên HOSE, HNX và UPCOM theo định giá, chất lượng và tăng trưởng.", loading: "Đang tải…",
+            subtitle: "Lọc cổ phiếu đang giao dịch trên HOSE và UPCOM theo định giá, chất lượng và tăng trưởng.", loading: "Đang tải…",
             stocks: (count: number) => `${count.toLocaleString("vi-VN")} cổ phiếu`, loadFailed: "Không tải được dữ liệu bộ lọc", price: "Giá (VND)",
             marketCap: "Vốn hóa (tỷ VND)", upside: "Tiềm năng tăng giá", upsidePending: "Tiềm năng tăng giá có sau khi pipeline hoàn tất",
             netMargin: "Biên lợi nhuận ròng", grossMargin: "Biên lợi nhuận gộp", revenueGrowth: "Tăng trưởng doanh thu", profitGrowth: "Tăng trưởng lợi nhuận",
@@ -118,7 +119,7 @@ export const translations = {
             faqItems: [["Nên chọn CSV hay Excel?", "CSV/ZIP phù hợp nhiều mã hoặc toàn thị trường; Excel phù hợp phạm vi nhỏ."], ["Có thể tải nhiều mã?", "Có. Nhập các mã cách nhau bằng khoảng trắng, dấu phẩy, hoặc nạp file .txt."]],
         },
         staticPages: {
-            about: { badge: "Tầm nhìn", title: "Phổ cập", titleAccent: "tri thức tài chính", lead: "Quang Anh là nền tảng phân tích cổ phiếu hiện đại, giúp biến dữ liệu thị trường phức tạp thành thông tin hữu ích cho quyết định đầu tư tại Việt Nam.", precisionTitle: "Dữ liệu chính xác", precisionText: "Chúng tôi tổng hợp dữ liệu từ HNX, HOSE và UPCOM để cung cấp giá, khối lượng và chỉ số cơ bản đáng tin cậy. Hệ thống dữ liệu được thiết kế cho tốc độ và tính ổn định.", valuationTitle: "Định giá chuyên sâu", valuationText: "Bên cạnh số liệu, nền tảng cung cấp các công cụ định giá theo chuẩn chuyên nghiệp, từ DCF, FCFE đến công thức Graham.", clarity: "Rõ ràng", clarityText: "Trực quan hóa xu hướng thị trường bằng biểu đồ dễ hiểu và giao diện gọn gàng.", speed: "Tốc độ", speedText: "Cập nhật nhanh và phân tích tức thời trên mọi thiết bị.", integrity: "Minh bạch", integrityText: "Phương pháp rõ ràng và các chỉ số khách quan có thể kiểm chứng.", cta: "Sẵn sàng nâng tầm nghiên cứu?", ctaText: "Khám phá thị trường Việt Nam tự tin hơn cùng Quang Anh.", explore: "Khám phá thị trường" },
+            about: { badge: "Tầm nhìn", title: "Phổ cập", titleAccent: "tri thức tài chính", lead: "Quang Anh là nền tảng phân tích cổ phiếu hiện đại, giúp biến dữ liệu thị trường phức tạp thành thông tin hữu ích cho quyết định đầu tư tại Việt Nam.", precisionTitle: "Dữ liệu chính xác", precisionText: "Chúng tôi tổng hợp dữ liệu từ HOSE và UPCOM để cung cấp giá, khối lượng và chỉ số cơ bản đáng tin cậy. Hệ thống dữ liệu được thiết kế cho tốc độ và tính ổn định.", valuationTitle: "Định giá chuyên sâu", valuationText: "Bên cạnh số liệu, nền tảng cung cấp các công cụ định giá theo chuẩn chuyên nghiệp, từ DCF, FCFE đến công thức Graham.", clarity: "Rõ ràng", clarityText: "Trực quan hóa xu hướng thị trường bằng biểu đồ dễ hiểu và giao diện gọn gàng.", speed: "Tốc độ", speedText: "Cập nhật nhanh và phân tích tức thời trên mọi thiết bị.", integrity: "Minh bạch", integrityText: "Phương pháp rõ ràng và các chỉ số khách quan có thể kiểm chứng.", cta: "Sẵn sàng nâng tầm nghiên cứu?", ctaText: "Khám phá thị trường Việt Nam tự tin hơn cùng Quang Anh.", explore: "Khám phá thị trường" },
             contact: {
                 title: "Giới thiệu & liên hệ",
                 eyebrow: "Tài chính, dữ liệu và Quang Anh Stocks",
@@ -324,6 +325,7 @@ export const translations = {
             loading: (sym: string) => `Loading ${sym}...`,
             addWatchlist: "Add to Watchlist",
             removeWatchlist: "Remove from Watchlist",
+            hnxHalted: "Trading is paused on 24–25 Dec 2026 while HNX-listed shares move to HOSE. Trading resumes on HOSE on 28 Dec.",
             upside: "Upside",
             shares: "Shares",
         },
@@ -366,7 +368,7 @@ export const translations = {
             valuation: "Valuation", quality: "Quality", growth: "Growth", filters: "Filters", industry: "Industry", icbLevel2: "ICB level 2",
             industryHint: "Filters use detailed ICB level 2 industries; level 1 is used only for grouping.", allIndustries: "All industries", searchIndustry: "Search ICB level 2 industries…",
             noIndustries: "No matching industries found.", clearIndustry: "Clear industry", clearFilters: "Clear filters", title: "Stock", titleAccent: "Screener",
-            subtitle: "Screen the active HOSE, HNX, and UPCOM universe by valuation, quality, and growth.", loading: "Loading…",
+            subtitle: "Screen the active HOSE and UPCOM universe by valuation, quality, and growth.", loading: "Loading…",
             stocks: (count: number) => `${count.toLocaleString("en-US")} stocks`, loadFailed: "Failed to load screener", price: "Price (VND)",
             marketCap: "Market cap (billion VND)", upside: "Upside potential", upsidePending: "Upside is available after the pipeline completes",
             netMargin: "Net profit margin", grossMargin: "Gross profit margin", revenueGrowth: "Revenue growth", profitGrowth: "Profit growth",
@@ -382,7 +384,7 @@ export const translations = {
             faqItems: [["Should I choose CSV or Excel?", "CSV/ZIP is best for many tickers or the whole market; Excel suits smaller scopes."], ["Can I download multiple tickers?", "Yes. Enter symbols separated by spaces or commas, or upload a .txt file."]],
         },
         staticPages: {
-            about: { badge: "Our vision", title: "Democratizing", titleAccent: "financial intelligence", lead: "Quang Anh is a modern stock analysis platform that turns complex market data into useful information for investment decisions in Vietnam.", precisionTitle: "Precision data", precisionText: "We aggregate data from HNX, HOSE, and UPCOM to provide reliable pricing, volume, and fundamental metrics. Our data systems are designed for speed and resilience.", valuationTitle: "Advanced valuation", valuationText: "Beyond reporting numbers, the platform provides professional-grade valuation tools, from DCF and FCFE to Graham’s formula.", clarity: "Clarity", clarityText: "Visualizing market trends through intuitive charts and clean interfaces.", speed: "Speed", speedText: "Fast updates and instant analysis across devices.", integrity: "Integrity", integrityText: "Transparent methodologies and objective, verifiable metrics.", cta: "Ready to elevate your research?", ctaText: "Navigate the Vietnamese market with greater confidence using Quang Anh.", explore: "Explore market intelligence" },
+            about: { badge: "Our vision", title: "Democratizing", titleAccent: "financial intelligence", lead: "Quang Anh is a modern stock analysis platform that turns complex market data into useful information for investment decisions in Vietnam.", precisionTitle: "Precision data", precisionText: "We aggregate data from HOSE and UPCOM to provide reliable pricing, volume, and fundamental metrics. Our data systems are designed for speed and resilience.", valuationTitle: "Advanced valuation", valuationText: "Beyond reporting numbers, the platform provides professional-grade valuation tools, from DCF and FCFE to Graham’s formula.", clarity: "Clarity", clarityText: "Visualizing market trends through intuitive charts and clean interfaces.", speed: "Speed", speedText: "Fast updates and instant analysis across devices.", integrity: "Integrity", integrityText: "Transparent methodologies and objective, verifiable metrics.", cta: "Ready to elevate your research?", ctaText: "Navigate the Vietnamese market with greater confidence using Quang Anh.", explore: "Explore market intelligence" },
             contact: { title: "About me & contact", eyebrow: "FINANCIAL RESEARCHER · BUILDER OF QUANG ANH STOCKS", profileTitle: "Hello, I’m Anh Quang Le", bio: "I earned a Bachelor of Business Administration through the University of St. Francis joint program with Vietnam National University, Hanoi’s University of Economics & Business (VNU-UEB), majoring in International Business & Supply Chain Management. I graduated with a 3.67/4.0 GPA, Cum Laude, ranking in the top 3 of the program.", education: "I am interested in finance, capital markets, and how data can support better economic decisions.", focus: "Through Quang Anh Stocks, I build SQL and Python pipelines for Vietnamese financial data, AI-assisted news analysis, and valuation tools using FCFE, FCFF, P/E, and P/B methods.", profileLink: "Full profile & CV →", highlightsTitle: "Research & highlights", highlightResearch: "My research focuses on digital finance, banking, financial inclusion, and trading structure in stock markets.", highlightPlatform: "I built Quang Anh Stocks to organize market data and make valuation methods accessible through practical tools.", highlightRecognition: "Passed CFA Level I; awarded VNU-UEB excellence scholarships and named to the University of St. Francis Dean’s List.", response: "", direct: "Get in touch", developer: "", phone: "Phone:", support: "Conversations & collaboration", supportText: "I welcome conversations about financial research, market data, company valuation, and collaboration opportunities.", collaborate: "Email me to discuss an idea or explore working together." },
         },
         macro: {

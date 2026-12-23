@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 import re
 
-from backend.security_master import normalize_exchange
+from backend.security_master import current_exchange
 
 
 def percentage_points(fraction: float | None) -> float | None:
@@ -20,7 +20,7 @@ def percentage_points(fraction: float | None) -> float | None:
 
 def exchange_code(value: str | None) -> str | None:
     # Keep provider statuses (OTC, STOP, OTHER) distinguishable from missing data.
-    return normalize_exchange(value) or (str(value or "").strip().upper() or None)
+    return current_exchange(value) or (str(value or "").strip().upper() or None)
 
 
 def report_filter(period: str) -> str:

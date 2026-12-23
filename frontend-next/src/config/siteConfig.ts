@@ -2,8 +2,8 @@ export const siteConfig = {
     name: "Quang Anh",
     shortName: "Quang Anh Stocks",
     url: "https://stock.quanganh.org",
-    description: "Phân tích và định giá cổ phiếu Việt Nam: VNINDEX/VN30 trực tiếp, lọc cổ phiếu P/E P/B ROE, mô hình DCF/FCFE/FCFF, báo cáo tài chính 1.700+ cổ phiếu HOSE, HNX, UPCOM.",
-    descriptionEn: "Vietnam stock analysis & valuation: live VNINDEX/VN30, screener with P/E P/B ROE filters, DCF/FCFE/FCFF models, financials for 1,700+ stocks on HOSE, HNX, UPCOM.",
+    description: "Phân tích và định giá cổ phiếu Việt Nam: VNINDEX/VN30 trực tiếp, lọc cổ phiếu P/E P/B ROE, mô hình DCF/FCFE/FCFF, báo cáo tài chính 1.700+ cổ phiếu HOSE, UPCOM.",
+    descriptionEn: "Vietnam stock analysis & valuation: live VNINDEX/VN30, screener with P/E P/B ROE filters, DCF/FCFE/FCFF models, financials for 1,700+ stocks on HOSE, UPCOM.",
     defaultOgImage: "/android-chrome-512x512.png",
     locale: "vi_VN",
     keywords: [
