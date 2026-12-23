@@ -14,6 +14,7 @@ export default function Footer() {
         product: [
             { name: t.marketOverview, href: localizedPath('/', lang), external: false },
             { name: t.stockAnalysis, href: localizedPath('/stock/VCB', lang), external: false },
+            { name: t.stockList, href: localizedPath('/stocks', lang), external: false },
         ],
         resources: [
             { name: t.disclaimer, href: localizedPath('/disclaimer', lang), external: false },

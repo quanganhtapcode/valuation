@@ -76,7 +76,7 @@ async function fetchStockCardData(symbol: string): Promise<StockCardData> {
       exchange: String(data.exchange || 'N/A').trim() || 'N/A',
       sector: String(data.sector || data.industry || 'N/A').trim() || 'N/A',
       price,
-      changePercent: toNumber(data.price_change_percent ?? data.changePercent ?? data.pctChange),
+      changePercent: toNumber(data.price_change_pct ?? data.price_change_percent ?? data.changePercent ?? data.pctChange),
     };
   } catch {
     return {
@@ -147,7 +147,7 @@ export default async function OpenGraphImage({ params }: Props) {
 
           <div style={{ display: 'flex', flexDirection: 'column', textAlign: 'right', fontSize: 22, opacity: 0.9 }}>
             <div>{data.sector && data.sector !== 'Unknown' ? data.sector : 'Vietnam Equity'}</div>
-            <div style={{ marginTop: 10 }}>stock.quanganh.org/stock/{sym}</div>
+            <div style={{ marginTop: 10 }}>{`stock.quanganh.org/stock/${sym}`}</div>
           </div>
         </div>
       </div>

@@ -1,0 +1,37 @@
+import type { Lang } from '@/lib/i18n/translations';
+
+export type ListedTicker = {
+    symbol: string;
+    name: string;
+    en_name?: string;
+    sector: string;
+    en_sector?: string;
+    exchange: string;
+};
+
+export const tickerName = (ticker: ListedTicker, lang: Lang) =>
+    (lang === 'en' && ticker.en_name) || ticker.name || ticker.symbol;
+export const tickerSector = (ticker: ListedTicker, lang: Lang) =>
+    (lang === 'en' && ticker.en_sector) || ticker.sector || '';
+
+/** The next tickers of the same sector, wrapping round so every page gets linked. */
+export function sectorPeers<T extends ListedTicker>(tickers: readonly T[], symbol: string, count = 12): T[] {
+    const sector = tickers.find(ticker => ticker.symbol === symbol)?.sector;
+    if (!sector) return [];
+    const group = tickers.filter(ticker => ticker.sector === sector)
+        .sort((a, b) => a.symbol.localeCompare(b.symbol));
+    const start = group.findIndex(ticker => ticker.symbol === symbol) + 1;
+    return [...group.slice(start), ...group.slice(0, start - 1)].slice(0, count);
+}
+
+/** Sectors by size, each with its tickers in alphabetical order. */
+export function groupBySector<T extends ListedTicker>(tickers: readonly T[], lang: Lang, other: string) {
+    const groups = new Map<string, T[]>();
+    for (const ticker of tickers) {
+        const sector = tickerSector(ticker, lang) || other;
+        groups.set(sector, [...(groups.get(sector) || []), ticker]);
+    }
+    return [...groups].map(([sector, items]) => ({
+        sector, items: items.sort((a, b) => a.symbol.localeCompare(b.symbol)),
+    })).sort((a, b) => b.items.length - a.items.length || a.sector.localeCompare(b.sector));
+}

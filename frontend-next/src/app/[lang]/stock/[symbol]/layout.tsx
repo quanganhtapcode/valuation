@@ -206,7 +206,7 @@ export default async function StockLayout({
         '@type': 'ListItem',
         position: 2,
         name: lang === 'vi' ? 'Cổ phiếu' : 'Stocks',
-        item: pageUrl,
+        item: `${siteConfig.url}${localizedPath('/stocks', lang)}`,
       },
       {
         '@type': 'ListItem',

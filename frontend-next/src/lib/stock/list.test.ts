@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import vm from 'node:vm';
+import ts from 'typescript';
+
+const filename = path.join(process.cwd(), 'src/lib/stock/list.ts');
+const sandbox = { exports: {} };
+vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText, { exports: sandbox.exports });
+const { groupBySector, sectorPeers } = sandbox.exports as typeof import('./list');
+
+const row = (symbol: string, sector: string) => ({ symbol, name: symbol, sector, exchange: 'HOSE' });
+const symbols = (rows: { symbol: string }[]) => rows.map(ticker => ticker.symbol).join(',');
+const tickers = [row('C', 'Bank'), row('A', 'Bank'), row('B', 'Bank'), row('X', 'Steel')];
+
+test('peers wrap round the sector and leave out the stock itself', () => {
+    assert.equal(symbols(sectorPeers(tickers, 'B')), 'C,A');
+    assert.equal(symbols(sectorPeers(tickers, 'C', 1)), 'A');
+    assert.equal(symbols(sectorPeers(tickers, 'X')), '');
+    assert.equal(symbols(sectorPeers(tickers, 'NONE')), '');
+});
+
+test('sectors are ordered by size and keep every ticker', () => {
+    const groups = groupBySector([...tickers, row('Y', '')], 'vi', 'Khác');
+    assert.equal(groups.map(group => `${group.sector}:${symbols(group.items)}`).join(' '), 'Bank:A,B,C Khác:Y Steel:X');
+});

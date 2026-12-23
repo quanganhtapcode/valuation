@@ -123,6 +123,22 @@ const vi = {
         "allManagers": "Tất cả công ty",
         "noMatchingFunds": "Không có quỹ phù hợp."
     },
+    "components_StockList": {
+        "title": "Danh sách cổ phiếu Việt Nam theo ngành",
+        "seoTitle": "Danh Sách Mã Cổ Phiếu Việt Nam Theo Ngành | HOSE, UPCOM",
+        "seoDescription": "Danh sách mã cổ phiếu trên thị trường chứng khoán Việt Nam theo ngành, kèm tên công ty, sàn giao dịch và trang phân tích từng mã.",
+        "intro": "{count} mã cổ phiếu, xếp theo ngành. Chọn một mã để xem giá, báo cáo tài chính và định giá.",
+        "sectors": "Ngành",
+        "other": "Khác",
+    },
+    "components_StockSummary": {
+        "title": "Tổng quan cổ phiếu {symbol}",
+        "asOf": "Số liệu lúc {time} (giờ Việt Nam)",
+        "price": "Giá gần nhất", "marketCap": "Vốn hóa", "margin": "Biên lợi nhuận ròng",
+        "priceUnit": "đồng", "capUnit": "tỷ đồng",
+        "peers": "Cổ phiếu cùng ngành {sector}",
+        "all": "Xem tất cả mã theo ngành",
+    },
     "components_EconomicCalendar": {
         "views": { "company": "Doanh nghiệp", "economic": "Kinh tế" },
         "viewLabel": "Loại lịch",
@@ -369,6 +385,22 @@ const en = {
         "fundManager": "Fund manager",
         "allManagers": "All managers",
         "noMatchingFunds": "No matching funds."
+    },
+    "components_StockList": {
+        "title": "Vietnam stocks by sector",
+        "seoTitle": "Vietnam Stock List by Sector | HOSE, UPCOM Tickers",
+        "seoDescription": "Vietnamese stock tickers grouped by sector, with company names, exchanges, and an analysis page for each stock.",
+        "intro": "{count} tickers grouped by sector. Choose one for its price, financial statements, and valuation.",
+        "sectors": "Sectors",
+        "other": "Other",
+    },
+    "components_StockSummary": {
+        "title": "{symbol} stock overview",
+        "asOf": "Figures as of {time} (Vietnam time)",
+        "price": "Latest price", "marketCap": "Market cap", "margin": "Net profit margin",
+        "priceUnit": "VND", "capUnit": "billion VND",
+        "peers": "Other {sector} stocks",
+        "all": "See all tickers by sector",
     },
     "components_EconomicCalendar": {
         "views": { "company": "Companies", "economic": "Economy" },

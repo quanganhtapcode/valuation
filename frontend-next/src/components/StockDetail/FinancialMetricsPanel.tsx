@@ -133,12 +133,11 @@ export default function FinancialMetricsPanel({
                 </div>
                 {companyDescription ? (
                     <>
-                        <p>
-                            {isDescriptionExpanded || companyDescription.length <= 220
-                                ? companyDescription
-                                : `${companyDescription.slice(0, 150)}…`}
+                        {/* Clamp with CSS so the full profile stays in the HTML. */}
+                        <p className={isDescriptionExpanded || companyDescription.length <= 220 ? undefined : 'line-clamp-4'}>
+                            {companyDescription}
                         </p>
-                        {companyDescription.length > 150 && onDescriptionExpandedChange && (
+                        {companyDescription.length > 220 && onDescriptionExpandedChange && (
                             <button type="button" onClick={() => onDescriptionExpandedChange(!isDescriptionExpanded)}>
                                 {isDescriptionExpanded ? t.showLess : t.showMore}
                             </button>
