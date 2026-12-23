@@ -116,7 +116,10 @@ separate HTTP openers and the pacing lock no longer covers network I/O.
 All three writers record run status, counts, scope and timestamps in `meta`.
 Health exposes price/news run metadata as well as existing coverage/data checks.
 A targeted run is marked `scope=subset` and does not declare the full universe
-healthy. Missing metadata remains a warning until a run populates it. Latest
+healthy. The scheduled `--resume-missing` financials run is marked `scope=resume`
+and is healthy when it finishes without failures. Age limits for the weekday jobs
+follow their cron start times in `backend/routes/health.py`; change both together.
+Missing metadata remains a warning until a run populates it. Latest
 trade date and ingestion success are distinct: a successful fetch can correctly
 add no candles on a non-trading day; an error or malformed response cannot be
 classified as up-to-date.

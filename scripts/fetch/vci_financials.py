@@ -347,7 +347,7 @@ def _run(args: argparse.Namespace, opener: requests.Session) -> int:
 
     conn.executemany("INSERT OR REPLACE INTO meta(k,v) VALUES (?,?)", [
         ('last_run_started', fetched_at), ('last_run_status', 'running'),
-        ('last_run_scope', 'subset' if args.symbols.strip() or args.limit or args.test_only or args.resume_missing else 'full'),
+        ('last_run_scope', 'subset' if args.symbols.strip() or args.limit or args.test_only else 'resume' if args.resume_missing else 'full'),
         ('last_run_total', str(len(symbols)))])
     conn.commit()
     success = 0

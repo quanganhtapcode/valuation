@@ -15,7 +15,7 @@ import os
 import sqlite3
 import subprocess
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -85,10 +85,25 @@ def _run(cmd: str) -> str:
         return ""
 
 
-def _is_vn_market_session() -> bool:
-    """True during the automated intraday fetch window for Vietnamese trading days."""
-    now = datetime.now(tz=VN_TZ)
-    return now.weekday() < 5 and 9 <= now.hour < 16
+def _weekday_job_max_age(hour: int, minute: int, grace: int, now: datetime | None = None) -> int:
+    """Minutes since the latest Mon-Fri cron start that should have finished by now.
+
+    Data older than this missed a scheduled run. `grace` covers runtime and retries.
+    """
+    now = (now or datetime.now(tz=VN_TZ)).astimezone(VN_TZ)
+    start = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+    while start.weekday() >= 5 or start + timedelta(minutes=grace) > now:
+        start -= timedelta(days=1)
+    return int((now - start).total_seconds() // 60) + 1
+
+
+def _screener_max_age(now: datetime | None = None) -> int:
+    """The screener runs every 30 minutes, 09:00-15:30 Vietnam time, Mon-Fri."""
+    now = (now or datetime.now(tz=VN_TZ)).astimezone(VN_TZ)
+    # Allow ten minutes for a run to finish, including the first one of the day.
+    if now.weekday() < 5 and (9, 10) <= (now.hour, now.minute) < (16, 0):
+        return 40
+    return _weekday_job_max_age(15, 30, 30, now)
 
 
 def _overall(checks: dict) -> str:
@@ -266,14 +281,13 @@ def _check_cron_screener_log() -> dict:
     age = _file_age_minutes(log)
     if not log.exists():
         return {"status": "warn", "message": "cron_screener.log not found"}
-    freshness_minutes = 15 if _is_vn_market_session() else 72 * 60
+    freshness_minutes = _screener_max_age()
     status = "ok" if (age is not None and age < freshness_minutes) else "warn"
     return {
         "status": status,
         "age_minutes": age,
         "last_modified": _file_mtime_iso(log),
         "freshness_minutes": freshness_minutes,
-        "market_session": _is_vn_market_session(),
     }
 
 
@@ -301,31 +315,36 @@ def health() -> tuple:
         "price_history": _check_sqlite_file(
             "price_history",
             fetch_dir / "vci_price_history.sqlite",
-            freshness_minutes=24 * 60,
+            freshness_minutes=_weekday_job_max_age(18, 0, 60),
             freshness_sql="SELECT MAX(time) FROM stock_price_history",
+            fetched_sql="SELECT v FROM meta WHERE k='last_run_finished'",
         ),
         "price_history_ingestion": _check_ingestion(
-            fetch_dir / "vci_price_history.sqlite", finished_key="last_run_finished", max_age_minutes=72 * 60),
+            fetch_dir / "vci_price_history.sqlite", finished_key="last_run_finished",
+            max_age_minutes=_weekday_job_max_age(18, 0, 60)),
         "news_events_run": _check_ingestion(
             fetch_dir / "vci_news_events.sqlite", finished_key="last_run_finished", max_age_minutes=120),
         "financials_ingestion": _check_ingestion(
             fetch_dir / "vci_financials.sqlite", finished_key="last_run_at", max_age_minutes=48 * 60),
         "ratios_ingestion": _check_ingestion(
-            fetch_dir / "vci_ratio_daily.sqlite", finished_key="last_run_finished", max_age_minutes=48 * 60),
+            fetch_dir / "vci_ratio_daily.sqlite", finished_key="last_run_finished",
+            max_age_minutes=_weekday_job_max_age(18, 10, 120)),
         "stats_ingestion": _check_ingestion(
-            fetch_dir / "vci_stats_financial.sqlite", finished_key="last_run_finished", max_age_minutes=3 * 60),
+            fetch_dir / "vci_stats_financial.sqlite", finished_key="last_run_finished",
+            max_age_minutes=_weekday_job_max_age(16, 5, 180)),
         "pipeline_log": _check_pipeline_log(),
         "systemd_timer": _check_systemd_timer(),
         "index_history": _check_sqlite_file(
             "index_history",
             fetch_dir / "vci_index_history.sqlite",
-            freshness_minutes=30 if _is_vn_market_session() else 72 * 60,
+            freshness_minutes=_weekday_job_max_age(17, 45, 60),
             freshness_sql="SELECT MAX(tradingDate) FROM market_index_history WHERE symbol='VNINDEX'",
+            fetched_sql="SELECT MAX(fetched_at) FROM market_index_history WHERE symbol='VNINDEX'",
         ),
         "screening": _check_sqlite_file(
             "screening",
             fetch_dir / "vci_screening.sqlite",
-            freshness_minutes=15 if _is_vn_market_session() else 72 * 60,
+            freshness_minutes=_screener_max_age(),
             fetched_sql="SELECT v FROM meta WHERE k='last_run_utc'",
         ),
         "news_events_ingestion": _check_news_coverage(fetch_dir / "vci_news_events.sqlite"),
