@@ -27,6 +27,8 @@ export const API = {
     MACRO_INDICATORS: (types?: string) => types
         ? `${API_BASE}/market/macro/indicators?types=${types}`
         : `${API_BASE}/market/macro/indicators`,
+    ECONOMIC_EVENTS: (fromDate: string, toDate: string) =>
+        `${API_BASE}/market/events/economic?fromDate=${fromDate}&toDate=${toDate}`,
     MARKET_EVENTS: (date: string) => `${API_BASE}/market/events?date=${date}`,
     MARKET_EVENTS_RANGE: (fromDate: string, toDate: string) =>
         `${API_BASE}/market/events?fromDate=${fromDate}&toDate=${toDate}`,

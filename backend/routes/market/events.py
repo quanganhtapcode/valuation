@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import logging
+import sqlite3
 from datetime import datetime
 from time import monotonic
 from zoneinfo import ZoneInfo
 
 import requests as http_requests
 from flask import Blueprint, jsonify, request, Response
+
+from backend.db import db_file, read_connection
 
 from .deps import cache_func
 
@@ -76,7 +79,31 @@ def _fetch_events(date: str, to_date: str | None = None) -> list:
     raise ValueError('Too many Vietcap events pages')
 
 
+def _iso(value: str) -> str:
+    return f'{value[:4]}-{value[4:6]}-{value[6:]}'
+
+
 def register(market_bp: Blueprint) -> None:
+
+    @market_bp.route('/events/economic', methods=['GET'])
+    def api_economic_events():
+        """Official economic release dates (Vietnam, US) from the local calendar."""
+        from_date = request.args.get('fromDate', _today_yyyymmdd())
+        to_date = request.args.get('toDate', from_date)
+        if not _valid_date(from_date) or not _valid_date(to_date):
+            return jsonify({'error': 'invalid date, use YYYYMMDD'}), 400
+        if not 0 <= (datetime.strptime(to_date, '%Y%m%d') - datetime.strptime(from_date, '%Y%m%d')).days <= 366:
+            return jsonify({'error': 'date range must contain 1 to 367 days'}), 400
+        try:
+            with read_connection(db_file('econ_calendar')) as conn:
+                rows = conn.execute(
+                    'SELECT kind, date, starts_at, period, importance, source FROM releases '
+                    'WHERE date BETWEEN ? AND ? ORDER BY date, starts_at IS NULL DESC, starts_at, importance, kind',
+                    (_iso(from_date), _iso(to_date))).fetchall()
+            return jsonify([dict(row) for row in rows])
+        except sqlite3.Error as exc:
+            logger.error('economic calendar error: %s', exc)
+            return jsonify({'error': 'Economic calendar is temporarily unavailable'}), 503
 
     @market_bp.route('/events', methods=['GET'])
     def api_events():

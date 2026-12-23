@@ -22,6 +22,7 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 | `vci_valuation.sqlite` | Lịch sử định giá chỉ số, thống kê định giá và độ rộng EMA |
 | `valuation_cache.sqlite` | Kết quả mô hình định giá, phân tích AI và dữ liệu cache của ứng dụng |
 | `fireant_macro.sqlite`, `macro_history.sqlite` | Chỉ tiêu/dữ liệu vĩ mô và lịch sử giá các chuỗi vĩ mô |
+| `econ_calendar.sqlite` | Lịch công bố CPI, GDP, IIP, bán lẻ, xuất nhập khẩu Việt Nam và CPI, PPI, PCE, GDP, việc làm, bán lẻ, FOMC của Mỹ; `scripts/fetch/econ_calendar.py` lấy từ NSO, BEA, BLS, Fed lúc 06:30 hằng ngày |
 | `vci_financials_notes_fallback.sqlite` | Kho thuyết minh dự phòng; không đồng nhất với bảng note chính |
 | `vci_financials.pre-ssi-merge-20260814T144003Z.sqlite` | Bản sao trước khi trộn SSI; phục vụ khôi phục |
 | `vci_ai_analysis.sqlite` | File 0 byte tại thời điểm kiểm tra, không có dữ liệu SQLite để sử dụng |

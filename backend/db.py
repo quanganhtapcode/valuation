@@ -17,6 +17,7 @@ SQLITE_DIR = ROOT / "data" / "sqlite"
 # name -> (env var that overrides the path, file name in data/sqlite)
 DATABASES: dict[str, tuple[str, str]] = {
     "company": ("VCI_COMPANY_DB_PATH", "vci_company.sqlite"),
+    "econ_calendar": ("ECON_CALENDAR_DB_PATH", "econ_calendar.sqlite"),
     "financials": ("VCI_FINANCIAL_STATEMENT_DB_PATH", "vci_financials.sqlite"),
     "index_history": ("INDEX_HISTORY_DB_PATH", "vci_index_history.sqlite"),
     "macro": ("FIREANT_MACRO_DB_PATH", "fireant_macro.sqlite"),

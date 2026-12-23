@@ -12,6 +12,9 @@ import { siteConfig } from '@/config/siteConfig';
 import { useI18n } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import { localizedPath } from '@/lib/i18n/localePath';
+import SegmentedControl from '@/components/ui/SegmentedControl';
+import EconomicCalendar from '@/components/EconomicCalendar';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { calendarWeek, shiftCalendarDate, summarizeEventDay } from '@/lib/market/eventCalendar';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -109,6 +112,8 @@ function StockLogo({ ticker }: { ticker: string }) {
 export default function EventsPage() {
     const { lang, locale } = useI18n();
     const copy = translations[lang].pages.events;
+    const viewCopy = localizedCopy[lang].components_EconomicCalendar;
+    const [view, setView] = useState<'company' | 'economic'>('company');
     const today = new Date();
     const [dateInput, setDateInput] = useState(toInputValue(today));
     const [category, setCategory]   = useState<Category>('ALL');
@@ -177,6 +182,10 @@ export default function EventsPage() {
                     </p>
                 </div>
 
+                <SegmentedControl className="mb-4" ariaLabel={viewCopy.viewLabel} value={view} onChange={setView}
+                    options={[{ id: 'company', label: viewCopy.views.company }, { id: 'economic', label: viewCopy.views.economic }]} />
+
+                {view === 'economic' ? <EconomicCalendar /> : <>
                 {/* Controls */}
                 <div className="mb-4 flex items-center gap-2">
                     <div className="flex min-w-0 flex-1 items-center justify-between rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 sm:flex-none sm:gap-4">
@@ -362,6 +371,7 @@ export default function EventsPage() {
                         {copy.source}
                     </p>
                 )}
+                </>}
             </div>
         </div>
     );

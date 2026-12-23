@@ -59,6 +59,9 @@ CRON_MACRO_HISTORY="30 1 * * * cd /var/www/valuation && bash automation/safe_run
 # Vietnam economic observations, separate from the Yahoo history job.
 CRON_VIETNAM_MACRO="0 8 * * * cd /var/www/valuation && bash automation/safe_run.sh --name vietnam_macro --db data/sqlite/macro_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/vietnam_macro.py --db data/sqlite/macro_history.sqlite\" >> logs/cron_vietnam_macro.log 2>&1"
 
+# Official Vietnam and US economic release dates.
+CRON_ECON_CALENDAR="30 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_calendar --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_calendar.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_calendar.log 2>&1"
+
 # ── Weekly jobs ───────────────────────────────────────────────────────────────
 
 # Daily 02:00. Refresh metadata; after the health check passes, regenerate and
@@ -84,7 +87,7 @@ render_crontab() {
     "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_NEWS_INTRADAY" "$CRON_STANDARD" "$CRON_STATS_FINANCIAL" \
     "$CRON_PRICE_HISTORY" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
-    "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" \
+    "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_ECON_CALENDAR" \
     "$CRON_COMPANY" "$CRON_FIREANT_BETA"; do
     read -r minute hour day month weekday command <<< "$line"
     printf '%s %s %s %s %s systemd-run --scope --quiet --collect --slice=valuation.slice /bin/bash -lc %q\n' \
