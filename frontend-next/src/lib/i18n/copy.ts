@@ -172,6 +172,21 @@ const vi = {
         "empty": "Chưa có tin tức mới.",
         "source": "Tổng hợp"
     },
+    "components_Indicators": {
+        "label": "Chỉ báo",
+        "volume": "MA khối lượng",
+        "upper": "BB trên",
+        "lower": "BB dưới",
+        "signal": "Tín hiệu",
+        "hints": {
+            "ma": "Giá đóng cửa trung bình {count} phiên",
+            "ema": "Trung bình {count} phiên, ưu tiên giá gần đây",
+            "bollinger": "MA20 và hai dải cách 2 độ lệch chuẩn",
+            "volume": "Khối lượng trung bình 20 phiên",
+            "rsi": "RSI 14 phiên, trên 70 là quá mua, dưới 30 là quá bán",
+            "macd": "MACD 12, 26, 9"
+        }
+    },
     "components_StockDetail_TradingViewChart": {
         "loading": "Đang tải…",
         "empty": "Không có dữ liệu giá lịch sử"
@@ -579,6 +594,21 @@ const en = {
     "components_NewsSection": {
         "empty": "No news yet.",
         "source": "News"
+    },
+    "components_Indicators": {
+        "label": "Indicators",
+        "volume": "Volume MA",
+        "upper": "BB upper",
+        "lower": "BB lower",
+        "signal": "Signal",
+        "hints": {
+            "ma": "Average close over {count} sessions",
+            "ema": "{count}-session average weighted to recent closes",
+            "bollinger": "MA20 with bands two standard deviations away",
+            "volume": "Average volume over 20 sessions",
+            "rsi": "14-session RSI; above 70 is overbought, below 30 oversold",
+            "macd": "MACD 12, 26, 9"
+        }
     },
     "components_StockDetail_TradingViewChart": {
         "loading": "Loading…",

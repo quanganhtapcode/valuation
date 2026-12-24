@@ -6,6 +6,7 @@ import { chartColors, getChartTheme, chartTooltipClass } from '@/lib/chartTheme'
 
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { ALL_IDS, IndicatorButtons, useIndicators, type IndicatorValue } from '@/components/Indicators';
 import { localizedCopy } from '@/lib/i18n/copy';
 import {
     createChart,
@@ -48,6 +49,7 @@ interface BarDisplay {
     volume: number;
     change: number;
     changePct: number;
+    indicators?: IndicatorValue[];
 }
 
 const buildTheme = getChartTheme;
@@ -156,6 +158,11 @@ function OHLCVOverlay({ bar }: { bar: BarDisplay | null }) {
                 <span className={`font-semibold tabular-nums ${isUp ? 'text-emerald-400' : 'text-red-400'}`}>
                     {isUp ? '+' : '-'}{formatPrice(Math.abs(bar.change))} ({isUp ? '+' : ''}{bar.changePct.toFixed(2)}%)
                 </span>
+                {bar.indicators?.map(({ id, label, color, value }) => (
+                    <span key={label} className="font-semibold tabular-nums" style={{ color }}>
+                        {label} {id === 'volume' ? formatVolume(Math.round(value)) : id === 'rsi' || id === 'macd' ? value.toFixed(1) : formatPrice(value)}
+                    </span>
+                ))}
             </div>
         </div>
     );
@@ -185,6 +192,9 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
     const theme  = useMemo(() => buildTheme(isDark), [isDark]);
 
     const normalizedData = useMemo(() => normalizeData(data), [data]);
+    const { active, toggle, read } = useIndicators(chartRef, candleSeriesRef, volumeSeriesRef, ALL_IDS);
+    const hasPane = active.includes('rsi') || active.includes('macd');
+
     // ── Chart init (once) ────────────────────────────────────────────────────
     useEffect(() => {
         if (!chartContainerRef.current || chartRef.current) return;
@@ -193,12 +203,13 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
 
         const chart = createChart(chartContainerRef.current, {
             width:  chartContainerRef.current.clientWidth,
-            height: 380,
+            height: chartContainerRef.current.clientHeight,
             layout: {
                 background: { type: ColorType.Solid, color: 'transparent' },
                 textColor:  initTheme.text,
                 fontSize:   11,
                 fontFamily: getComputedStyle(document.body).fontFamily,
+                panes: { separatorColor: initTheme.border, enableResize: false },
             },
             grid: {
                 vertLines: { color: initTheme.gridLine },
@@ -262,7 +273,7 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
             const bar = param.time && param.point && param.seriesData.get(candleSeries)
                 ? barsByDateRef.current.get(formatDate(param.time)) ?? null
                 : null;
-            scheduleHover(bar);
+            scheduleHover(bar && { ...bar, indicators: read(param) });
         });
 
         chartRef.current           = chart;
@@ -271,8 +282,7 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
 
         const ro = new ResizeObserver((entries) => {
             for (const entry of entries) {
-                const w = entry.contentRect.width;
-                chart.applyOptions({ width: w, height: w < 640 ? 300 : 380 });
+                chart.applyOptions({ width: entry.contentRect.width, height: entry.contentRect.height });
             }
         });
         ro.observe(chartContainerRef.current);
@@ -307,14 +317,14 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
             candleSeriesRef.current = null;
             volumeSeriesRef.current = null;
         };
-    }, []);
+    }, [read]);
 
     // ── Sync dark mode ───────────────────────────────────────────────────────
     useEffect(() => {
         const chart = chartRef.current;
         if (!chart) return;
         chart.applyOptions({
-            layout:          { textColor: theme.text },
+            layout:          { textColor: theme.text, panes: { separatorColor: theme.border } },
             grid:            { vertLines: { color: theme.gridLine }, horzLines: { color: theme.gridLine } },
             rightPriceScale: { borderColor: theme.border },
             timeScale:       { borderColor: theme.border },
@@ -417,6 +427,7 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
     // ── Render ────────────────────────────────────────────────────────────────
     return (
         <div className="w-full">
+            <div className="mb-2"><IndicatorButtons ids={ALL_IDS} active={active} onToggle={toggle} collapsible /></div>
             {/* Chart area — always mounted so chart instance is never destroyed */}
             <div className="relative">
                 {/* Loading overlay */}
@@ -446,7 +457,7 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
 
                 <div
                     ref={chartContainerRef}
-                    className="h-[300px] w-full rounded-lg sm:h-[380px]"
+                    className={`w-full rounded-lg ${hasPane ? 'h-[410px] sm:h-[490px]' : 'h-[300px] sm:h-[380px]'}`}
                 />
             </div>
         </div>

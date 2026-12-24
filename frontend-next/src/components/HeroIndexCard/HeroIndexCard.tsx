@@ -6,7 +6,7 @@ import { apiFetch } from '@/lib/api/fetch';
 
 import { chartColors, getChartTheme } from '@/lib/chartTheme';
 
-import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
+import { Fragment, useCallback, useState, useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import {
     createChart,
     IChartApi,
@@ -28,6 +28,7 @@ import { useHnxPhase } from '@/lib/market/useHnxPhase';
 import { RiHistoryLine } from '@remixicon/react';
 import dynamic from 'next/dynamic';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { IndicatorButtons, MA_IDS, useIndicators, warmup, type IndicatorValue } from '@/components/Indicators';
 
 const IndexHistoryModal = dynamic(() => import('@/components/HeroIndexCard/IndexHistoryModal'), {
     ssr: false,
@@ -332,6 +333,32 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
         return null;
     }, [vnRows]);
 
+    const { active: averages, toggle: toggleAverage, read: readAverages } = useIndicators(chartRef, areaRef, volRef, MA_IDS);
+
+    const requestOlder = useCallback(() => {
+        if (selectedIdRef.current !== 'vnindex') {
+            const before = idxNextBefore.current.get(selectedIdRef.current);
+            if (before && !idxLoadingRef.current) {
+                idxLoadingRef.current = true;
+                userChartInteractionRef.current = false;
+                setIdxRequest({ before });
+            }
+            return;
+        }
+        if (vnLoadingRef.current) return;
+        const page = paginationRef.current;
+        if (!page.hasMore || !page.nextBefore || vnErrorRef.current) return;
+        // Lock before React processes another pan event.
+        vnLoadingRef.current = true;
+        setVnRequest(current => ({ before: page.nextBefore!, id: current.id + 1 }));
+    }, []);
+
+    // The default view spans a year, so long averages need more than the first page.
+    useEffect(() => {
+        const longest = Math.max(0, ...averages.map(warmup));
+        if (longest && priceTV.length && priceTV.length < INDEX_PAGE_SIZE + longest) requestOlder();
+    }, [averages, priceTV.length, selectedId, requestOlder]);
+
     // ── Chart initialisation (once) ───────────────────────────────────────────
     useEffect(() => {
         if (!wrapRef.current || chartRef.current) return;
@@ -454,6 +481,7 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                 volume: fmtVol((volVal as { value?: number } | undefined)?.value ?? 0),
                 pe:     peVal ? (((peVal as { value: number }).value).toFixed(2) + 'x') : null,
                 pb:     pbVal ? (((pbVal as { value: number }).value).toFixed(2) + 'x') : null,
+                averages: readAverages(param),
                 x: param.point?.x ?? 0,
                 y: param.point?.y ?? 0,
             });
@@ -482,21 +510,7 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
             if (!range || updatingSeriesRef.current || !userChartInteractionRef.current) return;
             // Load with half a screen of history still available.
             if (range.from > Math.max(60, (range.to - range.from) * 0.5)) return;
-            if (selectedIdRef.current !== 'vnindex') {
-                const before = idxNextBefore.current.get(selectedIdRef.current);
-                if (before && !idxLoadingRef.current) {
-                    idxLoadingRef.current = true;
-                    userChartInteractionRef.current = false;
-                    setIdxRequest({ before });
-                }
-                return;
-            }
-            if (vnLoadingRef.current) return;
-            const page = paginationRef.current;
-            if (!page.hasMore || !page.nextBefore || vnErrorRef.current) return;
-            // Lock before React processes another pan event.
-            vnLoadingRef.current = true;
-            setVnRequest(current => ({ before: page.nextBefore!, id: current.id + 1 }));
+            requestOlder();
         };
         chart.timeScale().subscribeVisibleLogicalRangeChange(onVisibleRangeChange);
 
@@ -755,6 +769,8 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                     </div>
                 </div>
 
+                <div className="px-5 pt-3 md:px-6"><IndicatorButtons ids={MA_IDS} active={averages} onToggle={toggleAverage} /></div>
+
                 {/* Chart area */}
                 <div className="relative pt-3">
                     {isLoading && <LoadingOverlay isDark={isDark} />}
@@ -866,7 +882,7 @@ function LoadingOverlay({ isDark }: { isDark: boolean }) {
 
 interface TooltipData {
     time: string; close: string; change: string; volume: string;
-    pe: string | null; pb: string | null; x: number; y: number;
+    pe: string | null; pb: string | null; averages: IndicatorValue[]; x: number; y: number;
 }
 
 function ChartTooltip({ store, cw, theme, showPE, showPB }: {
@@ -917,6 +933,12 @@ function ChartTooltip({ store, cw, theme, showPE, showPB }: {
                         <span className="text-right font-semibold" style={{ color: PB_COLOR }}>{tooltip.pb}</span>
                     </>
                 )}
+                {tooltip.averages.map(({ label, color, value }) => (
+                    <Fragment key={label}>
+                        <span style={{ color: theme.tooltipMuted }}>{label}</span>
+                        <span className="text-right font-semibold" style={{ color }}>{value.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+                    </Fragment>
+                ))}
             </div>
         </div>
     );
