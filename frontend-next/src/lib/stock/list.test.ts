@@ -10,7 +10,7 @@ const sandbox = { exports: {} };
 vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports: sandbox.exports });
-const { groupBySector, sectorPeers } = sandbox.exports as typeof import('./list');
+const { groupBySector, sectorPeers, shortName } = sandbox.exports as typeof import('./list');
 
 const row = (symbol: string, sector: string) => ({ symbol, name: symbol, sector, exchange: 'HOSE' });
 const symbols = (rows: { symbol: string }[]) => rows.map(ticker => ticker.symbol).join(',');
@@ -26,4 +26,14 @@ test('peers wrap round the sector and leave out the stock itself', () => {
 test('sectors are ordered by size and keep every ticker', () => {
     const groups = groupBySector([...tickers, row('Y', '')], 'vi', 'Khác');
     assert.equal(groups.map(group => `${group.sector}:${symbols(group.items)}`).join(' '), 'Bank:A,B,C Khác:Y Steel:X');
+});
+
+test('short names drop the legal form but are never empty', () => {
+    const short = (name: string, lang: 'vi' | 'en' = 'vi') => shortName({ ...row('T', ''), name, en_name: name }, lang);
+    assert.equal(short('Ngân hàng Thương mại Cổ phần Á Châu'), 'Á Châu');
+    assert.equal(short('Công ty Cổ phần Tập đoàn Hòa Phát'), 'Hòa Phát');
+    assert.equal(short('Tổng Công ty Cổ phần Khoan'), 'Khoan');
+    assert.equal(short('Công ty Cổ phần'), 'Công ty Cổ phần');
+    assert.equal(short('An Binh Commercial Joint Stock Bank', 'en'), 'An Binh');
+    assert.equal(short('Joint Stock Company', 'en'), 'Joint Stock Company');
 });

@@ -1,10 +1,11 @@
 import StockLink from '@/components/StockLink';
 import Link from 'next/link';
+import styles from '@/app/[lang]/stock/[symbol]/page.module.css';
 import { tickers } from '@/app/[lang]/stock/[symbol]/tickerCatalog';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { localizedPath } from '@/lib/i18n/localePath';
 import type { Lang } from '@/lib/i18n/translations';
-import { sectorPeers, tickerName, tickerSector, type ListedTicker } from '@/lib/stock/list';
+import { sectorPeers, shortName, tickerName, tickerSector, type ListedTicker } from '@/lib/stock/list';
 import type { StockSnapshot } from '@/lib/stock/snapshot.server';
 
 /** Server-rendered figures and links; the live figures are in StockDetailClient. */
@@ -24,39 +25,49 @@ export default function StockSummary({ ticker, lang, snapshot }: { ticker: Liste
     ].filter(([, value]) => value);
     const peers = sectorPeers(tickers, ticker.symbol);
 
+    const heading = 'text-base font-semibold text-slate-900 dark:text-slate-50';
+    const sector = tickerSector(ticker, lang);
+
     return (
-        <section className="mx-auto mt-6 max-w-[1600px] space-y-6 px-4 pb-6 text-sm text-slate-600 sm:px-6 dark:text-slate-300">
+        <div className={`${styles.container} space-y-4 !pt-0`}>
             {snapshot.fetchedAt !== null && (
-                <div>
-                    <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">{copy.title.replace('{symbol}', ticker.symbol)}</h2>
-                    <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
+                <section className={styles.section}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h2 className={heading}>{copy.title.replace('{symbol}', ticker.symbol)}</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                            {copy.asOf.replace('{time}', new Date(snapshot.fetchedAt).toLocaleString(locale, { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' }))}
+                        </p>
+                    </div>
+                    {/* The price spans two columns on small screens, so seven figures fill the grid. */}
+                    <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4 xl:grid-cols-8">
                         {figures.map(([label, value]) => (
-                            <div key={label}>
+                            <div key={label} className="min-w-0 first:col-span-2">
                                 <dt className="text-xs text-slate-500 dark:text-slate-400">{label}</dt>
-                                <dd className="font-medium tabular-nums text-slate-900 dark:text-slate-100">{value}</dd>
+                                <dd className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">{value}</dd>
                             </div>
                         ))}
                     </dl>
-                    <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                        {copy.asOf.replace('{time}', new Date(snapshot.fetchedAt).toLocaleString(locale, { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' }))}
-                    </p>
-                </div>
+                </section>
             )}
-            <nav aria-label={copy.peers.replace('{sector}', tickerSector(ticker, lang))}>
-                {peers.length > 0 && <>
-                    <h2 className="text-base font-semibold text-slate-900 dark:text-slate-50">{copy.peers.replace('{sector}', tickerSector(ticker, lang))}</h2>
-                    <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <nav aria-label={copy.peers.replace('{sector}', sector)} className={styles.section}>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h2 className={heading}>{copy.peers.replace('{sector}', sector)}</h2>
+                    <Link href={localizedPath('/stocks', lang)} prefetch={false} className="text-xs font-medium text-blue-700 hover:underline dark:text-blue-400">{copy.all}</Link>
+                </div>
+                {peers.length > 0 && (
+                    <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
                         {peers.map(peer => (
                             <li key={peer.symbol} className="min-w-0">
-                                <StockLink symbol={peer.symbol} href={localizedPath(`/stock/${peer.symbol}`, lang)} className="block truncate hover:underline">
-                                    <span className="font-semibold text-blue-700 dark:text-blue-400">{peer.symbol}</span> {tickerName(peer, lang)}
+                                <StockLink symbol={peer.symbol} href={localizedPath(`/stock/${peer.symbol}`, lang)} title={tickerName(peer, lang)}
+                                    className="block rounded-lg border border-slate-200 px-3 py-2 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:hover:border-blue-800 dark:hover:bg-blue-950/40">
+                                    <span className="block text-sm font-semibold text-slate-900 dark:text-slate-100">{peer.symbol}</span>{' '}
+                                    <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{shortName(peer, lang)}</span>
                                 </StockLink>
                             </li>
                         ))}
                     </ul>
-                </>}
-                <Link href={localizedPath('/stocks', lang)} prefetch={false} className="mt-3 inline-block font-medium text-blue-700 hover:underline dark:text-blue-400">{copy.all}</Link>
+                )}
             </nav>
-        </section>
+        </div>
     );
 }

@@ -14,6 +14,17 @@ export const tickerName = (ticker: ListedTicker, lang: Lang) =>
 export const tickerSector = (ticker: ListedTicker, lang: Lang) =>
     (lang === 'en' && ticker.en_sector) || ticker.sector || '';
 
+/** The name without its legal form, for tight spaces: "Ngân hàng Thương mại Cổ phần Á Châu" becomes "Á Châu". */
+export function shortName(ticker: ListedTicker, lang: Lang): string {
+    const name = tickerName(ticker, lang).trim();
+    const short = name
+        .replace(/^(?:Ngân hàng (?:Thương mại Cổ phần|TMCP)|(?:Tổng )?Công ty (?:Cổ phần|TNHH)(?: Tập đoàn)?)\s+/i, '')
+        .replace(/^Joint Stock Commercial Bank (?:for|of)\s+/i, '')
+        .replace(/[\s,-]+(?:Commercial )?Joint Stock (?:Commercial )?(?:Company|Corporation|Bank)$/i, '')
+        .trim();
+    return short || name;
+}
+
 /** The next tickers of the same sector, wrapping round so every page gets linked. */
 export function sectorPeers<T extends ListedTicker>(tickers: readonly T[], symbol: string, count = 12): T[] {
     const sector = tickers.find(ticker => ticker.symbol === symbol)?.sector;
