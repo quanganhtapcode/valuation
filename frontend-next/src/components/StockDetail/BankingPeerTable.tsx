@@ -205,7 +205,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                 {loading ? (
                 <div className="flex items-center justify-center p-12">
                     <div className="spinner" />
-                    <span className="ml-3 text-tremor-default text-tremor-content">Đang tải...</span>
+                    <span className="ml-3 text-tremor-default text-tremor-content">{copy.loading}</span>
                 </div>
             ) : (
                 <div className="px-4 pb-4">
@@ -213,8 +213,8 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                         <TableHead>
                             <TableRow>
                                 {[
-                                    'Mã CK', 'Vốn hóa', 'P/E', 'P/B', 'ROE',
-                                    'NIM', 'CIR', 'CASA', 'NPL', 'LDR', 'Tăng TD',
+                                    copy.ticker, translations[lang].detail.marketCap, 'P/E', 'P/B', 'ROE',
+                                    'NIM', 'CIR', 'CASA', 'NPL', 'LDR', copy.loanGrowth,
                                 ].map((label, i) => (
                                     <TableHeaderCell
                                         key={label}
@@ -256,7 +256,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                                                 {peer.isCurrent ? (
                                                     <span className="font-bold text-tremor-default text-blue-600 dark:text-blue-400">
                                                         {peer.symbol}
-                                                        <span className="ml-2 text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full dark:bg-blue-800 dark:text-blue-200 uppercase">Hiện tại</span>
+                                                        <span className="ml-2 text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full dark:bg-blue-800 dark:text-blue-200 uppercase">{copy.current}</span>
                                                     </span>
                                                 ) : (
                                                     <StockLink symbol={peer.symbol}

@@ -98,9 +98,10 @@ function fmtVol(v: number): string {
     return String(v);
 }
 
-function fmtVal(n: number): string {
+function fmtVal(n: number, lang: 'vi' | 'en'): string {
+    const copy = localizedCopy[lang].components_HeroIndexCard_HeroIndexCard;
     const ty = n / 1000;
-    return ty >= 1000 ? `${(ty / 1000).toFixed(2)} N.Tỷ` : `${ty.toFixed(2)} Tỷ`;
+    return ty >= 1000 ? `${(ty / 1000).toFixed(2)} ${copy.trillion}` : `${ty.toFixed(2)} ${copy.billion}`;
 }
 
 const buildTheme = getChartTheme;
@@ -702,7 +703,7 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                                         <Stat label="VOL" value={selected.totalShares.toLocaleString('en-US')} />
                                     )}
                                     {!!selected.totalValue && (
-                                        <Stat label="VAL" value={fmtVal(selected.totalValue)} />
+                                        <Stat label="VAL" value={fmtVal(selected.totalValue, lang)} />
                                     )}
                                     {selected.advances !== undefined && (
                                         <Stat label="ADV" value={String(selected.advances)} color="text-emerald-600 dark:text-emerald-400"

@@ -103,9 +103,9 @@ function QuickRangeFilter({
       <div className="mt-2 flex flex-wrap gap-1.5">
         {presets.map((preset) => {
           const active = preset.min === value.min && preset.max === value.max;
-          return <button key={preset.label} type="button" onClick={() => onChange({ min: preset.min, max: preset.max })} className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:border-indigo-300 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'}`}>{translatePreset(preset.label, lang)}</button>;
+          return <button key={preset.label} type="button" onClick={() => onChange({ min: preset.min, max: preset.max })} className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-colors ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:border-indigo-300 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'}`}>{translatePreset(preset.label, lang)}</button>;
         })}
-        <button type="button" onClick={() => setAdvanced((open) => !open)} className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${advanced || isCustom ? 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'}`}>{copy.custom}</button>
+        <button type="button" onClick={() => setAdvanced((open) => !open)} className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-colors ${advanced || isCustom ? 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'}`}>{copy.custom}</button>
       </div>
       {advanced && (
         <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 dark:border-slate-700">
@@ -113,7 +113,7 @@ function QuickRangeFilter({
             <input type="number" min={range.min} max={range.max} step={range.step} value={value[side]} onChange={(event) => {
               const next = Number(event.target.value);
               onChange(side === 'min' ? { min: Math.min(next, value.max), max: value.max } : { min: value.min, max: Math.max(next, value.min) });
-            }} className="mt-1 w-full rounded-md border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium tabular-nums text-slate-700 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" />
+            }} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium tabular-nums text-slate-700 outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200" />
           </label>)}
           <p className="col-span-2 text-[10px] text-slate-400">{copy.filtering}: {format(value.min)} – {format(value.max)}</p>
         </div>

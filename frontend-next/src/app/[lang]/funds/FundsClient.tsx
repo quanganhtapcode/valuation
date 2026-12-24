@@ -15,7 +15,7 @@ import { useCallback, useMemo, useState } from 'react';
 import { useVisiblePolling } from '@/hooks/useVisiblePolling';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { formatFundDisplayName } from '@/lib/funds/displayName';
-import { fundsCopy } from '@/lib/funds/copy';
+import { fundTypeLabel, fundsCopy } from '@/lib/funds/copy';
 import { fetchFundPrices, type FundPrice, type FundSnapshot } from '@/lib/api/funds';
 
 type SortKey = 'short_name' | 'fund_owner_name' | 'nav' | 'nav_change_12m' | 'nav_change_36m_annualized';
@@ -80,13 +80,7 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
     function changeSort(key: SortKey) {
         setSort(current => ({ key, descending: current.key === key ? !current.descending : key !== 'short_name' && key !== 'fund_owner_name' }));
     }
-    function typeLabel(value: string) {
-        const name = value.toLowerCase();
-        if (name.includes('cổ phiếu') || name.includes('stock')) return lang === 'vi' ? `Quỹ ${t.equity.toLowerCase()}` : t.equity;
-        if (name.includes('trái phiếu') || name.includes('bond')) return lang === 'vi' ? `Quỹ ${t.bond.toLowerCase()}` : t.bond;
-        if (name.includes('cân bằng') || name.includes('balanced')) return lang === 'vi' ? `Quỹ ${t.balanced.toLowerCase()}` : t.balanced;
-        return value;
-    }
+    const typeLabel = (value: string) => fundTypeLabel(value, lang);
     function percent(value: number | null) {
         if (value == null) return <span className="text-slate-400">—</span>;
         return <span className={value > 0 ? 'text-emerald-600 dark:text-emerald-400' : value < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500'}>

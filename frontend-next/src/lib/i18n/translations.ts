@@ -48,6 +48,7 @@ export const translations = {
             terms: "Điều khoản",
         },
         stock: {
+            navLabel: "Điều hướng chi tiết cổ phiếu",
             tabs: {
                 overview: "Tổng Quan",
                 financials: "Tài Chính",
@@ -85,7 +86,7 @@ export const translations = {
             aiTakeaways: { title: "Tổng hợp thị trường AI", subtitle: "Diễn biến trong phiên và tin tức 24 giờ", waiting: "Đang chờ bản tổng hợp mới.", up: "Tăng", down: "Giảm", neutral: "Tin nổi bật", largestMoves: "Diễn biến giá", recentNews: "Tin tức trong 24 giờ", summary: "Tổng hợp thị trường" },
             subtitle: "Theo dõi chỉ số trực tiếp, độ rộng thị trường và những tín hiệu quan trọng trong hôm nay.",
             liveData: "Dữ liệu thị trường trực tiếp",
-            heatmap: "Bản đồ nhiệt thị trường",
+            exchange: "Sàn giao dịch", done: "Xong", heatmap: "Bản đồ nhiệt thị trường",
             news: "Tin tức thị trường",
             viewAll: "Xem tất cả",
             worldMarkets: "Thị trường thế giới", forex: "Ngoại hối", goldSilver: "Giá vàng & bạc",
@@ -180,7 +181,7 @@ export const translations = {
             orderBook: { title: "Sổ lệnh", live: "Trực tiếp", empty: "Chưa có dữ liệu sổ lệnh", bidVolume: "KL mua", bidPrice: "Giá mua", askPrice: "Giá bán", askVolume: "KL bán", total: "Tổng", spread: "Chênh lệch" },
             priceHistory: { title: "Dữ liệu giá", subtitle: "Lịch sử giá giao dịch theo ngày.", exportCsv: "Xuất CSV", empty: "Không tìm thấy dữ liệu giá trong giai đoạn này", failed: "Không tải được dữ liệu giá", date: "Ngày", open: "Mở cửa", high: "Cao nhất", low: "Thấp nhất", close: "Đóng cửa", volume: "Khối lượng", rows: "dòng", of: "trên" },
             technical: { title: "Phân tích kỹ thuật", subtitle: "Tín hiệu tổng hợp theo dao động, trung bình động và vùng hỗ trợ/kháng cự.", currentAssessment: "Đánh giá hiện tại", signalStrength: "Sức mạnh tín hiệu", buy: "Mua", neutral: "Trung lập", sell: "Bán", signals: "tín hiệu", indicator: "Chỉ báo", value: "Giá trị", assessment: "Đánh giá", noData: "Chưa có dữ liệu", noTickerData: "Chưa có dữ liệu kỹ thuật cho mã này", loadFailed: "Không thể tải dữ liệu kỹ thuật", pivotLevels: "Các mức Pivot", pivotSubtitle: "Mức kháng cự và hỗ trợ quan trọng theo Pivot Point.", overallAssessment: "Đánh giá tổng hợp", currentPrice: "Giá hiện tại", updated: "Cập nhật", summary: "Tổng hợp", movingAverages: "Trung bình động", oscillators: "Dao động" },
-            analysis: { title: "So sánh ngành", companiesInIndustry: (count: number, industry: string) => `${count} công ty cùng ngành ${industry}`, medianPe: "Median P/E ngành", ticker: "Mã CK", loading: "Đang tải phân tích…", unknown: "Chưa xác định" },
+            analysis: { title: "So sánh ngành", companiesInIndustry: (count: number, industry: string) => `${count} công ty cùng ngành ${industry}`, medianPe: "Median P/E ngành", ticker: "Mã CK", current: "Hiện tại", loanGrowth: "Tăng TD", loading: "Đang tải phân tích…", unknown: "Chưa xác định" },
             aiInsight: { title: "Phân tích tin tức AI", updating: "Đang cập nhật", preparing: "Phân tích tin tức đang được chuẩn bị", preparingDescription: "AI sẽ tóm tắt các tin tức mới thành yếu tố tích cực, rủi ro và điểm cần theo dõi.", disclaimer: "Nội dung mang tính tham khảo, không phải khuyến nghị đầu tư.", keyIssues: "Các chủ đề cần theo dõi", references: (count: number) => `${count} tin tham chiếu`, bullishView: "Góc nhìn tích cực ↗", bearishView: "Góc nhìn tiêu cực ↘", noStrongNews: "Chưa có tin đủ mạnh để xác nhận.", positive: "Tích cực", negative: "Tiêu cực", neutral: "Trung lập", neutralTechnical: "Trung tính", belowEma200: "Giá đang dưới EMA200.", aboveEma200: "Giá đang trên EMA200.", pivotSession: "Phiên dùng tính pivot", dailyPivotBasis: "Pivot ngày tính từ giá cao, thấp và đóng cửa của phiên ghi trên thẻ (VND).", ruleBased: "Theo quy tắc", unavailable: "Chưa có bài", noAnalysis: "Chưa có bài phân tích để hiển thị.", noNewsInput: "Chưa có tin doanh nghiệp để tổng hợp.", aiUnavailable: "Chưa có nhận định từ mô hình AI cho kỳ này.", technicalSummary: "Tổng hợp từ trung bình động và dao động.", technicalSignal: "Tín hiệu kỹ thuật", support: "Hỗ trợ", resistance: "Kháng cự", newsThesis: "Luận điểm từ tin tức", risks: "Rủi ro" },
             newsFeed: { title: "Tin tức & Sự kiện", today: "Hôm nay", yesterday: "Hôm qua", daysAgo: (days: number) => `${days} ngày trước`, positive: "Tích cực", negative: "Tiêu cực", neutral: "Trung lập", empty: (label: string) => `Không có ${label.toLowerCase()}`, emptyDescription: "Chưa có dữ liệu cho mục này.", failed: "Không tải được dữ liệu", loading: "Đang tải…", description: "Tin tức và sự kiện của doanh nghiệp" },
             valuationTab: {
@@ -314,6 +315,7 @@ export const translations = {
             terms: "Terms",
         },
         stock: {
+            navLabel: "Stock detail sections",
             tabs: {
                 overview: "Overview",
                 financials: "Financials",
@@ -351,7 +353,7 @@ export const translations = {
             aiTakeaways: { title: "AI market takeaways", subtitle: "Session price moves and news from the last 24 hours", waiting: "Awaiting the next market summary.", up: "Up", down: "Down", neutral: "Market news", largestMoves: "Price moves", recentNews: "News in the last 24 hours", summary: "Market Summary" },
             subtitle: "A focused view of live indices, market breadth, and the signals that matter today.",
             liveData: "Live market data",
-            heatmap: "Market Heatmap",
+            exchange: "Exchange", done: "Done", heatmap: "Market Heatmap",
             news: "Discover",
             viewAll: "View all",
             worldMarkets: "Global Markets", forex: "Foreign Exchange", goldSilver: "Gold & Silver Prices",
@@ -427,7 +429,7 @@ export const translations = {
             orderBook: { title: "Order book", live: "Live", empty: "No order book data", bidVolume: "Bid volume", bidPrice: "Bid price", askPrice: "Ask price", askVolume: "Ask volume", total: "Total", spread: "Spread" },
             priceHistory: { title: "Price data", subtitle: "Daily trading price history.", exportCsv: "Export CSV", empty: "No price history data found for this period", failed: "Failed to load price data", date: "Date", open: "Open", high: "High", low: "Low", close: "Close", volume: "Volume", rows: "rows", of: "of" },
             technical: { title: "Technical analysis", subtitle: "Combined signals from oscillators, moving averages, and support/resistance levels.", currentAssessment: "Current assessment", signalStrength: "Signal strength", buy: "Buy", neutral: "Neutral", sell: "Sell", signals: "signals", indicator: "Indicator", value: "Value", assessment: "Assessment", noData: "No data available", noTickerData: "No technical data is available for this ticker", loadFailed: "Unable to load technical data", pivotLevels: "Pivot levels", pivotSubtitle: "Key support and resistance levels based on Pivot Points.", overallAssessment: "Overall assessment", currentPrice: "Current price", updated: "Updated", summary: "Summary", movingAverages: "Moving averages", oscillators: "Oscillators" },
-            analysis: { title: "Industry comparison", companiesInIndustry: (count: number, industry: string) => `${count} companies in ${industry}`, medianPe: "Industry median P/E", ticker: "Ticker", loading: "Loading analysis…", unknown: "Unknown" },
+            analysis: { title: "Industry comparison", companiesInIndustry: (count: number, industry: string) => `${count} companies in ${industry}`, medianPe: "Industry median P/E", ticker: "Ticker", current: "Current", loanGrowth: "Loan growth", loading: "Loading analysis…", unknown: "Unknown" },
             aiInsight: { title: "AI news analysis", updating: "Updating", preparing: "News analysis is being prepared", preparingDescription: "AI summarizes recent news into positive factors, risks, and items to watch.", disclaimer: "For reference only; not investment advice.", keyIssues: "Key issues", references: (count: number) => `${count} referenced articles`, bullishView: "Bullish view ↗", bearishView: "Bearish view ↘", noStrongNews: "No sufficiently strong news to confirm this view.", positive: "Positive", negative: "Negative", neutral: "Neutral", neutralTechnical: "Neutral", belowEma200: "Price is below EMA200.", aboveEma200: "Price is above EMA200.", pivotSession: "Pivot session", dailyPivotBasis: "Daily pivots use the high, low and close of the session shown (VND).", ruleBased: "Rule-based", unavailable: "Unavailable", noAnalysis: "No analysis available to display.", noNewsInput: "No company news available to summarize.", aiUnavailable: "No AI-generated commentary available for this period.", technicalSummary: "Summary from moving averages and oscillators.", technicalSignal: "Technical signal", support: "Support", resistance: "Resistance", newsThesis: "News thesis", risks: "Risks" },
             newsFeed: { title: "News & Events", today: "Today", yesterday: "Yesterday", daysAgo: (days: number) => `${days} days ago`, positive: "Positive", negative: "Negative", neutral: "Neutral", empty: (label: string) => `No ${label.toLowerCase()} available`, emptyDescription: "There is no data for this section yet.", failed: "Unable to load data", loading: "Loading…", description: "Company news and events" },
             valuationTab: {

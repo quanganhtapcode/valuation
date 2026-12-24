@@ -4,6 +4,7 @@ import { DataTable } from '@/components/ui/DataTable';
 import React, { useState } from 'react';
 import { cx } from '@/lib/utils';
 import { translations } from '@/lib/i18n/translations';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { fmt, fmtPct, periodSortKey, renderPeriod } from './format';
 
 // ── Sectioned Table Component ─────────────────────────────────────────────────
@@ -65,7 +66,7 @@ export function SectionedTable({
                 <div className="flex items-center justify-between gap-3 px-3 pt-2">
                     <span className="text-xs text-gray-400 dark:text-slate-500">{unitLabel}</span>
                     {mobileRow && (
-                        <label className="sr-only" htmlFor="financial-mobile-period">Kỳ báo cáo</label>
+                        <label className="sr-only" htmlFor="financial-mobile-period">{localizedCopy[lang].components_StockDetail_KeyStatsTable.period}</label>
                     )}
                     {mobileRow && (
                         <select

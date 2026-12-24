@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/siteConfig"
 import useScroll from "@/hooks/useScroll"
 import { cx, focusInput } from "@/lib/utils"
 import { useLanguage } from "@/contexts/LanguageContext"
+import { localizedCopy } from "@/lib/i18n/copy"
 import { translations } from "@/lib/i18n/translations"
 import {
     RiArrowDownSLine,
@@ -342,7 +343,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                                     ref={desktopInputRef}
                                     type="text"
                                     className={cx(
-                                        "w-40 lg:w-52 rounded-full border border-gray-200 bg-gray-50/50 py-1.5 pl-9 pr-16 text-sm outline-none transition-all placeholder:text-gray-500 focus:w-64 lg:focus:w-72 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-50 dark:placeholder:text-gray-400 dark:focus:border-blue-500",
+                                        "w-40 lg:w-52 rounded-lg border border-gray-200 bg-gray-50/50 py-1.5 pl-9 pr-16 text-sm outline-none transition-all placeholder:text-gray-500 focus:w-64 lg:focus:w-72 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10 dark:border-gray-800 dark:bg-gray-950 dark:text-gray-50 dark:placeholder:text-gray-400 dark:focus:border-blue-500",
                                         focusInput
                                     )}
                                     placeholder={t.searchPlaceholder}
@@ -527,15 +528,13 @@ function NavbarContent({ pathname }: { pathname: string }) {
                     </ul>
                     <div className="mt-4 flex items-center justify-between border-t border-gray-100 px-3 pt-4 dark:border-gray-800">
                         <div>
-                            <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">Language</p>
-                            <p className="mt-0.5 text-[11px] text-gray-400">Ngôn ngữ</p>
+                            <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">{localizedCopy[lang].components_Navbar.language}</p>
                         </div>
                         <LanguageSwitch />
                     </div>
                     <div className="mt-3 flex items-center justify-between px-3">
                         <div>
-                            <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">Appearance</p>
-                            <p className="mt-0.5 text-[11px] text-gray-400">Giao diện</p>
+                            <p className="text-xs font-semibold text-gray-700 dark:text-gray-200">{localizedCopy[lang].components_Navbar.appearance}</p>
                         </div>
                         <ThemeSwitch />
                     </div>
@@ -544,7 +543,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                 {/* Mobile Search Overlay */}
                 {searchOpen && (
                     <div className="absolute left-0 top-16 z-50 w-full md:hidden" ref={mobileSearchRef}>
-                        <div className="mx-auto max-w-sm rounded-lg border border-gray-200 bg-white p-2 shadow-lg dark:border-gray-800 dark:bg-gray-950">
+                        <div className="mx-auto max-w-sm rounded-xl border border-gray-200 bg-white p-2 shadow-lg dark:border-gray-800 dark:bg-gray-950">
                             <div className="relative">
                                 <RiSearchLine className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
                                 <input
@@ -552,7 +551,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                                     type="text"
                                     autoFocus
                                     className={cx(
-                                        "w-full rounded-md border border-gray-200 bg-gray-50 py-2 pl-9 pr-4 text-base outline-none transition-all placeholder:text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-50 dark:placeholder:text-gray-400 md:text-sm",
+                                        "w-full rounded-lg border border-gray-200 bg-gray-50 py-2 pl-9 pr-4 text-base outline-none transition-all placeholder:text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-50 dark:placeholder:text-gray-400 md:text-sm",
                                         focusInput
                                     )}
                                     placeholder={t.searchPlaceholder}
@@ -570,7 +569,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                                             href={localizedPath(`/stock/${result.symbol}`, lang)}
                                             onNavigate={() => startStockNavigation(localizedPath(`/stock/${result.symbol}`, lang))}
                                             prefetch={result.symbol === searchResults[0]?.symbol ? true : undefined}
-                                            className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-900"
+                                            className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-900"
                                             onMouseEnter={() => prepareStockNavigation(result.symbol)}
                                             onFocus={() => prepareStockNavigation(result.symbol)}
                                             onTouchStart={() => prepareStockNavigation(result.symbol)}

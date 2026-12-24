@@ -232,7 +232,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                                     {item.isCurrent ? (
                                                         <span className="font-bold text-tremor-default text-blue-600 dark:text-blue-400">
                                                             {item.symbol}
-                                                            <span className="ml-2 text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full dark:bg-blue-800 dark:text-blue-200 uppercase">Hiện tại</span>
+                                                            <span className="ml-2 text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full dark:bg-blue-800 dark:text-blue-200 uppercase">{copy.current}</span>
                                                         </span>
                                                     ) : (
                                                         <StockLink symbol={item.symbol} href={localizedPath(`/stock/${item.symbol}`, lang)}

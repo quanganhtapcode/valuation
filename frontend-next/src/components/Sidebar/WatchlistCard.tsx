@@ -190,7 +190,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
             <div className="px-4 py-3">
                 <div className="flex items-center justify-between">
                     <span className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</span>
-                    <button type="button" onClick={() => setModalOpen(true)} className="p-1.5 rounded-md text-tremor-content hover:bg-tremor-background-muted dark:hover:bg-dark-tremor-background-muted transition-colors">
+                    <button type="button" onClick={() => setModalOpen(true)} className="p-1.5 rounded-lg text-tremor-content hover:bg-tremor-background-muted dark:hover:bg-dark-tremor-background-muted transition-colors">
                         <RiEqualizerLine className="h-4 w-4" />
                     </button>
                 </div>
@@ -209,7 +209,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                             <RiArrowRightSLine className={`h-4 w-4 text-tremor-content dark:text-dark-tremor-content transition-transform duration-200 ${collapsed ? '' : 'rotate-90'}`} />
                         </button>
                         <button type="button" onClick={() => setModalOpen(true)} title={t.editWatchlist}
-                            className="p-1.5 rounded-md text-tremor-content hover:text-tremor-content-strong hover:bg-tremor-background-muted dark:text-dark-tremor-content dark:hover:text-dark-tremor-content-strong dark:hover:bg-dark-tremor-background-muted transition-colors">
+                            className="p-1.5 rounded-lg text-tremor-content hover:text-tremor-content-strong hover:bg-tremor-background-muted dark:text-dark-tremor-content dark:hover:text-dark-tremor-content-strong dark:hover:bg-dark-tremor-background-muted transition-colors">
                             <RiEqualizerLine className="h-4 w-4" />
                         </button>
                     </div>
@@ -253,9 +253,9 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
             {modalOpen && (
                 <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
                     <div className="absolute inset-0 bg-black/40 dark:bg-black/60" onClick={closeModal} />
-                    <div className="relative flex max-h-[85vh] w-full flex-col overflow-hidden rounded-t-2xl bg-tremor-background shadow-xl dark:bg-dark-tremor-background sm:w-[560px] sm:rounded-2xl">
+                    <div className="relative flex max-h-[85vh] w-full flex-col overflow-hidden rounded-t-xl bg-tremor-background shadow-xl dark:bg-dark-tremor-background sm:w-[560px] sm:rounded-xl">
                         <div className="px-5 pt-5 pb-4 flex-shrink-0">
-                            <div className="flex items-center justify-between"><h2 className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</h2><button type="button" onClick={closeModal} className="rounded-full p-1.5 text-tremor-content hover:bg-tremor-background-muted dark:text-dark-tremor-content dark:hover:bg-dark-tremor-background-muted" aria-label="Close"><RiCloseLine className="h-4 w-4" /></button></div>
+                            <div className="flex items-center justify-between"><h2 className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</h2><button type="button" onClick={closeModal} className="rounded-lg p-1.5 text-tremor-content hover:bg-tremor-background-muted dark:text-dark-tremor-content dark:hover:bg-dark-tremor-background-muted" aria-label="Close"><RiCloseLine className="h-4 w-4" /></button></div>
                             <p className="text-xs text-tremor-content dark:text-dark-tremor-content mt-0.5">{t.watchlistHint}</p>
                             <div className="relative mt-3">
                                 <RiSearchLine className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-tremor-content dark:text-dark-tremor-content pointer-events-none" />
@@ -293,7 +293,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                                         <div className="text-xs text-tremor-content dark:text-dark-tremor-content truncate">{item.name}</div>
                                     </div>
                                     <button type="button" onClick={() => removeSymbol(item.symbol)}
-                                        className="flex-shrink-0 p-1.5 rounded-full text-tremor-content hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-400 transition-colors"
+                                        className="flex-shrink-0 p-1.5 rounded-lg text-tremor-content hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-400 transition-colors"
                                         title={`${t.remove} ${item.symbol}`}>
                                         <RiCloseLine className="h-4 w-4" />
                                     </button>
@@ -304,7 +304,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                         <div className="px-5 py-4 flex-shrink-0 border-t border-tremor-border dark:border-dark-tremor-border">
                             <button type="button" onClick={closeModal}
                                 className="w-full py-2.5 rounded-tremor-default bg-tremor-content-strong dark:bg-dark-tremor-content-strong text-white dark:text-gray-950 text-sm font-semibold hover:opacity-90 transition-opacity">
-                                Done
+                                {t.done}
                             </button>
                         </div>
                     </div>

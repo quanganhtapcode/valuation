@@ -34,7 +34,7 @@ export default function NewsSourceLogos({ sources, label }: {
     if (!publishers.length) return null;
     return (
         <details className="mb-3 text-gray-500 dark:text-gray-400">
-            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-gray-200 px-2 py-1 text-xs transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-gray-700 dark:hover:bg-gray-800 [&::-webkit-details-marker]:hidden">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-gray-200 px-2 py-1 text-xs transition-colors hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-gray-700 dark:hover:bg-gray-800 [&::-webkit-details-marker]:hidden">
                 <span className="flex -space-x-1.5" aria-hidden="true">
                     {publishers.slice(0, 3).map(publisher => <PublisherLogo key={publisher.domain} publisher={publisher} />)}
                 </span>
@@ -47,7 +47,7 @@ export default function NewsSourceLogos({ sources, label }: {
                         href={publisher.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-gray-50 px-2 py-1 text-xs hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:bg-gray-800 dark:hover:text-blue-400"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-gray-50 px-2 py-1 text-xs hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:bg-gray-800 dark:hover:text-blue-400"
                     >
                         <PublisherLogo publisher={publisher} />
                         {publisher.name}

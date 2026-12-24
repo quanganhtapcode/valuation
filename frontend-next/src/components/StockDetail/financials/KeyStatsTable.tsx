@@ -5,6 +5,8 @@ import { formatNumber } from '@/lib/api';
 import { cx } from '@/lib/utils';
 import { fmt, fmtPct } from './format';
 import { NORMAL_KEY_METRICS } from './sections';
+import { localizedCopy } from '@/lib/i18n/copy';
+import type { Lang } from '@/lib/i18n/translations';
 
 // ── Build Key Stats Data ──────────────────────────────────────────────────────
 // Merges overviewData (ratios/price) with derived values from the latest
@@ -60,12 +62,14 @@ export function KeyStatsTable({
     getMetricLabel,
     divisor,
     noDataLabel,
+    lang,
 }: {
     metrics: typeof NORMAL_KEY_METRICS;
     data: Record<string, any>;
     getMetricLabel?: (key: string, fallback: string) => string;
     divisor?: number;
     noDataLabel: string;
+    lang: Lang;
 }) {
     if (!data) {
         return <div className="text-center py-8 text-gray-400 text-sm">{noDataLabel}</div>;
@@ -87,20 +91,14 @@ export function KeyStatsTable({
     };
 
     const sectionIds = Array.from(new Set(metrics.map(m => m.section)));
-    const sectionLabels: Record<string, string> = {
-        overview: 'Overview',
-        income: 'Income & Margins',
-        eps: 'EPS',
-        cashflow: 'Cash Flow',
-        balance: 'Balance Sheet',
-        ratios: 'Ratios',
-    };
+    const copy = localizedCopy[lang].components_StockDetail_KeyStatsTable;
+    const sectionLabels: Record<string, string> = copy.sections;
 
     return (
         <div>
             <div className="flex items-center border-b border-gray-100 dark:border-slate-800 pb-2.5">
-                <span className="text-[12px] font-medium text-gray-400 dark:text-slate-500 flex-1">Chỉ tiêu</span>
-                <span className="text-[12px] font-medium text-gray-400 dark:text-slate-500">Giá trị</span>
+                <span className="text-[12px] font-medium text-gray-400 dark:text-slate-500 flex-1">{copy.metric}</span>
+                <span className="text-[12px] font-medium text-gray-400 dark:text-slate-500">{copy.value}</span>
             </div>
             {sectionIds.map(sectionId => {
                 const sectionMetrics = metrics.filter(m => m.section === sectionId);

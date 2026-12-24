@@ -664,7 +664,7 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                 </div>
 
                 <div className="sticky top-[60px] z-20 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#111827] md:top-[68px]">
-                    <nav className="flex overflow-x-auto px-3 scrollbar-hide" aria-label="Điều hướng chi tiết cổ phiếu">
+                    <nav className="flex overflow-x-auto px-3 scrollbar-hide" aria-label={t.stock.navLabel}>
                         {[
                             { id: 'overview', label: t.stock.tabs.overview },
                             { id: 'financials', label: t.stock.tabs.financials },

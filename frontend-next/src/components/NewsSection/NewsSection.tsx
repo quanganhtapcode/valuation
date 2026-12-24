@@ -6,6 +6,8 @@ import { RiArrowRightUpLine, RiNewspaperLine } from '@remixicon/react';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { localizedPath } from '@/lib/i18n/localePath';
 
 interface NewsSectionProps {
     news: NewsItem[];
@@ -24,6 +26,7 @@ function sentimentColor(sentiment: string | undefined): string {
 export default function NewsSection({ news, isLoading, error }: NewsSectionProps) {
     const { lang } = useLanguage();
     const t = translations[lang].dashboard;
+    const copy = localizedCopy[lang].components_NewsSection;
     if (isLoading) {
         return (
             <Card className="px-4 py-3 border-tremor-border dark:border-dark-tremor-border shadow-sm">
@@ -65,7 +68,7 @@ export default function NewsSection({ news, isLoading, error }: NewsSectionProps
                     </div>
                 </div>
                 <Link
-                    href="/news"
+                    href={localizedPath('/news', lang)}
                     className="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 hover:border-blue-300 dark:hover:text-blue-400"
                 >
                     {t.viewAll}
@@ -75,7 +78,7 @@ export default function NewsSection({ news, isLoading, error }: NewsSectionProps
 
             {news.length === 0 ? (
                 <div className="mt-4 p-6 text-center text-sm text-slate-500 dark:text-slate-400">
-                    Chưa có tin tức mới.
+                    {copy.empty}
                 </div>
             ) : (
                 <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-4">
@@ -83,9 +86,9 @@ export default function NewsSection({ news, isLoading, error }: NewsSectionProps
                         const url = item.url || item.Link || item.NewsUrl || '#';
                         const finalUrl = url.startsWith('http') ? url : `https://cafef.vn${url}`;
                         const title = item.title || item.Title || '';
-                        const source = item.source || item.Source || 'Tổng hợp';
+                        const source = item.source || item.Source || copy.source;
                         const pubDateStr = item.publish_date || item.PostDate || item.PublishDate;
-                        const timeFormat = pubDateStr ? formatRelativeTime(pubDateStr, 'vi-VN') : '';
+                        const timeFormat = pubDateStr ? formatRelativeTime(pubDateStr, translations[lang].overview.locale) : '';
                         const image = item.image_url || item.ImageThumb || item.Avatar || '';
                         const symbol = item.Symbol || item.symbol || '';
                         const sentiment = item.Sentiment || item.sentiment;

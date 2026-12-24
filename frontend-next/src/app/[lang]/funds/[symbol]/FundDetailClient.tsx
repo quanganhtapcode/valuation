@@ -7,6 +7,7 @@ import FundsTabs from '@/components/Funds/FundsTabs';
 import { useMemo, useState } from 'react';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { fundTypeLabel } from '@/lib/funds/copy';
 import { fundDetailCopy } from '@/lib/funds/detailCopy';
 import type { FundDetail } from '@/lib/api/funds';
 import SegmentedControl from '@/components/ui/SegmentedControl';
@@ -52,10 +53,10 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
             <div id="fund-panel-compare" role="tabpanel" aria-labelledby="fund-tab-compare" hidden={tab !== 'compare'}>{comparisonVisited && <FundsComparison initialDetail={detail} />}</div>
             <div id="fund-panel-nav" role="tabpanel" aria-labelledby="fund-tab-nav" hidden={tab !== 'nav'} className="space-y-6">
             <dl className="grid gap-x-8 gap-y-4 border-y border-slate-200 py-5 sm:grid-cols-2 lg:grid-cols-3 dark:border-slate-800">
-                {[{ label: t.nav, value: `${format(fund.nav)} VNĐ/CCQ · ${fund.nav_update_at}` },
+                {[{ label: t.nav, value: `${format(fund.nav)} ${t.unit} · ${fund.nav_update_at}` },
                     { label: t.fee, value: fund.management_fee == null ? t.unavailable : `${format(fund.management_fee)}${t.perYear}` },
                     { label: t.inception, value: fund.inception_date || t.unavailable },
-                    { label: t.owner, value: fund.fund_owner_name }, { label: t.type, value: fund.fund_type }].map(item =>
+                    { label: t.owner, value: fund.fund_owner_name }, { label: t.type, value: fundTypeLabel(fund.fund_type, lang) }].map(item =>
                     <div key={item.label}><dt className="text-xs text-slate-500">{item.label}</dt><dd className="mt-1 text-sm font-semibold">{item.value}</dd></div>)}
             </dl>
             <section aria-labelledby="nav-history-title">
@@ -70,7 +71,7 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
                         <CartesianGrid strokeDasharray="3 4" stroke="var(--chart-grid)" vertical={false} />
                         <XAxis dataKey="time" type="number" scale="time" domain={['dataMin', 'dataMax']} minTickGap={60} tick={chartAxisTick} axisLine={false} tickLine={false} tickFormatter={value => new Date(Number(value)).toISOString().slice(0, 7)} />
                         <YAxis width="auto" tickMargin={6} domain={['auto', 'auto']} tick={chartAxisTick} axisLine={false} tickLine={false} tickFormatter={value => format(Number(value))} />
-                        <Tooltip cursor={chartCursor} content={({ active, payload, label }) => active && payload?.length ? <div className={chartTooltipClass}><p className="text-slate-500">{new Date(Number(label)).toISOString().slice(0, 10)}</p><p className="mt-1 font-semibold text-blue-600">NAV: {format(Number(payload[0].value))} VNĐ/CCQ</p></div> : null} />
+                        <Tooltip cursor={chartCursor} content={({ active, payload, label }) => active && payload?.length ? <div className={chartTooltipClass}><p className="text-slate-500">{new Date(Number(label)).toISOString().slice(0, 10)}</p><p className="mt-1 font-semibold text-blue-600">NAV: {format(Number(payload[0].value))} {t.unit}</p></div> : null} />
                         <Line type="monotone" dataKey="nav" stroke={chartColors.primary} strokeWidth={2} dot={false} isAnimationActive={false} />
                     </LineChart></ResponsiveContainer>
                 </div> : <p className="py-12 text-center text-sm text-slate-500">{t.noHistory}</p>}

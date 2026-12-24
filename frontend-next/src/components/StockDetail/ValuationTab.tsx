@@ -32,6 +32,7 @@ import {
 } from '@remixicon/react';
 import type { ValuationResult, StockApiData } from '@/lib/types';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { translations } from '@/lib/i18n/translations';
 
 function classNames(...classes: Array<string | false | undefined | null>) {
@@ -191,7 +192,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         setExportLoading(true);
         try {
             if (!result || inputsChanged) {
-                alert('Chưa có dữ liệu định giá để xuất. Vui lòng Analyze trước.');
+                alert(localizedCopy[lang].components_StockDetail_ValuationTab.exportMissing);
                 return;
             }
 
@@ -206,7 +207,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
             );
         } catch (error) {
             console.error('Export error:', error);
-            alert('Lỗi xuất báo cáo: ' + (error as any).message);
+            alert(localizedCopy[lang].components_StockDetail_ValuationTab.exportFailed + (error as any).message);
         } finally {
             setExportLoading(false);
         }

@@ -1,3 +1,11 @@
+export function fundTypeLabel(value: string, lang: 'vi' | 'en'): string {
+    const t = fundsCopy[lang];
+    const name = value.toLowerCase();
+    const type = /cổ phiếu|stock/.test(name) ? t.equity : /trái phiếu|bond/.test(name) ? t.bond : /cân bằng|balanced/.test(name) ? t.balanced : /mmf|tiền tệ/.test(name) ? t.moneyMarket : null;
+    if (!type) return value;
+    return lang === 'vi' ? `Quỹ ${type.toLowerCase()}` : type;
+}
+
 export const fundsCopy = {
     vi: {
         quickSearch: 'Tìm quỹ…', filters: 'Bộ lọc', reset: 'Xóa bộ lọc', sortYear: 'Lợi nhuận 1 năm', sortThree: 'LN/năm (3 năm)', sortName: 'Mã quỹ', sortManager: 'Công ty quản lý',
@@ -11,7 +19,7 @@ export const fundsCopy = {
         annualized: 'LN bình quân hàng năm (theo 3 năm)', refresh: 'Cập nhật', loading: 'Đang tải danh sách quỹ…',
         error: 'Chưa tải được giá quỹ. Vui lòng thử lại.', empty: 'Không có quỹ phù hợp.',
         stale: 'Đang hiển thị dữ liệu lưu gần nhất; nguồn chưa cập nhật lại.',
-        result: 'quỹ phù hợp', equity: 'Cổ phiếu', bond: 'Trái phiếu', balanced: 'Cân bằng',
+        result: 'quỹ phù hợp', equity: 'Cổ phiếu', bond: 'Trái phiếu', balanced: 'Cân bằng', moneyMarket: 'Thị trường tiền tệ',
         source: 'Nguồn: Fmarket · NAV cập nhật theo lịch công bố của từng quỹ.',
     },
     en: {
@@ -26,7 +34,7 @@ export const fundsCopy = {
         annualized: 'Average annual return (3 years)', refresh: 'Refresh', loading: 'Loading funds…',
         error: 'Fund prices are unavailable. Please try again.', empty: 'No matching funds.',
         stale: 'Showing the last saved listing while the source refresh is unavailable.',
-        result: 'matching funds', equity: 'Equity', bond: 'Bond', balanced: 'Balanced',
+        result: 'matching funds', equity: 'Equity', bond: 'Bond', balanced: 'Balanced', moneyMarket: 'Money market',
         source: "Source: Fmarket · NAV follows each fund's publication schedule.",
     },
 };

@@ -10,6 +10,7 @@ import type { HeatmapData, HeatmapExchange } from '@/lib/heatmap/types';
 import { useHnxPhase } from '@/lib/market/useHnxPhase';
 import { heatmapRefreshDelay, heatmapRetryDelay } from '@/lib/heatmap/refresh';
 import { heatmapSectorName } from '@/lib/heatmap/labels';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import { localizedPath } from '@/lib/i18n/localePath';
@@ -286,22 +287,9 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
       {!useExternalOnly && (
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
           <h2 className="min-w-0 text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{labels.heatmap}</h2>
-          <div className="grid grid-flow-col auto-cols-fr rounded-md border border-slate-200 bg-slate-50 p-0.5 dark:border-slate-700 dark:bg-slate-900">
-            {exchangeTabs.map(item => (
-              <button
-                key={item.value}
-                type="button"
-                onClick={() => { setHover(null); setExchange(item.value); }}
-                className={`min-w-14 rounded px-2 py-1 text-xs font-semibold transition-colors ${
-                  exchange === item.value
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-slate-100'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl ariaLabel={labels.exchange} value={exchange} className="[&_button]:py-1 [&_button]:text-xs"
+            onChange={value => { setHover(null); setExchange(value); }}
+            options={exchangeTabs.map(item => ({ id: item.value, label: item.label }))} />
         </div>
       )}
 

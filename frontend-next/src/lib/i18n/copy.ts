@@ -123,6 +123,99 @@ const vi = {
         "allManagers": "Tất cả công ty",
         "noMatchingFunds": "Không có quỹ phù hợp."
     },
+    "components_StockDetail_BankLoanBreakdown": {
+        "title": "Cơ cấu cho vay",
+        "byIndustry": "Cho vay theo ngành",
+        "quality": "Chất lượng nợ vay",
+        "loading": "Đang tải dữ liệu thuyết minh…",
+        "empty": "Không có dữ liệu cho vay trong thuyết minh",
+        "year": "Năm"
+    },
+    "components_HeroIndexCard_IndexHistoryModal": {
+        "title": "Lịch sử {index}",
+        "file": "LichSu",
+        "close": "Đóng",
+        "period": "Khoảng thời gian",
+        "exportCsv": "Tải CSV",
+        "date": "Ngày",
+        "change": "Thay đổi",
+        "price": "Giá",
+        "matched": "GD khớp lệnh",
+        "negotiated": "GD thỏa thuận",
+        "breadth": "CK Tăng giảm",
+        "value": "Giá trị",
+        "closePrice": "Đóng cửa",
+        "high": "Cao nhất",
+        "low": "Thấp nhất",
+        "volume": "KLGD (CP)",
+        "turnover": "GTGD (Triệu)",
+        "breadthShort": "T/Đ/G",
+        "loading": "Đang tải dữ liệu...",
+        "empty": "Không có dữ liệu",
+        "csv": [
+            "Ngày",
+            "Giá trị thay đổi",
+            "% thay đổi",
+            "Đóng cửa",
+            "Cao nhất",
+            "Thấp nhất",
+            "KLGD khớp lệnh",
+            "GTGD khớp lệnh (Triệu)",
+            "KLGD thỏa thuận",
+            "GTGD thỏa thuận (Triệu)",
+            "Mã Tăng",
+            "Mã Đứng",
+            "Mã Giảm"
+        ]
+    },
+    "components_NewsSection": {
+        "empty": "Chưa có tin tức mới.",
+        "source": "Tổng hợp"
+    },
+    "components_StockDetail_TradingViewChart": {
+        "loading": "Đang tải…",
+        "empty": "Không có dữ liệu giá lịch sử"
+    },
+    "components_StockDetail_VciNewsFeed": {
+        "event": "Sự kiện",
+        "perShare": "đ/CP",
+        "events": {
+            "DIV": "Cổ tức tiền mặt",
+            "ISS": "Phát hành cổ phần",
+            "DDIND": "GD Cá nhân NB",
+            "DDINS": "GD Tổ chức NB",
+            "DDRP": "Báo cáo",
+            "AGME": "ĐHĐCĐ",
+            "AGMR": "Kết quả ĐHĐCĐ",
+            "EGME": "ĐHĐCĐ bất thường",
+            "AIS": "Niêm yết bổ sung",
+            "MA": "M&A",
+            "NLIS": "Niêm yết mới",
+            "SUSP": "Tạm ngừng GD",
+            "OTHE": "Sự kiện khác"
+        }
+    },
+    "components_StockDetail_KeyStatsTable": {
+        "metric": "Chỉ tiêu",
+        "value": "Giá trị",
+        "period": "Kỳ báo cáo",
+        "sections": {
+            "overview": "Tổng quan",
+            "income": "Thu nhập & Biên lợi nhuận",
+            "eps": "EPS",
+            "cashflow": "Dòng tiền",
+            "balance": "Bảng cân đối",
+            "ratios": "Tỷ số"
+        }
+    },
+    "components_StockDetail_ValuationTab": {
+        "exportMissing": "Chưa có dữ liệu định giá để xuất. Vui lòng bấm Phân tích trước.",
+        "exportFailed": "Lỗi xuất báo cáo: "
+    },
+    "components_Navbar": {
+        "language": "Ngôn ngữ",
+        "appearance": "Giao diện"
+    },
     "components_StockList": {
         "title": "Cổ phiếu Việt Nam",
         "accent": "theo ngành",
@@ -183,6 +276,8 @@ const vi = {
         "referencePrice": "Giá tham chiếu",
         "hnxDiscontinued": "Ngừng tính từ 28/12/2026, khi cổ phiếu niêm yết HNX chuyển sang HOSE. Biểu đồ chỉ còn dữ liệu lịch sử.",
         "indexHistory": "Lịch sử chỉ số",
+        "trillion": "N.Tỷ",
+        "billion": "Tỷ",
         "loadingHistory": "Đang tải lịch sử…",
         "earlierHistoryIsUnavailable": "Chưa tải được đoạn lịch sử trước.",
         "chartDataIsUnavailable": "Chưa tải được dữ liệu biểu đồ.",
@@ -392,6 +487,99 @@ const en = {
         "allManagers": "All managers",
         "noMatchingFunds": "No matching funds."
     },
+    "components_StockDetail_BankLoanBreakdown": {
+        "title": "Loan breakdown",
+        "byIndustry": "Loans by industry",
+        "quality": "Loan quality",
+        "loading": "Loading loan data…",
+        "empty": "No loan data in the financial notes",
+        "year": "Year"
+    },
+    "components_HeroIndexCard_IndexHistoryModal": {
+        "title": "{index} history",
+        "file": "History",
+        "close": "Close",
+        "period": "Time range",
+        "exportCsv": "Export CSV",
+        "date": "Date",
+        "change": "Change",
+        "price": "Price",
+        "matched": "Matched trades",
+        "negotiated": "Negotiated trades",
+        "breadth": "Market breadth",
+        "value": "Value",
+        "closePrice": "Close",
+        "high": "High",
+        "low": "Low",
+        "volume": "Volume (shares)",
+        "turnover": "Value (VND m)",
+        "breadthShort": "Up/Flat/Down",
+        "loading": "Loading data...",
+        "empty": "No data",
+        "csv": [
+            "Date",
+            "Change",
+            "% change",
+            "Close",
+            "High",
+            "Low",
+            "Matched volume",
+            "Matched value (VND m)",
+            "Negotiated volume",
+            "Negotiated value (VND m)",
+            "Advances",
+            "Unchanged",
+            "Declines"
+        ]
+    },
+    "components_NewsSection": {
+        "empty": "No news yet.",
+        "source": "News"
+    },
+    "components_StockDetail_TradingViewChart": {
+        "loading": "Loading…",
+        "empty": "No price history available"
+    },
+    "components_StockDetail_VciNewsFeed": {
+        "event": "Event",
+        "perShare": "VND/share",
+        "events": {
+            "DIV": "Cash dividend",
+            "ISS": "Share issuance",
+            "DDIND": "Insider trade (individual)",
+            "DDINS": "Insider trade (institution)",
+            "DDRP": "Report",
+            "AGME": "AGM",
+            "AGMR": "AGM results",
+            "EGME": "EGM",
+            "AIS": "Additional listing",
+            "MA": "M&A",
+            "NLIS": "New listing",
+            "SUSP": "Trading halt",
+            "OTHE": "Other event"
+        }
+    },
+    "components_StockDetail_KeyStatsTable": {
+        "metric": "Metric",
+        "value": "Value",
+        "period": "Reporting period",
+        "sections": {
+            "overview": "Overview",
+            "income": "Income & Margins",
+            "eps": "EPS",
+            "cashflow": "Cash Flow",
+            "balance": "Balance Sheet",
+            "ratios": "Ratios"
+        }
+    },
+    "components_StockDetail_ValuationTab": {
+        "exportMissing": "There is no valuation to export yet. Run Analyze first.",
+        "exportFailed": "Report export failed: "
+    },
+    "components_Navbar": {
+        "language": "Language",
+        "appearance": "Appearance"
+    },
     "components_StockList": {
         "title": "Vietnam stocks",
         "accent": "by sector",
@@ -452,6 +640,8 @@ const en = {
         "referencePrice": "Reference price",
         "hnxDiscontinued": "Discontinued on 28 Dec 2026, when HNX-listed shares moved to HOSE. The chart shows historical data only.",
         "indexHistory": "Index history",
+        "trillion": "tn",
+        "billion": "bn",
         "loadingHistory": "Loading history…",
         "earlierHistoryIsUnavailable": "Earlier history is unavailable.",
         "chartDataIsUnavailable": "Chart data is unavailable.",

@@ -5,6 +5,7 @@ import { apiUrl } from '@/lib/api/core';
 import { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { fetchAPI } from '@/lib/api';
 import { StockTabDropdown } from './StockTabControls';
 
@@ -19,20 +20,20 @@ const TAB_LABELS: Record<'vi' | 'en', Record<FeedTab, string>> = {
 
 // ── Event metadata ────────────────────────────────────────────────────────────
 
-const EVENT_META: Record<string, { label: string; color: string; dot: string }> = {
-  DIV:   { label: 'Cổ tức tiền mặt',  color: 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/30', dot: 'bg-emerald-500' },
-  ISS:   { label: 'Phát hành cổ phần', color: 'text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30',            dot: 'bg-blue-500' },
-  DDIND: { label: 'GD Cá nhân NB',     color: 'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-900/30',    dot: 'bg-violet-500' },
-  DDINS: { label: 'GD Tổ chức NB',     color: 'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-900/30',    dot: 'bg-violet-500' },
-  DDRP:  { label: 'Báo cáo',           color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800',          dot: 'bg-slate-400' },
-  AGME:  { label: 'ĐHĐCĐ',             color: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30',        dot: 'bg-amber-500' },
-  AGMR:  { label: 'Kết quả ĐHĐCĐ',    color: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30',        dot: 'bg-amber-500' },
-  EGME:  { label: 'ĐHĐCĐ bất thường', color: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30',        dot: 'bg-amber-500' },
-  AIS:   { label: 'Niêm yết bổ sung',  color: 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-900/30',               dot: 'bg-sky-500' },
-  MA:    { label: 'M&A',               color: 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-900/30',            dot: 'bg-rose-500' },
-  NLIS:  { label: 'Niêm yết mới',      color: 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-900/30',               dot: 'bg-sky-500' },
-  SUSP:  { label: 'Tạm ngừng GD',      color: 'text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30',               dot: 'bg-red-500' },
-  OTHE:  { label: 'Sự kiện khác',      color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800',         dot: 'bg-slate-400' },
+const EVENT_META: Record<string, { color: string; dot: string }> = {
+  DIV:   { color: 'text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-900/30', dot: 'bg-emerald-500' },
+  ISS:   { color: 'text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30',            dot: 'bg-blue-500' },
+  DDIND: { color: 'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-900/30',    dot: 'bg-violet-500' },
+  DDINS: { color: 'text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-900/30',    dot: 'bg-violet-500' },
+  DDRP:  { color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800',          dot: 'bg-slate-400' },
+  AGME:  { color: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30',        dot: 'bg-amber-500' },
+  AGMR:  { color: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30',        dot: 'bg-amber-500' },
+  EGME:  { color: 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30',        dot: 'bg-amber-500' },
+  AIS:   { color: 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-900/30',               dot: 'bg-sky-500' },
+  MA:    { color: 'text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-900/30',            dot: 'bg-rose-500' },
+  NLIS:  { color: 'text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-900/30',               dot: 'bg-sky-500' },
+  SUSP:  { color: 'text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/30',               dot: 'bg-red-500' },
+  OTHE:  { color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800',         dot: 'bg-slate-400' },
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -143,10 +144,15 @@ function NewsCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
 
 function EventCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
   const code  = item.eventCode ?? '';
-  const meta  = EVENT_META[code] ?? { label: code || 'Sự kiện', color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800', dot: 'bg-slate-400' };
-  const title = item.eventTitleVi ?? item.eventTitleEn ?? item.eventNameVi ?? item.eventNameEn ?? '';
+  const meta  = EVENT_META[code] ?? { color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800', dot: 'bg-slate-400' };
+  const copy  = localizedCopy[lang].components_StockDetail_VciNewsFeed;
+  const label = (copy.events as Record<string, string>)[code] ?? (code || copy.event);
+  const titles = lang === 'en'
+    ? [item.eventTitleEn, item.eventNameEn, item.eventTitleVi, item.eventNameVi]
+    : [item.eventTitleVi, item.eventTitleEn, item.eventNameVi, item.eventNameEn];
+  const title = titles.find(Boolean) ?? '';
   const date1 = fmtFull(item.displayDate1 ?? item.publicDate, lang);
-  const action = item.actionTypeEn ?? item.actionTypeVi;
+  const action = lang === 'en' ? item.actionTypeEn ?? item.actionTypeVi : item.actionTypeVi ?? item.actionTypeEn;
   const value  = item.valuePerShare;
   const ratio  = item.exerciseRatio;
   const isBuy  = action === 'Buy' || action === 'Mua';
@@ -163,7 +169,7 @@ function EventCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
           <p className="text-sm font-medium text-slate-800 dark:text-slate-100 leading-snug">{title}</p>
-          <span className={`flex-shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${meta.color}`}>{meta.label}</span>
+          <span className={`flex-shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${meta.color}`}>{label}</span>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
@@ -175,7 +181,7 @@ function EventCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
           )}
           {value != null && (
             <span className="font-medium text-slate-700 dark:text-slate-200">
-              {Number(value).toLocaleString('vi-VN')} đ/CP
+              {Number(value).toLocaleString(translations[lang].overview.locale)} {copy.perShare}
             </span>
           )}
           {ratio != null && value == null && (

@@ -249,6 +249,7 @@ export default function FinancialsTab({
                             <KeyStatsTable
                                 metrics={isBank ? BANK_KEY_METRICS : NORMAL_KEY_METRICS}
                                 noDataLabel={tFin.noData}
+                                lang={lang}
                                 data={buildKeyStatsData(overviewData, reportData.income, reportData.balance, reportData.cashflow)}
                                 getMetricLabel={metricLabel}
                                 divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}

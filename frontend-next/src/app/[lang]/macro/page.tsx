@@ -252,7 +252,7 @@ function Sparkline({ points, tone }: { points: PricePoint[]; tone: 'up' | 'down'
 
 function VietnamIndicatorSkeleton() {
     return (
-        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:rounded-xl sm:p-4 dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900">
             <div className="h-4 w-2/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
             <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
             <div className="mt-3 h-7 w-1/2 animate-pulse sm:mt-6 sm:h-8 rounded bg-slate-100 dark:bg-slate-800" />
@@ -282,7 +282,7 @@ function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: Pr
             onClick={onOpen}
             aria-haspopup="dialog"
             aria-label={`${label}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`}
-            className="group flex h-full flex-col rounded-lg border border-slate-200 bg-white p-3 text-left shadow-sm sm:rounded-xl sm:p-4 outline-none transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-700"
+            className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm sm:p-4 outline-none transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-700"
         >
             <div className="flex w-full items-start justify-between gap-3">
                 <div className="min-w-0">

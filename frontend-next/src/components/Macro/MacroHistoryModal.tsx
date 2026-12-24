@@ -116,7 +116,7 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
     }
 
     return <Dialog open onClose={close} className="fixed inset-0 z-[100]" aria-label={series.title}>
-        <DialogPanel className="w-full max-w-5xl overflow-hidden rounded-2xl bg-white p-0 text-slate-900 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800">
+        <DialogPanel className="w-full max-w-5xl overflow-hidden rounded-xl bg-white p-0 text-slate-900 ring-1 ring-slate-200 dark:bg-slate-900 dark:text-slate-100 dark:ring-slate-800">
             <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3 dark:border-slate-800 sm:px-6 sm:py-4">
                 <div className="min-w-0">
                     <TableTitle as="h2" id="macro-history-title">{series.title}</TableTitle>

@@ -8,6 +8,8 @@ import {
     PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
 } from 'recharts';
 import { fetchAPI } from '@/lib/api';
+import { useI18n } from '@/contexts/LanguageContext';
+import { localizedCopy } from '@/lib/i18n/copy';
 
 interface LoanItem {
     name: string;
@@ -25,13 +27,35 @@ const INDUSTRY_COLORS = chartSeriesColors;
 
 const NPL_COLORS = ['#22c55e', '#facc15', '#f97316', '#ef4444', '#7f1d1d'];
 
-function fmt(v: number): string {
-    if (!v) return '0';
-    if (v >= 1e12) return `${(v / 1e12).toFixed(1)} nghìn tỷ`;
-    if (v >= 1e9) return `${(v / 1e9).toFixed(1)} tỷ`;
-    if (v >= 1e6) return `${(v / 1e6).toFixed(1)} tr`;
-    return v.toLocaleString('vi-VN');
-}
+/** English for the group names the loan-breakdown API returns. */
+const NAMES_EN: Record<string, string> = {
+    'Thương mại': 'Trade',
+    'Nông lâm nghiệp': 'Agriculture and forestry',
+    'Sản xuất': 'Production',
+    'Chế biến, chế tạo': 'Processing and manufacturing',
+    'Điện, khí đốt': 'Electricity and gas',
+    'Cấp nước, xử lý rác': 'Water supply and waste treatment',
+    'Khai khoáng': 'Mining',
+    'Xây dựng': 'Construction',
+    'Dịch vụ cá nhân': 'Personal services',
+    'Y tế': 'Healthcare',
+    'Giải trí': 'Entertainment',
+    'Dịch vụ khác': 'Other services',
+    'Vận tải, kho bãi': 'Transport and storage',
+    'Thông tin, TT': 'Information and communications',
+    'Giáo dục': 'Education',
+    'Khoa học, CN': 'Science and technology',
+    'Bất động sản': 'Real estate',
+    'Khách sạn, nhà hàng': 'Hotels and restaurants',
+    'Tài chính': 'Finance',
+    'Ngành khác': 'Other industries',
+    'Khác': 'Remaining industries',
+    'Nhóm 1 - Đủ tiêu chuẩn': 'Group 1 - Standard',
+    'Nhóm 2 - Cần chú ý': 'Group 2 - Special mention',
+    'Nhóm 3 - Dưới tiêu chuẩn': 'Group 3 - Substandard',
+    'Nhóm 4 - Nghi ngờ': 'Group 4 - Doubtful',
+    'Nhóm 5 - Có khả năng mất vốn': 'Group 5 - Potential loss',
+};
 
 function pct(v: number, total: number): string {
     if (!total) return '0%';
@@ -39,6 +63,7 @@ function pct(v: number, total: number): string {
 }
 
 function CustomTooltip({ active, payload }: { active?: boolean; payload?: any[] }) {
+    const { vnd } = useI18n();
     if (!active || !payload?.length) return null;
     const entry = payload[0];
     const name: string = entry.name;
@@ -47,7 +72,7 @@ function CustomTooltip({ active, payload }: { active?: boolean; payload?: any[] 
     return (
         <div className={chartTooltipClass}>
             <p className="font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong mb-0.5">{name}</p>
-            <p className="text-tremor-content dark:text-dark-tremor-content">{fmt(value)}</p>
+            <p className="text-tremor-content dark:text-dark-tremor-content">{vnd(value, value >= 1e12 ? 'trillion' : value >= 1e9 ? 'billion' : 'million')}</p>
             {total > 0 && (
                 <p className="text-tremor-content-subtle dark:text-dark-tremor-content-subtle">{pct(value, total)}</p>
             )}
@@ -113,29 +138,32 @@ function PieSection({
 }
 
 export default function BankLoanBreakdown({ symbol }: { symbol: string }) {
+    const { lang } = useI18n();
+    const copy = localizedCopy[lang].components_StockDetail_BankLoanBreakdown;
+    const translate = (items: LoanItem[]) => lang === 'vi' ? items : items.map(item => ({ ...item, name: NAMES_EN[item.name] ?? item.name }));
     const [data, setData] = useState<LoanBreakdownData | null>(null);
     const [selectedYear, setSelectedYear] = useState<number | null>(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [error, setError] = useState(false);
 
     useEffect(() => {
         queueMicrotask(() => {
             setLoading(true);
-            setError(null);
+            setError(false);
         });
         const yearParam = selectedYear ? `?year=${selectedYear}` : '';
         fetchAPI<LoanBreakdownData>(apiUrl(`/stocks/${symbol}/loan-breakdown${yearParam}`))
             .then((d: LoanBreakdownData) => {
                 setData(d);
             })
-            .catch(() => setError('Không thể tải dữ liệu'))
+            .catch(() => setError(true))
             .finally(() => setLoading(false));
     }, [symbol, selectedYear]);
 
     if (loading) {
         return (
             <div className="h-48 flex items-center justify-center text-xs text-tremor-content-subtle dark:text-dark-tremor-content-subtle animate-pulse">
-                Đang tải dữ liệu thuyết minh…
+                {copy.loading}
             </div>
         );
     }
@@ -143,7 +171,7 @@ export default function BankLoanBreakdown({ symbol }: { symbol: string }) {
     if (error || !data || (!data.industry.length && !data.npl.length)) {
         return (
             <div className="h-24 flex items-center justify-center text-xs text-tremor-content-subtle dark:text-dark-tremor-content-subtle">
-                Không có dữ liệu cho vay trong thuyết minh
+                {copy.empty}
             </div>
         );
     }
@@ -153,13 +181,14 @@ export default function BankLoanBreakdown({ symbol }: { symbol: string }) {
             {/* Header + year selector */}
             <div className="mb-4 flex items-center justify-between">
                 <h3 className="text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">
-                    Cơ cấu cho vay
+                    {copy.title}
                 </h3>
                 {data.years.length > 1 && (
                     <select
+                        aria-label={copy.year}
                         value={selectedYear ?? data.year ?? ''}
                         onChange={e => setSelectedYear(Number(e.target.value))}
-                        className="rounded border border-tremor-border bg-tremor-background px-2 py-1 text-xs text-tremor-content-strong dark:border-dark-tremor-border dark:bg-dark-tremor-background dark:text-dark-tremor-content-strong"
+                        className="rounded-lg border border-tremor-border bg-tremor-background px-2 py-1 text-xs text-tremor-content-strong dark:border-dark-tremor-border dark:bg-dark-tremor-background dark:text-dark-tremor-content-strong"
                     >
                         {data.years.map(y => (
                             <option key={y} value={y}>{y}</option>
@@ -172,15 +201,15 @@ export default function BankLoanBreakdown({ symbol }: { symbol: string }) {
             <div className="flex gap-4">
                 {data.industry.length > 0 && (
                     <PieSection
-                        title="Cho vay theo ngành"
-                        data={data.industry}
+                        title={copy.byIndustry}
+                        data={translate(data.industry)}
                         colors={INDUSTRY_COLORS}
                     />
                 )}
                 {data.npl.length > 0 && (
                     <PieSection
-                        title="Chất lượng nợ vay"
-                        data={data.npl}
+                        title={copy.quality}
+                        data={translate(data.npl)}
                         colors={NPL_COLORS}
                     />
                 )}

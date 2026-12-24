@@ -5,6 +5,8 @@ import { mergeLiveCandle, type LiveQuote, type DailyCandle } from '@/lib/market/
 import { chartColors, getChartTheme, chartTooltipClass } from '@/lib/chartTheme';
 
 import { useEffect, useRef, useState, useMemo } from 'react';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { localizedCopy } from '@/lib/i18n/copy';
 import {
     createChart,
     IChartApi,
@@ -161,6 +163,8 @@ function OHLCVOverlay({ bar }: { bar: BarDisplay | null }) {
 
 // ── Main component ────────────────────────────────────────────────────────────
 export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, liveQuote }: TradingViewChartProps) {
+    const { lang } = useLanguage();
+    const copy = localizedCopy[lang].components_StockDetail_TradingViewChart;
     const liveCandleRef = useRef<DailyCandle | null>(null);
     const chartContainerRef    = useRef<HTMLDivElement>(null);
     const chartRef             = useRef<IChartApi | null>(null);
@@ -425,7 +429,7 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
                                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
                                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
                             </svg>
-                            Loading…
+                            {copy.loading}
                         </div>
                     </div>
                 )}
@@ -433,7 +437,7 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
                 {/* No data message */}
                 {!isLoading && !normalizedData.length && (
                     <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg">
-                        <span className="text-slate-400 text-sm">Không có dữ liệu giá lịch sử</span>
+                        <span className="text-slate-400 text-sm">{copy.empty}</span>
                     </div>
                 )}
 
