@@ -1,9 +1,11 @@
 'use client';
 
-
+import Link from 'next/link';
 import PageHeader from '@/components/layout/PageHeader';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { localizedPath } from '@/lib/i18n/localePath';
+import { profileLinks } from '@/lib/profile';
 import { translations } from '@/lib/i18n/translations';
 import styles from './page.module.css';
 
@@ -36,15 +38,13 @@ export default function AboutContent() {
                     </p>
                 </div>
                 <div className={styles.profileLinks}>
-                    <a href="https://quanganh.org" target="_blank" rel="noopener noreferrer">quanganh.org</a>
-                    <a href="https://sites.google.com/view/anhqle" target="_blank" rel="noopener noreferrer">
-                        {localizedCopy[lang].app_lang_about_AboutContent.quangAnhProfile}
-                    </a>
+                    <Link href={localizedPath('/contact', lang)}>{localizedCopy[lang].app_lang_about_AboutContent.quangAnhProfile}</Link>
+                    <a href={profileLinks.site} target="_blank" rel="noopener noreferrer">quanganh.org</a>
                 </div>
             </section>
             <section className={styles.cta}>
                 <h2>{copy.cta}</h2><p>{copy.ctaText}</p>
-                <a href="https://stock.quanganh.org" className={styles.ctaButton}>{copy.explore}</a>
+                <Link href={localizedPath('/', lang)} className={styles.ctaButton}>{copy.explore}</Link>
             </section>
         </div>
     );

@@ -1,3 +1,4 @@
+import { personJsonLd, profileLinks } from '@/lib/profile';
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
@@ -122,13 +123,8 @@ export default async function RootLayout({
     "name": "Quang Anh",
     "legalName": "Lê Quang Anh",
     "url": siteConfig.url,
-    "sameAs": ["https://quanganh.org", "https://sites.google.com/view/anhqle"],
-    "founder": {
-      "@type": "Person",
-      "name": "Lê Quang Anh",
-      "url": "https://sites.google.com/view/anhqle",
-      "sameAs": ["https://quanganh.org", "https://sites.google.com/view/anhqle"],
-    },
+    "sameAs": [profileLinks.site],
+    "founder": personJsonLd(lang),
     "logo": {
       "@type": "ImageObject",
       "url": `${siteConfig.url}/quanganh-logo.svg`,

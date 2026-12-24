@@ -17,7 +17,7 @@
     line-height: 1.75;
 }
 
-.profile {
+.wide {
     grid-column: 1 / -1;
 }
 
@@ -29,20 +29,37 @@
 
 /* Cards span the page; the text keeps a readable line length. */
 .section p,
-.highlights {
+.list {
     max-width: 90ch;
 }
 
-.profileLinks {
+.links {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 4px 20px;
 }
 
-.highlights {
+.list {
     display: grid;
     gap: 8px;
     padding-left: 20px;
+    list-style: disc;
+}
+
+.rows {
+    display: grid;
+    gap: 14px;
+}
+
+.rows h3 {
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.section .meta {
+    font-size: 13px;
 }
 
 .link {

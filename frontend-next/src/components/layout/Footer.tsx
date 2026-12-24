@@ -2,6 +2,7 @@
 import { RiArrowRightUpLine } from "@remixicon/react"
 import Link from "next/link"
 import { useLanguage } from "@/contexts/LanguageContext"
+import { profileLinks } from "@/lib/profile"
 import { translations } from "@/lib/i18n/translations"
 import { localizedPath } from "@/lib/i18n/localePath"
 import { startStockNavigation } from "@/lib/stock/navigation"
@@ -22,8 +23,9 @@ export default function Footer() {
             { name: "GitHub", href: "https://github.com/quanganhtapcode", external: true },
         ],
         company: [
+            { name: t.about, href: localizedPath('/about', lang), external: false },
             { name: t.contact, href: localizedPath('/contact', lang), external: false },
-            { name: 'Profile', href: 'https://quanganh.org', external: true },
+            { name: 'quanganh.org', href: profileLinks.site, external: true },
         ],
         legal: [
             { name: t.privacy, href: localizedPath('/privacy', lang), external: false },
