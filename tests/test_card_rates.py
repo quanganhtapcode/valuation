@@ -78,9 +78,26 @@ class CardRatesTest(unittest.TestCase):
         self.assertEqual(request.call_args.kwargs['params']['toCurr'], 'USD')
         self.assertNotIn('Cookie', request.call_args.kwargs['headers'])
 
+    def test_daily_visa_pairs_and_failed_refresh(self):
+        daily = Mock(content=b'{}')
+        daily.json.return_value = {'curDate': '2026-12-24', 'exchangeRateJson': [
+            {'transCur': 'VND', 'baseCur': 'USD', 'rateData': 0.0000383142},
+            {'transCur': 'USD', 'baseCur': 'VND', 'rateData': 26100},
+        ]}
+        denied = card_rates.requests.HTTPError('403')
+        today = date(2026, 12, 24)
+        with patch.object(card_rates.requests, 'get', side_effect=[denied, daily] * 2):
+            quote = card_rates.get_visa_rate(today, 'USD', 'VND')
+            self.assertEqual(quote['rate'], 26100)
+            self.assertEqual(card_rates.get_visa_rate(today, 'VND', 'USD')['rate'], 0.0000383142)
+        card_rates._visa_cache['USD/VND'] = (0, quote)
+        with patch.object(card_rates.requests, 'get', side_effect=denied), patch.object(card_rates.LOGGER, 'warning'):
+            self.assertEqual(card_rates.get_visa_rate(today, 'USD', 'VND'), quote)
+            self.assertIsNone(card_rates.get_visa_rate(date(2026, 12, 28), 'USD', 'VND'))
+
     def test_visa_falls_back_when_direct_request_is_rejected(self):
         archive = Mock(status_code=200, content=b'x', text='date,to_curr,provider,rate,markup\n2026-11-04,VND,VISA,25800,0\n')
-        with patch.object(card_rates.requests, 'get', side_effect=[card_rates.requests.HTTPError('403'), archive]):
+        with patch.object(card_rates.requests, 'get', side_effect=[card_rates.requests.HTTPError('403'), Mock(content=b'', json=lambda: {'curDate': '2026-10-01'}), archive]):
             result = card_rates.get_visa_rate(date(2026, 11, 5), 'USD', 'VND')
         self.assertEqual(result['source'], 'ForexRadar')
 

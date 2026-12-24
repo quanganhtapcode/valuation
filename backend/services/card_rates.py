@@ -12,6 +12,7 @@ import requests
 
 LOGGER = logging.getLogger(__name__)
 _ARCHIVE_URL = 'https://raw.githubusercontent.com/avishj/ForexRadar/main/db/{currency}/{year}.csv'
+_DAILY_VISA_URL = 'https://raw.githubusercontent.com/cary17/daily-exchange-rates/data/latest/visa.json'
 _VISA_URL = 'https://www.visa.com.vn/cmsapi/fx/rates'
 _VISA_HEADERS = {
     'Accept': 'application/json, text/plain, */*',
@@ -80,6 +81,25 @@ def get_mastercard_rate(today: date, transaction: str = 'USD', billing: str = 'V
     return None
 
 
+def _daily_visa_rate(today: date, transaction: str, billing: str) -> dict | None:
+    response = requests.get(_DAILY_VISA_URL, timeout=5)
+    response.raise_for_status()
+    if len(response.content) > 5_000_000:
+        return None
+    data = response.json()
+    observed = date.fromisoformat(data['curDate'])
+    if not 0 <= (today - observed).days <= _MAX_AGE_DAYS:
+        return None
+    for row in data['exchangeRateJson']:
+        if row.get('transCur') != transaction or row.get('baseCur') != billing:
+            continue
+        rate = float(row['rateData'])
+        if math.isfinite(rate) and rate > 0:
+            return {'rate': rate, 'date': observed.isoformat(),
+                    'source': 'Visa (cary17/daily-exchange-rates)', 'feePercent': 0}
+    return None
+
+
 def get_visa_rate(today: date, transaction: str, billing: str) -> dict | None:
     now = time.monotonic()
     key = f'{transaction}/{billing}'
@@ -103,7 +123,11 @@ def get_visa_rate(today: date, transaction: str, billing: str) -> dict | None:
                 raise ValueError('Invalid or stale Visa rate')
             result = {'rate': rate, 'date': observed.isoformat(), 'source': 'Visa', 'feePercent': 0}
         except (requests.RequestException, ValueError, TypeError, AttributeError, KeyError, OverflowError, OSError):
-            LOGGER.debug('Direct Visa rate unavailable; trying archive')
+            LOGGER.debug('Direct Visa rate unavailable; trying daily data', exc_info=True)
+            try:
+                result = _daily_visa_rate(today, transaction, billing)
+            except (requests.RequestException, ValueError, TypeError, AttributeError, KeyError, OverflowError):
+                LOGGER.warning('Unable to read daily Visa rates', exc_info=True)
         try:
             # Early January may require the preceding year's latest observation.
             years = [today.year, today.year - 1] if today.timetuple().tm_yday <= _MAX_AGE_DAYS else [today.year]
@@ -119,8 +143,9 @@ def get_visa_rate(today: date, transaction: str, billing: str) -> dict | None:
                     break
         except (requests.RequestException, ValueError):
             LOGGER.warning('Unable to read Visa rate archive', exc_info=True)
-        cached = result
-        _visa_cache[key] = (now + (_CACHE_SECONDS if result else _FAILURE_RETRY_SECONDS), result)
+        if result is not None:
+            cached = result
+        _visa_cache[key] = (now + (_CACHE_SECONDS if result else _FAILURE_RETRY_SECONDS), cached)
     return cached if cached and 0 <= (today - date.fromisoformat(cached['date'])).days <= _MAX_AGE_DAYS else None
 
 
