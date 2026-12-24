@@ -161,33 +161,64 @@ export function useIndicators(
     return { active, toggle, read };
 }
 
-/** Collapsible: a single button plus the active indicators, until opened. */
-export function IndicatorButtons({ ids, active, onToggle, collapsible = false }: {
-    ids: readonly IndicatorId[]; active: readonly IndicatorId[]; onToggle: (id: IndicatorId) => void; collapsible?: boolean;
+/** One small button that opens the list of indicators. */
+export function IndicatorMenu({ ids, active, onToggle, label, align = 'left' }: {
+    ids: readonly IndicatorId[]; active: readonly IndicatorId[]; onToggle: (id: IndicatorId) => void; label?: string; align?: 'left' | 'right';
 }) {
     const { lang } = useI18n();
     const copy = localizedCopy[lang].components_Indicators;
-    const [open, setOpen] = useState(!collapsible);
-    const chip = 'flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold tabular-nums transition-colors';
-    const idle = 'border-slate-200 text-slate-500 hover:text-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:text-slate-100';
+    const [open, setOpen] = useState(false);
+    const rootRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!open) return;
+        const closeOutside = (event: PointerEvent) => { if (!rootRef.current?.contains(event.target as Node)) setOpen(false); };
+        const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false); };
+        document.addEventListener('pointerdown', closeOutside);
+        document.addEventListener('keydown', closeOnEscape);
+        return () => {
+            document.removeEventListener('pointerdown', closeOutside);
+            document.removeEventListener('keydown', closeOnEscape);
+        };
+    }, [open]);
+
     return (
-        <div role="group" aria-label={copy.label} className="flex flex-wrap gap-1.5">
-            {collapsible && (
-                <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className={`${chip} ${idle}`}>
-                    {copy.label}<span aria-hidden="true">{open ? '−' : '+'}</span>
-                </button>
+        <div ref={rootRef} className="relative">
+            <button type="button" aria-expanded={open} aria-label={copy.label} onClick={() => setOpen(!open)}
+                className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${active.length
+                    ? 'border-blue-200 bg-blue-50 text-blue-600 dark:border-blue-500/30 dark:bg-blue-500/10 dark:text-blue-400'
+                    : 'border-gray-100 bg-gray-50 text-gray-500 hover:text-gray-700 dark:border-gray-700/60 dark:bg-gray-800 dark:text-gray-400 dark:hover:text-gray-200'}`}>
+                {label ?? copy.label}
+            </button>
+            {open && (
+                <div role="group" aria-label={copy.label}
+                    className={`absolute top-full z-40 mt-1 grid rounded-lg border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-700 dark:bg-slate-900 ${align === 'right' ? 'right-0' : 'left-0'} ${ids.length > 4 ? 'w-64 grid-cols-2' : 'w-28'}`}>
+                    {ids.map(id => {
+                        const pressed = active.includes(id);
+                        const hint = copy.hints[id.replace(/\d+$/, '') as keyof Copy['hints']];
+                        return (
+                            <button key={id} type="button" aria-pressed={pressed} onClick={() => onToggle(id)} title={hint.replace('{count}', String(warmup(id)))}
+                                className={`flex h-9 items-center gap-2 rounded-md px-2 text-left text-xs hover:bg-slate-100 dark:hover:bg-slate-800 ${pressed
+                                    ? 'font-semibold text-slate-900 dark:text-slate-100' : 'font-medium text-slate-500 dark:text-slate-400'}`}>
+                                <span aria-hidden="true" className={`h-0.5 w-3 shrink-0 rounded ${pressed ? '' : 'opacity-40'}`} style={{ backgroundColor: COLORS[id] }} />
+                                {name(id, copy)}
+                                {pressed && <span aria-hidden="true" className="ml-auto text-blue-600 dark:text-blue-400">✓</span>}
+                            </button>
+                        );
+                    })}
+                </div>
             )}
-            {ids.filter(id => open || active.includes(id)).map(id => {
-                const pressed = active.includes(id);
-                const hint = copy.hints[id.replace(/\d+$/, '') as keyof Copy['hints']];
-                return (
-                    <button key={id} type="button" aria-pressed={pressed} onClick={() => onToggle(id)} title={hint.replace('{count}', String(warmup(id)))}
-                        className={`${chip} ${pressed ? 'border-slate-300 bg-slate-100 text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100' : idle}`}>
-                        <span aria-hidden="true" className={`h-0.5 w-3 rounded ${pressed ? '' : 'opacity-40'}`} style={{ backgroundColor: COLORS[id] }} />
-                        {name(id, copy)}
-                    </button>
-                );
-            })}
         </div>
     );
+}
+
+/** Colour key for the lines being shown. */
+export function IndicatorLegend({ active }: { active: readonly IndicatorId[] }) {
+    const { lang } = useI18n();
+    return active.map(id => (
+        <span key={id} className="flex items-center gap-1 whitespace-nowrap text-[11px] text-slate-500 dark:text-slate-400">
+            <span aria-hidden="true" className="h-0.5 w-3 rounded" style={{ backgroundColor: COLORS[id] }} />
+            {name(id, localizedCopy[lang].components_Indicators)}
+        </span>
+    ));
 }

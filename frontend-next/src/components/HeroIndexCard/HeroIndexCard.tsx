@@ -28,7 +28,7 @@ import { useHnxPhase } from '@/lib/market/useHnxPhase';
 import { RiHistoryLine } from '@remixicon/react';
 import dynamic from 'next/dynamic';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { IndicatorButtons, MA_IDS, useIndicators, warmup, type IndicatorValue } from '@/components/Indicators';
+import { IndicatorLegend, IndicatorMenu, MA_IDS, useIndicators, warmup, type IndicatorValue } from '@/components/Indicators';
 
 const IndexHistoryModal = dynamic(() => import('@/components/HeroIndexCard/IndexHistoryModal'), {
     ssr: false,
@@ -582,9 +582,10 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
             const from = new Date(Date.UTC(latest.year - 1, latest.month - 1, latest.day));
             const firstDate = dayKey(priceTV[0].time);
             const startDate = dateToISO(from);
-            chartRef.current?.timeScale().setVisibleRange({
-                from: toBusinessDay(startDate < firstDate ? firstDate : startDate),
-                to: latest,
+            // Keep room on the right so today's live session stays in view when it is added.
+            chartRef.current?.timeScale().setVisibleLogicalRange({
+                from: timeline.findIndex(date => date >= (startDate < firstDate ? firstDate : startDate)),
+                to: timeline.length + 2,
             });
             fittedViewForRef.current = selectedId;
         } finally {
@@ -686,7 +687,7 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
             <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white/95 shadow-sm dark:border-slate-800/80 dark:bg-slate-900">
 
                 {/* Stats header */}
-                <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-0 md:px-6 md:pt-6">
+                <div className="relative px-5 pt-5 pb-0 md:px-6 md:pt-6">
 
                     {/* Left: price + KPIs */}
                     <div className="min-w-0">
@@ -739,7 +740,7 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                                 </div>
                             </>
                         ) : hnxMerged && selectedId === 'hnx' ? (
-                            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                            <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
                                 {localizedCopy[lang].components_HeroIndexCard_HeroIndexCard.hnxDiscontinued}
                             </p>
                         ) : (
@@ -748,9 +749,10 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                     </div>
 
                     {/* Right: controls */}
-                    <div className="flex flex-col gap-2 items-end flex-shrink-0 pt-1">
+                    <div className="absolute right-5 top-5 md:right-6 md:top-6">
                         {/* PE / PB toggles (VN-Index only) + History */}
                         <div className="flex gap-1.5">
+                            <IndicatorMenu ids={MA_IDS} active={averages} onToggle={toggleAverage} label="MA" align="right" />
                             {isVN && (
                                 <>
                                     <ToggleBtn active={showPE} color="blue" label="P/E" onClick={() => setShowPE(v => !v)} />
@@ -768,8 +770,6 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                         </div>
                     </div>
                 </div>
-
-                <div className="px-5 pt-3 md:px-6"><IndicatorButtons ids={MA_IDS} active={averages} onToggle={toggleAverage} /></div>
 
                 {/* Chart area */}
                 <div className="relative pt-3">
@@ -799,12 +799,13 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                     />
                 </div>
 
-                {/* PE/PB legend strip */}
-                {isVN && (showPE || showPB) && (
-                    <div className="flex items-center gap-4 px-6 py-2.5 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-500">
-                        {showPE && <LegendItem color={PE_COLOR} label="P/E TTM" />}
-                        {showPB && <LegendItem color={PB_COLOR} label="P/B TTM" />}
-                        <span className="ml-auto text-gray-400 text-[10px]">← left axis</span>
+                {/* Legend strip */}
+                {(averages.length > 0 || (isVN && (showPE || showPB))) && (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-2.5 md:px-6 border-t border-gray-100 dark:border-gray-800 text-[11px] text-gray-500">
+                        <IndicatorLegend active={averages} />
+                        {isVN && showPE && <LegendItem color={PE_COLOR} label="P/E TTM" />}
+                        {isVN && showPB && <LegendItem color={PB_COLOR} label="P/B TTM" />}
+                        {isVN && (showPE || showPB) && <span className="ml-auto text-gray-400 text-[10px]">← left axis</span>}
                     </div>
                 )}
             </div>

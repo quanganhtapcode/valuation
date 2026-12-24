@@ -6,7 +6,7 @@ import { chartColors, getChartTheme, chartTooltipClass } from '@/lib/chartTheme'
 
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { ALL_IDS, IndicatorButtons, useIndicators, type IndicatorValue } from '@/components/Indicators';
+import { ALL_IDS, IndicatorLegend, IndicatorMenu, useIndicators, type IndicatorValue } from '@/components/Indicators';
 import { localizedCopy } from '@/lib/i18n/copy';
 import {
     createChart,
@@ -427,7 +427,10 @@ export default function TradingViewChart({ data, isLoading, onLoadOlderHistory, 
     // ── Render ────────────────────────────────────────────────────────────────
     return (
         <div className="w-full">
-            <div className="mb-2"><IndicatorButtons ids={ALL_IDS} active={active} onToggle={toggle} collapsible /></div>
+            <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <IndicatorMenu ids={ALL_IDS} active={active} onToggle={toggle} />
+                <IndicatorLegend active={active} />
+            </div>
             {/* Chart area — always mounted so chart instance is never destroyed */}
             <div className="relative">
                 {/* Loading overlay */}
