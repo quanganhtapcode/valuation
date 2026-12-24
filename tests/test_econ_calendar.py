@@ -60,8 +60,17 @@ class EconCalendarTest(unittest.TestCase):
         def event(title, actual, reference="2026-11-30"):
             return {"country": "US", "title": title, "date": "2026-12-09T19:00:00.000Z", "referenceDate": reference,
                     "actual": actual, "forecast": None, "previous": 4}
-        figures = fig.parse_us([event("Interest Rate", 4.25), event("Interest Rate", 3.0, "2026-10-31"), event("Other", 1)])
+        figures = fig.parse_events([event("Interest Rate", 4.25), event("Interest Rate", 3.0, "2026-10-31"), event("Other", 1)])
         self.assertEqual(figures, {("us_fomc", "2026-12-10"): [("rate", 4.25, None, 4, "%")]})
+
+    def test_other_countries_bring_their_own_dates(self):
+        def event(country, title, actual, reference):
+            return {"country": country, "title": title, "date": "2026-12-15T23:50:00.000Z", "referenceDate": reference, "actual": actual}
+        events = [event("CN", "GDP Growth Rate YoY", 4.5, "2026-09-30"), event("CN", "NBS Manufacturing PMI", 49.4, "2026-11-30"),
+                  event("GB", "Interest Rate", 4.0, "2026-12-31"), event("FR", "Interest Rate", 1.0, "2026-12-31")]
+        self.assertEqual({(r.kind, r.date, r.period) for r in fig.parse_releases(events)},
+                         {("cn_gdp", "2026-12-16", "2026-Q3"), ("cn_pmi", "2026-12-16", "2026-11"), ("gb_rate", "2026-12-16", None)})
+        self.assertEqual(fig.parse_events(events)["cn_pmi", "2026-12-16"], [("manufacturing", 49.4, None, None, "")])
 
     def test_nso_monthly_report(self):
         report = """<p>Chỉ số sản xuất công nghiệp (IIP) tháng Mười ước tăng 2,3% so với tháng trước và tăng 15,0% so với cùng kỳ năm trước.

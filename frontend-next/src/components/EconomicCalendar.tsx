@@ -7,19 +7,21 @@ import { API } from '@/lib/api';
 import { apiFetch } from '@/lib/api/fetch';
 import { localizedCopy } from '@/lib/i18n/copy';
 
-type Kind = keyof typeof localizedCopy.vi.components_EconomicCalendar.kinds;
-type FigureName = keyof typeof localizedCopy.vi.components_EconomicCalendar.figures;
-type Country = 'all' | 'vn' | 'us';
+type Copy = typeof localizedCopy.vi.components_EconomicCalendar;
+type ReleaseType = keyof Copy['types'];
+type FigureName = keyof Copy['figures'];
+type Country = keyof Copy['countries'];
 
 interface Figure {
     name: string;
     actual: number | null;
     forecast: number | null;
     previous: number | null;
-    unit: '%' | 'K' | '$B';
+    unit: keyof Copy['units'];
 }
 
 interface Release {
+    /** Country code and type, such as `us_cpi`. */
     kind: string;
     date: string;
     starts_at: string | null;
@@ -28,14 +30,16 @@ interface Release {
     figures?: Figure[];
 }
 
-const NSO = { name: 'NSO', url: 'https://www.nso.gov.vn/lich-pho-bien-thong-tin/' };
-const BLS = { name: 'BLS', url: 'https://www.bls.gov/schedule/' };
-const BEA = { name: 'BEA', url: 'https://www.bea.gov/news/schedule' };
-const PUBLISHERS: Partial<Record<string, { name: string; url: string }>> = {
-    us_fomc: { name: 'Fed', url: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm' },
-    us_retail: { name: 'Census', url: 'https://www.census.gov/economic-indicators/calendar-listview.html' },
-    us_cpi: BLS, us_ppi: BLS, us_jobs: BLS,
-};
+const COUNTRIES: Country[] = ['all', 'vn', 'us', 'eu', 'cn', 'jp', 'gb', 'kr'];
+const SOURCES = [
+    ['NSO', 'https://www.nso.gov.vn/lich-pho-bien-thong-tin/'],
+    ['BLS', 'https://www.bls.gov/schedule/'],
+    ['BEA', 'https://www.bea.gov/news/schedule'],
+    ['Fed', 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],
+    ['TradingView', 'https://www.tradingview.com/economic-calendar/'],
+];
+/** Days with results that stay visible above today; earlier ones open on request. */
+const RECENT_DAYS = 2;
 
 function vietnamToday(): string {
     return new Date(Date.now() + 7 * 3_600_000).toISOString().slice(0, 10);
@@ -52,43 +56,72 @@ function formatPeriod(period: string): string {
     return `${part}/${year}`;
 }
 
-function FigureTable({ figures }: { figures: Figure[] }) {
+function vietnamTime(startsAt: string): string {
+    return new Date(startsAt).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+}
+
+function FigureCells({ figure, headline = false }: { figure?: Figure; headline?: boolean }) {
     const { lang, locale } = useI18n();
     const copy = localizedCopy[lang].components_EconomicCalendar;
-    const show = (value: number | null, unit: Figure['unit']) => value === null
-        ? '–'
-        : copy.units[unit].replace('{value}', value.toLocaleString(locale, { minimumFractionDigits: unit === '%' ? 1 : 0, maximumFractionDigits: 2 }));
-    const cell = 'py-1 pl-2 text-right align-top tabular-nums sm:w-32';
+    // Headline numbers sit on the same line as the release name.
+    const numberCell = `pb-2.5 pl-1 text-right align-top tabular-nums whitespace-nowrap ${headline ? 'pt-7' : 'pt-2.5'}`;
+    if (!figure) return <><td className={numberCell}>–</td><td className={numberCell}>–</td><td className={numberCell}>–</td></>;
+
+    const { actual, forecast, previous, unit } = figure;
+    const show = (value: number | null) => value === null ? '–' : copy.units[unit].replace('{value}',
+        value.toLocaleString(locale, { minimumFractionDigits: unit === '%' ? 1 : 0, maximumFractionDigits: unit === '$B' ? 1 : 2 }));
+    const surprise = actual === null || forecast === null ? 0 : Math.sign(actual - forecast);
+    const label = surprise > 0 ? copy.above : copy.below;
+    return (
+        <>
+            <td className={`${numberCell} font-semibold text-slate-900 dark:text-slate-100`}>
+                {/* Neutral colour: a higher number is not always good news. */}
+                {surprise !== 0 && <span role="img" aria-label={label} title={label} className="mr-0.5 text-[9px] text-violet-600 dark:text-violet-400">{surprise > 0 ? '▲' : '▼'}</span>}
+                {show(actual)}
+            </td>
+            <td className={`${numberCell} text-slate-600 dark:text-slate-300`}>{show(forecast)}</td>
+            <td className={`${numberCell} text-slate-500 dark:text-slate-400`}>{show(previous)}</td>
+        </>
+    );
+}
+
+/** One line with the headline figure; the other figures open below it. */
+function ReleaseRows({ release }: { release: Release }) {
+    const { lang } = useI18n();
+    const copy = localizedCopy[lang].components_EconomicCalendar;
+    const [open, setOpen] = useState(false);
+    const [headline, ...others] = (release.figures ?? []).filter(figure => figure.name in copy.figures);
+    const code = release.kind.slice(0, 2);
+    const meta = [release.starts_at && vietnamTime(release.starts_at), release.period && formatPeriod(release.period)].filter(Boolean).join(' · ');
 
     return (
-        <table className="mt-2 w-full text-xs sm:text-sm">
-            <thead className="text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
-                <tr>
-                    <td />
-                    <th scope="col" className={`${cell} font-medium`}>{copy.actual}</th>
-                    <th scope="col" className={`${cell} font-medium`}>{copy.forecast}</th>
-                    <th scope="col" className={`${cell} font-medium`}>{copy.previous}</th>
+        <>
+            <tr className="border-t border-slate-100 dark:border-slate-800">
+                <th scope="row" className="py-2.5 pl-3 text-left font-normal sm:pl-4">
+                    <span className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        <abbr title={copy.countries[code as Country]} className="font-bold uppercase no-underline">{code}</abbr>
+                        <span className="whitespace-nowrap tabular-nums">{meta}</span>
+                    </span>
+                    <span className="block text-sm font-semibold leading-snug text-slate-900 dark:text-slate-100">
+                        {copy.types[release.kind.slice(3) as ReleaseType]}
+                        {release.importance === 'high' && <span role="img" aria-label={copy.high} title={copy.high} className="ml-1.5 inline-block size-1.5 rounded-full bg-red-500 align-middle" />}
+                    </span>
+                    {headline && <span className="block text-xs text-slate-500 dark:text-slate-400">{copy.figures[headline.name as FigureName]}</span>}
+                    {others.length > 0 && (
+                        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="py-1 text-xs font-medium text-violet-600 dark:text-violet-400">
+                            {open ? copy.less : copy.more.replace('{count}', String(others.length))}
+                        </button>
+                    )}
+                </th>
+                <FigureCells figure={headline} headline />
+            </tr>
+            {open && others.map(figure => (
+                <tr key={figure.name} className="bg-slate-50/70 dark:bg-slate-800/30">
+                    <th scope="row" className="py-2.5 pl-3 text-left text-xs font-normal text-slate-600 sm:pl-4 dark:text-slate-300">{copy.figures[figure.name as FigureName]}</th>
+                    <FigureCells figure={figure} />
                 </tr>
-            </thead>
-            <tbody>
-                {figures.filter(figure => figure.name in copy.figures).map(({ name, actual, forecast, previous, unit }) => {
-                    const surprise = actual === null || forecast === null ? 0 : Math.sign(actual - forecast);
-                    const label = surprise > 0 ? copy.above : copy.below;
-                    return (
-                        <tr key={name} className="border-t border-slate-100 dark:border-slate-800">
-                            <th scope="row" className="py-1 text-left font-normal text-slate-600 dark:text-slate-300">{copy.figures[name as FigureName]}</th>
-                            <td className={`${cell} font-semibold text-slate-900 dark:text-slate-100`}>
-                                {/* Neutral colour: a higher number is not always good news. */}
-                                {surprise !== 0 && <span role="img" aria-label={label} title={label} className="mr-1 text-[10px] text-violet-600 dark:text-violet-400">{surprise > 0 ? '▲' : '▼'}</span>}
-                                {show(actual, unit)}
-                            </td>
-                            <td className={`${cell} text-slate-600 dark:text-slate-300`}>{show(forecast, unit)}</td>
-                            <td className={`${cell} text-slate-500 dark:text-slate-400`}>{show(previous, unit)}</td>
-                        </tr>
-                    );
-                })}
-            </tbody>
-        </table>
+            ))}
+        </>
     );
 }
 
@@ -99,6 +132,7 @@ export default function EconomicCalendar() {
     const [month, setMonth] = useState(today.slice(0, 7));
     const [country, setCountry] = useState<Country>('all');
     const [highOnly, setHighOnly] = useState(false);
+    const [showEarlier, setShowEarlier] = useState(false);
     const [retry, setRetry] = useState(0);
     const [result, setResult] = useState<{ month: string; releases: Release[] | null }>({ month: '', releases: [] });
 
@@ -123,17 +157,19 @@ export default function EconomicCalendar() {
     const loading = result.month !== month;
     const days = new Map<string, Release[]>();
     for (const release of result.releases ?? []) {
-        if (!(release.kind in copy.kinds)) continue;
+        if (!(release.kind.slice(3) in copy.types)) continue;
         if (country !== 'all' && !release.kind.startsWith(country)) continue;
         if (highOnly && release.importance !== 'high') continue;
         days.set(release.date, [...(days.get(release.date) ?? []), release]);
     }
+    const past = [...days.keys()].filter(date => date < today);
+    const hidden = month === today.slice(0, 7) && !showEarlier ? past.slice(0, -RECENT_DAYS) : [];
     const dayLabel = (date: string) => new Date(`${date}T12:00:00Z`)
-        .toLocaleDateString(locale, { weekday: 'long', day: '2-digit', month: '2-digit', timeZone: 'UTC' });
-    const time = (startsAt: string) => new Date(startsAt)
-        .toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
-    const arrow = 'flex h-10 w-10 items-center justify-center rounded-lg text-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800';
-    const message = 'rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400';
+        .toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: copy.monthStyle as '2-digit' | 'short', timeZone: 'UTC' });
+    const arrow = 'flex size-10 items-center justify-center rounded-lg text-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800';
+    const card = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900';
+    const message = `${card} p-8 text-center text-sm text-slate-500 dark:text-slate-400`;
+    const heading = 'w-[4.25rem] pl-1 text-right text-[11px] font-medium text-slate-500 sm:w-32 sm:text-xs dark:text-slate-400';
 
     return (
         <section>
@@ -143,12 +179,14 @@ export default function EconomicCalendar() {
                     <span className="min-w-20 text-center text-sm font-bold tabular-nums">{formatPeriod(month)}</span>
                     <button type="button" aria-label={copy.nextMonth} onClick={() => setMonth(shiftMonth(month, 1))} className={arrow}>›</button>
                 </div>
+                <button type="button" aria-pressed={highOnly} onClick={() => setHighOnly(!highOnly)}
+                    className={`flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-semibold transition-colors ${highOnly
+                        ? 'border-violet-600 bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300'
+                        : 'border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}>
+                    <span aria-hidden="true" className="size-1.5 rounded-full bg-red-500" />{copy.highOnly}
+                </button>
                 <SegmentedControl ariaLabel={copy.countryLabel} value={country} onChange={setCountry}
-                    options={(['all', 'vn', 'us'] as const).map(id => ({ id, label: copy.countries[id] }))} />
-                <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                    <input type="checkbox" checked={highOnly} onChange={event => setHighOnly(event.target.checked)} className="accent-violet-600" />
-                    {copy.highOnly}
-                </label>
+                    options={COUNTRIES.map(id => ({ id, label: copy.countries[id] }))} />
             </div>
 
             {loading ? (
@@ -164,43 +202,40 @@ export default function EconomicCalendar() {
             ) : days.size === 0 ? (
                 <div className={message}>{copy.empty}</div>
             ) : (
-                <div className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-                    {[...days].map(([date, releases]) => (
-                        <div key={date}>
-                            <h2 className="flex items-center gap-2 border-y border-slate-100 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-200">
-                                <span className="first-letter:uppercase">{dayLabel(date)}</span>
-                                {date === today && <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] text-violet-700 dark:bg-violet-950/50 dark:text-violet-300">{copy.today}</span>}
-                            </h2>
-                            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-                                {releases.map(release => {
-                                    const publisher = PUBLISHERS[release.kind] ?? (release.kind.startsWith('vn') ? NSO : BEA);
-                                    return (
-                                        <li key={release.kind} className="px-4 py-3">
-                                            <div className="flex items-start gap-3 sm:items-center sm:gap-4">
-                                                <span className="w-16 shrink-0 text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400 sm:w-20 sm:text-sm">
-                                                    {release.starts_at ? time(release.starts_at) : copy.allDay}
-                                                </span>
-                                                <span className="w-7 shrink-0 text-xs font-bold uppercase text-slate-500 dark:text-slate-400">{release.kind.slice(0, 2)}</span>
-                                                <span className="min-w-0 flex-1 text-sm">
-                                                    <span className="font-medium text-slate-900 dark:text-slate-100">{copy.kinds[release.kind as Kind]}</span>
-                                                    {release.period && <span className="block text-xs text-slate-500 dark:text-slate-400">{copy.period} {formatPeriod(release.period)}</span>}
-                                                </span>
-                                                {release.importance === 'high' && (
-                                                    <span className="shrink-0 rounded-full bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-300">{copy.high}</span>
-                                                )}
-                                                <a href={publisher.url} target="_blank" rel="noopener noreferrer"
-                                                    className="w-12 shrink-0 text-right text-xs text-violet-600 hover:underline dark:text-violet-400">{publisher.name}</a>
-                                            </div>
-                                            {!!release.figures?.length && <div className="sm:pl-[140px]"><FigureTable figures={release.figures} /></div>}
-                                        </li>
-                                    );
-                                })}
-                            </ul>
+                <div className="space-y-3">
+                    {hidden.length > 0 && (
+                        <button type="button" onClick={() => setShowEarlier(true)}
+                            className="h-10 w-full rounded-lg border border-slate-200 bg-white text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800">
+                            {copy.earlier.replace('{count}', String(hidden.length))}
+                        </button>
+                    )}
+                    {[...days].filter(([date]) => !hidden.includes(date)).map(([date, releases]) => (
+                        <div key={date} className={`overflow-hidden ${card} ${date === today ? '!border-violet-400 dark:!border-violet-600' : ''}`}>
+                            <table className="w-full table-fixed text-xs sm:text-sm">
+                                <thead className="bg-slate-50 dark:bg-slate-800/50">
+                                    <tr>
+                                        <th scope="col" className="py-2 pl-3 text-left text-[13px] font-semibold leading-tight text-slate-700 sm:pl-4 sm:text-sm dark:text-slate-200">
+                                            <span className="inline-block first-letter:uppercase">{dayLabel(date)}</span>
+                                            {date === today && <span className="ml-1.5 text-[11px] text-violet-700 dark:text-violet-300">{copy.today}</span>}
+                                        </th>
+                                        <th scope="col" className={heading}>{copy.actual}</th>
+                                        <th scope="col" className={heading}>{copy.forecast}</th>
+                                        <th scope="col" className={heading}>{copy.previous}</th>
+                                        <td className="w-3 sm:w-4" />
+                                    </tr>
+                                </thead>
+                                <tbody>{releases.map(release => <ReleaseRows key={release.kind} release={release} />)}</tbody>
+                            </table>
                         </div>
                     ))}
                 </div>
             )}
-            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{copy.note}</p>
+            <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                {copy.note} {copy.sources}:{' '}
+                {SOURCES.map(([name, url], index) => (
+                    <span key={name}>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer" className="text-violet-600 hover:underline dark:text-violet-400">{name}</a></span>
+                ))}
+            </p>
         </section>
     );
 }

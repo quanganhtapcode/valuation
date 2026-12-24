@@ -3,7 +3,8 @@
 
 US figures come from TradingView's economic calendar. Vietnamese figures are read
 from the monthly report NSO publishes at 9 a.m. on release day; nobody publishes a
-consensus forecast for them. Run econ_calendar.py first: it owns the release dates.
+consensus forecast for them. econ_calendar.py owns the release dates of these two.
+For the other countries both dates and figures come from TradingView.
 """
 
 from __future__ import annotations
@@ -22,9 +23,9 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from backend.db import db_file
-from scripts.fetch.econ_calendar import VN_TZ, _timed, ensure_schema
+from scripts.fetch.econ_calendar import VN_TZ, Release, _timed, ensure_schema
 
-US_URL = "https://economic-calendar.tradingview.com/events"
+EVENTS_URL = "https://economic-calendar.tradingview.com/events"
 NSO_URL = "https://www.nso.gov.vn/wp-json/wp/v2/posts"
 CHUNK_DAYS = 45  # TradingView returns at most 2,000 events per request.
 PENDING_DAYS = 4
@@ -35,8 +36,8 @@ US_FIGURES = {
     "us_cpi": {"Inflation Rate YoY": "yoy", "Inflation Rate MoM": "mom",
                "Core Inflation Rate YoY": "core_yoy", "Core Inflation Rate MoM": "core_mom"},
     "us_ppi": {"PPI YoY": "yoy", "PPI MoM": "mom", "Core PPI YoY": "core_yoy", "Core PPI MoM": "core_mom"},
-    "us_pce": {"PCE Price Index YoY": "yoy", "PCE Price Index MoM": "mom",
-               "Core PCE Price Index YoY": "core_yoy", "Core PCE Price Index MoM": "core_mom",
+    "us_pce": {"Core PCE Price Index YoY": "core_yoy", "Core PCE Price Index MoM": "core_mom",
+               "PCE Price Index YoY": "yoy", "PCE Price Index MoM": "mom",
                "Personal Income MoM": "income_mom", "Personal Spending MoM": "spending_mom"},
     "us_jobs": {"Non Farm Payrolls": "payrolls", "Unemployment Rate": "unemployment",
                 "Average Hourly Earnings YoY": "wages_yoy"},
@@ -46,6 +47,34 @@ US_FIGURES = {
     "us_gdp_second": {"GDP Growth Rate QoQ 2nd Est": "growth_annualized"},
     "us_gdp_third": {"GDP Growth Rate QoQ Final": "growth_annualized"},
 }
+OTHER_FIGURES = {
+    "eu_rate": {"Deposit Facility Rate": "rate"},
+    "eu_cpi": {"Inflation Rate YoY Flash": "yoy", "Core Inflation Rate YoY Flash": "core_yoy"},
+    "eu_gdp": {"GDP Growth Rate QoQ Flash": "qoq", "GDP Growth Rate YoY Flash": "yoy"},
+    "eu_jobs": {"Unemployment Rate": "unemployment"},
+    "cn_rate": {"Loan Prime Rate 1Y": "rate_1y", "Loan Prime Rate 5Y": "rate_5y"},
+    "cn_cpi": {"Inflation Rate YoY": "yoy", "Inflation Rate MoM": "mom"},
+    "cn_gdp": {"GDP Growth Rate YoY": "yoy", "GDP Growth Rate QoQ": "qoq"},
+    "cn_pmi": {"NBS Manufacturing PMI": "manufacturing", "NBS Non Manufacturing PMI": "non_manufacturing"},
+    "cn_trade": {"Balance of Trade": "balance", "Exports YoY": "exports_yoy"},
+    "cn_iip": {"Industrial Production YoY": "yoy"},
+    "cn_retail": {"Retail Sales YoY": "yoy"},
+    "jp_rate": {"Interest Rate": "rate"},
+    "jp_cpi": {"Inflation Rate YoY": "yoy", "Core Inflation Rate YoY": "core_yoy"},
+    "jp_gdp": {"GDP Growth Rate QoQ Prel": "qoq", "GDP Growth Annualized Prel": "growth_annualized"},
+    "gb_rate": {"Interest Rate": "rate"},
+    "gb_cpi": {"Inflation Rate YoY": "yoy", "Inflation Rate MoM": "mom", "Core Inflation Rate YoY": "core_yoy"},
+    "gb_gdp": {"GDP Growth Rate QoQ Prel": "qoq", "GDP Growth Rate YoY Prel": "yoy"},
+    "gb_jobs": {"Unemployment Rate": "unemployment"},
+    "gb_retail": {"Retail Sales MoM": "mom", "Retail Sales YoY": "yoy"},
+    "kr_rate": {"Interest Rate Decision": "rate"},
+    "kr_cpi": {"Inflation Rate YoY": "yoy", "Inflation Rate MoM": "mom"},
+    "kr_gdp": {"GDP Growth Rate QoQ Adv": "qoq", "GDP Growth Rate YoY Adv": "yoy"},
+    "kr_trade": {"Exports YoY": "exports_yoy", "Balance of Trade": "balance"},
+}
+FIGURES = US_FIGURES | OTHER_FIGURES
+OTHER_COUNTRIES = "EU,CN,JP,GB,KR"
+OTHER_HIGH = {"eu_rate", "eu_cpi", "cn_gdp", "cn_pmi", "jp_rate", "gb_rate"}
 VN_MONTHS = ("Một", "Hai", "Ba", "Tư", "Năm", "Sáu", "Bảy", "Tám", "Chín", "Mười", "Mười Một", "Mười Hai")
 
 
@@ -54,23 +83,43 @@ class Figure(NamedTuple):
     actual: float | None
     forecast: float | None
     previous: float | None
-    unit: str  # "%", "K" (thousand) or "$B"
+    unit: str  # "%", "K" (thousand), "$B" or "" (index points)
 
 
-def parse_us(events: list[dict]) -> dict[tuple[str, str], list[Figure]]:
+def parse_events(events: list[dict]) -> dict[tuple[str, str], list[Figure]]:
     """Figures keyed by (kind, Vietnam date), the key of the releases table."""
-    titles = {title: (kind, name) for kind, names in US_FIGURES.items() for title, name in names.items()}
+    titles = {(kind[:2].upper(), title): (kind, name) for kind, names in FIGURES.items() for title, name in names.items()}
     found: dict[tuple[str, str], dict[str, Figure]] = {}
     # A delayed release can carry two months at once; the latest one wins.
     for event in sorted(events, key=lambda e: e.get("referenceDate") or ""):
-        if event.get("country") != "US" or event.get("title") not in titles:
+        key = (event.get("country"), event.get("title"))
+        if key not in titles:
             continue
-        kind, name = titles[event["title"]]
-        unit = {"us_trade": "$B"}.get(kind, "K" if name == "payrolls" else "%")
-        when = dt.datetime.fromisoformat(event["date"].replace("Z", "+00:00")).astimezone(VN_TZ)
+        kind, name = titles[key]
+        unit = "" if kind.endswith("_pmi") else {"balance": "$B", "payrolls": "K"}.get(name, "%")
+        when = _when(event).astimezone(VN_TZ)
         found.setdefault((kind, when.date().isoformat()), {})[name] = Figure(
             name, event.get("actual"), event.get("forecast"), event.get("previous"), unit)
-    return {key: [names[name] for name in US_FIGURES[key[0]].values() if name in names] for key, names in found.items()}
+    return {key: [names[name] for name in FIGURES[key[0]].values() if name in names] for key, names in found.items()}
+
+
+def _when(event: dict) -> dt.datetime:
+    return dt.datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
+
+
+def parse_releases(events: list[dict]) -> list[Release]:
+    """Release dates for the countries without a calendar of their own."""
+    releases = {}
+    for event in sorted(events, key=lambda e: e.get("referenceDate") or ""):
+        for kind, names in OTHER_FIGURES.items():
+            if kind[:2].upper() != event.get("country") or event.get("title") not in names:
+                continue
+            period = None if kind.endswith("_rate") else (event.get("referenceDate") or "")[:7] or None
+            if period and kind.endswith("_gdp"):
+                period = f"{period[:4]}-Q{(int(period[5:]) + 2) // 3}"
+            release = _timed(kind, _when(event), period)
+            releases[release.kind, release.date] = release
+    return list(releases.values())
 
 
 def _signed(word: str, number: str) -> float:
@@ -116,33 +165,56 @@ def store(conn: sqlite3.Connection, kind: str, date: str, figures: list[Figure])
             [(kind, date, position, *figure) for position, figure in enumerate(figures)])
 
 
+def _events(countries: str, start: dt.date, end: dt.date) -> list[dict]:
+    events = []
+    while start < end:
+        stop = min(start + dt.timedelta(days=CHUNK_DAYS), end)
+        response = requests.get(EVENTS_URL, timeout=30, headers={"Origin": "https://www.tradingview.com", "User-Agent": "Mozilla/5.0"},
+                                params={"from": f"{start}T00:00:00.000Z", "to": f"{stop}T00:00:00.000Z", "countries": countries})
+        response.raise_for_status()
+        chunk = response.json().get("result") or []
+        if not chunk or len(chunk) >= 2000:
+            raise ValueError(f"TradingView returned {len(chunk)} events for {countries}")
+        events += chunk
+        start = stop
+    return events
+
+
+def fetch_other(conn: sqlite3.Connection, start: dt.date, end: dt.date) -> int:
+    events = _events(OTHER_COUNTRIES, start, end)
+    releases = parse_releases(events)
+    today = dt.datetime.now(VN_TZ).date().isoformat()
+    if not any(release.date >= today for release in releases):
+        raise ValueError("no upcoming releases")
+    with conn:
+        # Upcoming dates can move; past rows stay as history.
+        conn.execute("DELETE FROM releases WHERE source = 'tradingview' AND kind NOT LIKE 'us%' AND date >= ?", (today,))
+        conn.executemany("INSERT OR REPLACE INTO releases (kind, date, starts_at, period, importance, source) VALUES (?,?,?,?,?,'tradingview')",
+                         [(*r, "high" if r.kind in OTHER_HIGH else "medium") for r in releases])
+    figures = parse_events(events)
+    for (kind, date), items in figures.items():
+        store(conn, kind, date, items)
+    return len(figures)
+
+
 def fetch_us(conn: sqlite3.Connection, start: dt.date, end: dt.date) -> int:
     saved = 0
     today = dt.datetime.now(VN_TZ).date()
     known = set(conn.execute("SELECT kind, date FROM releases"))
-    while start < end:
-        stop = min(start + dt.timedelta(days=CHUNK_DAYS), end)
-        response = requests.get(US_URL, timeout=30, headers={"Origin": "https://www.tradingview.com", "User-Agent": "Mozilla/5.0"},
-                                params={"from": f"{start}T00:00:00.000Z", "to": f"{stop}T00:00:00.000Z", "countries": "US"})
-        response.raise_for_status()
-        events = response.json().get("result") or []
-        if not events:
-            raise ValueError("TradingView returned no events")
-        # The Census calendar is not a source, so past retail sales dates come from here.
-        for event in events:
-            if event["title"] == "Retail Sales MoM" and event["date"][:10] < today.isoformat():
-                release = _timed("us_retail", dt.datetime.fromisoformat(event["date"].replace("Z", "+00:00")),
-                                 (event.get("referenceDate") or "")[:7] or None)
-                if (release.kind, release.date) not in known:
-                    known.add((release.kind, release.date))
-                    with conn:
-                        conn.execute("INSERT INTO releases (kind, date, starts_at, period, importance, source) "
-                                     "VALUES (?,?,?,?,'medium','tradingview')", release)
-        for (kind, date), figures in parse_us(events).items():
-            if (kind, date) in known:
-                store(conn, kind, date, figures)
-                saved += 1
-        start = stop
+    events = _events("US", start, end)
+    # The Census calendar is not a source, so past retail sales dates come from here.
+    for event in events:
+        if event["title"] == "Retail Sales MoM" and event["date"][:10] < today.isoformat():
+            release = _timed("us_retail", _when(event), (event.get("referenceDate") or "")[:7] or None)
+            if (release.kind, release.date) not in known:
+                known.add((release.kind, release.date))
+                with conn:
+                    conn.execute("INSERT INTO releases (kind, date, starts_at, period, importance, source) "
+                                 "VALUES (?,?,?,?,'medium','tradingview')", release)
+    for (kind, date), figures in parse_events(events).items():
+        if (kind, date) in known:
+            store(conn, kind, date, figures)
+            saved += 1
     return saved
 
 
@@ -215,7 +287,9 @@ def main() -> int:
         if args.check_pending:
             return 0 if is_pending(conn, now) else 3
         start = now.date() - dt.timedelta(days=args.days)
-        jobs = {"us": lambda: fetch_us(conn, start, now.date() + dt.timedelta(days=45)), "vn": lambda: fetch_vn(conn, start, now)}
+        end = now.date() + dt.timedelta(days=45)
+        jobs = {"us": lambda: fetch_us(conn, start, end), "other": lambda: fetch_other(conn, start, end),
+                "vn": lambda: fetch_vn(conn, start, now)}
         for name, job in jobs.items():
             try:
                 print(f"{name}: {job()} releases with figures")

@@ -61,10 +61,9 @@ CRON_VIETNAM_MACRO="0 8 * * * cd /var/www/valuation && bash automation/safe_run.
 
 # Official Vietnam and US economic release dates.
 CRON_ECON_CALENDAR="30 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_calendar --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_calendar.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_calendar.log 2>&1"
-# Forecasts and results: once a day, then every 10 minutes around release times
-# (NSO 9:00, US 19:30-22:00, Fed 1:00-2:00) while a published release has no result.
+# Forecasts and results: once a day, then every 10 minutes while a published release has no result.
 CRON_ECON_FIGURES="45 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
-CRON_ECON_RESULTS="*/10 1-2,9-10,19-22 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --check-pending --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
+CRON_ECON_RESULTS="*/10 * * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --check-pending --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
 
 # ── Weekly jobs ───────────────────────────────────────────────────────────────
 
