@@ -1,6 +1,7 @@
 'use client';
 
 
+import PageHeader from '@/components/layout/PageHeader';
 import { DataTable, SortableHeader } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { RiFilterLine, RiSearchLine } from '@remixicon/react';
@@ -92,15 +93,11 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
         { key: 'nav', label: t.nav },
         { key: 'nav_change_12m', label: t.year }, { key: 'nav_change_36m_annualized', label: t.annualized },
     ];
-    return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <section className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-        <header className="mb-3 sm:mb-5">
-            <h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">{headings.title} <span className="text-blue-600 dark:text-blue-400">{headings.accent}</span></h1>
-            <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />
-            <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 sm:block md:text-base dark:text-slate-300">{t.description}</p>
-            <div className="mt-2 sm:mt-5" />
+    return <div className="min-h-screen text-slate-900 dark:text-slate-100">
+        <section className="page-shell space-y-4">
+        <PageHeader title={headings.title} accent={headings.accent} color="blue" subtitle={t.description}>
             <FundsTabs value={tab} onChange={value => { setTab(value); if (value === 'compare') setComparisonVisited(true); }} />
-        </header>
+        </PageHeader>
         {(error || snapshot?.stale) && <p role="status" className="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">{snapshot ? t.stale : t.error}</p>}
         <div id="fund-panel-compare" role="tabpanel" aria-labelledby="fund-tab-compare" hidden={tab !== 'compare'}>{comparisonVisited && <FundsComparison funds={snapshot?.data ?? []} />}</div>
         <div id="fund-panel-nav" role="tabpanel" aria-labelledby="fund-tab-nav" hidden={tab !== 'nav'} className="overflow-hidden border-y border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
@@ -108,7 +105,7 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
                 <div className="relative min-w-0 sm:w-80">
                     <RiSearchLine aria-hidden="true" className="pointer-events-none absolute left-3 top-3 size-4 text-slate-400 sm:hidden" />
                     <input type="search" aria-label={t.search} value={search} onChange={event => { setSearch(event.target.value); setMobileVisible(12); }}
-                        placeholder={t.search} className="peer h-10 w-full rounded-lg border border-slate-200 bg-transparent py-2 pl-9 pr-2 text-base outline-none placeholder:text-transparent focus:border-blue-500 sm:h-auto sm:px-3 sm:text-sm sm:placeholder:text-slate-400 dark:border-slate-700" />
+                        placeholder={t.search} className="peer h-10 w-full rounded-lg border border-slate-200 bg-transparent py-2 pl-9 pr-2 text-base outline-none placeholder:text-transparent focus:border-blue-500 sm:px-3 sm:text-sm sm:placeholder:text-slate-400 dark:border-slate-700" />
                     <span aria-hidden="true" className="pointer-events-none absolute left-9 top-2.5 hidden text-sm text-slate-500 peer-placeholder-shown:max-sm:block dark:text-slate-400">{t.quickSearch}</span>
                 </div>
                 <button type="button" aria-expanded={filtersOpen} aria-controls="fund-filters" onClick={() => setFiltersOpen(open => !open)}
@@ -117,10 +114,10 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
                     {filterCount > 0 && <span className="rounded-full bg-blue-600 px-1.5 text-xs text-white">{filterCount}</span>}
                 </button>
                 <div id="fund-filters" className={`col-span-2 min-w-0 gap-2 sm:contents ${filtersOpen ? 'grid' : 'hidden'}`}>
-                    <select aria-label={t.type} value={fundType} onChange={event => { setFundType(event.target.value); setMobileVisible(12); }} className="min-w-0 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900">
+                    <select aria-label={t.type} value={fundType} onChange={event => { setFundType(event.target.value); setMobileVisible(12); }} className="h-10 min-w-0 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm sm:w-auto dark:border-slate-700 dark:bg-slate-900">
                         <option value="">{t.allTypes}</option>{types.map(type => <option key={type} value={type}>{typeLabel(type)}</option>)}
                     </select>
-                    <select aria-label={t.manager} value={fundManager} onChange={event => { setFundManager(event.target.value); setMobileVisible(12); }} className="w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm sm:w-80 dark:border-slate-700 dark:bg-slate-900">
+                    <select aria-label={t.manager} value={fundManager} onChange={event => { setFundManager(event.target.value); setMobileVisible(12); }} className="h-10 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-sm sm:w-80 dark:border-slate-700 dark:bg-slate-900">
                         <option value="">{t.allManagers}</option>{managers.map(manager => <option key={manager} value={manager}>{fundIssuers[manager]?.shortName || formatFundDisplayName(manager)}</option>)}
                     </select>
                     {filterCount > 0 && <button type="button" className="justify-self-end py-1 text-sm font-medium text-blue-600 sm:hidden dark:text-blue-400"

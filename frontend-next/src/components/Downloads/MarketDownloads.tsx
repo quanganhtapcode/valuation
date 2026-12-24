@@ -42,7 +42,7 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
     const dataset = catalog.find(item => item.id === datasetId);
     const useStandard = standard && Boolean(dataset?.standard_columns);
     const columns = useStandard ? dataset?.standard_columns : dataset?.columns;
-    const inputClass = 'mt-2 h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950';
+    const inputClass = 'mt-2 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950';
 
     useEffect(() => {
         const controller = new AbortController();

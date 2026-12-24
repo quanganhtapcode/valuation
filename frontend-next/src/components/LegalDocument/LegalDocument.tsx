@@ -1,5 +1,6 @@
 'use client';
 
+import PageHeader from '@/components/layout/PageHeader';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { legalContent, type LegalDocumentId } from '@/lib/i18n/legal';
@@ -10,18 +11,9 @@ export default function LegalDocument({ document }: { document: LegalDocumentId 
     const copy = legalContent[lang][document];
 
     return (
-        <main className={styles.shell}>
-            <header className={styles.hero}>
-                <div className={styles.heroCopy}>
-                    <p className={styles.eyebrow}>{copy.eyebrow}</p>
-                    <h1>{copy.title} <span>{copy.accent}</span></h1>
-                    <p className={styles.intro}>{copy.intro}</p>
-                    <div className={styles.meta}><span>{copy.updated}</span><span aria-hidden="true">•</span><span>{copy.readingTime}</span></div>
-                </div>
-                <div className={styles.summary}>
-                    <span>{copy.summaryLabel}</span>
-                    <p>{copy.summary}</p>
-                </div>
+        <div className="page-shell">
+            <PageHeader title={copy.title} accent={copy.accent} color="blue" subtitle={copy.intro} showSubtitle>
+                <p className={styles.meta}>{copy.updated} • {copy.readingTime}</p>
                 <nav className={styles.documentNav} aria-label={copy.eyebrow}>
                     {(Object.keys(copy.nav) as LegalDocumentId[]).map((id) => (
                         <Link key={id} href={`/${lang}/${id}`} aria-current={id === document ? 'page' : undefined} className={id === document ? styles.active : undefined}>
@@ -29,7 +21,12 @@ export default function LegalDocument({ document }: { document: LegalDocumentId 
                         </Link>
                     ))}
                 </nav>
-            </header>
+            </PageHeader>
+
+            <section className={styles.summary}>
+                <h2>{copy.summaryLabel}</h2>
+                <p>{copy.summary}</p>
+            </section>
 
             <div className={styles.layout}>
                 <aside className={styles.sidebar}>
@@ -49,6 +46,6 @@ export default function LegalDocument({ document }: { document: LegalDocumentId 
                     ))}
                 </article>
             </div>
-        </main>
+        </div>
     );
 }

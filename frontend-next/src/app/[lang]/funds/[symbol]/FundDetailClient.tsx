@@ -40,9 +40,9 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
         { id: '5', label: '5Y', ariaLabel: t.five },
         { id: 'all', label: t.all },
     ];
-    return <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <div className="mx-auto max-w-[1600px] space-y-6 p-4 md:p-6">
-            <header className="mb-3 sm:mb-5">
+    return <div className="min-h-screen text-slate-900 dark:text-slate-100">
+        <div className="page-shell space-y-4">
+            <header className="mb-4 sm:mb-5">
                 <Link href={`/${lang}/funds`} className="text-sm text-slate-500 hover:text-blue-600">← {t.back}</Link>
                 <h1 className="mt-2 text-2xl font-bold leading-tight tracking-tight sm:mt-4 sm:text-3xl md:text-4xl">{fund.short_name} <span className="text-blue-600 dark:text-blue-400">{t.history}</span></h1>
                 <div className="mt-2 hidden h-1 w-32 rounded bg-blue-500 sm:block" />

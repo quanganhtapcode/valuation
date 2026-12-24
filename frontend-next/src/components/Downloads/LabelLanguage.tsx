@@ -18,7 +18,7 @@ export default function LabelLanguage({ lang, value, onChange, format, market }:
     return (
         <label className="block text-sm font-medium">
             {vi ? 'Ngôn ngữ nhãn biến' : 'Variable label language'}
-            <select className="mt-2 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3 dark:border-slate-700 dark:bg-slate-950"
+            <select className="mt-2 block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 dark:border-slate-700 dark:bg-slate-950"
                 value={value} onChange={event => onChange(event.target.value)}>
                 {market && format === 'csv' && <option value="">{vi ? 'Chỉ mã cột' : 'Field codes only'}</option>}
                 <option value="vi">Tiếng Việt</option>

@@ -1,5 +1,6 @@
 'use client';
 
+import PageHeader from '@/components/layout/PageHeader';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import styles from './page.module.css';
@@ -9,11 +10,10 @@ export default function ContactContent() {
     const copy = translations[lang].staticPages.contact;
 
     return (
-        <main className={styles.container}>
-            <h1 className={styles.title}>{copy.title}</h1>
-            <div className={styles.lastUpdated}>{copy.eyebrow}</div>
+        <div className="page-shell">
+            <PageHeader title={copy.title} accent={copy.accent} color="blue" subtitle={copy.eyebrow} showSubtitle />
             <div className={styles.content}>
-                <section className={styles.section}>
+                <section className={`${styles.section} ${styles.profile}`}>
                     <h2>{copy.profileTitle}</h2>
                     <p>{copy.bio}</p>
                     <p>{copy.education}</p>
@@ -24,6 +24,19 @@ export default function ContactContent() {
                     </div>
                 </section>
                 <section className={styles.section}>
+                    <h2>{copy.direct}</h2>
+                    <div>
+                        <div>{copy.developer} Anh Quang Le</div>
+                        <div>Email: <a href="mailto:quanganh.ibd@gmail.com" className={styles.link}>quanganh.ibd@gmail.com</a></div>
+                        <div>{copy.phone} <a href="tel:+84813601054" className={styles.link}>+84 813 601 054</a></div>
+                    </div>
+                </section>
+                <section className={styles.section}>
+                    <h2>{copy.support}</h2>
+                    <p>{copy.supportText}</p>
+                    <p>{copy.collaborate}</p>
+                </section>
+                <section className={`${styles.section} ${styles.profile}`}>
                     <h2>{copy.highlightsTitle}</h2>
                     <ul className={styles.highlights}>
                         <li>{copy.highlightResearch}</li>
@@ -31,18 +44,7 @@ export default function ContactContent() {
                         <li>{copy.highlightRecognition}</li>
                     </ul>
                 </section>
-                <section className={styles.section}>
-                    <h2>{copy.direct}</h2>
-                    <div className={styles.contactInfo}>
-                        <div className={styles.contactItem}><span className={styles.label}>{copy.developer}</span><span className={styles.value}>Anh Quang Le</span></div>
-                        <div className={styles.contactItem}><span className={styles.label}>Email:</span>{' '}<a href="mailto:quanganh.ibd@gmail.com" className={styles.link}>quanganh.ibd@gmail.com</a></div>
-                        <div className={styles.contactItem}><span className={styles.label}>{copy.phone}</span>{' '}<a href="tel:+84813601054" className={styles.link}>+84 813 601 054</a></div>
-                    </div>
-                </section>
-                <section className={styles.section}>
-                    <h2>{copy.support}</h2><p>{copy.supportText}</p><p className={styles.highlight}>{copy.collaborate}</p>
-                </section>
             </div>
-        </main>
+        </div>
     );
 }

@@ -232,9 +232,9 @@ img {
     padding: 24px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     .page-shell {
-        padding: 16px 12px;
+        padding: 16px;
     }
 }
 

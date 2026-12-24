@@ -1,5 +1,6 @@
 'use client';
 
+import PageHeader from '@/components/layout/PageHeader';
 import { DataTable, SortableHeader } from '@/components/ui/DataTable';
 import { apiFetch } from '@/lib/api/fetch';
 
@@ -93,19 +94,10 @@ export default function EarningsPage() {
     };
 
     return (
-        <main className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-            <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-                <header className="sm:mb-5 sm:flex sm:flex-row sm:items-start sm:justify-between sm:gap-2">
-                    <div>
-                        <h1 className="text-2xl font-bold sm:text-3xl leading-tight tracking-tight text-slate-900 dark:text-slate-100 md:text-4xl">
-                            {copy.title} <span className="text-emerald-700 dark:text-emerald-400">{copy.accent}</span>{data?.quarter && <span className="ml-2 text-sm font-semibold text-slate-500 sm:hidden dark:text-slate-400">{data.quarter}</span>}
-                        </h1>
-                        <div className="mt-2 hidden h-1 w-32 rounded bg-emerald-500 sm:block" />
-                        <p className="mt-3 hidden max-w-4xl sm:block text-sm text-slate-600 dark:text-slate-300 md:text-base">
-                            {data?.quarter ? `${data.quarter} · ` : ''}{copy.description}
-                        </p>
-                    </div>
-                </header>
+        <div className="min-h-screen text-slate-900 dark:text-slate-100">
+            <div className="page-shell space-y-4">
+                <PageHeader title={copy.title} accent={copy.accent} color="emerald" note={data?.quarter}
+                    subtitle={`${data?.quarter ? `${data.quarter} · ` : ''}${copy.description}`} />
 
                 {error && <p className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300">{copy.error}</p>}
                 {!data && !error && <p className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">{copy.loading}</p>}
@@ -144,6 +136,6 @@ export default function EarningsPage() {
                 </div>
                 )}
             </div>
-        </main>
+        </div>
     );
 }

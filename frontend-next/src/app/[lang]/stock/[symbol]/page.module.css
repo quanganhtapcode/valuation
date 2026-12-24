@@ -2,10 +2,16 @@
     /* Keep the stock workspace aligned with the market Overview canvas. */
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 16px var(--space-24) 40px;
+    padding: var(--space-24);
     width: 100%;
     overflow-x: hidden;
     box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding: var(--space-16);
+    }
 }
 
 .tabContainer {
@@ -748,10 +754,6 @@
 }
 
 @media (max-width: 768px) {
-    .container {
-        padding: var(--space-16);
-    }
-
     .header {
         flex-direction: column;
         gap: var(--space-16);
@@ -788,10 +790,6 @@
 }
 
 @media (max-width: 480px) {
-    .container {
-        padding: var(--space-12);
-    }
-
     .header {
         padding: var(--space-12);
     }

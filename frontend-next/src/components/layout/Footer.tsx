@@ -33,7 +33,7 @@ export default function Footer() {
 
     return (
         <footer id="footer">
-            <div className="mx-auto max-w-6xl px-3 pb-8 pt-12 sm:pt-16">
+            <div className="mx-auto max-w-[1600px] px-4 md:px-6 pb-8 pt-12 sm:pt-16">
                 <div className="grid grid-cols-2 gap-10 sm:grid-cols-4 sm:gap-8">
                             <div>
                                 <h3 className="text-sm font-semibold leading-6 text-gray-900 dark:text-gray-50">

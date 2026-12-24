@@ -12,7 +12,8 @@ export default function MainWrapper({ children }: { children: React.ReactNode })
   const pending = useSyncExternalStore(subscribeStockNavigation, getStockNavigation, getServerStockNavigation);
   const opening = pending !== null;
   const isStockPage = isStockDetailPath(pathname);
-  const paddingClass = isStockPage ? 'pt-[84px]' : 'pt-[116px]';
+  // Navbar height, plus the 28px ticker strip that stock pages do not show.
+  const paddingClass = isStockPage ? 'pt-[60px] md:pt-[68px]' : 'pt-[88px] md:pt-[96px]';
 
   useEffect(() => {
     if (!isStockPage) completeStockNavigation(pathname);

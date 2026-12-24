@@ -1,3 +1,4 @@
+import PageHeader from '@/components/layout/PageHeader';
 import Link from 'next/link';
 import { RiArrowDownSLine } from '@remixicon/react';
 import StockSearch from '@/components/StockSearch';
@@ -24,17 +25,10 @@ export default async function StocksPage({ params }: LocalizedPageProps) {
     const groups = groupBySector(tickers, lang, copy.other);
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-            <div className="mx-auto max-w-[1600px] p-4 md:p-6">
-                <header className="mb-3 sm:mb-5">
-                    <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-4xl">
-                        {copy.title} <span className="text-amber-700 dark:text-amber-400">{copy.accent}</span>
-                    </h1>
-                    <div className="mt-2 hidden h-1 w-32 rounded bg-amber-500 sm:block" />
-                    <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 sm:block md:text-base dark:text-slate-300">
-                        {copy.intro.replace('{count}', tickers.length.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')).replace('{sectors}', String(groups.length))}
-                    </p>
-                </header>
+        <div className="min-h-screen text-slate-900 dark:text-slate-100">
+            <div className="page-shell">
+                <PageHeader title={copy.title} accent={copy.accent} color="amber"
+                    subtitle={copy.intro.replace('{count}', tickers.length.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')).replace('{sectors}', String(groups.length))} />
                 <StockSearch lang={lang}>
                     {/* Closed sectors stay in the HTML, so every stock page is still linked. */}
                     <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">

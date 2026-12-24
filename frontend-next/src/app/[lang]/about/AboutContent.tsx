@@ -1,6 +1,7 @@
 'use client';
 
 
+import PageHeader from '@/components/layout/PageHeader';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
@@ -11,12 +12,8 @@ export default function AboutContent() {
     const copy = translations[lang].staticPages.about;
 
     return (
-        <main className={styles.container}>
-            <header className={styles.hero}>
-                <span className={styles.badge}>{copy.badge}</span>
-                <h1 className={styles.title}>{copy.title} <span className={styles.gradient}>{copy.titleAccent}</span></h1>
-                <p className={styles.lead}>{copy.lead}</p>
-            </header>
+        <div className="page-shell">
+            <PageHeader title={copy.title} accent={copy.titleAccent} color="blue" subtitle={copy.lead} showSubtitle />
             <section className={styles.section}>
                 <div className={styles.grid}>
                     <div className={styles.card}><h3>{copy.precisionTitle}</h3><p>{copy.precisionText}</p></div>
@@ -49,6 +46,6 @@ export default function AboutContent() {
                 <h2>{copy.cta}</h2><p>{copy.ctaText}</p>
                 <a href="https://stock.quanganh.org" className={styles.ctaButton}>{copy.explore}</a>
             </section>
-        </main>
+        </div>
     );
 }

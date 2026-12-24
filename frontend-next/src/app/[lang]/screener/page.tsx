@@ -1,6 +1,7 @@
 'use client';
 
 
+import PageHeader from '@/components/layout/PageHeader';
 import { DataTable } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { useEffect, useMemo, useState } from 'react';
@@ -304,19 +305,11 @@ export default function ScreenerPage() {
 
   return (
     <div className="min-h-screen text-slate-900 dark:text-slate-100">
-      <div className="mx-auto max-w-[1600px] p-4 md:p-6 space-y-4">
+      <div className="page-shell space-y-4">
 
         {/* Header */}
-        <div className="flex flex-col items-start justify-between gap-3 sm:mb-5 sm:flex-row">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight md:text-4xl">{t.title} <span className="text-indigo-600 dark:text-indigo-400">{t.titleAccent}</span></h1>
-            <div className="mt-2 hidden h-1 w-32 rounded bg-indigo-500 sm:block" />
-            <p className="mt-3 hidden text-sm text-slate-600 dark:text-slate-300 md:block">
-              {t.subtitle}
-            </p>
-          </div>
-
-          <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-end">
+        <PageHeader title={t.title} accent={t.titleAccent} color="indigo" subtitle={t.subtitle} actions={(
+          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:shrink-0 sm:justify-end">
             {/* Exchange pills — always visible */}
             <div className="flex gap-1">
               {exchangeOptions.map(([value, label]) => {
@@ -326,7 +319,7 @@ export default function ScreenerPage() {
                     key={value}
                     onClick={() => toggleExchange(value)}
                     aria-pressed={on}
-                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`h-10 rounded-lg border px-3 text-sm font-semibold transition-colors ${
                       on
                         ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300'
                         : 'border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900'
@@ -341,7 +334,7 @@ export default function ScreenerPage() {
             {/* Mobile filter toggle */}
             <button
               onClick={() => setFiltersOpen((o) => !o)}
-              className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium md:hidden dark:border-slate-700 dark:bg-slate-900"
+              className="flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium md:hidden dark:border-slate-700 dark:bg-slate-900"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 4h18M7 12h10M11 20h2" />
@@ -352,7 +345,7 @@ export default function ScreenerPage() {
               )}
             </button>
           </div>
-        </div>
+        )} />
 
         <StockComparison symbols={selectedSymbols} lang={lang} onRemove={toggleComparison} />
         {/* Filter panel */}
@@ -599,7 +592,7 @@ export default function ScreenerPage() {
           color: rgb(15 23 42);
           border-radius: 0.5rem;
           padding: 0.5rem;
-          min-height: 44px;
+          min-height: 40px;
           font-size: 0.8rem;
           min-width: 0;
         }

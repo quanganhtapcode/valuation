@@ -71,10 +71,11 @@ interface StockTabIconButtonProps {
     onClick: () => void;
     title: string;
     disabled?: boolean;
+    className?: string;
     children: ReactNode;
 }
 
-export function StockTabIconButton({ onClick, title, disabled = false, children }: StockTabIconButtonProps) {
+export function StockTabIconButton({ onClick, title, disabled = false, className = 'size-8', children }: StockTabIconButtonProps) {
     return (
         <button
             type="button"
@@ -82,7 +83,7 @@ export function StockTabIconButton({ onClick, title, disabled = false, children 
             title={title}
             aria-label={title}
             disabled={disabled}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700"
+            className={`flex items-center justify-center rounded-lg border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 ${className}`}
         >
             {children}
         </button>

@@ -1,10 +1,16 @@
 .container {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 16px var(--space-24) 40px;
+    padding: var(--space-24);
     width: 100%;
     overflow-x: hidden;
     box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding: var(--space-16);
+    }
 }
 
 .dashboardHeader {
@@ -123,10 +129,6 @@
 }
 
 @media (max-width: 768px) {
-    .container {
-        padding: var(--space-12);
-    }
-
     .dashboardHeader {
         align-items: flex-start;
         flex-direction: column;
@@ -150,10 +152,6 @@
 }
 
 @media (max-width: 480px) {
-    .container {
-        padding: var(--space-8);
-    }
-
     .indicesGrid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);

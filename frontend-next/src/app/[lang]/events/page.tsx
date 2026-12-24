@@ -1,5 +1,7 @@
 'use client';
 
+import PageHeader from '@/components/layout/PageHeader';
+import PageTabs from '@/components/ui/PageTabs';
 import { DataTable } from '@/components/ui/DataTable';
 import { apiFetch } from '@/lib/api/fetch';
 
@@ -168,23 +170,15 @@ export default function EventsPage() {
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-            <div className="max-w-[1600px] mx-auto p-4 md:p-6">
+        <div className="min-h-screen text-slate-900 dark:text-slate-100">
+            <div className="page-shell">
 
-                {/* Header */}
-                <div className="mb-3 sm:mb-6">
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight">
-                        {copy.title} <span className="text-violet-600 dark:text-violet-400">{copy.accent}</span>
-                    </h1>
-                    <div className="hidden w-24 h-1 bg-violet-500 rounded mt-2 sm:block" />
-                    <p className="hidden text-slate-600 dark:text-slate-300 mt-3 text-sm max-w-2xl sm:block">
-                        {copy.subtitle}
-                    </p>
-                </div>
+                <PageHeader title={copy.title} accent={copy.accent} color="violet" subtitle={copy.subtitle}>
+                    <PageTabs name="events" color="violet" ariaLabel={viewCopy.viewLabel} value={view} onChange={setView}
+                        tabs={[{ id: 'company', label: viewCopy.views.company }, { id: 'economic', label: viewCopy.views.economic }]} />
+                </PageHeader>
 
-                <SegmentedControl className="mb-4" ariaLabel={viewCopy.viewLabel} value={view} onChange={setView}
-                    options={[{ id: 'company', label: viewCopy.views.company }, { id: 'economic', label: viewCopy.views.economic }]} />
-
+                <div role="tabpanel" id={`events-panel-${view}`} aria-labelledby={`events-tab-${view}`}>
                 {view === 'economic' ? <EconomicCalendar /> : <>
                 {/* Controls */}
                 <div className="mb-4 flex items-center gap-2">
@@ -199,7 +193,7 @@ export default function EventsPage() {
                         onChange={e => { if (e.target.value) setDateInput(e.target.value); }}
                         className="h-10 w-[7.5rem] min-w-0 rounded-lg border border-slate-200 bg-white px-1 text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:w-auto sm:px-3 sm:text-sm" />
                     <div className="shrink-0">
-                        <StockTabIconButton onClick={handleExport} title={copy.download}><DownloadIcon /></StockTabIconButton>
+                        <StockTabIconButton onClick={handleExport} title={copy.download} className="size-10"><DownloadIcon /></StockTabIconButton>
                     </div>
                 </div>
 
@@ -229,30 +223,11 @@ export default function EventsPage() {
                 </div>
 
                 {/* Category tabs */}
-                <div className="mb-4 flex overflow-x-auto border-b border-slate-200 dark:border-slate-800">
-                    {CATEGORIES.map(cat => (
-                        <button
-                            key={cat.id}
-                            type="button"
-                            aria-pressed={category === cat.id}
-                            onClick={() => setCategory(cat.id)}
-                            className={`flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-3 text-sm font-semibold sm:px-5 sm:text-base transition-colors ${
-                                category === cat.id
-                                    ? 'border-violet-600 text-violet-700 dark:text-violet-400'
-                                    : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
-                            }`}
-                        >
-                            {copy.categories[cat.label]}
-                            {counts[cat.id] !== undefined && (
-                                <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                                    category === cat.id ? 'bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
-                                }`}>
-                                    {counts[cat.id]}
-                                </span>
-                            )}
-                        </button>
-                    ))}
-                </div>
+                <SegmentedControl className="mb-4" ariaLabel={copy.event} value={category} onChange={setCategory}
+                    options={CATEGORIES.map(cat => ({
+                        id: cat.id,
+                        label: <>{copy.categories[cat.label]}{counts[cat.id] !== undefined && <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">{counts[cat.id]}</span>}</>,
+                    }))} />
 
                 {/* Mobile event cards */}
                 <div className="space-y-3 sm:hidden">
@@ -372,6 +347,7 @@ export default function EventsPage() {
                     </p>
                 )}
                 </>}
+                </div>
             </div>
         </div>
     );

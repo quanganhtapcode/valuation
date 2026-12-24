@@ -1,6 +1,8 @@
 'use client';
 
 
+import PageHeader from '@/components/layout/PageHeader';
+import PageTabs from '@/components/ui/PageTabs';
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { apiFetch } from '@/lib/api/fetch';
@@ -486,32 +488,17 @@ export default function MacroPage() {
     const tabs: Array<{ id: TabId; label: string }> = [{ id: 'vietnam', label: copy.vietnam }, { id: 'world', label: copy.world }];
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-            <div className="mx-auto max-w-[1600px] space-y-4 p-4 md:p-6">
-                <header className="mb-3 sm:mb-5">
-                    <h1 className="text-2xl font-bold leading-tight tracking-tight text-slate-900 sm:text-3xl md:text-4xl dark:text-slate-100">
-                        {copy.pageTitle} <span className="text-cyan-700 dark:text-cyan-400">{copy.pageAccent}</span>
-                    </h1>
-                    <div className="mt-2 hidden h-1 w-32 rounded bg-cyan-500 sm:block" />
-                    <p className="mt-3 hidden max-w-4xl text-sm text-slate-600 sm:block md:text-base dark:text-slate-300">{copy.pageSubtitle}</p>
-                    <div className="mt-2 flex overflow-x-auto border-b border-slate-200 sm:mt-5 dark:border-slate-800">
-                        {tabs.map(tab => (
-                            <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-                                className={`shrink-0 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors sm:px-5 sm:py-3 sm:text-base outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-500
-                                    ${activeTab === tab.id
-                                        ? 'border-cyan-600 text-cyan-700 dark:text-cyan-400'
-                                        : 'border-transparent text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'}`}>
-                                {tab.label}
-                            </button>
-                        ))}
-                    </div>
-                </header>
+        <div className="min-h-screen text-slate-900 dark:text-slate-100">
+            <div className="page-shell space-y-4">
+                <PageHeader title={copy.pageTitle} accent={copy.pageAccent} color="cyan" subtitle={copy.pageSubtitle}>
+                    <PageTabs name="macro" color="cyan" ariaLabel={`${copy.pageTitle} ${copy.pageAccent}`} tabs={tabs} value={activeTab} onChange={setActiveTab} />
+                </PageHeader>
 
                 {/* ── Vietnam Tab ── */}
-                {activeTab === 'vietnam' && <VietnamMacroTab />}
+                {activeTab === 'vietnam' && <div role="tabpanel" id="macro-panel-vietnam" aria-labelledby="macro-tab-vietnam"><VietnamMacroTab /></div>}
 
                 {/* ── World Tab ── */}
-                {activeTab === 'world' && <WorldTab />}
+                {activeTab === 'world' && <div role="tabpanel" id="macro-panel-world" aria-labelledby="macro-tab-world"><WorldTab /></div>}
 
             </div>
         </div>

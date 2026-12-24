@@ -240,13 +240,13 @@ function NavbarContent({ pathname }: { pathname: string }) {
     return (
         <header
             className={cx(
-                "fixed inset-x-0 top-0 z-50 flex h-[60px] transform-gpu animate-slide-down-fade justify-center overflow-visible border-b border-gray-200/90 bg-white/95 px-3 py-2 backdrop-blur-xl transition-[height,box-shadow,background-color] duration-300 ease-out dark:border-gray-800 dark:bg-gray-950/95 md:h-[68px] md:px-6",
+                "fixed inset-x-0 top-0 z-50 flex h-[60px] transform-gpu animate-slide-down-fade justify-center overflow-visible border-b border-gray-200/90 bg-white/95 py-2 backdrop-blur-xl transition-[height,box-shadow,background-color] duration-300 ease-out dark:border-gray-800 dark:bg-gray-950/95 md:h-[68px]",
                 open && "h-auto min-h-[60px] bg-white dark:bg-gray-950",
                 scrolled && "shadow-sm",
             )}
             style={open ? { height: `${mobileOpenHeight}px` } : undefined}
         >
-            <div className={cx("w-full max-w-[1600px]", !open && "my-auto")}>
+            <div className={cx("w-full max-w-[1600px] px-4 md:px-6", !open && "my-auto")}>
                 <div className="flex items-center justify-between gap-4">
                     {/* Logo */}
                     <div className="flex-shrink-0">
@@ -450,11 +450,11 @@ function NavbarContent({ pathname }: { pathname: string }) {
                                 <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-gray-200 bg-white p-3 shadow-xl shadow-black/10 dark:border-gray-800 dark:bg-gray-950">
                                     <div className="space-y-3">
                                         <div>
-                                            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Language</p>
+                                            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">{localizedCopy[lang].components_Navbar.language}</p>
                                             <LanguageSwitch />
                                         </div>
                                         <div className="border-t border-gray-100 pt-3 dark:border-gray-800">
-                                            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Appearance</p>
+                                            <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-gray-400">{localizedCopy[lang].components_Navbar.appearance}</p>
                                             <ThemeSwitch />
                                         </div>
                                     </div>
@@ -468,7 +468,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                         <Button
                             onClick={toggleSearch}
                             variant="ghost"
-                            className="aspect-square p-1.5 text-gray-700 dark:text-gray-200"
+                            className="size-9 p-0 text-gray-700 dark:text-gray-200"
                             aria-label="Search stocks"
                         >
                             <RiSearchLine className="size-5" />
@@ -476,7 +476,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                         <Button
                             onClick={() => { setOpen(!open); if (!open) setSearchOpen(false); }}
                             variant="ghost"
-                            className="aspect-square p-1.5 text-gray-700 dark:text-gray-200"
+                            className="size-9 p-0 text-gray-700 dark:text-gray-200"
                             aria-label={open ? "Close navigation" : "Open navigation and settings"}
                         >
                             {open ? <RiCloseLine aria-hidden="true" className="size-5" /> : <ChatGPTSidebarIcon className="size-5" />}

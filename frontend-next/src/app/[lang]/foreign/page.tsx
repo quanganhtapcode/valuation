@@ -1,5 +1,6 @@
 'use client';
 
+import PageHeader from '@/components/layout/PageHeader';
 import ChartTooltip from '@/components/charts/ChartTooltip';
 import { useCallback, useMemo, useState } from 'react';
 import { useVisiblePolling } from '@/hooks/useVisiblePolling';
@@ -321,19 +322,9 @@ export default function ForeignPage() {
     const latestValue = valueData[valueData.length - 1]?.value || 0;
 
     return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-            <div className="max-w-[1600px] mx-auto p-4 md:p-6 space-y-4">
-                <div className="sm:mb-5 sm:flex sm:flex-row sm:items-start sm:justify-between sm:gap-2">
-                    <div>
-                        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100">
-                            {copy.title} <span className="text-pink-600 dark:text-pink-400">{copy.accent}</span>
-                        </h1>
-                        <div className="hidden w-32 h-1 bg-pink-500 rounded mt-2 sm:block" />
-                        <p className="hidden text-slate-600 dark:text-slate-300 mt-3 text-sm md:text-base max-w-4xl sm:block">
-                            {copy.subtitle}
-                        </p>
-                    </div>
-                </div>
+        <div className="min-h-screen text-slate-900 dark:text-slate-100">
+            <div className="page-shell space-y-4">
+                <PageHeader title={copy.title} accent={copy.accent} color="pink" subtitle={copy.subtitle} />
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <CumulativeNetChart

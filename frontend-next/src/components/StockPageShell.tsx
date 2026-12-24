@@ -4,7 +4,7 @@ export default function StockPageShell({ symbol, lang }: { symbol: string; lang:
     return (
         <div data-stock-loading={symbol} role="status" aria-live="polite"
             aria-label={localizedCopy[lang].components_StockPageShell.opening.replace('{symbol}', symbol)}
-            className="mx-auto max-w-[1600px] space-y-4 px-4 py-4 sm:px-6">
+            className="page-shell space-y-4">
             <section className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <h1 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">{symbol}</h1>
                 <div aria-hidden="true" className="mt-4 h-12 w-40 animate-pulse rounded bg-slate-100 motion-reduce:animate-none dark:bg-slate-800" />

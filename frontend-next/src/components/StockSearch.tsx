@@ -49,7 +49,7 @@ export default function StockSearch({ lang, children }: { lang: Lang; children: 
                 <RiSearchLine aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-slate-400" />
                 <input type="search" aria-label={copy.search} placeholder={copy.search} value={query} autoComplete="off"
                     onFocus={load} onChange={event => { setQuery(event.target.value); void load(); }}
-                    className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-500 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100" />
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-3 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-500 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100" />
             </div>
             <p role="status" className={searching ? 'mt-3 text-xs text-slate-500 dark:text-slate-400' : 'sr-only'}>{searching ? status : ''}</p>
             {found.length > 0 && (
