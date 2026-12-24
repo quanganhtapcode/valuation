@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useSyncExternalStore } from 'react';
-import { isStockDetailPath } from '@/lib/i18n/localePath';
+import { isHomePath, isStockDetailPath } from '@/lib/i18n/localePath';
 import { cancelStockNavigation, completeStockNavigation, getServerStockNavigation,
   getStockNavigation, subscribeStockNavigation } from '@/lib/stock/navigation';
 import StockPageShell from '@/components/StockPageShell';
@@ -12,8 +12,9 @@ export default function MainWrapper({ children }: { children: React.ReactNode })
   const pending = useSyncExternalStore(subscribeStockNavigation, getStockNavigation, getServerStockNavigation);
   const opening = pending !== null;
   const isStockPage = isStockDetailPath(pathname);
-  // Navbar height, plus the 28px ticker strip that stock pages do not show.
-  const paddingClass = isStockPage ? 'pt-[60px] md:pt-[68px]' : 'pt-[88px] md:pt-[96px]';
+  // Navbar height, plus the 28px ticker strip: never on stock pages, home page only on phones.
+  const paddingClass = isStockPage ? 'pt-[60px] md:pt-[68px]'
+    : isHomePath(pathname) ? 'pt-[88px] md:pt-[96px]' : 'pt-[60px] md:pt-[96px]';
 
   useEffect(() => {
     if (!isStockPage) completeStockNavigation(pathname);

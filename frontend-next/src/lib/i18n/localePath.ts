@@ -14,3 +14,8 @@ export function localizedPath(pathname: string, lang: Lang): string {
 export function isStockDetailPath(pathname: string | null | undefined): boolean {
     return /^\/(?:vi\/|en\/)?stock\//.test(pathname || '');
 }
+
+/** Match the home page with or without the locale prefix. */
+export function isHomePath(pathname: string | null | undefined): boolean {
+    return /^\/(?:vi|en)?\/?$/.test(pathname || '');
+}
