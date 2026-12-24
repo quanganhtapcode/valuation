@@ -124,11 +124,17 @@ const vi = {
         "noMatchingFunds": "Không có quỹ phù hợp."
     },
     "components_StockList": {
-        "title": "Danh sách cổ phiếu Việt Nam theo ngành",
+        "title": "Cổ phiếu Việt Nam",
+        "accent": "theo ngành",
         "seoTitle": "Danh Sách Mã Cổ Phiếu Việt Nam Theo Ngành | HOSE, UPCOM",
         "seoDescription": "Danh sách mã cổ phiếu trên thị trường chứng khoán Việt Nam theo ngành, kèm tên công ty, sàn giao dịch và trang phân tích từng mã.",
-        "intro": "{count} mã cổ phiếu, xếp theo ngành. Chọn một mã để xem giá, báo cáo tài chính và định giá.",
-        "sectors": "Ngành",
+        "intro": "{count} mã trong {sectors} ngành. Tìm nhanh hoặc bấm vào ngành để xem.",
+        "search": "Tìm theo mã hoặc tên công ty",
+        "loading": "Đang tải danh sách…",
+        "failed": "Chưa tải được danh sách. Bạn thử gõ lại nhé.",
+        "empty": "Không tìm thấy mã nào",
+        "found": "{count} kết quả",
+        "tooMany": "{count} kết quả, hiển thị {limit} mã đầu tiên",
         "other": "Khác",
     },
     "components_StockSummary": {
@@ -387,11 +393,17 @@ const en = {
         "noMatchingFunds": "No matching funds."
     },
     "components_StockList": {
-        "title": "Vietnam stocks by sector",
+        "title": "Vietnam stocks",
+        "accent": "by sector",
         "seoTitle": "Vietnam Stock List by Sector | HOSE, UPCOM Tickers",
         "seoDescription": "Vietnamese stock tickers grouped by sector, with company names, exchanges, and an analysis page for each stock.",
-        "intro": "{count} tickers grouped by sector. Choose one for its price, financial statements, and valuation.",
-        "sectors": "Sectors",
+        "intro": "{count} tickers in {sectors} sectors. Search, or open a sector to browse.",
+        "search": "Search by ticker or company name",
+        "loading": "Loading the list…",
+        "failed": "The list could not be loaded. Try typing again.",
+        "empty": "No matching tickers",
+        "found": "Results: {count}",
+        "tooMany": "{count} results, showing the first {limit}",
         "other": "Other",
     },
     "components_StockSummary": {

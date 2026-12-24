@@ -19,6 +19,7 @@ export function shortName(ticker: ListedTicker, lang: Lang): string {
     const name = tickerName(ticker, lang).trim();
     const short = name
         .replace(/^(?:Ngân hàng (?:Thương mại Cổ phần|TMCP)|(?:Tổng )?Công ty (?:Cổ phần|TNHH)(?: Tập đoàn)?)\s+/i, '')
+        .replace(/\s+[-–]\s+(?:CTCP|Công ty Cổ phần)$/i, '')
         .replace(/^Joint Stock Commercial Bank (?:for|of)\s+/i, '')
         .replace(/[\s,-]+(?:Commercial )?Joint Stock (?:Commercial )?(?:Company|Corporation|Bank)$/i, '')
         .trim();
@@ -45,4 +46,24 @@ export function groupBySector<T extends ListedTicker>(tickers: readonly T[], lan
     return [...groups].map(([sector, items]) => ({
         sector, items: items.sort((a, b) => a.symbol.localeCompare(b.symbol)),
     })).sort((a, b) => b.items.length - a.items.length || a.sector.localeCompare(b.sector));
+}
+
+const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
+/** Tickers matching a symbol or company name, ignoring accents; symbol matches come first. */
+export function searchTickers<T extends ListedTicker>(tickers: readonly T[], query: string, lang: Lang): T[] {
+    const words = plain(query).split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const text = words.join(' ');
+    const rank = (ticker: T) => {
+        const symbol = ticker.symbol.toLowerCase();
+        if (symbol === text) return 0;
+        if (symbol.startsWith(text)) return 1;
+        const name = ` ${plain(`${ticker.name} ${ticker.en_name || ''}`)}`;
+        if (!words.every(word => name.includes(` ${word}`))) return -1;
+        return plain(shortName(ticker, lang)).startsWith(text) ? 2 : 3;
+    };
+    return tickers.map(ticker => ({ ticker, rank: rank(ticker) })).filter(match => match.rank >= 0)
+        .sort((a, b) => a.rank - b.rank || a.ticker.symbol.localeCompare(b.ticker.symbol))
+        .map(match => match.ticker);
 }
