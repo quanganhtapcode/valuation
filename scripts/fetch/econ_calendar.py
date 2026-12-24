@@ -2,8 +2,8 @@
 """Store official economic release dates (Vietnam and US) in econ_calendar.sqlite.
 
 Sources are the publishers' own calendars: NSO Vietnam, BEA, BLS and the Federal
-Reserve. Dates only; there are no forecasts or results. A failing source keeps
-the rows from its last successful run.
+Reserve. Dates only; econ_figures.py adds forecasts and results. A failing source
+keeps the rows from its last successful run.
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from backend.db import db_file
 
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 US_TZ = ZoneInfo("America/New_York")
-HISTORY_DAYS = 31
+HISTORY_DAYS = 366
 
 NSO_URL = "https://www.nso.gov.vn/lich-pho-bien-thong-tin/"
 BEA_URL = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"
@@ -178,6 +178,9 @@ def ensure_schema(conn: sqlite3.Connection) -> None:
             kind TEXT NOT NULL, date TEXT NOT NULL, starts_at TEXT, period TEXT,
             importance TEXT NOT NULL, source TEXT NOT NULL, PRIMARY KEY (kind, date));
         CREATE INDEX IF NOT EXISTS idx_releases_date ON releases(date);
+        CREATE TABLE IF NOT EXISTS figures (
+            kind TEXT NOT NULL, date TEXT NOT NULL, position INTEGER NOT NULL, name TEXT NOT NULL,
+            actual REAL, forecast REAL, previous REAL, unit TEXT NOT NULL, PRIMARY KEY (kind, date, name));
         CREATE TABLE IF NOT EXISTS source_status (source TEXT PRIMARY KEY, updated_at TEXT NOT NULL);
     """)
 

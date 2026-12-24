@@ -61,6 +61,10 @@ CRON_VIETNAM_MACRO="0 8 * * * cd /var/www/valuation && bash automation/safe_run.
 
 # Official Vietnam and US economic release dates.
 CRON_ECON_CALENDAR="30 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_calendar --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_calendar.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_calendar.log 2>&1"
+# Forecasts and results: once a day, then every 10 minutes around release times
+# (NSO 9:00, US 19:30-22:00, Fed 1:00-2:00) while a published release has no result.
+CRON_ECON_FIGURES="45 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
+CRON_ECON_RESULTS="*/10 1-2,9-10,19-22 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --check-pending --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
 
 # ── Weekly jobs ───────────────────────────────────────────────────────────────
 
@@ -87,7 +91,7 @@ render_crontab() {
     "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_NEWS_INTRADAY" "$CRON_STANDARD" "$CRON_STATS_FINANCIAL" \
     "$CRON_PRICE_HISTORY" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
-    "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_ECON_CALENDAR" \
+    "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_ECON_CALENDAR" "$CRON_ECON_FIGURES" "$CRON_ECON_RESULTS" \
     "$CRON_COMPANY" "$CRON_FIREANT_BETA"; do
     read -r minute hour day month weekday command <<< "$line"
     printf '%s %s %s %s %s systemd-run --scope --quiet --collect --slice=valuation.slice /bin/bash -lc %q\n' \

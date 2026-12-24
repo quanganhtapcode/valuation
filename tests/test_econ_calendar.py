@@ -10,6 +10,7 @@ from flask import Blueprint, Flask
 
 from backend.routes.market.events import register
 from scripts.fetch import econ_calendar as cal
+from scripts.fetch import econ_figures as fig
 
 
 def ics(*events):
@@ -55,6 +56,44 @@ class EconCalendarTest(unittest.TestCase):
             cal.store(conn, "bls", [], today)
         self.assertEqual([r[0] for r in conn.execute("SELECT date FROM releases ORDER BY date")], ["2027-01-05", "2027-01-20"])
 
+    def test_us_figures_match_the_release_by_vietnam_date(self):
+        def event(title, actual, reference="2026-11-30"):
+            return {"country": "US", "title": title, "date": "2026-12-09T19:00:00.000Z", "referenceDate": reference,
+                    "actual": actual, "forecast": None, "previous": 4}
+        figures = fig.parse_us([event("Interest Rate", 4.25), event("Interest Rate", 3.0, "2026-10-31"), event("Other", 1)])
+        self.assertEqual(figures, {("us_fomc", "2026-12-10"): [("rate", 4.25, None, 4, "%")]})
+
+    def test_nso_monthly_report(self):
+        report = """<p>Chỉ số sản xuất công nghiệp (IIP) tháng Mười ước tăng 2,3% so với tháng trước và tăng 15,0% so với cùng kỳ năm trước.
+            Tính chung mười tháng năm 2026, IIP tăng 12,4% so với cùng kỳ năm trước.</p>
+            <p>Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng theo giá hiện hành tháng Mười ước đạt 695,5 nghìn tỷ đồng, tăng 14,7% so với cùng kỳ năm trước.</p>
+            <p>cán cân thương mại hàng hóa tháng Mười nhập siêu 1.007,31 tỷ USD. Chỉ số giá tiêu dùng (CPI) tháng Mười giảm 0,20% so với tháng trước;
+            tăng 3,1% so với tháng 12/2025 và tăng 5,09% so với cùng kỳ năm 2025.</p>"""
+        self.assertEqual(fig.parse_nso(report, 10), {"vn_cpi": {"mom": -0.2, "yoy": 5.09}, "vn_iip": {"yoy": 15.0},
+                                                     "vn_retail": {"yoy": 14.7}, "vn_trade": {"balance": -1007.31}})
+        # October must not be read from a November ("Mười Một") report.
+        self.assertEqual(fig.parse_nso("(CPI) tháng Mười Một giảm 1,41% so với tháng trước", 10), {})
+
+    def test_nso_quarterly_report(self):
+        report = """Tổng sản phẩm trong nước (GDP) quý II/202 6 đạt mức khá, với tốc độ tăng ước đạt 8,39% so với cùng kỳ năm trước [1] . Trong đó,
+            Chỉ số sản xuất công nghiệp (IIP) quý II/2026 ước tăng 11,2% so với cùng kỳ năm trước. (CPI) tháng 6/2026 tăng nhẹ 0,05% so với tháng trước"""
+        self.assertEqual(fig.parse_nso(report, 6), {"vn_gdp": {"yoy": 8.39}, "vn_iip": {"quarter_yoy": 11.2}, "vn_cpi": {"mom": 0.05}})
+
+    def test_results_are_pending_until_stored_and_never_erased(self):
+        conn = sqlite3.connect(":memory:")
+        cal.ensure_schema(conn)
+        cal.store(conn, "bls", [cal.Release("us_cpi", "2027-01-13", "2027-01-13T13:30:00Z", None)], dt.date(2027, 1, 10))
+        before, after = (dt.datetime(2027, 1, 13, hour, tzinfo=dt.timezone.utc) for hour in (13, 14))
+        self.assertFalse(fig.is_pending(conn, before))
+        fig.store(conn, "us_cpi", "2027-01-13", [fig.Figure("yoy", None, 3.6, 3.7, "%")])
+        self.assertTrue(fig.is_pending(conn, after))
+        fig.store(conn, "us_cpi", "2027-01-13", [fig.Figure("yoy", 3.5, 3.6, 3.7, "%")])
+        fig.store(conn, "us_cpi", "2027-01-13", [fig.Figure("yoy", None, None, 3.7, "%"), fig.Figure("mom", None, 0.2, 0.1, "%")])
+        self.assertTrue(fig.is_pending(conn, after), "one of two results is still missing")
+        fig.store(conn, "us_cpi", "2027-01-13", [fig.Figure("yoy", None, None, 3.7, "%"), fig.Figure("mom", 0.3, 0.2, 0.1, "%")])
+        self.assertFalse(fig.is_pending(conn, after))
+        self.assertEqual(conn.execute("SELECT actual, forecast FROM figures").fetchall(), [(3.5, 3.6), (0.3, 0.2)])
+
     def test_api(self):
         app, bp = Flask(__name__), Blueprint("market", __name__)
         register(bp)
@@ -65,10 +104,12 @@ class EconCalendarTest(unittest.TestCase):
             conn = sqlite3.connect(path)
             cal.ensure_schema(conn)
             cal.store(conn, "fed", [cal.Release("us_fomc", "2027-01-28", "2027-01-27T19:00:00Z", None)], dt.date(2027, 1, 1))
+            fig.store(conn, "us_fomc", "2027-01-28", [fig.Figure("rate", 4.0, 4.25, 4.25, "%")])
             conn.close()
             with patch.dict(os.environ, {"ECON_CALENDAR_DB_PATH": path}):
                 rows = client.get("/events/economic?fromDate=20270101&toDate=20270131").json
                 self.assertEqual([(r["kind"], r["importance"]) for r in rows], [("us_fomc", "high")])
+                self.assertEqual(rows[0]["figures"], [{"name": "rate", "actual": 4.0, "forecast": 4.25, "previous": 4.25, "unit": "%"}])
                 self.assertEqual(client.get("/events/economic?fromDate=20270201&toDate=20270101").status_code, 400)
             with patch.dict(os.environ, {"ECON_CALENDAR_DB_PATH": os.path.join(folder, "missing.sqlite")}):
                 self.assertEqual(client.get("/events/economic").status_code, 503)

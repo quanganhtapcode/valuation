@@ -87,7 +87,7 @@ def register(market_bp: Blueprint) -> None:
 
     @market_bp.route('/events/economic', methods=['GET'])
     def api_economic_events():
-        """Official economic release dates (Vietnam, US) from the local calendar."""
+        """Economic releases (Vietnam, US) with forecast, result and previous value."""
         from_date = request.args.get('fromDate', _today_yyyymmdd())
         to_date = request.args.get('toDate', from_date)
         if not _valid_date(from_date) or not _valid_date(to_date):
@@ -100,7 +100,13 @@ def register(market_bp: Blueprint) -> None:
                     'SELECT kind, date, starts_at, period, importance, source FROM releases '
                     'WHERE date BETWEEN ? AND ? ORDER BY date, starts_at IS NULL DESC, starts_at, importance, kind',
                     (_iso(from_date), _iso(to_date))).fetchall()
-            return jsonify([dict(row) for row in rows])
+                figures: dict[tuple[str, str], list[dict]] = {}
+                for row in conn.execute(
+                        'SELECT kind, date, name, actual, forecast, previous, unit FROM figures '
+                        'WHERE date BETWEEN ? AND ? ORDER BY position', (_iso(from_date), _iso(to_date))):
+                    figure = dict(row)
+                    figures.setdefault((figure.pop('kind'), figure.pop('date')), []).append(figure)
+            return jsonify([{**dict(row), 'figures': figures.get((row['kind'], row['date']), [])} for row in rows])
         except sqlite3.Error as exc:
             logger.error('economic calendar error: %s', exc)
             return jsonify({'error': 'Economic calendar is temporarily unavailable'}), 503
