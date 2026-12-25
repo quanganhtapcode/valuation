@@ -11,6 +11,7 @@ import { getFieldCodes } from '@/lib/stock/fieldCodes';
 import { DownloadIcon, StockTabDropdown, StockTabIconButton } from './StockTabControls';
 import { KeyStatsTable, buildKeyStatsData } from './financials/KeyStatsTable';
 import { SectionedTable } from './financials/SectionedTable';
+import { specialNotes } from './financials/notes';
 import { SettingsPopover } from './financials/SettingsPopover';
 import { isBankStock, periodSortKey } from './financials/format';
 import { BALANCE_SECTIONS, BANK_BALANCE_SECTIONS, BANK_CASHFLOW_SECTIONS, BANK_INCOME_SECTIONS, BANK_KEY_METRICS, BANK_NOTES_SECTIONS, CASHFLOW_SECTIONS, INCOME_SECTIONS, NORMAL_KEY_METRICS, NORMAL_NOTES_SECTIONS, NOTE_LABELS_EN, RATIOS_SECTIONS } from './financials/sections';
@@ -55,8 +56,8 @@ export default function FinancialsTab({
     ]
 
     const DISPLAY_UNITS: { id: DisplayUnit; label: string; divisor: number }[] = [
-        { id: 'billions',  label: tFin.units.billions,  divisor: 1_000_000 },
-        { id: 'trillions', label: tFin.units.trillions, divisor: 1_000_000_000 },
+        { id: 'billions',  label: tFin.units.billions,  divisor: 1_000_000_000 },
+        { id: 'trillions', label: tFin.units.trillions, divisor: 1_000_000_000_000 },
     ]
 
     const [fieldMap, setFieldMap] = useState<Record<string, { vi: string; en: string }>>({})
@@ -223,15 +224,18 @@ export default function FinancialsTab({
 
     const isBank = isBankStock(symbol, overviewData);
     const activeTabLabel = TABS.find(t => t.id === activeTab)?.label ?? 'Key Stats';
+    const unitCopy = localizedCopy[lang].components_StockDetail_FinancialsTab;
+    const unitLabel = displayUnit === 'billions' ? unitCopy.unitVNDBn : unitCopy.unitVNDTn;
+    const notes = specialNotes(reportData.notes, lang);
     const periodLabel = displayMode === 'annual' ? tFin.year : tFin.quarter;
 
     return (
         <div className="space-y-3">
             <div className="flex w-full items-center justify-between gap-2">
-                <TableTitle className="min-w-0">{tFin.title}</TableTitle>
-                <div className="flex min-w-0 shrink-0 items-center gap-1 sm:gap-2 [&>div:first-child]:max-w-[96px] [&>div:nth-child(2)]:max-w-[66px] sm:[&>div:first-child]:max-w-none sm:[&>div:nth-child(2)]:max-w-none">
+                <TableTitle className="shrink-0">{tFin.title}</TableTitle>
+                <div className="flex min-w-0 items-center gap-1 sm:gap-2 [&>*]:shrink-0 [&>div:first-child]:min-w-0 [&>div:first-child]:shrink">
                     <StockTabDropdown label={<><span className="sm:hidden">{activeTab === 'income' ? 'I.S' : activeTabLabel}</span><span className="hidden sm:inline">{activeTabLabel}</span></>} value={activeTab} onChange={(tab) => setActiveTab(tab as ReportType)} options={TABS} ariaLabel={activeTabLabel} />
-                    <StockTabDropdown label={periodLabel} value={displayMode} onChange={(mode) => setDisplayMode(mode as DisplayMode)} options={[{ id: 'annual', label: tFin.year }, { id: 'quarterly', label: tFin.quarter }]} ariaLabel={tFin.year} />
+                    <StockTabDropdown label={periodLabel} value={displayMode} onChange={(mode) => setDisplayMode(mode as DisplayMode)} options={[{ id: 'annual', label: tFin.year }, { id: 'quarterly', label: tFin.quarter }]} ariaLabel={localizedCopy[lang].components_StockDetail_KeyStatsTable.period} align="right" />
                     <SettingsPopover displayUnit={displayUnit} setDisplayUnit={setDisplayUnit} units={DISPLAY_UNITS} title={tFin.displayUnit} />
                     {onDownloadExcel && <StockTabIconButton onClick={onDownloadExcel} title={tFin.downloadExcel}><DownloadIcon /></StockTabIconButton>}
                 </div>
@@ -264,9 +268,7 @@ export default function FinancialsTab({
                                 getRowLabel={rowLabel}
                                 getSectionTitle={sectionTitle}
                                 divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
-                                unitLabel={displayUnit === 'billions'
-                                    ? (localizedCopy[lang].components_StockDetail_FinancialsTab.unitVNDBn)
-                                    : (localizedCopy[lang].components_StockDetail_FinancialsTab.unitVNDTn)}
+                                unitLabel={unitLabel}
                                 showAllRows={isBank}
                                 chronological={isBank && displayMode === 'annual'}
                                 lang={lang}
@@ -281,6 +283,7 @@ export default function FinancialsTab({
                                 getRowLabel={rowLabel}
                                 getSectionTitle={sectionTitle}
                                 divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
+                                unitLabel={unitLabel}
                                 lang={lang}
                             />
                         )}
@@ -293,6 +296,7 @@ export default function FinancialsTab({
                                 getRowLabel={rowLabel}
                                 getSectionTitle={sectionTitle}
                                 divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
+                                unitLabel={unitLabel}
                                 lang={lang}
                             />
                         )}
@@ -305,6 +309,7 @@ export default function FinancialsTab({
                                 getRowLabel={rowLabel}
                                 getSectionTitle={sectionTitle}
                                 divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
+                                unitLabel={unitLabel}
                                 lang={lang}
                             />
                         )}
@@ -312,11 +317,12 @@ export default function FinancialsTab({
                         {/* Notes (Thuyết minh) */}
                         {activeTab === 'notes' && (
                             <SectionedTable
-                                sections={isBank ? BANK_NOTES_SECTIONS : NORMAL_NOTES_SECTIONS}
+                                sections={notes ?? (isBank ? BANK_NOTES_SECTIONS : NORMAL_NOTES_SECTIONS)}
                                 rows={reportData.notes}
-                                getRowLabel={rowLabel}
-                                getSectionTitle={notesSectionTitle}
+                                getRowLabel={notes ? undefined : rowLabel}
+                                getSectionTitle={notes ? undefined : notesSectionTitle}
                                 divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
+                                unitLabel={unitLabel}
                                 lang={lang}
                             />
                         )}

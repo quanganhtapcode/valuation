@@ -42,6 +42,16 @@ export function SectionedTable({
     const latestMobileRow = [...displayRows].sort((a, b) => periodSortKey(b) - periodSortKey(a))[0];
     const mobileRow = displayRows.find(row => periodKey(row) === mobilePeriodKey) ?? latestMobileRow ?? displayRows[0];
 
+    // Companies report different items: drop rows without data, then headings left without rows.
+    const shown = sections.map(section => ({
+        ...section,
+        rows: showAllRows ? section.rows : section.rows.filter(({ key, isMultiple }) =>
+            displayRows.some(row => Math.abs(Number(row[key] ?? 0)) > (isMultiple ? 0.001 : 0.01))),
+    })).filter(section => section.rows.length > 0);
+    if (shown.length === 0) {
+        return <div className="text-center py-8 text-gray-400 text-sm">{copy.noData}</div>;
+    }
+
     const getDisplayValue = (row: any, key: string, forcePct?: boolean, forceMultiple?: boolean): string => {
         const rawValue = row[key];
         if (rawValue === null || rawValue === undefined || rawValue === '') return '-';
@@ -56,8 +66,9 @@ export function SectionedTable({
             return v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
         }
         if (Math.abs(v) < 0.01) return showAllRows ? '0' : '-';
-        const effectiveDivisor = divisor ?? 1_000_000;
-        return fmt(v / effectiveDivisor);
+        const effectiveDivisor = divisor ?? 1_000_000_000;
+        const amount = v / effectiveDivisor;
+        return fmt(amount, Math.abs(amount) >= 1000 ? 0 : Math.abs(amount) >= 10 ? 1 : 2);
     };
 
     return (
@@ -71,7 +82,7 @@ export function SectionedTable({
                     {mobileRow && (
                         <select
                             id="financial-mobile-period"
-                            value={mobilePeriodKey || periodKey(mobileRow)}
+                            value={periodKey(mobileRow)}
                             onChange={event => setMobilePeriodKey(event.target.value)}
                             className="rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-sm font-semibold text-gray-800 outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                         >
@@ -79,18 +90,13 @@ export function SectionedTable({
                         </select>
                     )}
                 </div>
-                {sections.map((section, sectionIdx) => (
+                {shown.map((section, sectionIdx) => (
                     <React.Fragment key={`mobile-${sectionIdx}`}>
                         <div className="border-y border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/40">
                             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{getSectionTitle ? getSectionTitle(section.title) : section.title}</span>
                         </div>
                         {section.rows.map((rowDef, rowIdx) => {
                             const isMultiple = rowDef.isMultiple ?? false;
-                            const hasData = displayRows.some(row => {
-                                const value = row[rowDef.key];
-                                return value !== null && value !== undefined && value !== '' && Math.abs(Number(value)) > (isMultiple ? 0.001 : 0.01);
-                            });
-                            if (!hasData && !showAllRows) return null;
                             const isTotal = rowDef.isTotal ?? false;
                             const isGrandTotal = rowDef.isGrandTotal ?? false;
                             const isIndented = rowDef.indent ?? false;
@@ -145,7 +151,7 @@ export function SectionedTable({
                     </tr>
                 </thead>
                 <tbody>
-                    {sections.map((section, sectionIdx) => (
+                    {shown.map((section, sectionIdx) => (
                         <React.Fragment key={sectionIdx}>
                             <tr>
                                 <td className="sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] border-y border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-[#172031] md:min-w-[230px] md:max-w-none">
@@ -156,13 +162,6 @@ export function SectionedTable({
                                 )}
                             </tr>
                             {section.rows.map((rowDef, rowIdx) => {
-                                const isMultipleRow = (rowDef as any).isMultiple ?? false;
-                                const hasData = displayRows.some(r => {
-                                    const v = Number(r[rowDef.key]);
-                                    return !Number.isNaN(v) && Math.abs(v) > (isMultipleRow ? 0.001 : 0.01);
-                                });
-                                if (!hasData && !showAllRows) return null;
-
                                 const isGrandTotal = rowDef.isGrandTotal ?? false;
                                 const isTotal = rowDef.isTotal ?? false;
                                 const isPct = rowDef.isPct ?? section.isPctSection ?? false;

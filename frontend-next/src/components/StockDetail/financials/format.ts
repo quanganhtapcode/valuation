@@ -29,7 +29,7 @@ export function renderPeriod(row: Record<string, any>, isForecast?: boolean): { 
     if (quarter && Number(quarter) > 0) {
         label = `Q${quarter}/${year}`;
     } else if (year) {
-        label = `12/31/${year}`;
+        label = String(year);
     }
     return { label, isForecast: isForecast ?? row?.is_forecast ?? row?.isForecast ?? false };
 }
