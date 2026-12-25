@@ -17,6 +17,7 @@ import { cx } from '@/lib/utils';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import BankingPeerTable from './BankingPeerTable';
+import PeerFrame, { times } from './PeerFrame';
 import { localizedPath } from '@/lib/i18n/localePath';
 import { fetchAPI } from '@/lib/api';
 
@@ -65,7 +66,8 @@ function normalizeMetricValue(key: MetricKey, value: unknown): number | null {
 function formatPercentByKey(key: MetricKey, value: unknown, digits: number = 1): string {
     const normalized = normalizeMetricValue(key, value);
     if (normalized === null) return '-';
-    return `${normalized.toFixed(digits)}%`;
+    if (Math.abs(normalized) >= 1000) return normalized > 0 ? '>999%' : '<-999%';
+    return `${normalized.toFixed(Math.abs(normalized) >= 100 ? 0 : digits)}%`;
 }
 
 function normalizePeer(rawPeer: any): Peer {
@@ -187,21 +189,21 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                 />
             ) : (
                 <Card className="p-0 overflow-hidden">
-                    <div className="px-4 pb-4">
-                        <div className="max-h-[720px] overflow-auto"><DataTable variant="financial" className="border-separate border-spacing-0 text-left">
+                    <div className="px-1 pb-4 md:px-4">
+                        <PeerFrame peers={peers}>{(rows) => <DataTable variant="fit" className="border-separate border-spacing-0 text-left">
                             <TableHead>
                                 <TableRow>
-                                    <TableHeaderCell className="sticky left-0 top-0 z-30">{copy.ticker}</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 text-right">{translations[lang].detail.marketCap}</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 text-right">P/E</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 text-right">P/B</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 text-right">ROE (%)</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 text-right">ROA (%)</TableHeaderCell>
-                                    <TableHeaderCell className="sticky top-0 z-20 text-right">EV/EBITDA</TableHeaderCell>
+                                    <TableHeaderCell className="sticky left-0 z-20">{copy.ticker}</TableHeaderCell>
+                                    <TableHeaderCell className="text-right">{translations[lang].detail.marketCap}</TableHeaderCell>
+                                    <TableHeaderCell className="text-right">P/E</TableHeaderCell>
+                                    <TableHeaderCell className="text-right">P/B</TableHeaderCell>
+                                    <TableHeaderCell className="text-right">ROE (%)</TableHeaderCell>
+                                    <TableHeaderCell className="text-right">ROA (%)</TableHeaderCell>
+                                    <TableHeaderCell className="text-right">EV/<wbr />EBITDA</TableHeaderCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
-                                {peers.map((item) => {
+                                {rows.map((item) => {
                                     const marketCap = toNumberOrNull(item.marketCap);
                                     const pe = toNumberOrNull(item.pe);
                                     const pb = toNumberOrNull(item.pb);
@@ -232,7 +234,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                                     {item.isCurrent ? (
                                                         <span className="font-bold text-tremor-default text-blue-600 dark:text-blue-400">
                                                             {item.symbol}
-                                                            <span className="ml-2 text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full dark:bg-blue-800 dark:text-blue-200 uppercase">{copy.current}</span>
+                                                            <span className="ml-2 hidden sm:inline text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded-full dark:bg-blue-800 dark:text-blue-200 uppercase">{copy.current}</span>
                                                         </span>
                                                     ) : (
                                                         <StockLink symbol={item.symbol} href={localizedPath(`/stock/${item.symbol}`, lang)}
@@ -240,17 +242,17 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                                             {item.symbol}
                                                         </StockLink>
                                                     )}
-                                                    <span className="mt-1 hidden whitespace-normal break-words text-sm leading-relaxed text-tremor-content dark:text-dark-tremor-content md:block md:w-[320px]">{item.name}</span>
+                                                    <span className="mt-1 hidden whitespace-normal break-words text-sm leading-relaxed text-tremor-content dark:text-dark-tremor-content md:block">{item.name}</span>
                                                 </div>
                                             </TableCell>
                                             <TableCell className={cx('text-right font-bold border-b border-tremor-border dark:border-dark-tremor-border', metricToneClass(marketCapTone))}>
                                                 {fmtCap(marketCap)}
                                             </TableCell>
                                             <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
-                                                <span className={cx('font-medium', metricToneClass(peTone))}>{pe !== null && pe > 0 ? `${pe.toFixed(1)}×` : '-'}</span>
+                                                <span className={cx('font-medium', metricToneClass(peTone))}>{pe !== null && pe > 0 ? times(pe, 1) : '-'}</span>
                                             </TableCell>
                                             <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
-                                                <span className={cx('font-medium', metricToneClass(pbTone))}>{pb !== null && pb > 0 ? `${pb.toFixed(2)}×` : '-'}</span>
+                                                <span className={cx('font-medium', metricToneClass(pbTone))}>{pb !== null && pb > 0 ? times(pb, 2) : '-'}</span>
                                             </TableCell>
                                             <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                                 <span className={cx('font-medium', metricToneClass(roeTone))}>{formatPercentByKey('roe', roe)}</span>
@@ -259,13 +261,13 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                                 <span className={cx('font-medium', metricToneClass(roaTone))}>{formatPercentByKey('roa', roa)}</span>
                                             </TableCell>
                                             <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
-                                                <span className={cx('font-medium', metricToneClass(evEbitdaTone))}>{evEbitda !== null ? `${evEbitda.toFixed(1)}×` : '-'}</span>
+                                                <span className={cx('font-medium', metricToneClass(evEbitdaTone))}>{evEbitda !== null ? times(evEbitda, 1) : '-'}</span>
                                             </TableCell>
                                         </TableRow>
                                     );
                                 })}
                             </TableBody>
-                        </DataTable></div>
+                        </DataTable>}</PeerFrame>
                     </div>
                 </Card>
             )}

@@ -44,7 +44,8 @@ h2.title {
     --row-padding: 7px;
 }
 
-.table[data-variant="financial"] {
+.table[data-variant="financial"],
+.table[data-variant="fit"] {
     --row-height: 42px;
     --row-padding: 8px;
 }
@@ -73,6 +74,20 @@ h2.title {
 
 .table > tbody > tr:not(:last-child) > :is(td, th) {
     border-bottom: 1px solid var(--row-rule);
+}
+
+/* "fit" shows every column on a phone without sideways scrolling. */
+@media (max-width: 767.98px) {
+    .table[data-variant="fit"] {
+        --gutter: 3px;
+        font-size: 12px;
+    }
+
+    .table[data-variant="fit"] > thead > tr > th {
+        font-size: 11px;
+        line-height: 1.25;
+        white-space: normal;
+    }
 }
 
 @media (hover: hover) {
