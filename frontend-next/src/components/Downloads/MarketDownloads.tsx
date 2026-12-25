@@ -6,6 +6,7 @@ import { localizedCopy } from '@/lib/i18n/copy';
 import { apiFetch } from '@/lib/api/fetch';
 
 import { apiUrl } from '@/lib/api/core';
+import { downloadExport, ExportError } from '@/lib/exportJob';
 import { translations } from '@/lib/i18n/translations';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
@@ -77,35 +78,23 @@ export default function MarketDownloads({ lang }: { lang: 'vi' | 'en' }) {
         }
         if (dataset.symbols && symbols.trim()) params.set('symbols', symbols.trim().toUpperCase());
         try {
-            const response = await apiFetch(apiUrl(`/exports/market?${params}`), { signal: controller.signal, cache: 'no-store' });
-            if (!response.ok) {
-                const errors: Record<number, string> = vi ? {
-                    400: 'Bộ lọc chưa hợp lệ. Kiểm tra ngày và danh sách mã (tối đa 50 mã).',
-                    404: 'Không có dữ liệu phù hợp với bộ lọc.',
-                    413: 'Vượt 100.000 dòng. Hãy thu hẹp khoảng ngày hoặc danh sách mã.',
-                    429: 'Bạn đã tải nhiều tệp. Vui lòng thử lại sau.',
-                } : {
-                    400: 'Invalid filters. Check dates and symbols (up to 50).',
-                    404: 'No data matches these filters.',
-                    413: 'Over 100,000 rows. Narrow the dates or symbols.',
-                    429: 'Download limit reached. Please try again later.',
-                };
-                throw new Error(errors[response.status] ?? (localizedCopy[lang].components_Downloads_MarketDownloads.downloadUnavailablePleaseTryAgain));
-            }
-            const blob = await response.blob();
-            const url = URL.createObjectURL(blob);
-            const anchor = document.createElement('a');
-            anchor.href = url;
-            anchor.download = `${dataset.id}${useStandard ? '-standard' : ''}-${new Date().toISOString().slice(0, 10)}.${format}`;
-            document.body.appendChild(anchor);
-            anchor.click();
-            anchor.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 30_000);
-            const count = Number(response.headers.get('X-Export-Rows'));
+            const { rows: count } = await downloadExport('market', params, controller.signal);
             const copy = localizedCopy[lang].components_Downloads_MarketDownloads;
             setMessage(count ? copy.downloadedRows.replace('{count}', count.toLocaleString(translations[lang].overview.locale)) : copy.downloadedDataset);
         } catch (error) {
-            if (!controller.signal.aborted) setMessage(error instanceof Error ? error.message : (localizedCopy[lang].components_Downloads_MarketDownloads.downloadFailed));
+            if (controller.signal.aborted) return;
+            const errors: Record<number, string> = vi ? {
+                400: 'Bộ lọc chưa hợp lệ. Kiểm tra ngày và danh sách mã (tối đa 50 mã).',
+                404: 'Không có dữ liệu phù hợp với bộ lọc.',
+                413: 'Vượt 100.000 dòng. Hãy thu hẹp khoảng ngày hoặc danh sách mã.',
+                429: 'Bạn đã tải nhiều tệp. Vui lòng thử lại sau.',
+            } : {
+                400: 'Invalid filters. Check dates and symbols (up to 50).',
+                404: 'No data matches these filters.',
+                413: 'Over 100,000 rows. Narrow the dates or symbols.',
+                429: 'Download limit reached. Please try again later.',
+            };
+            setMessage(errors[error instanceof ExportError ? error.status : 0] ?? localizedCopy[lang].components_Downloads_MarketDownloads.downloadUnavailablePleaseTryAgain);
         } finally {
             if (!controller.signal.aborted) setBusy(false);
         }

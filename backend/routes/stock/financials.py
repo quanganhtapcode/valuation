@@ -115,7 +115,7 @@ def register(stock_bp: Blueprint) -> None:
                         if rows:
                             data: list[dict] = []
                             for r in rows:
-                                record = {k: r[k] for k in r.keys()}
+                                record = dict(zip(r.keys(), r))
                                 out: dict = {
                                     "year": record.get("year_report"),
                                     "quarter": record.get("quarter_report", 0),

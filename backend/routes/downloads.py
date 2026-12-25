@@ -15,6 +15,7 @@ from pathlib import Path
 from backend.utils import get_client_ip, validate_stock_symbol
 from backend.r2 import get_r2_client
 from backend.db import ROOT, db_file
+from backend.services import export_jobs
 from backend.market_standard import exchange_code
 from backend.services.financial_export.fields import (
     CSV_METADATA_HEADERS,
@@ -60,7 +61,7 @@ EXPORT_ZIP_COMPRESSLEVEL = 1
 
 # Bulk exports are built in their own folder so files that outlive a request
 # (worker killed mid-export, direct calls from scripts) can be swept later.
-EXPORT_TEMP_DIR = Path(tempfile.gettempdir()) / "valuation-exports"
+EXPORT_TEMP_DIR = ROOT / "data" / "export-tmp"
 
 
 # Longer than the gunicorn --timeout (600s), so no in-flight export is removed.
@@ -169,6 +170,43 @@ def _period_sql(alias: str = "f") -> tuple[str, list[int | str]]:
 
 
 
+def _company_workbook(connection, ticker, selected_tables, period_clause, period_params):
+    from openpyxl import Workbook
+
+    workbook = Workbook()
+    workbook.remove(workbook.active)
+    for _, table, sheet_name in selected_tables:
+        worksheet = workbook.create_sheet(sheet_name[:31])
+        if table == "stock_metrics":
+            write_stock_metrics_worksheet(worksheet, [ticker], True)
+            append_metric_source_note(worksheet)
+        elif table == "stock_metrics_history":
+            write_stock_metrics_history_worksheet(worksheet, [ticker])
+            append_metric_source_note(worksheet)
+        else:
+            style_single_ticker_worksheet(connection, worksheet, ticker, table, period_clause, period_params)
+    return workbook
+
+
+def _write_company_workbooks(path, connection, tickers, selected_tables, period_clause, period_params) -> None:
+    """One Vietcap-style workbook per company with statements in the period, in one ZIP."""
+    statements = [table for _, table, _ in selected_tables if not table.startswith("stock_metrics")]
+    if statements:
+        found = {row[0] for table in statements for row in connection.execute(
+            f"SELECT DISTINCT f.ticker FROM {table} f JOIN selected_financial_tickers t ON t.ticker = f.ticker "
+            f"WHERE {period_clause}", period_params)}
+        tickers = [ticker for ticker in tickers if ticker in found]
+    if not tickers:
+        raise ValueError("No data matches the selected scope")
+    # Workbooks are already compressed.
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_STORED) as archive:
+        for index, ticker in enumerate(tickers):
+            export_jobs.report(index, len(tickers))
+            buffer = io.BytesIO()
+            _company_workbook(connection, ticker, selected_tables, period_clause, period_params).save(buffer)
+            archive.writestr(f"{ticker}.xlsx", buffer.getvalue())
+
+
 def financial_bulk_export():
     """Export selected financial statements without sending thousands of API requests from the browser."""
     if language() not in ("vi", "en"):
@@ -215,7 +253,7 @@ def financial_bulk_export():
                     with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_DEFLATED,
                                          compresslevel=EXPORT_ZIP_COMPRESSLEVEL) as archive:
                         for _, table, _ in dict.fromkeys(selected_tables):
-                            with tempfile.TemporaryFile() as buffer:
+                            with tempfile.TemporaryFile(dir=EXPORT_TEMP_DIR) as buffer:
                                 write_financial_stata(buffer, connection, table, tickers, period_clause, period_params)
                                 buffer.seek(0)
                                 with archive.open(f"{table}.dta", "w") as member:
@@ -223,44 +261,47 @@ def financial_bulk_export():
                                         member.write(chunk)
                     download_name = "financial-statements.zip"
                     mimetype = "application/zip"
+            elif requested_format == "xlsx" and request.args.get("delivery") == "zip":
+                output_path = _new_export_temp_path("financial-export-", ".zip")
+                temporary_paths.append(output_path)
+                _write_company_workbooks(output_path, connection, tickers, selected_tables, period_clause, period_params)
+                download_name = "financial-statements-excel.zip"
+                mimetype = "application/zip"
             elif requested_format == "xlsx":
                 from openpyxl import Workbook
                 output_path = _new_export_temp_path("financial-export-", ".xlsx")
                 temporary_paths.append(output_path)
                 single_ticker = len(tickers) == 1
-                workbook = Workbook(write_only=not single_ticker)
                 if single_ticker:
-                    workbook.remove(workbook.active)
+                    workbook = _company_workbook(connection, tickers[0], selected_tables, period_clause, period_params)
+                    selected_tables = []
+                else:
+                    workbook = Workbook(write_only=True)
                 dictionary_rows = []
                 for _, table, sheet_name in selected_tables:
                     worksheet = workbook.create_sheet(sheet_name[:31])
                     if table == "stock_metrics":
-                        write_stock_metrics_worksheet(worksheet, tickers, single_ticker)
+                        write_stock_metrics_worksheet(worksheet, tickers, False)
                         append_metric_source_note(worksheet)
                         continue
                     if table == "stock_metrics_history":
                         write_stock_metrics_history_worksheet(worksheet, tickers)
                         append_metric_source_note(worksheet)
                         continue
-                    if single_ticker:
-                        style_single_ticker_worksheet(
-                            connection, worksheet, tickers[0], table, period_clause, period_params,
-                        )
-                    else:
-                        labels = {
-                            **database_financial_labels(connection, table),
-                            **financial_labels(table),
-                        }
-                        fields = export_fields(connection, table, period_clause, period_params)
-                        append_financial_worksheet_rows(
-                            worksheet, connection, table, fields, period_clause, period_params,
-                        )
-                        dictionary_rows.extend((sheet_name, key, value)
-                                               for key, value in variable_labels(CSV_METADATA_HEADERS).items())
-                        dictionary_rows.extend(
-                            (sheet_name, name, labels.get(field, field))
-                            for name, field in zip(csv_variable_names(fields), fields)
-                        )
+                    labels = {
+                        **database_financial_labels(connection, table),
+                        **financial_labels(table),
+                    }
+                    fields = export_fields(connection, table, period_clause, period_params)
+                    append_financial_worksheet_rows(
+                        worksheet, connection, table, fields, period_clause, period_params,
+                    )
+                    dictionary_rows.extend((sheet_name, key, value)
+                                           for key, value in variable_labels(CSV_METADATA_HEADERS).items())
+                    dictionary_rows.extend(
+                        (sheet_name, name, labels.get(field, field))
+                        for name, field in zip(csv_variable_names(fields), fields)
+                    )
                 if dictionary_rows:
                     dictionary = workbook.create_sheet("Field Dictionary")
                     dictionary.column_dimensions["A"].width = 24
@@ -424,7 +465,115 @@ def rate_limit_download(f):
 
 
 
-download_bp.route("/api/financial-bulk-export")(rate_limit_download(financial_bulk_export))
+# The browser and most proxies give up on a silent request after about 100 seconds.
+EXPORT_WAIT_SECONDS = 90
+
+
+def _export_error(result: dict | None):
+    if not result:
+        return jsonify({"success": False, "error": "The export stopped. Please try again."}), 503
+    return jsonify({"success": False, "error": result.get("error") or "Export failed"}), result.get("status", 500)
+
+
+def _busy():
+    response = jsonify({"success": False, "error": "Too many exports are being prepared. Please try again shortly."})
+    response.status_code = 503
+    response.headers["Retry-After"] = "30"
+    return response
+
+
+def deliver_export(kind: str):
+    """Answer a direct download with a file built outside this web worker."""
+    try:
+        key, _ = export_jobs.start(kind, request.query_string.decode("utf-8", "replace"))
+    except export_jobs.TooBusy:
+        return _busy()
+    result = export_jobs.wait(key, EXPORT_WAIT_SECONDS)
+    if result and result["state"] == "ready":
+        return _export_file(key, result)
+    if not result or result["state"] == "failed":
+        return _export_error(result)
+    response = jsonify({"success": False, "error": "This file is still being prepared. Request the same URL again shortly."})
+    response.status_code = 503
+    response.headers["Retry-After"] = "30"
+    return response
+
+
+def _export_file(key: str, result: dict):
+    path = export_jobs.local_file(key)
+    if path is None:
+        url = export_jobs.remote_url(result)
+        return redirect(url, code=302) if url else _export_error(None)
+    response = send_file(path, as_attachment=True, download_name=result["name"], mimetype=result["type"])
+    response.direct_passthrough = False
+    response.headers["Cache-Control"] = "no-store"
+    if result.get("rows"):
+        response.headers["X-Export-Rows"] = result["rows"]
+    return response
+
+
+def financial_export_route():
+    # One company takes a fraction of a second; everything else is built outside the web worker.
+    symbols = [item for item in (request.args.get("tickers") or "").split(",") if item.strip()]
+    if (request.args.get("scope") or "ticker").strip().lower() == "ticker" and len(symbols) == 1:
+        return financial_bulk_export()
+    return deliver_export("financials")
+
+
+download_bp.route("/api/financial-bulk-export")(rate_limit_download(financial_export_route))
+
+
+@download_bp.route("/api/exports/jobs")
+def export_job():
+    """Start an export, or follow one: repeat the same request until it is ready. Query: kind + the export's own."""
+    kind = request.args.get("kind", "financials")
+    if kind not in {"financials", "market", "archive"} or language() not in ("vi", "en"):
+        return jsonify({"success": False, "error": "kind must be financials, market or archive; label_lang vi or en"}), 400
+    query = request.query_string.decode("utf-8", "replace")
+    current = export_jobs.status(export_jobs.job_key(kind, query))
+    if current is None or current["state"] == "failed":
+        # Only new work counts towards the download limit, not the progress checks.
+        try:
+            started = rate_limit_download(lambda: jsonify(export_jobs.start(kind, query)[1]))()
+        except export_jobs.TooBusy:
+            return _busy()
+        response, code = started if isinstance(started, tuple) else (started, started.status_code)
+        if code != 200:
+            return started
+        current = response.get_json()
+    if current["state"] == "failed":
+        return _export_error(current)
+    # start() also marks a ready file as still wanted.
+    key, current = export_jobs.start(kind, query)
+    payload = {name: current.get(name) for name in ("state", "done", "total", "name", "size", "rows") if current.get(name) is not None}
+    if current["state"] == "ready":
+        payload["url"] = export_jobs.remote_url(current) or f"/api/exports/files/{key}"
+    response = jsonify(payload)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@download_bp.route("/api/exports/packs")
+def export_packs():
+    """Downloads of the whole market, with the size of those already prepared."""
+    if language() not in ("vi", "en"):
+        return jsonify({"success": False, "error": "label_lang must be vi or en"}), 400
+    result = []
+    for pack in export_jobs.packs(language()):
+        current = export_jobs.status(export_jobs.job_key("financials", pack["query"])) or {}
+        ready = current.get("state") == "ready"
+        result.append({**pack, "ready": ready, **({"size": current["size"], "updated": current["at"]} if ready else {})})
+    response = jsonify(result)
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@download_bp.route("/api/exports/files/<key>")
+def export_file(key: str):
+    current = export_jobs.status(key) if len(key) == 32 and key.isalnum() else None
+    if not current or current["state"] != "ready":
+        return jsonify({"success": False, "error": "File not found"}), 404
+    return _export_file(key, current)
 
 
 
@@ -484,6 +633,10 @@ download_bp.route("/api/stock/excel-manifest")(rate_limit_download(stock_excel_m
 
 @download_bp.route("/api/stock/excel-bulk")
 @rate_limit_download
+def stock_excel_archive():
+    return deliver_export("archive")
+
+
 def stock_excel_bulk():
     """Bundle original Vietcap Excel files from R2 for a selected market scope."""
     temporary_path: str | None = None
@@ -496,8 +649,9 @@ def stock_excel_bulk():
             return jsonify({"success": False, "error": "R2 is not configured"}), 503
         temporary_path = _new_export_temp_path("vietcap-excel-", ".zip")
         found = 0
-        with zipfile.ZipFile(temporary_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-            for ticker in tickers:
+        with zipfile.ZipFile(temporary_path, "w", compression=zipfile.ZIP_STORED) as archive:
+            for index, ticker in enumerate(tickers):
+                export_jobs.report(index, len(tickers))
                 key = r2_client._get_excel_key(ticker)
                 try:
                     response = r2_client._client.get_object(Bucket=r2_client.bucket_name, Key=key)

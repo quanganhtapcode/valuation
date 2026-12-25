@@ -21,7 +21,7 @@ from backend.services.export_labels import language, localized, variable_labels
 from backend.services.stata_export import write_stata
 from backend.market_standard import projection, select_columns
 from backend.db import read_connection
-from backend.routes.downloads import rate_limit_download
+from backend.routes.downloads import deliver_export, rate_limit_download
 
 logger = logging.getLogger(__name__)
 market_exports_bp = Blueprint("market_exports", __name__, url_prefix="/api/exports")
@@ -247,6 +247,14 @@ def safe_cell(value):
 
 @market_exports_bp.get('/market')
 @rate_limit_download
+def export_market_route():
+    # A few symbols as CSV take milliseconds; larger files are built outside the web worker.
+    symbols = [item for item in request.args.get('symbols', '').split(',') if item.strip()]
+    if 0 < len(symbols) <= 3 and request.args.get('format', 'csv') == 'csv':
+        return export_market()
+    return deliver_export('market')
+
+
 def export_market():
     dataset_id = request.args.get('dataset', '')
     dataset = DATASETS.get(dataset_id)

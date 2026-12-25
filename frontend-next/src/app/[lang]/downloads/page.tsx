@@ -10,8 +10,10 @@ import { apiFetch } from '@/lib/api/fetch';
 
 import { apiUrl, resolveApiLink } from '@/lib/api/core';
 
-import { ChangeEvent, useEffect, useMemo, useState } from 'react';
+import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import FullPacks, { ExportStatus } from '@/components/Downloads/FullPacks';
+import { downloadExport, ExportError, type ExportProgress } from '@/lib/exportJob';
 import MarketDownloads from '@/components/Downloads/MarketDownloads';
 import { currentExchange } from '@/lib/market/exchange';
 import { useHnxPhase } from '@/lib/market/useHnxPhase';
@@ -29,7 +31,6 @@ type DownloadTab = 'variables' | 'manuals' | 'faqs' | 'datasets';
 type FieldCodeSection = 'INCOME_STATEMENT' | 'BALANCE_SHEET' | 'CASH_FLOW' | 'NOTE';
 type FieldCode = { field: string; level?: number; titleVi?: string; titleEn?: string; fullTitleVi?: string; fullTitleEn?: string };
 type FieldCodeMap = Partial<Record<FieldCodeSection, FieldCode[]>>;
-type DirectoryHandle = { getDirectoryHandle(name: string, options: { create: boolean }): Promise<DirectoryHandle>; getFileHandle(name: string, options: { create: boolean }): Promise<{ createWritable(): Promise<{ write(data: Blob): Promise<void>; close(): Promise<void> }> }> };
 
 const EXCHANGES = ['HOSE', 'HNX', 'UPCOM'];
 const TABLE_IDS: TableId[] = ['income_statement', 'balance_sheet', 'cash_flow', 'note'];
@@ -78,7 +79,9 @@ export default function DownloadsPage() {
     const [selectedTables, setSelectedTables] = useState<DataTableId[]>(TABLES.map((table) => table.id));
     const [status, setStatus] = useState<Status>('idle');
     const [originalStatus, setOriginalStatus] = useState<Status>('idle');
-    const [progress, setProgress] = useState([0, 0]);
+    const [excelLayout, setExcelLayout] = useState<'files' | 'table'>('files');
+    const [progress, setProgress] = useState<ExportProgress | null>(null);
+    const leaving = useRef<AbortController | null>(null);
     const [message, setMessage] = useState('');
     const [activeTab, setActiveTab] = useState<DownloadTab | null>(null);
     const [downloadKind, setDownloadKind] = useState<'financials' | 'market'>('financials');
@@ -98,6 +101,12 @@ export default function DownloadsPage() {
             .catch(() => { /* Keep the verified historical range when unavailable. */ });
         return () => controller.abort();
     }, [currentYear]);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        leaving.current = controller;
+        return () => controller.abort();
+    }, []);
 
     useEffect(() => { void (async () => {
         try {
@@ -139,11 +148,13 @@ export default function DownloadsPage() {
     }, [exchanges, hnx, scope, sector, symbols, tickers]);
     const scopeText = scope === 'ticker' ? (symbols.length > 1 ? `${symbols.length} ${c.tickers}` : symbols[0] || c.noTicker) : scope === 'industry' ? sector || c.noSector : c.allMarket;
     const canDownload = selectedTables.length > 0 && fromYear <= toYear && (scope !== 'ticker' || symbols.length > 0) && (scope !== 'industry' || !!sector) && (scope === 'ticker' || exchanges.length > 0);
-    const params = (ticker?: string) => {
+    const manyExcel = format === 'xlsx' && originalSymbols.length > 1;
+    const params = () => {
         const result = new URLSearchParams({ scope, from_year: `${fromYear}`, to_year: `${toYear}`, period_kind: periodKind, label_lang: labelLang, format, tables: selectedTables.join(',') });
-        if (scope === 'ticker') result.set('tickers', ticker ?? symbols.join(',')); else result.set('exchanges', exchanges.join(','));
+        if (scope === 'ticker') result.set('tickers', symbols.join(',')); else result.set('exchanges', exchanges.join(','));
         if (scope === 'industry') result.set('sectors', sector);
         if (periodKind === 'quarter') { result.set('from_quarter', `${fromQuarter}`); result.set('to_quarter', `${toQuarter}`); }
+        if (manyExcel && excelLayout === 'files') result.set('delivery', 'zip');
         return result;
     };
     const originalParams = () => {
@@ -153,42 +164,26 @@ export default function DownloadsPage() {
         if (scope === 'industry') result.set('sectors', sector);
         return result;
     };
-    const individualExportParams = (ticker: string) => {
-        const result = new URLSearchParams({ scope: 'ticker', tickers: ticker, from_year: `${fromYear}`, to_year: `${toYear}`, period_kind: periodKind, label_lang: labelLang, format: 'xlsx', tables: selectedTables.join(','), delivery: 'individual' });
-        if (periodKind === 'quarter') { result.set('from_quarter', `${fromQuarter}`); result.set('to_quarter', `${toQuarter}`); }
-        return result;
-    };
-    const saveBlob = (blob: Blob, filename: string) => { const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = filename; link.click(); URL.revokeObjectURL(url); };
     const selectTicker = (ticker: Ticker) => { setQuery((value) => `${value.replace(/[^\s,]*$/, '')}${ticker.symbol} `); setShowSuggestions(false); };
     const toggleTable = (id: DataTableId) => setSelectedTables((value) => value.includes(id) ? value.filter((item) => item !== id) : [...value, id]);
 
-    const download = async () => {
-        if (!canDownload) return;
-        setStatus('loading'); setMessage('');
+    const prepare = async (kind: 'financials' | 'archive', query: URLSearchParams, update: (value: Status) => void, errorText: string) => {
+        const signal = leaving.current?.signal;
+        if (!signal) return;
+        update('loading'); setMessage(''); setProgress(null);
         try {
-            if (format === 'xlsx' && originalSymbols.length > 1) {
-                const picker = (window as Window & { showDirectoryPicker?: () => Promise<DirectoryHandle> }).showDirectoryPicker;
-                if (!picker) { setStatus('error'); setMessage(c.browser); return; }
-                const directoryName = scope === 'ticker' ? `financials-${originalSymbols.join('-')}` : `financials-${scope}-${exchanges.join('-')}`;
-                const directory = await (await picker()).getDirectoryHandle(directoryName.slice(0, 80), { create: true });
-                setProgress([0, originalSymbols.length]);
-                for (const [index, ticker] of originalSymbols.entries()) {
-                    if (index > 0) await new Promise((resolve) => window.setTimeout(resolve, 1000));
-                    const response = await apiFetch(apiUrl(`/exports/financials?${individualExportParams(ticker)}`), { cache: 'no-store' }); if (!response.ok) throw new Error();
-                    const writable = await (await directory.getFileHandle(`${ticker}_${fromYear}-${toYear}.xlsx`, { create: true })).createWritable();
-                    await writable.write(await response.blob()); await writable.close(); setProgress([index + 1, originalSymbols.length]);
-                }
-            } else {
-                const response = await apiFetch(apiUrl(`/exports/financials?${params()}`), { cache: 'no-store' }); if (!response.ok) throw new Error();
-                const scopeName = scope === 'ticker' ? (symbols.length === 1 ? symbols[0] : `${symbols.length}-tickers`) : `financials-${scope}`;
-                const singleDta = format === 'dta' && selectedTables.length === 1;
-                const extension = format === 'xlsx' ? 'xlsx' : singleDta ? 'dta' : 'zip';
-                const filename = `${singleDta ? selectedTables[0] + '_' : ''}${scopeName}_${fromYear}-${toYear}.${extension}`;
-                saveBlob(await response.blob(), filename);
-            }
-            setStatus('done'); window.setTimeout(() => setStatus('idle'), 2500);
-        } catch { setStatus('error'); setMessage(c.errorFile); }
+            await downloadExport(kind, query, signal, setProgress);
+            update('done'); window.setTimeout(() => update('idle'), 2500);
+        } catch (error) {
+            if (signal.aborted) return;
+            update('error');
+            const status = error instanceof ExportError ? error.status : 0;
+            setMessage(status === 429 ? c.errorLimit : status === 503 ? c.errorBusy : status === 400 ? c.errorEmpty : errorText);
+        }
     };
+    const download = () => { if (canDownload) void prepare('financials', params(), setStatus, c.errorFile); };
+    const quickRanges = [3, 5, 10].map((count) => ({ from: Math.max(firstYear, currentYear - count + 1), label: c.lastYears.replace('{count}', String(count)) }))
+        .concat({ from: firstYear, label: c.allYears });
     const upload = async (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; setScope('ticker'); setShowSuggestions(false); setQuery((await file.text()).replace(/[^a-zA-Z0-9,\s]/g, ' ').replace(/\s+/g, ' ').trim().toUpperCase()); event.target.value = ''; };
     const downloadOriginal = async () => {
         if (!originalSymbols.length) return;
@@ -197,18 +192,7 @@ export default function DownloadsPage() {
             try { const response = await apiFetch(apiUrl(`/stocks/${encodeURIComponent(originalSymbols[0])}/workbook`)); const data = await response.json() as { success?: boolean; url?: string }; if (!data.success || !data.url) throw new Error(); window.location.href = resolveApiLink(data.url); setOriginalStatus('done'); } catch { setMessage(c.errorOriginal); setOriginalStatus('error'); }
             return;
         }
-        const picker = (window as Window & { showDirectoryPicker?: () => Promise<DirectoryHandle> }).showDirectoryPicker;
-        if (!picker) { setMessage(c.browser); return; }
-        setOriginalStatus('loading');
-        try {
-            const directoryName = scope === 'ticker' ? `vietcap-${originalSymbols.join('-')}` : `vietcap-${scope}-${exchanges.join('-')}`;
-            const directory = await (await picker()).getDirectoryHandle(directoryName.slice(0, 80), { create: true });
-            const response = await apiFetch(apiUrl(`/workbooks?${originalParams()}`), { cache: 'no-store' }); if (!response.ok) throw new Error();
-            const files = ((await response.json()) as { files?: Array<{ filename: string; url: string }> }).files ?? [];
-            setProgress([0, files.length]);
-            for (const [index, file] of files.entries()) { const fileResponse = await apiFetch(resolveApiLink(file.url)); if (!fileResponse.ok) throw new Error(); const writable = await (await directory.getFileHandle(file.filename, { create: true })).createWritable(); await writable.write(await fileResponse.blob()); await writable.close(); setProgress([index + 1, files.length]); }
-            setOriginalStatus('done');
-        } catch { setMessage(c.errorOriginal); setOriginalStatus('error'); }
+        await prepare('archive', originalParams(), setOriginalStatus, c.errorOriginal);
     };
 
     return <div className="min-h-screen text-slate-900 dark:text-slate-100"><div className="page-shell space-y-4">
@@ -221,7 +205,20 @@ export default function DownloadsPage() {
                 ]} />
         </PageHeader>
         {downloadKind === 'financials' && <div role="tabpanel" id="downloads-panel-financials" aria-labelledby="downloads-tab-financials" className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px]"><div className="min-w-0 space-y-4">
-            <Step n={1} title={c.time}><div className="grid grid-cols-3 gap-2 sm:gap-4"><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.type}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={periodKind} onChange={(event) => setPeriodKind(event.target.value as PeriodKind)}><option value="year">{c.year}</option><option value="quarter">{c.quarter}</option><option value="all">{c.all}</option></select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.from}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={fromYear} onChange={(event) => setFromYear(+event.target.value)}>{years.map((year) => <option key={year}>{year}</option>)}</select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.to}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={toYear} onChange={(event) => setToYear(+event.target.value)}>{years.map((year) => <option key={year}>{year}</option>)}</select></label>{periodKind === 'quarter' && <><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.fromQ}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={fromQuarter} onChange={(event) => setFromQuarter(+event.target.value)}>{[1, 2, 3, 4].map((quarter) => <option key={quarter} value={quarter}>Q{quarter}</option>)}</select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.toQ}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={toQuarter} onChange={(event) => setToQuarter(+event.target.value)}>{[1, 2, 3, 4].map((quarter) => <option key={quarter} value={quarter}>Q{quarter}</option>)}</select></label></>}</div></Step>
+            <FullPacks lang={lang} />
+            <Step n={1} title={c.time}><div className="grid grid-cols-3 gap-2 sm:gap-4"><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.type}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={periodKind} onChange={(event) => setPeriodKind(event.target.value as PeriodKind)}><option value="year">{c.year}</option><option value="quarter">{c.quarter}</option><option value="all">{c.all}</option></select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.from}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={fromYear} onChange={(event) => setFromYear(+event.target.value)}>{years.map((year) => <option key={year}>{year}</option>)}</select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.to}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={toYear} onChange={(event) => setToYear(+event.target.value)}>{years.map((year) => <option key={year}>{year}</option>)}</select></label>{periodKind === 'quarter' && <><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.fromQ}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={fromQuarter} onChange={(event) => setFromQuarter(+event.target.value)}>{[1, 2, 3, 4].map((quarter) => <option key={quarter} value={quarter}>Q{quarter}</option>)}</select></label><label className="flex min-w-0 flex-col gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 sm:text-sm">{c.toQ}<select className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 sm:px-3" value={toQuarter} onChange={(event) => setToQuarter(+event.target.value)}>{[1, 2, 3, 4].map((quarter) => <option key={quarter} value={quarter}>Q{quarter}</option>)}</select></label></>}</div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                    {quickRanges.map((range) => {
+                        const active = fromYear === range.from && toYear === currentYear;
+                        return (
+                            <button key={range.label} type="button" aria-pressed={active}
+                                onClick={() => { setFromYear(range.from); setToYear(currentYear); }}
+                                className={`rounded-lg border px-3 py-1.5 text-xs font-medium ${active ? 'border-teal-500 bg-teal-50 text-teal-800 dark:bg-teal-950/40 dark:text-teal-200' : 'border-slate-200 text-slate-600 hover:border-teal-500 dark:border-slate-700 dark:text-slate-300'}`}>
+                                {range.label}
+                            </button>
+                        );
+                    })}
+                </div></Step>
             <Step n={2} title={c.scope}>
                 <SegmentedControl ariaLabel={c.scope} value={scope} onChange={(id) => { setScope(id); setShowSuggestions(false); }} options={[{ id: 'ticker', label: c.ticker }, { id: 'industry', label: c.industry }, { id: 'market', label: c.market }]} />
                 {scope === 'ticker' ? <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_220px]"><label className="relative block text-sm font-semibold text-slate-800 dark:text-slate-200"><span className="mb-2 block">{c.symbol}</span><input value={query} onFocus={() => setShowSuggestions(true)} onKeyDown={(event) => { if (event.key === 'Escape') setShowSuggestions(false); }} onChange={(event) => { setQuery(event.target.value.toUpperCase()); setShowSuggestions(true); }} placeholder={c.symbolHint} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm font-normal text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />{suggestions.length > 0 && <div className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">{suggestions.map((ticker) => <button key={ticker.symbol} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => selectTicker(ticker)} className="flex w-full gap-3 px-3 py-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800"><b>{ticker.symbol}</b><span className="truncate text-xs text-slate-500">{ticker.name}</span></button>)}</div>}</label><label className="flex cursor-pointer items-end"><span className="w-full rounded-lg border border-dashed border-slate-300 px-4 py-3 text-center text-sm font-semibold text-slate-600 transition hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:text-slate-300 dark:hover:text-teal-300">{c.upload}<input type="file" accept=".txt,text/plain" onChange={upload} className="sr-only" /></span></label></div> : <div className={`mt-5 grid gap-4 ${scope === 'industry' ? 'md:grid-cols-2' : ''}`}><fieldset><legend className="text-sm font-medium">{c.exchange}</legend><div className="mt-2 flex flex-wrap gap-2">{exchangeOptions.map((exchange) => <button key={exchange} type="button" aria-pressed={exchanges.includes(exchange)} onClick={() => setExchanges((value) => value.includes(exchange) ? value.filter((item) => item !== exchange) : [...value, exchange])} className={`rounded-lg border px-4 py-2 text-sm font-semibold transition ${exchanges.includes(exchange) ? 'border-teal-600 bg-teal-50 text-teal-700 dark:bg-teal-950/30 dark:text-teal-300' : 'border-slate-200 text-slate-600 hover:border-teal-400 dark:border-slate-700 dark:text-slate-300'}`}>{exchange}</button>)}</div></fieldset>{scope === 'industry' && <label className="flex min-w-0 flex-col gap-2 self-end text-sm font-medium">
@@ -261,10 +258,19 @@ export default function DownloadsPage() {
                         </label>
                     ))}
                 </div>
+                {manyExcel && <fieldset className="mt-4 text-sm">
+                    <legend className="font-medium">{c.excelLayout}</legend>
+                    {(['files', 'table'] as const).map((id) => (
+                        <label key={id} className="mt-2 flex cursor-pointer items-start gap-2">
+                            <input name="excel-layout" type="radio" className="mt-1 accent-teal-600" checked={excelLayout === id} onChange={() => setExcelLayout(id)} />
+                            <span>{c.excelLayouts[id][0]} <small className="block text-slate-500">{c.excelLayouts[id][1]}</small></span>
+                        </label>
+                    ))}
+                </fieldset>}
                 </details>
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-xl bg-slate-50 p-4 dark:bg-slate-950"><span className="text-sm text-slate-500">{scopeText} · {fromYear}–{toYear} · {selectedTables.length} {c.tables}</span><button onClick={download} disabled={!canDownload || status === 'loading'} className="rounded-lg bg-teal-700 w-full px-6 py-3 text-sm font-bold text-white disabled:opacity-50 sm:w-auto">{status === 'loading' ? c.creating : status === 'done' ? `✓ ${c.done}` : `↓ ${c.create}`}</button></div>{message && <p className="p-4 text-sm text-rose-600">{message}</p>}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-xl bg-slate-50 p-4 dark:bg-slate-950"><span className="text-sm text-slate-500">{scopeText} · {fromYear}–{toYear} · {selectedTables.length} {c.tables}</span><button onClick={download} disabled={!canDownload || status === 'loading' || originalStatus === 'loading'} className="rounded-lg bg-teal-700 w-full px-6 py-3 text-sm font-bold text-white disabled:opacity-50 sm:w-auto">{status === 'loading' ? <ExportStatus lang={lang} progress={progress} /> : status === 'done' ? `✓ ${c.done}` : `↓ ${c.create}`}</button></div>{(status === 'loading' || originalStatus === 'loading') && progress && <p role="status" className="p-4 text-sm text-slate-500">{c.keepOpen}</p>}{message && <p role="alert" className="p-4 text-sm text-rose-600">{message}</p>}
             </section>
-        </div><aside className="h-fit space-y-4 lg:sticky lg:top-28"><section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{c.summary}</p><dl className="mt-4 space-y-3 text-sm"><div className="flex justify-between gap-3"><dt className="text-slate-500">{c.scope}</dt><dd className="text-right font-semibold">{scopeText}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.period}</dt><dd>{fromYear}–{toYear}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.tables}</dt><dd>{selectedTables.length}/{TABLES.length}</dd></div></dl></section><section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><b>{c.original}</b><p className="mt-2 text-xs leading-5 text-slate-500">{c.originalHint}</p><button onClick={downloadOriginal} disabled={!originalSymbols.length || originalStatus === 'loading'} className="mt-4 w-full rounded-lg border border-teal-500 px-3 py-2.5 text-sm font-semibold text-teal-700 disabled:opacity-50 dark:text-teal-300">{originalStatus === 'loading' ? (progress[1] ? `${progress[0]}/${progress[1]}` : c.preparing) : originalSymbols.length > 1 ? c.many : c.one}</button></section></aside></div>}
+        </div><aside className="h-fit space-y-4 lg:sticky lg:top-28"><section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{c.summary}</p><dl className="mt-4 space-y-3 text-sm"><div className="flex justify-between gap-3"><dt className="text-slate-500">{c.scope}</dt><dd className="text-right font-semibold">{scopeText}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.period}</dt><dd>{fromYear}–{toYear}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.tables}</dt><dd>{selectedTables.length}/{TABLES.length}</dd></div></dl></section><section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><b>{c.original}</b><p className="mt-2 text-xs leading-5 text-slate-500">{c.originalHint}</p><button onClick={downloadOriginal} disabled={!originalSymbols.length || originalStatus === 'loading' || status === 'loading'} className="mt-4 w-full rounded-lg border border-teal-500 px-3 py-2.5 text-sm font-semibold text-teal-700 disabled:opacity-50 dark:text-teal-300">{originalStatus === 'loading' ? <ExportStatus lang={lang} progress={progress} /> : originalSymbols.length > 1 ? c.many : c.one}</button></section></aside></div>}
         {downloadKind === 'market' && <div role="tabpanel" id="downloads-panel-market" aria-labelledby="downloads-tab-market"><MarketDownloads lang={lang} /></div>}
         <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
             {TAB_IDS.map((id) => (

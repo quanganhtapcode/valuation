@@ -48,7 +48,7 @@ class ExportLanguageTests(unittest.TestCase):
                 for lang, label in [("vi", "Giá đóng cửa"), ("en", "Closing price")]:
                     for fmt in ("dta", "csv", "xlsx"):
                         url = f"/?dataset=stock-prices&symbols=FPT&layout=standard&format={fmt}&label_lang={lang}"
-                        with self.app.test_request_context(url), export_market.__wrapped__() as response:
+                        with self.app.test_request_context(url), export_market() as response:
                             response.direct_passthrough = False
                             content = io.BytesIO(response.get_data())
                         if fmt == "dta":

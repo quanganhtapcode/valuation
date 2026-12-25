@@ -58,5 +58,7 @@ export function resolveCachePolicy(path: string, params: URLSearchParams): Proxy
 }
 
 export function isBulkExport(path: string): boolean {
-    return ['exports/financials', 'exports/market', 'workbooks/archive'].includes(normalizeApiPath(path));
+    const resource = normalizeApiPath(path);
+    return resource.startsWith('exports/files/')
+        || ['exports/financials', 'exports/market', 'workbooks/archive'].includes(resource);
 }

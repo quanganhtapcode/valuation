@@ -170,7 +170,7 @@ def append_financial_worksheet_rows(
     """
     from openpyxl.cell import WriteOnlyCell
 
-    header_font, header_fill, body_font, header_alignment = generic_worksheet_styles(worksheet)
+    header_font, header_fill, _, header_alignment = generic_worksheet_styles(worksheet)
     header_cells = []
     for value in CSV_METADATA_HEADERS + csv_variable_names(fields):
         cell = WriteOnlyCell(worksheet, value=value)
@@ -191,12 +191,8 @@ def append_financial_worksheet_rows(
         values = row[6:]
         if not any(not is_empty_financial_value(value) for value in values):
             continue
-        cells = []
-        for value in row:
-            cell = WriteOnlyCell(worksheet, value=value)
-            cell.font = body_font
-            cells.append(cell)
-        worksheet.append(cells)
+        # The workbook's default font is already Calibri 11.
+        worksheet.append(row)
         count += 1
     return count
 
@@ -293,6 +289,8 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
         cell = worksheet.cell(row_index, 1)
         cell.font, cell.fill, cell.alignment, cell.border = header_font, header_fill, header_alignment, header_border
 
+    # Setting a style is the slowest part of a sheet, so equal cells share the first one's.
+    styles: dict[str, object] = {}
     field_value_index = {field: index + 2 for index, field in enumerate(data_fields)}
     for row_index, (field, label, indent) in enumerate(lines, start=12):
         label_cell = worksheet.cell(row_index, 1, label)
@@ -311,9 +309,14 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
             if value is None:
                 continue
             cell = worksheet.cell(row_index, column, value)
+            kind = "number" if isinstance(value, (int, float)) else "text"
+            if kind in styles:
+                cell._style = styles[kind]
+                continue
             cell.font = body_font
-            if isinstance(value, (int, float)):
+            if kind == "number":
                 cell.number_format = "#,##0"
+            styles[kind] = cell._style
 
 
 

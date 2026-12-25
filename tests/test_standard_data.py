@@ -43,7 +43,7 @@ class StandardDataTests(unittest.TestCase):
         with patch.dict(DATASETS, {"stock-prices": dataset}):
             for fmt in ("csv", "xlsx"):
                 with app.test_request_context(f"/?dataset=stock-prices&symbols=fpt&layout=standard&format={fmt}"):
-                    response = export_market.__wrapped__()
+                    response = export_market()
                     response.direct_passthrough = False
                     data = response.get_data()
                     response.close()

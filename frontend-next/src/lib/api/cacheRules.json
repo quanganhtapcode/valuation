@@ -66,11 +66,11 @@
       "mode": "realtime"
     },
     {
-      "pattern": "^market/(?:news|funds)(?:/|$)|^stocks/[^/]+/(?:news|events|feed|shareholders|valuation)(?:/|$)",
+      "pattern": "^market/events$|^market/(?:news|funds)(?:/|$)|^stocks/[^/]+/(?:news|events|feed|shareholders|valuation)(?:/|$)",
       "mode": "short"
     },
     {
-      "pattern": "^tickers$|^companies/[^/]+/(?:profile|description)$|^stocks/[^/]+/profile$|^financials/fields$",
+      "pattern": "^tickers$|^companies/[^/]+/(?:profile|description)$|^stocks/[^/]+/(?:profile|financials|financial-statements|financials/layout)$|^financials/fields$",
       "mode": "long"
     },
     {
