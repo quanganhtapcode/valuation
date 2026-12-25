@@ -3,13 +3,14 @@
 import { TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { apiUrl } from '@/lib/api/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { fetchAPI } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import { DownloadIcon, StockTabDropdown, StockTabIconButton } from './StockTabControls';
 import { KeyStatsTable, buildKeyStatsData } from './financials/KeyStatsTable';
 import { SectionedTable } from './financials/SectionedTable';
+import { outline } from './financials/outline';
 import { SettingsPopover } from './financials/SettingsPopover';
 import { isBankStock, periodSortKey } from './financials/format';
 import { BANK_KEY_METRICS, NORMAL_KEY_METRICS, RATIOS_SECTIONS } from './financials/sections';
@@ -21,6 +22,8 @@ const STATEMENTS: Partial<Record<ReportType, { type: string; data: 'income' | 'b
     cashflow: { type: 'cashflow', data: 'cashflow' },
     notes: { type: 'note', data: 'notes' },
 };
+
+const NONE_OPEN: ReadonlySet<number> = new Set();
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
@@ -34,6 +37,8 @@ export default function FinancialsTab({
     const [reportLoading, setReportLoading] = useState(false);
     const [activeTab, setActiveTab] = useState<ReportType>('ratios');
     const [layouts, setLayouts] = useState<Record<string, LayoutRow[]>>({});
+    // Opened lines per statement; kept here so switching year/quarter does not fold them again.
+    const [openedRows, setOpenedRows] = useState<Record<string, ReadonlySet<number>>>({});
     const [loadedNotesKey, setLoadedNotesKey] = useState<string | null>(null);
     // Initialise from parent prop; 'year' maps to 'annual', 'quarter' to 'quarterly'
     const [displayMode, setDisplayModeState] = useState<DisplayMode>(
@@ -186,6 +191,19 @@ export default function FinancialsTab({
         return () => controller.abort();
     }, [lang, layout, layoutKey, statement, symbol]);
 
+    const opened = openedRows[layoutKey] ?? NONE_OPEN;
+    const lines = useMemo(
+        () => outline(layout ?? [], statement ? reportData[statement.data] : [], opened),
+        [layout, opened, reportData, statement],
+    );
+    const allOpen = lines.all.size > 0 && [...lines.all].every(id => opened.has(id));
+    const setOpened = (ids: ReadonlySet<number>) => setOpenedRows(prev => ({ ...prev, [layoutKey]: ids }));
+    const toggleRow = (id: number) => {
+        const next = new Set(opened);
+        if (!next.delete(id)) next.add(id);
+        setOpened(next);
+    };
+
     // ── Render ────────────────────────────────────────────────────────────────
 
     const isBank = isBankStock(symbol, overviewData);
@@ -230,7 +248,10 @@ export default function FinancialsTab({
                         {statement && (
                             <SectionedTable
                                 key={activeTab}
-                                sections={[{ title: '', rows: layout }]}
+                                sections={[{ title: '', rows: lines.rows }]}
+                                onToggle={toggleRow}
+                                allOpen={allOpen}
+                                onToggleAll={lines.all.size ? () => setOpened(allOpen ? NONE_OPEN : lines.all) : undefined}
                                 rows={reportData[statement.data]}
                                 divisor={divisor}
                                 unitLabel={unitLabel}

@@ -215,6 +215,8 @@ export const translations = {
             year: "Năm",
             quarter: "Quý",
             displayUnit: "Đơn vị hiển thị",
+            expandAll: "Mở tất cả",
+            collapseAll: "Thu gọn",
             downloadExcel: "Tải Excel",
             ratioDashboard: { title: "Bức tranh tài chính", subtitle: "Xu hướng các tỷ lệ trọng yếu trong tối đa 8 kỳ gần nhất.", badge: "Tỷ lệ tài chính", latest: "Kỳ gần nhất", recent: "Các kỳ gần đây", show: "Mở dữ liệu đầy đủ", hide: "Thu gọn dữ liệu đầy đủ" },
             ratioText: {
@@ -496,6 +498,8 @@ export const translations = {
             year: "Year",
             quarter: "Quarter",
             displayUnit: "Display unit",
+            expandAll: "Expand all",
+            collapseAll: "Collapse all",
             downloadExcel: "Download Excel",
             ratioDashboard: { title: "Financial snapshot", subtitle: "Key ratio trends across up to the eight most recent periods.", badge: "Financial ratios", latest: "Latest period", recent: "Recent periods", show: "Open detailed data", hide: "Collapse detailed data" },
             ratioText: {

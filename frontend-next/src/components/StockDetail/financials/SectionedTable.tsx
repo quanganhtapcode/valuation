@@ -11,7 +11,24 @@ import { cellText, periodSortKey, renderPeriod } from './format';
 const BATCH = 120;
 const INDENT: Record<number, string> = { 0: 'font-semibold text-gray-900 dark:text-white', 2: '!pl-8', 4: '!pl-12' };
 
-type Row = { key: string; label: string; indent?: number; unit?: 'number' | 'percent'; isPct?: boolean; isMultiple?: boolean };
+type Row = { id?: number; open?: boolean; key: string; label: string; indent?: number; unit?: 'number' | 'percent'; isPct?: boolean; isMultiple?: boolean };
+
+/** A line's name; lines with details under them fold and unfold. */
+function LineLabel({ line, onToggle }: { line: Row; onToggle?: (id: number) => void }) {
+    if (line.open === undefined || line.id === undefined || !onToggle) {
+        return <span className="block whitespace-normal break-words">{line.label}</span>;
+    }
+    return (
+        <button type="button" aria-expanded={line.open} onClick={() => onToggle(line.id!)}
+            className="-my-1 flex w-full items-start gap-1.5 rounded py-1 text-left hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-blue-300">
+            <span className="min-w-0 whitespace-normal break-words">{line.label}</span>
+            <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                className={cx('mt-1 h-3 w-3 shrink-0 text-slate-400 transition-transform', line.open ? 'rotate-180' : '')}>
+                <path d="m6 9 6 6 6-6" />
+            </svg>
+        </button>
+    );
+}
 
 // ── Sectioned Table Component ─────────────────────────────────────────────────
 
@@ -22,6 +39,9 @@ export function SectionedTable({
     divisor,
     unitLabel,
     showAllRows = false,
+    onToggle,
+    allOpen = false,
+    onToggleAll,
     lang = 'vi',
 }: {
     sections: { title: string; rows: Row[]; isPctSection?: boolean }[];
@@ -30,6 +50,9 @@ export function SectionedTable({
     divisor?: number;
     unitLabel?: string;
     showAllRows?: boolean;
+    onToggle?: (id: number) => void;
+    allOpen?: boolean;
+    onToggleAll?: () => void;
     lang?: 'vi' | 'en';
 }) {
     const copy = translations[lang].financials;
@@ -49,8 +72,7 @@ export function SectionedTable({
         return <div className="text-center py-8 text-gray-400 text-sm">{copy.noData}</div>;
     }
 
-    const sortedRows = [...rows].sort((a, b) => periodSortKey(b) - periodSortKey(a));
-    const displayRows = sortedRows;
+    const displayRows = [...rows].sort((a, b) => periodSortKey(b) - periodSortKey(a));
     const periodKey = (row: any) => `${row?.year ?? row?.year_report ?? ''}-${row?.quarter ?? row?.quarter_report ?? 0}`;
     const latestMobileRow = [...displayRows].sort((a, b) => periodSortKey(b) - periodSortKey(a))[0];
     const mobileRow = displayRows.find(row => periodKey(row) === mobilePeriodKey) ?? latestMobileRow ?? displayRows[0];
@@ -68,11 +90,20 @@ export function SectionedTable({
     const getDisplayValue = (row: any, line: Row, isPct: boolean) =>
         cellText(row, { ...line, isPct }, divisor ?? 1_000_000_000, showAllRows);
 
+    const toggleAll = onToggleAll && (
+        <button type="button" onClick={onToggleAll} className="whitespace-nowrap rounded text-xs font-medium text-blue-700 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-blue-300">
+            {allOpen ? copy.collapseAll : copy.expandAll}
+        </button>
+    );
+
     return (
         <>
             <div className="space-y-2 px-1 pb-1 md:hidden">
                 <div className="flex items-center justify-between gap-3 px-3 pt-2">
-                    <span className="text-xs text-gray-400 dark:text-slate-500">{unitLabel}</span>
+                    <div className="flex items-center gap-3">
+                        <span className="text-xs text-gray-400 dark:text-slate-500">{unitLabel}</span>
+                        {toggleAll}
+                    </div>
                     {mobileRow && (
                         <label className="sr-only" htmlFor="financial-mobile-period">{localizedCopy[lang].components_StockDetail_KeyStatsTable.period}</label>
                     )}
@@ -95,11 +126,11 @@ export function SectionedTable({
                         {section.rows.map((rowDef, rowIdx) => {
                             const isPct = rowDef.isPct ?? section.isPctSection ?? false;
                             return (
-                                <div key={`mobile-${sectionIdx}-${rowIdx}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-gray-100 px-3 py-3 dark:border-slate-800/60">
-                                    <span className={cx(
+                                <div key={rowDef.id ?? `mobile-${sectionIdx}-${rowIdx}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-gray-100 px-3 py-3 dark:border-slate-800/60">
+                                    <div className={cx(
                                         'min-w-0 text-sm leading-5 text-gray-700 dark:text-slate-300',
                                         rowDef.indent === undefined ? '' : { 2: 'pl-4', 4: 'pl-8' }[rowDef.indent] ?? INDENT[0],
-                                    )}>{rowDef.label}</span>
+                                    )}><LineLabel line={rowDef} onToggle={onToggle} /></div>
                                     <span className={cx(
                                         'whitespace-nowrap text-right text-sm tabular-nums text-gray-800 dark:text-slate-100',
                                         rowDef.indent === 0 ? 'font-semibold' : '',
@@ -118,6 +149,7 @@ export function SectionedTable({
                         <th className="sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] text-left md:min-w-[230px] md:max-w-none">
                             <span>{copy.metric}</span>
                             {unitLabel && <span className="ml-2 text-[10px] font-normal text-gray-400 dark:text-slate-500">{unitLabel}</span>}
+                            {toggleAll && <span className="ml-3">{toggleAll}</span>}
                         </th>
                         {displayRows.map((row, i) => {
                             const { label, isForecast } = renderPeriod(row);
@@ -152,12 +184,12 @@ export function SectionedTable({
                             {section.rows.map((rowDef, rowIdx) => {
                                 const isPct = rowDef.isPct ?? section.isPctSection ?? false;
                                 return (
-                                    <tr key={`${sectionIdx}-${rowIdx}`} className="border-b border-gray-100 dark:border-slate-800/60">
+                                    <tr key={rowDef.id ?? `${sectionIdx}-${rowIdx}`} className="border-b border-gray-100 dark:border-slate-800/60">
                                         <td className={cx(
                                             'sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] bg-white px-3 py-2.5 text-gray-700 dark:bg-[#111827] dark:text-slate-300 md:min-w-[230px] md:max-w-[360px] md:px-4',
                                             rowDef.indent === undefined ? '' : INDENT[rowDef.indent],
                                         )}>
-                                            <span className="block whitespace-normal break-words">{rowDef.label}</span>
+                                            <LineLabel line={rowDef} onToggle={onToggle} />
                                         </td>
                                         {displayRows.map((row, i) => (
                                             <td key={i} className={cx(
