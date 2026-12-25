@@ -22,12 +22,9 @@ from backend.services.financial_export.fields import (
     FINANCIAL_TABLE_BY_ID,
     STOCK_METRICS_HISTORY_TABLE,
     STOCK_METRICS_TABLE,
-    all_selected_tickers_are_banks,
     database_financial_labels,
     export_fields,
     financial_labels,
-    reconciled_financial_fields,
-    vietcap_template_fields,
 )
 from backend.services.financial_export.metrics import (
     append_metric_source_note,
@@ -234,13 +231,6 @@ def financial_bulk_export():
                 workbook = Workbook(write_only=not single_ticker)
                 if single_ticker:
                     workbook.remove(workbook.active)
-                template_fields = (
-                    vietcap_template_fields(
-                        connection, tickers[0], all_selected_tickers_are_banks(connection),
-                    )
-                    if single_ticker
-                    else {}
-                )
                 dictionary_rows = []
                 for _, table, sheet_name in selected_tables:
                     worksheet = workbook.create_sheet(sheet_name[:31])
@@ -252,38 +242,16 @@ def financial_bulk_export():
                         write_stock_metrics_history_worksheet(worksheet, tickers)
                         append_metric_source_note(worksheet)
                         continue
-                    labels = {
-                        **database_financial_labels(connection, table),
-                        **financial_labels(table),
-                    }
-                    template_rows = template_fields.get(table, ())
-                    reconciled = set()
-                    if template_rows:
-                        supplemental = reconciled_financial_fields(
-                            connection, table, period_clause, period_params,
-                        )
-                        reconciled = set(supplemental)
-                        fields = list(dict.fromkeys(
-                            [field for field, _, _ in template_rows] + supplemental
-                        ))
-                    else:
-                        fields = export_fields(connection, table, period_clause, period_params)
                     if single_ticker:
-                        sheet_labels = {
-                            **labels,
-                            **{
-                                field: label for field, label, _ in template_rows
-                                if field not in reconciled and language() == "vi"
-                            },
-                        }
-                        template_levels = {
-                            field: level for field, _, level in template_rows if level
-                        }
                         style_single_ticker_worksheet(
-                            connection, worksheet, tickers[0], table, fields, sheet_labels,
-                            period_clause, period_params, template_levels,
+                            connection, worksheet, tickers[0], table, period_clause, period_params,
                         )
                     else:
+                        labels = {
+                            **database_financial_labels(connection, table),
+                            **financial_labels(table),
+                        }
+                        fields = export_fields(connection, table, period_clause, period_params)
                         append_financial_worksheet_rows(
                             worksheet, connection, table, fields, period_clause, period_params,
                         )

@@ -2,12 +2,10 @@
 
 import logging
 from backend.services.export_labels import language, localized
-import io
 import json
 import re
 import sqlite3
 from functools import lru_cache
-from backend.r2 import get_r2_client
 
 logger = logging.getLogger(__name__)
 
@@ -73,9 +71,6 @@ STOCK_METRIC_COLUMNS = (
     ("loans_growth", "Tăng trưởng tín dụng", "percent"),
     ("deposit_growth", "Tăng trưởng tiền gửi", "percent"),
 )
-
-
-VIETCAP_TEMPLATE_FIELDS_CACHE: dict[str, dict[str, tuple[tuple[str, str, int], ...]]] = {}
 
 
 FINANCIAL_META_COLUMNS = {
@@ -212,180 +207,40 @@ def financial_labels(section: str | None = None) -> dict[str, str]:
 
 
 @lru_cache(maxsize=1)
-def vietcap_field_hierarchy() -> dict[str, dict[str, int]]:
-    """Return Vietcap's statement nesting levels keyed by statement field."""
-    path = ROOT / "config" / "vci_field_codes.json"
-    try:
-        payload = json.loads(path.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-    return {
-        section: {
-            str(entry.get("field") or "").lower(): int(entry.get("level") or 1)
-            for entry in entries
-            if entry.get("field")
-        }
-        for section, entries in payload.items()
-        if isinstance(entries, list)
-    }
+def vietcap_layouts() -> dict:
+    """Rows of Vietcap's own workbooks: one fixed layout per company type.
 
-
-
-
-def vietcap_template_fields(
-    connection: sqlite3.Connection,
-    ticker: str,
-    use_data_matching: bool,
-) -> dict[str, tuple[tuple[str, str, int], ...]]:
-    """Read the exact visible field sequence from Vietcap's source workbook.
-
-    The schema includes many conditional fields.  A source workbook is the only
-    reliable way to know which of those Vietcap exposes for a given company.
+    Each row is [field, label, indent] plus an English label where the field
+    dictionary has none. Field "" is a heading; "0" is a line Vietcap always fills with zero.
     """
-    ticker = ticker.upper()
-    cached = VIETCAP_TEMPLATE_FIELDS_CACHE.get(ticker)
-    if cached is not None:
-        return cached
+    return json.loads((ROOT / "config" / "vietcap_layouts.json").read_text(encoding="utf-8"))
 
-    r2_client = get_r2_client()
-    if not r2_client.is_configured:
-        return {}
-    downloaded = r2_client.download_excel(ticker)
-    content = downloaded.get("content") if downloaded.get("success") else None
-    if not isinstance(content, bytes):
-        return {}
 
-    try:
-        from openpyxl import load_workbook
 
-        # Matching rows to database fields requires random cell access; these
-        # source workbooks are small enough to keep in memory.
-        workbook = load_workbook(io.BytesIO(content), read_only=False, data_only=False)
-    except Exception:
-        logger.warning("Could not use Vietcap workbook as template for %s", ticker)
-        return {}
 
-    try:
-        payload = json.loads((ROOT / "config" / "vci_field_codes.json").read_text(encoding="utf-8"))
-    except Exception:
-        return {}
+def company_type(connection: sqlite3.Connection, ticker: str) -> str:
+    """Banks, brokers and insurers each report income in their own field family."""
+    columns = [row[1] for row in connection.execute("PRAGMA table_info(income_statement)")]
+    for kind, prefix in (("bank", "isb"), ("broker", "iss"), ("insurer", "isi")):
+        fields = [column for column in columns if re.fullmatch(prefix + r"\d+", column)]
+        filled = " OR ".join(f"COALESCE({quote_identifier(field)}, 0) != 0" for field in fields)
+        if fields and connection.execute(
+            f"SELECT 1 FROM income_statement WHERE ticker = ? AND year_report >= 2018 AND ({filled}) LIMIT 1",
+            (ticker.upper(),),
+        ).fetchone():
+            return kind
+    return "company"
 
-    template_sheets = {
-        "balance_sheet": ("Balance Sheet", "BALANCE_SHEET"),
-        "income_statement": ("Income Statement", "INCOME_STATEMENT"),
-        "cash_flow": ("Cash Flow", "CASH_FLOW"),
-        "note": ("Note", "NOTE"),
-    }
-    result: dict[str, tuple[tuple[str, str, int], ...]] = {}
-    try:
-        for table, (sheet_name, section) in template_sheets.items():
-            if sheet_name not in workbook.sheetnames:
-                continue
-            entries = payload.get(section, [])
-            if not isinstance(entries, list):
-                continue
-            worksheet = workbook[sheet_name]
-            fields_by_label: dict[str, list[str]] = {}
-            for entry in entries:
-                label = str(entry.get("titleVi") or "").strip()
-                field = str(entry.get("field") or "").lower()
-                if label and field:
-                    fields_by_label.setdefault(label, []).append(field)
 
-            fields = [
-                row[1] for row in connection.execute(f"PRAGMA table_info({table})")
-                if row[1] not in FINANCIAL_META_COLUMNS
-            ]
-            quoted_fields = ", ".join(f"{quote_identifier(field)}" for field in fields)
-            db_rows = connection.execute(
-                f"SELECT year_report, quarter_report, {quoted_fields} FROM {table} "
-                "WHERE ticker = ?",
-                [ticker],
-            ).fetchall()
-            db_values = {
-                (int(row[0]), int(row[1] or 0)): dict(zip(fields, row[2:]))
-                for row in db_rows
-            }
-            period_columns: list[tuple[int, tuple[int, int]]] = []
-            for column in range(2, worksheet.max_column + 1):
-                value = worksheet.cell(11, column).value
-                if isinstance(value, (int, float)):
-                    period_columns.append((column, (int(value), 0)))
-                    continue
-                match = re.fullmatch(r"Q([1-4])\s+(\d{4})", str(value or "").strip())
-                if match:
-                    period_columns.append((column, (int(match.group(2)), int(match.group(1)))))
 
-            last_template_row = next(
-                (
-                    row_index - 1 for row_index in range(12, worksheet.max_row + 1)
-                    if str(worksheet.cell(row_index, 1).value or "").strip() == "Liên Hệ"
-                ),
-                worksheet.max_row,
-            )
-            rows: list[tuple[str, str, int]] = []
-            used_fields: set[str] = set()
-            label_occurrences: dict[str, int] = {}
-            for row_index in range(12, worksheet.max_row + 1):
-                label = str(worksheet.cell(row_index, 1).value or "").strip()
-                if not label:
-                    continue
-                candidates = fields_by_label.get(label, [])
-                occurrence = label_occurrences.get(label, 0)
-                label_occurrences[label] = occurrence + 1
-                source_values = {
-                    period: worksheet.cell(row_index, column).value
-                    for column, period in period_columns
-                }
-                has_source_data = any(value is not None for value in source_values.values())
-                if not has_source_data and not candidates:
-                    continue
-                field = candidates[occurrence] if occurrence < len(candidates) else None
 
-                best_field = None
-                best_score = 0
-                # Bank workbooks use several labels that differ from the shared
-                # field map. Match those statements by historical data vectors.
-                # Note labels already map one-to-one, so avoid a costly scan of
-                # its 1,400-column schema.
-                if use_data_matching and table != "note":
-                    for candidate in fields:
-                        if candidate in used_fields:
-                            continue
-                        matches = comparisons = mismatches = 0
-                        for period, source_value in source_values.items():
-                            db_row = db_values.get(period)
-                            if db_row is None or source_value is None:
-                                continue
-                            db_value = db_row.get(candidate)
-                            comparisons += 1
-                            try:
-                                equal = abs(float(source_value or 0) - float(db_value or 0)) < 0.5
-                            except (TypeError, ValueError):
-                                equal = source_value == db_value
-                            if equal:
-                                matches += 1
-                            else:
-                                mismatches += 1
-                        if comparisons and not mismatches and matches > best_score:
-                            best_field, best_score = candidate, matches
-                if best_field is not None:
-                    field = best_field
-                if field and field not in used_fields:
-                    rows.append((field, label, 0))
-                    used_fields.add(field)
-                elif use_data_matching and row_index <= last_template_row:
-                    style = worksheet.cell(row_index, 1)
-                    indent = int(style.alignment.indent or 0)
-                    level = 1 if style.font.bold else max(2, indent // 2 + 1)
-                    rows.append((f"__template_blank_{table}_{row_index}", label, level))
-            if rows:
-                result[table] = tuple(rows)
-    finally:
-        workbook.close()
-    if result:
-        VIETCAP_TEMPLATE_FIELDS_CACHE[ticker] = result
-    return result
+def workbook_rows(connection: sqlite3.Connection, ticker: str, table: str) -> list[tuple[str, str, int]]:
+    """(field, label, indent) for every line of a single-company sheet, in Vietcap's order."""
+    rows = vietcap_layouts()[company_type(connection, ticker)][table]
+    if language() == "vi":
+        return [(row[0], row[1], row[2]) for row in rows]
+    labels = {**database_financial_labels(connection, table), **financial_labels(table)}
+    return [(row[0], row[3] if len(row) > 3 else labels.get(row[0], row[1]), row[2]) for row in rows]
 
 
 

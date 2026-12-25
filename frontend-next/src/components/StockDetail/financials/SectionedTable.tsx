@@ -1,43 +1,56 @@
 'use client';
 
 import { DataTable } from '@/components/ui/DataTable';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { cx } from '@/lib/utils';
 import { translations } from '@/lib/i18n/translations';
 import { localizedCopy } from '@/lib/i18n/copy';
-import { fmt, fmtPct, periodSortKey, renderPeriod } from './format';
+import { cellText, periodSortKey, renderPeriod } from './format';
+
+// Broker notes run to 642 lines; render more as the reader scrolls down.
+const BATCH = 120;
+const INDENT: Record<number, string> = { 0: 'font-semibold text-gray-900 dark:text-white', 2: '!pl-8', 4: '!pl-12' };
+
+type Row = { key: string; label: string; indent?: number; unit?: 'number' | 'percent'; isPct?: boolean; isMultiple?: boolean };
 
 // ── Sectioned Table Component ─────────────────────────────────────────────────
 
 export function SectionedTable({
     sections,
     rows,
-    getRowLabel,
     getSectionTitle,
     divisor,
     unitLabel,
     showAllRows = false,
-    chronological = false,
     lang = 'vi',
 }: {
-    sections: { title: string; rows: { key: string; label: string; isTotal?: boolean; isGrandTotal?: boolean; isPct?: boolean; isMultiple?: boolean; indent?: boolean }[]; isPctSection?: boolean }[];
+    sections: { title: string; rows: Row[]; isPctSection?: boolean }[];
     rows: any[];
-    getRowLabel?: (key: string, fallback: string) => string;
     getSectionTitle?: (rawTitle: string) => string;
     divisor?: number;
     unitLabel?: string;
     showAllRows?: boolean;
-    chronological?: boolean;
     lang?: 'vi' | 'en';
 }) {
     const copy = translations[lang].financials;
     const [mobilePeriodKey, setMobilePeriodKey] = useState('');
+    const [limit, setLimit] = useState(BATCH);
+    const endRef = useRef<HTMLDivElement>(null);
+    const hasMore = sections.some(section => section.rows.length > limit);
+    useEffect(() => {
+        if (!hasMore || !endRef.current) return;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) setLimit(count => count + BATCH);
+        }, { rootMargin: '1200px' });
+        observer.observe(endRef.current);
+        return () => observer.disconnect();
+    }, [hasMore, limit, rows]);
     if (!rows || rows.length === 0) {
         return <div className="text-center py-8 text-gray-400 text-sm">{copy.noData}</div>;
     }
 
     const sortedRows = [...rows].sort((a, b) => periodSortKey(b) - periodSortKey(a));
-    const displayRows = chronological ? [...sortedRows].reverse() : sortedRows;
+    const displayRows = sortedRows;
     const periodKey = (row: any) => `${row?.year ?? row?.year_report ?? ''}-${row?.quarter ?? row?.quarter_report ?? 0}`;
     const latestMobileRow = [...displayRows].sort((a, b) => periodSortKey(b) - periodSortKey(a))[0];
     const mobileRow = displayRows.find(row => periodKey(row) === mobilePeriodKey) ?? latestMobileRow ?? displayRows[0];
@@ -45,31 +58,15 @@ export function SectionedTable({
     // Companies report different items: drop rows without data, then headings left without rows.
     const shown = sections.map(section => ({
         ...section,
-        rows: showAllRows ? section.rows : section.rows.filter(({ key, isMultiple }) =>
+        rows: showAllRows ? section.rows.slice(0, limit) : section.rows.filter(({ key, isMultiple }) =>
             displayRows.some(row => Math.abs(Number(row[key] ?? 0)) > (isMultiple ? 0.001 : 0.01))),
     })).filter(section => section.rows.length > 0);
     if (shown.length === 0) {
         return <div className="text-center py-8 text-gray-400 text-sm">{copy.noData}</div>;
     }
 
-    const getDisplayValue = (row: any, key: string, forcePct?: boolean, forceMultiple?: boolean): string => {
-        const rawValue = row[key];
-        if (rawValue === null || rawValue === undefined || rawValue === '') return '-';
-        const v = Number(rawValue);
-        if (Number.isNaN(v)) return '-';
-        if (forcePct) {
-            if (Math.abs(v) < 0.0001) return '-';
-            return fmtPct(v);
-        }
-        if (forceMultiple) {
-            if (Math.abs(v) < 0.001) return showAllRows ? '0' : '-';
-            return v % 1 === 0 ? v.toFixed(0) : v.toFixed(2);
-        }
-        if (Math.abs(v) < 0.01) return showAllRows ? '0' : '-';
-        const effectiveDivisor = divisor ?? 1_000_000_000;
-        const amount = v / effectiveDivisor;
-        return fmt(amount, Math.abs(amount) >= 1000 ? 0 : Math.abs(amount) >= 10 ? 1 : 2);
-    };
+    const getDisplayValue = (row: any, line: Row, isPct: boolean) =>
+        cellText(row, { ...line, isPct }, divisor ?? 1_000_000_000, showAllRows);
 
     return (
         <>
@@ -92,30 +89,21 @@ export function SectionedTable({
                 </div>
                 {shown.map((section, sectionIdx) => (
                     <React.Fragment key={`mobile-${sectionIdx}`}>
-                        <div className="border-y border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/40">
+                        {section.title && <div className="border-y border-slate-100 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-800/40">
                             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{getSectionTitle ? getSectionTitle(section.title) : section.title}</span>
-                        </div>
+                        </div>}
                         {section.rows.map((rowDef, rowIdx) => {
-                            const isMultiple = rowDef.isMultiple ?? false;
-                            const isTotal = rowDef.isTotal ?? false;
-                            const isGrandTotal = rowDef.isGrandTotal ?? false;
-                            const isIndented = rowDef.indent ?? false;
                             const isPct = rowDef.isPct ?? section.isPctSection ?? false;
-                            const label = getRowLabel ? getRowLabel(rowDef.key, rowDef.label) : rowDef.label;
                             return (
-                                <div key={`mobile-${sectionIdx}-${rowIdx}`} className={cx(
-                                    'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-gray-100 px-3 py-3 dark:border-slate-800/60',
-                                    isGrandTotal || isTotal ? 'bg-slate-50 dark:bg-slate-800/50' : '',
-                                )}>
+                                <div key={`mobile-${sectionIdx}-${rowIdx}`} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-gray-100 px-3 py-3 dark:border-slate-800/60">
                                     <span className={cx(
                                         'min-w-0 text-sm leading-5 text-gray-700 dark:text-slate-300',
-                                        isTotal || isGrandTotal ? 'font-semibold text-gray-900 dark:text-white' : '',
-                                        isIndented ? 'pl-4 italic text-gray-500 dark:text-slate-400' : '',
-                                    )}>{label}</span>
+                                        rowDef.indent === undefined ? '' : { 2: 'pl-4', 4: 'pl-8' }[rowDef.indent] ?? INDENT[0],
+                                    )}>{rowDef.label}</span>
                                     <span className={cx(
                                         'whitespace-nowrap text-right text-sm tabular-nums text-gray-800 dark:text-slate-100',
-                                        isTotal || isGrandTotal ? 'font-semibold' : '',
-                                    )}>{mobileRow ? getDisplayValue(mobileRow, rowDef.key, isPct, isMultiple) : '-'}</span>
+                                        rowDef.indent === 0 ? 'font-semibold' : '',
+                                    )}>{mobileRow ? getDisplayValue(mobileRow, rowDef, isPct) : '-'}</span>
                                 </div>
                             );
                         })}
@@ -153,55 +141,31 @@ export function SectionedTable({
                 <tbody>
                     {shown.map((section, sectionIdx) => (
                         <React.Fragment key={sectionIdx}>
-                            <tr>
+                            {section.title && <tr>
                                 <td className="sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] border-y border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-[#172031] md:min-w-[230px] md:max-w-none">
                                     <span className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">{getSectionTitle ? getSectionTitle(section.title) : section.title}</span>
                                 </td>
                                 {displayRows.length > 0 && (
                                     <td colSpan={displayRows.length} className="border-y border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-[#172031]" />
                                 )}
-                            </tr>
+                            </tr>}
                             {section.rows.map((rowDef, rowIdx) => {
-                                const isGrandTotal = rowDef.isGrandTotal ?? false;
-                                const isTotal = rowDef.isTotal ?? false;
                                 const isPct = rowDef.isPct ?? section.isPctSection ?? false;
-                                const isMultiple = (rowDef as any).isMultiple ?? false;
-                                const isIndented = rowDef.indent ?? false;
-
-                                // Sticky labels must fully cover period values scrolling underneath.
-                                const bgClass = isGrandTotal || isTotal
-                                    ? 'bg-slate-50 dark:bg-[#182132]'
-                                    : isIndented
-                                        ? 'bg-gray-50 dark:bg-[#151d2d]'
-                                        : 'bg-white dark:bg-[#111827]';
-
-                                const label = getRowLabel ? getRowLabel(rowDef.key, rowDef.label) : rowDef.label;
-
                                 return (
-                                    <tr
-                                        key={`${sectionIdx}-${rowIdx}`}
-                                        className={cx(
-                                            'border-b border-gray-100 dark:border-slate-800/60',
-                                            isGrandTotal ? 'border-t border-slate-300 dark:border-slate-600' : '',
-                                        )}
-                                    >
+                                    <tr key={`${sectionIdx}-${rowIdx}`} className="border-b border-gray-100 dark:border-slate-800/60">
                                         <td className={cx(
-                                            'sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] px-3 py-2.5 md:min-w-[230px] md:max-w-none md:px-4',
-                                            bgClass,
-                                            isGrandTotal ? 'font-semibold text-gray-900 dark:text-white' : '',
-                                            isTotal ? 'font-medium text-gray-800 dark:text-slate-100' : '',
-                                            !isTotal && !isGrandTotal ? 'text-gray-700 dark:text-slate-300' : '',
-                                            isIndented ? '!pl-8 italic text-gray-500 dark:text-slate-400' : '',
+                                            'sticky left-0 z-10 w-[208px] min-w-[208px] max-w-[208px] bg-white px-3 py-2.5 text-gray-700 dark:bg-[#111827] dark:text-slate-300 md:min-w-[230px] md:max-w-[360px] md:px-4',
+                                            rowDef.indent === undefined ? '' : INDENT[rowDef.indent],
                                         )}>
-                                            <span className="block truncate md:whitespace-nowrap" title={label}>{label}</span>
+                                            <span className="block whitespace-normal break-words">{rowDef.label}</span>
                                         </td>
                                         {displayRows.map((row, i) => (
                                             <td key={i} className={cx(
-                                                'min-w-[104px] px-3 py-2.5 text-right tabular-nums whitespace-nowrap md:px-4',
-                                                bgClass,
-                                                isGrandTotal ? 'font-semibold text-gray-900 dark:text-white' : i === 0 ? 'text-gray-800 dark:text-slate-100' : 'text-gray-700 dark:text-slate-300',
+                                                'min-w-[104px] whitespace-nowrap bg-white px-3 py-2.5 text-right tabular-nums dark:bg-[#111827] md:px-4',
+                                                i === 0 ? 'text-gray-800 dark:text-slate-100' : 'text-gray-700 dark:text-slate-300',
+                                                rowDef.indent === 0 ? 'font-semibold' : '',
                                             )}>
-                                                {getDisplayValue(row, rowDef.key, isPct, isMultiple)}
+                                                {getDisplayValue(row, rowDef, isPct)}
                                             </td>
                                         ))}
                                     </tr>
@@ -213,6 +177,7 @@ export function SectionedTable({
                     </DataTable>
                 </div>
             </div>
+            {hasMore && <div ref={endRef} aria-hidden />}
         </>
     );
 }

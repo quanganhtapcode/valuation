@@ -5,6 +5,7 @@ import io
 import csv
 import sqlite3
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from backend.services.financial_export.fields import (
     CSV_METADATA_HEADERS,
     STOCK_METRIC_COLUMNS,
@@ -13,7 +14,7 @@ from backend.services.financial_export.fields import (
     financial_labels,
     is_empty_financial_value,
     quote_identifier,
-    vietcap_field_hierarchy,
+    workbook_rows,
 )
 from backend.services.financial_export.metrics import (
     STOCK_METRICS_SOURCE_NOTE_EN,
@@ -202,12 +203,14 @@ def append_financial_worksheet_rows(
 
 
 
-def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, ticker: str, table: str, fields: list[str], labels: dict[str, str], period_clause: str, period_params: list[int | str], field_levels: dict[str, int] | None = None) -> None:
-    """Render one statement with the period hierarchy used by Vietcap workbooks."""
+def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, ticker: str, table: str, period_clause: str, period_params: list[int | str]) -> None:
+    """Render one statement cell for cell like Vietcap's workbook, without its logo and contact lines."""
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
 
-    data_fields = [field for field in fields if not field.startswith("__template_blank_")]
+    lines = workbook_rows(connection, ticker, table)
+    available = {row[1] for row in connection.execute(f"PRAGMA table_info({table})")}
+    data_fields = list(dict.fromkeys(field for field, _, _ in lines if field in available))
     quoted_fields = ", ".join(f'f.{quote_identifier(field)}' for field in data_fields)
     selected_fields = f", {quoted_fields}" if quoted_fields else ""
     rows = connection.execute(
@@ -234,7 +237,6 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
     child_label_font = Font(name="Calibri", size=11)
     header_fill = PatternFill("solid", fgColor=dark_blue)
     header_alignment = Alignment(horizontal="center", vertical="center")
-    number_alignment = Alignment(horizontal="right", vertical="center")
     header_border = Border(left=thin_blue, right=thin_blue, top=thin_blue, bottom=thin_blue)
 
     worksheet.freeze_panes = None
@@ -242,25 +244,24 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
     worksheet.page_setup.orientation = "landscape"
     worksheet.page_setup.fitToWidth = 1
     worksheet.page_setup.fitToHeight = 0
-    worksheet.print_title_rows = "1:8"
+    worksheet.print_title_rows = "10:11"
     worksheet.column_dimensions["A"].width = 50.83203125
-    data_column_width = {
-        "balance_sheet": 16.89453125,
-        "note": 15.89453125,
-    }.get(table, 16.4609375)
+    for row_index, height in {1: 17.5, 2: 17.5, 3: 40, 10: 16, 11: 16}.items():
+        worksheet.row_dimensions[row_index].height = height
 
     metadata = (
-        (localized("Ngày xuất", "Export date"), datetime.utcnow().strftime("%d/%m/%Y")),
-        (localized("Mã cổ phiếu", "Ticker"), ticker),
-        (localized("Kỳ", "Period"), localized("Năm, Quý", "Annual, quarterly") if annual_rows and quarterly_rows
+        (localized("Ngày xuất", "Export date"), datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%d/%m/%Y")),
+        (localized("Mã", "Ticker"), ticker),
+        (localized("Thời gian", "Period"), localized("Năm, Quý", "Annual, quarterly") if annual_rows and quarterly_rows
          else localized("Năm", "Annual") if annual_rows else localized("Quý", "Quarterly")),
-        (localized("Đơn vị", "Unit"), "VND"),
+        (localized("Tiền tệ", "Currency"), "VND"),
     )
-    for row_index, (label, value) in enumerate(metadata, start=1):
+    for row_index, (label, value) in enumerate(metadata, start=4):
         label_cell = worksheet.cell(row_index, 1, label)
         value_cell = worksheet.cell(row_index, 2, value)
         label_cell.font, label_cell.fill, label_cell.border = metadata_label_font, header_fill, header_border
-        value_cell.font, value_cell.border = body_font, header_border
+        label_cell.alignment = Alignment(horizontal="left", vertical="center")
+        value_cell.font, value_cell.border = Font(name="Calibri", size=12), header_border
         worksheet.row_dimensions[row_index].height = 16
 
     annual_start = 2
@@ -270,40 +271,33 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
     last_column = quarterly_end or annual_end or 2
 
     if annual_rows:
-        worksheet.merge_cells(start_row=7, start_column=annual_start, end_row=7, end_column=annual_end)
-        cell = worksheet.cell(7, annual_start, localized("Năm", "Annual"))
+        worksheet.merge_cells(start_row=10, start_column=annual_start, end_row=10, end_column=annual_end)
+        cell = worksheet.cell(10, annual_start, localized("Năm", "Annual"))
         cell.font, cell.fill, cell.alignment, cell.border = header_font, header_fill, header_alignment, header_border
     if quarterly_rows:
-        worksheet.merge_cells(start_row=7, start_column=quarterly_start, end_row=7, end_column=quarterly_end)
-        cell = worksheet.cell(7, quarterly_start, localized("Quý", "Quarterly"))
+        worksheet.merge_cells(start_row=10, start_column=quarterly_start, end_row=10, end_column=quarterly_end)
+        cell = worksheet.cell(10, quarterly_start, localized("Quý", "Quarterly"))
         cell.font, cell.fill, cell.alignment, cell.border = header_font, header_fill, header_alignment, header_border
     for column in range(2, last_column + 1):
         letter = get_column_letter(column)
-        worksheet.column_dimensions[letter].width = data_column_width
+        worksheet.column_dimensions[letter].width = 17.5
         if annual_rows and quarterly_rows and column == quarterly_start - 1:
-            worksheet.column_dimensions[letter].width = 3
+            worksheet.column_dimensions[letter].width = 14.33
             continue
         period = annual_rows[column - annual_start] if annual_rows and annual_start <= column <= annual_end else quarterly_rows[column - quarterly_start] if quarterly_rows and quarterly_start <= column <= quarterly_end else None
         if period:
             value = period[0] if not period[1] else f"Q{period[1]} {period[0]}"
-            cell = worksheet.cell(8, column, value)
+            cell = worksheet.cell(11, column, value)
             cell.font, cell.fill, cell.alignment, cell.border = header_font, header_fill, header_alignment, header_border
-    worksheet.row_dimensions[7].height = 16
-    worksheet.row_dimensions[8].height = 16
+    for row_index in (10, 11):
+        cell = worksheet.cell(row_index, 1)
+        cell.font, cell.fill, cell.alignment, cell.border = header_font, header_fill, header_alignment, header_border
 
-    hierarchy = {**vietcap_field_hierarchy().get(table.upper(), {}), **(field_levels or {})}
     field_value_index = {field: index + 2 for index, field in enumerate(data_fields)}
-    for field_index, field in enumerate(fields):
-        row_index = field_index + 9
-        label_cell = worksheet.cell(row_index, 1, labels.get(field.lower(), field))
-        level = hierarchy.get(field.lower(), 1)
-        label_cell.font = label_font if level <= 1 else child_label_font
-        label_cell.alignment = Alignment(
-            horizontal="left",
-            vertical="center",
-            wrap_text=True,
-            indent=max(0, (level - 1) * 2),
-        )
+    for row_index, (field, label, indent) in enumerate(lines, start=12):
+        label_cell = worksheet.cell(row_index, 1, label)
+        label_cell.font = child_label_font if indent else label_font
+        label_cell.alignment = Alignment(horizontal="left", vertical=None if indent else "center", indent=indent)
         periods: list[tuple[int, sqlite3.Row | tuple]] = []
         periods.extend((annual_start + index, row) for index, row in enumerate(annual_rows))
         if quarterly_start is not None:
@@ -311,10 +305,15 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
         for column, period in periods:
             value_index = field_value_index.get(field)
             value = period[value_index] if value_index is not None else None
+            # Vietcap's workbooks start in 2018 and show 0, not a blank, for unreported items.
+            if value is None and field and period[0] >= 2018:
+                value = 0
+            if value is None:
+                continue
             cell = worksheet.cell(row_index, column, value)
-            cell.font, cell.alignment = body_font, number_alignment
+            cell.font = body_font
             if isinstance(value, (int, float)):
-                cell.number_format = "0.00%" if field == "rtq29" else "#,##0"
+                cell.number_format = "#,##0"
 
 
 

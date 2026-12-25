@@ -33,6 +33,7 @@ Các đường dẫn dưới đây là GET, trừ nơi ghi method khác. `{symbo
 | `/api/stocks/{symbol}/ratio-history`, `/ratio-series` | — | Object chứa các chuỗi chỉ số phục vụ biểu đồ |
 | `/api/stocks/{symbol}/financials` | `type=income\|balance\|cashflow\|ratio\|note`, `period=quarter\|year`, `limit` | Mảng bản ghi trực tiếp; mỗi bản ghi gồm kỳ báo cáo và các trường tài chính |
 | `/api/stocks/{symbol}/financials/fields` | `type` | `{ data: […], field_map, field_map_en }`, nhãn và cấu trúc trường |
+| `/api/stocks/{symbol}/financials/layout` | `type`, `label_lang` | `[{ key, label, indent, unit? }]`, các dòng đúng thứ tự như file Excel; `key` rỗng là tiêu đề, `"0"` là dòng luôn bằng 0 |
 | `/api/stocks/{symbol}/metrics` | — | `{ success, symbol, data: […] }`, bản ghi chỉ số gần nhất |
 | `/api/stocks/metrics` | `icb_l3` nếu lọc ngành | `{ success, count, icb_l3, data: […] }` |
 | `/api/stocks/metrics/sectors` | — | `{ success, sectors: […] }` |

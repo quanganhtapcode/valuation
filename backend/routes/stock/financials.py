@@ -6,10 +6,13 @@ import json
 import logging
 import os
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from flask import Blueprint, jsonify, request
 from backend.db import db_file
 from backend.market_standard import report_filter
+from backend.services.export_labels import language
+from backend.services.financial_export.fields import workbook_rows
 from backend.utils import validate_stock_symbol
 from .cache import _cache_get, _cache_set
 
@@ -24,6 +27,16 @@ _FALLBACK_METRIC_LABELS: dict[str, str] = {
     "bsb132": "Chỉ tiêu ngoại bảng (VCI chưa công bố title)",
     "cfb46": "CFB46 (VCI chưa công bố title)",
     "cfb47": "CFB47 (VCI chưa công bố title)",
+}
+
+_STATEMENT_TABLES = {
+    "income": "income_statement", "balance": "balance_sheet", "cashflow": "cash_flow", "note": "note",
+}
+
+# Lines that are not amounts of money: per-share figures, trading volumes, the capital ratio.
+_LINE_UNITS = {
+    **dict.fromkeys(("isa23", "isa24", "iss167", *(f"nos{code}" for code in (*range(96, 100), *range(104, 108), *range(112, 119)))), "number"),
+    "nob151": "percent",
 }
 
 def register(stock_bp: Blueprint) -> None:
@@ -244,6 +257,27 @@ def register(stock_bp: Blueprint) -> None:
 
         # No source has this report for the symbol.
         return jsonify([])
+
+    @stock_bp.route("/stocks/<symbol>/financials/layout")
+    def api_financial_layout(symbol: str):
+        """Lines of one statement in the order of the Excel export. Query: type, label_lang."""
+        is_valid, clean_symbol = validate_stock_symbol(symbol)
+        if not is_valid:
+            return jsonify({"error": clean_symbol}), 400
+        table = _STATEMENT_TABLES.get(request.args.get("type", "income").lower())
+        if not table or language() not in ("vi", "en"):
+            return jsonify({"error": "type must be income, balance, cashflow or note; label_lang vi or en"}), 400
+        cache_key = f"fin_layout_{clean_symbol}_{table}_{language()}"
+        cached = _cache_get(cache_key)
+        if cached is None:
+            with closing(sqlite3.connect(f"file:{db_file('financials')}?mode=ro", uri=True)) as connection:
+                cached = [
+                    {"key": field, "label": label.strip(), "indent": indent,
+                     **({"unit": _LINE_UNITS[field]} if field in _LINE_UNITS else {})}
+                    for field, label, indent in workbook_rows(connection, clean_symbol, table)
+                ]
+            _cache_set(cache_key, cached)
+        return jsonify(cached)
 
     @stock_bp.route("/financial-report-metrics/<symbol>")
     @stock_bp.route("/stock/<symbol>/financial-report-metrics")

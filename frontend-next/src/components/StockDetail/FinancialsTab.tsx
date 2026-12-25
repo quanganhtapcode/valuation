@@ -7,15 +7,20 @@ import { useEffect, useState } from 'react';
 import { fetchAPI } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
-import { getFieldCodes } from '@/lib/stock/fieldCodes';
 import { DownloadIcon, StockTabDropdown, StockTabIconButton } from './StockTabControls';
 import { KeyStatsTable, buildKeyStatsData } from './financials/KeyStatsTable';
 import { SectionedTable } from './financials/SectionedTable';
-import { specialNotes } from './financials/notes';
 import { SettingsPopover } from './financials/SettingsPopover';
 import { isBankStock, periodSortKey } from './financials/format';
-import { BALANCE_SECTIONS, BANK_BALANCE_SECTIONS, BANK_CASHFLOW_SECTIONS, BANK_INCOME_SECTIONS, BANK_KEY_METRICS, BANK_NOTES_SECTIONS, CASHFLOW_SECTIONS, INCOME_SECTIONS, NORMAL_KEY_METRICS, NORMAL_NOTES_SECTIONS, NOTE_LABELS_EN, RATIOS_SECTIONS } from './financials/sections';
-import { type DisplayMode, type DisplayUnit, type FinancialsTabProps, type ReportType } from './financials/types';
+import { BANK_KEY_METRICS, NORMAL_KEY_METRICS, RATIOS_SECTIONS } from './financials/sections';
+import { type DisplayMode, type DisplayUnit, type FinancialsTabProps, type LayoutRow, type ReportType } from './financials/types';
+
+const STATEMENTS: Partial<Record<ReportType, { type: string; data: 'income' | 'balance' | 'cashflow' | 'notes' }>> = {
+    income: { type: 'income', data: 'income' },
+    balance: { type: 'balance', data: 'balance' },
+    cashflow: { type: 'cashflow', data: 'cashflow' },
+    notes: { type: 'note', data: 'notes' },
+};
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
@@ -28,6 +33,7 @@ export default function FinancialsTab({
 }: FinancialsTabProps) {
     const [reportLoading, setReportLoading] = useState(false);
     const [activeTab, setActiveTab] = useState<ReportType>('ratios');
+    const [layouts, setLayouts] = useState<Record<string, LayoutRow[]>>({});
     const [loadedNotesKey, setLoadedNotesKey] = useState<string | null>(null);
     // Initialise from parent prop; 'year' maps to 'annual', 'quarter' to 'quarterly'
     const [displayMode, setDisplayModeState] = useState<DisplayMode>(
@@ -60,19 +66,6 @@ export default function FinancialsTab({
         { id: 'trillions', label: tFin.units.trillions, divisor: 1_000_000_000_000 },
     ]
 
-    const [fieldMap, setFieldMap] = useState<Record<string, { vi: string; en: string }>>({})
-
-    useEffect(() => {
-        getFieldCodes().then(setFieldMap)
-    }, [])
-
-    const rowLabel = (key: string, fallback: string): string => {
-        if (lang === 'en' && NOTE_LABELS_EN[key]) return NOTE_LABELS_EN[key]
-        const entry = fieldMap[key]
-        if (!entry) return fallback
-        return lang === "vi" ? entry.vi : entry.en
-    }
-
     const metricLabel = (key: string, fallback: string): string => {
         const labels = tFin.keyMetrics as Record<string, string>
         return labels[key] ?? fallback
@@ -80,28 +73,6 @@ export default function FinancialsTab({
 
     const sectionTitle = (rawTitle: string): string => {
         const map: Record<string, keyof typeof tFin.sections> = {
-            'Báo cáo kết quả kinh doanh': 'incomeStatement',
-            'Income Statement': 'incomeStatement',
-            'Kết quả kinh doanh ngân hàng': 'bankIncome',
-            'Bank Income Statement': 'bankIncome',
-            'Lợi nhuận': 'bankProfit',
-            'Profit': 'bankProfit',
-            'Margins': 'margins',
-            'Biên lợi nhuận': 'margins',
-            'Assets': 'assets',
-            'Tài sản': 'assets',
-            'Liabilities': 'liabilities',
-            'Nợ phải trả': 'liabilities',
-            'Equity': 'equity',
-            'Vốn chủ sở hữu': 'equity',
-            'Operating Activities': 'operatingActivities',
-            'Hoạt động kinh doanh': 'operatingActivities',
-            'Investing Activities': 'investingActivities',
-            'Hoạt động đầu tư': 'investingActivities',
-            'Financing Activities': 'financingActivities',
-            'Hoạt động tài chính': 'financingActivities',
-            'Summary': 'summary',
-            'Tóm tắt': 'summary',
             'Valuation': 'valuation',
             'Trailing Valuation': 'trailingValuation',
             'Growth Rates': 'growthRates',
@@ -112,24 +83,6 @@ export default function FinancialsTab({
         }
         const key = map[rawTitle]
         return key ? tFin.sections[key] : rawTitle
-    }
-
-    const notesSectionTitle = (rawTitle: string): string => {
-        if (lang === 'vi') return rawTitle
-        const labels: Record<string, string> = {
-            'Hàng tồn kho': 'Inventories',
-            'Cơ cấu doanh thu': 'Revenue breakdown',
-            'Chi phí sản xuất theo yếu tố': 'Cost of goods manufactured by factors',
-            'Doanh thu tài chính': 'Financial income',
-            'Chi phí tài chính': 'Financial expenses',
-            'Vay dài hạn': 'Long-term borrowings',
-            'Phân loại cho vay theo chất lượng nợ': 'Loan classification by credit quality',
-            'Phân loại cho vay theo kỳ hạn': 'Loan classification by tenor',
-            'Phân loại tiền gửi khách hàng': 'Customer deposit classification',
-            'Thu nhập lãi': 'Interest income',
-            'Chi phí lãi': 'Interest expense',
-        }
-        return labels[rawTitle] ?? rawTitle
     }
 
     // Keep parent period in sync when user changes mode
@@ -220,13 +173,26 @@ export default function FinancialsTab({
         return () => controller.abort();
     }, [activeTab, effectivePeriod, loadedNotesKey, symbol]);
 
+    // The statement tabs list the same lines, in the same order, as the Excel export.
+    const statement = STATEMENTS[activeTab];
+    const layoutKey = `${symbol}:${lang}:${activeTab}`;
+    const layout = layouts[layoutKey];
+    useEffect(() => {
+        if (!statement || layout) return;
+        const controller = new AbortController();
+        fetchAPI<LayoutRow[]>(apiUrl(`/stocks/${symbol}/financials/layout?type=${statement.type}&label_lang=${lang}`), { signal: controller.signal })
+            .then(rows => setLayouts(prev => ({ ...prev, [layoutKey]: Array.isArray(rows) ? rows : [] })))
+            .catch(() => { if (!controller.signal.aborted) setLayouts(prev => ({ ...prev, [layoutKey]: [] })); });
+        return () => controller.abort();
+    }, [lang, layout, layoutKey, statement, symbol]);
+
     // ── Render ────────────────────────────────────────────────────────────────
 
     const isBank = isBankStock(symbol, overviewData);
     const activeTabLabel = TABS.find(t => t.id === activeTab)?.label ?? 'Key Stats';
     const unitCopy = localizedCopy[lang].components_StockDetail_FinancialsTab;
     const unitLabel = displayUnit === 'billions' ? unitCopy.unitVNDBn : unitCopy.unitVNDTn;
-    const notes = specialNotes(reportData.notes, lang);
+    const divisor = DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor;
     const periodLabel = displayMode === 'annual' ? tFin.year : tFin.quarter;
 
     return (
@@ -242,7 +208,7 @@ export default function FinancialsTab({
             </div>
 
             <div className="overflow-hidden rounded-xl border border-gray-200 bg-white px-4 py-1 dark:border-slate-800 dark:bg-[#111827]">
-                {reportLoading ? (
+                {reportLoading || (statement && !layout) ? (
                     <div className="flex items-center justify-center p-12">
                         <div className="spinner" />
                     </div>
@@ -256,47 +222,19 @@ export default function FinancialsTab({
                                 lang={lang}
                                 data={buildKeyStatsData(overviewData, reportData.income, reportData.balance, reportData.cashflow)}
                                 getMetricLabel={metricLabel}
-                                divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
+                                divisor={divisor}
                             />
                         )}
 
-                        {/* Income Statement */}
-                        {activeTab === 'income' && (
+                        {/* Statements and notes */}
+                        {statement && (
                             <SectionedTable
-                                sections={isBank ? BANK_INCOME_SECTIONS : INCOME_SECTIONS}
-                                rows={reportData.income}
-                                getRowLabel={rowLabel}
-                                getSectionTitle={sectionTitle}
-                                divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
+                                key={activeTab}
+                                sections={[{ title: '', rows: layout }]}
+                                rows={reportData[statement.data]}
+                                divisor={divisor}
                                 unitLabel={unitLabel}
-                                showAllRows={isBank}
-                                chronological={isBank && displayMode === 'annual'}
-                                lang={lang}
-                            />
-                        )}
-
-                        {/* Balance Sheet */}
-                        {activeTab === 'balance' && (
-                            <SectionedTable
-                                sections={isBank ? BANK_BALANCE_SECTIONS : BALANCE_SECTIONS}
-                                rows={reportData.balance}
-                                getRowLabel={rowLabel}
-                                getSectionTitle={sectionTitle}
-                                divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
-                                unitLabel={unitLabel}
-                                lang={lang}
-                            />
-                        )}
-
-                        {/* Cash Flow */}
-                        {activeTab === 'cashflow' && (
-                            <SectionedTable
-                                sections={isBank ? BANK_CASHFLOW_SECTIONS : CASHFLOW_SECTIONS}
-                                rows={reportData.cashflow}
-                                getRowLabel={rowLabel}
-                                getSectionTitle={sectionTitle}
-                                divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
-                                unitLabel={unitLabel}
+                                showAllRows
                                 lang={lang}
                             />
                         )}
@@ -306,22 +244,8 @@ export default function FinancialsTab({
                             <SectionedTable
                                 sections={RATIOS_SECTIONS}
                                 rows={reportData.ratios}
-                                getRowLabel={rowLabel}
                                 getSectionTitle={sectionTitle}
-                                divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
-                                unitLabel={unitLabel}
-                                lang={lang}
-                            />
-                        )}
-
-                        {/* Notes (Thuyết minh) */}
-                        {activeTab === 'notes' && (
-                            <SectionedTable
-                                sections={notes ?? (isBank ? BANK_NOTES_SECTIONS : NORMAL_NOTES_SECTIONS)}
-                                rows={reportData.notes}
-                                getRowLabel={notes ? undefined : rowLabel}
-                                getSectionTitle={notes ? undefined : notesSectionTitle}
-                                divisor={DISPLAY_UNITS.find(u => u.id === displayUnit)?.divisor}
+                                divisor={divisor}
                                 unitLabel={unitLabel}
                                 lang={lang}
                             />
