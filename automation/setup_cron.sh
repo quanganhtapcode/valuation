@@ -35,15 +35,19 @@ CRON_STATS_FINANCIAL="5 16 * * 1-5 cd /var/www/valuation && bash automation/safe
 
 # ── Daily jobs ────────────────────────────────────────────────────────────────
 
-CRON_PRICE_HISTORY="0 18 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name price_history --db data/sqlite/vci_price_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python -m backend.updater.price_history\" >> logs/price_history_update.log 2>&1"
+# The source publishes each session at about 06:12 the next morning, so these run Tue-Sat.
+CRON_PRICE_HISTORY="25 6 * * 2-6 cd /var/www/valuation && bash automation/safe_run.sh --name price_history --db data/sqlite/vci_price_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python -m backend.updater.price_history\" >> logs/price_history_update.log 2>&1"
 
-CRON_RATIO_DAILY="10 18 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name ratio_daily --db data/sqlite/vci_ratio_daily.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.20 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_ratio_daily.py --db data/sqlite/vci_ratio_daily.sqlite --workers 1 --delay 1 --retries 2\" >> logs/cron_ratio_daily.log 2>&1"
+CRON_RATIO_DAILY="35 6 * * 2-6 cd /var/www/valuation && bash automation/safe_run.sh --name ratio_daily --db data/sqlite/vci_ratio_daily.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.20 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_ratio_daily.py --db data/sqlite/vci_ratio_daily.sqlite --workers 1 --delay 1 --retries 2\" >> logs/cron_ratio_daily.log 2>&1"
 
 CRON_SHAREHOLDERS="10 13 * * 0 cd /var/www/valuation && bash automation/safe_run.sh --name shareholders --db data/sqlite/vci_shareholders.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_shareholders.py --db data/sqlite/vci_shareholders.sqlite --workers 1 --delay 1 --retries 2\" >> logs/cron_shareholders.log 2>&1"
 
-CRON_INDEX_HISTORY="45 17 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name index_history --db data/sqlite/vci_index_history.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/vci_index_history.py --incremental --indexes VNINDEX,HNXIndex,HNXUpcomIndex,VN30 --start-page 0 --end-page 45 --size 50 --db data/sqlite/vci_index_history.sqlite --retries 3 --backoff 0.8\" >> logs/cron_index_history.log 2>&1"
+CRON_INDEX_HISTORY="20 6 * * 2-6 cd /var/www/valuation && bash automation/safe_run.sh --name index_history --db data/sqlite/vci_index_history.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/vci_index_history.py --incremental --indexes VNINDEX,HNXIndex,HNXUpcomIndex,VN30 --start-page 0 --end-page 45 --size 50 --db data/sqlite/vci_index_history.sqlite --retries 3 --backoff 0.8\" >> logs/cron_index_history.log 2>&1"
 
 CRON_VALUATION="30 18 * * * cd /var/www/valuation && bash automation/safe_run.sh --name valuation --db data/sqlite/vci_valuation.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_valuation.py --db data/sqlite/vci_valuation.sqlite\" >> logs/cron_valuation.log 2>&1"
+
+# Again after the morning publication, for market breadth.
+CRON_VALUATION_MORNING="${CRON_VALUATION/30 18 \* \* \* /50 6 * * 2-6 }"
 
 CRON_FINANCIALS="15 18 * * 0 cd /var/www/valuation && bash automation/safe_run.sh --name financials --check-pending --db data/sqlite/vci_financials.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.30 --keep-ratio 0.70 $RCLONE --command \".venv/bin/python scripts/fetch/vci_financials.py --db-path data/sqlite/vci_financials.sqlite --workers 3 --delay 0.12 --batch-size 40 --max-years 0 --max-quarters 0 --resume-missing --resume-since-hours 144\" >> logs/cron_financials.log 2>&1"
 
@@ -60,7 +64,8 @@ CRON_MACRO_HISTORY="30 1 * * * cd /var/www/valuation && bash automation/safe_run
 CRON_VIETNAM_MACRO="0 8 * * * cd /var/www/valuation && bash automation/safe_run.sh --name vietnam_macro --db data/sqlite/macro_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/vietnam_macro.py --db data/sqlite/macro_history.sqlite\" >> logs/cron_vietnam_macro.log 2>&1"
 
 # Official Vietnam and US economic release dates.
-CRON_ECON_CALENDAR="30 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_calendar --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_calendar.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_calendar.log 2>&1"
+# Off the ten-minute marks: the results job below holds the same database lock.
+CRON_ECON_CALENDAR="33 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_calendar --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_calendar.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_calendar.log 2>&1"
 # Forecasts and results: once a day, then every 10 minutes while a published release has no result.
 CRON_ECON_FIGURES="45 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
 CRON_ECON_RESULTS="*/10 * * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --check-pending --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
@@ -89,7 +94,7 @@ render_crontab() {
   for line in \
     "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_NEWS_INTRADAY" "$CRON_STANDARD" "$CRON_STATS_FINANCIAL" \
     "$CRON_PRICE_HISTORY" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
-    "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
+    "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_VALUATION_MORNING" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
     "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_ECON_CALENDAR" "$CRON_ECON_FIGURES" "$CRON_ECON_RESULTS" \
     "$CRON_COMPANY" "$CRON_FIREANT_BETA"; do
     read -r minute hour day month weekday command <<< "$line"

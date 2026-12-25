@@ -22,7 +22,7 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 | `vci_valuation.sqlite` | Lịch sử định giá chỉ số, thống kê định giá và độ rộng EMA |
 | `valuation_cache.sqlite` | Kết quả mô hình định giá, phân tích AI và dữ liệu cache của ứng dụng |
 | `fireant_macro.sqlite`, `macro_history.sqlite` | Chỉ tiêu/dữ liệu vĩ mô và lịch sử giá các chuỗi vĩ mô |
-| `econ_calendar.sqlite` | Lịch công bố CPI, GDP, IIP, bán lẻ, xuất nhập khẩu Việt Nam và CPI, PPI, PCE, GDP, việc làm, bán lẻ, FOMC của Mỹ, cùng các chỉ số chính của khu vực euro, Trung Quốc, Nhật, Anh, Hàn Quốc (cả ngày lẫn số từ TradingView); `scripts/fetch/econ_calendar.py` lấy ngày từ NSO, BEA, BLS, Fed lúc 06:30 hằng ngày. Bảng `figures` giữ dự báo, kết quả và kỳ trước: `scripts/fetch/econ_figures.py` lấy số Mỹ từ TradingView và số Việt Nam từ báo cáo tháng của NSO (không có dự báo), lúc 06:45 và mỗi 10 phút khi còn kỳ chưa có kết quả. Nạp lại lịch sử: `--days 366` |
+| `econ_calendar.sqlite` | Lịch công bố CPI, GDP, IIP, bán lẻ, xuất nhập khẩu Việt Nam và CPI, PPI, PCE, GDP, việc làm, bán lẻ, FOMC của Mỹ, cùng các chỉ số chính của khu vực euro, Trung Quốc, Nhật, Anh, Hàn Quốc (cả ngày lẫn số từ TradingView); `scripts/fetch/econ_calendar.py` lấy ngày từ NSO, BEA, BLS, Fed lúc 06:33 hằng ngày. Bảng `figures` giữ dự báo, kết quả và kỳ trước: `scripts/fetch/econ_figures.py` lấy số Mỹ từ TradingView và số Việt Nam từ báo cáo tháng của NSO (không có dự báo), lúc 06:45 và mỗi 10 phút khi còn kỳ chưa có kết quả. Nạp lại lịch sử: `--days 366` |
 | `vci_financials_notes_fallback.sqlite` | Kho thuyết minh dự phòng; không đồng nhất với bảng note chính |
 | `vci_financials.pre-ssi-merge-20260814T144003Z.sqlite` | Bản sao trước khi trộn SSI; phục vụ khôi phục |
 | `vci_ai_analysis.sqlite` | File 0 byte tại thời điểm kiểm tra, không có dữ liệu SQLite để sử dụng |
@@ -31,7 +31,7 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 
 API kỹ thuật đọc snapshot Vietcap từ `vci_technical.sqlite`. Với khung ngày, khi snapshot cũ hoặc thiếu, API tính pivot từ giá cao, thấp và đóng cửa của phiên đã kết thúc trong bảng `stock_price_history` của `vci_price_history.sqlite`. Thẻ hiển thị ngày của phiên dùng để tính. Dữ liệu ngày quá bốn ngày lịch sẽ không được dùng để tính mức mới. Khung giờ và khung tuần cần snapshot riêng.
 
-Cron chạy `backend.updater.price_history` lúc 16:30 từ thứ Hai đến thứ Sáu theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
+Nguồn công bố mỗi phiên khoảng 06:12 sáng hôm sau, nên lịch sử chỉ số, giá và tỷ số chạy lúc 06:20, 06:25 và 06:35 từ thứ Ba đến thứ Bảy theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
 
 Bài AI dùng tin đã đối chiếu với doanh nghiệp. Khi thiếu tin phù hợp, bộ tạo bài tìm công bố trong vòng một năm từ `vci_news_events.sqlite`, kiểm tra cả mã và tên pháp nhân. Bài dựa trên công bố lưu tiêu đề và ngày nguồn trong `news_json.sources`. Phần tóm tắt ghi ngày công bố gần nhất được sử dụng.
 

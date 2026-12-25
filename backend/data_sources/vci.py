@@ -41,6 +41,9 @@ class VCIClient:
     
     # Cache for bulk prices (stores the full data object for each symbol)
     _last_bulk_attempt = 0.0
+    _last_bulk_success = 0.0
+    # The socket only sends stocks that trade; REST renews reference prices for the rest.
+    _BULK_REFRESH_SECONDS = 300
     _price_write_lock = threading.Lock()
     _price_cache = {}
     _last_cache_update = 0
@@ -380,8 +383,9 @@ class VCIClient:
         for sym, item in updates.items():
             old = old_cache.get(sym)
             if baseline is not None and baseline.get(sym) is not old:
-                # A socket tick arrived during REST I/O. Fill missing fields only.
-                merged = {**item, **(old or {})}
+                # A socket tick arrived during REST I/O. Keep it, but take the day's fixed prices from REST.
+                fixed = {key: item[key] for key in ('ref', 'cei', 'flo') if item.get(key)}
+                merged = {**item, **(old or {}), **fixed}
             else:
                 merged = {**(old or {}), **item}
             merged_updates[sym] = merged
@@ -535,6 +539,13 @@ class VCIClient:
         return 9 * 60 <= minutes <= 15 * 60 + 5  # 09:00 – 15:05
 
     @classmethod
+    def _bulk_refresh_due(cls) -> bool:
+        """Poll when the socket is quiet, and regularly even when it is busy."""
+        socket_fresh = (cls._prices_ws_last_update > 0
+                        and time.time() - cls._prices_ws_last_update < cls._PRICE_RECENT_WS_SECONDS)
+        return not socket_fresh or time.monotonic() - cls._last_bulk_attempt >= cls._BULK_REFRESH_SECONDS
+
+    @classmethod
     def _background_refresh_loop(cls):
         """Fallback loop: use REST when socket data is stale or unavailable."""
         print(">>> [VCI] Starting background price refresh thread...", flush=True)
@@ -550,8 +561,7 @@ class VCIClient:
                 time.sleep(60)
                 continue
 
-            # WS is primary source. Skip REST if WS updated recently.
-            if cls._prices_ws_last_update > 0 and (time.time() - cls._prices_ws_last_update) < cls._PRICE_RECENT_WS_SECONDS:
+            if not cls._bulk_refresh_due():
                 time.sleep(1)
                 continue
 
@@ -989,6 +999,7 @@ class VCIClient:
         if not new_cache:
             return
         cls._apply_price_updates(new_cache, source='REST', baseline=baseline)
+        cls._last_bulk_success = time.monotonic()
 
     @classmethod
     def register_ws_client(cls) -> 'Queue':

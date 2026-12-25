@@ -25,6 +25,7 @@ from backend.services.vci_news_sqlite import news_freshness_minutes
 from backend.telemetry import get_latency_metrics
 from backend.db import read_connection
 from backend.db import db_file
+from backend.data_sources.vci import VCIClient
 from .stock.cache import _cache_get, _cache_set
 
 logger = logging.getLogger(__name__)
@@ -34,6 +35,7 @@ health_bp = Blueprint("health", __name__)
 
 BASE_DIR = Path(__file__).resolve().parents[2]   # project root
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
+MORNINGS = range(1, 6)  # Tue-Sat: the source publishes each session the next morning.
 
 
 def _fetch_sqlite_dir() -> Path:
@@ -85,14 +87,15 @@ def _run(cmd: str) -> str:
         return ""
 
 
-def _weekday_job_max_age(hour: int, minute: int, grace: int, now: datetime | None = None) -> int:
-    """Minutes since the latest Mon-Fri cron start that should have finished by now.
+def _weekday_job_max_age(hour: int, minute: int, grace: int, now: datetime | None = None,
+                         days: range = range(5)) -> int:
+    """Minutes since the latest cron start (Mon-Fri by default) that should have finished by now.
 
     Data older than this missed a scheduled run. `grace` covers runtime and retries.
     """
     now = (now or datetime.now(tz=VN_TZ)).astimezone(VN_TZ)
     start = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
-    while start.weekday() >= 5 or start + timedelta(minutes=grace) > now:
+    while start.weekday() not in days or start + timedelta(minutes=grace) > now:
         start -= timedelta(days=1)
     return int((now - start).total_seconds() // 60) + 1
 
@@ -189,6 +192,31 @@ def _check_ingestion(db: Path, *, finished_key: str, max_age_minutes: int) -> di
                 "last_run_failed": failures}
     except (OSError, sqlite3.Error, ValueError, TypeError, AttributeError) as exc:
         return {"status": "warn", "message": f"Fetch metadata unavailable: {exc}"}
+
+
+def _check_session(db: Path, latest_sql: str, sessions_db: Path, now: datetime | None = None) -> dict:
+    """Compare the newest stored session with the last completed one.
+
+    Foreign flow is recorded live, so its dates are the real trading days, holidays included.
+    The source publishes a session around 06:12 the next morning; allow until 07:45.
+    """
+    now = (now or datetime.now(tz=VN_TZ)).astimezone(VN_TZ)
+    before = now.date() if (now.hour, now.minute) >= (7, 45) else now.date() - timedelta(days=1)
+    latest = _sqlite_query(db, latest_sql)
+    expected = _sqlite_query(
+        sessions_db, f"SELECT MAX(trading_date) FROM foreign_volume_minute WHERE trading_date < '{before.isoformat()}'")
+    result = {"status": "ok", "latest_record": latest, "expected_session": expected}
+    if not latest or (expected and str(latest)[:10] < expected):
+        result.update(status="warn", message="latest completed session is missing")
+    return result
+
+
+def _check_quotes(now: datetime | None = None) -> dict:
+    """Reference prices of stocks that do not trade depend on the regular full refresh."""
+    if not VCIClient._refresh_thread_started or not VCIClient._is_trading_hours():
+        return {"status": "ok", "message": "not refreshing now"}
+    age = (time.monotonic() - VCIClient._last_bulk_success) / 60
+    return {"status": "ok" if age < 15 else "warn", "age_minutes": round(age, 1)}
 
 
 def _check_news_coverage(db: Path) -> dict:
@@ -315,20 +343,28 @@ def health() -> tuple:
         "price_history": _check_sqlite_file(
             "price_history",
             fetch_dir / "vci_price_history.sqlite",
-            freshness_minutes=_weekday_job_max_age(18, 0, 60),
+            freshness_minutes=_weekday_job_max_age(6, 25, 60, days=MORNINGS),
             freshness_sql="SELECT MAX(time) FROM stock_price_history",
             fetched_sql="SELECT v FROM meta WHERE k='last_run_finished'",
         ),
         "price_history_ingestion": _check_ingestion(
             fetch_dir / "vci_price_history.sqlite", finished_key="last_run_finished",
-            max_age_minutes=_weekday_job_max_age(18, 0, 60)),
+            max_age_minutes=_weekday_job_max_age(6, 25, 60, days=MORNINGS)),
+        "price_session": _check_session(
+            fetch_dir / "vci_price_history.sqlite", "SELECT MAX(time) FROM stock_price_history",
+            fetch_dir / "vci_foreign.sqlite"),
+        "index_session": _check_session(
+            fetch_dir / "vci_index_history.sqlite",
+            "SELECT MAX(tradingDate) FROM market_index_history WHERE symbol='VNINDEX'",
+            fetch_dir / "vci_foreign.sqlite"),
+        "quotes": _check_quotes(),
         "news_events_run": _check_ingestion(
             fetch_dir / "vci_news_events.sqlite", finished_key="last_run_finished", max_age_minutes=120),
         "financials_ingestion": _check_ingestion(
             fetch_dir / "vci_financials.sqlite", finished_key="last_run_at", max_age_minutes=48 * 60),
         "ratios_ingestion": _check_ingestion(
             fetch_dir / "vci_ratio_daily.sqlite", finished_key="last_run_finished",
-            max_age_minutes=_weekday_job_max_age(18, 10, 120)),
+            max_age_minutes=_weekday_job_max_age(6, 35, 120, days=MORNINGS)),
         "stats_ingestion": _check_ingestion(
             fetch_dir / "vci_stats_financial.sqlite", finished_key="last_run_finished",
             max_age_minutes=_weekday_job_max_age(16, 5, 180)),
@@ -337,7 +373,7 @@ def health() -> tuple:
         "index_history": _check_sqlite_file(
             "index_history",
             fetch_dir / "vci_index_history.sqlite",
-            freshness_minutes=_weekday_job_max_age(17, 45, 60),
+            freshness_minutes=_weekday_job_max_age(6, 20, 60, days=MORNINGS),
             freshness_sql="SELECT MAX(tradingDate) FROM market_index_history WHERE symbol='VNINDEX'",
             fetched_sql="SELECT MAX(fetched_at) FROM market_index_history WHERE symbol='VNINDEX'",
         ),

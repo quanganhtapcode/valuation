@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from backend.routes.health import VN_TZ, _check_ingestion, _screener_max_age, _weekday_job_max_age
+from backend.routes.health import MORNINGS, VN_TZ, _check_ingestion, _check_session, _screener_max_age, _weekday_job_max_age
 
 
 def vn(day, hour, minute=0):
@@ -26,6 +26,28 @@ class WeekdayJobAgeTest(unittest.TestCase):
         self.assertTrue(self.is_fresh(vn(22, 16, 38), vn(23, 19)))
         self.assertFalse(self.is_fresh(vn(22, 16, 38), vn(23, 19, 5)))
         self.assertFalse(self.is_fresh(vn(24, 16, 38), vn(27, 12)))
+
+
+class MorningJobTest(unittest.TestCase):
+    def test_runs_tuesday_to_saturday(self):
+        # Saturday's run is still the latest one on Monday; Tuesday's is due at 07:25.
+        self.assertEqual(_weekday_job_max_age(6, 25, 60, vn(28, 12), MORNINGS), 2 * 1440 + 335 + 1)
+        self.assertEqual(_weekday_job_max_age(6, 25, 60, vn(22, 7, 25), MORNINGS), 61)
+
+    def test_missing_session_is_reported(self):
+        with tempfile.TemporaryDirectory() as folder:
+            db = Path(folder) / "x.sqlite"
+            with sqlite3.connect(db) as conn:
+                conn.execute("CREATE TABLE foreign_volume_minute (trading_date TEXT)")
+                conn.executemany("INSERT INTO foreign_volume_minute VALUES (?)", [("2026-12-23",), ("2026-12-24",), ("2026-12-25",)])
+                conn.execute("CREATE TABLE p (d TEXT)")
+                conn.execute("INSERT INTO p VALUES ('2026-12-23')")
+            conn.close()
+
+            def status(now):
+                return _check_session(db, "SELECT MAX(d) FROM p", db, now)["status"]
+            self.assertEqual(status(vn(25, 7)), "ok")  # Not published and loaded yet.
+            self.assertEqual(status(vn(25, 8)), "warn")
 
 
 class ScreenerAgeTest(unittest.TestCase):

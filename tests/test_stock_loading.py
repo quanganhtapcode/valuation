@@ -39,6 +39,27 @@ class StockLoadingTests(unittest.TestCase):
             "ABC": {"c": 10}, "FPT": {"c": 13, "ref": 10}, "VCB": {"c": 20},
         })
 
+    def test_untraded_stock_gets_the_new_reference_while_socket_is_busy(self):
+        VCI._prices_ws_last_update = time.time()
+        VCI._last_bulk_attempt = time.monotonic()
+        self.assertFalse(VCI._bulk_refresh_due())
+        VCI._last_bulk_attempt -= VCI._BULK_REFRESH_SECONDS
+        self.assertTrue(VCI._bulk_refresh_due())
+
+        VCI._price_cache = {"BAB": {"s": "BAB", "c": 16500, "ref": 15000}, "FPT": {"s": "FPT", "c": 11, "ref": 10}}
+
+        def fetch(group):
+            if group != "HNX":
+                return {}
+            VCI._apply_price_updates({"FPT": {"c": 13}}, "SOCKET_IO")
+            return {"BAB": {"s": "BAB", "c": 0, "ref": 16500}, "FPT": {"s": "FPT", "c": 12, "ref": 12}}
+
+        with patch.object(VCI, "_fetch_group_prices", fetch), patch.object(VCI, "ensure_background_refresh"):
+            VCI.update_bulk_cache()
+            self.assertEqual(VCI.get_price_detail("BAB")["price"], 16500)
+            self.assertEqual(VCI.get_price_detail("BAB")["ref_price"], 16500)
+        self.assertEqual((VCI._price_cache["FPT"]["c"], VCI._price_cache["FPT"]["ref"]), (13, 12))
+
     def test_concurrent_refresh(self):
         barrier = Barrier(6)
 
