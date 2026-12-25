@@ -14,7 +14,7 @@ export function times(value: number, digits: number): string {
     return `${value.toFixed(Math.abs(value) >= 100 ? 0 : digits)}×`;
 }
 
-/** The table fits its frame and stays still; a swipe moves the page. Long industries start folded. */
+/** Slides sideways only, without bouncing, so a vertical swipe always moves the page. Long industries start folded. */
 export default function PeerFrame<T extends { isCurrent?: boolean }>({ peers, children }: Props<T>) {
     const { lang } = useLanguage();
     const t = translations[lang].detail;
@@ -25,10 +25,10 @@ export default function PeerFrame<T extends { isCurrent?: boolean }>({ peers, ch
 
     return (
         <>
-            <div className="overflow-x-auto overflow-y-hidden overscroll-x-contain">{children(open ? peers : top)}</div>
+            <div className="overflow-x-auto overflow-y-hidden overscroll-x-none">{children(open ? peers : top)}</div>
             {hidden > 0 && (
                 <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
-                    className="mt-3 h-10 w-full rounded-lg border border-slate-200 text-sm font-medium text-slate-700 transition hover:border-blue-500 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:text-slate-200 dark:hover:text-blue-300">
+                    className="h-11 w-full border-t border-slate-200 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-blue-300">
                     {open ? t.showLess : `${t.showMore} (${hidden})`}
                 </button>
             )}

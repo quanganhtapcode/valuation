@@ -6,7 +6,6 @@ import { localizedCopy } from '@/lib/i18n/copy';
 import { apiUrl } from '@/lib/api/core';
 
 import PeerFrame, { times } from './PeerFrame';
-import SegmentedControl from '@/components/ui/SegmentedControl';
 import { StockTabDropdown } from './StockTabControls';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
@@ -132,8 +131,6 @@ function normalizePeer(raw: any): BankPeer {
     };
 }
 
-type Group = 'price' | 'operations';
-
 interface Props {
     symbol: string;
     initialPeers?: any;
@@ -141,12 +138,9 @@ interface Props {
 
 const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
     const [mode, setMode] = useState<Mode>('quarter');
-    // Eleven columns only fit a wide screen; below that one group of five shows at a time.
-    const [group, setGroup] = useState<Group>('price');
     const [peers, setPeers] = useState<BankPeer[]>([]);
     const { lang } = useLanguage();
     const copy = translations[lang].detail.analysis;
-    const labels = localizedCopy[lang].components_StockDetail_BankingPeerTable;
     const [medianPe, setMedianPe] = useState<number | null>(null);
     const [loading, setLoading] = useState(!initialPeers);
     const fetchKeyRef = useRef('');
@@ -185,7 +179,6 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
         return () => { cancelled = true; };
     }, [symbol, mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const groupClass = (column: number) => (column <= 5) === (group === 'price') ? '' : 'hidden xl:table-cell';
     const extremes = useMemo(() => buildExtremes(peers), [peers]);
 
     return (
@@ -200,17 +193,14 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                     )}
                     <StockTabDropdown
                         align="right"
-                        label={mode === 'quarter' ? (labels.quarter) : (labels.year)}
+                        label={mode === 'quarter' ? (localizedCopy[lang].components_StockDetail_BankingPeerTable.quarter) : (localizedCopy[lang].components_StockDetail_BankingPeerTable.year)}
                         value={mode}
                         onChange={(value) => setMode(value as Mode)}
-                        options={[{ id: 'quarter', label: labels.quarter }, { id: 'year', label: labels.year }]}
-                        ariaLabel={labels.comparisonPeriod}
+                        options={[{ id: 'quarter', label: localizedCopy[lang].components_StockDetail_BankingPeerTable.quarter }, { id: 'year', label: localizedCopy[lang].components_StockDetail_BankingPeerTable.year }]}
+                        ariaLabel={localizedCopy[lang].components_StockDetail_BankingPeerTable.comparisonPeriod}
                     />
                 </div>
             </div>
-
-            <SegmentedControl className="xl:hidden" value={group} onChange={setGroup} ariaLabel={labels.group}
-                options={[{ id: 'price', label: labels.price }, { id: 'operations', label: labels.operations }]} />
 
             <Card className="overflow-hidden p-0">
                 {loading ? (
@@ -219,8 +209,8 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                     <span className="ml-3 text-tremor-default text-tremor-content">{copy.loading}</span>
                 </div>
             ) : (
-                <div className="px-1 pb-4 md:px-4">
-                    <PeerFrame peers={peers}>{(rows) => <DataTable variant="fit" className="border-separate border-spacing-0 text-left">
+                <div>
+                    <PeerFrame peers={peers}>{(rows) => <DataTable variant="financial" className="border-separate border-spacing-0 text-left">
                         <TableHead>
                             <TableRow>
                                 {[
@@ -229,7 +219,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                                 ].map((label, i) => (
                                     <TableHeaderCell
                                         key={label}
-                                        className={i > 0 ? cx('text-right', groupClass(i)) : 'sticky left-0 z-20'}
+                                        className={i > 0 ? 'text-right' : 'sticky left-0 z-20 border-r border-r-slate-200 dark:border-r-slate-700'}
                                     >
                                         {label}
                                     </TableHeaderCell>
@@ -259,7 +249,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                                                 : 'hover:bg-gray-50/50 dark:hover:bg-gray-800/20'
                                         )}
                                     >
-                                        <TableCell className={cx('sticky left-0 z-10 border-b border-tremor-border dark:border-dark-tremor-border', peer.isCurrent ? 'bg-blue-50 dark:bg-[#17233b]' : 'bg-white dark:bg-gray-900')}>
+                                        <TableCell className={cx('sticky left-0 z-10 border-b border-r border-r-slate-200 dark:border-r-slate-700 border-tremor-border dark:border-dark-tremor-border', peer.isCurrent ? 'bg-blue-50 dark:bg-[#17233b]' : 'bg-white dark:bg-gray-900')}>
                                             <div className="flex flex-col">
                                                 {peer.isCurrent ? (
                                                     <span className="font-bold text-tremor-default text-blue-600 dark:text-blue-400">
@@ -274,41 +264,41 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
                                                         {peer.symbol}
                                                     </StockLink>
                                                 )}
-                                                <span className="mt-1 hidden whitespace-normal break-words text-sm leading-relaxed text-tremor-content dark:text-dark-tremor-content md:block">{peer.name}</span>
+                                                <span className="mt-1 hidden whitespace-normal break-words text-sm leading-relaxed text-tremor-content dark:text-dark-tremor-content md:block md:w-[320px]">{peer.name}</span>
                                             </div>
                                         </TableCell>
-                                        <TableCell className={cx('text-right font-bold border-b border-tremor-border dark:border-dark-tremor-border', groupClass(1), toneClass(getTone(extremes, 'marketCap', capVal)))}>
+                                        <TableCell className={cx('text-right font-bold border-b border-tremor-border dark:border-dark-tremor-border', toneClass(getTone(extremes, 'marketCap', capVal)))}>
                                             {fmtCap(capVal)}
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(2))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'pe', peVal)))}>
                                                 {peVal !== null && peVal > 0 ? times(peVal, 1) : '-'}
                                             </span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(3))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'pb', pbVal)))}>
                                                 {pbVal !== null && pbVal > 0 ? times(pbVal, 2) : '-'}
                                             </span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(4))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'roe', roeVal)))}>{fmtPct(roeVal)}</span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(5))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'nim', nimVal)))}>{fmtPct(nimVal)}</span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(6))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'cir', cirVal)))}>{fmtPct(cirVal)}</span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(7))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'casa', casaVal)))}>{fmtPct(casaVal)}</span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(8))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'npl', nplVal)))}>{fmtPct(nplVal)}</span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(9))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'ldr', ldrVal)))}>{fmtRatio(ldrVal)}</span>
                                         </TableCell>
-                                        <TableCell className={cx('text-right border-b border-tremor-border dark:border-dark-tremor-border', groupClass(10))}>
+                                        <TableCell className="text-right border-b border-tremor-border dark:border-dark-tremor-border">
                                             <span className={cx('font-medium', toneClass(getTone(extremes, 'loansGrowth', loanVal)))}>{fmtPct(loanVal)}</span>
                                         </TableCell>
                                     </TableRow>

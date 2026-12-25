@@ -3,7 +3,7 @@ import { RiArrowDownLine, RiArrowUpDownLine, RiArrowUpLine } from '@remixicon/re
 import styles from './DataTable.module.css';
 
 type TableProps = ComponentPropsWithoutRef<'table'> & {
-    variant?: 'standard' | 'compact' | 'financial' | 'fit';
+    variant?: 'standard' | 'compact' | 'financial';
 };
 
 export function DataTable({ variant = 'standard', className = '', ...props }: TableProps) {

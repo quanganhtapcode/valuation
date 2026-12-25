@@ -66,8 +66,7 @@ function normalizeMetricValue(key: MetricKey, value: unknown): number | null {
 function formatPercentByKey(key: MetricKey, value: unknown, digits: number = 1): string {
     const normalized = normalizeMetricValue(key, value);
     if (normalized === null) return '-';
-    if (Math.abs(normalized) >= 1000) return normalized > 0 ? '>999%' : '<-999%';
-    return `${normalized.toFixed(Math.abs(normalized) >= 100 ? 0 : digits)}%`;
+    return `${normalized.toFixed(digits)}%`;
 }
 
 function normalizePeer(rawPeer: any): Peer {
@@ -189,17 +188,17 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                 />
             ) : (
                 <Card className="p-0 overflow-hidden">
-                    <div className="px-1 pb-4 md:px-4">
-                        <PeerFrame peers={peers}>{(rows) => <DataTable variant="fit" className="border-separate border-spacing-0 text-left">
+                    <div>
+                        <PeerFrame peers={peers}>{(rows) => <DataTable variant="financial" className="border-separate border-spacing-0 text-left">
                             <TableHead>
                                 <TableRow>
-                                    <TableHeaderCell className="sticky left-0 z-20">{copy.ticker}</TableHeaderCell>
+                                    <TableHeaderCell className="sticky left-0 z-20 border-r border-r-slate-200 dark:border-r-slate-700">{copy.ticker}</TableHeaderCell>
                                     <TableHeaderCell className="text-right">{translations[lang].detail.marketCap}</TableHeaderCell>
                                     <TableHeaderCell className="text-right">P/E</TableHeaderCell>
                                     <TableHeaderCell className="text-right">P/B</TableHeaderCell>
                                     <TableHeaderCell className="text-right">ROE (%)</TableHeaderCell>
                                     <TableHeaderCell className="text-right">ROA (%)</TableHeaderCell>
-                                    <TableHeaderCell className="text-right">EV/<wbr />EBITDA</TableHeaderCell>
+                                    <TableHeaderCell className="text-right">EV/EBITDA</TableHeaderCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
@@ -229,7 +228,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                         <TableRow key={item.symbol} className={cx(
                                             item.isCurrent ? 'bg-blue-50 dark:bg-[#17233b]' : 'hover:bg-gray-50/50 dark:hover:bg-gray-800/20'
                                         )}>
-                                            <TableCell className={cx('sticky left-0 z-10 border-b border-tremor-border dark:border-dark-tremor-border', item.isCurrent ? 'bg-blue-50 dark:bg-[#17233b]' : 'bg-white dark:bg-gray-900')}>
+                                            <TableCell className={cx('sticky left-0 z-10 border-b border-r border-r-slate-200 dark:border-r-slate-700 border-tremor-border dark:border-dark-tremor-border', item.isCurrent ? 'bg-blue-50 dark:bg-[#17233b]' : 'bg-white dark:bg-gray-900')}>
                                                 <div className="flex flex-col">
                                                     {item.isCurrent ? (
                                                         <span className="font-bold text-tremor-default text-blue-600 dark:text-blue-400">
@@ -242,7 +241,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
                                                             {item.symbol}
                                                         </StockLink>
                                                     )}
-                                                    <span className="mt-1 hidden whitespace-normal break-words text-sm leading-relaxed text-tremor-content dark:text-dark-tremor-content md:block">{item.name}</span>
+                                                    <span className="mt-1 hidden whitespace-normal break-words text-sm leading-relaxed text-tremor-content dark:text-dark-tremor-content md:block md:w-[320px]">{item.name}</span>
                                                 </div>
                                             </TableCell>
                                             <TableCell className={cx('text-right font-bold border-b border-tremor-border dark:border-dark-tremor-border', metricToneClass(marketCapTone))}>

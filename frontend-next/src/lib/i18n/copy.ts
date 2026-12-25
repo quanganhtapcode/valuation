@@ -389,10 +389,7 @@ const vi = {
     "components_StockDetail_BankingPeerTable": {
         "quarter": "Quý",
         "year": "Năm",
-        "comparisonPeriod": "Kỳ so sánh",
-        "group": "Nhóm chỉ số",
-        "price": "Định giá, sinh lời",
-        "operations": "Hoạt động"
+        "comparisonPeriod": "Kỳ so sánh"
     },
     "components_StockDetail_FinancialsTab": {
         "unitVNDBn": "Đơn vị: tỷ VND",
@@ -815,10 +812,7 @@ const en = {
     "components_StockDetail_BankingPeerTable": {
         "quarter": "Quarter",
         "year": "Year",
-        "comparisonPeriod": "Comparison period",
-        "group": "Metric group",
-        "price": "Valuation, returns",
-        "operations": "Operations"
+        "comparisonPeriod": "Comparison period"
     },
     "components_StockDetail_FinancialsTab": {
         "unitVNDBn": "Unit: VND bn",
