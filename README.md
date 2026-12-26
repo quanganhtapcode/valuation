@@ -69,7 +69,7 @@ crontab -l
 Health check có thể trả `207` khi dịch vụ hoạt động nhưng dữ liệu hoặc ingestion
 cần được kiểm tra. Xem từng mục trong JSON; không coi cảnh báo dữ liệu cũ là lỗi CPU/RAM.
 
-- `python -m backend.services.export_log` cho biết IP nào đã tải gì (`--days`, `--ip`, `--csv`); sổ nằm ở `data/export_log.sqlite`, giữ 12 tháng.
+- `python -m backend.services.export_log` cho biết IP nào đã tải gì (`--days`, `--ip`, `--csv`); sổ nằm ở `data/export_log.sqlite`, giữ 12 tháng. `automation/export_report.py` gửi tóm tắt 7 ngày qua Telegram lúc 20:00 Chủ nhật.
 - `automation/setup_cron.sh --dry-run` chỉ hiển thị cron dự kiến.
 - `automation/safe_run.sh` dùng khóa database, SQLite snapshot và kiểm tra chất lượng.
 - Exit code `75` của ingestion nghĩa là còn phần chưa hoàn tất; dữ liệu thành công được giữ.

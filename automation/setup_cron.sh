@@ -73,6 +73,9 @@ CRON_ECON_RESULTS="*/10 * * * * cd /var/www/valuation && bash automation/safe_ru
 # Whole-market download packs, after each financial refresh. Does nothing when the data is unchanged.
 CRON_EXPORT_PACKS="20 3,19 * * * cd /var/www/valuation && mkdir -p data/export-jobs && flock -n data/export-jobs/warm.lock .venv/bin/python -m backend.services.export_jobs --warm >> logs/cron_export_packs.log 2>&1"
 
+# The week's downloads, sent to Telegram on Sunday evening.
+CRON_EXPORT_REPORT="0 20 * * 0 cd /var/www/valuation && .venv/bin/python automation/export_report.py >> logs/cron_export_report.log 2>&1"
+
 # ── Weekly jobs ───────────────────────────────────────────────────────────────
 
 # Daily 02:00. Refresh metadata; after the health check passes, regenerate and
@@ -90,7 +93,7 @@ CRON_FIREANT_BETA="0 3 * * 0 cd /var/www/valuation && bash automation/safe_run.s
 render_crontab() {
   # Preserve unrelated jobs, remove all previous forms of managed fetchers.
   { crontab -l 2>/dev/null || true; } \
-    | grep -v -E "scripts[.]sync_standard_data|services[.]export_jobs|vci_screener\.py|vci_stats_financial\.py|vci_shareholders\.py|vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|vci_valuation\.py|vci_foreign\.py|vci_company\.py|vci_financials\.py|fetch_vci\.py|vci_index_history\.py|fireant_macro\.py|fireant_beta\.py|macro_history\.py|vietnam_macro\.py|automation/safe_run\.sh|vci_safe_run\.sh|backend\.updater\.price_history|backend\.updater\.news" \
+    | grep -v -E "scripts[.]sync_standard_data|services[.]export_jobs|automation/export_report\.py|vci_screener\.py|vci_stats_financial\.py|vci_shareholders\.py|vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|vci_valuation\.py|vci_foreign\.py|vci_company\.py|vci_financials\.py|fetch_vci\.py|vci_index_history\.py|fireant_macro\.py|fireant_beta\.py|macro_history\.py|vietnam_macro\.py|automation/safe_run\.sh|vci_safe_run\.sh|backend\.updater\.price_history|backend\.updater\.news" \
     | tr -d '\r' || true
 
   local line minute hour day month weekday command
@@ -99,7 +102,7 @@ render_crontab() {
     "$CRON_PRICE_HISTORY" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_VALUATION_MORNING" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
     "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_ECON_CALENDAR" "$CRON_ECON_FIGURES" "$CRON_ECON_RESULTS" \
-    "$CRON_COMPANY" "$CRON_FIREANT_BETA" "$CRON_EXPORT_PACKS"; do
+    "$CRON_COMPANY" "$CRON_FIREANT_BETA" "$CRON_EXPORT_PACKS" "$CRON_EXPORT_REPORT"; do
     read -r minute hour day month weekday command <<< "$line"
     printf '%s %s %s %s %s systemd-run --scope --quiet --collect --slice=valuation.slice /bin/bash -lc %q\n' \
       "$minute" "$hour" "$day" "$month" "$weekday" "$command"
