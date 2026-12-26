@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode
 
@@ -28,6 +29,8 @@ logger = logging.getLogger(__name__)
 
 # On disk: /tmp is held in memory on the server, and a full pack is hundreds of megabytes.
 EXPORT_DIR = ROOT / "data" / "export-jobs"
+# Written by automation/excel_updater.py after it refreshes the Vietcap workbooks in R2.
+VIETCAP_STATE = ROOT / "automation" / "backups" / "excel_update_state.json"
 KEEP_SECONDS = 36 * 60 * 60
 KEEP_LOCAL_BYTES = 30 * 1024 * 1024  # larger files stay only in R2
 RETRY_FAILED_SECONDS = 30
@@ -47,13 +50,19 @@ class TooBusy(Exception):
 
 
 def packs(lang: str = "vi") -> list[dict]:
-    """Ready-made downloads of everything; ``--warm`` prepares them after each data refresh."""
+    """Ready-made downloads of everything; ``--warm`` prepares them after each data refresh.
+
+    The Vietnamese Excel pack holds Vietcap's own files, which exist only with Vietnamese labels.
+    """
     year = time.localtime().tm_year
-    common = f"scope=market&exchanges=HOSE,HNX,UPCOM&period_kind=all&to_year={year}&label_lang={lang}"
+    market = "scope=market&exchanges=HOSE,HNX,UPCOM"
+    common = f"{market}&period_kind=all&to_year={year}&label_lang={lang}"
     statements = "income_statement,balance_sheet,cash_flow,note"
+    own_excel = f"{common}&format=xlsx&delivery=zip&from_year=2018&tables={statements}"
     return [
-        {"id": "excel", "query": f"{common}&format=xlsx&delivery=zip&from_year=2018&tables={statements}"},
-        {"id": "csv", "query": f"{common}&format=csv&from_year=2000&tables={statements},stock_metrics,stock_metrics_history"},
+        {"id": "excel", "kind": "archive", "query": market} if lang == "vi"
+        else {"id": "excel", "kind": "financials", "query": own_excel},
+        {"id": "csv", "kind": "financials", "query": f"{common}&format=csv&from_year=2000&tables={statements},stock_metrics,stock_metrics_history"},
     ]
 
 
@@ -71,9 +80,18 @@ def _modified(path: str | Path) -> int:
     return max(times, default=0)
 
 
+def vietcap_updated() -> float | None:
+    """When the Vietcap workbooks in R2 were last refreshed."""
+    try:
+        return datetime.fromisoformat((_read(VIETCAP_STATE) or {})["last_success_at"]).timestamp()
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def _sources(kind: str, params: dict[str, str]) -> list:
     if kind == "archive":
-        return [time.strftime("%Y-%m-%d")]
+        # The week covers files replaced outside a full refresh.
+        return [vietcap_updated(), time.strftime("%G-%V")]
     if kind == "market":
         from backend.routes.market_exports import DATASETS
 
@@ -233,8 +251,8 @@ def _view(kind: str):
     }[kind])
 
 
-def _slow(params: dict[str, str]) -> bool:
-    return params.get("format") in {"xlsx", "dta"} and params.get("scope") in {"market", "industry"}
+def _slow(kind: str, params: dict[str, str]) -> bool:
+    return (kind == "archive" or params.get("format") in {"xlsx", "dta"}) and params.get("scope") in {"market", "industry"}
 
 
 def _upload(path: Path, key: str, result: dict) -> str | None:
@@ -302,7 +320,7 @@ def run(key: str) -> None:
     job = _read(folder / "request.json")
     # One long and one short export at a time, so small requests never wait for a full pack.
     params = dict(parse_qsl(job["query"]))
-    lane = "long" if job["kind"] == "archive" or _slow(params) else "short"
+    lane = "long" if _slow(job["kind"], params) else "short"
     turn = _lock(EXPORT_DIR / f"{lane}.lock", wait=True)
     _progress_file = folder / "progress.json"
     report(0, 0)
@@ -319,8 +337,8 @@ def run(key: str) -> None:
 
 def warm() -> int:
     failed = 0
-    for pack in packs():
-        key, current = start("financials", pack["query"])
+    for pack in packs("vi") + packs("en")[:1]:
+        key, current = start(pack["kind"], pack["query"])
         current = wait(key, 60 * 60) if current["state"] != "ready" else current
         logger.info("%s: %s", pack["id"], current)
         failed += not current or current["state"] != "ready"

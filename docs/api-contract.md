@@ -67,7 +67,7 @@ Các tài nguyên cổ phiếu khác dùng cùng cấu trúc tên: `/shareholder
 | `/api/financials/fields` | Bảng mã trường tài chính từ backend; `section`, `fields`, `compact=1` lọc đúng dữ liệu cần |
 | `/api/exports/financials` | File báo cáo theo phạm vi lựa chọn; giữ `Content-Type` và `Content-Disposition` |
 | `/api/exports/jobs` | `kind=financials\|market\|archive` cùng tham số của file cần tải. Gọi lặp lại đến khi `state` là `ready` để nhận `url`; trong lúc chờ có `done`, `total` |
-| `/api/exports/packs` | Các gói toàn thị trường dựng sẵn: `query` dùng cho `/api/exports/jobs`, `ready`, `size`, `updated` |
+| `/api/exports/packs` | Các gói toàn thị trường dựng sẵn: `kind` và `query` dùng cho `/api/exports/jobs`, `ready`, `size`, `updated` |
 | `/api/workbooks` | `{ success, files: […], count, missing }`, URL tải workbook gốc |
 | `/api/workbooks/archive` | File ZIP chứa workbook gốc |
 | `/api/stocks/{symbol}/workbook` | Object chứa URL workbook gốc |

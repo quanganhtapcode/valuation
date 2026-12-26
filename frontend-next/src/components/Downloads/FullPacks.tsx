@@ -2,30 +2,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { TableTitle } from '@/components/ui/DataTable';
-import { apiFetch } from '@/lib/api/fetch';
-import { apiUrl } from '@/lib/api/core';
 import { downloadExport, type ExportProgress } from '@/lib/exportJob';
 import { translations } from '@/lib/i18n/translations';
 
-type Pack = { id: 'excel' | 'csv'; query: string; ready: boolean; size?: number; updated?: number };
+export type Pack = { id: 'excel' | 'csv'; kind: 'financials' | 'archive'; query: string; ready: boolean; size?: number; updated: number | null };
 
 /** One-click downloads of the whole market, usually prepared ahead of time. */
-export default function FullPacks({ lang }: { lang: 'vi' | 'en' }) {
+export default function FullPacks({ lang, packs }: { lang: 'vi' | 'en'; packs: Pack[] }) {
     const c = translations[lang].downloads.packs;
     const locale = translations[lang].overview.locale;
-    const [packs, setPacks] = useState<Pack[]>([]);
     const [busy, setBusy] = useState<Pack['id'] | null>(null);
     const [progress, setProgress] = useState<ExportProgress | null>(null);
     const [failed, setFailed] = useState(false);
     const request = useRef<AbortController | null>(null);
 
-    useEffect(() => {
-        const controller = new AbortController();
-        apiFetch(apiUrl(`/exports/packs?label_lang=${lang}`), { signal: controller.signal, cache: 'no-store' })
-            .then(async response => { if (response.ok) setPacks(await response.json() as Pack[]); })
-            .catch(() => { /* The form below still works. */ });
-        return () => controller.abort();
-    }, [lang]);
     useEffect(() => () => request.current?.abort(), []);
 
     const download = async (pack: Pack) => {
@@ -35,7 +25,7 @@ export default function FullPacks({ lang }: { lang: 'vi' | 'en' }) {
         setFailed(false);
         setProgress(null);
         try {
-            await downloadExport('financials', pack.query, controller.signal, setProgress);
+            await downloadExport(pack.kind, pack.query, controller.signal, setProgress);
         } catch {
             if (!controller.signal.aborted) setFailed(true);
         } finally {
@@ -51,7 +41,7 @@ export default function FullPacks({ lang }: { lang: 'vi' | 'en' }) {
                 {packs.map(pack => (
                     <div key={pack.id} className="flex flex-col rounded-xl border border-slate-200 p-4 dark:border-slate-700">
                         <b className="text-sm">{c[pack.id][0]}</b>
-                        <p className="mt-1 flex-1 text-sm text-slate-500">{c[pack.id][1]}</p>
+                        <p className="mt-1 flex-1 text-sm text-slate-500">{pack.kind === 'archive' ? c.vietcap : c[pack.id][1]}</p>
                         <p className="mt-2 text-xs text-slate-500">
                             {pack.ready && pack.size && pack.updated
                                 ? `${Math.max(1, Math.round(pack.size / 1e6)).toLocaleString(locale)} MB · ${c.updated} ${new Date(pack.updated * 1000).toLocaleDateString(locale)}`

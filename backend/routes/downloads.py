@@ -9,6 +9,7 @@ import sqlite3
 import tempfile
 import zipfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from functools import wraps
 from datetime import datetime
 from pathlib import Path
@@ -560,9 +561,10 @@ def export_packs():
         return jsonify({"success": False, "error": "label_lang must be vi or en"}), 400
     result = []
     for pack in export_jobs.packs(language()):
-        current = export_jobs.status(export_jobs.job_key("financials", pack["query"])) or {}
+        current = export_jobs.status(export_jobs.job_key(pack["kind"], pack["query"])) or {}
         ready = current.get("state") == "ready"
-        result.append({**pack, "ready": ready, **({"size": current["size"], "updated": current["at"]} if ready else {})})
+        updated = export_jobs.vietcap_updated() if pack["kind"] == "archive" else current.get("at")
+        result.append({**pack, "ready": ready, "updated": updated, **({"size": current["size"]} if ready else {})})
     response = jsonify(result)
     response.headers["Cache-Control"] = "no-store"
     return response
@@ -648,20 +650,29 @@ def stock_excel_bulk():
         if not r2_client.is_configured:
             return jsonify({"success": False, "error": "R2 is not configured"}), 503
         temporary_path = _new_export_temp_path("vietcap-excel-", ".zip")
-        found = 0
+        def fetch(ticker: str) -> bytes | None:
+            try:
+                response = r2_client._client.get_object(Bucket=r2_client.bucket_name, Key=r2_client._get_excel_key(ticker))
+                with response["Body"] as body:
+                    return body.read()
+            except r2_client._client.exceptions.NoSuchKey:
+                # Any other error fails the export: the file is reused, so it must be complete.
+                return None
+
+        missing = []
         with zipfile.ZipFile(temporary_path, "w", compression=zipfile.ZIP_STORED) as archive:
-            for index, ticker in enumerate(tickers):
-                export_jobs.report(index, len(tickers))
-                key = r2_client._get_excel_key(ticker)
-                try:
-                    response = r2_client._client.get_object(Bucket=r2_client.bucket_name, Key=key)
-                    with response["Body"] as source, archive.open(f"{ticker}.xlsx", "w") as target:
-                        while chunk := source.read(1024 * 1024):
-                            target.write(chunk)
-                    found += 1
-                except Exception:
-                    logger.warning("Original Vietcap Excel not found for %s", ticker)
-        if not found:
+            for start in range(0, len(tickers), 32):
+                export_jobs.report(start, len(tickers))
+                batch = tickers[start:start + 32]
+                with ThreadPoolExecutor(8) as pool:
+                    for ticker, content in zip(batch, pool.map(fetch, batch)):
+                        if content is None:
+                            missing.append(ticker)
+                        else:
+                            archive.writestr(f"{ticker}.xlsx", content)
+            if missing:
+                archive.writestr("MISSING.txt", "No Vietcap file yet:\n" + "\n".join(missing) + "\n")
+        if len(missing) == len(tickers):
             raise FileNotFoundError("No original Vietcap Excel files found in R2")
         response = send_file(temporary_path, as_attachment=True, download_name="vietcap-excel-original.zip", mimetype="application/zip")
         def cleanup() -> None:

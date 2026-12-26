@@ -1,8 +1,10 @@
+import io
 import tempfile
 import time
 import unittest
+import zipfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 from flask import Flask
 
@@ -55,6 +57,41 @@ class ExportJobTests(unittest.TestCase):
             self.assertEqual(self.client.get(url).status_code, 400)
         self.assertEqual(self.client.get("/api/exports/files/" + "a" * 32).status_code, 404)
         self.assertEqual(self.client.get("/api/exports/jobs?kind=x").status_code, 400)
+
+    def test_vietcap_pack_follows_the_refresh_and_never_skips_a_failed_file(self):
+        vi, en = jobs.packs("vi")[0], jobs.packs("en")[0]
+        self.assertEqual((vi["kind"], en["kind"]), ("archive", "financials"))
+        with patch.object(jobs, "vietcap_updated", side_effect=[1.0, 1.0, 2.0]):
+            first, same, refreshed = (jobs.job_key("archive", vi["query"]) for _ in range(3))
+        self.assertEqual(first, same)
+        self.assertNotEqual(first, refreshed)
+
+        class NoSuchKey(Exception):
+            pass
+
+        r2 = MagicMock(is_configured=True)
+        r2._get_excel_key.side_effect = str
+        r2._client.exceptions.NoSuchKey = NoSuchKey
+        for error, code in ((NoSuchKey(), 200), (OSError("network"), 500)):
+            bodies = {"FPT": {"Body": io.BytesIO(b"x")}, "NEW": error}
+
+            def get_object(Bucket, Key):
+                if isinstance(bodies[Key], Exception):
+                    raise bodies[Key]
+                return bodies[Key]
+
+            r2._client.get_object.side_effect = get_object
+            with (patch.object(downloads, "get_r2_client", return_value=r2),
+                  patch.object(downloads, "_selected_market_tickers", return_value=["FPT", "NEW"]),
+                  Flask(__name__).test_request_context("/")):
+                result = downloads.stock_excel_bulk()
+                response, status = result if isinstance(result, tuple) else (result, result.status_code)
+                self.assertEqual(status, code)
+                if code == 200:
+                    response.direct_passthrough = False
+                    with zipfile.ZipFile(io.BytesIO(response.get_data())) as archive:
+                        self.assertEqual(archive.namelist(), ["FPT.xlsx", "MISSING.txt"])
+                    response.close()
 
     def test_queue_is_limited_and_old_files_are_removed(self):
         with patch.object(jobs, "MAX_WAITING", 0):
