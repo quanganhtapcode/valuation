@@ -16,7 +16,6 @@ export default async function StockDetailPage({ params }: { params: Promise<{ la
     const snapshot = await getStockSnapshot(symbol, lang);
 
     return (
-        <>
         <StockDetailClient
             key={`${symbol}:${lang}`}
             initialStockInfo={{
@@ -26,8 +25,8 @@ export default async function StockDetailPage({ params }: { params: Promise<{ la
                 exchange: currentExchange(ticker.exchange) || 'N/A',
                 overview: { description: snapshot.description },
             }}
-        />
-        <StockSummary ticker={ticker} lang={lang} snapshot={snapshot} />
-        </>
+        >
+            <StockSummary ticker={ticker} lang={lang} snapshot={snapshot} />
+        </StockDetailClient>
     );
 }

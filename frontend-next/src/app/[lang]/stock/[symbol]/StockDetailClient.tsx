@@ -4,7 +4,7 @@ import { apiFetch } from '@/lib/api/fetch';
 
 import { apiUrl } from '@/lib/api/core';
 
-import { useState, useEffect, useTransition, useCallback } from 'react';
+import { useState, useEffect, useTransition, useCallback, type ReactNode } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { completeStockNavigation } from '@/lib/stock/navigation';
@@ -117,7 +117,11 @@ interface FinancialData {
     currentRatio?: number;
 }
 
-export default function StockDetailClient({ initialStockInfo }: { initialStockInfo: StockInfo }) {
+export default function StockDetailClient({ initialStockInfo, children }: {
+    initialStockInfo: StockInfo;
+    /** Server-rendered summary. It stays in the first HTML for search engines and shows under Overview only. */
+    children?: ReactNode;
+}) {
     const symbol = initialStockInfo.symbol;
     const pathname = usePathname();
     useEffect(() => {
@@ -527,15 +531,19 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
 
     if (error) {
         return (
+            <>
             <div className={styles.container}>
                 <div className={styles.error}>
                     <span>⚠️ {error}</span>
                 </div>
             </div>
+            {children}
+            </>
         );
     }
 
     return (
+        <>
         <div className={styles.container}>
             {hnxPhase === 'halted' && stockInfo?.exchange === 'HNX' && (
                 <p role="status" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
@@ -796,5 +804,7 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                 )}
             </div>
         </div>
+        <div className={activeTab === 'overview' ? undefined : 'hidden'}>{children}</div>
+        </>
     );
 }
