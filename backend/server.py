@@ -20,7 +20,7 @@ from flask_sock import Sock
 from werkzeug.exceptions import HTTPException
 
 # Import refactored data source modules
-from backend.services import GoldService
+from backend.services import GoldService, export_log
 from backend.extensions import init_provider
 from backend.routes.market import market_bp, init_market_routes
 from backend.routes.downloads import download_bp
@@ -132,6 +132,7 @@ app.register_blueprint(market_exports_bp)
 app.register_blueprint(health_bp)
 app.register_blueprint(public_resources_bp)
 register_api_aliases(app)
+app.after_request(export_log.record)
 
 
 _ERROR_CODES = {
