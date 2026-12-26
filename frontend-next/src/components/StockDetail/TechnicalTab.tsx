@@ -6,8 +6,9 @@ import { fetchStockTechnical, type TechnicalApiResponse, type TechnicalPivot, ty
 import { useEffect, useState } from 'react';
 import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { fetchCurrentPrice } from '@/lib/api/stock';
 import { translations } from '@/lib/i18n/translations';
+import TechnicalChart from './TechnicalChart';
+import type { PriceBar } from '@/lib/market/indicators';
 import { StockTabDropdown } from './StockTabControls';
 
 const TIMEFRAMES: TechnicalTimeframe[] = ['1h', '1d', '1w'];
@@ -20,6 +21,8 @@ const TIMEFRAME_LABELS: Record<TechnicalTimeframe, string> = {
 
 interface TechnicalTabProps {
     symbol: string;
+    history: readonly PriceBar[];
+    currentPrice?: number;
     dailyTechnical?: TechnicalApiResponse | null;
 }
 
@@ -143,13 +146,11 @@ function GaugeCard({ title, data, lang }: { title: string; data?: { rating?: Tec
 function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSignal[]; lang: 'vi' | 'en' }) {
     const copy = translations[lang].detail.technical;
     return (
-        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-                <div className="flex items-center justify-between gap-3">
-                    <TableTitle as="h4">{title}</TableTitle>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{rows.length} {copy.signals}</span>
-                </div>
-            </div>
+        <details className="min-w-0 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-800 dark:text-slate-200">
+                {title}
+                <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">{rows.length}</span>
+            </summary>
             <div className="overflow-x-auto">
             <DataTable variant="compact" className="text-left">
                 <thead>
@@ -178,7 +179,7 @@ function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSign
                 </tbody>
             </DataTable>
             </div>
-        </div>
+        </details>
     );
 }
 
@@ -231,12 +232,12 @@ function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: 'vi' | 'en' 
     );
 }
 
-export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabProps) {
+export default function TechnicalTab({ symbol, dailyTechnical, history, currentPrice }: TechnicalTabProps) {
     const { lang } = useLanguage();
     const copy = translations[lang].detail.technical;
     const [activeFrame, setActiveFrame] = useState<TechnicalTimeframe>('1d');
     const [snapshots, setSnapshots] = useState<SnapshotState>();
-    const [livePrice, setLivePrice] = useState<number | null>(null);
+
     useEffect(() => {
         if (!symbol) return;
         const controller = new AbortController();
@@ -256,19 +257,9 @@ export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabPro
         return () => controller.abort();
     }, [symbol]);
 
-    useEffect(() => {
-        let cancelled = false;
-        const loadLivePrice = async () => {
-            const quote = await fetchCurrentPrice(symbol);
-            if (!cancelled && quote?.price != null && quote.price > 0) setLivePrice(quote.price);
-        };
-        void loadLivePrice();
-        const timer = window.setInterval(loadLivePrice, 60_000);
-        return () => { cancelled = true; window.clearInterval(timer); };
-    }, [symbol]);
-
     const frames = { ...(snapshots?.symbol === symbol ? snapshots.frames : {}), '1d': dailyTechnical };
     const current = frames[activeFrame];
+    const showChart = activeFrame !== '1h' && history.length > 0;
     const loading = current === undefined;
     const data = current?.data;
     const movingAverages = data?.movingAverages || [];
@@ -298,13 +289,13 @@ export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabPro
                                 ),
                             };
                         })}
-                        ariaLabel="Technical analysis timeframe"
+                        ariaLabel={lang === 'vi' ? 'Khung thời gian' : 'Technical analysis timeframe'}
                     />
                 </div>
             </div>
 
             {/* Loading */}
-            {loading && (
+            {loading && !showChart && (
                 <div className="grid gap-4 lg:grid-cols-3">
                     <div className="h-28 animate-pulse rounded-tremor-default bg-gray-100 dark:bg-gray-800" />
                     <div className="h-28 animate-pulse rounded-tremor-default bg-gray-100 dark:bg-gray-800" />
@@ -313,7 +304,7 @@ export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabPro
             )}
 
             {/* Error */}
-            {!loading && !data && (
+            {!loading && !data && !showChart && (
                 <div className="rounded-tremor-default border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
                     <p className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">{copy.noTickerData}</p>
                 </div>
@@ -323,7 +314,7 @@ export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabPro
             {!loading && data && (
                 <div className="space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900">
-                        <p className="text-slate-500 dark:text-slate-400">{copy.currentPrice}<strong className="ml-2 text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">{valueText(data.price && data.price > 0 ? data.price : livePrice)}</strong></p>
+                        <p className="text-slate-500 dark:text-slate-400">{copy.currentPrice}<strong className="ml-2 text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">{valueText(currentPrice && currentPrice > 0 ? currentPrice : data.price || history.at(-1)?.close)}</strong></p>
                         <p className="text-slate-500 dark:text-slate-400">{data.sessionDate ? translations[lang].detail.aiInsight.pivotSession : copy.updated}: {data.sessionDate || formatDateTime(data.matchTime || current?.fetched_at_utc || current?.serverDateTime, lang)}</p>
                     </div>
 
@@ -334,13 +325,14 @@ export default function TechnicalTab({ symbol, dailyTechnical }: TechnicalTabPro
                     </div>}
 
                     {(movingAverages.length > 0 || oscillators.length > 0) && <div className="grid gap-4 xl:grid-cols-2">
-                        <SignalTable title={copy.movingAverages} rows={movingAverages} lang={lang} />
-                        <SignalTable title={copy.oscillators} rows={oscillators} lang={lang} />
+                        {movingAverages.length > 0 && <SignalTable title={copy.movingAverages} rows={movingAverages} lang={lang} />}
+                        {oscillators.length > 0 && <SignalTable title={copy.oscillators} rows={oscillators} lang={lang} />}
                     </div>}
 
-                    <PivotGrid pivot={data.pivot} lang={lang} />
                 </div>
             )}
+            {showChart && <TechnicalChart history={history} weekly={activeFrame === '1w'} />}
+            {data?.pivot && <PivotGrid pivot={data.pivot} lang={lang} />}
         </div>
     );
 }

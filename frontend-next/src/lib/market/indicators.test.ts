@@ -10,7 +10,7 @@ const sandbox = { exports: {} };
 vm.runInNewContext(ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText, { exports: sandbox.exports });
-const { sma, ema, bollinger, rsi, macd } = sandbox.exports as typeof import('./indicators');
+const { sma, ema, bollinger, rsi, macd, priceBars, studySeries } = sandbox.exports as typeof import('./indicators');
 
 const points = (values: number[]) => values.map((value, time) => ({ time, value }));
 const show = (rows: { time: number; value: number }[]) => rows.map(row => `${row.time}:${row.value.toFixed(2)}`).join(' ');
@@ -39,4 +39,27 @@ test('macd lines share dates and the histogram is their gap', () => {
     assert.equal(line.at(-1)!.value.toFixed(2), '7.00');
     assert.equal(histogram.at(-1)!.value.toFixed(2), '0.00');
     assert.equal(macd(points([1, 2, 3])).line.length, 0);
+});
+
+test('weekly bars use Monday boundaries and the latest trading date without changing daily prices', () => {
+    const daily = ['2026-12-18', '2026-12-21', '2026-12-22'].map((time, i) => ({ time, high: 11 + i, low: 8 + i, close: 10 + i }));
+    const weekly = priceBars(daily, true);
+    assert.equal(weekly.length, 2);
+    assert.deepEqual({ ...weekly[1] }, { time: '2026-12-22', high: 13, low: 9, close: 12 });
+    assert.equal(daily[1].high, 12);
+    assert.equal(priceBars([{ ...daily[0], low: 0 }], false).length, 0);
+});
+
+test('studies respect warmup, price gaps, flat ranges and signal dates', () => {
+    const bars = Array.from({ length: 40 }, (_, i) => ({ time: String(i), high: 11, low: 9, close: 10 }));
+    const gap = { time: '14', high: 22, low: 20, close: 21 };
+    const sample = [...bars.slice(0, 14), gap];
+    assert.equal(studySeries(sample, 'ATR')[1].value.toFixed(3), '2.714');
+    assert.equal(studySeries(sample, 'ROC').at(-1)?.value.toFixed(1), '110.0');
+    assert.equal(studySeries(sample, 'Stoch')[1].value.toFixed(2), '92.31');
+    assert.equal(studySeries(bars.map(b => ({ ...b, high: 10, low: 10 })), 'Stoch')[0].value, 50);
+    assert.equal(studySeries(bars, 'MACD').find(p => p.signal !== undefined)?.time, '33');
+    for (const study of ['ATR', 'Stoch', 'RSI', 'ROC', 'MACD'] as const) {
+        assert.equal(studySeries(bars.slice(0, 12), study).length, 0);
+    }
 });

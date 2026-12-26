@@ -29,7 +29,7 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 
 ## Hỗ trợ và kháng cự trên trang cổ phiếu
 
-API kỹ thuật đọc snapshot Vietcap từ `vci_technical.sqlite`. Với khung ngày, khi snapshot cũ hoặc thiếu, API tính pivot từ giá cao, thấp và đóng cửa của phiên đã kết thúc trong bảng `stock_price_history` của `vci_price_history.sqlite`. Thẻ hiển thị ngày của phiên dùng để tính. Dữ liệu ngày quá bốn ngày lịch sẽ không được dùng để tính mức mới. Khung giờ và khung tuần cần snapshot riêng.
+API kỹ thuật đọc snapshot Vietcap từ `vci_technical.sqlite`. Với khung ngày, khi snapshot cũ hoặc thiếu, API tính pivot từ giá cao, thấp và đóng cửa của phiên đã kết thúc trong bảng `stock_price_history` của `vci_price_history.sqlite`. Thẻ hiển thị ngày của phiên dùng để tính. Dữ liệu ngày quá bốn ngày lịch sẽ không được dùng để tính mức mới. Khi snapshot cũ hoặc thiếu ở bất kỳ khung nào, API gọi trực tiếp Vietcap và cache năm phút; khung ngày vẫn giữ pivot của phiên đã kết thúc. Nếu Vietcap lỗi, khung giờ và khung tuần trả 404.
 
 Nguồn công bố mỗi phiên khoảng 06:12 sáng hôm sau, nên lịch sử chỉ số, giá và tỷ số chạy lúc 06:20, 06:25 và 06:35 từ thứ Ba đến thứ Bảy theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
 

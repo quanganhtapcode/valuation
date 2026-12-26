@@ -791,7 +791,7 @@ export default function StockDetailClient({ initialStockInfo }: { initialStockIn
                 {/* Technical Tab - Lazy & Persistent */}
                 {visitedTabs.has('technical') && (
                     <div className={activeTab === 'technical' ? 'block' : 'hidden'}>
-                        <TechnicalTab symbol={symbol} dailyTechnical={dailyTechnical} />
+                        <TechnicalTab symbol={symbol} currentPrice={priceData?.price} history={historicalData} dailyTechnical={dailyTechnical} />
                     </div>
                 )}
             </div>
