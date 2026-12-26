@@ -84,7 +84,7 @@ function DistributionBar({ buy, neutral, sell }: { buy: number; neutral: number;
     const sellWidth = (sell / total) * 100;
 
     return (
-        <div className="overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 h-2.5">
+        <div className="overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 h-1.5 lg:h-2.5">
             <div className="flex h-full w-full">
                 <div className="bg-emerald-500" style={{ width: `${buyWidth}%` }} />
                 <div className="bg-slate-400 dark:bg-slate-500" style={{ width: `${neutralWidth}%` }} />
@@ -108,19 +108,22 @@ function GaugeCard({ title, data, lang }: { title: string; data?: { rating?: Tec
     });
 
     return (
-        <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-start justify-between gap-3">
-                <div>
-                    <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{title}</p>
-                </div>
-                <span className={`rounded-md px-3 py-1 text-sm font-semibold ${ratingBadgeClass(data?.rating)}`}>
+        <div className="min-w-0 px-4 py-2.5 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 lg:dark:border-slate-800 lg:dark:bg-slate-900">
+            <div className="flex items-center justify-between gap-3 lg:items-start">
+                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{title}</p>
+                <span className="ml-auto flex gap-2 text-xs font-medium tabular-nums lg:hidden">
+                    <span className="text-emerald-700 dark:text-emerald-400"><span className="sr-only">{copy.buy}: </span>{buy}</span>
+                    <span className="text-slate-500 dark:text-slate-400"><span className="sr-only">{copy.neutral}: </span>{neutral}</span>
+                    <span className="text-rose-700 dark:text-rose-400"><span className="sr-only">{copy.sell}: </span>{sell}</span>
+                </span>
+                <span className={`rounded-md px-2 py-0.5 text-xs font-semibold lg:px-3 lg:py-1 lg:text-sm ${ratingBadgeClass(data?.rating)}`}>
                     {ratingText}
                 </span>
             </div>
 
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-2 space-y-2.5 lg:mt-3">
                 <DistributionBar buy={buy} neutral={neutral} sell={sell} />
-                <div className="flex flex-wrap items-center gap-3 text-sm">
+                <div className="hidden flex-wrap items-center gap-3 text-sm lg:flex">
                     <span className="rounded-md bg-emerald-50 px-2 py-1 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{copy.buy}: {buy}</span>
                     <span className="rounded-md bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{copy.neutral}: {neutral}</span>
                     <span className="rounded-md bg-rose-50 px-2 py-1 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{copy.sell}: {sell}</span>
@@ -184,6 +187,7 @@ function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSign
 }
 
 function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: 'vi' | 'en' }) {
+    const [open, setOpen] = useState(false);
     const copy = translations[lang].detail.technical;
     const classicRows: Array<{ label: string; value?: number | null; cls: string }> = [
         { label: 'R3', value: pivot?.resistance3, cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' },
@@ -205,13 +209,22 @@ function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: 'vi' | 'en' 
     ];
 
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <div className="mb-3">
+        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-4">
+            <button type="button" aria-expanded={open} aria-controls="pivot-levels" onClick={() => setOpen(value => !value)}
+                className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-slate-800 dark:text-slate-200 sm:hidden">
+                <span aria-hidden="true" className={`text-[10px] ${open ? 'rotate-90' : ''}`}>▶</span>
+                Pivot
+                <span className="ml-auto flex gap-3 text-xs font-normal tabular-nums">
+                    <span className="text-emerald-700 dark:text-emerald-400">S1 {valueText(pivot?.support1)}</span>
+                    <span className="text-rose-700 dark:text-rose-400">R1 {valueText(pivot?.resistance1)}</span>
+                </span>
+            </button>
+            <div className="mb-3 hidden sm:block">
                 <TableTitle as="h4">{copy.pivotLevels}</TableTitle>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{copy.pivotSubtitle}</p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div id="pivot-levels" className={`${open ? 'px-4 pb-4' : 'hidden'} overflow-x-auto sm:block sm:p-0`}>
                 <DataTable variant="compact">
                     <thead>
                         <tr><th className="text-left">{localizedCopy[lang].components_StockDetail_TechnicalTab.level}</th><th className="text-right">Classic</th><th className="text-right">Fibonacci</th></tr>
@@ -264,12 +277,14 @@ export default function TechnicalTab({ symbol, dailyTechnical, history, currentP
     const data = current?.data;
     const movingAverages = data?.movingAverages || [];
     const oscillators = data?.oscillators || [];
+    const dateText = data && `${data.sessionDate ? translations[lang].detail.aiInsight.pivotSession : copy.updated}: ${data.sessionDate || formatDateTime(data.matchTime || current?.fetched_at_utc || current?.serverDateTime, lang)}`;
     return (
-        <div className="space-y-5">
+        <div className="space-y-3 sm:space-y-5">
             {/* Header */}
             <div className="flex w-full items-center justify-between gap-3">
                 <div>
                     <TableTitle>{copy.title}</TableTitle>
+                    {dateText && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 sm:hidden">{dateText}</p>}
                 </div>
                 <div className="flex shrink-0 gap-2">
                     <StockTabDropdown
@@ -297,9 +312,9 @@ export default function TechnicalTab({ symbol, dailyTechnical, history, currentP
             {/* Loading */}
             {loading && !showChart && (
                 <div className="grid gap-4 lg:grid-cols-3">
-                    <div className="h-28 animate-pulse rounded-tremor-default bg-gray-100 dark:bg-gray-800" />
-                    <div className="h-28 animate-pulse rounded-tremor-default bg-gray-100 dark:bg-gray-800" />
-                    <div className="h-28 animate-pulse rounded-tremor-default bg-gray-100 dark:bg-gray-800" />
+                    <div className="h-10 animate-pulse rounded-tremor-default lg:h-28 bg-gray-100 dark:bg-gray-800" />
+                    <div className="h-10 animate-pulse rounded-tremor-default lg:h-28 bg-gray-100 dark:bg-gray-800" />
+                    <div className="h-10 animate-pulse rounded-tremor-default lg:h-28 bg-gray-100 dark:bg-gray-800" />
                 </div>
             )}
 
@@ -313,25 +328,23 @@ export default function TechnicalTab({ symbol, dailyTechnical, history, currentP
             {/* Data */}
             {!loading && data && (
                 <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div className="hidden flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900 sm:flex">
                         <p className="text-slate-500 dark:text-slate-400">{copy.currentPrice}<strong className="ml-2 text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">{valueText(currentPrice && currentPrice > 0 ? currentPrice : data.price || history.at(-1)?.close)}</strong></p>
-                        <p className="text-slate-500 dark:text-slate-400">{data.sessionDate ? translations[lang].detail.aiInsight.pivotSession : copy.updated}: {data.sessionDate || formatDateTime(data.matchTime || current?.fetched_at_utc || current?.serverDateTime, lang)}</p>
+                        <p className="text-slate-500 dark:text-slate-400">{dateText}</p>
                     </div>
 
-                    {data.gaugeSummary && <div className="grid gap-4 lg:grid-cols-3">
+                    {data.gaugeSummary && <div className="max-lg:divide-y max-lg:divide-slate-100 max-lg:rounded-xl max-lg:border max-lg:border-slate-200 max-lg:bg-white max-lg:dark:divide-slate-800 max-lg:dark:border-slate-800 max-lg:dark:bg-slate-900 lg:grid lg:grid-cols-3 lg:gap-4">
                         <GaugeCard title={copy.summary} data={data.gaugeSummary} lang={lang} />
                         <GaugeCard title={copy.movingAverages} data={data.gaugeMovingAverage} lang={lang} />
                         <GaugeCard title={copy.oscillators} data={data.gaugeOscillator} lang={lang} />
                     </div>}
-
-                    {(movingAverages.length > 0 || oscillators.length > 0) && <div className="grid gap-4 xl:grid-cols-2">
-                        {movingAverages.length > 0 && <SignalTable title={copy.movingAverages} rows={movingAverages} lang={lang} />}
-                        {oscillators.length > 0 && <SignalTable title={copy.oscillators} rows={oscillators} lang={lang} />}
-                    </div>}
-
                 </div>
             )}
             {showChart && <TechnicalChart history={history} weekly={activeFrame === '1w'} />}
+            {(movingAverages.length > 0 || oscillators.length > 0) && <div className="grid gap-3 sm:gap-4 xl:grid-cols-2">
+                {movingAverages.length > 0 && <SignalTable title={copy.movingAverages} rows={movingAverages} lang={lang} />}
+                {oscillators.length > 0 && <SignalTable title={copy.oscillators} rows={oscillators} lang={lang} />}
+            </div>}
             {data?.pivot && <PivotGrid pivot={data.pivot} lang={lang} />}
         </div>
     );
