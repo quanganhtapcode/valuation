@@ -35,7 +35,26 @@ interface CombinedAnalysis {
     };
 }
 
+interface NewsSource {
+    id: number;
+    date: string;
+    title: string;
+    source: string;
+    url?: string;
+}
+
 interface NewsThesis {
+    sources?: NewsSource[];
+    summary_news_ids?: number[];
+    reviewed_at?: string;
+    financials?: {
+        period: string;
+        revenue?: number;
+        profit?: number;
+        operating_cash?: number;
+        revenue_yoy?: number;
+        profit_yoy?: number;
+    };
     overall_sentiment?: 'bullish' | 'mixed' | 'bearish';
     summary?: string;
     bull_case?: { point: string; news_ids?: (string | number)[] }[];
@@ -66,6 +85,57 @@ interface LiveTechnicalSnapshot {
     ema200?: number | null;
     support?: number | null;
     resistance?: number | null;
+}
+
+function References({ news, ids }: { news: NewsThesis; ids?: (number | string)[] }) {
+    if (!Array.isArray(ids) || !Array.isArray(news.sources)) return null;
+    const numbers = news.sources.flatMap((source, i) => ids.some(id => String(id) === String(source.id)) ? [i + 1] : []);
+    return numbers.length ? <sup className="ml-1 text-sky-700 dark:text-sky-300">[{numbers.join(', ')}]</sup> : null;
+}
+
+function Evidence({ news, en }: { news: NewsThesis; en: boolean }) {
+    const sources = Array.isArray(news.sources) ? news.sources.filter(item => item?.title && item?.date) : [];
+    const latest = sources.map(item => item.date).sort().at(-1);
+    const date = (value: string) => value.slice(0, 10).split('-').reverse().join('/');
+    const [now] = useState(() => Date.now());
+    const stale = latest && now - Date.parse(latest) > 30 * 86400000;
+    const f = news.financials;
+    const format = new Intl.NumberFormat(en ? 'en-US' : 'vi-VN', { maximumFractionDigits: 2 });
+    const metrics = [
+        [en ? 'Net revenue' : 'Doanh thu thuần', f?.revenue, f?.revenue_yoy],
+        [en ? 'Net profit' : 'LN sau thuế', f?.profit, f?.profit_yoy],
+        [en ? 'Operating cash flow' : 'Dòng tiền HĐKD', f?.operating_cash, undefined],
+    ] as const;
+    return <>
+        {f && <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
+            <p className="text-xs font-semibold text-slate-500">{en ? 'Financial statements' : 'Báo cáo tài chính'} · {f.period} · {en ? 'VND billion' : 'tỷ đồng'}</p>
+            <dl className="mt-2 space-y-1 text-xs tabular-nums">
+                {metrics.map(([label, value, growth]) => typeof value === 'number' && (
+                    <div key={label} className="flex flex-wrap justify-between gap-x-2">
+                        <dt>{label}</dt>
+                        <dd className="font-medium">{format.format(value)}
+                            {typeof growth === 'number' && <span className="ml-2 text-slate-500">{growth > 0 ? '+' : ''}{format.format(growth)}% YoY</span>}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </div>}
+        {sources.length > 0 && <details className="rounded-lg bg-slate-50 px-3 py-2 text-xs dark:bg-slate-800/60">
+            <summary className="cursor-pointer font-medium leading-5">
+                {en ? 'Sources' : 'Nguồn tin'} ({sources.length}) · {en ? 'Latest' : 'Mới nhất'} {latest && date(latest)}
+                {stale && <span className="ml-1 text-amber-700 dark:text-amber-300">· {en ? 'Over 30 days old' : 'Tin hơn 30 ngày'}</span>}
+            </summary>
+            <ol className="mt-2 space-y-2">{sources.map((item, i) => (
+                <li key={item.id} className="break-words leading-5">
+                    <div className="text-slate-500">[{i + 1}] {item.source} · {date(item.date)}</div>
+                    {item.url && /^https:\/\//i.test(item.url)
+                        ? <a href={item.url} target="_blank" rel="noopener noreferrer" className="text-sky-700 underline underline-offset-2 dark:text-sky-300">{item.title} ↗</a>
+                        : item.title}
+                </li>
+            ))}</ol>
+        </details>}
+        {news.reviewed_at && <p className="text-xs text-slate-500">{en ? 'Reviewed' : 'Rà soát'} {date(news.reviewed_at)}</p>}
+    </>;
 }
 
 function KeyIssues({ issues, lang }: { issues: NonNullable<NewsThesis['key_issues']>; lang: 'vi' | 'en' }) {
@@ -214,13 +284,14 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
         );
     }
 
-    const hasIssues = (news?.key_issues?.length ?? 0) > 0;
+    const hasIssues = Array.isArray(news?.key_issues) && news.key_issues.length > 0
+        && news.key_issues.every(issue => issue && typeof issue.title === 'string');
     const hasBull = (news?.bull_case?.length ?? 0) > 0;
     const hasBear = (news?.bear_case?.length ?? 0) > 0;
     // A rule-based analysis deliberately stores an empty-news sentinel with only
     // a generic summary/watch-out. It is not a real news thesis and should not
     // be presented as one.
-    const hasNews = hasIssues || hasBull || hasBear || (news?.key_events?.length ?? 0) > 0;
+    const hasNews = !!news?.sources?.length || hasIssues || hasBull || hasBear || (news?.key_events?.length ?? 0) > 0;
     const badge = sentimentBadge(news?.overall_sentiment, lang);
 
     return (
@@ -254,7 +325,7 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
                     <div className="px-4 py-3 space-y-2">
                         {/* Header */}
                         <div className="flex items-center gap-2">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{copy.newsThesis}</p>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{model?.startsWith('rule-based') ? (lang === 'en' ? 'Company disclosure' : 'Công bố doanh nghiệp') : copy.newsThesis}</p>
                             <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${badge.cls}`}>
                                 {badge.label}
                             </span>
@@ -262,7 +333,7 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
 
                         {news.summary && (
                             <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-                                {news.summary}
+                                {news.summary}<References news={news} ids={news.summary_news_ids} />
                             </p>
                         )}
 
@@ -270,17 +341,17 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
 
                         {/* Bull / Bear grid */}
                         {!hasIssues && (hasBull || hasBear) && (
-                            <div className="grid grid-cols-2 gap-2">
+                            <div className={hasBull && hasBear ? "grid gap-2 sm:grid-cols-2" : "grid gap-2"}>
                                 {hasBull && (
                                     <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/30 p-2 space-y-1">
                                         <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400">
-                                            {copy.support}
+                                            {copy.bullishView}
                                         </span>
                                         {news.bull_case!.slice(0, 3).map((item, i) => (
                                             <div key={i} className="flex gap-1">
                                                 <span className="text-emerald-500 text-[9px] mt-0.5 shrink-0">▸</span>
                                                 <p className="text-xs leading-relaxed text-gray-700 dark:text-gray-300">
-                                                    {item.point}
+                                                    {item.point}<References news={news} ids={item.news_ids} />
                                                 </p>
                                             </div>
                                         ))}
@@ -295,7 +366,7 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
                                             <div key={i} className="flex gap-1">
                                                 <span className="text-rose-400 text-[9px] mt-0.5 shrink-0">▸</span>
                                                 <p className="text-xs leading-relaxed text-gray-700 dark:text-gray-300">
-                                                    {item.point}
+                                                    {item.point}<References news={news} ids={item.news_ids} />
                                                 </p>
                                             </div>
                                         ))}
@@ -305,7 +376,7 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
                         )}
 
                         {/* Key events */}
-                        {news.key_events && news.key_events.length > 0 && (
+                        {!news.sources?.length && news.key_events && news.key_events.length > 0 && (
                             <div className="flex flex-wrap gap-1">
                                 {news.key_events.map((e, i) => (
                                     <span key={i} className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-400">
@@ -314,6 +385,8 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
                                 ))}
                             </div>
                         )}
+
+                        <Evidence news={news} en={lang === 'en'} />
 
                         {/* Watch out */}
                         {news.watch_out && (

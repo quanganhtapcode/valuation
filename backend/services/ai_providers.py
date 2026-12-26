@@ -203,7 +203,7 @@ def _call_provider_model(provider: str, model: str, prompt: str) -> str:
     raise RuntimeError(f"Unknown AI provider: {provider}")
 
 
-def generate(prompt: str) -> tuple[str, str]:
+def generate(prompt: str, *, groq_models: tuple[str, ...] = ()) -> tuple[str, str]:
     """Try each model in the fallback chain. Returns (response_text, model_used).
 
     - short 429 limits: wait for the provider-supplied retry window.
@@ -213,15 +213,21 @@ def generate(prompt: str) -> tuple[str, str]:
     import time
     last_err: Exception | None = None
 
+    def models(provider: str) -> list[str]:
+        configured = _provider_models(provider)
+        if provider == "groq" and configured and groq_models:
+            return list(groq_models)
+        return configured
+
     for provider in _PROVIDER_ORDER:
-        for model in _provider_models(provider):
+        for model in models(provider):
             model_key = f"{provider}:{model}"
             if model_key in _unavailable_models:
                 continue
             for attempt in range(3):  # up to 3 attempts per model
                 try:
                     result = _call_provider_model(provider, model, prompt)
-                    if provider != _PROVIDER_ORDER[0] or model != _provider_models(provider)[0]:
+                    if provider != _PROVIDER_ORDER[0] or model != models(provider)[0]:
                         logger.info(f"Used fallback AI model: {model_key}")
                     return result, model_key
                 except RateLimitError as e:
@@ -256,7 +262,7 @@ def generate(prompt: str) -> tuple[str, str]:
     remaining_models = [
         f"{provider}:{model}"
         for provider in _PROVIDER_ORDER
-        for model in _provider_models(provider)
+        for model in models(provider)
         if f"{provider}:{model}" not in _unavailable_models
     ]
     if not remaining_models:

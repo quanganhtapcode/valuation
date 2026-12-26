@@ -12,6 +12,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import re
 import os
@@ -19,6 +20,7 @@ import sqlite3
 import subprocess
 import sys
 import time
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -32,6 +34,7 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
 from backend.services.ai_prompts import build_news_prompt
+from backend.services.stock_news import MATERIAL, financial_snapshot, parse_thesis, refresh_needed
 from backend.services.ai_providers import generate
 from backend.services.ai_providers import ProvidersUnavailableError
 from backend.db import db_file
@@ -63,6 +66,9 @@ STATS_FINANCIAL_DB = os.environ.get(
 LISTED_EXCHANGES = ("HSX", "HNX", "UPCOM")
 RATE_LIMIT_DELAY = 4.0  # seconds between non-Groq API calls
 GROQ_RATE_LIMIT_DELAY = float(os.environ.get("GROQ_RATE_LIMIT_DELAY", "15"))
+NEWS_GROQ_MODELS = tuple(m.strip() for m in os.getenv(
+    "AI_NEWS_GROQ_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b"
+).split(",") if m.strip())
 NEWS_REFRESH_THRESHOLD = 3  # re-analyze if this many new news items since last analysis
 PRICE_MOVE_REFRESH_THRESHOLD = float(os.environ.get("AI_NEWS_PRICE_MOVE_THRESHOLD", "5"))
 PRICE_MOVE_COOLDOWN_HOURS = int(os.environ.get("AI_NEWS_PRICE_MOVE_COOLDOWN_HOURS", "24"))
@@ -119,6 +125,8 @@ def company_mentioned(ticker: str, names: tuple, title: str, summary: str) -> bo
     title = re.sub(rf"^\s*{re.escape(ticker)}\s*:\s*", "", title, flags=re.I)
     text = f"{title} {summary}".casefold()
     if re.search(rf"\b(?:hose|hsx|hnx|upcom|mã (?:ck|chứng khoán|cổ phiếu))\s*[:\-]?\s*{re.escape(ticker.casefold())}\b", text):
+        return True
+    if re.search(rf"(?<!\w)\({re.escape(ticker)}\)(?!\w)", title + " " + summary):
         return True
     for name in names:
         if not name:
@@ -194,8 +202,9 @@ def outside_price_move_cooldown(generated_at: str | None) -> bool:
 def fetch_recent_news(news_conn: sqlite3.Connection, ticker: str, names: tuple, limit: int = 8) -> list[dict]:
     """Return list of recent news dicts {id, title, summary, sentiment, date, source} for ticker."""
     rows = news_conn.execute(
-        """SELECT news_title, news_short_content, sentiment, update_date, news_from_name
-           FROM news_items WHERE ticker=? ORDER BY update_date DESC LIMIT ?""",
+        """SELECT news_title, news_short_content, sentiment, update_date, news_from_name, news_source_link
+           FROM news_items WHERE ticker=? AND date(update_date) BETWEEN date('now','-90 days') AND date('now')
+           ORDER BY update_date DESC, id DESC LIMIT ?""",
         (ticker, limit * 5),
     ).fetchall()
     rows = [row for row in rows if row[0] and company_mentioned(ticker, names, row[0], row[1] or "")][:limit]
@@ -206,7 +215,8 @@ def fetch_recent_news(news_conn: sqlite3.Connection, ticker: str, names: tuple, 
             "summary": row[1] or "",
             "sentiment": row[2] or "",
             "date": (row[3] or "")[:10],
-            "source": row[4] or "",
+            "source": row[4] or "Vietcap",
+            "url": row[5],
         }
         for i, row in enumerate(rows)
         if row[0]
@@ -616,53 +626,22 @@ def save_analysis(
     q: int,
     combined_raw: str,
     model: str,
-    disclosures: list[dict] | None = None,
+    items: list[dict],
+    financials: dict,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Parse and save a news-only AI thesis; valuation is never AI-generated."""
-    import json as _json, re as _re
-
-    valuation_json = "{}"
-    news_json = None
-    summary = combined_raw[:200]  # fallback
-    news_part: dict[str, Any] | None = None
-
-    text = _re.sub(r"```(?:json)?", "", combined_raw).strip().rstrip("`").strip()
-    match = _re.search(r"\{.*\}", text, _re.DOTALL)
-    if match:
-        try:
-            data = _json.loads(match.group())
-            candidate = data.get("news_thesis")
-            # Some providers correctly return the requested thesis fields at
-            # the root level instead of nesting them under "news_thesis".
-            # Both forms are valid for this news-only analysis payload.
-            if not isinstance(candidate, dict) and isinstance(data, dict) and any(
-                key in data for key in ("overall_sentiment", "bull_case", "bear_case", "key_events", "watch_out")
-            ):
-                candidate = data
-            if isinstance(candidate, dict):
-                news_part = candidate
-                summary = str(news_part.get("summary") or summary)
-                if disclosures:
-                    last_date = datetime.fromisoformat(disclosures[0]["date"]).strftime("%d/%m/%Y")
-                    summary = f"Công bố Vietcap gần nhất được dùng trong bài có ngày {last_date}. {summary}"
-                    news_part["summary"] = summary
-                    news_part["sources"] = [
-                        {key: item[key] for key in ("id", "date", "title", "source")} for item in disclosures
-                    ]
-                news_json = _json.dumps(news_part, ensure_ascii=False)
-        except _json.JSONDecodeError:
-            pass
-
-    if not news_json or news_part is None:
-        raise ValueError("AI response did not contain valid news_thesis JSON")
-
+    news_part = parse_thesis(combined_raw, items, financials)
+    news_part["seen_news"] = [[item["date"], item["title"]] for item in items]
+    news_json = json.dumps(news_part, ensure_ascii=False)
     cache.execute(
         """
-        INSERT OR REPLACE INTO ai_financial_analysis
+        INSERT INTO ai_financial_analysis
             (ticker, year_report, quarter_report, analysis_vi, analysis_json, news_json, model, generated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, '{}', ?, ?, ?)
+        ON CONFLICT(ticker, year_report, quarter_report) DO UPDATE SET
+            analysis_vi=excluded.analysis_vi, news_json=excluded.news_json,
+            model=excluded.model, generated_at=excluded.generated_at
         """,
-        (ticker, year, q, summary, valuation_json, news_json, model, datetime.now(timezone.utc).isoformat()),
+        (ticker, year, q, news_part["summary"], news_json, model, datetime.now(timezone.utc).isoformat()),
     )
     cache.commit()
     return {}, news_part
@@ -766,12 +745,38 @@ def run(
     names = {row[0]: row[1:] for row in cmp.execute(
         "SELECT ticker, short_name, organ_name, en_organ_name FROM companies"
     )}
+    names.update({row[0]: row[1:] for row in scr.execute(
+        "SELECT ticker, viOrganShortName, viOrganName, enOrganName FROM screening_data"
+    )})
+    selected = {}
+    priority = {}
+
     def news_for(symbol: str) -> list[dict]:
+        if symbol in selected:
+            return selected[symbol]
         issuer_names = names.get(symbol, ())
         articles = fetch_recent_news(news_conn, symbol, issuer_names, limit=12) if news_conn else []
-        if articles or disclosures_conn is None:
-            return articles
-        return fetch_disclosures(disclosures_conn, symbol, issuer_names)
+        notices = fetch_disclosures(disclosures_conn, symbol, issuer_names) if disclosures_conn else []
+        if disclosures_conn:
+            for day, title, link in disclosures_conn.execute(
+                """SELECT public_date, json_extract(raw_json,'$.newsTitle'),
+                          json_extract(raw_json,'$.newsSourceLink') FROM items
+                   WHERE symbol=? AND tab='news' AND json_valid(raw_json)
+                   AND public_date BETWEEN date('now','-90 days') AND date('now')
+                   ORDER BY public_date DESC,id DESC LIMIT 12""", (symbol,)
+            ):
+                if title and title.startswith(symbol + ":"):
+                    notices.append(dict(date=day[:10], title=title, source="Vietcap", url=link))
+        unique = {}
+        for item in sorted(articles + notices, key=lambda row: row["date"], reverse=True):
+            if item["date"] < (datetime.now(timezone.utc) - timedelta(days=90)).date().isoformat():
+                continue
+            if item["date"] == "2026-10-20" and "HNX" in item["title"] and "sàn" in item["title"]:
+                continue
+            key = " ".join(item["title"].casefold().split())
+            unique.setdefault(key, dict(item, id=len(unique)))
+        selected[symbol] = list(unique.values())[:12]
+        return selected[symbol]
 
     if tickers_override:
         candidates = [t for t in tickers_override if t in listed_tickers]
@@ -822,18 +827,32 @@ def run(
             refresh_tickers.append(t)
             continue
         if refresh_on_signals:
-            if not news_conn or not has_any_company_news(news_conn, t):
+            items = news_for(t)
+            if not items:
                 continue
-            ticker_period = detect_latest_ticker_period(fin, t) or company_news_quarter(news_for(t))
+            ticker_period = detect_latest_ticker_period(fin, t) or company_news_quarter(items)
             if not ticker_period:
                 continue
-            signal_year, signal_quarter = ticker_period
-            last_at = get_last_analysis(cache, t, signal_year, signal_quarter)
-            news_triggered = bool(
-                last_at and count_new_news(news_conn, t, last_at) >= NEWS_REFRESH_THRESHOLD
-            )
+            row = cache.execute(
+                "SELECT generated_at, news_json FROM ai_financial_analysis WHERE ticker=? "
+                "AND year_report=? AND quarter_report=?", (t, *ticker_period)
+            ).fetchone()
+            last_at = row[0] if row else None
+            try:
+                previous = json.loads(row[1] or "{}") if row else {}
+                news_triggered = bool(last_at and refresh_needed(
+                    previous, items, last_at, datetime.now(timezone.utc).date()
+                ))
+            except (ValueError, TypeError, KeyError, AttributeError):
+                news_triggered = True
             price_triggered = has_strong_price_move(scr, t) and outside_price_move_cooldown(last_at)
             if last_at is None or news_triggered or price_triggered:
+                priority[t] = (
+                    last_at is not None,
+                    not any(MATERIAL.search(i["title"]) for i in items if not last_at or i["date"] >= last_at[:10]),
+                    last_at or "",
+                    t,
+                )
                 refresh_tickers.append(t)
             continue
         if last_at is None:
@@ -856,9 +875,35 @@ def run(
         f"(skipping {len(candidates) - len(pending)} already done)"
     )
 
+    if refresh_on_signals:
+        pending.sort(key=lambda symbol: priority.get(symbol, (False, False, "", symbol)))
     if limit:
         pending = pending[:limit]
 
+    # The live site uses reviewed Sol output. Never let scheduled provider calls
+    # replace it. Rebuild a local review queue atomically on each timer tick.
+    if refresh_on_signals and not dry_run:
+        queue = ROOT / "data" / "cache" / "ai-news-review.json"
+        queue.parent.mkdir(parents=True, exist_ok=True)
+        entries = {}
+        for symbol in pending:
+            period = detect_latest_ticker_period(fin, symbol)
+            entries[symbol] = {
+                "name": names.get(symbol, (symbol,))[0],
+                "financials": financial_snapshot(fin, symbol, *period) if period else {},
+                "news": news_for(symbol),
+            }
+        with tempfile.NamedTemporaryFile(mode="w", dir=queue.parent, delete=False, encoding="utf-8") as tmp:
+            json.dump({"checked_at": datetime.now(timezone.utc).isoformat(), "stocks": entries},
+                      tmp, ensure_ascii=False)
+        os.replace(tmp.name, queue)
+        print(f"Queued {len(entries)} stocks for review. No provider calls or publication.")
+        for conn in (fin, scr, cmp, cache, stats_conn, news_conn, disclosures_conn):
+            if conn is not None:
+                conn.close()
+        return
+
+    failed = 0
     done_ai = 0
     done_rule = 0
 
@@ -884,21 +929,14 @@ def run(
             continue
 
         if has_news:
-            combined_prompt = build_news_prompt(ticker=ticker, name=name, sector=sector, news=recent_news)
-            disclosures = recent_news if recent_news[0].get("is_disclosure") else None
-            if disclosures:
-                combined_prompt += (
-                    "\nĐây là các công bố doanh nghiệp có ngày công bố cụ thể. "
-                    "Phân biệt thông báo, đăng ký và kết quả thực hiện. "
-                    "Nếu chỉ có thông báo thủ tục, tóm tắt đúng thủ tục, dùng mixed, "
-                    "để trống các luận điểm thiếu bằng chứng và không suy đoán diễn biến hiện tại."
-                )
+            financials = financial_snapshot(fin, ticker, analysis_year, analysis_q)
+            combined_prompt = build_news_prompt(ticker, name, sector, recent_news, financials)
             ai_ok = False
             for attempt in range(2):
                 try:
-                    combined_raw, model_used = generate(combined_prompt)
+                    combined_raw, model_used = generate(combined_prompt, groq_models=NEWS_GROQ_MODELS)
                     valuation, news_thesis = save_analysis(
-                        cache, ticker, analysis_year, analysis_q, combined_raw, model_used, disclosures
+                        cache, ticker, analysis_year, analysis_q, combined_raw, model_used, recent_news, financials
                     )
                     print(f"  [{ticker}] {name} [AI/{model_used}]: saved")
                     done_ai += 1
@@ -914,8 +952,8 @@ def run(
                     break
                 except Exception as e:
                     if isinstance(e, ProvidersUnavailableError):
-                        print(f"  [{ticker}] AI providers unavailable for this batch — using rule-based")
-                        break
+                        print(f"  [{ticker}] Providers unavailable, retaining published results", flush=True)
+                        raise
                     if attempt == 0:
                         print(f"  [{ticker}] AI error (attempt 1): {e} — retrying in 30s")
                         time.sleep(30)
@@ -924,7 +962,14 @@ def run(
 
             if ai_ok:
                 continue
+            failed += 1
+            if cache.execute("SELECT 1 FROM ai_financial_analysis WHERE ticker=?", (ticker,)).fetchone():
+                continue
 
+        if not has_news and cache.execute(
+            "SELECT 1 FROM ai_financial_analysis WHERE ticker=?", (ticker,)
+        ).fetchone():
+            continue
         if not fetch_stock_data(fin, ticker, analysis_year, analysis_q):
             print(f"  [{ticker}] No financial report for a rule-based analysis, skip")
             continue
@@ -965,6 +1010,8 @@ def run(
         news_conn.close()
     if disclosures_conn:
         disclosures_conn.close()
+    if failed:
+        raise RuntimeError(f"{failed} stock analyses failed validation or generation")
 
 
 if __name__ == "__main__":
@@ -977,7 +1024,7 @@ if __name__ == "__main__":
     parser.add_argument("--force-news-refresh", action="store_true",
                         help="Backfill an insight record for every listed ticker; use AI when company news exists")
     parser.add_argument("--refresh-on-signals", action="store_true",
-                        help="Refresh only when a ticker has 3 new news items or a daily move of at least 5%%")
+                        help="Queue material news, new reports and price moves locally for Sol review without publishing")
     parser.add_argument("--retry-ai-fallbacks", action="store_true",
                         help="Retry tickers whose prior AI call fell back to deterministic analysis")
     notification_group = parser.add_mutually_exclusive_group()
