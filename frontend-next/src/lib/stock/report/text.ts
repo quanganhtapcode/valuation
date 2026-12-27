@@ -73,7 +73,6 @@ const vi = {
     pdf: {
         heading: 'Báo cáo phân tích cổ phiếu', page: 'Trang {page}/{count}', recommendation: 'Khuyến nghị', keyData: 'Số liệu chính', priceChart: 'Giá 12 tháng (đồng)', yearRange: 'Cao/thấp 12 tháng', yearChange: 'Thay đổi 12 tháng', forwardPe: 'P/E dự phóng', trailingPe: 'P/E 4 quý', priceBook: 'P/B', dividend: 'Tỷ suất cổ tức dự báo',
         lead: { above: 'Giá trị hợp lý ước tính {fair} đồng/cổ phiếu, cao hơn {pct} so với giá thị trường {price} đồng.', below: 'Giá trị hợp lý ước tính {fair} đồng/cổ phiếu, thấp hơn {pct} so với giá thị trường {price} đồng.', equal: 'Giá trị hợp lý ước tính {fair} đồng/cổ phiếu, gần bằng giá thị trường {price} đồng.' }, noFair: 'Chưa đủ dữ liệu để ước tính giá trị hợp lý, vì vậy báo cáo không đưa ra khuyến nghị.',
-        caseRange: 'Kịch bản thận trọng đến lạc quan cho khoảng {low} đến {high} đồng.',
         thesis: 'Luận điểm đầu tư', caution: 'Vì sao cần thận trọng', support: 'Yếu tố hỗ trợ', quarter: 'Kết quả kinh doanh gần nhất', forecast: 'Dự báo lợi nhuận', news: 'Tin tức và động lực', catalysts: 'Động lực tăng giá', watch: 'Cần theo dõi', recent: 'Tin gần đây', valuation: 'Định giá', risks: 'Rủi ro', technical: 'Diễn biến giá và kỹ thuật',
         researchNote: 'AI tổng hợp luận điểm và rủi ro ngày {date}.', newsLanguage: '', noNews: 'Chưa có tin đáng chú ý trong thời gian gần đây.', noForecast: 'Chưa có dự báo EPS cho doanh nghiệp này.',
         up: 'tăng {pct}', down: 'giảm {pct}', flat: 'gần như không đổi',
@@ -175,7 +174,6 @@ const en: ReportText = {
     pdf: {
         heading: 'Equity research report', page: 'Page {page}/{count}', recommendation: 'Recommendation', keyData: 'Key data', priceChart: '12-month price (VND)', yearRange: '12-month high/low', yearChange: '12-month change', forwardPe: 'Forward P/E', trailingPe: 'Trailing P/E', priceBook: 'P/B', dividend: 'Forecast dividend yield',
         lead: { above: 'Estimated fair value is VND {fair} per share, {pct} above the market price of VND {price}.', below: 'Estimated fair value is VND {fair} per share, {pct} below the market price of VND {price}.', equal: 'Estimated fair value is VND {fair} per share, about equal to the market price of VND {price}.' }, noFair: 'There is not enough data to estimate a fair value, so this report makes no recommendation.',
-        caseRange: 'The bear to bull range is VND {low} to {high}.',
         thesis: 'Investment thesis', caution: 'Reasons for caution', support: 'Supporting factors', quarter: 'Latest results', forecast: 'Earnings forecast', news: 'News and catalysts', catalysts: 'Catalysts', watch: 'What to watch', recent: 'Recent news', valuation: 'Valuation', risks: 'Risks', technical: 'Price action and technicals',
         researchNote: 'Investment theses and risks compiled by AI on {date}.', newsLanguage: 'News is shown in Vietnamese, as published.', noNews: 'There has been no notable news recently.', noForecast: 'No earnings per share forecast is available.',
         up: 'up {pct}', down: 'down {pct}', flat: 'almost unchanged',
@@ -275,7 +273,6 @@ const cn: ReportText = {
     pdf: {
         heading: '股票研究报告', page: '第 {page}/{count} 页', recommendation: '投资建议', keyData: '关键数据', priceChart: '12 个月股价（越南盾）', yearRange: '12 个月最高/最低', yearChange: '12 个月涨跌', forwardPe: '预期 P/E', trailingPe: '最近四季 P/E', priceBook: 'P/B', dividend: '预测股息率',
         lead: { above: '估算合理价值为每股 {fair} 越南盾，比市场价格 {price} 越南盾高 {pct}。', below: '估算合理价值为每股 {fair} 越南盾，比市场价格 {price} 越南盾低 {pct}。', equal: '估算合理价值为每股 {fair} 越南盾，接近市场价格 {price} 越南盾。' }, noFair: '数据不足，无法估算合理价值，因此本报告不给出投资建议。',
-        caseRange: '谨慎至乐观情景的区间为 {low} 至 {high} 越南盾。',
         thesis: '投资逻辑', caution: '为何需要谨慎', support: '支撑因素', quarter: '最新业绩', forecast: '盈利预测', news: '新闻与催化剂', catalysts: '上涨催化剂', watch: '需要关注', recent: '近期新闻', valuation: '估值', risks: '风险', technical: '股价走势与技术面',
         researchNote: '投资逻辑与风险由 AI 于 {date} 整理。', newsLanguage: '新闻按原文以越南语显示。', noNews: '近期没有值得关注的新闻。', noForecast: '暂无该公司的每股收益预测。',
         up: '增长 {pct}', down: '下降 {pct}', flat: '基本持平',

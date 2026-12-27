@@ -319,8 +319,7 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
 
     const lead = fair > 0 && price > 0 ? [
         fill(p.lead[side(upside)], { fair: n.money(fair), pct: n.percent(Math.abs(upside)), price: n.money(price) }),
-        cases[0].value > 0 ? fill(p.caseRange, { low: n.money(cases[0].value), high: n.money(cases[2].value) }) : '',
-        report.coverage.low ? t.lowCoverage : report.coverage.wide ? t.wideSpread : '',
+        !report.coverage.low && report.coverage.wide ? t.wideSpread : '',
     ].filter(Boolean).join(lang === 'cn' ? '' : ' ') : p.noFair;
     paper.paragraph(lead, { size: 10, bold: true, gap: 8 });
 
