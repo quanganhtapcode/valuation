@@ -13,6 +13,7 @@ export const generateMetadata = ({ params }: LocalizedPageProps) => createLocali
         title: 'Anh Quang Le – Creator of Quang Anh Stocks',
         description: 'Anh Quang Le (Lê Quang Anh) researches finance and Vietnam’s capital markets and built Quang Anh Stocks. See research, projects, education and contact details.',
     },
+    cn: { title: 'Anh Quang Le – Quang Anh Stocks 创建者', description: 'Anh Quang Le（Lê Quang Anh）研究金融与越南资本市场，并创建了 Quang Anh Stocks。查看研究、项目、教育背景和联系方式。' },
 });
 
 export default async function ContactPage({ params }: LocalizedPageProps) {
@@ -22,7 +23,7 @@ export default async function ContactPage({ params }: LocalizedPageProps) {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
         url: siteConfig.url + localizedPath('/contact', lang),
-        inLanguage: lang,
+        inLanguage: lang === 'cn' ? 'zh-CN' : lang,
         mainEntity: {
             ...personJsonLd(lang),
             description: copy.role,

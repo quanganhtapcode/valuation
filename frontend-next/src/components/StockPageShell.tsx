@@ -1,6 +1,7 @@
+import type { Lang } from '@/lib/i18n/translations';
 import { localizedCopy } from '@/lib/i18n/copy';
 
-export default function StockPageShell({ symbol, lang }: { symbol: string; lang: 'vi' | 'en' }) {
+export default function StockPageShell({ symbol, lang }: { symbol: string; lang: Lang }) {
     return (
         <div data-stock-loading={symbol} role="status" aria-live="polite"
             aria-label={localizedCopy[lang].components_StockPageShell.opening.replace('{symbol}', symbol)}

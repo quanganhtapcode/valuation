@@ -15,4 +15,12 @@ export const fundDetailCopy = {
         stale: 'History refresh is unavailable; showing saved data.',
         source: 'Source: Fmarket', unavailable: 'Unavailable', one: '1 year', three: '3 years', five: '5 years',
     },
+    cn: {
+        back: '全部基金', title: '投资', accent: '基金', fee: '管理费', perYear: '%/年',
+        owner: '管理公司', inception: '成立日期', type: '基金类型', nav: '最新净值',
+        history: '净值历史', unit: '越南盾/份', all: '全部',
+        noHistory: '净值历史正在更新。',
+        stale: '暂时无法更新历史数据，当前显示已保存的数据。',
+        source: '来源：Fmarket', unavailable: '暂无数据', one: '1 年', three: '3 年', five: '5 年',
+    },
 };

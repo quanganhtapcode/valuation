@@ -107,3 +107,42 @@ export const RATIOS_SECTIONS = [
         ]
     }
 ];
+
+/** Chinese ratio names; a ratio not listed keeps its English name. */
+const RATIO_NAMES_CN: Record<string, string> = {
+    'Stock Price': '股价',
+    'Market Price': '市场价格',
+    'Shares Outstanding': '流通股数',
+    'Market Cap': '市值',
+    'Total Enterprise Value (TEV)': '企业总价值（TEV）',
+    'P/E Ratio': '市盈率 P/E',
+    'P/B Ratio': '市净率 P/B',
+    'P/S Ratio': '市销率 P/S',
+    'P/CF Ratio': '市现率 P/CF',
+    'Price to Cash Flow': '市现率',
+    'Dividend Yield': '股息率',
+    'Buyback Yield': '回购收益率',
+    'FCF Yield': '自由现金流收益率',
+    'Net Profit Margin': '净利率',
+    'Gross Profit Margin': '毛利率',
+    'EBIT Margin': 'EBIT 利润率',
+    'Pre-Tax Margin': '税前利润率',
+    'Current Ratio': '流动比率',
+    'Quick Ratio': '速动比率',
+    'Cash Ratio': '现金比率',
+    'Debt-to-Equity': '负债权益比',
+    'Debt/Equity': '负债权益比',
+    'Financial Leverage': '财务杠杆',
+    'Interest Coverage': '利息保障倍数',
+    'Asset Turnover': '资产周转率',
+    'Inventory Turnover': '存货周转率',
+    'Receivables Turnover': '应收账款周转率',
+    'Free Cash Flow': '自由现金流',
+    'Book Value': '账面价值',
+    'Book Value Per Share': '每股账面价值',
+};
+
+export const RATIOS_SECTIONS_CN = RATIOS_SECTIONS.map(section => ({
+    ...section, title: { 'Financial Health': '财务健康', Other: '其他' }[section.title] ?? section.title,
+    rows: section.rows.map(row => ({ ...row, label: RATIO_NAMES_CN[row.label] ?? row.label })),
+}));

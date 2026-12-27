@@ -1,4 +1,5 @@
 import type { Lang } from '@/lib/i18n/translations';
+import { sectorName } from '@/lib/stock/sectors';
 
 export type ListedTicker = {
     symbol: string;
@@ -9,10 +10,11 @@ export type ListedTicker = {
     exchange: string;
 };
 
+/** Company names exist in Vietnamese and English only. */
 export const tickerName = (ticker: ListedTicker, lang: Lang) =>
-    (lang === 'en' && ticker.en_name) || ticker.name || ticker.symbol;
+    (lang !== 'vi' && ticker.en_name) || ticker.name || ticker.symbol;
 export const tickerSector = (ticker: ListedTicker, lang: Lang) =>
-    (lang === 'en' && ticker.en_sector) || ticker.sector || '';
+    (lang === 'en' && ticker.en_sector) || sectorName(ticker.sector || '', lang);
 
 /** The name without its legal form, for tight spaces: "Ngân hàng Thương mại Cổ phần Á Châu" becomes "Á Châu". */
 export function shortName(ticker: ListedTicker, lang: Lang): string {

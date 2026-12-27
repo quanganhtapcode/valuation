@@ -6,6 +6,7 @@ import { fetchStockTechnical, type TechnicalApiResponse, type TechnicalPivot, ty
 import { useEffect, useState } from 'react';
 import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import TechnicalChart from './TechnicalChart';
 import type { PriceBar } from '@/lib/market/indicators';
@@ -47,7 +48,7 @@ function ratingBadgeClass(rating?: TechnicalRating): string {
     return 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-400 dark:ring-amber-400/20';
 }
 
-function ratingLabel(rating: TechnicalRating, lang: 'vi' | 'en'): string {
+function ratingLabel(rating: TechnicalRating, lang: Lang): string {
     if (!rating) return '—';
     const n = rating.toUpperCase();
     const strong = n.includes('STRONG') || n.includes('VERY');
@@ -58,7 +59,7 @@ function ratingLabel(rating: TechnicalRating, lang: 'vi' | 'en'): string {
     return rating.replaceAll('_', ' ');
 }
 
-function formatDateTime(value: string | null | undefined, lang: 'vi' | 'en'): string {
+function formatDateTime(value: string | null | undefined, lang: Lang): string {
     if (!value) return '-';
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return value;
@@ -96,7 +97,7 @@ function DistributionBar({ buy, neutral, sell }: { buy: number; neutral: number;
     );
 }
 
-function GaugeCard({ title, data, lang }: { title: string; data?: { rating?: TechnicalRating; values?: Record<string, number> }; lang: 'vi' | 'en' }) {
+function GaugeCard({ title, data, lang }: { title: string; data?: { rating?: TechnicalRating; values?: Record<string, number> }; lang: Lang }) {
     const copy = translations[lang].detail.technical;
     const entries = Object.entries(data?.values || {});
     const ratingText = ratingLabel(data?.rating, lang);
@@ -148,7 +149,7 @@ function GaugeCard({ title, data, lang }: { title: string; data?: { rating?: Tec
     );
 }
 
-function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSignal[]; lang: 'vi' | 'en' }) {
+function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSignal[]; lang: Lang }) {
     const copy = translations[lang].detail.technical;
     return (
         <details className="min-w-0 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -188,7 +189,7 @@ function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSign
     );
 }
 
-function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: 'vi' | 'en' }) {
+function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: Lang }) {
     const [open, setOpen] = useState(false);
     const copy = translations[lang].detail.technical;
     const classicRows: Array<{ label: string; value?: number | null; cls: string }> = [

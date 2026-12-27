@@ -1,6 +1,7 @@
 'use client';
 
 
+import type { Lang } from '@/lib/i18n/translations';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { apiFetch } from '@/lib/api/fetch';
 
@@ -99,7 +100,7 @@ function fmtVol(v: number): string {
     return String(v);
 }
 
-function fmtVal(n: number, lang: 'vi' | 'en'): string {
+function fmtVal(n: number, lang: Lang): string {
     const copy = localizedCopy[lang].components_HeroIndexCard_HeroIndexCard;
     const ty = n / 1000;
     return ty >= 1000 ? `${(ty / 1000).toFixed(2)} ${copy.trillion}` : `${ty.toFixed(2)} ${copy.billion}`;

@@ -4,6 +4,7 @@ import { apiUrl } from '@/lib/api/core';
 
 import { memo, useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { fetchAPI } from '@/lib/api';
@@ -13,9 +14,10 @@ type FeedTab = 'news' | 'dividend' | 'insider' | 'agm' | 'other';
 
 // ── Tab config ────────────────────────────────────────────────────────────────
 
-const TAB_LABELS: Record<'vi' | 'en', Record<FeedTab, string>> = {
+const TAB_LABELS: Record<Lang, Record<FeedTab, string>> = {
   vi: { news: 'Tin tức', dividend: 'Cổ tức', insider: 'Giao dịch NB', agm: 'Đại hội CĐ', other: 'Sự kiện khác' },
   en: { news: 'News', dividend: 'Dividends', insider: 'Insider trades', agm: 'Shareholder meetings', other: 'Other events' },
+  cn: { news: '新闻', dividend: '分红', insider: '内部人交易', agm: '股东大会', other: '其他事件' },
 };
 
 // ── Event metadata ────────────────────────────────────────────────────────────
@@ -38,7 +40,7 @@ const EVENT_META: Record<string, { color: string; dot: string }> = {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
-function fmtRelative(iso: string | null | undefined, lang: 'vi' | 'en'): string {
+function fmtRelative(iso: string | null | undefined, lang: Lang): string {
   if (!iso) return '';
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso.slice(0, 10);
@@ -50,7 +52,7 @@ function fmtRelative(iso: string | null | undefined, lang: 'vi' | 'en'): string 
   return d.toLocaleDateString(translations[lang].overview.locale, { day: 'numeric', month: 'short', year: diff > 300 ? 'numeric' : undefined });
 }
 
-function fmtFull(iso: string | null | undefined, lang: 'vi' | 'en'): string {
+function fmtFull(iso: string | null | undefined, lang: Lang): string {
   if (!iso) return '';
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso.slice(0, 10);
@@ -78,7 +80,7 @@ function IcoNewspaper() {
 
 // ── Sentiment badge ───────────────────────────────────────────────────────────
 
-function SentimentBadge({ score, label, lang }: { score?: number; label?: string; lang: 'vi' | 'en' }) {
+function SentimentBadge({ score, label, lang }: { score?: number; label?: string; lang: Lang }) {
   const copy = translations[lang].detail.newsFeed;
   const raw = label?.toLowerCase() ?? '';
   const isPos = raw.includes('pos') || (score !== undefined && score > 0.15);
@@ -98,7 +100,7 @@ function SentimentBadge({ score, label, lang }: { score?: number; label?: string
 
 // ── NewsCard ──────────────────────────────────────────────────────────────────
 
-function NewsCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
+function NewsCard({ item, lang }: { item: any; lang: Lang }) {
   const title    = item.newsTitle ?? item.title ?? '';
   const date     = item.publicDate ?? item.publishDate ?? item.PublishDate;
   const img      = item.newsImageUrl ?? item.newsSmallImageUrl;
@@ -142,17 +144,17 @@ function NewsCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
 
 // ── EventCard ─────────────────────────────────────────────────────────────────
 
-function EventCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
+function EventCard({ item, lang }: { item: any; lang: Lang }) {
   const code  = item.eventCode ?? '';
   const meta  = EVENT_META[code] ?? { color: 'text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800', dot: 'bg-slate-400' };
   const copy  = localizedCopy[lang].components_StockDetail_VciNewsFeed;
   const label = (copy.events as Record<string, string>)[code] ?? (code || copy.event);
-  const titles = lang === 'en'
-    ? [item.eventTitleEn, item.eventNameEn, item.eventTitleVi, item.eventNameVi]
-    : [item.eventTitleVi, item.eventTitleEn, item.eventNameVi, item.eventNameEn];
+  const titles = lang === 'vi'
+    ? [item.eventTitleVi, item.eventTitleEn, item.eventNameVi, item.eventNameEn]
+    : [item.eventTitleEn, item.eventNameEn, item.eventTitleVi, item.eventNameVi];
   const title = titles.find(Boolean) ?? '';
   const date1 = fmtFull(item.displayDate1 ?? item.publicDate, lang);
-  const action = lang === 'en' ? item.actionTypeEn ?? item.actionTypeVi : item.actionTypeVi ?? item.actionTypeEn;
+  const action = lang === 'vi' ? item.actionTypeVi ?? item.actionTypeEn : item.actionTypeEn ?? item.actionTypeVi;
   const value  = item.valuePerShare;
   const ratio  = item.exerciseRatio;
   const isBuy  = action === 'Buy' || action === 'Mua';
@@ -176,7 +178,7 @@ function EventCard({ item, lang }: { item: any; lang: 'vi' | 'en' }) {
           {date1 && <span>{date1}</span>}
           {action && (
             <span className={`font-semibold flex items-center gap-0.5 ${isBuy ? 'text-emerald-600 dark:text-emerald-400' : isSell ? 'text-red-500 dark:text-red-400' : ''}`}>
-              {isBuy ? '▲' : isSell ? '▼' : ''} {action}
+              {isBuy ? '▲' : isSell ? '▼' : ''} {lang === 'cn' && (isBuy || isSell) ? translations.cn.dashboard[isBuy ? 'buy' : 'sell'] : action}
             </span>
           )}
           {value != null && (
@@ -216,7 +218,7 @@ function Skeleton({ isNews }: { isNews: boolean }) {
 
 // ── Empty / Error ─────────────────────────────────────────────────────────────
 
-function EmptyState({ label, lang }: { label: string; lang: 'vi' | 'en' }) {
+function EmptyState({ label, lang }: { label: string; lang: Lang }) {
   const copy = translations[lang].detail.newsFeed;
   return (
     <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -231,7 +233,7 @@ function EmptyState({ label, lang }: { label: string; lang: 'vi' | 'en' }) {
   );
 }
 
-function ErrorState({ message, lang }: { message: string; lang: 'vi' | 'en' }) {
+function ErrorState({ message, lang }: { message: string; lang: Lang }) {
   return (
     <div className="flex flex-col items-center justify-center py-16 text-center">
       <div className="w-12 h-12 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center mb-3">

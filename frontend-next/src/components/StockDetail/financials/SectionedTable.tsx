@@ -3,6 +3,7 @@
 import { DataTable } from '@/components/ui/DataTable';
 import React, { useEffect, useRef, useState } from 'react';
 import { cx } from '@/lib/utils';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { cellText, periodSortKey, renderPeriod } from './format';
@@ -53,7 +54,7 @@ export function SectionedTable({
     onToggle?: (id: number) => void;
     allOpen?: boolean;
     onToggleAll?: () => void;
-    lang?: 'vi' | 'en';
+    lang?: Lang;
 }) {
     const copy = translations[lang].financials;
     const [mobilePeriodKey, setMobilePeriodKey] = useState('');

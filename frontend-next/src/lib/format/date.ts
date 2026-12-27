@@ -86,7 +86,7 @@ export function formatRelativeTime(
     const diffSeconds = Math.round((date.getTime() - now.getTime()) / 1000);
     const abs = Math.abs(diffSeconds);
 
-    if (abs < 5) return locale.startsWith('vi') ? 'vừa xong' : 'just now';
+    if (abs < 5) return locale.startsWith('vi') ? 'vừa xong' : locale.startsWith('zh') ? '刚刚' : 'just now';
 
     const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
 

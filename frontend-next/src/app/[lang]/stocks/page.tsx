@@ -1,3 +1,5 @@
+import { locales } from '@/lib/i18n/localePath';
+import type { Lang } from '@/lib/i18n/translations';
 import PageHeader from '@/components/layout/PageHeader';
 import Link from 'next/link';
 import { RiArrowDownSLine } from '@remixicon/react';
@@ -11,13 +13,13 @@ import { groupBySector, shortName } from '@/lib/stock/list';
 // The exchange shown depends on the date of the HNX move.
 export const revalidate = 3600;
 
-const seo = (lang: 'vi' | 'en') => {
+const seo = (lang: Lang) => {
     const copy = localizedCopy[lang].components_StockList;
     return { title: copy.seoTitle, description: copy.seoDescription };
 };
 
 export const generateMetadata = ({ params }: LocalizedPageProps) =>
-    createLocalizedMetadata(params, '/stocks', { vi: seo('vi'), en: seo('en') });
+    createLocalizedMetadata(params, '/stocks', { vi: seo('vi'), en: seo('en'), cn: seo('cn') });
 
 export default async function StocksPage({ params }: LocalizedPageProps) {
     const lang = await getRequestLang(params);
@@ -28,7 +30,7 @@ export default async function StocksPage({ params }: LocalizedPageProps) {
         <div className="min-h-screen text-slate-900 dark:text-slate-100">
             <div className="page-shell">
                 <PageHeader title={copy.title} accent={copy.accent} color="amber"
-                    subtitle={copy.intro.replace('{count}', tickers.length.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')).replace('{sectors}', String(groups.length))} />
+                    subtitle={copy.intro.replace('{count}', tickers.length.toLocaleString(locales[lang])).replace('{sectors}', String(groups.length))} />
                 <StockSearch lang={lang}>
                     {/* Closed sectors stay in the HTML, so every stock page is still linked. */}
                     <div className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">

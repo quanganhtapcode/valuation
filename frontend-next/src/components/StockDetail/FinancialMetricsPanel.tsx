@@ -1,6 +1,7 @@
 import styles from '../../app/[lang]/stock/[symbol]/page.module.css';
 import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 
 interface FinancialData {
@@ -32,16 +33,18 @@ function formatRatio(value?: number, suffix = ''): string {
     return `${normalised.toFixed(suffix === '%' ? 1 : 2)}${suffix}`;
 }
 
-function formatCompact(value: number | undefined, lang: 'vi' | 'en'): string {
+function formatCompact(value: number | undefined, lang: Lang): string {
     if (!value) return '—';
     if (value >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(1)} ${translations[lang].units.trillionVnd}`;
+    if (lang === 'cn' && value >= 1e8) return `${(value / 1e8).toFixed(1)} 亿越南盾`;
     if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)} ${translations[lang].units.billionVnd}`;
     return formatNumber(value, { maximumFractionDigits: 0 });
 }
 
 /** A share count, not money: no VND unit. */
-function formatShares(value: number | undefined, lang: 'vi' | 'en'): string {
+function formatShares(value: number | undefined, lang: Lang): string {
     if (!value) return '—';
+    if (lang === 'cn' && value >= 1e8) return `${(value / 1e8).toFixed(1)} 亿`;
     if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)} ${translations[lang].units.billion}`;
     return formatNumber(value, { maximumFractionDigits: 0 });
 }

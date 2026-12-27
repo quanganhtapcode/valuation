@@ -1,3 +1,4 @@
+import { locales, supportedLanguages } from '@/lib/i18n/localePath';
 import { personJsonLd, profileLinks } from '@/lib/profile';
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.shortName,
     type: "website",
     locale: siteConfig.locale,
-    alternateLocale: ["en_US"],
+    alternateLocale: ["en_US", "zh_CN"],
     images: [
       {
         url: siteConfig.defaultOgImage,
@@ -88,7 +89,7 @@ export const viewport: Viewport = {
 };
 
 export function generateStaticParams() {
-  return [{ lang: 'vi' }, { lang: 'en' }];
+  return supportedLanguages.map(lang => ({ lang }));
 }
 
 export default async function RootLayout({
@@ -105,8 +106,8 @@ export default async function RootLayout({
     "name": siteConfig.shortName,
     "alternateName": ["Quang Anh", "QuangAnh Stocks", "stock.quanganh.org"],
     "url": siteConfig.url,
-    "description": lang === 'vi' ? siteConfig.description : siteConfig.descriptionEn,
-    "inLanguage": ["vi", "en"],
+    "description": { vi: siteConfig.description, en: siteConfig.descriptionEn, cn: siteConfig.descriptionCn }[lang],
+    "inLanguage": ["vi", "en", "zh-CN"],
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
@@ -140,7 +141,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang={lang === 'vi' ? 'vi-VN' : 'en-US'} suppressHydrationWarning>
+    <html lang={locales[lang]} suppressHydrationWarning>
       <body className={`${manrope.className} ${manrope.variable} min-h-screen scroll-auto antialiased selection:bg-indigo-100 selection:text-indigo-700 dark:bg-gray-950`}>
         <script
           type="application/ld+json"

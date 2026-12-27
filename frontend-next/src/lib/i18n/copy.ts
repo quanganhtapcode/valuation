@@ -1,13 +1,51 @@
-/** UI copy grouped by feature. Both locales must have the same keys. */
+/** UI copy grouped by feature. All languages must have the same keys. */
 type MessageShape<T> = T extends string ? string : { [K in keyof T]: MessageShape<T[K]> };
 
 const vi = {
+    "components_StockDetail_AiInsightCard": {
+        "revenue": "Doanh thu thuần",
+        "profit": "LN sau thuế",
+        "operatingCash": "Dòng tiền HĐKD",
+        "statements": "Báo cáo tài chính",
+        "unit": "tỷ đồng",
+        "sources": "Nguồn tin",
+        "latest": "Mới nhất",
+        "stale": "Tin hơn 30 ngày",
+        "reviewed": "Rà soát",
+        "disclosure": "Công bố doanh nghiệp",
+    },
+    "components_Downloads_LabelLanguage": {
+        "csvMarket": "Nhãn được thêm cạnh mã cột trong hàng tiêu đề.",
+        "csv": "Nhãn nằm trong README.md của tệp ZIP. Mã cột CSV được giữ nguyên.",
+        "xlsx": "Xem nhãn trong bảng hoặc trang Field Dictionary.",
+        "dta": "Tên biến giữ nguyên khi đổi ngôn ngữ nhãn.",
+        "title": "Ngôn ngữ nhãn biến",
+        "codesOnly": "Chỉ mã cột",
+    },
+    "app_lang_page": {
+        "disclaimer": "Dữ liệu thị trường và doanh nghiệp được tổng hợp từ Vietcap, SSI, Yahoo Finance, Ngân hàng Nhà nước Việt Nam, Polymarket và các nguồn công khai khác. Dữ liệu và kết quả định giá chỉ mang tính tham khảo, không phục vụ mục đích giao dịch và không phải là lời khuyên tài chính, đầu tư, thuế, pháp lý, kế toán hoặc tư vấn chuyên môn khác.",
+    },
+    "app_lang_stock_layout": {
+        "analysis": "Phân tích cổ phiếu",
+        "valuation": "Phân tích & định giá cổ phiếu",
+        "home": "Trang chủ",
+        "stocks": "Cổ phiếu",
+    },
     "app_lang_about_AboutContent": {
         "platformCreator": "Người xây dựng nền tảng",
         "quangAnhBuildsProductsAndAnalysis": "Quang Anh xây dựng các sản phẩm và công cụ phân tích giúp nhà đầu tư tiếp cận dữ liệu chứng khoán Việt Nam rõ ràng, thuận tiện hơn.",
         "quangAnhProfile": "Hồ sơ Quang Anh"
     },
     "app_lang_downloads_page": {
+        "stata": "Mỗi bảng là một tệp .dta chứa tất cả mã có dữ liệu. Chọn nhiều bảng để tải chung trong ZIP.",
+        "schemaTitle": "Cấu trúc dữ liệu tải xuống",
+        "schemaHeaders": ["Dataset / sheet", "Tên cột", "Kiểu dữ liệu", "Ý nghĩa", "Đơn vị & kỳ"],
+        "schemaRows": [
+            ["Báo cáo tài chính", "Năm / Quý", "integer", "Các cột dữ liệu là từng kỳ báo cáo; tên dòng là chỉ tiêu BCTC.", "VND; năm, quý hoặc cả hai"],
+            ["Stock Metrics", "ticker, pe, pb, roe, roa, ...", "string / float", "Snapshot chỉ số mới nhất của mã tại thời điểm xuất file.", "x hoặc %; TTM / mới nhất"],
+            ["Stock Metrics History", "ticker, year_report, quarter_report, pe, pb, roe, roa, ...", "string / integer / float", "Chuỗi lịch sử chỉ số theo kỳ, phù hợp để so sánh xu hướng.", "x hoặc %; quý 1–4, năm = 5"],
+            ["Thuyết minh", "field_code, field_name_en, value", "string / float", "Các khoản thuyết minh có giá trị, xuất dạng danh sách thay vì ma trận.", "VND; theo kỳ báo cáo"],
+        ],
         "downloadCategory": "Loại dữ liệu tải xuống",
         "financialReportsMetrics": "Báo cáo tài chính & chỉ số",
         "marketData": "Dữ liệu thị trường",
@@ -64,6 +102,15 @@ const vi = {
         }
     },
     "components_Downloads_MarketDownloads": {
+        "layout": "Cấu trúc dữ liệu",
+        "standard": "Chuẩn hóa",
+        "raw": "Dữ liệu gốc",
+        "standardNote": "Cột _pct dùng đơn vị % (1 là 1%). Cột _vnd tính bằng đồng. Ô trống là dữ liệu thiếu. HSX được ghi là HOSE.",
+        "unadjusted": "Giá chưa điều chỉnh. Lọc quality_status = ok để lấy các phiên hợp lệ.",
+        "badFilters": "Bộ lọc chưa hợp lệ. Kiểm tra ngày và danh sách mã (tối đa 50 mã).",
+        "noMatch": "Không có dữ liệu phù hợp với bộ lọc.",
+        "tooLarge": "Vượt 100.000 dòng. Hãy thu hẹp khoảng ngày hoặc danh sách mã.",
+        "limit": "Bạn đã tải nhiều tệp. Vui lòng thử lại sau.",
         "downloadUnavailablePleaseTryAgain": "Chưa tải được dữ liệu. Vui lòng thử lại.",
         "downloadFailed": "Không tải được dữ liệu.",
         "marketData": "Dữ liệu thị trường",
@@ -410,6 +457,7 @@ const vi = {
         "unitVNDTn": "Đơn vị: nghìn tỷ VND"
     },
     "components_StockDetail_HoldersTab": {
+        "csv": ["Nhóm", "Tên", "Chức danh", "Số cổ phiếu", "Giá trị (VND)", "Sở hữu (%)", "Ngày cập nhật"],
         "institutional": "Cổ đông tổ chức",
         "regularShareholders": "Cổ đông cá nhân",
         "loadingHolders": "Đang tải cổ đông...",
@@ -447,12 +495,50 @@ const vi = {
 } as const;
 
 const en = {
+    "components_StockDetail_AiInsightCard": {
+        "revenue": "Net revenue",
+        "profit": "Net profit",
+        "operatingCash": "Operating cash flow",
+        "statements": "Financial statements",
+        "unit": "VND billion",
+        "sources": "Sources",
+        "latest": "Latest",
+        "stale": "Over 30 days old",
+        "reviewed": "Reviewed",
+        "disclosure": "Company disclosure",
+    },
+    "components_Downloads_LabelLanguage": {
+        "csvMarket": "Labels appear next to field codes in the header.",
+        "csv": "Labels are in README.md inside the ZIP. CSV field codes stay unchanged.",
+        "xlsx": "See labels in the worksheet or Field Dictionary.",
+        "dta": "Variable names stay the same in both languages.",
+        "title": "Variable label language",
+        "codesOnly": "Field codes only",
+    },
+    "app_lang_page": {
+        "disclaimer": "Market and company data is aggregated from Vietcap, SSI, Yahoo Finance, the State Bank of Vietnam, Polymarket, and other public sources. Data and valuation results are for informational purposes only, are not intended for trading, and do not constitute financial, investment, tax, legal, accounting, or other professional advice.",
+    },
+    "app_lang_stock_layout": {
+        "analysis": "Stock analysis",
+        "valuation": "Stock analysis & valuation",
+        "home": "Home",
+        "stocks": "Stocks",
+    },
     "app_lang_about_AboutContent": {
         "platformCreator": "Platform creator",
         "quangAnhBuildsProductsAndAnalysis": "Quang Anh builds products and analysis tools that make Vietnamese stock-market data clearer and more accessible to investors.",
         "quangAnhProfile": "Quang Anh profile"
     },
     "app_lang_downloads_page": {
+        "stata": "One .dta file per table with all tickers that have data. Multiple tables download together in a ZIP.",
+        "schemaTitle": "Download data schema",
+        "schemaHeaders": ["Dataset / sheet", "Columns", "Data type", "Meaning", "Unit & period"],
+        "schemaRows": [
+            ["Financial statements", "Year / Quarter", "integer", "Each data column is a reporting period; rows are financial-statement items.", "VND; annual, quarterly, or both"],
+            ["Stock Metrics", "ticker, pe, pb, roe, roa, ...", "string / float", "Latest metric snapshot for the ticker at export time.", "x or %; TTM / latest"],
+            ["Stock Metrics History", "ticker, year_report, quarter_report, pe, pb, roe, roa, ...", "string / integer / float", "Historical metric series for trend analysis.", "x or %; quarter 1–4, annual = 5"],
+            ["Notes", "field_code, field_name_en, value", "string / float", "Non-empty note items, exported as a list rather than a matrix.", "VND; reporting period"],
+        ],
         "downloadCategory": "Download category",
         "financialReportsMetrics": "Financial reports & metrics",
         "marketData": "Market data",
@@ -509,6 +595,15 @@ const en = {
         }
     },
     "components_Downloads_MarketDownloads": {
+        "layout": "Data layout",
+        "standard": "Standardized",
+        "raw": "Original data",
+        "standardNote": "Columns ending in _pct use percentage points (1 means 1%). Values in _vnd are in dong. Blank cells indicate missing data. HSX is shown as HOSE.",
+        "unadjusted": "Unadjusted prices. Filter quality_status = ok for valid sessions.",
+        "badFilters": "Invalid filters. Check dates and symbols (up to 50).",
+        "noMatch": "No data matches these filters.",
+        "tooLarge": "Over 100,000 rows. Narrow the dates or symbols.",
+        "limit": "Download limit reached. Please try again later.",
         "downloadUnavailablePleaseTryAgain": "Download unavailable. Please try again.",
         "downloadFailed": "Download failed.",
         "marketData": "Market data",
@@ -855,6 +950,7 @@ const en = {
         "unitVNDTn": "Unit: VND tn"
     },
     "components_StockDetail_HoldersTab": {
+        "csv": ["Group", "Name", "Position", "SharesOwned", "CurrentValueVND", "OwnershipPercent", "UpdateDate"],
         "institutional": "Institutional",
         "regularShareholders": "Regular Shareholders",
         "loadingHolders": "Loading holders...",
@@ -891,4 +987,497 @@ const en = {
     }
 } satisfies MessageShape<typeof vi>;
 
-export const localizedCopy = { vi, en };
+const cn = {
+    "components_StockDetail_AiInsightCard": {
+        "revenue": "营业收入净额",
+        "profit": "净利润",
+        "operatingCash": "经营现金流",
+        "statements": "财务报表",
+        "unit": "十亿越南盾",
+        "sources": "来源",
+        "latest": "最新",
+        "stale": "超过 30 天",
+        "reviewed": "复核于",
+        "disclosure": "公司公告",
+    },
+    "components_Downloads_LabelLanguage": {
+        "csvMarket": "标签显示在标题行的字段代码旁。",
+        "csv": "标签位于 ZIP 内的 README.md，CSV 字段代码保持不变。",
+        "xlsx": "标签见工作表或 Field Dictionary 页。",
+        "dta": "更换标签语言时变量名保持不变。",
+        "title": "变量标签语言",
+        "codesOnly": "仅字段代码",
+    },
+    "app_lang_page": {
+        "disclaimer": "市场和公司数据汇总自 Vietcap、SSI、Yahoo Finance、越南国家银行、Polymarket 及其他公开来源。数据和估值结果仅供参考，不用于交易目的，也不构成财务、投资、税务、法律、会计或其他专业建议。",
+    },
+    "app_lang_stock_layout": {
+        "analysis": "股票分析",
+        "valuation": "股票分析与估值",
+        "home": "首页",
+        "stocks": "股票",
+    },
+    "app_lang_about_AboutContent": {
+        "platformCreator": "平台创建者",
+        "quangAnhBuildsProductsAndAnalysis": "Quang Anh 开发产品和分析工具，让投资者更清晰、更方便地获取越南股市数据。",
+        "quangAnhProfile": "Quang Anh 的个人资料"
+    },
+    "app_lang_downloads_page": {
+        "stata": "每张表对应一个 .dta 文件，包含所有有数据的股票。选择多张表时将一并打包为 ZIP。",
+        "schemaTitle": "下载数据结构",
+        "schemaHeaders": ["数据集 / 工作表", "列", "数据类型", "含义", "单位与期间"],
+        "schemaRows": [
+            ["财务报表", "年度 / 季度", "integer", "每个数据列对应一个报告期；行为财务报表项目。", "越南盾；年度、季度或两者"],
+            ["Stock Metrics", "ticker, pe, pb, roe, roa, ...", "string / float", "导出时该股票的最新指标快照。", "倍数或 %；TTM / 最新"],
+            ["Stock Metrics History", "ticker, year_report, quarter_report, pe, pb, roe, roa, ...", "string / integer / float", "按报告期排列的指标历史，适合趋势分析。", "倍数或 %；季度 1–4，年度 = 5"],
+            ["附注", "field_code, field_name_en, value", "string / float", "有数值的附注项目，以列表而非矩阵形式导出。", "越南盾；按报告期"],
+        ],
+        "downloadCategory": "下载类别",
+        "financialReportsMetrics": "财务报表与指标",
+        "marketData": "市场数据",
+        "stockMetricSourceVietcapWithSSI": "股票指标来源：Vietcap；对于缺失的历史报告期或数值，在匹配相同股票和报告期后由 SSI 补充，以 Vietcap 为准。历史 PE/PB 分别导出为 pe_ssi、pe_vietcap、pb_ssi、pb_vietcap；各来源估值所用的价格口径可能不同。覆盖范围因股票和指标而异；可用历史始于 2006 年，不一定涵盖每只股票自上市以来的全部时期。",
+        "loadingFieldCatalog": "正在加载字段目录…",
+        "theFieldCatalogIsUnavailable": "字段目录暂不可用。",
+        "stockMetrics": [
+            "股票指标",
+            "估值、盈利能力、流动性和银行业指标"
+        ],
+        "stockMetricsHistory": [
+            "股票指标历史",
+            "PE、PB、ROE、ROA 等指标的年度或季度历史"
+        ]
+    },
+    "app_lang_funds_FundsClient": {
+        "sortFunds": "基金排序",
+        "text1y": "1 年",
+        "text3yAnn": "3 年年化",
+        "showMoreFunds": "显示更多基金"
+    },
+    "app_lang_macro_page": {
+        "viewChartAndDownloadData": "查看图表并下载数据",
+        "selectAnIndicatorToViewIts": "选择一个指标以查看图表和数据。"
+    },
+    "app_lang_screener_page": {
+        "enGB": "zh-CN",
+        "sortBy": "排序依据",
+        "sortOrder": "排序方式",
+        "select25StocksForA": "选择 2–5 只股票进行对比。",
+        "compare": "对比",
+        "selected": "已选",
+        "marketCap": "市值",
+        "revenueYoY": "营收同比",
+        "profitYoY": "利润同比",
+        "dataSourcesTimestampsMetricGuide": "数据来源、时间与指标说明",
+        "sourceLocallyStoredVietcapVCIData": "来源：本地保存的 Vietcap/VCI 数据；比率和利润率可能由比率及财务数据集补充。内在价值来自估值缓存。",
+        "priceVNDShareGrowthAndMargins": "价格：越南盾/股。增长率和利润率：%。P/E 和 P/B：倍数。T = 万亿，B = 十亿，M = 百万越南盾。YoY = 同比。— 或 - 表示数据缺失，与零不同。",
+        "theAPIDoesNotExposeReporting": "API 不提供各指标的报告期或原始更新时间。接收时间并非交易时间；结果可能缓存 120 秒。",
+        "guidePEPriceEarningsPer": "说明：P/E = 股价 / 每股收益；P/B = 股价 / 每股账面价值；ROE = 利润 / 股东权益；利润率 = 利润 / 营业收入；同比增长 = (本期 / 去年同期 − 1) × 100%。具体期间和分母口径以数据来源为准。",
+        "screenResponseReceivedAt": "筛选结果接收时间",
+        "refreshing": " · 正在更新",
+        "refreshFailedPreviousDataMayRemain": " · 更新失败，可能仍显示之前的数据",
+        "sortLabels": {
+            "market_cap": "市值",
+            "upside_pct": "上涨空间 %",
+            "pe": "P/E",
+            "pb": "P/B",
+            "roe": "ROE",
+            "price": "价格",
+            "daily_change": "日涨跌",
+            "revenue_growth": "营收增长",
+            "net_profit_growth": "净利润增长"
+        }
+    },
+    "components_Downloads_MarketDownloads": {
+        "layout": "数据结构",
+        "standard": "标准化",
+        "raw": "原始数据",
+        "standardNote": "以 _pct 结尾的列以百分点表示（1 即 1%）。_vnd 列以越南盾计。空白单元格表示数据缺失。HSX 显示为 HOSE。",
+        "unadjusted": "价格未复权。筛选 quality_status = ok 可得到有效交易日。",
+        "badFilters": "筛选条件无效。请检查日期和代码（最多 50 个）。",
+        "noMatch": "没有符合筛选条件的数据。",
+        "tooLarge": "超过 100,000 行。请缩小日期范围或减少代码。",
+        "limit": "已达到下载上限，请稍后再试。",
+        "downloadUnavailablePleaseTryAgain": "暂时无法下载，请重试。",
+        "downloadFailed": "下载失败。",
+        "marketData": "市场数据",
+        "downloadPricesValuationsCompaniesFundsAnd": "以 CSV、Excel 或 Stata 格式下载价格、估值、公司、基金等数据集。",
+        "couldNotLoadTheCatalog": "无法加载数据目录。",
+        "retry": "重试",
+        "loadingDatasets": "正在加载数据集…",
+        "dataset": "数据集",
+        "unavailable": " — 不可用",
+        "format": "格式",
+        "from": "从",
+        "to": "至",
+        "symbolsSeparatedByCommas": "代码，用逗号分隔",
+        "blankForAll": "（留空表示全部）",
+        "source": "来源：",
+        "leaveDatesBlankForAllAvailable": "日期留空则下载全部可用历史数据。",
+        "latestSnapshotNotAHistoricalSeries": "最新快照，并非历史序列。",
+        "exportedColumns": "导出的列",
+        "preparing": "准备中…",
+        "downloadMarketData": "↓ 下载市场数据",
+        "upTo100000RowsPer": "每个文件最多 100,000 行。超出限制的数据不会被截断导出。",
+        "downloadedRows": "已下载 {count} 行。",
+        "downloadedDataset": "已下载数据集。"
+    },
+    "components_EarningsSeason_EarningsSeason": {
+        "newsSignals24h": "新闻信号 · 24 小时",
+        "lastAvailable": "最近可用",
+        "updated": "更新于",
+        "readTheOriginalArticleForDetails": "详情请阅读原文。",
+        "readOriginalArticle": "阅读原文",
+        "sources": "来源",
+        "newsUpdate": "新闻 {index}"
+    },
+    "components_Funds_FundsComparison": {
+        "fundComparisonChart": "基金对比图",
+        "all": "全部",
+        "loadingNAVHistory": "正在加载净值历史…",
+        "from": "从",
+        "to": "至",
+        "reset": "重置",
+        "enUS": "zh-CN",
+        "year": "/ 年",
+        "remove": "移除",
+        "navChangeRebasedTo0At": "净值变动（%），以共同起始日为 0%。两次公布之间沿用最近公布的净值；对比采用各基金共有的历史区间。CAGR 为所示期间净值变动的年化值。",
+        "notEnoughSharedHistoryForThis": "该时间段的共同历史数据不足。",
+        "selectFundsToCompare": "选择要对比的基金。",
+        "insufficientNAVHistory": "净值历史不足：",
+        "unableToLoad": "无法加载：",
+        "fundListing": "基金列表",
+        "retry": "重试",
+        "selectFunds": "选择基金",
+        "searchComparisonFunds": "搜索对比基金",
+        "searchFunds": "搜索基金…",
+        "fundType": "基金类型",
+        "allFundTypes": "全部基金类型",
+        "fundManager": "基金管理公司",
+        "allManagers": "全部管理公司",
+        "noMatchingFunds": "没有匹配的基金。"
+    },
+    "components_StockDetail_BankLoanBreakdown": {
+        "title": "贷款结构",
+        "byIndustry": "按行业划分的贷款",
+        "quality": "贷款质量",
+        "loading": "正在加载贷款数据…",
+        "empty": "财务附注中没有贷款数据",
+        "year": "年度"
+    },
+    "components_HeroIndexCard_IndexHistoryModal": {
+        "title": "{index} 历史数据",
+        "file": "History",
+        "close": "关闭",
+        "period": "时间范围",
+        "exportCsv": "导出 CSV",
+        "date": "日期",
+        "change": "涨跌",
+        "price": "价格",
+        "matched": "撮合交易",
+        "negotiated": "协议交易",
+        "breadth": "市场广度",
+        "value": "点位",
+        "closePrice": "收盘",
+        "high": "最高",
+        "low": "最低",
+        "volume": "成交量（股）",
+        "turnover": "成交额（百万越南盾）",
+        "breadthShort": "涨/平/跌",
+        "loading": "正在加载数据…",
+        "empty": "暂无数据",
+        "csv": [
+            "日期",
+            "涨跌",
+            "涨跌幅 %",
+            "收盘",
+            "最高",
+            "最低",
+            "撮合成交量",
+            "撮合成交额（百万越南盾）",
+            "协议成交量",
+            "协议成交额（百万越南盾）",
+            "上涨",
+            "平盘",
+            "下跌"
+        ]
+    },
+    "components_NewsSection": {
+        "empty": "暂无新闻。",
+        "source": "新闻"
+    },
+    "components_Indicators": {
+        "label": "指标",
+        "volume": "成交量均线",
+        "upper": "布林上轨",
+        "lower": "布林下轨",
+        "signal": "信号线",
+        "hints": {
+            "ma": "{count} 个交易日的平均收盘价",
+            "ema": "{count} 日均线，近期收盘价权重更高",
+            "bollinger": "MA20 及上下两个标准差的轨道",
+            "volume": "20 个交易日的平均成交量",
+            "rsi": "14 日 RSI；高于 70 为超买，低于 30 为超卖",
+            "macd": "MACD 12, 26, 9"
+        }
+    },
+    "components_StockDetail_TradingViewChart": {
+        "loading": "加载中…",
+        "empty": "暂无历史价格"
+    },
+    "components_StockDetail_VciNewsFeed": {
+        "event": "事件",
+        "perShare": "越南盾/股",
+        "events": {
+            "DIV": "现金分红",
+            "ISS": "股票发行",
+            "DDIND": "内部人交易（个人）",
+            "DDINS": "内部人交易（机构）",
+            "DDRP": "报告",
+            "AGME": "年度股东大会",
+            "AGMR": "年度股东大会结果",
+            "EGME": "临时股东大会",
+            "AIS": "增发上市",
+            "MA": "并购",
+            "NLIS": "新上市",
+            "SUSP": "停牌",
+            "OTHE": "其他事件"
+        }
+    },
+    "components_StockDetail_KeyStatsTable": {
+        "metric": "指标",
+        "value": "数值",
+        "period": "报告期",
+        "sections": {
+            "overview": "概览",
+            "income": "收入与利润率",
+            "eps": "EPS",
+            "cashflow": "现金流",
+            "balance": "资产负债表",
+            "ratios": "财务比率"
+        }
+    },
+    "components_StockDetail_ValuationTab": {
+        "downloadExcel": "下载 Excel",
+        "exporting": "正在准备文件…",
+        "bear": "悲观",
+        "base": "基准",
+        "bull": "乐观",
+        "growth": "增长率",
+        "versusPrice": "较现价",
+        "notApplicable": "不适用",
+        "sectorWeights": "权重按行业设定。取消勾选即可排除某个模型。",
+        "equalWeights": "所选模型权重相等。",
+        "recalculate": "假设已更改。点击“重新计算”以更新结果。",
+        "calculate": "重新计算",
+        "calculating": "计算中…",
+        "howCalculated": "计算方法与假设",
+        "exportMissing": "暂无可导出的估值，请先点击“重新计算”。",
+        "exportFailed": "报告导出失败："
+    },
+    "components_Navbar": {
+        "language": "语言",
+        "appearance": "外观"
+    },
+    "components_StockList": {
+        "title": "越南股票",
+        "accent": "按行业分类",
+        "seoTitle": "越南股票列表（按行业）| HOSE、UPCOM 股票代码",
+        "seoDescription": "按行业分类的越南股票代码，包含公司名称、交易所以及每只股票的分析页面。",
+        "intro": "{sectors} 个行业，共 {count} 只股票。可直接搜索，或打开行业浏览。",
+        "search": "按代码或公司名称搜索",
+        "loading": "正在加载列表…",
+        "failed": "无法加载列表，请重新输入。",
+        "empty": "没有匹配的股票",
+        "found": "结果：{count}",
+        "tooMany": "共 {count} 条结果，显示前 {limit} 条",
+        "other": "其他",
+    },
+    "components_StockSummary": {
+        "title": "{symbol} 股票概览",
+        "asOf": "数据截至 {time}（越南时间）",
+        "price": "最新价", "marketCap": "市值", "margin": "净利率",
+        "priceUnit": "越南盾", "capUnit": "十亿越南盾",
+        "peers": "{sector}行业的其他股票",
+        "all": "按行业查看全部股票",
+    },
+    "components_EconomicCalendar": {
+        "views": { "company": "公司", "economic": "经济" },
+        "viewLabel": "日历类型",
+        "countryLabel": "国家/地区",
+        "highOnly": "高影响",
+        "high": "高影响",
+        "previousMonth": "上个月",
+        "nextMonth": "下个月",
+        "earlier": "显示之前 {count} 天",
+        "more": "另有 {count} 项数据",
+        "less": "收起",
+        "today": "今天",
+        "monthStyle": "short",
+        "empty": "本月没有符合条件的数据发布。",
+        "failed": "无法加载经济日历。",
+        "retry": "重试",
+        "note": "越南时间；日期可能变动。越南数据来自越南国家统计局（NSO），没有预测值。预测值和国外数据来自 TradingView。",
+        "sources": "发布日期",
+        "forecast": "预测",
+        "actual": "实际",
+        "previous": "前值",
+        "above": "高于预测",
+        "below": "低于预测",
+        "countries": {
+            "all": "全部",
+            "vn": "越南",
+            "us": "美国",
+            "eu": "欧元区",
+            "cn": "中国",
+            "jp": "日本",
+            "gb": "英国",
+            "kr": "韩国"
+        },
+        "types": {
+            "cpi": "通胀（CPI）",
+            "gdp": "GDP",
+            "iip": "工业生产",
+            "retail": "零售销售",
+            "trade": "贸易",
+            "rate": "政策利率",
+            "jobs": "就业",
+            "pmi": "官方 PMI",
+            "fomc": "美联储利率（上限）",
+            "ppi": "生产者价格（PPI）",
+            "pce": "PCE 通胀",
+            "gdp_advance": "GDP 初值",
+            "gdp_second": "GDP 修正值",
+            "gdp_third": "GDP 终值"
+        },
+        "units": {
+            "": "{value}",
+            "%": "{value}%",
+            "K": "{value} 千",
+            "$B": "{value} 十亿"
+        },
+        "figures": {
+            "rate": "利率",
+            "rate_1y": "1 年期 LPR",
+            "rate_5y": "5 年期 LPR",
+            "yoy": "同比",
+            "mom": "环比（月）",
+            "qoq": "环比（季）",
+            "core_yoy": "核心，同比",
+            "core_mom": "核心，环比",
+            "quarter_yoy": "全季，同比",
+            "income_mom": "个人收入，月环比",
+            "spending_mom": "个人支出，月环比",
+            "payrolls": "新增就业（千人）",
+            "unemployment": "失业率",
+            "wages_yoy": "工资，同比",
+            "ex_autos_mom": "不含汽车，月环比",
+            "balance": "贸易差额（美元）",
+            "exports_yoy": "出口，同比",
+            "growth_annualized": "季度环比年化",
+            "manufacturing": "制造业",
+            "non_manufacturing": "非制造业"
+        }
+    },
+    "components_HeroIndexCard_HeroIndexCard": {
+        "referencePrice": "参考价",
+        "hnxDiscontinued": "HNX 上市股票已转至 HOSE，该指数自 2026 年 12 月 28 日起停止编制。图表仅显示历史数据。",
+        "indexHistory": "指数历史",
+        "trillion": "万亿",
+        "billion": "十亿",
+        "loadingHistory": "正在加载历史数据…",
+        "earlierHistoryIsUnavailable": "没有更早的历史数据。",
+        "chartDataIsUnavailable": "暂无图表数据。",
+        "retry": "重试"
+    },
+    "components_Macro_MacroHistoryModal": {
+        "unit": "单位",
+        "indicator": "指标",
+        "oneYear": "1 年"
+    },
+    "components_Macro_macroData": {
+        "enGB": "zh-CN"
+    },
+    "components_Screener_StockComparison": {
+        "unableToLoadComparison": "无法加载对比。",
+        "metric": "指标",
+        "enUS": "zh-CN",
+        "stockComparison": "股票对比",
+        "selected": "已选",
+        "closeComparison": "关闭对比",
+        "compareSelected": "对比所选",
+        "remove": "移除",
+        "selectOneMoreStockToCompare": "请再选择一只股票进行对比。",
+        "blueHighestAmberLowestInYour": "蓝色：所选中最高 · 琥珀色：所选中最低。颜色不代表质量评级。",
+        "retry": "重试",
+        "loading": "加载中…",
+        "unavailable": "不可用：",
+        "stockNumber": "股票 {index}",
+        "metricLabels": {
+            "marketPrice": "价格",
+            "marketCap": "市值（十亿越南盾）",
+            "ttmPe": "P/E",
+            "ttmPb": "P/B",
+            "ttmRoe": "ROE",
+            "netMargin": "净利率",
+            "grossMargin": "毛利率",
+            "revenueGrowthYoy": "营收同比增长",
+            "npatmiGrowthYoyQm1": "利润同比增长"
+        }
+    },
+    "components_Sidebar_CryptoPrices": {
+        "exchange": "渠道",
+        "buy": "买入",
+        "sell": "卖出",
+        "comparedWithPreviousUpdate": "与上次更新相比",
+        "cashRateDated": "现钞汇率日期",
+        "cashRate": "现钞汇率",
+        "cashUSD": "美元现钞"
+    },
+    "components_StockDetail_BankingPeerTable": {
+        "quarter": "季度",
+        "year": "年度",
+        "comparisonPeriod": "对比期间"
+    },
+    "components_StockDetail_FinancialsTab": {
+        "unitVNDBn": "单位：十亿越南盾",
+        "unitVNDTn": "单位：万亿越南盾"
+    },
+    "components_StockDetail_HoldersTab": {
+        "csv": ["类别", "名称", "职务", "持股数量", "市值（越南盾）", "持股比例（%）", "更新日期"],
+        "institutional": "机构股东",
+        "regularShareholders": "其他股东",
+        "loadingHolders": "正在加载股东…",
+        "unableToLoadHoldersData": "无法加载股东数据",
+        "holders": "股东",
+        "shareholderType": "股东类型",
+        "downloadAllShareholders": "下载全部股东",
+        "manager": "股东",
+        "sharesOwned": "持股数量",
+        "currentValue": "当前市值",
+        "ownership": "持股比例（%）",
+        "updatedAt": "更新日期",
+        "noDataForThisSection": "该栏目暂无数据。"
+    },
+    "components_StockDetail_TechnicalChart": {
+        "signal": "信号线 (9)",
+        "weeklyThrough": "周线，截至",
+        "dailyThrough": "日线，截至",
+        "indicator": "指标",
+        "notEnoughHistory": "历史价格不足，无法计算该指标。"
+    },
+    "components_StockDetail_TechnicalTab": {
+        "timeframe": "技术分析周期",
+        "neutral": "中性",
+        "level": "点位",
+        "rResistanceSSupportPivotPivot": "R：阻力 · S：支撑 · Pivot：枢轴点",
+        "strongBuy": "强烈买入",
+        "buy": "买入",
+        "strongSell": "强烈卖出",
+        "sell": "卖出"
+    },
+    "components_StockPageShell": {
+        "opening": "正在打开 {symbol}"
+    }
+} satisfies MessageShape<typeof vi>;
+
+export const localizedCopy = { vi, en, cn };

@@ -1,6 +1,8 @@
 'use client';
 
 
+import { useEnglishNames } from '@/lib/stock/useEnglishNames';
+import { sectorName } from '@/lib/stock/sectors';
 import PageHeader from '@/components/layout/PageHeader';
 import { DataTable } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
@@ -17,6 +19,7 @@ import {
   ScreenerSortKey,
 } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import { localizedPath } from '@/lib/i18n/localePath';
 import { useHnxPhase } from '@/lib/market/useHnxPhase';
@@ -73,7 +76,7 @@ function isActive(value: SliderRange, range: { min: number; max: number }) {
 
 type RangePreset = { label: string; min: number; max: number };
 
-function translatePreset(label: string, lang: 'vi' | 'en') {
+function translatePreset(label: string, lang: Lang) {
   const copy = translations[lang].screenerPage;
   return ({ 'Tất cả': copy.all, 'Âm': copy.negative } as Record<string, string>)[label] ?? label;
 }
@@ -125,6 +128,7 @@ function QuickRangeFilter({
 
 export default function ScreenerPage() {
   const { lang } = useLanguage();
+  const englishNames = useEnglishNames(lang);
   const t = translations[lang].screenerPage;
   const [items, setItems]                     = useState<ScreenerItem[]>([]);
   const [total, setTotal]                     = useState(0);
@@ -170,14 +174,14 @@ export default function ScreenerPage() {
     const query = sectorQuery.trim().toLocaleLowerCase('vi-VN');
     const groups: Record<string, IcbSector[]> = {};
     for (const sector of icbSectors) {
-      const matches = !query || `${sector.icb_name1} ${sector.icb_name2}`.toLocaleLowerCase('vi-VN').includes(query);
+      const matches = !query || `${sector.icb_name1} ${sector.icb_name2} ${sectorName(sector.icb_name1, lang)} ${sectorName(sector.icb_name2, lang)}`.toLocaleLowerCase('vi-VN').includes(query);
       if (!matches) continue;
       const group = sector.icb_name1 || 'Khác';
       if (!groups[group]) groups[group] = [];
       groups[group].push(sector);
     }
     return Object.entries(groups);
-  }, [icbSectors, sectorQuery]);
+  }, [icbSectors, lang, sectorQuery]);
 
   const liveFilters = useMemo<ScreenerFilters>(() => ({
     pe_min:               peRange.min > PE_RANGE.min             ? peRange.min             : undefined,
@@ -379,10 +383,10 @@ export default function ScreenerPage() {
                       <button type="button" onClick={() => { setSelectedSector(''); setSectorOpen(false); setSectorQuery(''); setPage(1); }} className="flex w-full items-center rounded-lg px-2.5 py-2 text-left text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 dark:text-slate-200 dark:hover:bg-indigo-950/40 dark:hover:text-indigo-300">{t.allIndustries}</button>
                       {sectorGroups.map(([group, sectors]) => (
                         <div key={group} className="py-1">
-                          <p className="px-2.5 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{group}</p>
+                          <p className="px-2.5 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">{sectorName(group, lang)}</p>
                           {sectors.map((sector) => (
                             <button key={sector.icb_code2} type="button" onClick={() => { setSelectedSector(sector.icb_name2); setSectorOpen(false); setSectorQuery(''); setPage(1); }} className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-sm transition-colors ${selectedSector === sector.icb_name2 ? 'bg-indigo-50 font-semibold text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300' : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800'}`}>
-                              <span>{sector.icb_name2}</span><span className="text-[10px] text-slate-400">ICB 2</span>
+                              <span>{sectorName(sector.icb_name2, lang)}</span><span className="text-[10px] text-slate-400">ICB 2</span>
                             </button>
                           ))}
                         </div>
@@ -486,8 +490,8 @@ export default function ScreenerPage() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="text-lg font-bold text-indigo-700 dark:text-indigo-400">{row.ticker}</StockLink>
-                    <p className="mt-0.5 truncate text-sm text-slate-600 dark:text-slate-300">{row.name || row.ticker}</p>
-                    <p className="mt-1 truncate text-xs text-slate-500">{row.exchange || '—'} · {row.sector || '—'}</p>
+                    <p className="mt-0.5 truncate text-sm text-slate-600 dark:text-slate-300">{(lang !== 'vi' && englishNames[row.ticker]) || row.name || row.ticker}</p>
+                    <p className="mt-1 truncate text-xs text-slate-500">{row.exchange || '—'} · {sectorName(row.sector || '—', lang)}</p>
                   </div>
                   <div className="shrink-0 text-right">
                     <p className="text-lg font-semibold tabular-nums">{fmtNum(row.marketPrice, 0)}<span className="ml-1 text-xs font-normal text-slate-500">₫</span></p>
@@ -542,7 +546,7 @@ export default function ScreenerPage() {
                           {row.ticker}
                         </StockLink>
                         <div className="text-xs text-slate-400 truncate max-w-[90px] sm:max-w-none">
-                          {row.exchange || '-'} · {row.sector || '-'}
+                          {row.exchange || '-'} · {sectorName(row.sector || '-', lang)}
                         </div>
                       </td>
                       <td className="text-right">{fmtNum(row.marketPrice, 0)}</td>

@@ -415,7 +415,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                                                                 )}
                                                             </div>
                                                             <span className="text-[11px] text-gray-500 dark:text-gray-400 truncate max-w-[200px]">
-                                                                {lang === "en" && result.en_name ? result.en_name : result.name}
+                                                                {lang !== "vi" && result.en_name ? result.en_name : result.name}
                                                             </span>
                                                         </div>
                                                     </div>
@@ -580,7 +580,7 @@ function NavbarContent({ pathname }: { pathname: string }) {
                                                 <span className="text-xs text-gray-500 dark:text-gray-400">{result.exchange}</span>
                                             </div>
                                             <span className="truncate text-xs text-gray-500 dark:text-gray-400 max-w-[120px]">
-                                                {lang === "en" && result.en_name ? result.en_name : result.name}
+                                                {lang !== "vi" && result.en_name ? result.en_name : result.name}
                                             </span>
                                         </Link>
                                     ))}

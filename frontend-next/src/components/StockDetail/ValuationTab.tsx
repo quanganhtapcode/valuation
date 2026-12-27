@@ -22,26 +22,31 @@ interface ValuationTabProps {
     stockData?: StockApiData;
 }
 
-const MODEL_META: Record<ModelKey, { formulaVi: string; formulaEn: string }> = {
+const MODEL_META: Record<ModelKey, { formulaVi: string; formulaEn: string; formulaCn: string }> = {
     fcfe: {
         formulaVi: 'CFO − CapEx + Vay ròng',
         formulaEn: 'CFO − CapEx + Net Borrowing',
+        formulaCn: 'CFO − CapEx + 净借款',
     },
     fcff: {
         formulaVi: 'CFO − CapEx + Lãi vay×(1−t), sau đó EV − Nợ ròng',
         formulaEn: 'CFO − CapEx + Interest×(1−t), then EV − Net Debt',
+        formulaCn: 'CFO − CapEx + 利息×(1−t)，再计算 EV − 净债务',
     },
     justified_pe: {
         formulaVi: 'EPS × P/E trung vị ngành',
         formulaEn: 'EPS × Industry median P/E',
+        formulaCn: 'EPS × 行业 P/E 中位数',
     },
     justified_pb: {
         formulaVi: 'BVPS × P/B trung vị ngành',
         formulaEn: 'BVPS × Industry median P/B',
+        formulaCn: 'BVPS × 行业 P/B 中位数',
     },
     graham: {
         formulaVi: '√(22.5 × EPS × BVPS)',
         formulaEn: '√(22.5 × EPS × BVPS)',
+        formulaCn: '√(22.5 × EPS × BVPS)',
     },
 };
 
@@ -70,7 +75,6 @@ function Notice({ tone = 'amber', title, children }: { tone?: 'amber' | 'rose'; 
 
 const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBank, stockData }) => {
     const { lang } = useLanguage();
-    const isVietnamese = lang === 'vi';
     const copy = translations[lang].detail.valuationTab;
     const text = localizedCopy[lang].components_StockDetail_ValuationTab;
     const [loading, setLoading] = useState(false);
@@ -388,6 +392,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                                 {(Object.keys(models) as ModelKey[]).map(key => {
                                     const model = models[key];
                                     const meta = MODEL_META[key];
+                                    const formula = { vi: meta.formulaVi, en: meta.formulaEn, cn: meta.formulaCn }[lang];
                                     const available = isModelAvailable(key, result, isBank);
                                     const value = available ? Number(result.valuations?.[key] || 0) : 0;
                                     return (
@@ -397,7 +402,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                                                     <input type="checkbox" checked={model.enabled} disabled={!available || loading} onChange={() => toggleModel(key)} className="size-4 shrink-0 accent-blue-600" />
                                                     <span>
                                                         <span className="font-semibold text-slate-900 dark:text-slate-100">{model.name}</span>
-                                                        <span title={isVietnamese ? meta.formulaVi : meta.formulaEn} className={`hidden text-xs sm:block ${mutedClass}`}>{isVietnamese ? meta.formulaVi : meta.formulaEn}</span>
+                                                        <span title={formula} className={`hidden text-xs sm:block ${mutedClass}`}>{formula}</span>
                                                     </span>
                                                 </label>
                                             </td>

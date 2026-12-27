@@ -14,6 +14,7 @@ import type { MacroSeries } from '@/components/Macro/MacroHistoryModal';
 import { macroDate } from '@/components/Macro/macroData';
 import { getFFWS, FFPrice } from '@/lib/market/ffWS';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import TradingViewForexTable from '@/components/Macro/TradingViewForexTable';
 import SegmentedControl from '@/components/ui/SegmentedControl';
@@ -55,30 +56,50 @@ const MACRO_LABELS_EN: Record<string, string> = {
     'ECONOMICS:VNRSYY': 'Retail sales (YoY)',
 };
 
-function macroLabel(symbol: string, vietnamese: string, lang: 'vi' | 'en') {
-    return lang === 'en' ? (MACRO_LABELS_EN[symbol] ?? vietnamese) : vietnamese;
+const MACRO_LABELS_CN: Record<string, string> = {
+    'ECONOMICS:VNINBR': '隔夜银行间利率', 'ECONOMICS:VNINTR': '政策利率', 'ECONOMICS:VNDIR': '存款利率',
+    'ECONOMICS:VNGDPYY': 'GDP 增长（同比）', 'ECONOMICS:VNGDPCP': '实际 GDP（季度）', 'ECONOMICS:VNGDPS': 'GDP – 服务业',
+    'ECONOMICS:VNGDPMAN': 'GDP – 工业', 'ECONOMICS:VNGDPA': 'GDP – 农业', 'ECONOMICS:VNGDPPC': '人均 GDP',
+    'ECONOMICS:VNGNP': 'GNP', 'ECONOMICS:VNGFCF': '固定资产投资', 'ECONOMICS:VNIRYY': '通胀（同比）',
+    'ECONOMICS:VNCPI': '消费者价格指数（CPI）', 'ECONOMICS:VNFI': '食品通胀', 'ECONOMICS:VNCIR': '核心通胀',
+    'ECONOMICS:VNGASP': '燃油价格', 'ECONOMICS:VNFER': '外汇储备', 'ECONOMICS:VNM2': 'M2 货币供应量',
+    'ECONOMICS:VNEXP': '出口', 'ECONOMICS:VNIMP': '进口', 'ECONOMICS:VNBOT': '贸易差额',
+    'ECONOMICS:VNFDI': '外国直接投资（FDI）', 'ECONOMICS:VNUR': '失业率', 'ECONOMICS:VNWAG': '平均工资',
+    'ECONOMICS:VNMW': '最低工资', 'ECONOMICS:VNPOP': '人口', 'ECONOMICS:VNIPYY': '工业生产（同比）',
+    'ECONOMICS:VNRSYY': '零售销售（同比）',
+};
+const COMMODITIES_CN: Record<string, string> = { 'BZ=F': '布伦特原油', 'SI=F': '白银', 'ZR=F': '稻米', 'GC=F': '黄金' };
+
+function macroLabel(symbol: string, vietnamese: string, lang: Lang) {
+    return { vi: vietnamese, en: MACRO_LABELS_EN[symbol], cn: MACRO_LABELS_CN[symbol] }[lang] ?? vietnamese;
 }
 
-function macroUnit(unit: string, lang: 'vi' | 'en') {
+// The API writes "Vàng (Gold)".
+function commodityName(item: RateItem, lang: Lang) {
+    if (lang === 'vi') return item.name;
+    return (lang === 'cn' && COMMODITIES_CN[item.symbol]) || /\(([^)]+)\)/.exec(item.name)?.[1] || item.name;
+}
+
+// The Vietnamese units in config.ts; the longer phrases come first.
+const UNITS: [vi: string, en: string, cn: string][] = [
+    ['nghìn tỷ ₫', 'trillion VND', '万亿越南盾'],
+    ['triệu ₫/tháng', 'million VND/month', '百万越南盾/月'],
+    ['triệu ₫', 'million VND', '百万越南盾'],
+    ['triệu người', 'million people', '百万人'],
+    ['M người', 'million people', ' 百万人'],
+    ['tỷ $', 'billion USD', '十亿美元'],
+    ['%/năm', '%/year', '%/年'],
+    ['USD/lít', 'USD/litre', '美元/升'],
+    ['chỉ số', 'index', '指数'],
+];
+
+function macroUnit(unit: string, lang: Lang) {
     if (lang === 'vi') return unit;
-    return unit
-        .replaceAll('nghìn tỷ ₫', 'trillion VND')
-        .replaceAll('triệu ₫/tháng', 'million VND/month')
-        .replaceAll('triệu người', 'million people')
-        .replaceAll('tỷ $', 'billion USD')
-        .replaceAll('%/năm', '%/year')
-        .replaceAll('USD/lít', 'USD/litre')
-        .replaceAll('chỉ số', 'index');
+    return UNITS.reduce((text, [vi, en, cn]) => text.replaceAll(vi, lang === 'cn' ? cn : en), unit);
 }
 
-function macroValue(value: number, sym: string, lang: 'vi' | 'en') {
-    const formatted = TV_CONFIGS[sym].fmt(value);
-    if (lang === 'vi') return formatted;
-    return formatted
-        .replaceAll('nghìn tỷ ₫', 'trillion VND')
-        .replaceAll('triệu ₫', 'million VND')
-        .replaceAll('tỷ $', 'billion USD')
-        .replaceAll('M người', 'million people');
+function macroValue(value: number, sym: string, lang: Lang) {
+    return macroUnit(TV_CONFIGS[sym].fmt(value), lang);
 }
 
 function loadMacroHistoryBatch(symbols: string[]): Promise<Record<string, PricePoint[]>> {
@@ -199,7 +220,7 @@ function getDeltaDirection(delta: number | null) {
     return 'flat';
 }
 
-function formatComparisonText(delta: number | null, label: string, unitLabel: string, formatter: (v: number) => string, lang: 'vi' | 'en') {
+function formatComparisonText(delta: number | null, label: string, unitLabel: string, formatter: (v: number) => string, lang: Lang) {
     const copy = translations[lang].macro;
     if (delta === null) return copy.insufficient;
     const abs = Math.abs(delta);
@@ -207,19 +228,20 @@ function formatComparisonText(delta: number | null, label: string, unitLabel: st
     return `${delta >= 0 ? '+' : '-'}${formatter(abs)} ${copy.versus} ${label}`;
 }
 
-function buildTvSummary(sym: string, points: PricePoint[], lang: 'vi' | 'en') {
+function buildTvSummary(sym: string, points: PricePoint[], lang: Lang) {
     const cfg = TV_CONFIGS[sym];
     const copy = translations[lang].macro;
     const latest = points.at(-1)?.close ?? null;
     const compareLag = cfg.compareLag ?? (cfg.freq === 'annual' ? 1 : cfg.freq === 'daily' ? 1 : 12);
     const comparePoint = points.length > compareLag ? points.at(-(compareLag + 1))?.close ?? null : null;
     const delta = latest !== null && comparePoint !== null ? latest - comparePoint : null;
+    const comparisonLabel = cfg.compareLabel === 'cùng kỳ' ? copy.samePeriod : cfg.compareLabel === 'năm trước' ? copy.previousYear : copy.previousPeriod;
     return {
         latest,
         updatedAt: points.at(-1)?.date ?? null,
         delta,
-        comparisonText: formatComparisonText(delta, cfg.compareLabel ?? copy.previousPeriod, cfg.unitLabel, (value) => macroValue(value, sym, lang), lang),
-        comparisonLabel: cfg.compareLabel === 'cùng kỳ' ? copy.samePeriod : cfg.compareLabel === 'năm trước' ? copy.previousYear : copy.previousPeriod,
+        comparisonText: formatComparisonText(delta, comparisonLabel, cfg.unitLabel, (value) => macroValue(value, sym, lang), lang),
+        comparisonLabel,
     };
 }
 
@@ -374,7 +396,7 @@ function VietnamMacroTab() {
     );
 }
 
-function vietnamSeries(sym: string, lang: 'vi' | 'en'): MacroSeries {
+function vietnamSeries(sym: string, lang: Lang): MacroSeries {
     const cfg = TV_CONFIGS[sym];
     return {
         symbol: sym, title: macroLabel(sym, cfg.titleVN, lang), unit: macroUnit(cfg.unitLabel, lang),
@@ -427,7 +449,7 @@ function WorldTab() {
     }, []);
 
     const fxRates     = rates?.exchange_rates ?? [];
-    const commodities = rates?.commodities    ?? [];
+    const commodities = (rates?.commodities ?? []).map(item => ({ ...item, name: commodityName(item, lang) }));
     const indexGroups: SnapshotGroup[] = [
         { title: copy.asia, note: `Tokyo 7:00–13:30 · Sydney 7:00–13:00 · ${copy.vietnamTime}`, items: FF_ASIA_CHANNELS },
         { title: copy.europe, note: `Frankfurt/London 14:00–22:30 · ${copy.vietnamTime}`, items: FF_EUROPE_CHANNELS },

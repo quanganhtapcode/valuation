@@ -13,6 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     return createLocalizedMetadata(params, '/funds', {
         vi: { title: fundsCopy.vi.title, description: fundsCopy.vi.description },
         en: { title: fundsCopy.en.title, description: fundsCopy.en.description },
+        cn: { title: `越南${fundsCopy.cn.title}`, description: fundsCopy.cn.description },
     });
 }
 

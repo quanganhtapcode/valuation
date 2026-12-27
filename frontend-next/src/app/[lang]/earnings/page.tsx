@@ -121,7 +121,7 @@ export default function EarningsPage() {
                                     <td className="whitespace-nowrap text-slate-500 dark:text-slate-400">{new Date(item.public_date).toLocaleDateString(locale)}</td>
                                     <td>
                                         <StockLink symbol={item.ticker} href={localizedPath(`/stock/${item.ticker}`, lang)} className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">{item.ticker}</StockLink>
-                                        <span className="ml-2 text-slate-600 dark:text-slate-300">{lang === 'en' ? item.name_en : item.name}</span>
+                                        <span className="ml-2 text-slate-600 dark:text-slate-300">{lang === 'vi' ? item.name : item.name_en || item.name}</span>
                                     </td>
                                     <td className="whitespace-nowrap text-right">{fmtBn(item.revenue, locale, translations[lang].units.billionVnd)}</td>
                                     <ChangeCell value={item.revenue_yoy} locale={locale} />

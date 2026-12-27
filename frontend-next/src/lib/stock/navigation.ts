@@ -1,17 +1,18 @@
+import type { Lang } from '@/lib/i18n/translations';
 import { prefetchStockData } from './navigationData';
 
 export interface StockNavigationTarget {
     pathname: string;
     symbol: string;
-    lang: 'vi' | 'en';
+    lang: Lang;
 }
 
 export function stockNavigationTarget(href: string, origin: string): StockNavigationTarget | null {
     try {
         const url = new URL(href, origin);
         if (url.origin !== origin) return null;
-        const match = /^\/(vi|en)\/stock\/([a-z0-9]{1,10})\/?$/i.exec(url.pathname);
-        return match ? { pathname: url.pathname, symbol: match[2].toUpperCase(), lang: match[1].toLowerCase() as 'vi' | 'en' } : null;
+        const match = /^\/(vi|en|cn)\/stock\/([a-z0-9]{1,10})\/?$/i.exec(url.pathname);
+        return match ? { pathname: url.pathname, symbol: match[2].toUpperCase(), lang: match[1].toLowerCase() as Lang } : null;
     } catch {
         return null;
     }
@@ -52,7 +53,7 @@ export function startStockNavigation(href: string) {
 }
 
 export function completeStockNavigation(pathname: string) {
-    if (pending && (pending.pathname === pathname || (pathname !== pending.fromPath && !/^\/(vi|en)\/stock\//.test(pathname)))) {
+    if (pending && (pending.pathname === pathname || (pathname !== pending.fromPath && !/^\/(vi|en|cn)\/stock\//.test(pathname)))) {
         cancelStockNavigation();
     }
 }

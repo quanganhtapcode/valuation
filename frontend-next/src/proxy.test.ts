@@ -24,7 +24,7 @@ const request = (pathname: string, cookie?: string) => new NextRequest(`https://
 test('canonical public pages, RSC requests, API and assets skip Node Proxy', () => {
     for (const url of [
         '/vi', '/en', '/vi/', '/en/', '/vi?_rsc=test', '/en?utm_source=test',
-        '/vi/news', '/en/funds', '/vi/screener', '/en/about', '/vi/events', '/en/foreign',
+        '/vi/news', '/en/funds', '/cn', '/cn/news', '/cn/404', '/vi/screener', '/en/about', '/vi/events', '/en/foreign',
         '/vi/404', '/en/unknown', '/api', '/api/health', '/api/stocks/VCB',
         '/_next/static/chunks/app.js', '/_next/image?url=test', '/favicon.ico',
         '/quanganh-logo.svg', '/market-logos/nasdaq.v1.svg', '/news-logos/cafef.webp',
@@ -35,7 +35,7 @@ test('canonical public pages, RSC requests, API and assets skip Node Proxy', () 
 test('locale entry, legacy URLs and symbol validation still use Proxy', () => {
     for (const url of [
         '/', '/stock/vcb', '/stock/VCB', '/funds/vfmvf1', '/news', '/about', '/fr', '/VI',
-        '/vi/stock/VCB', '/en/stock/vcb', '/vi/stock/ZZZZZ',
+        '/vi/stock/VCB', '/en/stock/vcb', '/cn/stock/vcb', '/vi/stock/ZZZZZ',
         '/en/stock/ZZZZZ/opengraph-image', '/vi/funds/vfmvf1', '/en/funds/VFMVF1',
         '/vi/stock/BRK.B', '/stock/BRK.B',
     ]) assert.equal(matches(url), true, url);
@@ -46,9 +46,10 @@ test('root language choice remains private and redirects legacy URLs permanently
     assert.equal(english.status, 307);
     assert.equal(getRedirectUrl(english), 'https://stock.quanganh.org/en');
     assert.equal(english.headers.get('cache-control'), 'private, no-store');
+    assert.equal(getRedirectUrl(proxy(request('/', 'lang=cn'))), 'https://stock.quanganh.org/cn');
     assert.equal(getRedirectUrl(proxy(request('/'))), 'https://stock.quanganh.org/vi');
     for (const [from, to] of [
-        ['/stock/vcb', '/vi/stock/VCB'], ['/en/stock/vcb', '/en/stock/VCB'],
+        ['/stock/vcb', '/vi/stock/VCB'], ['/en/stock/vcb', '/en/stock/VCB'], ['/cn/stock/vcb', '/cn/stock/VCB'],
         ['/vi/funds/vfmvf1', '/vi/funds/VFMVF1'], ['/news', '/vi/news'],
     ]) {
         const response = proxy(request(from));
@@ -59,7 +60,7 @@ test('root language choice remains private and redirects legacy URLs permanently
 
 test('unknown stock routes retain an actual 404 before streaming', () => {
     for (const [from, to] of [
-        ['/vi/stock/ZZZZZ', '/vi/404'], ['/en/stock/ZZZZZ', '/en/404'],
+        ['/vi/stock/ZZZZZ', '/vi/404'], ['/en/stock/ZZZZZ', '/en/404'], ['/cn/stock/ZZZZZ', '/cn/404'],
         ['/stock/ZZZZZ', '/vi/404'], ['/vi/stock/BRK.B', '/vi/404'],
     ]) {
         const response = proxy(request(from));

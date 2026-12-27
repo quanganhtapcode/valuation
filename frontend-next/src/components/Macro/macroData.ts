@@ -1,4 +1,5 @@
 
+import type { Lang } from '@/lib/i18n/translations';
 import { localizedCopy } from '@/lib/i18n/copy';
 export interface MacroPoint {
     date: string;
@@ -15,6 +16,6 @@ export function normalizeMacroPoints(points: MacroPoint[]): MacroPoint[] {
     return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-export function macroDate(date: string, lang: 'vi' | 'en') {
+export function macroDate(date: string, lang: Lang) {
     return new Date(`${date}T00:00:00Z`).toLocaleDateString(localizedCopy[lang].components_Macro_macroData.enGB, { timeZone: 'UTC' });
 }

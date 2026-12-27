@@ -184,7 +184,7 @@ const BankingPeerTable = ({ symbol, initialPeers }: Props) => {
     return (
         <div className="space-y-3">
             <div className="flex w-full flex-wrap items-center justify-between gap-3">
-                <TableTitle>Peers</TableTitle>
+                <TableTitle>{translations[lang].stock.tabs.peers}</TableTitle>
                 <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
                     {medianPe !== null && (
                         <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300">

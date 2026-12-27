@@ -2,10 +2,16 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { siteConfig } from '@/config/siteConfig';
 import type { Lang } from '@/lib/i18n/translations';
-import { isLang, localizedPath } from '@/lib/i18n/localePath';
+import { isLang, languageAlternates, localizedPath } from '@/lib/i18n/localePath';
 
-export const supportedLanguages = ['vi', 'en'] as const;
 export { localizedPath } from '@/lib/i18n/localePath';
+
+const ogLocales: Record<Lang, string> = { vi: 'vi_VN', en: 'en_US', cn: 'zh_CN' };
+const imageAlts: Record<Lang, string> = {
+    vi: 'Quang Anh – Nền tảng phân tích cổ phiếu Việt Nam',
+    en: 'Quang Anh – Vietnam stock analysis platform',
+    cn: 'Quang Anh – 越南股票分析平台',
+};
 
 export type LocalizedPageProps = { params: Promise<{ lang: string }> };
 
@@ -21,7 +27,6 @@ export async function createLocalizedMetadata(params: LocalizedPageProps['params
     const lang = await getRequestLang(params);
     const copy = copies[lang];
     const canonical = localizedPath(path, lang);
-    const imageAlt = lang === 'vi' ? 'Quang Anh – Nền tảng phân tích cổ phiếu Việt Nam' : 'Quang Anh – Vietnam stock analysis platform';
 
     return {
         title: copy.title,
@@ -29,7 +34,7 @@ export async function createLocalizedMetadata(params: LocalizedPageProps['params
         keywords: copy.keywords,
         alternates: {
             canonical,
-            languages: { 'vi-VN': localizedPath(path, 'vi'), 'en-US': localizedPath(path, 'en'), 'x-default': localizedPath(path, 'vi') },
+            languages: languageAlternates(path),
         },
         robots: { index: options?.index !== false, follow: true },
         openGraph: {
@@ -38,9 +43,9 @@ export async function createLocalizedMetadata(params: LocalizedPageProps['params
             url: canonical,
             siteName: siteConfig.shortName,
             type: options?.type ?? 'website',
-            locale: lang === 'vi' ? 'vi_VN' : 'en_US',
-            alternateLocale: [lang === 'vi' ? 'en_US' : 'vi_VN'],
-            images: [{ url: siteConfig.defaultOgImage, width: 512, height: 512, alt: imageAlt }],
+            locale: ogLocales[lang],
+            alternateLocale: Object.values(ogLocales).filter(locale => locale !== ogLocales[lang]),
+            images: [{ url: siteConfig.defaultOgImage, width: 512, height: 512, alt: imageAlts[lang] }],
         },
         twitter: { card: 'summary_large_image', title: copy.title, description: copy.description, images: [siteConfig.defaultOgImage] },
     };

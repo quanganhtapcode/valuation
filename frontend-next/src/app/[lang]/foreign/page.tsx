@@ -22,6 +22,7 @@ import {
 } from '@/lib/api';
 import { siteConfig } from '@/config/siteConfig';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import { localizedPath } from '@/lib/i18n/localePath';
 
@@ -41,11 +42,11 @@ function fmtVolume(val: number) {
     return val.toLocaleString('en-US');
 }
 
-function fmtBillionLocalized(val: number, lang: 'vi' | 'en') {
+function fmtBillionLocalized(val: number, lang: Lang) {
     return `${(val / 1e9).toFixed(1)} ${translations[lang].units.billionVnd}`;
 }
 
-function fmtMillionLocalized(val: number, lang: 'vi' | 'en') {
+function fmtMillionLocalized(val: number, lang: Lang) {
     return `${(val / 1e6).toFixed(1)} ${translations[lang].units.millionShares}`;
 }
 
@@ -95,7 +96,7 @@ function CumulativeNetChart({
     data: Array<{ time: string; value: number }>;
     unit: 'volume' | 'value';
     isLoading: boolean;
-    lang: 'vi' | 'en';
+    lang: Lang;
 }) {
     const copy = translations[lang].pages.foreign;
     const negative = value < 0;
@@ -193,7 +194,7 @@ function TopBarChart({
     items: ForeignNetItem[];
     color: 'emerald' | 'rose';
     isLoading: boolean;
-    lang: 'vi' | 'en';
+    lang: Lang;
 }) {
     const data = items.slice(0, 10).map((item) => ({
         name: item.Symbol,
@@ -256,7 +257,7 @@ function TopStocksPanel({
     buyList: ForeignNetItem[];
     sellList: ForeignNetItem[];
     isLoading: boolean;
-    lang: 'vi' | 'en';
+    lang: Lang;
 }) {
     return (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

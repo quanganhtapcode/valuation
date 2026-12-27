@@ -81,7 +81,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
             const t = td?.tickers?.find((t: TickerEntry) => t.symbol.toUpperCase() === sym);
             return {
                 symbol: sym,
-                name: (lang === 'en' ? t?.en_name : t?.name) || t?.name || sym,
+                name: (lang === 'vi' ? t?.name : t?.en_name) || t?.name || sym,
                 exchange: t?.exchange || '',
             };
         });
@@ -189,7 +189,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
         <Card className="p-0 overflow-hidden border-tremor-border dark:border-dark-tremor-border shadow-sm">
             <div className="px-4 py-3">
                 <div className="flex items-center justify-between">
-                    <span className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</span>
+                    <span className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{lang === 'cn' ? '自选股' : 'Watchlist'}</span>
                     <button type="button" onClick={() => setModalOpen(true)} className="p-1.5 rounded-lg text-tremor-content hover:bg-tremor-background-muted dark:hover:bg-dark-tremor-background-muted transition-colors">
                         <RiEqualizerLine className="h-4 w-4" />
                     </button>
@@ -205,7 +205,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                 <Card className="p-0 overflow-hidden border-tremor-border dark:border-dark-tremor-border shadow-sm">
                     <div className="flex items-center gap-1 px-4 py-3">
                         <button type="button" onClick={() => setCollapsed(v => !v)} className="flex items-center gap-1 flex-1 min-w-0 text-left">
-                            <span className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</span>
+                            <span className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{lang === 'cn' ? '自选股' : 'Watchlist'}</span>
                             <RiArrowRightSLine className={`h-4 w-4 text-tremor-content dark:text-dark-tremor-content transition-transform duration-200 ${collapsed ? '' : 'rotate-90'}`} />
                         </button>
                         <button type="button" onClick={() => setModalOpen(true)} title={t.editWatchlist}
@@ -255,7 +255,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                     <div className="absolute inset-0 bg-black/40 dark:bg-black/60" onClick={closeModal} />
                     <div className="relative flex max-h-[85vh] w-full flex-col overflow-hidden rounded-t-xl bg-tremor-background shadow-xl dark:bg-dark-tremor-background sm:w-[560px] sm:rounded-xl">
                         <div className="px-5 pt-5 pb-4 flex-shrink-0">
-                            <div className="flex items-center justify-between"><h2 className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">Watchlist</h2><button type="button" onClick={closeModal} className="rounded-lg p-1.5 text-tremor-content hover:bg-tremor-background-muted dark:text-dark-tremor-content dark:hover:bg-dark-tremor-background-muted" aria-label="Close"><RiCloseLine className="h-4 w-4" /></button></div>
+                            <div className="flex items-center justify-between"><h2 className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{lang === 'cn' ? '自选股' : 'Watchlist'}</h2><button type="button" onClick={closeModal} className="rounded-lg p-1.5 text-tremor-content hover:bg-tremor-background-muted dark:text-dark-tremor-content dark:hover:bg-dark-tremor-background-muted" aria-label="Close"><RiCloseLine className="h-4 w-4" /></button></div>
                             <p className="text-xs text-tremor-content dark:text-dark-tremor-content mt-0.5">{t.watchlistHint}</p>
                             <div className="relative mt-3">
                                 <RiSearchLine className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-tremor-content dark:text-dark-tremor-content pointer-events-none" />
@@ -276,7 +276,7 @@ export default function WatchlistCard({ externalPrices = {}, useExternalOnly = f
                                 {(q ? searchResults : allTickers.slice(0, 8)).map(entry => {
                                     const sym = entry.symbol.toUpperCase();
                                     const inList = watchlist.includes(sym);
-                                    const localizedName = lang === 'en' && entry.en_name ? entry.en_name : entry.name;
+                                    const localizedName = lang !== 'vi' && entry.en_name ? entry.en_name : entry.name;
                                     return <button key={sym} type="button" onClick={() => { toggle(sym); setSearchQuery(''); }} className="flex w-full items-center gap-3 border-b border-tremor-border px-3 py-2.5 text-left transition-colors last:border-0 hover:bg-tremor-background-muted dark:border-dark-tremor-border dark:hover:bg-dark-tremor-background-muted"><StockLogo symbol={sym} /><div className="min-w-0 flex-1"><div className="text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{sym}</div><div className="truncate text-xs text-tremor-content dark:text-dark-tremor-content">{localizedName}</div></div><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${inList ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400' : 'bg-blue-600 text-white'}`}>{inList ? t.added : t.add}</span></button>;
                                 })}
                                 {q && searchResults.length === 0 && <p className="px-3 py-6 text-center text-sm text-tremor-content dark:text-dark-tremor-content">{t.noMatchingTickers}</p>}

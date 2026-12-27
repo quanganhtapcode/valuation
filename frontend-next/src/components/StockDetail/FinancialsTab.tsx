@@ -1,5 +1,6 @@
 'use client';
 
+import { dataLang } from '@/lib/i18n/localePath';
 import { TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { apiUrl } from '@/lib/api/core';
@@ -13,7 +14,7 @@ import { SectionedTable } from './financials/SectionedTable';
 import { outline } from './financials/outline';
 import { SettingsPopover } from './financials/SettingsPopover';
 import { isBankStock, periodSortKey } from './financials/format';
-import { BANK_KEY_METRICS, NORMAL_KEY_METRICS, RATIOS_SECTIONS } from './financials/sections';
+import { BANK_KEY_METRICS, NORMAL_KEY_METRICS, RATIOS_SECTIONS, RATIOS_SECTIONS_CN } from './financials/sections';
 import { type DisplayMode, type DisplayUnit, type FinancialsTabProps, type LayoutRow, type ReportType } from './financials/types';
 
 const STATEMENTS: Partial<Record<ReportType, { type: string; data: 'income' | 'balance' | 'cashflow' | 'notes' }>> = {
@@ -185,8 +186,14 @@ function FinancialsTab({
     useEffect(() => {
         if (!statement || layout) return;
         const controller = new AbortController();
-        fetchAPI<LayoutRow[]>(apiUrl(`/stocks/${symbol}/financials/layout?type=${statement.type}&label_lang=${lang}`), { signal: controller.signal })
-            .then(rows => setLayouts(prev => ({ ...prev, [layoutKey]: Array.isArray(rows) ? rows : [] })))
+        fetchAPI<LayoutRow[]>(apiUrl(`/stocks/${symbol}/financials/layout?type=${statement.type}&label_lang=${dataLang(lang)}`), { signal: controller.signal })
+            .then(async rows => {
+                if (!Array.isArray(rows)) return [];
+                if (lang !== 'cn') return rows;
+                const { statementLines } = await import('@/lib/i18n/statementLines');
+                return rows.map(row => ({ ...row, label: statementLines[row.label] ?? row.label }));
+            })
+            .then(rows => { if (!controller.signal.aborted) setLayouts(prev => ({ ...prev, [layoutKey]: rows })); })
             .catch(() => { if (!controller.signal.aborted) setLayouts(prev => ({ ...prev, [layoutKey]: [] })); });
         return () => controller.abort();
     }, [lang, layout, layoutKey, statement, symbol]);
@@ -263,7 +270,7 @@ function FinancialsTab({
                         {/* Ratios */}
                         {activeTab === 'ratios' && (
                             <SectionedTable
-                                sections={RATIOS_SECTIONS}
+                                sections={lang === 'cn' ? RATIOS_SECTIONS_CN : RATIOS_SECTIONS}
                                 rows={reportData.ratios}
                                 getSectionTitle={sectionTitle}
                                 divisor={divisor}

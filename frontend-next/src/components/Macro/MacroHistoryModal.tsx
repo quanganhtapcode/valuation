@@ -30,6 +30,7 @@ export interface MacroSeries {
 const COPY = {
     vi: { detail: 'Lịch sử dữ liệu', chart: 'Biểu đồ', table: 'Bảng dữ liệu', range: 'Khoảng thời gian', all: 'Tất cả', csv: 'Tải CSV', csvShort: 'CSV', date: 'Thời gian', value: 'Giá trị', change: 'Thay đổi so với kỳ trước', loading: 'Đang tải dữ liệu…', empty: 'Không có dữ liệu trong khoảng thời gian này.', failed: 'Không tải được dữ liệu. Vui lòng thử lại.', retry: 'Thử lại', latest: 'Giá trị cuối kỳ', lowest: 'Thấp nhất', highest: 'Cao nhất', points: 'mốc dữ liệu', source: 'Nguồn', close: 'Đóng', year: 'năm', available: 'Dữ liệu hiện có' },
     en: { detail: 'Data history', chart: 'Chart', table: 'Data table', range: 'Time range', all: 'All', csv: 'Download CSV', csvShort: 'CSV', date: 'Date', value: 'Value', change: 'Change vs. previous observation', loading: 'Loading data…', empty: 'No data in this date range.', failed: 'Unable to load data. Please try again.', retry: 'Retry', latest: 'Last value', lowest: 'Lowest', highest: 'Highest', points: 'observations', source: 'Source', close: 'Close', year: 'years', available: 'Available data' },
+    cn: { detail: '历史数据', chart: '图表', table: '数据表', range: '时间范围', all: '全部', csv: '下载 CSV', csvShort: 'CSV', date: '日期', value: '数值', change: '较上期变动', loading: '正在加载数据…', empty: '该时间范围内没有数据。', failed: '无法加载数据，请重试。', retry: '重试', latest: '期末值', lowest: '最低', highest: '最高', points: '个数据点', source: '来源', close: '关闭', year: '年', available: '可用数据' },
 };
 const RANGES = ['365', '1095', '1825', '0'] as const;
 type RangeId = typeof RANGES[number];

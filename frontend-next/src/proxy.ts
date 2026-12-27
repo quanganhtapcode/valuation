@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import tickerData from '../public/ticker_data.json';
 const PUBLIC_FILE = /\.[^/]+$/;
-const isLang = (value: string): value is 'vi' | 'en' => value === 'vi' || value === 'en';
+const isLang = (value: string): value is 'vi' | 'en' | 'cn' => value === 'vi' || value === 'en' || value === 'cn';
 const stockSymbols = new Set(tickerData.tickers.map(ticker => ticker.symbol.toUpperCase()));
 
 export function proxy(request: NextRequest) {
@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
 
     // loading.tsx can flush a 200 response before notFound() executes. Reject
     // unknown ticker pages before rendering so their actual HTTP status is 404.
-    const stockDetail = /^\/(?:vi\/|en\/)?stock\/([^/]+)\/?$/.exec(pathname);
+    const stockDetail = /^\/(?:(?:vi|en|cn)\/)?stock\/([^/]+)\/?$/.exec(pathname);
     if (stockDetail && !stockSymbols.has(stockDetail[1].toUpperCase())) {
         const url = request.nextUrl.clone();
         const locale = pathname.split('/')[1];
@@ -36,7 +36,7 @@ export function proxy(request: NextRequest) {
     const parts = pathname.split('/');
     const locale = parts[1];
     // Symbols have one URL spelling, including old unprefixed links.
-    const symbolPath = /^\/(?:vi\/|en\/)?(stock|funds)\/([a-zA-Z0-9-]+)(\/.*)?$/.exec(pathname);
+    const symbolPath = /^\/(?:(?:vi|en|cn)\/)?(stock|funds)\/([a-zA-Z0-9-]+)(\/.*)?$/.exec(pathname);
     if (symbolPath) {
         const url = request.nextUrl.clone();
         url.pathname = `/${isLang(locale) ? locale : 'vi'}/${symbolPath[1]}/${symbolPath[2].toUpperCase()}${symbolPath[3] || ''}`;
@@ -57,8 +57,8 @@ export function proxy(request: NextRequest) {
 export const config = {
     matcher: [
         '/',
-        '/((?!api(?:/|$)|_next(?:/|$)|vi(?:/|$)|en(?:/|$)|.*\\.[^/]+$).*)',
-        '/:lang(vi|en)/:resource(stock|funds)/:symbol/:path*',
+        '/((?!api(?:/|$)|_next(?:/|$)|vi(?:/|$)|en(?:/|$)|cn(?:/|$)|.*\\.[^/]+$).*)',
+        '/:lang(vi|en|cn)/:resource(stock|funds)/:symbol/:path*',
         '/stock/:path*',
         '/funds/:path*',
     ],

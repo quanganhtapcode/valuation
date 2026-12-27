@@ -1,4 +1,6 @@
-export function fundTypeLabel(value: string, lang: 'vi' | 'en'): string {
+import type { Lang } from '@/lib/i18n/translations';
+
+export function fundTypeLabel(value: string, lang: Lang): string {
     const t = fundsCopy[lang];
     const name = value.toLowerCase();
     const type = /cổ phiếu|stock/.test(name) ? t.equity : /trái phiếu|bond/.test(name) ? t.bond : /cân bằng|balanced/.test(name) ? t.balanced : /mmf|tiền tệ/.test(name) ? t.moneyMarket : null;
@@ -36,5 +38,20 @@ export const fundsCopy = {
         stale: 'Showing the last saved listing while the source refresh is unavailable.',
         result: 'matching funds', equity: 'Equity', bond: 'Bond', balanced: 'Balanced', moneyMarket: 'Money market',
         source: "Source: Fmarket · NAV follows each fund's publication schedule.",
+    },
+    cn: {
+        quickSearch: '搜索基金…', filters: '筛选', reset: '清除筛选', sortYear: '1 年收益率', sortThree: '3 年年化', sortName: '基金代码', sortManager: '管理公司',
+        eyebrow: '越南开放式基金', title: '投资基金',
+        description: '跟踪越南开放式基金公布的净值与业绩。',
+        search: '搜索基金代码、名称或管理公司…', allTypes: '全部基金类型',
+        manager: '基金管理公司', allManagers: '全部管理公司',
+        funds: '列表中的基金', types: '基金类型', refreshed: '数据获取时间',
+        name: '基金 / 类型', issuer: '管理公司', type: '基金类型', nav: '最新净值（越南盾/份）', navAsOf: '净值日期',
+        date: '净值日期', change: '上期净值', month: '1 个月', year: '近 1 年收益率',
+        annualized: '年均收益率（3 年）', refresh: '刷新', loading: '正在加载基金…',
+        error: '暂无基金价格，请重试。', empty: '没有匹配的基金。',
+        stale: '来源暂时无法更新，当前显示最近保存的列表。',
+        result: '只匹配基金', equity: '股票型', bond: '债券型', balanced: '平衡型', moneyMarket: '货币市场型',
+        source: '来源：Fmarket · 净值按各基金的公布时间表更新。',
     },
 };

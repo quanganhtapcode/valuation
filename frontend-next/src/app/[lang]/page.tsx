@@ -1,3 +1,4 @@
+import { localizedCopy } from '@/lib/i18n/copy';
 import MarketIndices from '@/components/HeroIndexCard/MarketIndices';
 import { HeatmapVN30 } from '@/components/HeatmapVN30';
 import { NewsPanel, MoversPanel, GoldPanel, PanelSkeleton, OverviewEarnings, OverviewForex, OverviewWatchlist, OverviewWidgets, OverviewPredictions } from './OverviewClient';
@@ -12,6 +13,7 @@ export const revalidate = 15;
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/', {
   vi: { title: 'Thị Trường Chứng Khoán Việt Nam Hôm Nay | VNINDEX, VN30', description: 'Theo dõi VNINDEX, VN30, top tăng giảm, heatmap, dòng tiền ngoại, tin tức và định giá cổ phiếu Việt Nam.' },
   en: { title: 'Vietnam Stock Market Today | VNINDEX, VN30 & Analysis', description: 'Track VNINDEX, VN30, top movers, market heatmap, foreign flows, news, and Vietnamese stock valuation.' },
+  cn: { title: '越南股市今日行情 | VNINDEX、VN30 与分析', description: '跟踪 VNINDEX、VN30、涨跌榜、市场热力图、外资流向、新闻以及越南股票估值。' },
 });
 
 type Snapshots = ReturnType<typeof getOverviewSnapshots>;
@@ -58,9 +60,7 @@ export default async function OverviewPage({ params }: LocalizedPageProps) {
           <Suspense fallback={<PanelSkeleton />}><GoldSection snapshot={snapshots.gold} /></Suspense>
           <OverviewPredictions />
           <p className="px-1 text-[11px] leading-relaxed text-justify text-gray-400 dark:text-gray-500">
-            {lang === 'vi'
-              ? 'Dữ liệu thị trường và doanh nghiệp được tổng hợp từ Vietcap, SSI, Yahoo Finance, Ngân hàng Nhà nước Việt Nam, Polymarket và các nguồn công khai khác. Dữ liệu và kết quả định giá chỉ mang tính tham khảo, không phục vụ mục đích giao dịch và không phải là lời khuyên tài chính, đầu tư, thuế, pháp lý, kế toán hoặc tư vấn chuyên môn khác.'
-              : 'Market and company data is aggregated from Vietcap, SSI, Yahoo Finance, the State Bank of Vietnam, Polymarket, and other public sources. Data and valuation results are for informational purposes only, are not intended for trading, and do not constitute financial, investment, tax, legal, accounting, or other professional advice.'}
+            {localizedCopy[lang].app_lang_page.disclaimer}
           </p>
         </aside>
       </div>

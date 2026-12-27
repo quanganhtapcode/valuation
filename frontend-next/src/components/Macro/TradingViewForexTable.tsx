@@ -12,6 +12,7 @@ export default function TradingViewForexTable() {
     const copy = {
         vi: { label: 'Bảng tỷ giá thế giới TradingView', error: 'Chưa tải được bảng TradingView.', open: 'Xem trên TradingView' },
         en: { label: 'TradingView world exchange rates', error: 'The TradingView table could not load.', open: 'View on TradingView' },
+        cn: { label: 'TradingView 全球汇率表', error: '无法加载 TradingView 汇率表。', open: '在 TradingView 查看' },
     }[lang];
 
     return <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900" aria-label={copy.label}>

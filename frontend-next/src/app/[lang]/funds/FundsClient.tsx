@@ -1,6 +1,7 @@
 'use client';
 
 
+import { locales } from '@/lib/i18n/localePath';
 import PageHeader from '@/components/layout/PageHeader';
 import { DataTable, SortableHeader } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
@@ -31,7 +32,7 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
     const { lang } = useLanguage();
     const t = fundsCopy[lang];
     const headings = fundDetailCopy[lang];
-    const locale = { vi: 'vi-VN', en: 'en-US' }[lang];
+    const locale = locales[lang];
     const prefetchFund = (symbol: string) => router.prefetch(`/${lang}/funds/${encodeURIComponent(symbol)}`);
     const numberFormatter = useMemo(() => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }), [locale]);
     const [snapshot, setSnapshot] = useState(initial);

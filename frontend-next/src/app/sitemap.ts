@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
 import { siteConfig } from '@/config/siteConfig';
-import { localizedPath } from '@/lib/i18n/localePath';
+import { languageAlternates, localizedPath, supportedLanguages } from '@/lib/i18n/localePath';
 
 export const revalidate = 86400;
 
@@ -53,19 +53,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/disclaimer', changeFrequency: 'yearly', priority: 0.2 },
   ] as const;
   const staticRoutes: MetadataRoute.Sitemap = routes.flatMap(({ path: routePath, changeFrequency, priority }) => {
-    const vi = `${siteConfig.url}${localizedPath(routePath, 'vi')}`;
-    const en = `${siteConfig.url}${localizedPath(routePath, 'en')}`;
-    const alternates = { languages: { 'vi-VN': vi, 'en-US': en, 'x-default': vi } };
+    const alternates = { languages: languageAlternates(routePath, siteConfig.url) };
     // Omit lastmod when the actual content modification date is unknown.
-    return [{ url: vi, changeFrequency, priority, alternates }, { url: en, changeFrequency, priority, alternates }];
+    return supportedLanguages.map(lang => ({ url: siteConfig.url + localizedPath(routePath, lang), changeFrequency, priority, alternates }));
   });
 
   const { symbols, lastModified: stockLastModified } = await loadStockSymbols();
   const stockRoutes: MetadataRoute.Sitemap = symbols.flatMap((symbol) => {
-    const vi = `${siteConfig.url}${localizedPath(`/stock/${symbol}`, 'vi')}`;
-    const en = `${siteConfig.url}${localizedPath(`/stock/${symbol}`, 'en')}`;
-    const alternates = { languages: { 'vi-VN': vi, 'en-US': en, 'x-default': vi } };
-    return [{ url: vi, lastModified: stockLastModified, changeFrequency: 'daily' as const, priority: 0.7, alternates }, { url: en, lastModified: stockLastModified, changeFrequency: 'daily' as const, priority: 0.7, alternates }];
+    const alternates = { languages: languageAlternates(`/stock/${symbol}`, siteConfig.url) };
+    return supportedLanguages.map(lang => ({ url: siteConfig.url + localizedPath(`/stock/${symbol}`, lang), lastModified: stockLastModified, changeFrequency: 'daily' as const, priority: 0.7, alternates }));
   });
 
   return [...staticRoutes, ...stockRoutes];

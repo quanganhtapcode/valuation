@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props) {
     return createLocalizedMetadata(params, `/funds/${symbol.toUpperCase()}`, {
         vi: { title: `${fund.short_name} · NAV`, description: `Theo dõi NAV và hiệu suất ${fund.name}, quản lý bởi ${fund.fund_owner_name}.` },
         en: { title: `${fund.short_name} · NAV`, description: `Track NAV and performance of ${fund.name}, managed by ${fund.fund_owner_name}.` },
+        cn: { title: `${fund.short_name} · 基金净值`, description: `跟踪 ${fund.name} 的净值与业绩，由 ${fund.fund_owner_name} 管理。` },
     });
 }
 

@@ -1,3 +1,4 @@
+import { tickerName, tickerSector } from '@/lib/stock/list';
 import { currentExchange } from '@/lib/market/exchange';
 import { findTicker } from './tickerCatalog';
 import { getRequestLang } from '@/lib/i18n/routing';
@@ -21,8 +22,8 @@ export default async function StockDetailPage({ params }: { params: Promise<{ la
             isBank={ticker.sector === 'Ngân hàng'}
             initialStockInfo={{
                 symbol,
-                companyName: (lang === 'en' ? ticker.en_name : ticker.name) || ticker.name || symbol,
-                sector: (lang === 'en' ? ticker.en_sector : ticker.sector) || ticker.sector || 'N/A',
+                companyName: tickerName(ticker, lang),
+                sector: tickerSector(ticker, lang) || 'N/A',
                 exchange: currentExchange(ticker.exchange) || 'N/A',
                 overview: { description: snapshot.description },
             }}

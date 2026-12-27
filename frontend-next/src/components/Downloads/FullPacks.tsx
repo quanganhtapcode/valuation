@@ -3,12 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { TableTitle } from '@/components/ui/DataTable';
 import { downloadExport, type ExportProgress } from '@/lib/exportJob';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 
 export type Pack = { id: 'excel' | 'csv'; kind: 'financials' | 'archive'; query: string; ready: boolean; size?: number; updated: number | null };
 
 /** One-click downloads of the whole market, usually prepared ahead of time. */
-export default function FullPacks({ lang, packs }: { lang: 'vi' | 'en'; packs: Pack[] }) {
+export default function FullPacks({ lang, packs }: { lang: Lang; packs: Pack[] }) {
     const c = translations[lang].downloads.packs;
     const locale = translations[lang].overview.locale;
     const [busy, setBusy] = useState<Pack['id'] | null>(null);
@@ -59,7 +60,7 @@ export default function FullPacks({ lang, packs }: { lang: 'vi' | 'en'; packs: P
     );
 }
 
-export function ExportStatus({ lang, progress }: { lang: 'vi' | 'en'; progress: ExportProgress | null }) {
+export function ExportStatus({ lang, progress }: { lang: Lang; progress: ExportProgress | null }) {
     const c = translations[lang].downloads;
     if (progress?.state === 'waiting') return c.packs.waiting;
     return progress?.total ? `${c.creating} ${Math.floor(progress.done / progress.total * 100)}%` : c.creating;

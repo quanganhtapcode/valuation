@@ -1,3 +1,4 @@
+import { dataLang } from '@/lib/i18n/localePath';
 import 'server-only';
 import { apiFetch } from '@/lib/api/fetch';
 import { BACKEND_API } from '@/lib/api/backend.server';
@@ -40,7 +41,7 @@ function figure(value: unknown): number | null {
 export async function getStockSnapshot(symbol: string, lang: Lang): Promise<StockSnapshot> {
     const [summary, profile] = await Promise.all([
         getJson(`stocks/${symbol}/summary?realtime=0`),
-        getJson(`companies/${symbol}/description?lang=${lang}`),
+        getJson(`companies/${symbol}/description?lang=${dataLang(lang)}`),
     ]);
     const data = summary?.data || summary || {};
     const price = figure(data.current_price);

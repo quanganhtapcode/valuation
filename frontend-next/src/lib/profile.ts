@@ -8,7 +8,7 @@ export const profileLinks = {
     github: 'https://github.com/quanganhtapcode',
 };
 
-/** Paper titles stay in their published language on both versions of the page. */
+/** Paper titles stay in their published language on every version of the page. */
 export const papers: { kind: 'journal' | 'chapter' | 'working'; title: string; venue?: string; coauthors?: string; url?: string }[] = [
     { kind: 'journal', title: 'Digital finance and funding pressure in Vietnamese banks', venue: 'Journal of Financial Economic Policy, 2026', coauthors: 'Thong T. Nguyen', url: 'https://doi.org/10.1108/jfep-07-2026-0380' },
     { kind: 'journal', title: 'The Impact of Financial Inclusion on Sustainable Development Goals in Asian countries', venue: 'Journal of International Commerce, Economics and Policy, 2026', coauthors: 'Thanh T. Pham, Ha T. Nguyen, Huyen T. Nguyen, Thanh T. Le', url: 'https://doi.org/10.1142/S1793993326500201' },
@@ -22,6 +22,7 @@ export const papers: { kind: 'journal' | 'chapter' | 'working'; title: string; v
 const names: Record<Lang, { name: string; alternateName: string[] }> = {
     vi: { name: 'Lê Quang Anh', alternateName: ['Anh Quang Le', 'Quang Anh'] },
     en: { name: 'Anh Quang Le', alternateName: ['Lê Quang Anh', 'Quang Anh'] },
+    cn: { name: 'Anh Quang Le', alternateName: ['Lê Quang Anh', 'Quang Anh'] },
 };
 
 /** Shared by the site-wide Organization data and the profile page, so search engines see one person. */

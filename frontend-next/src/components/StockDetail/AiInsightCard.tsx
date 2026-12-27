@@ -1,8 +1,11 @@
 'use client';
 
+import { locales } from '@/lib/i18n/localePath';
+import { localizedCopy } from '@/lib/i18n/copy';
 import { useState } from 'react';
 import type { TechnicalApiResponse } from '@/lib/stock/technical';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 
 // ── Types ────────────────────────────────────────────────────────────────
@@ -93,22 +96,23 @@ function References({ news, ids }: { news: NewsThesis; ids?: (number | string)[]
     return numbers.length ? <sup className="ml-1 text-sky-700 dark:text-sky-300">[{numbers.join(', ')}]</sup> : null;
 }
 
-function Evidence({ news, en }: { news: NewsThesis; en: boolean }) {
+function Evidence({ news, lang }: { news: NewsThesis; lang: Lang }) {
+    const copy = localizedCopy[lang].components_StockDetail_AiInsightCard;
     const sources = Array.isArray(news.sources) ? news.sources.filter(item => item?.title && item?.date) : [];
     const latest = sources.map(item => item.date).sort().at(-1);
-    const date = (value: string) => value.slice(0, 10).split('-').reverse().join('/');
+    const date = (value: string) => lang === 'cn' ? value.slice(0, 10) : value.slice(0, 10).split('-').reverse().join('/');
     const [now] = useState(() => Date.now());
     const stale = latest && now - Date.parse(latest) > 30 * 86400000;
     const f = news.financials;
-    const format = new Intl.NumberFormat(en ? 'en-US' : 'vi-VN', { maximumFractionDigits: 2 });
+    const format = new Intl.NumberFormat(locales[lang], { maximumFractionDigits: 2 });
     const metrics = [
-        [en ? 'Net revenue' : 'Doanh thu thuần', f?.revenue, f?.revenue_yoy],
-        [en ? 'Net profit' : 'LN sau thuế', f?.profit, f?.profit_yoy],
-        [en ? 'Operating cash flow' : 'Dòng tiền HĐKD', f?.operating_cash, undefined],
+        [copy.revenue, f?.revenue, f?.revenue_yoy],
+        [copy.profit, f?.profit, f?.profit_yoy],
+        [copy.operatingCash, f?.operating_cash, undefined],
     ] as const;
     return <>
         {f && <div className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
-            <p className="text-xs font-semibold text-slate-500">{en ? 'Financial statements' : 'Báo cáo tài chính'} · {f.period} · {en ? 'VND billion' : 'tỷ đồng'}</p>
+            <p className="text-xs font-semibold text-slate-500">{copy.statements} · {f.period} · {copy.unit}</p>
             <dl className="mt-2 space-y-1 text-xs tabular-nums">
                 {metrics.map(([label, value, growth]) => typeof value === 'number' && (
                     <div key={label} className="flex flex-wrap justify-between gap-x-2">
@@ -122,8 +126,8 @@ function Evidence({ news, en }: { news: NewsThesis; en: boolean }) {
         </div>}
         {sources.length > 0 && <details className="rounded-lg bg-slate-50 px-3 py-2 text-xs dark:bg-slate-800/60">
             <summary className="cursor-pointer font-medium leading-5">
-                {en ? 'Sources' : 'Nguồn tin'} ({sources.length}) · {en ? 'Latest' : 'Mới nhất'} {latest && date(latest)}
-                {stale && <span className="ml-1 text-amber-700 dark:text-amber-300">· {en ? 'Over 30 days old' : 'Tin hơn 30 ngày'}</span>}
+                {copy.sources} ({sources.length}) · {copy.latest} {latest && date(latest)}
+                {stale && <span className="ml-1 text-amber-700 dark:text-amber-300">· {copy.stale}</span>}
             </summary>
             <ol className="mt-2 space-y-2">{sources.map((item, i) => (
                 <li key={item.id} className="break-words leading-5">
@@ -134,11 +138,11 @@ function Evidence({ news, en }: { news: NewsThesis; en: boolean }) {
                 </li>
             ))}</ol>
         </details>}
-        {news.reviewed_at && <p className="text-xs text-slate-500">{en ? 'Reviewed' : 'Rà soát'} {date(news.reviewed_at)}</p>}
+        {news.reviewed_at && <p className="text-xs text-slate-500">{copy.reviewed} {date(news.reviewed_at)}</p>}
     </>;
 }
 
-function KeyIssues({ issues, lang }: { issues: NonNullable<NewsThesis['key_issues']>; lang: 'vi' | 'en' }) {
+function KeyIssues({ issues, lang }: { issues: NonNullable<NewsThesis['key_issues']>; lang: Lang }) {
     const [openIndex, setOpenIndex] = useState(0);
     const copy = translations[lang].detail.aiInsight;
 
@@ -188,14 +192,14 @@ function signalColor(s: string | undefined) {
     return 'text-gray-500 dark:text-gray-400';
 }
 
-function sentimentBadge(s: string | undefined, lang: 'vi' | 'en') {
+function sentimentBadge(s: string | undefined, lang: Lang) {
     const copy = translations[lang].detail.aiInsight;
     if (s === 'bullish') return { label: copy.positive, cls: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' };
     if (s === 'bearish') return { label: copy.negative, cls: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300' };
     return { label: copy.neutral, cls: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300' };
 }
 
-function technicalSignal(rating: string | undefined, lang: 'vi' | 'en'): string {
+function technicalSignal(rating: string | undefined, lang: Lang): string {
     const copy = translations[lang].detail.aiInsight;
     const value = rating?.toUpperCase() || '';
     if (value.includes('VERY_GOOD') || value.includes('GOOD') || value.includes('BUY')) return copy.positive;
@@ -218,7 +222,7 @@ function toLiveTechnicalSnapshot(response?: TechnicalApiResponse | null): LiveTe
     };
 }
 
-function liveTrend(snapshot: LiveTechnicalSnapshot, lang: 'vi' | 'en'): string {
+function liveTrend(snapshot: LiveTechnicalSnapshot, lang: Lang): string {
     const copy = translations[lang].detail.aiInsight;
     if (snapshot.price != null && snapshot.ema200 != null) {
         return snapshot.price < snapshot.ema200 ? copy.belowEma200 : copy.aboveEma200;
@@ -226,11 +230,11 @@ function liveTrend(snapshot: LiveTechnicalSnapshot, lang: 'vi' | 'en'): string {
     return copy.technicalSummary;
 }
 
-function formatTechnicalLevel(value: number, lang: 'vi' | 'en'): string {
+function formatTechnicalLevel(value: number, lang: Lang): string {
     return Math.round(value).toLocaleString(translations[lang].overview.locale);
 }
 
-function LiveTechnicalSection({ snapshot, lang }: { snapshot: LiveTechnicalSnapshot; lang: 'vi' | 'en' }) {
+function LiveTechnicalSection({ snapshot, lang }: { snapshot: LiveTechnicalSnapshot; lang: Lang }) {
     const signal = technicalSignal(snapshot.rating, lang);
     const copy = translations[lang].detail.aiInsight;
 
@@ -325,7 +329,7 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
                     <div className="px-4 py-3 space-y-2">
                         {/* Header */}
                         <div className="flex items-center gap-2">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{model?.startsWith('rule-based') ? (lang === 'en' ? 'Company disclosure' : 'Công bố doanh nghiệp') : copy.newsThesis}</p>
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{model?.startsWith('rule-based') ? localizedCopy[lang].components_StockDetail_AiInsightCard.disclosure : copy.newsThesis}</p>
                             <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${badge.cls}`}>
                                 {badge.label}
                             </span>
@@ -386,7 +390,7 @@ export default function AiInsightCard({ dailyTechnical, analysisJson, newsJson, 
                             </div>
                         )}
 
-                        <Evidence news={news} en={lang === 'en'} />
+                        <Evidence news={news} lang={lang} />
 
                         {/* Watch out */}
                         {news.watch_out && (

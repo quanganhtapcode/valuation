@@ -30,6 +30,7 @@ import { createLocalizedMetadata, type LocalizedPageProps } from '@/lib/i18n/rou
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/about', {
     vi: { title: 'Về Quang Anh – Nền Tảng Phân Tích Cổ Phiếu Việt Nam', description: 'Tìm hiểu nền tảng phân tích và định giá cổ phiếu Việt Nam Quang Anh dành cho nhà đầu tư cá nhân.' },
     en: { title: 'About Quang Anh – Vietnam Stock Analysis Platform', description: 'Learn about Quang Anh, a Vietnamese stock analysis and valuation platform built for individual investors.' },
+    cn: { title: '关于 Quang Anh – 越南股票分析平台', description: '了解 Quang Anh：为个人投资者打造的越南股票分析与估值平台。' },
 });
 
 export default function AboutPage() {

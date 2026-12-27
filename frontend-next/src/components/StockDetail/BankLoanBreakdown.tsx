@@ -27,34 +27,34 @@ const INDUSTRY_COLORS = chartSeriesColors;
 
 const NPL_COLORS = ['#22c55e', '#facc15', '#f97316', '#ef4444', '#7f1d1d'];
 
-/** English for the group names the loan-breakdown API returns. */
-const NAMES_EN: Record<string, string> = {
-    'Thương mại': 'Trade',
-    'Nông lâm nghiệp': 'Agriculture and forestry',
-    'Sản xuất': 'Production',
-    'Chế biến, chế tạo': 'Processing and manufacturing',
-    'Điện, khí đốt': 'Electricity and gas',
-    'Cấp nước, xử lý rác': 'Water supply and waste treatment',
-    'Khai khoáng': 'Mining',
-    'Xây dựng': 'Construction',
-    'Dịch vụ cá nhân': 'Personal services',
-    'Y tế': 'Healthcare',
-    'Giải trí': 'Entertainment',
-    'Dịch vụ khác': 'Other services',
-    'Vận tải, kho bãi': 'Transport and storage',
-    'Thông tin, TT': 'Information and communications',
-    'Giáo dục': 'Education',
-    'Khoa học, CN': 'Science and technology',
-    'Bất động sản': 'Real estate',
-    'Khách sạn, nhà hàng': 'Hotels and restaurants',
-    'Tài chính': 'Finance',
-    'Ngành khác': 'Other industries',
-    'Khác': 'Remaining industries',
-    'Nhóm 1 - Đủ tiêu chuẩn': 'Group 1 - Standard',
-    'Nhóm 2 - Cần chú ý': 'Group 2 - Special mention',
-    'Nhóm 3 - Dưới tiêu chuẩn': 'Group 3 - Substandard',
-    'Nhóm 4 - Nghi ngờ': 'Group 4 - Doubtful',
-    'Nhóm 5 - Có khả năng mất vốn': 'Group 5 - Potential loss',
+/** English and Chinese for the group names the loan-breakdown API returns. */
+const NAMES: Record<string, [en: string, cn: string]> = {
+    'Thương mại': ['Trade', '贸易'],
+    'Nông lâm nghiệp': ['Agriculture and forestry', '农林业'],
+    'Sản xuất': ['Production', '生产'],
+    'Chế biến, chế tạo': ['Processing and manufacturing', '加工制造'],
+    'Điện, khí đốt': ['Electricity and gas', '电力与燃气'],
+    'Cấp nước, xử lý rác': ['Water supply and waste treatment', '供水与垃圾处理'],
+    'Khai khoáng': ['Mining', '采矿'],
+    'Xây dựng': ['Construction', '建筑'],
+    'Dịch vụ cá nhân': ['Personal services', '个人服务'],
+    'Y tế': ['Healthcare', '医疗'],
+    'Giải trí': ['Entertainment', '娱乐'],
+    'Dịch vụ khác': ['Other services', '其他服务'],
+    'Vận tải, kho bãi': ['Transport and storage', '运输与仓储'],
+    'Thông tin, TT': ['Information and communications', '信息与通信'],
+    'Giáo dục': ['Education', '教育'],
+    'Khoa học, CN': ['Science and technology', '科学与技术'],
+    'Bất động sản': ['Real estate', '房地产'],
+    'Khách sạn, nhà hàng': ['Hotels and restaurants', '酒店与餐饮'],
+    'Tài chính': ['Finance', '金融'],
+    'Ngành khác': ['Other industries', '其他行业'],
+    'Khác': ['Remaining industries', '其余行业'],
+    'Nhóm 1 - Đủ tiêu chuẩn': ['Group 1 - Standard', '第 1 组 - 正常'],
+    'Nhóm 2 - Cần chú ý': ['Group 2 - Special mention', '第 2 组 - 关注'],
+    'Nhóm 3 - Dưới tiêu chuẩn': ['Group 3 - Substandard', '第 3 组 - 次级'],
+    'Nhóm 4 - Nghi ngờ': ['Group 4 - Doubtful', '第 4 组 - 可疑'],
+    'Nhóm 5 - Có khả năng mất vốn': ['Group 5 - Potential loss', '第 5 组 - 损失'],
 };
 
 function pct(v: number, total: number): string {
@@ -140,7 +140,7 @@ function PieSection({
 export default function BankLoanBreakdown({ symbol }: { symbol: string }) {
     const { lang } = useI18n();
     const copy = localizedCopy[lang].components_StockDetail_BankLoanBreakdown;
-    const translate = (items: LoanItem[]) => lang === 'vi' ? items : items.map(item => ({ ...item, name: NAMES_EN[item.name] ?? item.name }));
+    const translate = (items: LoanItem[]) => lang === 'vi' ? items : items.map(item => ({ ...item, name: NAMES[item.name]?.[lang === 'cn' ? 1 : 0] ?? item.name }));
     const [data, setData] = useState<LoanBreakdownData | null>(null);
     const [selectedYear, setSelectedYear] = useState<number | null>(null);
     const [loading, setLoading] = useState(true);

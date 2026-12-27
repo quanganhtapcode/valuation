@@ -172,7 +172,7 @@ const AnalysisTab = ({ symbol, isLoading = false }: AnalysisTabProps) => {
         <div className="space-y-4">
             {industryName !== 'Ngân hàng' && (
                 <div className="flex w-full flex-wrap items-center justify-between gap-3">
-                    <TableTitle>Peers</TableTitle>
+                    <TableTitle>{translations[lang].stock.tabs.peers}</TableTitle>
                     {medianPe !== null && (
                         <span className="ml-auto inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300">
                             {copy.medianPe}: {medianPe.toFixed(2)}

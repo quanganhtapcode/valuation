@@ -1,5 +1,6 @@
 'use client';
 
+import { dataLang } from '@/lib/i18n/localePath';
 import { apiFetch } from '@/lib/api/fetch';
 
 import { apiUrl } from '@/lib/api/core';
@@ -133,7 +134,7 @@ export default function StockDetailClient({ initialStockInfo, isBank, children }
     const pathname = usePathname();
     useEffect(() => {
         // Only the newly mounted ticker may release the shared transition shell.
-        const active = /^\/(vi|en)\/stock\/([a-z0-9]+)\/?$/i.exec(pathname);
+        const active = /^\/(vi|en|cn)\/stock\/([a-z0-9]+)\/?$/i.exec(pathname);
         if (active?.[2].toUpperCase() === symbol) completeStockNavigation(pathname);
     }, [pathname, symbol]);
     const { lang } = useLanguage()
@@ -282,7 +283,7 @@ export default function StockDetailClient({ initialStockInfo, isBank, children }
                     });
 
                 // Retry a missing profile independently; never queue it behind summary.
-                if (!initialStockInfo.overview?.description) apiFetch(apiUrl(`/companies/${symbol}/description?lang=${lang}`), { signal: controller.signal })
+                if (!initialStockInfo.overview?.description) apiFetch(apiUrl(`/companies/${symbol}/description?lang=${dataLang(lang)}`), { signal: controller.signal })
                     .then(r => r.ok ? r.json() : null)
                     .then(res => {
                         if (res?.available && typeof res.profile === 'string') {
@@ -687,7 +688,7 @@ export default function StockDetailClient({ initialStockInfo, isBank, children }
                             { id: 'holders', label: t.stock.tabs.holders },
                             { id: 'priceHistory', label: t.stock.tabs.priceHistory },
                             { id: 'news', label: t.stock.tabs.news },
-                            { id: 'analysis', label: 'Peers' },
+                            { id: 'analysis', label: t.stock.tabs.peers },
                             { id: 'technical', label: t.stock.tabs.technical },
                             { id: 'valuation', label: t.stock.tabs.valuation },
                         ].map(tab => (

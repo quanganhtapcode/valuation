@@ -12,6 +12,7 @@ import { DownloadIcon, StockTabIconButton } from '@/components/StockDetail/Stock
 import { API } from '@/lib/api';
 import { siteConfig } from '@/config/siteConfig';
 import { useI18n } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import { localizedPath } from '@/lib/i18n/localePath';
 import SegmentedControl from '@/components/ui/SegmentedControl';
@@ -25,9 +26,11 @@ interface EventItem {
     id: string;
     ticker: string;
     organNameVi: string;
+    organNameEn?: string;
     eventNameVi: string;
     eventNameEn?: string;
     eventTitleVi: string;
+    eventTitleEn?: string;
     displayDate1: string | null;
     displayDate2: string | null;
     exrightDate: string | null;
@@ -72,7 +75,7 @@ function catConfig(cat: EventItem['category']) {
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
-function CategoryBadge({ cat, lang }: { cat: EventItem['category']; lang: 'vi' | 'en' }) {
+function CategoryBadge({ cat, lang }: { cat: EventItem['category']; lang: Lang }) {
     const cfg = catConfig(cat);
     return (
         <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${cfg.color} ${cfg.bg}`}>
@@ -249,8 +252,8 @@ export default function EventsPage() {
                                 </StockLink>
                                 <CategoryBadge cat={event.category} lang={lang} />
                             </div>
-                            <p className="mt-3 text-sm font-semibold leading-snug text-slate-800 dark:text-slate-200">{event.eventTitleVi}</p>
-                            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{event.organNameVi}</p>
+                            <p className="mt-3 text-sm font-semibold leading-snug text-slate-800 dark:text-slate-200">{(lang !== 'vi' && event.eventTitleEn) || event.eventTitleVi}</p>
+                            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">{(lang !== 'vi' && event.organNameEn) || event.organNameVi}</p>
                             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-slate-100 pt-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
                                 {event.exrightDate && <span>{copy.exDate}: <span className="font-medium tabular-nums text-slate-700 dark:text-slate-300">{fmtDate(event.exrightDate, locale)}</span></span>}
                                 {event.displayDate1 && <span>{copy.date}: <span className="font-medium tabular-nums text-slate-700 dark:text-slate-300">{fmtDate(event.displayDate1, locale)}</span></span>}
@@ -307,10 +310,10 @@ export default function EventsPage() {
                                             {/* Event description */}
                                             <td>
                                                 <p className="font-medium text-slate-800 dark:text-slate-200 leading-snug">
-                                                    {event.eventTitleVi}
+                                                    {(lang !== 'vi' && event.eventTitleEn) || event.eventTitleVi}
                                                 </p>
                                                 <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5 truncate max-w-[360px]">
-                                                    {event.organNameVi}
+                                                    {(lang !== 'vi' && event.organNameEn) || event.organNameVi}
                                                 </p>
                                                 {/* Show category badge inline on mobile */}
                                                 <span className="sm:hidden mt-1 inline-block">

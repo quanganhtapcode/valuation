@@ -3,7 +3,7 @@ import Link from 'next/link';
 import styles from '@/app/[lang]/stock/[symbol]/page.module.css';
 import { tickers } from '@/app/[lang]/stock/[symbol]/tickerCatalog';
 import { localizedCopy } from '@/lib/i18n/copy';
-import { localizedPath } from '@/lib/i18n/localePath';
+import { locales, localizedPath } from '@/lib/i18n/localePath';
 import type { Lang } from '@/lib/i18n/translations';
 import { sectorPeers, shortName, tickerName, tickerSector, type ListedTicker } from '@/lib/stock/list';
 import type { StockSnapshot } from '@/lib/stock/snapshot.server';
@@ -11,7 +11,7 @@ import type { StockSnapshot } from '@/lib/stock/snapshot.server';
 /** Server-rendered figures and links; the live figures are in StockDetailClient. */
 export default function StockSummary({ ticker, lang, snapshot }: { ticker: ListedTicker; lang: Lang; snapshot: StockSnapshot }) {
     const copy = localizedCopy[lang].components_StockSummary;
-    const locale = lang === 'vi' ? 'vi-VN' : 'en-US';
+    const locale = locales[lang];
     const number = (value: number, digits = 0) => value.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
     const percent = (value: number | null) => value === null ? null : `${number(value * 100, 1)}%`;
     const figures = [

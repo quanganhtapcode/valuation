@@ -1,6 +1,7 @@
 'use client';
 
 
+import type { Lang } from '@/lib/i18n/translations';
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { useEffect, useState } from 'react';
@@ -20,7 +21,7 @@ const metrics: { key: keyof typeof localizedCopy.vi.components_Screener_StockCom
   { key: 'npatmiGrowthYoyQm1', unit: '%' },
 ];
 
-export default function StockComparison({ symbols, lang, onRemove }: { symbols: string[]; lang: 'vi' | 'en'; onRemove: (symbol: string) => void }) {
+export default function StockComparison({ symbols, lang, onRemove }: { symbols: string[]; lang: Lang; onRemove: (symbol: string) => void }) {
   const [result, setResult] = useState<{ items: ScreenerItem[]; error?: string; key: string } | null>(null);
   const [retry, setRetry] = useState(0);
   const [open, setOpen] = useState(false);

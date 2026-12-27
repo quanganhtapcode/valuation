@@ -62,9 +62,10 @@ export default function EarningsSeason() {
     }, []);
     useVisiblePolling(refresh, refreshDelay);
 
-    const isEnglish = lang === 'en';
+    // News is summarised in Vietnamese and English only.
+    const isVietnamese = lang === 'vi';
     const copy = translations[lang].dashboard.aiTakeaways;
-    const news = (isEnglish ? takeaways?.news_summary : takeaways?.news_summary_vi) || [];
+    const news = (isVietnamese ? takeaways?.news_summary_vi : takeaways?.news_summary) || [];
 
     return (
         <Card className="p-0 overflow-hidden border-tremor-border dark:border-dark-tremor-border shadow-sm">
@@ -86,8 +87,8 @@ export default function EarningsSeason() {
                             const source = takeaways.news_sources?.[index];
                             const rawSymbol = source?.symbol || takeaways.recent_news?.find(article => article.url === source?.url)?.symbol;
                             const symbol = rawSymbol?.trim().toUpperCase();
-                            const title = (isEnglish ? source?.title_en : source?.title_vi)
-                                || (!isEnglish ? source?.title : undefined)
+                            const title = (isVietnamese ? source?.title_vi : source?.title_en)
+                                || (isVietnamese ? source?.title : undefined)
                                 || localizedCopy[lang].components_EarningsSeason_EarningsSeason.newsUpdate.replace('{index}', String(index + 1));
                             const detail = item.trim().toLocaleLowerCase() === title.trim().toLocaleLowerCase()
                                 ? (localizedCopy[lang].components_EarningsSeason_EarningsSeason.readTheOriginalArticleForDetails)

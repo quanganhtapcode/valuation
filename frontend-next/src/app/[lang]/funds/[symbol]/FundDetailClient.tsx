@@ -1,5 +1,6 @@
 'use client';
 
+import { locales } from '@/lib/i18n/localePath';
 import { chartColors, chartAxisTick, chartCursor, chartTooltipClass } from '@/lib/chartTheme';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
@@ -19,7 +20,7 @@ const FundsComparison = dynamic(() => import('@/components/Funds/FundsComparison
 export default function FundDetailClient({ detail }: { detail: FundDetail }) {
     const { lang } = useLanguage();
     const t = fundDetailCopy[lang];
-    const locale = { vi: 'vi-VN', en: 'en-US' }[lang];
+    const locale = locales[lang];
     const [tab, setTab] = useState<'nav' | 'compare'>('nav');
     const [comparisonVisited, setComparisonVisited] = useState(false);
     const [range, setRange] = useState('3');

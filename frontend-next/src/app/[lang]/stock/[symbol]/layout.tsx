@@ -1,3 +1,6 @@
+import { languageAlternates } from '@/lib/i18n/localePath';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { tickerName, tickerSector } from '@/lib/stock/list';
 import { currentExchange } from '@/lib/market/exchange';
 import type { Metadata } from 'next';
 import { cache } from 'react';
@@ -10,7 +13,7 @@ import type { Lang } from '@/lib/i18n/translations';
 
 type Props = { params: Promise<{ lang: string; symbol: string }> };
 
-// Build only a small set in both languages. Other valid catalogue symbols are
+// Build only a small set in every language. Other valid catalogue symbols are
 // rendered on first request and cached with the same ISR policy.
 export function generateStaticParams() {
   return tickers
@@ -37,6 +40,10 @@ function buildDescription(data: StockSeoData, lang: Lang): string {
     const identity = data.companyName && data.companyName !== data.symbol ? `${data.symbol} (${data.companyName})` : data.symbol;
     return `Analysis and valuation of ${identity}, listed on ${data.exchange}. Explore price history, financial statements, P/E, P/B, ROE, holders, news, and valuation models.`;
   }
+  if (lang === 'cn') {
+    const identity = data.companyName !== data.symbol ? `${data.symbol}（${data.companyName}）` : data.symbol;
+    return `${identity}股票分析与估值，在 ${data.exchange} 上市。查看股价走势、财务报表、P/E、P/B、ROE、股东、新闻和估值模型。`;
+  }
   const parts = [
     `Phân tích và định giá cổ phiếu ${data.symbol}`,
   ];
@@ -60,8 +67,8 @@ const getStockSeoData = cache((symbol: string, lang: Lang): StockSeoData | null 
   const ticker = findTicker(symbol);
   if (!ticker) return null;
 
-  const name = String((lang === 'en' ? ticker.en_name : ticker.name) || ticker.name || symbol).trim() || symbol;
-  const sector = String((lang === 'en' ? ticker.en_sector : ticker.sector) || ticker.sector || 'N/A').trim() || 'N/A';
+  const name = tickerName(ticker, lang).trim() || symbol;
+  const sector = tickerSector(ticker, lang).trim() || 'N/A';
   const exchange = currentExchange(ticker.exchange) || 'N/A';
 
   return {
@@ -80,15 +87,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const stock = getStockSeoData(sym, lang);
   if (!stock) notFound();
 
+  const copy = localizedCopy[lang].app_lang_stock_layout;
   const hasCompanyName = stock.companyName && stock.companyName !== sym;
   const pageTitle = hasCompanyName
-    ? `${sym} - ${stock.companyName} | ${lang === 'vi' ? 'Phân tích & định giá cổ phiếu' : 'Stock analysis & valuation'}`
-    : `${sym} | ${lang === 'vi' ? 'Phân tích & định giá cổ phiếu' : 'Stock analysis & valuation'}`;
+    ? `${sym} - ${stock.companyName} | ${copy.valuation}`
+    : `${sym} | ${copy.valuation}`;
   const description = buildDescription(stock, lang);
   const canonicalPath = localizedPath(`/stock/${sym}`, lang);
   const ogTitle = hasCompanyName
-    ? `${sym} (${stock.companyName}) | ${lang === 'vi' ? 'Phân tích cổ phiếu' : 'Stock analysis'} - Quang Anh`
-    : `${sym} | ${lang === 'vi' ? 'Phân tích cổ phiếu' : 'Stock analysis'} - Quang Anh`;
+    ? `${sym} (${stock.companyName}) | ${copy.analysis} - Quang Anh`
+    : `${sym} | ${copy.analysis} - Quang Anh`;
 
   const keywords = [
     `${sym} cổ phiếu`,
@@ -97,6 +105,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `${sym} báo cáo tài chính`,
     `${sym} cổ đông`,
     `${sym} phân tích kỹ thuật`,
+    `${sym} 股票`,
     `${sym} stock`,
     `${sym} valuation`,
     `${sym} price`,
@@ -123,11 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords,
     alternates: {
       canonical: canonicalPath,
-      languages: {
-        'x-default': localizedPath(`/stock/${sym}`, 'vi'),
-        'vi-VN': localizedPath(`/stock/${sym}`, 'vi'),
-        'en-US': localizedPath(`/stock/${sym}`, 'en'),
-      },
+      languages: languageAlternates(`/stock/${sym}`),
     },
     openGraph: {
       title: ogTitle,
@@ -165,6 +170,7 @@ export default async function StockLayout({
 
   const stock = getStockSeoData(sym, lang);
   if (!stock) notFound();
+  const copy = localizedCopy[lang].app_lang_stock_layout;
   const companyName = stock.companyName || sym;
   const pageUrl = `${siteConfig.url}${localizedPath(`/stock/${sym}`, lang)}`;
   const displayName = companyName !== sym ? `${companyName} (${sym})` : sym;
@@ -172,10 +178,10 @@ export default async function StockLayout({
   const webPageJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: `${displayName} - ${lang === 'vi' ? 'Phân tích cổ phiếu' : 'Stock analysis'}`,
+    name: `${displayName} - ${copy.analysis}`,
     description: buildDescription(stock, lang),
     url: pageUrl,
-    inLanguage: lang,
+    inLanguage: lang === 'cn' ? 'zh-CN' : lang,
     isPartOf: {
       '@type': 'WebSite',
       name: siteConfig.name,
@@ -199,13 +205,13 @@ export default async function StockLayout({
       {
         '@type': 'ListItem',
         position: 1,
-        name: lang === 'vi' ? 'Trang chủ' : 'Home',
+        name: copy.home,
         item: `${siteConfig.url}/${lang}`,
       },
       {
         '@type': 'ListItem',
         position: 2,
-        name: lang === 'vi' ? 'Cổ phiếu' : 'Stocks',
+        name: copy.stocks,
         item: `${siteConfig.url}${localizedPath('/stocks', lang)}`,
       },
       {

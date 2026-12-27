@@ -45,6 +45,16 @@ const commonEn = {
     nav: { disclaimer: 'Disclaimer', terms: 'Terms', privacy: 'Privacy' },
 };
 
+const commonCn = {
+    eyebrow: '法律与透明度',
+    updated: '最后更新：2026 年 8 月 12 日',
+    readingTime: '约 6 分钟',
+    summaryLabel: '摘要',
+    toc: '本页目录',
+    contact: '有疑问？请联系 quanganh.ibd@gmail.com。',
+    nav: { disclaimer: '免责声明', terms: '服务条款', privacy: '隐私政策' },
+};
+
 export const legalContent: Record<Lang, Record<LegalDocumentId, LegalDocumentCopy>> = {
     vi: {
         disclaimer: {
@@ -141,6 +151,55 @@ export const legalContent: Record<Lang, Record<LegalDocumentId, LegalDocumentCop
                 { id: 'security', title: '6. Security and retention', paragraphs: ['We use reasonable technical and organizational safeguards, but no transmission or storage system is completely secure. Information is retained as needed for operations, security, support, or legal compliance, then deleted or de-identified where appropriate.'] },
                 { id: 'rights', title: '7. Your rights and choices', paragraphs: ['Depending on applicable law, you may request access, correction, deletion, restriction, or objection concerning personal data you submitted. We may verify identity and retain information where law or security requires.'], bullets: ['Clear localStorage or cookies to reset preferences.', 'Do not send unnecessary sensitive information by email.', 'Contact us to submit a personal-data request.'] },
                 { id: 'changes', title: '8. Children, changes, and contact', paragraphs: ['The service is not directed to children and we do not knowingly collect children’s data. This policy may change as the product or law evolves; the update date appears at the top.'], important: commonEn.contact },
+            ],
+        },
+    },
+    cn: {
+        disclaimer: {
+            ...commonCn,
+            title: '平台', accent: '免责声明',
+            intro: '使用本平台的市场数据、估值工具和分析内容时的重要限制。',
+            summary: '本平台仅供信息参考和研究之用，不构成投资建议。数据和模型结果可能不准确、不完整或存在延迟；您必须自行核实信息，并对自己的决定负责。',
+            sections: [
+                { id: 'scope', title: '1. 适用范围', paragraphs: ['本免责声明适用于 stock.quanganh.org 以及 Quang Anh 提供的所有相关数据、图表、选股器、估值模型、AI 内容和服务。继续使用本平台即表示您知悉并接受以下限制。'] },
+                { id: 'not-advice', title: '2. 不构成投资建议', important: '本平台的任何内容均不构成买入、卖出或持有任何证券的要约或建议。', paragraphs: ['本平台不与您建立顾问、经纪、受托或资产管理关系。内容未考虑您的财务状况、投资目标、投资期限或风险承受能力。', '在作出重大财务决定之前，请进行独立的尽职调查，并咨询持牌专业人士。'] },
+                { id: 'data', title: '3. 数据与准确性', paragraphs: ['数据可能来自交易所、第三方供应商、公司公告和自动化处理。尽管我们会进行质量检查，信息仍可能因来源或处理问题而延迟、不完整、重复或错误。'], bullets: ['请以公司和交易所的官方披露核实信息。', '实时数据可能存在延迟。', '历史价格、报告和事件在公布后可能被修订。'] },
+                { id: 'models', title: '4. 估值模型与 AI 内容', paragraphs: ['DCF、FCFE、FCFF、P/E、P/B、格雷厄姆模型、预测和 AI 分析均取决于输入数据和假设。其结果是参考情景，并非保证价值，也不是对未来表现的预测。'], bullets: ['增长率、折现率或利润率的微小变化都可能显著改变估算结果。', 'AI 内容可能遗漏背景或误读来源。', '在依赖任何结果之前，请检查方法、假设和数据完整性。'] },
+                { id: 'risk', title: '5. 市场风险', important: '投资证券可能导致部分或全部投资本金损失。', paragraphs: ['过往表现不保证未来结果。价格和流动性可能因市场、公司、政策、汇率或突发事件而迅速变化。'] },
+                { id: 'liability', title: '6. 责任限制', paragraphs: ['在法律允许的最大范围内，对于因使用或无法使用本平台、依赖数据、服务中断、第三方链接或用户投资决定而造成的损失，Quang Anh 不承担责任。本条不排除依法不得排除的责任。'] },
+                { id: 'changes', title: '7. 变更与联系方式', paragraphs: ['当服务、数据来源或法律要求发生变化时，本文件可能会更新。此处发布的版本为现行版本。'], important: commonCn.contact },
+            ],
+        },
+        terms: {
+            ...commonCn,
+            title: '服务', accent: '条款',
+            intro: '访问和使用本平台的数据、研究工具及内容的规则。',
+            summary: '您可以出于合法的个人和研究目的使用本平台。未经许可，禁止大规模自动抓取、干扰系统、复制或再分发。',
+            sections: [
+                { id: 'acceptance', title: '1. 接受条款', paragraphs: ['访问或使用本平台即表示您同意本条款、隐私政策和免责声明。如不同意，您必须停止使用本服务。'] },
+                { id: 'service', title: '2. 服务范围', paragraphs: ['本服务包括市场数据、财务报表、新闻、选股、估值模型、数据导出以及陆续增加的功能。我们可能因维护、安全或产品调整而修改、暂停或终止部分服务。'] },
+                { id: 'license', title: '3. 允许的使用', paragraphs: ['您获得有限的、非独占的、不可转让的权利，可出于合法的个人、教育、研究和非商业目的使用本平台。'] },
+                { id: 'prohibited', title: '4. 禁止行为', bullets: ['在平台提供的功能之外进行自动抓取、爬取或批量提取。', '绕过访问限制或安全控制，或试图未经授权访问。', '未经书面许可复制、出售、再许可或再分发数据或内容。', '利用本服务进行市场操纵、欺诈、传播恶意软件或侵犯第三方权利。', '冒充 Quang Anh，或暗示我们认可您的内容。'] },
+                { id: 'data-ip', title: '5. 数据与知识产权', paragraphs: ['界面、代码、设计、呈现方式和原创内容受法律保护。第三方数据仍受其来源方的权利和条款约束。下载数据并不意味着所有权转移给您。'] },
+                { id: 'availability', title: '6. 可用性与保证', paragraphs: ['本服务按“现有可用”状态提供。我们不承诺服务不中断、无错误或适合所有用途。投资风险和责任限制见免责声明。'] },
+                { id: 'termination', title: '7. 暂停与终止', paragraphs: ['如怀疑存在违规、安全风险、系统损害或基于法律要求，我们可限制或终止访问。有关知识产权、责任和争议的条款在终止后继续有效。'] },
+                { id: 'law', title: '8. 适用法律、变更与联系方式', paragraphs: ['本条款受越南法律管辖。我们可能更新本条款，并在此公布生效日期。更新后继续使用即表示接受修订后的条款。'], important: commonCn.contact },
+            ],
+        },
+        privacy: {
+            ...commonCn,
+            title: '隐私', accent: '政策',
+            intro: '本平台如何处理技术信息、浏览器设置和个人数据请求。',
+            summary: '本平台将语言、外观和自选股偏好保存在您的浏览器中。为运行和保护服务，可能处理少量技术数据。您主动发送的信息仅用于回复和提供支持。',
+            sections: [
+                { id: 'scope', title: '1. 适用范围', paragraphs: ['本政策适用于您访问 stock.quanganh.org、使用工具、下载数据或与我们联系的情形，不适用于第三方网站或数据供应商。'] },
+                { id: 'collection', title: '2. 处理的信息', bullets: ['本地偏好，如语言、浅色/深色外观和自选股。', '提供和保护服务所需的技术信息，如 IP 地址、浏览器类型、访问时间、错误日志以及下载过的文件（最长保留 12 个月）。', '您通过电子邮件或支持渠道主动发送的信息。', '关于性能和功能使用情况的汇总或去标识化信息。'] },
+                { id: 'purpose', title: '3. 信息用途', bullets: ['提供、维护和改进本平台。', '记住设置，并在设备上提供个性化体验。', '发现错误、滥用、攻击和安全事件。', '回应支持请求并履行法律义务。'] },
+                { id: 'storage', title: '4. 浏览器存储', paragraphs: ['语言、主题和自选股偏好目前保存在您设备的 localStorage 或 Cookie 中。您可以在浏览器设置中清除。清除后偏好将重置，但不影响访问公开功能。'] },
+                { id: 'sharing', title: '5. 服务供应商与披露', paragraphs: ['我们不出售个人数据。为运行服务，信息可能由基础设施、托管、安全或技术分析供应商处理，或在法律要求时披露。'], bullets: ['前端通过 Vercel 提供。', '应用后端和数据可能在我们的服务器基础设施上处理。', '第三方链接和数据来源有其各自的政策。'] },
+                { id: 'security', title: '6. 安全与保留', paragraphs: ['我们采取合理的技术和组织保护措施，但任何传输或存储系统都不是绝对安全的。信息在运营、安全、支持或法律合规所需的期限内保留，之后视情况删除或去标识化。'] },
+                { id: 'rights', title: '7. 您的权利与选择', paragraphs: ['根据适用法律，您可以就所提交的个人数据请求访问、更正、删除、限制处理或提出异议。我们可能会核实身份，并在法律或安全需要时保留信息。'], bullets: ['清除 localStorage 或 Cookie 以重置偏好。', '请勿通过电子邮件发送不必要的敏感信息。', '如需提出个人数据请求，请与我们联系。'] },
+                { id: 'changes', title: '8. 儿童、变更与联系方式', paragraphs: ['本服务并非面向儿童，我们也不会在知情的情况下收集儿童数据。本政策可能随产品或法律变化而调整；更新日期显示在页面顶部。'], important: commonCn.contact },
             ],
         },
     },

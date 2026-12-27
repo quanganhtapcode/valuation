@@ -5,12 +5,15 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-const filename = path.join(process.cwd(), 'src/lib/stock/list.ts');
-const sandbox = { exports: {} };
-vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-}).outputText, { exports: sandbox.exports });
-const { groupBySector, searchTickers, sectorPeers, shortName } = sandbox.exports as typeof import('./list');
+const load = (file: string, require?: () => unknown) => {
+    const exports = {};
+    vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(process.cwd(), 'src/lib/stock', file), 'utf8'), {
+        compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText, { exports, require });
+    return exports;
+};
+const sectors = load('sectors.ts') as typeof import('./sectors');
+const { groupBySector, searchTickers, sectorPeers, shortName, tickerName, tickerSector } = load('list.ts', () => sectors) as typeof import('./list');
 
 const row = (symbol: string, sector: string) => ({ symbol, name: symbol, sector, exchange: 'HOSE' });
 const symbols = (rows: { symbol: string }[]) => rows.map(ticker => ticker.symbol).join(',');
@@ -54,4 +57,12 @@ test('search ignores accents and puts symbol matches first', () => {
     assert.equal(search('hat'), '');
     assert.equal(search('zzz'), '');
     assert.equal(search('  '), '');
+});
+
+test('Chinese pages use English company names and translate every sector in the catalogue', () => {
+    const { tickers: catalogue } = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/ticker_data.json'), 'utf8'));
+    for (const ticker of catalogue) {
+        if (ticker.sector) assert.match(tickerSector(ticker, 'cn'), /^[\u4e00-\u9fff、]+$/, ticker.sector);
+        if (ticker.en_name) assert.equal(tickerName(ticker, 'cn'), ticker.en_name);
+    }
 });

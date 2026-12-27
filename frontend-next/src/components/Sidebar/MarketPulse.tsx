@@ -1,14 +1,15 @@
 'use client';
 
-import { memo, useState, useCallback, useEffect } from 'react';
+import { memo, useState, useCallback } from 'react';
 import { Card } from '@tremor/react';
 import MarketChange from './MarketChange';
 import StockLink from '@/components/StockLink';
 import { TopMoverItem } from '@/lib/api';
 import { siteConfig } from '@/config/siteConfig';
 import { useLanguage } from '@/contexts/LanguageContext';
+import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
-import { getTickerData } from '@/lib/stock/tickerCache';
+import { useEnglishNames } from '@/lib/stock/useEnglishNames';
 import { localizedPath } from '@/lib/i18n/localePath';
 
 interface MarketPulseProps {
@@ -42,22 +43,7 @@ function MarketPulse({
     isLoading
 }: MarketPulseProps) {
     const { lang } = useLanguage();
-    const [englishNames, setEnglishNames] = useState<Record<string, string>>({});
-
-    useEffect(() => {
-        if (lang !== 'en') return;
-        let active = true;
-        getTickerData().then((data) => {
-            if (!active || !data?.tickers) return;
-            const names = Object.fromEntries(
-                data.tickers
-                    .filter((ticker: { symbol?: string; en_name?: string }) => ticker.symbol && ticker.en_name)
-                    .map((ticker: { symbol: string; en_name: string }) => [ticker.symbol, ticker.en_name]),
-            );
-            setEnglishNames(names);
-        });
-        return () => { active = false; };
-    }, [lang]);
+    const englishNames = useEnglishNames(lang);
 
     return (
         <Card className="p-0 overflow-hidden border-tremor-border dark:border-dark-tremor-border shadow-sm">
@@ -69,7 +55,7 @@ function MarketPulse({
                     label1={translations[lang].common.gainers}
                     label2={translations[lang].common.losers}
                     isLoading={isLoading}
-                    companyNames={lang === 'en' ? englishNames : undefined}
+                    companyNames={lang === 'vi' ? undefined : englishNames}
                     lang={lang}
                 />
             </div>
@@ -100,7 +86,7 @@ function MarketList({
     label2: string,
     isLoading?: boolean,
     companyNames?: Record<string, string>,
-    lang: 'vi' | 'en',
+    lang: Lang,
 }) {
     const [subTab, setSubTab] = useState(0); // 0 or 1
     const items = subTab === 0 ? items1 : items2;
@@ -186,7 +172,7 @@ function MarketList({
                     </div>
                 ) : (
                     <div className="flex flex-col items-center justify-center h-32 text-gray-400">
-                        <span className="text-xs">No data available</span>
+                        <span className="text-xs">{translations[lang].common.noData}</span>
                     </div>
                 )}
             </div>

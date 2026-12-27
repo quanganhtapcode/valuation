@@ -12,12 +12,20 @@ interface GoldPriceProps {
     stale?: boolean;
 }
 
+const NAMES: Record<'en' | 'cn', Record<number, string>> = {
+    en: { 1: 'SJC gold bar', 2: '9999 gold ring', 3: 'Phu Quy 9999 gold bar', 4: 'Phu Quy 999 silver bar' },
+    cn: { 1: 'SJC 金条', 2: '9999 金戒指', 3: '富贵 9999 金条', 4: '富贵 999 银条' },
+};
+// One chỉ is 3.75 g.
+const UNIT = { en: 'VND/chỉ (3.75 g)', cn: '越南盾/钱（3.75 克）' };
+
 export default function GoldPrice({ prices, isLoading }: GoldPriceProps) {
     const { lang } = useLanguage();
     const t = translations[lang].dashboard;
     const labels = {
         vi: { updated: 'Nguồn cập nhật: ', empty: 'Đang tải giá vàng, hệ thống sẽ tự thử lại.', locale: 'vi-VN' },
         en: { updated: 'Source updated: ', empty: 'Loading gold quotes. Retrying automatically.', locale: 'en-US' },
+        cn: { updated: '来源更新时间：', empty: '正在加载金价，系统会自动重试。', locale: 'zh-CN' },
     }[lang];
     // Show 3 gold classes + silver bar if available
     const displayPrices = prices?.filter(p =>
@@ -41,11 +49,7 @@ export default function GoldPrice({ prices, isLoading }: GoldPriceProps) {
                         {displayPrices.map((item) => {
                             const isSilver = item.TypeName.toLowerCase().includes('bạc');
                             const badgeText = isSilver ? 'Ag' : 'Au';
-                            const englishNames: Record<number, string> = {
-                                1: 'SJC gold bar', 2: '9999 gold ring',
-                                3: 'Phu Quy 9999 gold bar', 4: 'Phu Quy 999 silver bar',
-                            };
-                            const displayName = lang === 'en' ? (englishNames[item.Id] || item.TypeName) : item.TypeName === 'Vàng PQ 9999 (Miếng)'
+                            const displayName = lang !== 'vi' ? (NAMES[lang][item.Id] || item.TypeName) : item.TypeName === 'Vàng PQ 9999 (Miếng)'
                                 ? 'Vàng PQ 9999'
                                 : item.TypeName;
 
@@ -66,7 +70,7 @@ export default function GoldPrice({ prices, isLoading }: GoldPriceProps) {
                                             </span>
                                             {item.Unit && (
                                                 <span className="text-[11px] text-gray-600 dark:text-gray-400 font-medium">
-                                                    {item.Unit}
+                                                    {lang === 'vi' ? item.Unit : item.Unit.replace('VNĐ/chỉ', UNIT[lang])}
                                                 </span>
                                             )}
                                         </div>

@@ -1,3 +1,4 @@
+import { dataLang } from '@/lib/i18n/localePath';
 import { apiFetch } from '@/lib/api/fetch';
 import 'server-only';
 import type { Lang } from '@/lib/i18n/translations';
@@ -8,7 +9,7 @@ import { backendRequestHeaders } from '../api/headers';
 export async function getCompanyProfile(symbol: string, lang: Lang, timeoutMs = 2000): Promise<string | null> {
     if (!/^[A-Z0-9]{1,10}$/.test(symbol)) return null;
     try {
-        const response = await apiFetch(`${BACKEND_API}/companies/${encodeURIComponent(symbol)}/description?lang=${lang}`, {
+        const response = await apiFetch(`${BACKEND_API}/companies/${encodeURIComponent(symbol)}/description?lang=${dataLang(lang)}`, {
             headers: { ...backendRequestHeaders, Accept: 'application/json' },
             cache: 'no-store',
             signal: AbortSignal.timeout(timeoutMs),
