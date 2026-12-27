@@ -93,8 +93,7 @@ export function buildThesis(report: Report, extras: Extras) {
     const shown = report.dcf.fcff.usable ? report.dcf.fcff : report.dcf.fcfe;
     const dcfCounts = report.lines.some(entry => (entry.key === 'fcff' || entry.key === 'fcfe') && entry.share > 0);
     if (dcfCounts && shown.terminalShare > 0.6) dangers.push(fill(t.dangers.terminal, { pct: n.percent(shown.terminalShare) }));
-    if (coverage.low && report.fair > 0) dangers.push(t.dangers.coverage);
-    else if (coverage.wide) dangers.push(fill(t.dangers.spread, { value: n.times(coverage.spread) }));
+    if (coverage.wide && !(coverage.low && report.fair > 0)) dangers.push(fill(t.dangers.spread, { value: n.times(coverage.spread) }));
 
     return { reasons: reasons.length ? reasons.slice(0, 3) : [t.reasons.none], dangers };
 }

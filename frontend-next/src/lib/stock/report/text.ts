@@ -85,7 +85,7 @@ const vi = {
         dangers: {
             forecast: 'Dự báo bên ngoài cho thấy lợi nhuận {year} {change}.', revenue: 'Dự báo bên ngoài cho thấy doanh thu {year} {change}.', quarter: 'Lợi nhuận {period} {change} so với cùng kỳ.', leverage: 'Nợ vay bằng {value} lần vốn chủ, nhạy cảm với lãi suất.', cover: 'EBIT chỉ gấp {value} lần lãi vay.',
             cash: 'Dòng tiền kinh doanh trừ đầu tư đang âm nên không thể định giá bằng DCF.', roe: 'ROE bình quân {roe} thấp hơn chi phí vốn cổ phần {ke}.', bear: 'Trong kịch bản thận trọng, giá trị hợp lý thấp hơn giá thị trường {pct}.', expensive: 'P/E {pe} lần, cao hơn trung vị ngành {peer} lần.',
-            terminal: 'Giá trị cuối kỳ chiếm {pct} giá trị hoạt động trong DCF, nên kết quả nhạy với tăng trưởng dài hạn.', spread: 'Các mô hình cho kết quả chênh nhau tới {value} lần, độ tin cậy của con số bình quân thấp.', coverage: 'Ít mô hình có kết quả, nên xem giá trị hợp lý như tham khảo.', trend: 'Giá thấp hơn đường trung bình 200 phiên {pct}, xu hướng dài hạn chưa thuận lợi.',
+            terminal: 'Giá trị cuối kỳ chiếm {pct} giá trị hoạt động trong DCF, nên kết quả nhạy với tăng trưởng dài hạn.', spread: 'Các mô hình cho kết quả chênh nhau tới {value} lần, độ tin cậy của con số bình quân thấp.', trend: 'Giá thấp hơn đường trung bình 200 phiên {pct}, xu hướng dài hạn chưa thuận lợi.',
             property: 'Mô hình chưa định giá riêng từng dự án (RNAV), nên giá trị quỹ đất có thể chưa được phản ánh.',
         },
         actual: '{year}', estimate: '{year}F', epsRow: 'EPS (đồng)', revenueGrowth: 'Tăng trưởng doanh thu', profitGrowth: 'Tăng trưởng lợi nhuận', peAtPrice: 'P/E tại giá hiện tại (lần)', forecastNote: 'F là dự phóng từ nguồn bên ngoài.', epsChart: 'EPS (đồng)',
@@ -186,7 +186,7 @@ const en: ReportText = {
         dangers: {
             forecast: 'External forecasts indicate {year} profit {change}.', revenue: 'External forecasts indicate {year} revenue {change}.', quarter: '{period} profit was {change} year on year.', leverage: 'Borrowings are {value}x equity, which makes earnings sensitive to interest rates.', cover: 'EBIT covers interest only {value} times.',
             cash: 'Operating cash flow after investment is negative, so DCF cannot be used.', roe: 'Average ROE of {roe} is below the {ke} cost of equity.', bear: 'In the bear case, fair value is {pct} below the market price.', expensive: 'P/E of {pe}x is above the industry median of {peer}x.',
-            terminal: 'Terminal value is {pct} of the value of operations in the DCF, so the result is sensitive to long-term growth.', spread: 'The models differ by up to {value}x, so the average is not very reliable.', coverage: 'Few models produced a result, so treat the fair value as indicative.', trend: 'The price is {pct} below its 200-day average, so the long-term trend is unfavourable.',
+            terminal: 'Terminal value is {pct} of the value of operations in the DCF, so the result is sensitive to long-term growth.', spread: 'The models differ by up to {value}x, so the average is not very reliable.', trend: 'The price is {pct} below its 200-day average, so the long-term trend is unfavourable.',
             property: 'The model does not value projects one by one (RNAV), so land bank value may not be reflected.',
         },
         actual: '{year}', estimate: '{year}F', epsRow: 'EPS (VND)', revenueGrowth: 'Revenue growth', profitGrowth: 'Profit growth', peAtPrice: 'P/E at current price (x)', forecastNote: 'F denotes an external forecast.', epsChart: 'EPS (VND)',
@@ -285,7 +285,7 @@ const cn: ReportText = {
         dangers: {
             forecast: '外部预测 {year} 年利润{change}。', revenue: '外部预测 {year} 年收入{change}。', quarter: '{period} 利润同比{change}。', leverage: '借款为权益的 {value} 倍，盈利对利率较为敏感。', cover: 'EBIT 仅为利息的 {value} 倍。',
             cash: '扣除投资后的经营现金流为负，因此无法使用 DCF。', roe: '平均 ROE 为 {roe}，低于 {ke} 的股权成本。', bear: '在谨慎情景下，合理价值比市价低 {pct}。', expensive: 'P/E 为 {pe} 倍，高于行业中位数 {peer} 倍。',
-            terminal: 'DCF 中终值占经营价值的 {pct}，因此结果对长期增长较为敏感。', spread: '各模型结果相差最多 {value} 倍，平均值可靠性较低。', coverage: '有结果的模型较少，合理价值仅供参考。', trend: '股价比 200 日均线低 {pct}，长期趋势不利。',
+            terminal: 'DCF 中终值占经营价值的 {pct}，因此结果对长期增长较为敏感。', spread: '各模型结果相差最多 {value} 倍，平均值可靠性较低。', trend: '股价比 200 日均线低 {pct}，长期趋势不利。',
             property: '模型未逐一评估项目 (RNAV)，土地储备价值可能未完全反映。',
         },
         actual: '{year}', estimate: '{year}F', epsRow: 'EPS（越南盾）', revenueGrowth: '收入增长', profitGrowth: '利润增长', peAtPrice: '按现价计算的 P/E（倍）', forecastNote: 'F 表示外部预测。', epsChart: 'EPS（越南盾）',
