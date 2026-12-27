@@ -1,5 +1,6 @@
 'use client';
 
+import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 
@@ -20,13 +21,12 @@ interface OrderBookProps {
 
 function fmtVol(v: number): string {
     if (!v) return '—';
-    return v.toLocaleString('en-US', { maximumFractionDigits: 0 });
+    return formatNumber(v, { maximumFractionDigits: 0 });
 }
 
 function fmtPrice(v: number): string {
     if (!v) return '—';
-    // Vietnamese stocks quote in thousands — display as-is with 2dp
-    return v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return formatNumber(v);
 }
 
 type PriceLevel = 'ceiling' | 'floor' | 'up' | 'down' | 'ref' | 'empty';

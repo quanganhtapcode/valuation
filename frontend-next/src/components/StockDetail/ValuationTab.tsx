@@ -2,34 +2,10 @@
 
 import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { formatNumber } from '@/lib/api';
 import { calculateValuation } from '@/lib/api/stock';
 import { isModelAvailable, reconcileModelSelection, weightedValuation, type ModelKey } from '@/lib/stock/valuationModels';
-import {
-    Card,
-    Title,
-    Text,
-    Metric,
-    Button,
-    Badge,
-    Grid,
-    Col,
-    TextInput,
-    Callout,
-    TableHead,
-    TableHeaderCell,
-    TableBody,
-    TableRow,
-    TableCell,
-} from '@tremor/react';
-import {
-    RiRefreshLine,
-    RiMoneyDollarCircleLine,
-    RiBuildingLine,
-    RiBarChartLine,
-    RiBookOpenLine,
-    RiScales3Line,
-    RiFileZipLine,
-} from '@remixicon/react';
+import { RiDownloadLine, RiRefreshLine } from '@remixicon/react';
 import type { ValuationResult, StockApiData } from '@/lib/types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { localizedCopy } from '@/lib/i18n/copy';
@@ -46,67 +22,57 @@ interface ValuationTabProps {
     stockData?: StockApiData;
 }
 
-const MODEL_META: Record<ModelKey, { nameVi: string; nameEn: string; formulaVi: string; formulaEn: string }> = {
+const MODEL_META: Record<ModelKey, { formulaVi: string; formulaEn: string }> = {
     fcfe: {
-        nameVi: 'Dòng tiền vốn chủ',
-        nameEn: 'Free Cash Flow to Equity',
         formulaVi: 'CFO − CapEx + Vay ròng',
         formulaEn: 'CFO − CapEx + Net Borrowing',
     },
     fcff: {
-        nameVi: 'Dòng tiền toàn DN',
-        nameEn: 'Free Cash Flow to Firm',
         formulaVi: 'CFO − CapEx + Lãi vay×(1−t), sau đó EV − Nợ ròng',
         formulaEn: 'CFO − CapEx + Interest×(1−t), then EV − Net Debt',
     },
     justified_pe: {
-        nameVi: 'So sánh P/E ngành',
-        nameEn: 'Industry P/E comparison',
         formulaVi: 'EPS × P/E trung vị ngành',
         formulaEn: 'EPS × Industry median P/E',
     },
     justified_pb: {
-        nameVi: 'So sánh P/B ngành',
-        nameEn: 'Industry P/B comparison',
         formulaVi: 'BVPS × P/B trung vị ngành',
         formulaEn: 'BVPS × Industry median P/B',
     },
     graham: {
-        nameVi: 'Công thức Graham',
-        nameEn: 'Graham formula',
         formulaVi: '√(22.5 × EPS × BVPS)',
         formulaEn: '√(22.5 × EPS × BVPS)',
     },
 };
 
-const DOT_CLASS: Record<ModelKey, string> = {
-    fcfe: 'bg-blue-500',
-    fcff: 'bg-indigo-500',
-    justified_pe: 'bg-violet-500',
-    justified_pb: 'bg-purple-500',
-    graham: 'bg-emerald-500',
-};
-
-const fmt = (v: number) => (v > 0 ? new Intl.NumberFormat('vi-VN').format(Math.round(v)) : '—');
+const fmt = (v: number) => (v > 0 ? formatNumber(Math.round(v)) : '—');
 const pct = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
-const upside = (target: number, price: number) => (price > 0 && target > 0 ? ((target - price) / price) * 100 : 0);
 
-function UpsideBadge({ value, size = 'sm' }: { value: number; size?: 'sm' | 'lg' }) {
-    const pos = value >= 0;
-    if (size === 'lg') {
-        return (
-            <span className={`rounded-xl px-4 py-1.5 text-xl font-black ${pos ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'}`}>
-                {pct(value)}
-            </span>
-        );
-    }
-    return <Badge color={pos ? 'emerald' : 'red'} size="xs">{pct(value)}</Badge>;
+const cardClass = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900';
+const mutedClass = 'text-slate-500 dark:text-slate-400';
+const secondaryButton = 'inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700';
+
+const toneClass = (value: number) => value >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+
+function Upside({ value }: { value: number }) {
+    return <span className={`font-semibold tabular-nums ${toneClass(value)}`}>{pct(value)}</span>;
+}
+
+function Notice({ tone = 'amber', title, children }: { tone?: 'amber' | 'rose'; title: string; children: React.ReactNode }) {
+    return (
+        <p role="status" className={classNames('rounded-lg border px-3 py-2 text-sm', tone === 'rose'
+            ? 'border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200'
+            : 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200')}>
+            <strong className="font-semibold">{title}.</strong> {children}
+        </p>
+    );
 }
 
 const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBank, stockData }) => {
     const { lang } = useLanguage();
     const isVietnamese = lang === 'vi';
     const copy = translations[lang].detail.valuationTab;
+    const text = localizedCopy[lang].components_StockDetail_ValuationTab;
     const [loading, setLoading] = useState(false);
     const [exportLoading, setExportLoading] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
@@ -134,11 +100,11 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
     const [assumptions, setAssumptions] = useState(defaultAssumptions);
 
     const initModels = useCallback(() => ({
-        fcfe: { id: 'fcfe', name: 'FCFE', desc: 'Free Cash Flow to Equity', enabled: !isBank, weight: isBank ? 0 : 15, icon: RiMoneyDollarCircleLine },
-        fcff: { id: 'fcff', name: 'FCFF', desc: 'Free Cash Flow to Firm', enabled: !isBank, weight: isBank ? 0 : 15, icon: RiBuildingLine },
-        justified_pe: { id: 'justified_pe', name: 'P/E Comparables', desc: 'Relative P/E Valuation', enabled: true, weight: isBank ? 40 : 25, icon: RiBarChartLine },
-        justified_pb: { id: 'justified_pb', name: 'P/B Comparables', desc: 'Relative P/B Valuation', enabled: true, weight: isBank ? 40 : 25, icon: RiBookOpenLine },
-        graham: { id: 'graham', name: 'Graham', desc: 'Benjamin Graham Formula', enabled: !isBank, weight: isBank ? 0 : 15, icon: RiScales3Line },
+        fcfe: { id: 'fcfe', name: 'FCFE', enabled: !isBank, weight: isBank ? 0 : 15 },
+        fcff: { id: 'fcff', name: 'FCFF', enabled: !isBank, weight: isBank ? 0 : 15 },
+        justified_pe: { id: 'justified_pe', name: 'P/E', enabled: true, weight: isBank ? 40 : 25 },
+        justified_pb: { id: 'justified_pb', name: 'P/B', enabled: true, weight: isBank ? 40 : 25 },
+        graham: { id: 'graham', name: 'Graham', enabled: !isBank, weight: isBank ? 0 : 15 },
     }), [isBank]);
 
     const [models, setModels] = useState(initModels);
@@ -146,6 +112,11 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
     const handleAssumptionChange = (key: string, value: string) => {
         editVersion.current++;
         setInputsChanged(true);
+        if (key === 'price') {
+            setManualPrice(parseFloat(value) || 0);
+            setUserEditedPrice(true);
+            return;
+        }
         if (key === 'revenueGrowth') setUserEditedGrowth(true);
         setAssumptions(prev => ({ ...prev, [key]: parseFloat(value) || 0 }));
     };
@@ -192,7 +163,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         setExportLoading(true);
         try {
             if (!result || inputsChanged) {
-                alert(localizedCopy[lang].components_StockDetail_ValuationTab.exportMissing);
+                alert(text.exportMissing);
                 return;
             }
 
@@ -207,7 +178,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
             );
         } catch (error) {
             console.error('Export error:', error);
-            alert(localizedCopy[lang].components_StockDetail_ValuationTab.exportFailed + (error as any).message);
+            alert(text.exportFailed + (error as any).message);
         } finally {
             setExportLoading(false);
         }
@@ -260,11 +231,6 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         return () => window.clearTimeout(timer);
     }, [symbol, manualPrice, result]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const formatPrice = (val: number) => {
-        if (!val) return '-';
-        return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(val);
-    };
-
     const getUpside = (target: number) => {
         if (!manualPrice || !target) return 0;
         return ((target - manualPrice) / manualPrice) * 100;
@@ -273,7 +239,6 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
     const weightedAvg = useMemo(() => weightedValuation(result?.valuations, getModelWeights()), [result, getModelWeights]);
 
     const finalUpside = getUpside(weightedAvg);
-    const activeModelsCount = Object.values(models).filter(m => m.enabled).length;
 
     const scenarios = result?.scenarios || null;
 
@@ -282,9 +247,9 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
 
     const scenarioRows = scenarios
         ? [
-            { key: 'bear', label: 'Bear', data: scenarios.bear },
-            { key: 'base', label: 'Base', data: scenarios.base },
-            { key: 'bull', label: 'Bull', data: scenarios.bull },
+            { key: 'bear', label: text.bear, data: scenarios.bear },
+            { key: 'base', label: text.base, data: scenarios.base },
+            { key: 'bull', label: text.bull, data: scenarios.bull },
         ]
         : [];
 
@@ -328,385 +293,193 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         used?: number; analyst_profit_growth?: number; historical_used?: number;
     } | undefined;
 
+    const recommendation = weightedAvg <= 0 ? copy.noData
+        : finalUpside >= 15 ? copy.strongBuy : finalUpside >= 5 ? copy.accumulate : finalUpside <= -10 ? copy.sell : copy.hold;
+    const recommendationTone = weightedAvg <= 0 ? mutedClass
+        : finalUpside >= 5 ? 'text-emerald-600 dark:text-emerald-400' : finalUpside <= -10 ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400';
+    const limitedModels = result?.model_diagnostics
+        && Object.values(result.model_diagnostics).some(model => model && (!model.applicable || model.notes.length > 0));
+    const capm = result?.wacc_suggestion && !result.wacc_suggestion.is_fallback ? result.wacc_suggestion : null;
+
+    const fields = [
+        { key: 'price', label: copy.currentPrice, value: manualPrice },
+        { key: 'requiredReturn', label: copy.requiredReturn, value: assumptions.requiredReturn },
+        { key: 'wacc', label: copy.discountRate, value: assumptions.wacc },
+        { key: 'revenueGrowth', label: copy.revenueGrowth, value: assumptions.revenueGrowth },
+        { key: 'terminalGrowth', label: copy.terminalGrowth, value: assumptions.terminalGrowth },
+        { key: 'taxRate', label: copy.taxRate, value: assumptions.taxRate },
+    ];
+
     return (
-        <div className="space-y-6 pb-8">
-            <div className="sm:flex sm:items-center sm:justify-between">
-                <div>
-                    <Title className="font-bold text-gray-900 dark:text-gray-50">{copy.title}</Title>
-                    <Text className="mt-1">{copy.subtitle}</Text>
-                </div>
-                <div className="mt-4 sm:mt-0 flex gap-2 w-full sm:w-auto">
-                    <Button variant="secondary" onClick={handleReset} disabled={loading} icon={RiRefreshLine} className="flex-1 sm:flex-none">
-                        {copy.reset}
-                    </Button>
-                    <Button
-                        variant="secondary"
-                        onClick={handleFullExport}
-                        icon={RiFileZipLine}
-                        loading={exportLoading}
-                        disabled={loading || inputsChanged || !result}
-                        className="flex-1 sm:flex-none"
-                    >
-                        {copy.excelModel}
-                    </Button>
-                    <Button onClick={() => void handleCalculate()} loading={loading} className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 border-none text-white font-semibold">
-                        {copy.analyze}
-                    </Button>
-                </div>
+        <div className="space-y-4 pb-8">
+            <div className="flex items-center justify-between gap-3">
+                <TableTitle>{copy.title}</TableTitle>
+                <button type="button" onClick={handleFullExport} disabled={loading || exportLoading || inputsChanged || !result} aria-busy={exportLoading} className={secondaryButton}>
+                    <RiDownloadLine aria-hidden="true" className="size-4" />{exportLoading ? text.exporting : text.downloadExcel}
+                </button>
             </div>
 
-            {errorMessage && <Callout color="rose" title={copy.calculationFailed}>{errorMessage}</Callout>}
-            {inputsChanged && <Callout color="amber" title={copy.inputsChanged}>{copy.recalculateHint}</Callout>}
-            {result?.model_coverage?.low && (
-                <Callout color="amber" title={copy.lowCoverageTitle}>{copy.lowCoverageHint}</Callout>
-            )}
-            {result?.model_diagnostics && Object.values(result.model_diagnostics).some(model => model && (!model.applicable || model.notes.length > 0)) && (
-                <Callout color="amber" title={copy.modelLimitations}>{result.model_diagnostics.fcfe?.applicable === false ? copy.bankModelHint : copy.cashflowModelHint}</Callout>
-            )}
+            {errorMessage && <Notice tone="rose" title={copy.calculationFailed}>{errorMessage}</Notice>}
+            {result?.model_coverage?.low && <Notice title={copy.lowCoverageTitle}>{copy.lowCoverageHint}</Notice>}
 
-            <Grid numItems={1} numItemsLg={3} className="gap-6">
-                <Col numColSpan={1}>
-                    <Card className="h-full rounded-tremor-default">
-                        <Title>{copy.assumptions}</Title>
-                        <div className="mt-6 flex flex-col gap-4">
-                            <div>
-                                <Text className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{copy.marketData}</Text>
-                                <div className="space-y-3">
-                                    <div>
-                                        <label className="text-sm text-gray-600 dark:text-gray-400">{copy.currentPrice}</label>
-                                        <div className="mt-1">
-                                            <TextInput
-                                                type="number"
-                                                value={manualPrice.toString()}
-                                                onValueChange={(v) => {
-                                                    setManualPrice(parseFloat(v) || 0);
-                                                    setUserEditedPrice(true); editVersion.current++; setInputsChanged(true);
-                                                }}
-                                            />
-                                        </div>
-                                    </div>
-                                    {result?.target_price && (
-                                        <div>
-                                            <label className="text-sm text-gray-600 dark:text-gray-400">{copy.targetPrice}</label>
-                                            <div className="mt-1 flex items-center justify-between rounded-tremor-default border border-tremor-border bg-tremor-background-subtle px-3 py-2 dark:border-dark-tremor-border dark:bg-dark-tremor-background-subtle">
-                                                <span className="text-sm font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">
-                                                    {result.target_price.toLocaleString('vi-VN')}
-                                                </span>
-                                                <UpsideBadge value={getUpside(result.target_price)} />
-                                            </div>
-                                        </div>
-                                    )}
-                                    <div>
-                                        <label className="text-sm text-gray-600 dark:text-gray-400">{copy.discountRate}</label>
-                                        <div className="mt-1">
-                                            <TextInput
-                                                type="number"
-                                                value={assumptions.wacc.toString()}
-                                                onValueChange={(v) => handleAssumptionChange('wacc', v)}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-600 dark:text-gray-400">{copy.requiredReturn}</label>
-                                        <div className="mt-1">
-                                            <TextInput
-                                                type="number"
-                                                value={assumptions.requiredReturn.toString()}
-                                                onValueChange={(v) => handleAssumptionChange('requiredReturn', v)}
-                                            />
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+            {!result && loading && <div aria-busy="true" className="h-48 animate-pulse rounded-xl bg-slate-100 motion-reduce:animate-none dark:bg-slate-800" />}
 
-                            <div className="border-t border-gray-100 pt-4 dark:border-gray-800">
-                                <Text className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-500">{copy.growthRates}</Text>
-                                <div className="space-y-3">
-                                    <div>
-                                        <label className="text-sm text-gray-600 dark:text-gray-400">{copy.revenueGrowth}</label>
-                                        <div className="mt-1">
-                                            <TextInput
-                                                type="number"
-                                                value={assumptions.revenueGrowth.toString()}
-                                                onValueChange={(v) => handleAssumptionChange('revenueGrowth', v)}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-600 dark:text-gray-400">{copy.terminalGrowth}</label>
-                                        <div className="mt-1">
-                                            <TextInput
-                                                type="number"
-                                                value={assumptions.terminalGrowth.toString()}
-                                                onValueChange={(v) => handleAssumptionChange('terminalGrowth', v)}
-                                            />
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label className="text-sm text-gray-600 dark:text-gray-400">{copy.taxRate}</label>
-                                        <div className="mt-1">
-                                            <TextInput
-                                                type="number"
-                                                value={assumptions.taxRate.toString()}
-                                                onValueChange={(v) => handleAssumptionChange('taxRate', v)}
-                                            />
-                                        </div>
-                                    </div>
-                                    {growthSuggestion?.analyst_profit_growth !== undefined && growthSuggestion?.historical_used !== undefined && (
-                                        <div className="rounded-md bg-blue-50 px-2.5 py-2 text-[10px] text-blue-600 dark:bg-blue-950/40 dark:text-blue-400">
-                                            {copy.automaticGrowth}: 60% {copy.analystForecast} ({(growthSuggestion.analyst_profit_growth * 100).toFixed(2)}%) + 40% {copy.historicalEpsCagr} ({(growthSuggestion.historical_used * 100).toFixed(2)}%) = <strong>{(Number(growthSuggestion.used || 0) * 100).toFixed(2)}%</strong>.
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
+            {result && (
+                <section aria-label={copy.intrinsicProjected} className={`${cardClass} ${inputsChanged ? 'opacity-60' : ''}`}>
+                    <div className="grid grid-cols-2 gap-4 p-4 sm:grid-cols-4 sm:p-5">
+                        <div className="col-span-2">
+                            <p className={`text-sm ${mutedClass}`}>{copy.intrinsicProjected}</p>
+                            <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
+                                <span className="text-3xl font-bold tabular-nums text-slate-950 dark:text-white sm:text-4xl">{fmt(weightedAvg)}</span>
+                                {weightedAvg > 0 && <span className="text-lg"><Upside value={finalUpside} /></span>}
+                            </p>
                         </div>
-                    </Card>
-                </Col>
-
-                <Col numColSpan={1} numColSpanLg={2}>
-                    <div className="flex flex-col gap-6 h-full">
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                            {(Object.keys(models) as Array<keyof typeof models>).map(key => {
-                                const m = models[key];
-                                const Icon = m.icon;
+                        <div>
+                            <p className={`text-sm ${mutedClass}`}>{copy.recommendation}</p>
+                            <p className={`mt-1 text-lg font-bold ${recommendationTone}`}>{recommendation}</p>
+                        </div>
+                        {result.target_price ? (
+                            <div>
+                                <p className={`text-sm ${mutedClass}`}>{copy.targetPrice}</p>
+                                <p className="mt-1 text-lg font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                                    {fmt(result.target_price)} <span className="text-sm"><Upside value={getUpside(result.target_price)} /></span>
+                                </p>
+                            </div>
+                        ) : null}
+                    </div>
+                    {scenarioRows.length > 0 && (
+                        <dl className="grid grid-cols-3 divide-x divide-slate-100 border-t border-slate-100 dark:divide-slate-800 dark:border-slate-800">
+                            {scenarioRows.map(row => {
+                                const value = calcScenarioWeightedAvg(row.data);
                                 return (
-                                    <div
-                                        key={key}
-                                        onClick={() => toggleModel(key)}
-                                        role="button"
-                                        tabIndex={isModelAvailable(key, result, isBank) && !loading ? 0 : -1}
-                                        aria-disabled={!isModelAvailable(key, result, isBank) || loading}
-                                        aria-pressed={m.enabled}
-                                        onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleModel(key); } }}
-                                        className={classNames(
-                                            'rounded-tremor-default border p-4 transition-all',
-                                            isModelAvailable(key, result, isBank) && !loading ? 'cursor-pointer hover:shadow-sm' : 'cursor-not-allowed opacity-50',
-                                            m.enabled
-                                                ? 'border-blue-500 bg-blue-50/50 ring-1 ring-blue-500 dark:bg-blue-900/20'
-                                                : 'border-gray-200 bg-white hover:border-gray-300 dark:border-gray-800 dark:bg-gray-950',
-                                        )}
-                                    >
-                                        <div className="flex items-start justify-between">
-                                            <Icon className={classNames('h-5 w-5', m.enabled ? 'text-blue-600' : 'text-gray-400')} />
-                                            {m.enabled && <div className="h-2 w-2 rounded-full bg-blue-500" />}
-                                        </div>
-                                        <div className="mt-3">
-                                            <p className={classNames('text-sm font-semibold', m.enabled ? 'text-blue-700 dark:text-blue-400' : 'text-gray-700 dark:text-gray-300')}>
-                                                {m.name}
-                                            </p>
-                                            <p className="mt-1 text-xs text-gray-500 line-clamp-1">{m.desc}</p>
-                                        </div>
+                                    <div key={row.key} className="px-3 py-3 sm:px-5">
+                                        <dt className={`text-xs ${mutedClass}`}>{row.label}</dt>
+                                        <dd className="mt-0.5 flex flex-wrap items-baseline gap-x-2 font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                                            {fmt(value)}{value > 0 && <span className="text-xs"><Upside value={getUpside(value)} /></span>}
+                                        </dd>
+                                        <dd className={`mt-0.5 hidden text-xs sm:block ${mutedClass}`}>
+                                            {text.growth} {(Number(row.data?.assumptions?.growth || 0) * 100).toFixed(1)}% · Ke {(Number(row.data?.assumptions?.required_return || 0) * 100).toFixed(1)}% · WACC {(Number(row.data?.assumptions?.wacc || 0) * 100).toFixed(1)}%
+                                        </dd>
                                     </div>
                                 );
                             })}
-                        </div>
-
-                        {result && (
-                            <Card className="flex-1 flex flex-col justify-between rounded-tremor-default overflow-hidden relative border-none bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-lg p-0">
-                                <div className="p-8 relative z-10">
-                                    <Text className="text-slate-400 font-medium tracking-wider uppercase text-xs">{copy.intrinsicProjected}</Text>
-                                    <div className="mt-2 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
-                                        <span className="text-4xl sm:text-5xl font-bold tracking-tight">
-                                            {formatPrice(weightedAvg)}
-                                        </span>
-                                        <Badge
-                                            size="xl"
-                                            color={finalUpside >= 0 ? 'emerald' : 'rose'}
-                                            className="font-bold w-fit"
-                                        >
-                                            {weightedAvg > 0 ? `${finalUpside > 0 ? '+' : ''}${finalUpside.toFixed(1)}% ${copy.upside}` : copy.noData}
-                                        </Badge>
-                                    </div>
-                                    <div className="mt-8 border-t border-slate-700/50 pt-8">
-                                        <div className="grid grid-cols-2 gap-8">
-                                            <div>
-                                                <Text className="text-slate-400 text-xs uppercase mb-1">{copy.recommendation}</Text>
-                                                <Title
-                                                    className={classNames(
-                                                        'text-2xl sm:text-3xl font-black',
-                                                        finalUpside >= 15 ? 'text-emerald-400' : finalUpside <= -10 ? 'text-rose-400' : 'text-amber-400',
-                                                    )}
-                                                >
-                                                    {weightedAvg <= 0 ? copy.noData : finalUpside >= 15 ? copy.strongBuy : finalUpside >= 5 ? copy.accumulate : finalUpside <= -10 ? copy.sell : copy.hold}
-                                                </Title>
-                                            </div>
-                                            <div className="text-right">
-                                                <Text className="text-slate-400 text-xs uppercase mb-1">{copy.activeModels}</Text>
-                                                <Title className="text-2xl sm:text-3xl font-black text-blue-300">
-                                                    {activeModelsCount}
-                                                </Title>
-                                                <Text className="text-xs text-slate-500 mt-1">{copy.weightBlend}</Text>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl pointer-events-none" />
-                                <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-                            </Card>
-                        )}
-                    </div>
-                </Col>
-            </Grid>
-
-            {valuationPolicy && (
-                <Callout title={copy.selectionTitle} color="blue" className="text-sm">
-                    <strong>{symbol}</strong> {copy.classifiedAs} <strong>{businessType}</strong> {copy.belongsTo} <strong>{industryPosition}</strong>
-                    {valuationPolicy.icb_rank && valuationPolicy.icb_cohort_count
-                        ? <> ({copy.sizeRank} <strong>#{valuationPolicy.icb_rank}/{valuationPolicy.icb_cohort_count}</strong> {copy.inIndustry})</>
-                        : null}
-                    <span className="block mt-1 text-xs opacity-80">{copy.selectionHint}</span>
-                </Callout>
-            )}
-
-            {result?.wacc_suggestion && !result.wacc_suggestion.is_fallback && (
-                <Callout title={copy.discountTitle} color="blue" className="text-sm">
-                    <strong>Ke {(result.wacc_suggestion.ke * 100).toFixed(2)}%</strong>
-                    {' = '}Rf {(result.wacc_suggestion.rf * 100).toFixed(1)}% + β {result.wacc_suggestion.beta.toFixed(2)} × ERP {(result.wacc_suggestion.erp * 100).toFixed(1)}%.
-                    {result.wacc_suggestion.debt_weight ? (
-                        <span className="block mt-1">
-                            WACC {(result.wacc_suggestion.wacc * 100).toFixed(2)}% {copy.combines} {((1 - result.wacc_suggestion.debt_weight) * 100).toFixed(1)}% {copy.equity} + {(result.wacc_suggestion.debt_weight * 100).toFixed(1)}% {copy.afterTaxDebt}.
-                        </span>
-                    ) : null}
-                    <span className="block mt-1 text-xs opacity-80">{copy.marketAssumptions}</span>
-                </Callout>
-            )}
-
-            {newsOverlay?.available && (
-                <Callout
-                    title={copy.newsImpact}
-                    color={newsOverlay.direction === 'positive' ? 'emerald' : newsOverlay.direction === 'negative' ? 'rose' : 'blue'}
-                    className="text-sm"
-                >
-                    {copy.newsSignal}: <strong>{newsTone}</strong> ({newsOverlay.weighted_score?.toFixed(2) ?? '—'}/10), {copy.basedOn} <strong>{newsOverlay.article_count}</strong> {copy.articles21Days}.
-                    {newsOverlay.applicable ? (
-                        <>
-                            {' '}{copy.reflected} <strong>{newsOverlay.adjustment_pct >= 0 ? '+' : ''}{(newsOverlay.adjustment_pct * 100).toFixed(2)}%</strong>{newsOverlay.context_target ? <> {copy.to} <strong>{fmt(newsOverlay.context_target)}</strong>.</> : null}
-                        </>
-                    ) : (
-                        <> {copy.insufficientNews}</>
+                        </dl>
                     )}
-                    <span className="block mt-1 text-xs opacity-80">{copy.newsHint}</span>
-                </Callout>
+                </section>
             )}
 
-            {result?.valuations && (
-                <Card>
-                    <TableTitle className="mb-0.5">{copy.modelResults}</TableTitle>
-                    <Text className="mb-4">{userCustomizedModels ? copy.modelResultsHint : copy.policyWeightsHint}</Text>
-                    <div className="overflow-x-auto">
-                        <div className="overflow-auto"><DataTable variant="financial" className="border-separate border-spacing-0 text-left">
-                            <TableHead>
-                                <TableRow>
-                                    <TableHeaderCell>{copy.model}</TableHeaderCell>
-                                    <TableHeaderCell>{copy.formula}</TableHeaderCell>
-                                    <TableHeaderCell className="text-right">{copy.value}</TableHeaderCell>
-                                    <TableHeaderCell className="text-right">Upside</TableHeaderCell>
-                                    <TableHeaderCell className="text-right">{copy.weight}</TableHeaderCell>
-                                    <TableHeaderCell className="text-center">{copy.status}</TableHeaderCell>
-                                </TableRow>
-                            </TableHead>
-                            <TableBody>
+            <div className="grid items-start gap-4 lg:grid-cols-3">
+                {result?.valuations && (
+                    <section className={`${cardClass} min-w-0 py-4 lg:col-span-2 ${inputsChanged ? 'opacity-60' : ''}`}>
+                        <div className="px-4 pb-3 sm:px-5">
+                            <TableTitle as="h4">{copy.modelResults}</TableTitle>
+                            <p className={`mt-0.5 text-xs ${mutedClass}`}>{userCustomizedModels ? text.equalWeights : text.sectorWeights}</p>
+                        </div>
+                        <DataTable variant="compact">
+                            <thead>
+                                <tr>
+                                    <th className="text-left">{copy.model}</th>
+                                    <th className="text-right">{copy.value}</th>
+                                    <th className="text-right">{text.versusPrice}</th>
+                                    <th className="text-right">{copy.weight}</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                 {(Object.keys(models) as ModelKey[]).map(key => {
-                                    const m = models[key];
+                                    const model = models[key];
                                     const meta = MODEL_META[key];
-                                    const val = Number(result.valuations?.[key] || 0);
-                                    const up = upside(val, manualPrice);
+                                    const available = isModelAvailable(key, result, isBank);
+                                    const value = available ? Number(result.valuations?.[key] || 0) : 0;
                                     return (
-                                        <TableRow key={key}>
-                                            <TableCell>
-                                                <div className="flex items-center gap-2">
-                                                    <span className={`w-2.5 h-2.5 rounded-full flex-shrink-0 ${DOT_CLASS[key]} ${(!m.enabled || val <= 0) ? 'opacity-30' : ''}`} />
-                                                    <div>
-                                                        <Text className="font-semibold">{m.name}</Text>
-                                                        <Text className="text-xs">{isVietnamese ? meta.nameVi : meta.nameEn}</Text>
-                                                    </div>
-                                                </div>
-                                            </TableCell>
-                                            <TableCell>
-                                                <code className="text-xs text-tremor-content-subtle">{isVietnamese ? meta.formulaVi : meta.formulaEn}</code>
-                                            </TableCell>
-                                            <TableCell className="text-right">
-                                                <Text className="font-sans font-semibold">{val > 0 ? fmt(val) : '—'}</Text>
-                                            </TableCell>
-                                            <TableCell className="text-right">
-                                                {val > 0 && manualPrice > 0 ? <UpsideBadge value={up} /> : <Text className="text-tremor-content-subtle text-xs">—</Text>}
-                                            </TableCell>
-                                            <TableCell className="text-right">
-                                                <Text className="font-semibold">
-                                                    {m.enabled && val > 0 ? m.weight.toFixed(0) + '%' : '—'}
-                                                </Text>
-                                            </TableCell>
-                                            <TableCell className="text-center">
-                                                <Badge color={m.enabled && val > 0 ? 'emerald' : m.enabled ? 'amber' : 'gray'} size="xs">
-                                                    {m.enabled && val > 0 ? copy.on : !m.enabled ? copy.off : copy.noData}
-                                                </Badge>
-                                            </TableCell>
-                                        </TableRow>
+                                        <tr key={key} className={model.enabled ? undefined : 'opacity-60'}>
+                                            <td>
+                                                <label className={`flex items-center gap-3 ${available && !loading ? 'cursor-pointer' : 'cursor-not-allowed'}`}>
+                                                    <input type="checkbox" checked={model.enabled} disabled={!available || loading} onChange={() => toggleModel(key)} className="size-4 shrink-0 accent-blue-600" />
+                                                    <span>
+                                                        <span className="font-semibold text-slate-900 dark:text-slate-100">{model.name}</span>
+                                                        <span title={isVietnamese ? meta.formulaVi : meta.formulaEn} className={`hidden text-xs sm:block ${mutedClass}`}>{isVietnamese ? meta.formulaVi : meta.formulaEn}</span>
+                                                    </span>
+                                                </label>
+                                            </td>
+                                            {available ? <>
+                                                <td className="text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100">{fmt(value)}</td>
+                                                <td className="text-right">{value > 0 && manualPrice > 0 ? <Upside value={getUpside(value)} /> : '—'}</td>
+                                                <td className="text-right tabular-nums">{model.enabled && value > 0 ? `${model.weight.toFixed(0)}%` : '—'}</td>
+                                            </> : <td colSpan={3} className={`!pr-3 text-right text-xs ${mutedClass}`}>
+                                                {isBank || result.model_diagnostics?.[key]?.applicable === false ? text.notApplicable : copy.noData}
+                                            </td>}
+                                        </tr>
                                     );
                                 })}
-                                <TableRow className="bg-tremor-background-subtle font-bold dark:bg-dark-tremor-background-subtle">
-                                    <TableCell colSpan={2}>
-                                        <Text className="font-bold">{copy.weightedAverage}</Text>
-                                    </TableCell>
-                                    <TableCell className="text-right">
-                                        <Text className="font-sans font-black text-blue-600">{fmt(weightedAvg)}</Text>
-                                    </TableCell>
-                                    <TableCell className="text-right">{weightedAvg > 0 ? <UpsideBadge value={finalUpside} /> : '—'}</TableCell>
-                                    <TableCell className="text-right"><Text className="font-semibold">{weightedAvg > 0 ? '100%' : '—'}</Text></TableCell>
-                                    <TableCell />
-                                </TableRow>
-                            </TableBody>
-                        </DataTable></div>
+                            </tbody>
+                        </DataTable>
+                    </section>
+                )}
+
+                <form className={`${cardClass} p-4 sm:p-5`} onSubmit={event => { event.preventDefault(); void handleCalculate(); }}>
+                    <TableTitle as="h4">{copy.assumptions}</TableTitle>
+                    <div className="mt-3 grid grid-cols-2 items-end gap-3">
+                        {fields.map(field => (
+                            <label key={field.key} className={`text-xs ${mutedClass}`}>
+                                {field.label}
+                                <input type="number" step="any" value={Number(field.value.toFixed(4)).toString()} onChange={event => handleAssumptionChange(field.key, event.target.value)}
+                                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 focus:outline-2 focus:outline-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100" />
+                            </label>
+                        ))}
                     </div>
-                </Card>
+                    {inputsChanged && !loading && <p role="status" className="mt-3 text-xs text-amber-700 dark:text-amber-400">{text.recalculate}</p>}
+                    <div className="mt-4 flex gap-2">
+                        <button type="submit" disabled={loading} aria-busy={loading} className="flex-1 rounded-lg bg-blue-600 px-3 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60">
+                            {loading ? text.calculating : text.calculate}
+                        </button>
+                        <button type="button" onClick={handleReset} disabled={loading} className={secondaryButton}>
+                            <RiRefreshLine aria-hidden="true" className="size-4" />{copy.reset}
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            {result && (
+                <details className={cardClass}>
+                    <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-800 dark:text-slate-200 sm:px-5">{text.howCalculated}</summary>
+                    <dl className="space-y-4 border-t border-slate-100 px-4 py-4 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-300 sm:px-5 [&_dt]:font-semibold [&_dt]:text-slate-900 dark:[&_dt]:text-slate-100">
+                        {limitedModels && <div>
+                            <dt>{copy.modelLimitations}</dt>
+                            <dd className="mt-1">{result.model_diagnostics?.fcfe?.applicable === false ? copy.bankModelHint : copy.cashflowModelHint}</dd>
+                        </div>}
+                        {valuationPolicy && <div>
+                            <dt>{copy.selectionTitle}</dt>
+                            <dd className="mt-1">
+                                {symbol} {copy.classifiedAs} <strong>{businessType}</strong> {copy.belongsTo} {industryPosition}
+                                {valuationPolicy.icb_rank && valuationPolicy.icb_cohort_count
+                                    ? ` (${copy.sizeRank} #${valuationPolicy.icb_rank}/${valuationPolicy.icb_cohort_count} ${copy.inIndustry})` : ''}. {copy.selectionHint}
+                            </dd>
+                        </div>}
+                        {capm && <div>
+                            <dt>{copy.discountTitle}</dt>
+                            <dd className="mt-1">
+                                Ke {(capm.ke * 100).toFixed(2)}% = Rf {(capm.rf * 100).toFixed(1)}% + β {capm.beta.toFixed(2)} × ERP {(capm.erp * 100).toFixed(1)}%.
+                                {capm.debt_weight ? ` WACC ${(capm.wacc * 100).toFixed(2)}% ${copy.combines} ${((1 - capm.debt_weight) * 100).toFixed(1)}% ${copy.equity} + ${(capm.debt_weight * 100).toFixed(1)}% ${copy.afterTaxDebt}.` : ''} {copy.marketAssumptions}
+                            </dd>
+                        </div>}
+                        {growthSuggestion?.analyst_profit_growth !== undefined && growthSuggestion?.historical_used !== undefined && <div>
+                            <dt>{copy.automaticGrowth}</dt>
+                            <dd className="mt-1">
+                                60% {copy.analystForecast} ({(growthSuggestion.analyst_profit_growth * 100).toFixed(2)}%) + 40% {copy.historicalEpsCagr} ({(growthSuggestion.historical_used * 100).toFixed(2)}%) = {(Number(growthSuggestion.used || 0) * 100).toFixed(2)}%.
+                            </dd>
+                        </div>}
+                        {newsOverlay?.available && <div>
+                            <dt>{copy.newsImpact}</dt>
+                            <dd className="mt-1">
+                                {copy.newsSignal}: <strong>{newsTone}</strong> ({newsOverlay.weighted_score?.toFixed(2) ?? '—'}/10), {copy.basedOn} {newsOverlay.article_count} {copy.articles21Days}.{' '}
+                                {newsOverlay.applicable
+                                    ? <>{copy.reflected} <Upside value={newsOverlay.adjustment_pct * 100} />{newsOverlay.context_target ? <> {copy.to} <strong>{fmt(newsOverlay.context_target)}</strong></> : null}.</>
+                                    : copy.insufficientNews} {copy.newsHint}
+                            </dd>
+                        </div>}
+                    </dl>
+                </details>
             )}
-
-            {scenarioRows.length > 0 && (
-                <Card className="rounded-tremor-default overflow-hidden">
-                    <div className="mb-4 flex items-center justify-between">
-                        <div>
-                            <Title>Scenario Analysis</Title>
-                            <Text className="mt-1 text-xs text-gray-500">Bull/Base/Bear with adjusted growth, discount rates, and comparables factor</Text>
-                        </div>
-                        <Badge color="blue" size="sm">3 scenarios</Badge>
-                    </div>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                        {scenarioRows.map((row) => {
-                            const sc = row.data;
-                            const scVal = calcScenarioWeightedAvg(sc);
-                            const scUp = manualPrice > 0 ? ((scVal - manualPrice) / manualPrice) * 100 : 0;
-                            return (
-                                <div
-                                    key={row.key}
-                                    className={classNames(
-                                        'rounded-lg border p-4',
-                                        row.key === 'base'
-                                            ? 'border-blue-300 bg-blue-50/60 dark:border-blue-700 dark:bg-blue-900/20'
-                                            : row.key === 'bull'
-                                                ? 'border-emerald-200 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-900/20'
-                                                : 'border-rose-200 bg-rose-50/50 dark:border-rose-800 dark:bg-rose-900/20',
-                                    )}
-                                >
-                                    <div className="flex items-center justify-between">
-                                        <Text className="text-xs font-semibold uppercase tracking-wide">{row.label}</Text>
-                                        <Badge color={scUp >= 0 ? 'emerald' : 'rose'} size="xs">{scUp > 0 ? '+' : ''}{scUp.toFixed(1)}%</Badge>
-                                    </div>
-                                    <Metric className="mt-2">{formatPrice(scVal)}</Metric>
-                                    <div className="mt-3 space-y-1 text-[11px] text-gray-600 dark:text-gray-300">
-                                        <div>Growth: {(Number(sc?.assumptions?.growth || 0) * 100).toFixed(2)}%</div>
-                                        <div>WACC: {(Number(sc?.assumptions?.wacc || 0) * 100).toFixed(2)}%</div>
-                                        <div>Req. Return: {(Number(sc?.assumptions?.required_return || 0) * 100).toFixed(2)}%</div>
-                                    </div>
-                                </div>
-                            );
-                        })}
-                    </div>
-                </Card>
-            )}
-
-
-
         </div>
     );
 };

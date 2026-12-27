@@ -1,4 +1,5 @@
 import styles from '../../app/[lang]/stock/[symbol]/page.module.css';
+import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 
@@ -35,7 +36,14 @@ function formatCompact(value: number | undefined, lang: 'vi' | 'en'): string {
     if (!value) return '—';
     if (value >= 1_000_000_000_000) return `${(value / 1_000_000_000_000).toFixed(1)} ${translations[lang].units.trillionVnd}`;
     if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)} ${translations[lang].units.billionVnd}`;
-    return value.toLocaleString(translations[lang].overview.locale, { maximumFractionDigits: 0 });
+    return formatNumber(value, { maximumFractionDigits: 0 });
+}
+
+/** A share count, not money: no VND unit. */
+function formatShares(value: number | undefined, lang: 'vi' | 'en'): string {
+    if (!value) return '—';
+    if (value >= 1_000_000_000) return `${(value / 1_000_000_000).toFixed(1)} ${translations[lang].units.billion}`;
+    return formatNumber(value, { maximumFractionDigits: 0 });
 }
 
 export default function FinancialMetricsPanel({
@@ -65,7 +73,7 @@ export default function FinancialMetricsPanel({
             title: t.valuation,
             metrics: [
                 [t.marketCap, formatCompact(financials.marketCap, lang)],
-                [t.sharesOutstanding, formatCompact(financials.sharesOutstanding, lang)],
+                [t.sharesOutstanding, formatShares(financials.sharesOutstanding, lang)],
                 ['P/E (TTM)', formatRatio(financials.pe)],
                 ['P/B (TTM)', formatRatio(financials.pb)],
             ],

@@ -1,8 +1,5 @@
 import ExcelJS from 'exceljs';
-import { apiFetch } from '@/lib/api/fetch';
 import { saveAs } from 'file-saver';
-import JSZip from 'jszip';
-import { API_BASE } from '@/lib/api/core';
 import { fetchHistoricalStatements, fetchLatestFinancialReportRow } from './data';
 import { BS_ROWS, type CoordRegistry, IS_ROWS, PROJ_YEARS } from './layout';
 import { createAssumptionsSheet } from './sheets/assumptions';
@@ -48,34 +45,16 @@ export class ReportGenerator {
             const buf = await wb.xlsx.writeBuffer();
             const dateStr = new Date().toISOString().split('T')[0];
 
-            // Try R2 raw statements
-            let statementsArrayBuffer: ArrayBuffer | null = null;
-            try {
-                const resp = await apiFetch(
-                    `${API_BASE}/stocks/${encodeURIComponent(symbol)}/report?proxy=1`,
-                    { cache: 'no-store' }
-                );
-                if (resp.ok) statementsArrayBuffer = await resp.arrayBuffer();
-            } catch { /* optional */ }
-
-            if (statementsArrayBuffer) {
-                const zip = new JSZip();
-                zip.file(`${symbol}_Valuation_Model_${dateStr}.xlsx`, buf);
-                zip.file(`${symbol}_Financial_Statements.xlsx`, statementsArrayBuffer);
-                const blob = await zip.generateAsync({ type: 'blob' });
-                saveAs(blob, `${symbol}_Valuation_Package_${dateStr}.zip`);
-            } else {
-                const blob = new Blob([buf], {
-                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-                });
-                saveAs(blob, `${symbol}_Valuation_Model_${dateStr}.xlsx`);
-            }
+            saveAs(new Blob([buf], {
+                type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            }), `${symbol}_Valuation_Model_${dateStr}.xlsx`);
             this.showStatus('Financial model downloaded!', 'success');
 
         } catch (err: unknown) {
             const msg = err instanceof Error ? err.message : String(err);
             console.error('ReportGenerator error:', err);
             this.showStatus('Error generating report: ' + msg, 'error');
+            throw err;
         }
     }
 

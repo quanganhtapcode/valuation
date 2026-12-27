@@ -224,7 +224,21 @@ const vi = {
         }
     },
     "components_StockDetail_ValuationTab": {
-        "exportMissing": "Chưa có dữ liệu định giá để xuất. Vui lòng bấm Phân tích trước.",
+        "downloadExcel": "Tải Excel",
+        "exporting": "Đang tạo file…",
+        "bear": "Thận trọng",
+        "base": "Cơ sở",
+        "bull": "Lạc quan",
+        "growth": "Tăng trưởng",
+        "versusPrice": "So với giá",
+        "notApplicable": "Không áp dụng",
+        "sectorWeights": "Trọng số theo ngành. Bỏ chọn mô hình để loại khỏi kết quả.",
+        "equalWeights": "Trọng số chia đều cho các mô hình được chọn.",
+        "recalculate": "Giả định đã đổi. Bấm Tính lại để cập nhật kết quả.",
+        "calculate": "Tính lại",
+        "calculating": "Đang tính…",
+        "howCalculated": "Cách tính và giả định",
+        "exportMissing": "Chưa có dữ liệu định giá để xuất. Vui lòng bấm Tính lại trước.",
         "exportFailed": "Lỗi xuất báo cáo: "
     },
     "components_Navbar": {
@@ -655,7 +669,21 @@ const en = {
         }
     },
     "components_StockDetail_ValuationTab": {
-        "exportMissing": "There is no valuation to export yet. Run Analyze first.",
+        "downloadExcel": "Download Excel",
+        "exporting": "Preparing file…",
+        "bear": "Bear",
+        "base": "Base",
+        "bull": "Bull",
+        "growth": "Growth",
+        "versusPrice": "vs price",
+        "notApplicable": "Not applicable",
+        "sectorWeights": "Weights follow the sector. Untick a model to leave it out.",
+        "equalWeights": "Weights are split equally across the selected models.",
+        "recalculate": "Assumptions changed. Select Recalculate to update the result.",
+        "calculate": "Recalculate",
+        "calculating": "Calculating…",
+        "howCalculated": "Method and assumptions",
+        "exportMissing": "There is no valuation to export yet. Select Recalculate first.",
         "exportFailed": "Report export failed: "
     },
     "components_Navbar": {

@@ -5,6 +5,7 @@ import { mergeLiveCandle, type LiveQuote, type DailyCandle } from '@/lib/market/
 import { chartColors, getChartTheme, chartTooltipClass } from '@/lib/chartTheme';
 
 import { useEffect, useRef, useState, useMemo } from 'react';
+import { formatNumber } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { ALL_IDS, IndicatorLegend, IndicatorMenu, useIndicators, type IndicatorValue } from '@/components/Indicators';
 import { localizedCopy } from '@/lib/i18n/copy';
@@ -95,7 +96,7 @@ function formatVolume(value: number): string {
 }
 
 function formatPrice(value: number): string {
-    return value.toLocaleString('vi-VN', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    return formatNumber(value, { minimumFractionDigits: 0, maximumFractionDigits: 0 });
 }
 
 function formatDate(time: Time): string {
