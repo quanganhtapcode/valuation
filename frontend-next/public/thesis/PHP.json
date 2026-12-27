@@ -1,0 +1,152 @@
+{
+  "symbol": "PHP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Liên doanh bến nước sâu Lạch Huyện tăng mạnh sản lượng đến 2027",
+        "en": "The Lach Huyen deep-water venture ramps up strongly into 2027",
+        "cn": "Lach Huyen深水合资码头放量持续至2027年"
+      },
+      "text": {
+        "vi": "Bến 3–4 Lạch Huyện có công suất 1,1 triệu TEU/năm. Sản lượng dự báo tăng từ 700.000 TEU năm 2026 lên 1 triệu năm 2027, có thể giảm định phí mỗi TEU. PHP hưởng phần lãi sau chi phí tương ứng với tỷ lệ sở hữu 51%.",
+        "en": "Lach Huyen berths 3–4 have annual capacity of 1.1 million TEU. Forecast throughput rises from 700,000 TEU in 2026 to 1 million in 2027, which can spread fixed costs. PHP shares in earnings after costs through its 51% stake.",
+        "cn": "Lach Huyen 3至4号泊位年能力110万标箱，吞吐量预计从2026年的70万增至2027年的100万标箱。货量上升可摊薄单位固定成本，PHP按51%持股比例享有扣除成本后的收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "date": "2026-11-22",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Bến số 3, 4 Lạch Huyện tạo cú hích, Cảng Hải Phòng (PHP) tăng tốc với loạt dự án mới",
+          "date": "2026-06-13",
+          "url": "https://tapchicongthuong.vn/ben-so-3--4-lach-huyen-tao-cu-hich--cang-hai-phong--php--tang-toc-voi-loat-du-an-moi-525571.htm"
+        }
+      ],
+      "watch": {
+        "vi": "Bến 3–4 hụt mức dự báo 1 triệu TEU năm 2027 hoặc biên khai thác giảm.",
+        "en": "Berths 3–4 miss the 2027 forecast of 1 million TEU or terminal margins contract.",
+        "cn": "3至4号泊位2027年吞吐量低于预测的100万标箱，或码头利润率下滑。"
+      },
+      "driver": "margin"
+    },
+    {
+      "title": {
+        "vi": "Công suất cảng khu vực căng dần đến 2028, thuận lợi cho bến hiện hữu",
+        "en": "Tighter port capacity to 2028 favours existing berths",
+        "cn": "至2028年港口运力趋紧，利好现有泊位"
+      },
+      "text": {
+        "vi": "Mức sử dụng công suất khu vực được dự báo tăng từ 72% năm 2026 lên khoảng 98% năm 2028. Nếu nguồn cung bến nước sâu tăng chậm hơn lượng hàng, PHP có thể giữ phí xếp dỡ và giành thêm hàng tại các bến còn công suất.",
+        "en": "Regional utilisation is forecast to rise from 72% in 2026 to about 98% in 2028. If deep-water capacity grows more slowly than cargo, PHP can protect handling rates and win volumes at berths with spare capacity.",
+        "cn": "区域利用率预计从2026年的72%升至2028年的约98%。若深水泊位供应增长慢于货量，PHP有望稳住装卸费，并在尚有余量的泊位争取货源。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "date": "2026-11-22",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        }
+      ],
+      "watch": {
+        "vi": "Mức sử dụng công suất khu vực thấp hơn dự báo và phí xếp dỡ hoặc sản lượng PHP giảm.",
+        "en": "Regional utilisation falls short of forecasts and PHP’s throughput or handling rates decline.",
+        "cn": "区域利用率低于预测，且PHP吞吐量或装卸费下降。"
+      },
+      "driver": "revenue"
+    },
+    {
+      "title": {
+        "vi": "Bạch Đằng đặt mục tiêu mở bến đầu tiên cuối 2027",
+        "en": "Bach Dang targets opening its first berth in late 2027",
+        "cn": "Bach Dang港首个泊位目标2027年底投运"
+      },
+      "text": {
+        "vi": "PHP dự kiến góp 640 tỷ đồng để nắm 51% đơn vị khai thác cảng Bạch Đằng, với công suất thiết kế khoảng 700.000 TEU/năm và mục tiêu mở bến đầu tiên cuối 2027. Lợi ích cho cổ đông phụ thuộc vào nguồn hàng đủ bù chi phí vận hành, khấu hao và chi phí vốn.",
+        "en": "PHP plans VND640bn for 51% of the Bach Dang port operator, with roughly 700,000 TEU of annual capacity and a first berth targeted for late 2027. Returns depend on bringing in enough cargo to cover operating costs, depreciation and the cost of capital.",
+        "cn": "PHP计划出资6,400亿越南盾持有Bach Dang港运营方51%股权，设计年能力约70万标箱，首泊位目标2027年底投运。股东回报取决于货源能否覆盖运营、折旧和资金成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Bến số 3, 4 Lạch Huyện tạo cú hích, Cảng Hải Phòng (PHP) tăng tốc với loạt dự án mới",
+          "date": "2026-06-13",
+          "url": "https://tapchicongthuong.vn/ben-so-3--4-lach-huyen-tao-cu-hich--cang-hai-phong--php--tang-toc-voi-loat-du-an-moi-525571.htm"
+        }
+      ],
+      "watch": {
+        "vi": "Bến đầu tiên lùi qua cuối 2027 hoặc vốn góp của PHP vượt 640 tỷ đồng.",
+        "en": "The first berth slips past late 2027 or PHP’s equity contribution exceeds VND640bn.",
+        "cn": "首个泊位延至2027年底之后投运，或PHP出资超过6,400亿越南盾。"
+      },
+      "driver": "capital"
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Bến mới ở Lạch Huyện làm cạnh tranh gay gắt từ 2029",
+        "en": "New Lach Huyen berths sharpen competition from 2029",
+        "cn": "Lach Huyen新泊位自2029年起加剧竞争"
+      },
+      "text": {
+        "vi": "Công suất Lạch Huyện có thể tăng từ 4,8 lên 9 triệu TEU/năm vào 2031, kéo công suất sử dụng về 83–84% năm 2030 và thu hẹp dư địa tăng giá.",
+        "en": "Lach Huyen capacity could rise from 4.8 to 9 million TEU a year by 2031, pulling utilisation back to 83–84% in 2030 and limiting price increases.",
+        "cn": "Lach Huyen年能力到2031年或从480万增至900万TEU，2030年利用率回落至83%至84%，涨价空间受限。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "date": "2026-11-22",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cảng sông của công ty mất dần hàng vì tàu ngày càng lớn",
+        "en": "River terminals are losing cargo as ships grow larger",
+        "cn": "船舶大型化使公司内河码头流失货源"
+      },
+      "text": {
+        "vi": "Các bến sông như Tân Vũ, Chùa Vẽ, Đình Vũ hạn chế độ sâu luồng, không đón được tàu lớn, nên chịu áp lực giảm sản lượng khi bến nước sâu mở thêm từ 2029.",
+        "en": "River berths such as Tan Vu, Chua Ve and Dinh Vu have shallow channels and cannot take large ships, so volumes face pressure as deep-water berths multiply from 2029.",
+        "cn": "Tan Vu、Chua Ve、Dinh Vu等内河泊位航道浅、无法停靠大船，2029年起深水泊位增加后货量承压。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "date": "2026-11-22",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Liên doanh phụ thuộc nhiều vào nguồn hàng của MSC",
+        "en": "The joint venture relies heavily on MSC cargo",
+        "cn": "合资码头高度依赖MSC货源"
+      },
+      "text": {
+        "vi": "Bến 3–4 Lạch Huyện hợp tác với đơn vị khai thác cảng thuộc MSC, nên việc hãng điều chỉnh tuyến hoặc giảm hàng sẽ ảnh hưởng trực tiếp mục tiêu 1 triệu TEU.",
+        "en": "Berths 3–4 are partnered with MSC's terminal arm, so any change in the line's routes or cargo would directly hit the 1 million TEU outlook.",
+        "cn": "3至4号泊位与MSC旗下码头运营商合作，该航运公司若调整航线或减少货量，将直接影响100万TEU目标。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "date": "2026-11-22",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        }
+      ]
+    }
+  ]
+}

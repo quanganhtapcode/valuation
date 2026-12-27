@@ -1,0 +1,186 @@
+{
+  "symbol": "VHM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Hàng đã bán chờ bàn giao hỗ trợ lợi nhuận 2027",
+        "en": "Sold homes awaiting handover support 2027 earnings",
+        "cn": "已售待交付房源支撑2027年盈利"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, giá trị đã bán chưa ghi nhận đạt 185.600 tỷ đồng, gấp 1,7 lần bình quân 2021–2025. Bán lô lớn thường ghi nhận sau 3–6 tháng, bán lẻ sau 12–18 tháng. Khi đủ điều kiện ghi nhận, các giao dịch này tạo doanh thu và lợi nhuận gộp trong 2027.",
+        "en": "Unbilled sales reached VND 185.6 trillion at end-Q3 2026, 1.7 times the 2021–2025 average. Bulk deals typically convert in 3–6 months and retail sales in 12–18 months. As those sales qualify for recognition in 2027, they support revenue and gross profit.",
+        "cn": "截至2026年第三季度末，已售未确认金额为185.6万亿越南盾，是2021至2025年均值的1.7倍。大宗销售通常在3至6个月内确认，零售为12至18个月。相关交易若在2027年满足确认条件，将支撑收入与毛利。"
+      },
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ghi nhận năm 2027 từ hàng đã bán cuối quý 3/2026. Dưới khoảng 122.000 tỷ đồng hàm ý bàn giao chậm hơn dự phóng.",
+        "en": "Track 2027 revenue from the end-Q3 2026 backlog. Below roughly VND 122 trillion would signal slower conversion than forecast.",
+        "cn": "跟踪2026年第三季度末订单在2027年确认的收入。低于约122万亿越南盾意味着转化慢于预期。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinhomes",
+          "title": "3Q2026 Earnings Presentation",
+          "url": "https://storage.googleapis.com/vinhomes-data-02/261021_VHM_3Q2026_Earnings%20Presentation%20Draft%202.pdf"
+        },
+        {
+          "publisher": "MBS Research",
+          "title": "VHM: Triển vọng dài hạn tích cực nhờ mô hình TOD",
+          "url": "https://www.mbs.com.vn/files/uploads/2026/12/VHM_BCPT_20261210.pdf",
+          "date": "2026-12-10"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VIC, VHM, VRE – Property-driven earnings and continued capital investment",
+          "url": "https://www.vietcap.com.vn/en/research-center/vic-vhm-vre-property-driven-earnings-industrial-segment-progressing-toward-breakeven-continued-capital-investment-update-vhm",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mở bán dự án mới bổ sung nguồn thu các năm tới",
+        "en": "New launches replenish sales for future years",
+        "cn": "新项目开售补充后续年度收入"
+      },
+      "text": {
+        "vi": "Doanh số ký hợp đồng 9 tháng 2026 đạt 219.600 tỷ đồng, tăng 35%. Global Centre, Phước Vĩnh Tây và Tuyên Quang có thể bổ sung doanh số 2027. Các dự báo 2027 trải từ 198.000 đến 341.000 tỷ đồng, cho thấy quy mô cơ hội và độ nhạy của lợi nhuận tương lai với tiến độ mở bán.",
+        "en": "Contracted sales rose 35% to VND 219.6 trillion in 9M 2026. Global Centre, Phuoc Vinh Tay and Tuyen Quang could add to 2027 presales. Forecasts span VND 198–341 trillion, showing the scale of the pipeline and how future profit depends on launch execution.",
+        "cn": "2026年前九个月，签约销售额同比增长35%至219.6万亿越南盾。环球中心、Phuoc Vinh Tay和宣光项目有望贡献2027年预售。全年预售预测为198至341万亿越南盾，未来利润取决于开盘进度。"
+      },
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi mở bán Global Centre và doanh số ký hợp đồng 2027. Nếu doanh số thấp hơn 198.000 tỷ đồng, nguồn thu tương lai suy yếu.",
+        "en": "Track the Global Centre launch and 2027 contracted sales. Sales below VND 198 trillion would weaken future revenue visibility.",
+        "cn": "跟踪环球中心开盘及2027年签约销售额。若低于198万亿越南盾，后续收入支撑减弱。"
+      },
+      "sources": [
+        {
+          "publisher": "MBS Research",
+          "title": "VHM: Triển vọng dài hạn tích cực nhờ mô hình TOD",
+          "url": "https://www.mbs.com.vn/files/uploads/2026/12/VHM_BCPT_20261210.pdf",
+          "date": "2026-12-10"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VIC, VHM, VRE – Property-driven earnings and continued capital investment",
+          "url": "https://www.vietcap.com.vn/en/research-center/vic-vhm-vre-property-driven-earnings-industrial-segment-progressing-toward-breakeven-continued-capital-investment-update-vhm",
+          "date": "2026-12-02"
+        },
+        {
+          "publisher": "SSI Research",
+          "title": "VHM – Scaling Up Through Accelerated Mega-Project Development",
+          "url": "https://www.ssi.com.vn/en/organization-customer/company-report",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tỷ trọng bất động sản giúp duy trì biên gộp cao",
+        "en": "Property revenue mix helps sustain gross margins",
+        "cn": "房地产业务占比支撑毛利率"
+      },
+      "text": {
+        "vi": "Tỷ trọng doanh thu bất động sản tăng đã giúp cải thiện biên gộp quý 3/2026. Biên gộp dự phóng 2027 là 47%, thấp hơn mức 55% dự phóng năm 2026 nhưng cao hơn mức 30% năm 2025. Cơ cấu doanh thu này có thể giữ lợi nhuận gộp trên mỗi đồng doanh thu cao hơn năm 2025.",
+        "en": "A larger contribution from property sales lifted Q3 2026 gross margin. The 2027 forecast is 47%, down from 55% projected for 2026 but above 30% in 2025. The sales mix could preserve higher gross profit per dong of revenue than in 2025.",
+        "cn": "房地产业务收入占比上升，推动2026年第三季度毛利率改善。2027年预测毛利率为47%，低于2026年预测的55%，仍高于2025年的30%。这一收入结构有望维持高于2025年的单位收入毛利。"
+      },
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp cả năm 2027. Nếu dưới mức dự phóng 47%, lợi thế về cơ cấu doanh thu yếu hơn kỳ vọng.",
+        "en": "Track FY2027 gross margin. A result below the 47% forecast would show a weaker contribution from the sales mix.",
+        "cn": "跟踪2027年全年毛利率。低于预测的47%意味着收入结构对毛利的支撑弱于预期。"
+      },
+      "sources": [
+        {
+          "publisher": "MBS Research",
+          "title": "VHM: Triển vọng dài hạn tích cực nhờ mô hình TOD",
+          "url": "https://www.mbs.com.vn/files/uploads/2026/12/VHM_BCPT_20261210.pdf",
+          "date": "2026-12-10"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chậm bàn giao dời lợi nhuận sang kỳ sau",
+        "en": "Handover delays can push profit into later periods",
+        "cn": "交付延迟可能推迟利润确认"
+      },
+      "text": {
+        "vi": "Nếu bàn giao Hạ Long hoặc Green Paradise chậm và doanh thu 2027 từ hàng đã bán cuối quý 3/2026 dưới khoảng 122.000 tỷ đồng, một phần lợi nhuận có thể dời sang 2028.",
+        "en": "If Ha Long or Green Paradise handovers slip and the end-Q3 2026 backlog yields less than VND 122 trillion in 2027 revenue, some profit could move into 2028.",
+        "cn": "若下龙或Green Paradise交付延迟，且2026年第三季度末订单在2027年确认的收入不足约122万亿越南盾，部分利润可能推迟至2028年。"
+      },
+      "sources": [
+        {
+          "publisher": "MBS Research",
+          "title": "VHM: Triển vọng dài hạn tích cực nhờ mô hình TOD",
+          "url": "https://www.mbs.com.vn/files/uploads/2026/12/VHM_BCPT_20261210.pdf",
+          "date": "2026-12-10"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VIC, VHM, VRE – Property-driven earnings and continued capital investment",
+          "url": "https://www.vietcap.com.vn/en/research-center/vic-vhm-vre-property-driven-earnings-industrial-segment-progressing-toward-breakeven-continued-capital-investment-update-vhm",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi vay mua nhà cao có thể làm yếu bán lẻ",
+        "en": "Costly mortgages could slow retail presales",
+        "cn": "按揭利率高企可能拖慢零售预售"
+      },
+      "text": {
+        "vi": "Bán lẻ chiếm 81% doanh số quý 3/2026. Nếu doanh số cả năm 2027 dưới 198.000 tỷ đồng, lãi vay cao và sức mua yếu có thể thu hẹp nguồn doanh thu kỳ sau.",
+        "en": "Retail made up 81% of Q3 2026 presales. If total 2027 presales fall below VND 198 trillion, expensive mortgages and weak demand could leave less revenue for later periods.",
+        "cn": "零售占2026年第三季度预售额的81%。若2027年总预售低于198万亿越南盾，高按揭利率和需求疲弱可能压缩后续收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinhomes",
+          "title": "3Q2026 Earnings Presentation",
+          "url": "https://storage.googleapis.com/vinhomes-data-02/261021_VHM_3Q2026_Earnings%20Presentation%20Draft%202.pdf"
+        },
+        {
+          "publisher": "MBS Research",
+          "title": "VHM: Triển vọng dài hạn tích cực nhờ mô hình TOD",
+          "url": "https://www.mbs.com.vn/files/uploads/2026/12/VHM_BCPT_20261210.pdf",
+          "date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đòn bẩy cao làm tăng gánh nặng tài chính",
+        "en": "High leverage raises the financing burden",
+        "cn": "高杠杆加重融资负担"
+      },
+      "text": {
+        "vi": "Nợ vay ròng trên vốn chủ tăng từ 38,1% cuối 2025 lên 64,5% cuối quý 3/2026. Nếu tỷ lệ vượt 64,5% cuối 2027, chi phí lãi vay có thể tiếp tục gây sức ép lên lợi nhuận.",
+        "en": "Net debt to equity rose from 38.1% at end-2025 to 64.5% at end-Q3 2026. If leverage exceeds 64.5% at end-2027, interest costs may keep weighing on profit.",
+        "cn": "净债务与权益之比从2025年底的38.1%升至2026年第三季度末的64.5%。若2027年底超过64.5%，利息支出可能继续压制利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "VHM – Báo cáo KQKD quý III/2026 và gặp gỡ nhà đầu tư",
+          "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/vhm-loi-nhuan-9t-2026-vuot-du-bao-ca-nam-nho-ghi-nhan-doanh-thu-ban-lo-lon-doanh-so-ban-le-bds-cai-thien-manh-trong-quy-3-bao-cao-kqkd-bao-cao-gap-go-ndt",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VIC, VHM, VRE – Property-driven earnings and continued capital investment",
+          "url": "https://www.vietcap.com.vn/en/research-center/vic-vhm-vre-property-driven-earnings-industrial-segment-progressing-toward-breakeven-continued-capital-investment-update-vhm",
+          "date": "2026-12-02"
+        }
+      ]
+    }
+  ]
+}

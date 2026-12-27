@@ -1,0 +1,145 @@
+{
+  "symbol": "VGR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Luồng sâu hơn giúp cảng đón tàu lớn từ cuối 2026",
+        "en": "A deeper channel brings larger ships from late 2026",
+        "cn": "航道加深，自2026年末起可接靠大船"
+      },
+      "text": {
+        "vi": "Nạo vét luồng trước bến từ -7 m xuống -8,5 m nhằm tiếp nhận tàu đến 55.000 DWT. Với mức sử dụng 85,7% năm 2025, tàu lớn giúp tăng lãi nếu mang thêm TEU tính phí hoặc giảm chi phí mỗi TEU trong giới hạn cầu bến và bãi.",
+        "en": "Dredging the channel from −7 m to −8.5 m is intended to accommodate ships up to 55,000 DWT. The port ran at 85.7% utilisation in 2025. Larger calls help earnings if they add billable TEU or cut cost per TEU within berth and yard limits.",
+        "cn": "泊位前航道由负7米加深至负8.5米，目标接靠5.5万载重吨船舶。2025年利用率为85.7%。在泊位和堆场容量允许时，大船带来的额外计费货量或单位成本下降可支撑利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mở rộng chuỗi giá trị từ cảng biển sang vận tải container, Viconship (VSC) hướng đến mức lãi nghìn tỷ",
+          "date": "2026-09-17",
+          "url": "https://nguoiquansat.vn/mo-rong-chuoi-gia-tri-tu-cang-bien-sang-van-tai-container-viconship-vsc-huong-den-muc-lai-nghin-ty-316741.html"
+        }
+      ],
+      "watch": {
+        "vi": "Lượt tàu lớn tăng sau nạo vét nhưng TEU qua cảng không tăng so với cùng kỳ.",
+        "en": "Larger-ship calls rise after dredging, but port TEU volumes fail to grow year on year.",
+        "cn": "疏浚后大船靠泊次数增加，但港口标箱量同比未增长。"
+      },
+      "driver": "revenue"
+    },
+    {
+      "title": {
+        "vi": "Công suất cảng Hải Phòng căng dần đến 2028 hỗ trợ sản lượng",
+        "en": "Tightening Hai Phong port capacity supports volume to 2028",
+        "cn": "至2028年海防港运力趋紧支撑吞吐量"
+      },
+      "text": {
+        "vi": "Mức sử dụng công suất khu vực được dự báo tăng từ 72% năm 2026 lên khoảng 98% năm 2028. Khi các cảng cạnh tranh ít chỗ trống, VGR có thể giữ khách và duy trì phí xếp dỡ, qua đó hỗ trợ biên gộp nếu kiểm soát được chi phí.",
+        "en": "Regional utilisation is forecast to rise from 72% in 2026 to about 98% in 2028. Less spare capacity at competing terminals can help VGR retain customers and defend handling rates, supporting gross margin if it controls costs.",
+        "cn": "区域利用率预计从2026年的72%升至2028年的约98%。竞争码头的闲置运力减少，有助于VGR留住客户并稳住装卸费；控制成本可支撑毛利率。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "date": "2026-11-22",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        }
+      ],
+      "watch": {
+        "vi": "Phí xếp dỡ bình quân hoặc biên gộp của VGR giảm dù công suất khu vực căng hơn.",
+        "en": "VGR’s average handling fee or gross margin falls despite tighter regional capacity.",
+        "cn": "区域泊位趋紧，但VGR平均装卸费或毛利率下降。"
+      },
+      "driver": "margin"
+    },
+    {
+      "title": {
+        "vi": "Tiền mặt lớn và không nợ vay tạo nguồn thu và cổ tức",
+        "en": "Large cash and no bank debt support income and dividends",
+        "cn": "现金充裕且无银行借款，支撑收益与分红"
+      },
+      "text": {
+        "vi": "Cuối tháng 6/2026, công ty có 708,7 tỷ đồng tiền và đầu tư ngắn hạn, không vay ngân hàng. Kế hoạch mua 200 tỷ đồng trái phiếu lãi 11,5%/năm có thể tăng thu nhập. Tiền dành cho cổ tức phụ thuộc vào thu tiền đúng hạn và nhu cầu vốn của cảng.",
+        "en": "At end-June 2026, VGR held VND708.7bn in cash and short-term investments with no bank debt. The planned VND200bn bond purchase at 11.5% annually could raise income. Cash available for dividends depends on timely payment and port capital needs.",
+        "cn": "2026年6月底，VGR持有现金及短期投资7,087亿越南盾，无银行借款。拟买入2,000亿越南盾、年息11.5%的债券，可增加收益。可用于分红的现金取决于回款和港口资金需求。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "VGR: Cảng Xanh Vip muốn đầu tư thứ cấp 200 tỷ đồng trái phiếu với lãi suất 11,5%/năm",
+          "date": "2026-08-25",
+          "url": "https://fireant.vn/bai-viet/vgr-cang-xanh-vip-muon-dau-tu-thu-cap-200-ty-dong-trai-phieu-voi-lai-suat-11-5-nam/41570123"
+        }
+      ],
+      "watch": {
+        "vi": "Tiền và đầu tư ngắn hạn giảm so với cùng kỳ hoặc trái phiếu chậm trả lãi hay gốc.",
+        "en": "Cash and short-term investments decline year on year or bond payments are late.",
+        "cn": "现金及短期投资同比减少，或债券本息逾期。"
+      },
+      "driver": "cashflow"
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Bến nước sâu mới ở Lạch Huyện đe dọa nguồn hàng cảng sông",
+        "en": "New deep-water berths threaten river-port cargo",
+        "cn": "深水新泊位威胁内河港货源"
+      },
+      "text": {
+        "vi": "Công suất Lạch Huyện có thể tăng từ 4,8 lên 9 triệu TEU/năm vào 2031, với bến mới từ 2029, gây áp lực lên các cảng sông khu Đình Vũ.",
+        "en": "Lach Huyen capacity could rise from 4.8 to 9 million TEU a year by 2031, with new berths from 2029, pressing river ports in the Dinh Vu area.",
+        "cn": "Lach Huyen年能力到2031年或从480万增至900万TEU，2029年起新泊位投运，挤压Dinh Vu一带内河港。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "date": "2026-11-22",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận 2025 cao nhờ các khoản không lặp lại",
+        "en": "2025 profit was boosted by items that will not repeat",
+        "cn": "2025年利润受一次性因素抬高"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 đặt lãi trước thuế 371 tỷ đồng, giảm 33,6%, vì 2025 hưởng bảo hiểm bồi thường bão Yagi, tài sản hết khấu hao và biểu giá mới.",
+        "en": "The 2026 plan sets pretax profit at VND371bn, down 33.6%, as 2025 benefited from Typhoon Yagi insurance, fully depreciated assets and new tariffs.",
+        "cn": "2026年计划税前利润3,710亿越南盾，下降33.6%，因2025年受益于台风Yagi保险赔款、资产折旧完毕及新费率。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Cảng Xanh VIP (VGR) lên kế hoạch lợi nhuận 2026 giảm sâu, trước thềm chuyển sàn HoSE",
+          "url": "https://doanhnhan.baophapluat.vn/cang-xanh-vip-vgr-len-ke-hoach-loi-nhuan-2026-giam-sau-truoc-them-chuyen-san-hose.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Một phần tiền nhàn rỗi dồn vào trái phiếu một doanh nghiệp",
+        "en": "Idle cash is being concentrated in one issuer's bonds",
+        "cn": "部分闲置资金集中投向单一发行人债券"
+      },
+      "text": {
+        "vi": "Khoản 200 tỷ đồng trái phiếu Đô thị Du lịch Cần Giờ được bảo đảm bằng cổ phiếu VIC, nên rủi ro thu hồi gắn với tổ chức phát hành và giá tài sản bảo đảm.",
+        "en": "The VND200bn of Can Gio Tourist City bonds is secured by VIC shares, so recovery depends on the issuer and on the value of that collateral.",
+        "cn": "2,000亿越南盾Can Gio旅游城市债券以VIC股票作担保，回收取决于发行人及担保物价值。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "VGR: Cảng Xanh Vip muốn đầu tư thứ cấp 200 tỷ đồng trái phiếu với lãi suất 11,5%/năm",
+          "date": "2026-08-25",
+          "url": "https://fireant.vn/bai-viet/vgr-cang-xanh-vip-muon-dau-tu-thu-cap-200-ty-dong-trai-phieu-voi-lai-suat-11-5-nam/41570123"
+        }
+      ]
+    }
+  ]
+}

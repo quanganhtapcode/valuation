@@ -1,0 +1,158 @@
+{
+  "symbol": "HPA",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Sản lượng heo phục hồi giúp trang trại phân bổ chi phí tốt hơn",
+        "en": "Recovering hog volumes spread farm costs over more animals",
+        "cn": "生猪销量恢复有助于摊薄养殖成本"
+      },
+      "text": {
+        "vi": "Sau khi trại Minh Đức hoạt động trở lại, HPA bán hơn 151.000 con heo quý III/2026, tăng 47% so với quý II. Nếu duy trì được sản lượng, chi phí cố định trên mỗi con có thể giảm trong năm 2027 ngay cả khi giá heo đi ngang.",
+        "en": "Following the Minh Duc restart, HPA sold over 151,000 pigs in Q3 2026, up 47% from Q2. Sustained output could lower fixed costs per animal in 2027 even if hog prices stay flat.",
+        "cn": "明德农场复产后，HPA于2026年三季度销售逾15.1万头猪，环比增长47%。若维持产量，即使2027年猪价持平，每头猪分摊的固定成本也可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Nông nghiệp Hòa Phát",
+          "title": "Kết quả kinh doanh 9 tháng năm 2026",
+          "date": "2026-10-26",
+          "url": "https://nongnghiep.hoaphat.com.vn/tin-tuc/nong-nghiep-hoa-phat-lai-948-ty-dong-sau-9-thang-hoan-thanh-94-ke-hoach-nam.html"
+        },
+        {
+          "publisher": "Nông nghiệp Hòa Phát",
+          "title": "HPA dự báo giá heo năm 2027 tương đương năm 2026",
+          "date": "2026-08-13",
+          "url": "https://nongnghiep.hoaphat.com.vn/tin-tuc/hpa-du-bao-gia-heo-nam-2027-tuong-duong-nam-2026.html"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "So sánh số heo bán và giá thành mỗi kg qua các quý. Chi phí đơn vị tăng sẽ làm yếu luận điểm phục hồi.",
+        "en": "Compare quarterly hog sales and unit costs. Rising cost per kg would weaken the recovery case.",
+        "cn": "比较季度销量与每公斤成本，单位成本上升会削弱复苏逻辑。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Bán giống kèm thức ăn giúp tăng tỷ trọng cám có biên lợi nhuận cao",
+        "en": "Piglet sales can shift the feed mix towards higher margins",
+        "cn": "仔猪配套销售有望提高高毛利饲料占比"
+      },
+      "text": {
+        "vi": "Trong 9 tháng 2026, HPA bán ra ngoài hơn 143.000 tấn cám, tăng gần 11%. Bán kèm thức ăn cho khách mua giống giúp mở rộng đầu ra cho cám heo, vốn có biên lợi nhuận cao hơn cám gia cầm. Trang trại nội bộ duy trì sản lượng nền cho nhà máy.",
+        "en": "External feed sales grew nearly 11% to over 143,000 tonnes in the first nine months of 2026. Bundling feed with piglets favours higher-margin pig feed over poultry feed. HPA’s own farms provide steady base demand for its mills.",
+        "cn": "2026年前九个月，饲料外销量增长近11%，超过14.3万吨。向仔猪客户配套销售可提高利润率较高的猪饲料占比，自有农场也为工厂提供基础需求。"
+      },
+      "sources": [
+        {
+          "publisher": "Nông nghiệp Hòa Phát",
+          "title": "Kết quả kinh doanh 9 tháng năm 2026",
+          "date": "2026-10-26",
+          "url": "https://nongnghiep.hoaphat.com.vn/tin-tuc/nong-nghiep-hoa-phat-lai-948-ty-dong-sau-9-thang-hoan-thanh-94-ke-hoach-nam.html"
+        },
+        {
+          "publisher": "Nông nghiệp Hòa Phát",
+          "title": "HPA dự báo giá heo năm 2027 tương đương năm 2026",
+          "date": "2026-08-13",
+          "url": "https://nongnghiep.hoaphat.com.vn/tin-tuc/hpa-du-bao-gia-heo-nam-2027-tuong-duong-nam-2026.html"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Nếu lượng cám bán ngoài tăng nhưng biên lợi nhuận mảng cám giảm, kiểm tra giá ngũ cốc và cơ cấu sản phẩm.",
+        "en": "If external feed volumes rise but margins fall, check grain prices and the product mix.",
+        "cn": "若饲料外销量增加但利润率下降，需检查谷物价格与产品结构。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Cổ tức tiền mặt phụ thuộc vào dòng tiền còn lại sau đầu tư",
+        "en": "Cash returns depend on funds left after investment",
+        "cn": "现金分红取决于投资后剩余现金"
+      },
+      "text": {
+        "vi": "HPA công bố tạm ứng cổ tức 2026 ở mức 1.800 đồng/cổ phiếu, tương đương 513 tỷ đồng. Chính sách chia tiền theo lợi nhuận đến 2030 cho phép cổ đông nhận tiền trong giai đoạn mở rộng nếu dòng tiền sau đầu tư đủ trang trải.",
+        "en": "HPA announced a 2026 interim dividend of VND 1,800 per share, or VND 513 billion. Its profit-linked policy through 2030 could keep cash flowing to shareholders during expansion if cash after investment covers payouts.",
+        "cn": "HPA宣布2026年中期每股派息1,800越南盾，合计5,130亿越南盾。若投资后现金充足，持续至2030年的利润挂钩分红政策有望在扩张期为股东提供现金回报。"
+      },
+      "sources": [
+        {
+          "publisher": "Nông nghiệp Hòa Phát",
+          "title": "Cổ đông Nông nghiệp Hòa Phát sắp nhận 513 tỷ đồng cổ tức",
+          "date": "2026-11-12",
+          "url": "https://nongnghiep.hoaphat.com.vn/tin-tuc/co-dong-nong-nghiep-hoa-phat-sap-nhan-513-ty-dong-co-tuc.html"
+        }
+      ],
+      "driver": "cashflow",
+      "watch": {
+        "vi": "So sánh dòng tiền kinh doanh sau chi đầu tư với cổ tức tiền mặt. Thiếu hụt kéo dài làm giảm khả năng duy trì mức chia.",
+        "en": "Compare operating cash after capex with dividends. Persistent shortfalls would put payouts at risk.",
+        "cn": "对比扣除资本开支后的经营现金与股息，持续缺口将影响分红。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận tập trung ở mảng heo",
+        "en": "Profits depend heavily on hog prices",
+        "cn": "利润依赖猪价"
+      },
+      "text": {
+        "vi": "Mảng heo đóng góp 67% lợi nhuận nửa đầu 2026 nên giá heo giảm khi nguồn cung hồi phục có thể kéo lợi nhuận toàn công ty đi xuống.",
+        "en": "Hogs generated 67% of first-half 2026 profit, so lower prices as supply recovers could reduce group earnings.",
+        "cn": "养猪业务占2026年上半年利润的67%，若供应回升导致猪价下跌，公司整体利润可能下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "Nông nghiệp Hòa Phát",
+          "title": "HPA dự báo giá heo năm 2027 tương đương năm 2026",
+          "date": "2026-08-13",
+          "url": "https://nongnghiep.hoaphat.com.vn/tin-tuc/hpa-du-bao-gia-heo-nam-2027-tuong-duong-nam-2026.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nguyên liệu nhập khẩu khiến giá vốn nhạy với tỷ giá",
+        "en": "Imported inputs expose costs to currency swings",
+        "cn": "进口原料带来汇率风险"
+      },
+      "text": {
+        "vi": "Khoảng 70–75% nguyên liệu phải nhập khẩu nên giá ngũ cốc hoặc đồng USD tăng có thể thu hẹp biên lợi nhuận nếu giá bán không tăng tương ứng.",
+        "en": "With 70–75% of inputs imported, rising grain prices or a stronger US dollar could squeeze margins if selling prices lag.",
+        "cn": "约70%至75%的原料依赖进口，若谷物涨价或美元走强而售价未同步上调，利润率可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "MBS Research",
+          "date": "2026-06-15",
+          "title": "HPA – Lợi nhuận suy giảm dưới áp lực chi phí leo thang",
+          "url": "https://cafef.vn/du-lieu/report/hpa-bcpt-loi-nhuan-suy-giam-duoi-ap-luc-chi-phi-leo-thang-6a3603ac6c2160b7b428237a.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí nhập bò tăng có thể làm chậm bán hàng",
+        "en": "Higher cattle import costs may delay sales",
+        "cn": "进口牛成本上涨可能拖累销量"
+      },
+      "text": {
+        "vi": "Giá bò Úc và cước vận chuyển cao từng khiến HPA hoãn nhập bò trong nửa đầu 2026, khi sản lượng bán chỉ bằng khoảng một nửa cùng kỳ.",
+        "en": "Expensive Australian cattle and freight led HPA to defer imports in the first half of 2026, when sales volume was roughly half the year-earlier level.",
+        "cn": "2026年上半年，澳洲牛价和运费高企使HPA推迟进口，同期牛销量仅约为上年同期的一半。"
+      },
+      "sources": [
+        {
+          "publisher": "Nông nghiệp Hòa Phát",
+          "title": "HPA dự báo giá heo năm 2027 tương đương năm 2026",
+          "date": "2026-08-13",
+          "url": "https://nongnghiep.hoaphat.com.vn/tin-tuc/hpa-du-bao-gia-heo-nam-2027-tuong-duong-nam-2026.html"
+        }
+      ]
+    }
+  ]
+}

@@ -140,6 +140,8 @@ def _financial_components(income: list[dict], cashflow: list[dict], source: str)
     repayments = -abs(total(cashflow, 'cfa30'))
     return {
         'net_income': net_income,
+        # Whole group, before minority owners: the basis operating cash flow uses.
+        'group_net_income': total(income, 'isa20') or net_income,
         'period_year': income[0]['year_report'] if income else None,
         'period_quarter': 'TTM' if len(income) == 4 else 0 if income else None,
         # Retain this response key for existing clients; its value is interest only.
@@ -259,6 +261,38 @@ def load_parent_equity(symbol: str) -> float | None:
     return float(row[0]) - float(row[1] or 0.0)
 
 
+def load_normalized_roe(symbol: str, trailing_income: float, parent_equity: float | None, years: int = 4) -> float | None:
+    """Through-cycle ROE: total parent profit over total parent equity.
+
+    Covers the trailing year and up to ``years`` fiscal years, so one peak or
+    trough does not set the earning power. None with fewer than three periods.
+    """
+    path = _get_db_path()
+    if not path or not parent_equity or parent_equity <= 0:
+        return None
+    conn = None
+    try:
+        conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+        rows = conn.execute(
+            "SELECT i.isa22, b.bsa78 - COALESCE(b.bsa210, 0) FROM income_statement i "
+            "JOIN balance_sheet b ON b.ticker = i.ticker AND b.year_report = i.year_report AND b.period_kind = 'YEAR' "
+            "WHERE i.ticker = ? AND i.period_kind = 'YEAR' AND i.isa22 IS NOT NULL AND b.bsa78 IS NOT NULL "
+            "ORDER BY i.year_report DESC LIMIT ?",
+            (symbol.upper(), int(years)),
+        ).fetchall()
+    except sqlite3.Error as exc:
+        logger.debug("ROE history failed for %s: %s", symbol, exc)
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
+    periods = [(float(profit), float(equity)) for profit, equity in rows if equity > 0]
+    periods.append((float(trailing_income), float(parent_equity)))
+    if len(periods) < 3:
+        return None
+    return sum(profit for profit, _ in periods) / sum(equity for _, equity in periods)
+
+
 def load_latest_balance_sheet_components(symbol: str) -> dict:
     """Load the latest reported cash and interest-bearing debt for an EV bridge.
 
@@ -276,7 +310,7 @@ def load_latest_balance_sheet_components(symbol: str) -> dict:
         conn.row_factory = sqlite3.Row
         row = conn.execute(
             """
-            SELECT year_report, quarter_report, bsa2, bsa5, bsa56, bsa71
+            SELECT year_report, quarter_report, bsa2, bsa5, bsa56, bsa71, bsa43, bsa210
             FROM balance_sheet
             WHERE ticker = ?
             ORDER BY year_report DESC, quarter_report DESC
@@ -298,6 +332,11 @@ def load_latest_balance_sheet_components(symbol: str) -> dict:
             'long_term_debt': long_term_debt,
             'total_debt': total_debt,
             'net_debt': total_debt - cash,
+            # Claims and assets outside operating cash flow: minority owners'
+            # share of a consolidated group, and stakes whose income is
+            # reported under investing activities.
+            'minority_interest': max(0.0, float(row['bsa210'] or 0.0)),
+            'long_term_investments': max(0.0, float(row['bsa43'] or 0.0)),
             'period_year': row['year_report'],
             'period_quarter': row['quarter_report'],
             'source': 'vci_fs.balance_sheet (latest reported period)',

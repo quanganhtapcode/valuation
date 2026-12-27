@@ -4,7 +4,7 @@ import logging
 import sqlite3
 import threading
 import time
-from datetime import datetime
+from datetime import date
 from backend.db import db_file
 from backend.services.financials import (
     has_vci_financial_db,
@@ -12,6 +12,7 @@ from backend.services.financials import (
     load_ttm_eps as vci_load_ttm_eps,
     load_ttm_financial_components as vci_load_ttm_financial_components,
     load_latest_balance_sheet_components as vci_load_balance_sheet_components,
+    load_normalized_roe,
     load_parent_equity,
     load_prior_year_components,
     load_eps_cagr as vci_load_eps_cagr,
@@ -211,8 +212,26 @@ peer_cache = PeerCache(ttl_seconds=3600)
 
 
 
+def next_twelve_months(years: list[dict], today: date) -> dict | None:
+    """Blend this year's and next year's forecast by the time left in the year.
+
+    In December this year's EPS is almost fully earned, so using it alone
+    would value the company on trailing profit.
+    """
+    forecasts = {int(row['year']): row for row in years if row['is_forecast'] and row.get('eps')}
+    current, following = forecasts.get(today.year), forecasts.get(today.year + 1)
+    if not current or not following:
+        return current or following
+    elapsed = today.timetuple().tm_yday / 366.0
+    def blend(field):
+        a, b = current.get(field), following.get(field)
+        return b if a is None else a if b is None else (1.0 - elapsed) * a + elapsed * b
+    return {**following, **{field: blend(field) for field in ('eps', 'roe', 'profit_growth', 'revenue_growth')},
+            'blend': {str(today.year): round(1.0 - elapsed, 4), str(today.year + 1): round(elapsed, 4)}}
+
+
 def load_forecast(symbol: str) -> dict:
-    """Load the nearest VCI analyst forecast from the valuation cache.
+    """Load the next-twelve-month VCI analyst forecast from the valuation cache.
 
     Forecast P/E and P/B are implied market multiples at publication, so they
     are retained as an audit check rather than used as a target multiple. EPS
@@ -241,9 +260,7 @@ def load_forecast(symbol: str) -> dict:
         record = dict(row)
         record['is_forecast'] = bool(record.get('is_forecast'))
         years.append(record)
-    current_year = datetime.now().year
-    future = [row for row in years if row['is_forecast'] and int(row['year']) >= current_year]
-    selected = future[0] if future else None
+    selected = next_twelve_months(years, date.today())
     return {
         'selected': selected,
         'years': years,
@@ -556,6 +573,7 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
         'screening_roe': float(sf_roe),
         'roe_source': roe_source,
         'parent_equity': parent_equity,
+        'normalized_roe': load_normalized_roe(symbol, net_income_ttm, parent_equity),
         'sf_pe': float(sf_pe),
         'sf_pb': float(sf_pb),
     }

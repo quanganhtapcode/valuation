@@ -1,0 +1,152 @@
+{
+  "symbol": "PAP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Cảng mới hút thêm tuyến tàu quốc tế, sản lượng tăng nhanh",
+        "en": "The new port is drawing more services and volume fast",
+        "cn": "新港航线增加、货量快速增长"
+      },
+      "text": {
+        "vi": "Cảng khai thác từ tháng 10/2024 và có 12 tuyến cố định mỗi tuần. Thêm hàng qua cảng có thể tăng phí xếp dỡ và giảm chi phí cố định mỗi TEU. Lãi ròng còn phụ thuộc vào khấu hao và lãi vay.",
+        "en": "The port opened in October 2024 and has 12 weekly services. More cargo can raise handling revenue and spread fixed costs per TEU. Net earnings still depend on depreciation and interest.",
+        "cn": "港口于2024年10月启用，每周有12条固定航线。货量增加可提高装卸收入并摊薄单位固定成本，净利润仍受折旧和利息影响。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "PAP: Cảng Phước An mở rộng tuyến tàu quốc tế, kết nối hàng hóa Đồng Nai",
+          "date": "2026-12-17",
+          "url": "https://fireant.vn/bai-viet/pap-cang-phuoc-an-mo-rong-tuyen-tau-quoc-te-ket-noi-hang-hoa-dong-nai/43189112"
+        }
+      ],
+      "watch": {
+        "vi": "Sản lượng TEU tăng nhưng biên gộp cảng không cải thiện so với cùng kỳ.",
+        "en": "TEU volumes rise without year-on-year improvement in port gross margin.",
+        "cn": "标箱量增长，但港口毛利率同比未改善。"
+      },
+      "driver": "margin"
+    },
+    {
+      "title": {
+        "vi": "Hiệu quả mở rộng cảng phụ thuộc vào lượng hàng thực tế",
+        "en": "Expansion value depends on actual cargo volumes",
+        "cn": "扩建价值取决于实际货量"
+      },
+      "text": {
+        "vi": "Công suất thiết kế giai đoạn 3 khoảng 8 triệu TEU/năm. Mở từng phân kỳ theo nhu cầu có thể giảm vốn nằm chờ. Giá trị cho cổ đông phụ thuộc vào dòng tiền thực tế so với vốn đầu tư và chi phí tài trợ.",
+        "en": "Designed capacity after phase 3 is about 8 million TEU per year. Building in step with demand can limit idle capital. Returns to shareholders depend on actual cash generated relative to investment and financing costs.",
+        "cn": "三期建成后设计年能力约800万标箱。按需求分期建设可减少闲置资本，股东回报取决于经营现金能否覆盖投资和融资成本。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "PAP: Cảng Phước An mở rộng tuyến tàu quốc tế, kết nối hàng hóa Đồng Nai",
+          "date": "2026-12-17",
+          "url": "https://fireant.vn/bai-viet/pap-cang-phuoc-an-mo-rong-tuyen-tau-quoc-te-ket-noi-hang-hoa-dong-nai/43189112"
+        }
+      ],
+      "watch": {
+        "vi": "Chi đầu tư vượt kế hoạch hoặc bến mới chậm khai thác thương mại.",
+        "en": "Expansion spending runs above budget or new berths open late.",
+        "cn": "扩建支出超预算，或新泊位投运延迟。"
+      },
+      "driver": "capital"
+    },
+    {
+      "title": {
+        "vi": "Tiền thuê khu công nghiệp có thể bù một phần vốn đầu tư cảng",
+        "en": "Industrial park rent could help fund port investment",
+        "cn": "园区租金可分担港口投资"
+      },
+      "text": {
+        "vi": "Mục tiêu doanh thu khu công nghiệp là 800 tỷ đồng/năm giai đoạn 2026–2029 và 1.000 tỷ đồng năm 2030. Tiền thuê thực thu sau chi phí hạ tầng có thể bù một phần chi đầu tư cảng. Kế hoạch toàn công ty vẫn dự kiến lỗ đến 2030.",
+        "en": "Industrial park revenue targets are VND800bn annually in 2026–2029 and VND1 trillion in 2030. Rent collected after infrastructure costs could help fund port investment. The company still expects losses through 2030.",
+        "cn": "园区收入目标为2026至2029年每年8,000亿越南盾，2030年1万亿越南盾。扣除配套投入后的租金回款可分担港口投资，公司仍预计亏损至2030年。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "PAP: Doanh thu tăng 754% vẫn lỗ, kế hoạch 5 năm dự kiến lỗ 5.431 tỷ đồng",
+          "date": "2026-09-24",
+          "url": "https://stockbiz.vn/tin-tuc/pap-doanh-thu-tang-754-van-lo-ke-hoach-5-nam-du-kien-lo-5431-ty-dong/41940489"
+        }
+      ],
+      "watch": {
+        "vi": "Doanh thu khu công nghiệp hụt kế hoạch hoặc khách thuê trả chậm.",
+        "en": "Industrial park revenue misses plan or tenant cash collections slip.",
+        "cn": "园区收入低于计划，或租户回款滞后。"
+      },
+      "driver": "cashflow"
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Kế hoạch 5 năm dự kiến lỗ liên tục đến 2030",
+        "en": "The five-year plan shows losses every year to 2030",
+        "cn": "五年计划显示到2030年每年均亏损"
+      },
+      "text": {
+        "vi": "Công ty dự kiến lỗ tổng cộng 5.431 tỷ đồng giai đoạn 2026–2030, riêng 2027 lỗ 913 tỷ đồng, và không chia cổ tức.",
+        "en": "Cumulative losses of VND5.4 trillion are projected for 2026–2030, including VND913bn in 2027, with no dividends.",
+        "cn": "公司预计2026至2030年累计亏损5.431万亿越南盾，其中2027年亏损9,130亿越南盾，且不分红。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "PAP: Doanh thu tăng 754% vẫn lỗ, kế hoạch 5 năm dự kiến lỗ 5.431 tỷ đồng",
+          "date": "2026-09-24",
+          "url": "https://stockbiz.vn/tin-tuc/pap-doanh-thu-tang-754-van-lo-ke-hoach-5-nam-du-kien-lo-5431-ty-dong/41940489"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay phình to, vốn chủ sở hữu bị bào mòn",
+        "en": "Debt balloons while equity is eroded",
+        "cn": "债务膨胀、权益被侵蚀"
+      },
+      "text": {
+        "vi": "Tỷ lệ nợ phải trả trên vốn chủ được dự kiến tăng từ 4,14 lần năm 2026 lên 17,03 lần năm 2030, khi vốn chủ chỉ còn khoảng 1.413 tỷ đồng.",
+        "en": "Liabilities-to-equity is projected to rise from 4.14x in 2026 to 17.03x in 2030, with equity down to about VND1.4 trillion.",
+        "cn": "负债权益比预计从2026年的4.14倍升至2030年的17.03倍，届时权益仅约1.413万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "PAP: Doanh thu tăng 754% vẫn lỗ, kế hoạch 5 năm dự kiến lỗ 5.431 tỷ đồng",
+          "date": "2026-09-24",
+          "url": "https://stockbiz.vn/tin-tuc/pap-doanh-thu-tang-754-van-lo-ke-hoach-5-nam-du-kien-lo-5431-ty-dong/41940489"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn đầu tư tăng mạnh đặt ra áp lực thu xếp nguồn tiền",
+        "en": "A sharply larger budget creates a funding challenge",
+        "cn": "投资额大增带来融资压力"
+      },
+      "text": {
+        "vi": "Tổng vốn dự án tăng từ khoảng 17.893 lên 28.352 tỷ đồng; cổ đông nắm 9,8% đã bỏ phiếu chống các nghị quyết đại hội bất thường.",
+        "en": "Project investment rose from about VND17.9 trillion to VND28.4 trillion, and a 9.8% shareholder voted against the extraordinary meeting's resolutions.",
+        "cn": "项目总投资从约17.893万亿增至28.352万亿越南盾，持股9.8%的股东对临时股东大会决议投了反对票。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "PAP: Doanh thu tăng 754% vẫn lỗ, kế hoạch 5 năm dự kiến lỗ 5.431 tỷ đồng",
+          "date": "2026-09-24",
+          "url": "https://stockbiz.vn/tin-tuc/pap-doanh-thu-tang-754-van-lo-ke-hoach-5-nam-du-kien-lo-5431-ty-dong/41940489"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Cảng Phước An: Vốn đầu tư tăng mạnh, lỗ dự kiến 5.431 tỷ đồng, Petrovietnam tính đường thoái vốn",
+          "date": "2026-09-30",
+          "url": "https://vnbusiness.vn/cang-phuoc-an-von-dau-tu-tang-manh-lo-du-kien-5431-ty-dong-petrovietnam-tinh-duong-thoai-von.html"
+        }
+      ]
+    }
+  ]
+}

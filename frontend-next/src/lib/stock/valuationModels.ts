@@ -46,3 +46,17 @@ export function weightedValuation(
     }
     return total > 0 ? sum / total : 0;
 }
+
+export type Verdict = 'strongBuy' | 'accumulate' | 'hold' | 'sell';
+/** Smallest upside for each verdict; anything between ACCUMULATE and SELL is a hold. */
+export const VERDICT_LIMITS = { strongBuy: 0.15, accumulate: 0.05, sell: -0.10 };
+
+/** The page, the Excel model and the PDF all use this rule. Null without a price or a fair value. */
+export function verdictOf(fair: number, price: number): Verdict | null {
+    if (!(fair > 0) || !(price > 0)) return null;
+    // Rounded so that exactly 15% is not read as 14.999…%.
+    const upside = Math.round((fair / price - 1) * 1e6) / 1e6;
+    if (upside >= VERDICT_LIMITS.strongBuy) return 'strongBuy';
+    if (upside >= VERDICT_LIMITS.accumulate) return 'accumulate';
+    return upside <= VERDICT_LIMITS.sell ? 'sell' : 'hold';
+}

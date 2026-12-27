@@ -271,8 +271,15 @@ const vi = {
         }
     },
     "components_StockDetail_ValuationTab": {
-        "downloadExcel": "Tải Excel",
-        "exporting": "Đang tạo file…",
+        "excel": "Mô hình Excel",
+        "pdf": "Báo cáo PDF",
+        "formulas": {
+            "fcfe": "CFO − CapEx + vay mới, chiết khấu theo Ke, cộng tiền và đầu tư",
+            "fcff": "CFO − CapEx + lãi vay×(1−t), chiết khấu theo WACC, cộng tiền và đầu tư, trừ nợ",
+            "justified_pe": "EPS × P/E hợp lý theo ROE và trung vị ngành",
+            "justified_pb": "BVPS × P/B hợp lý theo ROE và trung vị ngành",
+            "graham": "√(22.5 × EPS × BVPS)"
+        },
         "bear": "Thận trọng",
         "base": "Cơ sở",
         "bull": "Lạc quan",
@@ -285,8 +292,8 @@ const vi = {
         "calculate": "Tính lại",
         "calculating": "Đang tính…",
         "howCalculated": "Cách tính và giả định",
-        "exportMissing": "Chưa có dữ liệu định giá để xuất. Vui lòng bấm Tính lại trước.",
-        "exportFailed": "Lỗi xuất báo cáo: "
+        "exportFailed": "Chưa tạo được file",
+        "exportRetry": "Bạn thử lại nhé."
     },
     "components_Navbar": {
         "language": "Ngôn ngữ",
@@ -764,8 +771,15 @@ const en = {
         }
     },
     "components_StockDetail_ValuationTab": {
-        "downloadExcel": "Download Excel",
-        "exporting": "Preparing file…",
+        "excel": "Excel model",
+        "pdf": "PDF report",
+        "formulas": {
+            "fcfe": "CFO − CapEx + new borrowing, discounted at Ke, plus cash and investments",
+            "fcff": "CFO − CapEx + interest×(1−t), discounted at WACC, plus cash and investments, less debt",
+            "justified_pe": "EPS × P/E justified by ROE and the industry median",
+            "justified_pb": "BVPS × P/B justified by ROE and the industry median",
+            "graham": "√(22.5 × EPS × BVPS)"
+        },
         "bear": "Bear",
         "base": "Base",
         "bull": "Bull",
@@ -778,8 +792,8 @@ const en = {
         "calculate": "Recalculate",
         "calculating": "Calculating…",
         "howCalculated": "Method and assumptions",
-        "exportMissing": "There is no valuation to export yet. Select Recalculate first.",
-        "exportFailed": "Report export failed: "
+        "exportFailed": "The file could not be created",
+        "exportRetry": "Please try again."
     },
     "components_Navbar": {
         "language": "Language",
@@ -1257,8 +1271,15 @@ const cn = {
         }
     },
     "components_StockDetail_ValuationTab": {
-        "downloadExcel": "下载 Excel",
-        "exporting": "正在准备文件…",
+        "excel": "Excel 模型",
+        "pdf": "PDF 报告",
+        "formulas": {
+            "fcfe": "CFO − CapEx + 新增借款，按 Ke 折现，加现金和投资",
+            "fcff": "CFO − CapEx + 利息×(1−t)，按 WACC 折现，加现金和投资，减债务",
+            "justified_pe": "EPS × 由 ROE 和行业中位数确定的 P/E",
+            "justified_pb": "BVPS × 由 ROE 和行业中位数确定的 P/B",
+            "graham": "√(22.5 × EPS × BVPS)"
+        },
         "bear": "悲观",
         "base": "基准",
         "bull": "乐观",
@@ -1271,8 +1292,8 @@ const cn = {
         "calculate": "重新计算",
         "calculating": "计算中…",
         "howCalculated": "计算方法与假设",
-        "exportMissing": "暂无可导出的估值，请先点击“重新计算”。",
-        "exportFailed": "报告导出失败："
+        "exportFailed": "无法生成文件",
+        "exportRetry": "请重试。"
     },
     "components_Navbar": {
         "language": "语言",

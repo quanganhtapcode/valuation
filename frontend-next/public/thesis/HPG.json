@@ -1,0 +1,192 @@
+{
+  "symbol": "HPG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Dung Quất 2 tăng sản lượng thép cuộn cán nóng",
+        "en": "Dung Quat 2 lifts hot-rolled coil output",
+        "cn": "榕桔二期扩大热轧卷板产量"
+      },
+      "text": {
+        "vi": "Sản lượng bán HRC 9 tháng đầu 2026 tăng 59% lên 5,47 triệu tấn nhờ Dung Quất 2. Thuế chống bán phá giá hỗ trợ tiêu thụ nội địa, còn biên bản ghi nhớ cung ứng 660.000 tấn giai đoạn 2027–2029 mở thêm đầu ra. Sản lượng cao có thể giúp tăng lợi nhuận gộp nhờ phân bổ chi phí cố định trên nhiều tấn thép hơn.",
+        "en": "HRC sales rose 59% to 5.47 million tonnes in 9M 2026 as Dung Quat 2 ramped up. Anti-dumping duties support domestic sales, while a 660,000-tonne supply memorandum opens an outlet for 2027–2029. Higher throughput can spread fixed costs and lift gross profit.",
+        "cn": "榕桔二期放量，2026年前九个月热卷销量增长59%至547万吨。反倾销税支持内销，2027至2029年66万吨供货备忘录有望拓宽销路。产量提升可摊薄单位固定成本，增加毛利。"
+      },
+      "watch": {
+        "vi": "Sản lượng HRC theo quý năm 2027 không còn tăng so với cùng kỳ.",
+        "en": "Quarterly HRC sales volumes stop growing year on year in 2027.",
+        "cn": "2027年单季热卷销量同比停止增长。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Hòa Phát",
+          "title": "Hoa Phat's nine-month after-tax profit reaches VND 23,746 billion, beating annual target by 8%",
+          "date": "2026-10-29",
+          "url": "https://www.hoaphat.com.vn/news/hoa-phat-s-nine-month-after-tax-profit-reaches-vnd-23-746-billion-beating-annual-target-by-8.html"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "HPG Q3 2026 Earnings Flash",
+          "date": "2026-10-30",
+          "url": "https://www.vietcap.com.vn/en/research-center/hpg-q3-core-earnings-surge-on-stronger-than-expected-asps-margins-record-hrc-volume-well-above-expectations-earnings-flash"
+        },
+        {
+          "publisher": "Hòa Phát",
+          "title": "Hoa Phat plans to supply 660,000 metric tons of hot-rolled coil to POSCO Vietnam",
+          "date": "2026-11-30",
+          "url": "https://www.hoaphat.com.vn/tin-tuc/hoa-phat-plans-to-supply-660-000-metric-tons-of-hot-rolled-coil-to-posco-vietnam.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hạ tầng kéo nhu cầu thép xây dựng",
+        "en": "Infrastructure work lifts construction steel demand",
+        "cn": "基建施工拉动建筑钢材需求"
+      },
+      "text": {
+        "vi": "Thép xây dựng bán 4,08 triệu tấn trong 9 tháng đầu 2026, tăng 15% và chiếm 35% thị trường Việt Nam. Nếu các dự án hạ tầng tiếp tục thi công trong 2027, mạng lưới bán hàng hiện có có thể hấp thụ thêm sản lượng, tăng lợi nhuận gộp khi lãi gộp mỗi tấn giữ ổn định.",
+        "en": "Construction steel sales rose 15% to 4.08 million tonnes in 9M 2026, or 35% of the Vietnamese market. Continued infrastructure work in 2027 could lift volumes through the existing distribution network and add gross profit if gross profit per tonne holds.",
+        "cn": "2026年前九个月建筑钢材销量增长15%至408万吨，占越南市场35%。若2027年基建持续施工，现有销售网络有望承接更多需求，吨毛利稳定时可增加总毛利。"
+      },
+      "watch": {
+        "vi": "Sản lượng thép xây dựng trong nửa đầu 2027 không tăng so với cùng kỳ.",
+        "en": "Construction steel sales volumes fail to grow year on year in H1 2027.",
+        "cn": "2027年上半年建筑钢材销量同比未增长。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "HPG Q3 2026 Earnings Flash",
+          "date": "2026-10-30",
+          "url": "https://www.vietcap.com.vn/en/research-center/hpg-q3-core-earnings-surge-on-stronger-than-expected-asps-margins-record-hrc-volume-well-above-expectations-earnings-flash"
+        },
+        {
+          "publisher": "VBSE",
+          "title": "Báo cáo phân tích doanh nghiệp HPG",
+          "date": "2026-12-11",
+          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "HPG Update",
+          "date": "2026-11-10",
+          "url": "https://acbs.com.vn/en/report/hpg-update"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thép ray và thép đặc biệt mở thêm nguồn lợi nhuận",
+        "en": "Rail and specialty steel broaden the profit base",
+        "cn": "钢轨及特钢拓宽利润来源"
+      },
+      "text": {
+        "vi": "Nhà máy ray và thép đặc biệt công suất thiết kế 700.000 tấn/năm đạt 80% tiến độ cuối quý III/2026, đặt mục tiêu ra sản phẩm đầu tiên quý I/2027. Sau khi đạt chứng nhận và có đơn hàng, sản phẩm kỹ thuật cao có thể tăng lãi gộp mỗi tấn so với thép phổ thông.",
+        "en": "The 700,000-tonne-a-year rail and specialty steel mill was 80% complete at end-Q3 2026 and targets first output in Q1 2027. Once products are certified and orders secured, the higher-spec mix could earn more gross profit per tonne than commodity steel.",
+        "cn": "年设计产能70万吨的钢轨及特钢厂于2026年三季度末完成80%，目标为2027年一季度试产。通过认证并取得订单后，高规格产品的吨毛利有望高于普通钢材。"
+      },
+      "watch": {
+        "vi": "Chưa có doanh thu thương mại từ thép ray hoặc thép đặc biệt của nhà máy mới vào cuối 2027.",
+        "en": "No commercial rail or specialty steel sales from the new mill by end-2027.",
+        "cn": "到2027年底新厂仍无钢轨或特钢销售收入。"
+      },
+      "driver": "margin",
+      "sources": [
+        {
+          "publisher": "Hòa Phát",
+          "title": "Báo cáo tóm tắt quý III/2026",
+          "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/11/bcq3-2026-vn-3.pdf#page=6"
+        },
+        {
+          "publisher": "VBSE",
+          "title": "Báo cáo phân tích doanh nghiệp HPG",
+          "date": "2026-12-11",
+          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Than cốc đắt hơn thu hẹp biên gộp",
+        "en": "Costlier coking coal squeezes gross margin",
+        "cn": "焦煤涨价挤压毛利率"
+      },
+      "text": {
+        "vi": "Nếu tồn kho than giá thấp cạn mà giá thép không tăng bù, biên gộp quý có thể giảm dưới mức 19,2% của quý III/2026.",
+        "en": "As low-cost coal inventory runs out, quarterly gross margin could fall below Q3 2026’s 19.2% if steel prices fail to offset higher costs.",
+        "cn": "若低价煤库存耗尽且钢价未能覆盖新增成本，单季毛利率可能跌破2026年三季度的19.2%。"
+      },
+      "sources": [
+        {
+          "publisher": "VBSE",
+          "title": "Báo cáo phân tích doanh nghiệp HPG",
+          "date": "2026-12-11",
+          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "HPG Update",
+          "date": "2026-11-10",
+          "url": "https://acbs.com.vn/en/report/hpg-update"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí lãi vay bào mòn lợi nhuận",
+        "en": "Interest costs erode earnings",
+        "cn": "利息费用侵蚀利润"
+      },
+      "text": {
+        "vi": "Lãi vay Dung Quất 2 đã ngừng vốn hóa sau khi vận hành. Nếu dư nợ hoặc lãi suất tiếp tục tăng, tỷ lệ EBIT trên chi phí lãi vay có thể xuống dưới 5,2 lần của quý III/2026.",
+        "en": "Dung Quat 2 interest is now expensed. If debt or rates keep rising, EBIT interest coverage could fall below the 5.2 times recorded in Q3 2026.",
+        "cn": "榕桔二期投产后，相关利息计入当期费用。若债务或利率继续上升，利息保障倍数可能跌破2026年三季度的5.2倍。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "HPG Q3 2026 Earnings Flash",
+          "date": "2026-10-30",
+          "url": "https://www.vietcap.com.vn/en/research-center/hpg-q3-core-earnings-surge-on-stronger-than-expected-asps-margins-record-hrc-volume-well-above-expectations-earnings-flash"
+        },
+        {
+          "publisher": "VBSE",
+          "title": "Báo cáo phân tích doanh nghiệp HPG",
+          "date": "2026-12-11",
+          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chậm đơn hàng làm giảm hiệu quả vốn thép ray",
+        "en": "Rail order delays depress returns on capital",
+        "cn": "钢轨订单延迟拖累资本回报"
+      },
+      "text": {
+        "vi": "Đến giữa tháng 12/2026 chưa có đơn hàng ray chính thức. Nếu cuối 2027 vẫn chưa có đơn hàng, chi phí cố định của nhà máy có thể phát sinh trước doanh thu.",
+        "en": "By mid-December 2026, the rail mill had no formal orders. If none come through by end-2027, the mill could incur fixed costs before earning revenue.",
+        "cn": "截至2026年12月中旬，钢轨厂尚无正式订单。若到2027年底仍未获得订单，工厂可能先承担固定成本，再取得收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chưa có đơn đặt hàng chính thức, Hòa Phát vẫn gấp rút xây nhà máy ray đường sắt",
+          "date": "2026-12-17",
+          "url": "https://nguoiquansat.vn/chua-co-don-dat-hang-chinh-thuc-hoa-phat-hpg-van-gap-rut-xay-nha-may-ray-duong-sat-gan-30-000-ty-dong-333966.html"
+        },
+        {
+          "publisher": "Hòa Phát",
+          "title": "Báo cáo tóm tắt quý III/2026",
+          "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/11/bcq3-2026-vn-3.pdf#page=6"
+        }
+      ]
+    }
+  ]
+}

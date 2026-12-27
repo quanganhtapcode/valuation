@@ -1,70 +1,35 @@
 import { apiFetch } from '@/lib/api/fetch';
 import { apiUrl } from '@/lib/api/core';
-import { type HistoricalData } from './layout';
-import { toNumber } from './style';
+import { dataLang } from '@/lib/i18n/localePath';
+import type { Lang } from '@/lib/i18n/translations';
+import { getTickerData } from '@/lib/stock/tickerCache';
+import { num, type History, type Row } from './model';
 
-// ── Fetch historical statements ──────────────────────────────────────────
-export async function fetchHistoricalStatements(symbol: string): Promise<HistoricalData> {
-    const fetch3 = async (type: string) => {
-        try {
-            const resp = await apiFetch(
-                apiUrl(`/stocks/${symbol}/financials?type=${type}&period=year&limit=7`),
-                { cache: 'no-store' }
-            );
-            if (!resp.ok) return [];
-            const payload = await resp.json();
-            const rows: Record<string, unknown>[] = Array.isArray(payload)
-                ? payload
-                : (Array.isArray(payload?.data) ? payload.data : []);
-            return rows;
-        } catch {
-            return [];
-        }
-    };
+const KEPT_YEARS = 5;
 
-    const [income, balance, cashflow] = await Promise.all([
-        fetch3('income'),
-        fetch3('balance'),
-        fetch3('cashflow'),
-    ]);
-
-    // Sort ascending by year; take most recent 5
-    const sortAsc = (arr: Record<string, unknown>[]) =>
-        [...arr].sort((a, b) => toNumber(a.year) - toNumber(b.year));
-
-    const incomeAsc   = sortAsc(income).slice(-5);
-    const balanceAsc  = sortAsc(balance).slice(-5);
-    const cashflowAsc = sortAsc(cashflow).slice(-5);
-
-    // Build unified year list (use income years as primary)
-    const yearsSet = new Set<number>();
-    [...incomeAsc, ...balanceAsc, ...cashflowAsc].forEach(r => {
-        const y = toNumber(r.year);
-        if (y > 0) yearsSet.add(y);
-    });
-    const years = Array.from(yearsSet).sort((a, b) => a - b).slice(-5);
-
-    return { income: incomeAsc, balance: balanceAsc, cashflow: cashflowAsc, years };
+async function statement(symbol: string, type: 'income' | 'balance' | 'cashflow'): Promise<Row[]> {
+    const response = await apiFetch(
+        apiUrl(`/stocks/${symbol}/financials?type=${type}&period=year&limit=${KEPT_YEARS + 2}`), { cache: 'no-store' },
+    );
+    if (!response.ok) throw new Error(`Financial statements request failed (${response.status})`);
+    const payload = await response.json();
+    return Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : [];
 }
 
+/** The last five fiscal years of the three statements, oldest first. */
+export async function loadHistory(symbol: string): Promise<History> {
+    const [income, balance, cashflow] = await Promise.all([
+        statement(symbol, 'income'), statement(symbol, 'balance'), statement(symbol, 'cashflow'),
+    ]);
+    const years = [...new Set([...income, ...balance, ...cashflow].map(row => num(row.year)).filter(year => year > 0))]
+        .sort((a, b) => a - b).slice(-KEPT_YEARS);
+    const pick = (rows: Row[]) => years.map(year => rows.find(row => num(row.year) === year) ?? {});
+    return { income: pick(income), balance: pick(balance), cashflow: pick(cashflow), years };
+}
 
-// ── Fetch single latest row (legacy for Inputs sheet DCF seeding) ────────
-export async function fetchLatestFinancialReportRow(
-    symbol: string,
-    type: 'income' | 'cashflow'
-): Promise<Record<string, unknown> | null> {
-    for (const period of ['quarter', 'year'] as const) {
-        try {
-            const resp = await apiFetch(
-                apiUrl(`/stocks/${symbol}/financials?type=${type}&period=${period}&limit=1`),
-                { cache: 'no-store' }
-            );
-            if (!resp.ok) continue;
-            const payload = await resp.json();
-            const rows: Record<string, unknown>[] = Array.isArray(payload)
-                ? payload : (Array.isArray(payload?.data) ? payload.data : []);
-            if (rows.length > 0) return rows[0];
-        } catch { /* try next */ }
-    }
-    return null;
+/** Company name in the page's language; the ticker itself when the catalogue has none. */
+export async function loadName(symbol: string, lang: Lang): Promise<string> {
+    const tickers: { symbol?: string; name?: string; en_name?: string }[] = (await getTickerData())?.tickers ?? [];
+    const found = tickers.find(ticker => ticker.symbol === symbol);
+    return (dataLang(lang) === 'vi' ? found?.name : found?.en_name || found?.name) || symbol;
 }

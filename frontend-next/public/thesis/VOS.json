@@ -1,0 +1,145 @@
+{
+  "symbol": "VOS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Đội tàu Supramax lớn hơn làm tăng sản lượng vận tải",
+        "en": "A larger Supramax fleet raises carrying volume",
+        "cn": "超灵便型船队扩大，运量提升"
+      },
+      "text": {
+        "vi": "VOS bổ sung 8 tàu hàng rời Supramax và 1 tàu hóa chất qua mua và thuê trong 2026. Số ngày tàu có hàng tăng có thể nâng doanh thu. Lãi tăng thêm phụ thuộc vào cước thu được sau nhiên liệu, chi phí thuê tàu và khấu hao tàu sở hữu.",
+        "en": "VOS added eight Supramax bulk carriers and one chemical tanker through purchases and charters in 2026. More days carrying cargo can lift revenue. Incremental earnings depend on freight receipts after fuel, charter hire and depreciation on owned vessels.",
+        "cn": "VOS于2026年通过购买和租赁新增8艘超灵便型散货船及1艘化学品船。载货天数增加可提高收入，新增利润取决于运费能否覆盖燃料、租船费和自有船折旧。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Vosco (VOS): Lợi nhuận quý III giảm 40% dù liên tục bổ sung đội tàu",
+          "date": "2026-10-23",
+          "url": "https://nguoiquansat.vn/vosco-vos-loi-nhuan-quy-iii-giam-40-du-lien-tuc-bo-sung-doi-tau-323728.html"
+        }
+      ],
+      "watch": {
+        "vi": "Sản lượng vận tải tăng nhưng biên gộp vận tải giảm so với cùng kỳ.",
+        "en": "Shipping volumes grow while the shipping gross margin falls year on year.",
+        "cn": "航运量增长，但航运毛利率同比下滑。"
+      },
+      "driver": "margin"
+    },
+    {
+      "title": {
+        "vi": "Cung cấp than cho nhiệt điện thành mảng doanh thu thứ hai",
+        "en": "Coal supply to power plants is a second revenue line",
+        "cn": "向火电厂供煤成为第二收入来源"
+      },
+      "text": {
+        "vi": "Hai gói thầu cung cấp than năm 2026 trị giá gần 2.400 tỷ đồng, gồm gói Vĩnh Tân 4 khoảng 1.393 tỷ đồng. Lợi nhuận phụ thuộc vào doanh thu giao hàng sau giá vốn than và vận chuyển. Tiền về phụ thuộc vào thời hạn thanh toán.",
+        "en": "Two coal tenders in 2026 were worth nearly VND2.4 trillion, including about VND1.39 trillion for Vinh Tan 4. Profit depends on the spread between delivery revenue and coal and shipping costs. The payment schedule determines when cash arrives.",
+        "cn": "2026年两项供煤合同合计近2.4万亿越南盾，其中Vinh Tan 4约1.39万亿越南盾。利润取决于交付收入扣除煤炭及运输成本后的价差，现金流则取决于回款时间。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Vượt 4 đối thủ cạnh tranh Gói thầu 1.393 tỷ tại Nhiệt điện Vĩnh Tân 4: VOSCO tiến bước trên thị trường cung cấp than",
+          "url": "https://baodauthau.vn/vuot-4-doi-thu-canh-tranh-goi-thau-1393-ty-tai-nhiet-dien-vinh-tan-4-vosco-tien-buoc-tren-thi-truong-cung-cap-than-post208802.html"
+        }
+      ],
+      "watch": {
+        "vi": "Khoản phải thu tăng nhanh hơn doanh thu trong thời gian giao than.",
+        "en": "Receivables grow faster than revenue during the coal delivery period.",
+        "cn": "交煤期间，应收款增长快于营收。"
+      },
+      "driver": "cashflow"
+    },
+    {
+      "title": {
+        "vi": "Hai tàu dầu MR dự kiến bàn giao năm 2028",
+        "en": "Two MR tankers are due for delivery in 2028",
+        "cn": "两艘MR油轮预计2028年交付"
+      },
+      "text": {
+        "vi": "VOS dự kiến đầu tư tối đa 104 triệu USD đóng hai tàu dầu sản phẩm 50.000 DWT, giao tháng 6 và 8/2028. Lợi nhuận cổ đông phụ thuộc vào số ngày tàu có hàng và mức cước đủ bù chi phí vận hành, khấu hao và lãi vay.",
+        "en": "VOS plans to spend up to USD104m on two 50,000 DWT product tankers due in June and August 2028. Shareholders benefit if paid sailing days and freight rates bring in enough to cover running costs, depreciation and interest.",
+        "cn": "VOS计划最多投入1.04亿美元建造两艘5万载重吨成品油轮，预计2028年6月和8月交付。股东回报取决于营运天数和运费能否覆盖运营、折旧及利息。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Vietnam's Vosco plans $104 mln tanker building in S Korea as part of long-term fleet expansion",
+          "date": "2026-04-15",
+          "url": "https://theinvestor.vn/vietnams-vosco-plans-104-mln-tanker-building-in-s-korea-as-part-of-long-term-fleet-expansion-d18854.html"
+        }
+      ],
+      "watch": {
+        "vi": "Tàu giao muộn hơn tháng 6 và 8/2028 hoặc vốn đầu tư vượt 104 triệu USD.",
+        "en": "Deliveries slip beyond June and August 2028 or spending exceeds USD104m.",
+        "cn": "交付晚于2028年6月和8月，或投资超过1.04亿美元。"
+      },
+      "driver": "capital"
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận còn phụ thuộc vào việc bán tàu cũ",
+        "en": "Earnings still depend on selling old vessels",
+        "cn": "盈利仍依赖出售旧船"
+      },
+      "text": {
+        "vi": "Kế hoạch lãi trước thuế 2026 là 275,5 tỷ đồng, giảm 27,7% vì chỉ bán 1 tàu thay vì 2 tàu như 2025, cho thấy khoản lãi thanh lý không lặp lại đều đặn.",
+        "en": "The 2026 pretax target of VND275.5bn is 27.7% lower with one ship sale against two in 2025, showing that disposal gains do not recur evenly.",
+        "cn": "2026年税前利润目标2,755亿越南盾，下降27.7%，因售船从2025年的两艘减为一艘，说明处置收益并不稳定。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "VOS: ĐHĐCĐ Vận tải Biển Việt Nam năm 2026: Đặt mục tiêu lợi nhuận 2026 đi lùi",
+          "date": "2026-05-19",
+          "url": "https://stockbiz.vn/tin-tuc/vos-dhdcd-van-tai-bien-viet-nam-nam-2026-dat-muc-tieu-loi-nhuan-2026-di-lui-bien-dong-nhan-su-hdqt/40038221"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cước hàng rời giảm sẽ tác động mạnh hơn lên đội tàu lớn hơn",
+        "en": "Weaker dry bulk rates would hit the larger fleet harder",
+        "cn": "散货运价走弱对扩大后的船队冲击更大"
+      },
+      "text": {
+        "vi": "Với 8 tàu Supramax bổ sung trong 2026, trong đó có tàu thuê, giá cước giảm sẽ ép biên lợi nhuận trong khi chi phí thuê tàu và khai thác vẫn phải trả.",
+        "en": "With eight Supramax ships added in 2026, some of them chartered, a fall in freight rates would squeeze margins while charter and running costs remain.",
+        "cn": "2026年新增8艘超灵便型船（含租入船），若运价下跌，租金与运营成本照付，利润率将受挤压。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Vosco (VOS): Lợi nhuận quý III giảm 40% dù liên tục bổ sung đội tàu",
+          "date": "2026-10-23",
+          "url": "https://nguoiquansat.vn/vosco-vos-loi-nhuan-quy-iii-giam-40-du-lien-tuc-bo-sung-doi-tau-323728.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đầu tư tàu mới làm tăng nợ vay và chi phí lãi",
+        "en": "Fleet investment will add debt and interest cost",
+        "cn": "造船投资将增加债务和利息支出"
+      },
+      "text": {
+        "vi": "Hai tàu dầu trị giá tối đa 104 triệu USD dự kiến vay tới 75% trong 7 năm, trong khi dòng tiền kinh doanh 2025 âm 129,6 tỷ đồng.",
+        "en": "The up-to-USD104m tanker order may be 75% debt-funded over seven years, while 2025 operating cash flow was negative VND129.6bn.",
+        "cn": "最高1.04亿美元的油轮订单拟75%借款、期限7年，而2025年经营现金流为负1,296亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Vietnam's Vosco plans $104 mln tanker building in S Korea as part of long-term fleet expansion",
+          "date": "2026-04-15",
+          "url": "https://theinvestor.vn/vietnams-vosco-plans-104-mln-tanker-building-in-s-korea-as-part-of-long-term-fleet-expansion-d18854.html"
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
     "lint": "eslint",
     "test:api": "node scripts/check-api-contract.mjs",
     "test:dependency-compat": "node scripts/dependency-compat.test.mjs",
-    "test": "node scripts/dependency-compat.test.mjs && node scripts/check-api-contract.mjs && node scripts/test-ts.mjs && node scripts/check-p2p-filter.mjs && node scripts/check-profile-text.mjs",
+    "test": "node scripts/dependency-compat.test.mjs && node scripts/check-api-contract.mjs && node scripts/test-ts.mjs && node scripts/check-p2p-filter.mjs && node scripts/check-profile-text.mjs && node scripts/check-thesis.mjs",
     "i18n:audit": "node scripts/check-i18n.mjs",
     "i18n:check": "node scripts/check-i18n.mjs --strict"
   },
@@ -22,6 +22,7 @@
     "clsx": "^2.1.1",
     "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
+    "jspdf": "^4.2.1",
     "jszip": "^3.10.1",
     "lightweight-charts": "^5.1.0",
     "minimatch": "file:vendor/minimatch-compat",

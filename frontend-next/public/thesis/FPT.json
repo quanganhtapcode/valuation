@@ -1,0 +1,146 @@
+{
+  "symbol": "FPT",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Đổi cách tính phí để giữ lại lợi ích từ AI",
+        "en": "New contract terms let FPT retain more AI savings",
+        "cn": "改变计费方式有助于留住人工智能带来的收益"
+      },
+      "text": {
+        "vi": "Tại Nhật, tỷ trọng doanh thu tính theo giờ công giảm từ 64% quý I xuống 55% quý III/2026. Với hợp đồng cam kết năng lực, FPT có thể dùng AI để giảm giờ làm mà vẫn giữ phí dịch vụ. Lợi ích về chi phí có thể rõ hơn từ 2028, sau giai đoạn đào tạo lại nhân sự.",
+        "en": "In Japan, time-based billing fell from 64% of sales in Q1 to 55% in Q3 2026. Under fixed-capacity contracts, AI can cut hours without cutting fees. Savings may become clearer from 2028 as staff retraining costs ease.",
+        "cn": "日本市场按工时计费的收入占比从2026年一季度的64%降至三季度的55%。按约定产能收费时，人工智能可减少工时而不降低合同收入。员工转型培训后，成本效益或从2028年起更明显。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "FPT – Gặp gỡ nhà đầu tư về chuyển đổi AI và kế hoạch ký mới 2027",
+          "date": "2026-11-18",
+          "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/fpt-tang-truong-du-kien-phuc-hoi-trong-quy-4-muc-tieu-doanh-thu-ky-moi-mang-cntt-nuoc-ngoai-nam-2027-tang-15-20-yoy-trong-boi-canh-chuyen-doi-ai-bao-cao-gap-go-ndt"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Nếu tỷ trọng tính theo giờ giảm mà biên gộp CNTT quốc tế vẫn đi xuống, cần xem lại mức tiết kiệm từ AI.",
+        "en": "Revisit AI savings if hourly billing falls but overseas IT gross margin keeps shrinking.",
+        "cn": "若按工时计费占比下降而海外信息技术毛利率仍下滑，需重新评估人工智能降本效果。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tăng giá tại Nhật có thể nâng doanh thu trên mỗi kỹ sư",
+        "en": "Higher rates in Japan could lift revenue per engineer",
+        "cn": "日本提价有望提高工程师人均收入"
+      },
+      "text": {
+        "vi": "Năm 2026, FPT tăng giá bằng yên bình quân 9% cho 55 khách hàng và đặt mục tiêu điều chỉnh giá với 100 khách hàng khác năm 2027. Nếu khách hàng duy trì khối lượng công việc, doanh thu có thể tăng nhanh hơn chi phí nhân sự.",
+        "en": "FPT raised yen rates by an average of 9% for 55 clients in 2026 and aims to renegotiate with 100 more in 2027. If clients maintain project volumes, revenue could grow faster than staff costs.",
+        "cn": "2026年，FPT对55家客户的日元报价平均上调9%，计划2027年再与100家客户调价。若项目量保持稳定，收入增速可能超过人力成本增速。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "FPT – Gặp gỡ nhà đầu tư về chuyển đổi AI và kế hoạch ký mới 2027",
+          "date": "2026-11-18",
+          "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/fpt-tang-truong-du-kien-phuc-hoi-trong-quy-4-muc-tieu-doanh-thu-ky-moi-mang-cntt-nuoc-ngoai-nam-2027-tang-15-20-yoy-trong-boi-canh-chuyen-doi-ai-bao-cao-gap-go-ndt"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Kiểm tra giá gia hạn và khối lượng tại Nhật. Mất đơn hàng sau tăng giá có thể triệt tiêu lợi ích.",
+        "en": "Check renewal prices and volumes in Japan. Lost orders could offset higher rates.",
+        "cn": "跟踪日本续约价格和业务量，客户流失可能抵消提价收益。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Đơn hàng quốc tế tăng nhanh hơn doanh thu đã ghi nhận",
+        "en": "Overseas bookings outpace recognised sales",
+        "cn": "海外新签合同增速超过已确认收入"
+      },
+      "text": {
+        "vi": "Trong 11 tháng 2026, giá trị ký mới ở nước ngoài tăng 19,9% lên 42.127 tỷ đồng, trong khi doanh thu CNTT quốc tế tăng 12,6%. Nếu dự án được nghiệm thu đúng hạn, đơn hàng mới có thể giúp tăng doanh thu năm 2027 và giảm thời gian kỹ sư chờ việc.",
+        "en": "Overseas IT bookings rose 19.9% to VND 42.127 trillion in the first 11 months of 2026, ahead of 12.6% revenue growth. Timely delivery could support 2027 sales and reduce idle time between projects.",
+        "cn": "2026年前11个月，海外信息技术新签合同额增长19.9%至42.127万亿越南盾，高于同期12.6%的收入增速。若项目按时验收，2027年收入有望增长，工程师待工时间也可缩短。"
+      },
+      "sources": [
+        {
+          "publisher": "FPT",
+          "title": "Kết quả kinh doanh 11 tháng năm 2026",
+          "date": "2026-12-17",
+          "url": "https://fpt.com/vi/tin-tuc/fpt-hoan-thanh-94-4-ke-hoach-loi-nhuan-nam-sau-11-thang-doanh-thu-dich-vu-ai-tang-61-7"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đối chiếu tăng trưởng ký mới với doanh thu quốc tế. Nghiệm thu chậm kéo dài sẽ dời thời điểm ghi nhận.",
+        "en": "Compare overseas sales with bookings. Persistent acceptance delays would push revenue into later periods.",
+        "cn": "比较海外收入和新签合同，持续延迟验收会推迟收入确认。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Số hợp đồng lớn giảm có thể làm chậm tăng trưởng",
+        "en": "Fewer large deals could slow growth",
+        "cn": "大额合同减少可能拖累增长"
+      },
+      "text": {
+        "vi": "Trong 9 tháng đầu 2026, số hợp đồng trên 10 triệu USD giảm từ 19 xuống 16 so với cùng kỳ, khiến FPT phải ký thêm nhiều dự án nhỏ để bù đắp.",
+        "en": "Contracts above USD 10 million fell from 19 to 16 year on year in the first nine months of 2026, leaving more ground for smaller projects to cover.",
+        "cn": "2026年前九个月，金额超过1,000万美元的合同由上年同期的19份降至16份，需更多小项目弥补缺口。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "New orders slow, AI continues to pressure Vietnam's leading tech firm FPT",
+          "date": "2026-10-31",
+          "url": "https://theinvestor.vn/new-orders-slow-ai-continues-to-pressure-vietnams-leading-tech-firm-fpt-d20340.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "AI có thể làm giảm số giờ tính phí",
+        "en": "AI could reduce billable hours",
+        "cn": "人工智能可能减少计费工时"
+      },
+      "text": {
+        "vi": "Nếu AI rút ngắn thời gian viết phần mềm, FPT có thể thu ít tiền hơn trên cùng khối lượng công việc với các hợp đồng tính theo giờ.",
+        "en": "If AI shortens development time, FPT may earn less for the same output under contracts that charge by the hour.",
+        "cn": "若人工智能缩短开发时间，按工时收费的合同可能使FPT在完成相同工作量时获得更少收入。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "New orders slow, AI continues to pressure Vietnam's leading tech firm FPT",
+          "date": "2026-10-31",
+          "url": "https://theinvestor.vn/new-orders-slow-ai-continues-to-pressure-vietnams-leading-tech-firm-fpt-d20340.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đồng yên yếu làm giảm tăng trưởng khi quy đổi",
+        "en": "A weaker yen dilutes reported growth",
+        "cn": "日元走弱削弱折算后的收入增长"
+      },
+      "text": {
+        "vi": "Trong 11 tháng 2026, doanh thu tại Nhật tăng 25,7% theo yên nhưng chỉ tăng 19,4% khi quy đổi sang đồng Việt Nam.",
+        "en": "In the first 11 months of 2026, sales in Japan rose 25.7% in yen and 19.4% in Vietnamese dong.",
+        "cn": "2026年前11个月，日本市场收入按日元计增长25.7%，折算为越南盾后增长19.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPT",
+          "title": "Kết quả kinh doanh 11 tháng năm 2026",
+          "date": "2026-12-17",
+          "url": "https://fpt.com/vi/tin-tuc/fpt-hoan-thanh-94-4-ke-hoach-loi-nhuan-nam-sau-11-thang-doanh-thu-dich-vu-ai-tang-61-7"
+        }
+      ]
+    }
+  ]
+}

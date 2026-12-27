@@ -54,6 +54,26 @@ On 61 large caps the median absolute gap between fair value and price fell from
 reflect one-off profits, holding structures (VEA) or property, where book value
 and P/E are weak anchors without RNAV.
 
+### Second December 2026 revision (`icb-size-v2`)
+
+- **FCFE borrowing** is debt × stable growth instead of last year's net borrowing, so a
+  one-off loan is no longer projected forever. No company now has FCFE above twice FCFF.
+- **Equity bridge.** Both DCFs add cash and long-term investments and deduct minority
+  interest; FCFF also deducts borrowings.
+- **Terminal value** is limited by replacement capex and by group profit.
+- **P/E** compares forward EPS with a forward peer multiple, not a trailing one.
+- **P/B** is 60% (ROE − g)/(Ke − g) with multi-year ROE and 40% peer median, for every
+  group with a known ROE.
+- **EPS growth input** blends this and next year's forecast by the time elapsed.
+- **Beta** was Blume adjusted twice; it is now adjusted once.
+- **Scenarios** always run bear ≤ base ≤ bull. `model_coverage.spread` and
+  `wide_spread` flag models that disagree.
+
+On 193 companies above VND 3 trillion these changes made the method more consistent but
+did not bring values closer to the market: the median absolute gap to price moved from
+0.36 to 0.41, and the median ratio to 75 VCI targets from 0.71 to 0.69. Known outliers
+are PAN, HPA, HHV, QTP, SJG and VEA.
+
 Financial rationale: [Damodaran on financial service firms](https://pages.stern.nyu.edu/~adamodar/pdfiles/papers/finfirm09.pdf)
 explains why corporate debt, reinvestment and cash-flow proxies do not carry over
 to banks; [terminal-value guidance](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/valquestions/termvalapproaches.htm)
@@ -71,8 +91,7 @@ Valuation requests are cancelled when superseded or unmounted. Errors are shown
 with a retry action through Analyze. Reset calculates the defaults again. Edited
 assumptions require recalculation before Excel export, so displayed assumptions
 and exported results do not drift. Changing tickers creates a fresh valuation
-state. The tab also receives company metadata for Excel export. Model controls
-support keyboard activation.
+state. Model controls support keyboard activation.
 
 Builds now enforce TypeScript checks instead of `ignoreBuildErrors`.
 

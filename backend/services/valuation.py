@@ -11,11 +11,11 @@ from backend.services.valuation_policy import (
 )
 from backend.services.vci_news_sqlite import default_news_db_path, summarize_symbol_news_signal
 from backend.services.valuation_math import (
-    _build_default_scenarios,
     _build_quality_score,
     _compute_weighted_average,
     _dcf_per_share,
     _median,
+    build_scenarios,
     justified_forward_pe,
     _summarize,
     _to_float,
@@ -197,9 +197,14 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     # Use a peer multiple as the default.  Including the company's current
     # multiple anchors the fair value to today's market price and becomes
     # circular when EPS/BVPS are derived from price ÷ multiple.
-    pe_used = float(industry_median_pe) if industry_median_pe is not None else 0.0
-    pb_used = float(industry_median_pb) if industry_median_pb is not None else 0.0
     archetype = valuation_policy['archetype']
+    # Peer P/E is on trailing profit. Companies valued on next-year EPS need
+    # the forward equivalent, or a year of growth is counted twice.
+    use_forward_eps = archetype in {'technology', 'general', 'utility'} | NO_CASHFLOW_MODELS
+    peer_pe = float(industry_median_pe or 0.0)
+    peer_pe_used = peer_pe / (1.0 + max(0.0, growth)) if use_forward_eps else peer_pe
+    pe_used = peer_pe_used
+    pb_used = float(industry_median_pb) if industry_median_pb is not None else 0.0
 
     # ROE-based justified P/E is a quality adjustment, not a blanket leader
     # premium. It is a two-stage multiple on next-year EPS: the forecast
@@ -230,13 +235,13 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     else:
         pe_method = 'icb_peer_median' if pe_used > 0 else 'unavailable'
 
-    # Operating businesses are valued on next-twelve-month earnings when the
-    # model has a growth forecast. Property/cyclical earnings remain trailing
-    # because their reported EPS is often lumpy or non-normalized.
-    use_forward_eps = archetype in {'technology', 'general', 'utility'} | NO_CASHFLOW_MODELS
+    # Operating businesses are valued on next-twelve-month earnings. Property
+    # and cyclical forecasts are unreliable, so those keep trailing EPS with
+    # trailing peer multiples; their through-cycle ROE enters through P/B.
+    normalized_roe = inputs.get('normalized_roe')
     if use_forward_eps and forecast_eps > 0:
         eps_for_pe = float(forecast_eps)
-        pe_metric_label = f"vci_analyst_eps_{int(selected_forecast.get('year') or 0)}f"
+        pe_metric_label = 'vci_analyst_eps_ntm'
     elif use_forward_eps and eps > 0:
         eps_for_pe = float(eps * (1.0 + growth))
         pe_metric_label = 'eps_ntm_proxy'
@@ -245,14 +250,19 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         pe_metric_label = 'eps_ttm'
     justified_pe = float(eps_for_pe * pe_used) if eps_for_pe > 0 else 0.0
 
-    # For banks and securities, a sustainable ROE / cost-of-equity P/B is a
-    # better anchor than blindly applying an ICB median. Blend it with peers
-    # only when both are available. P/B = (ROE - g) / (Ke - g).
+    # A company that earns more on its book value deserves a higher P/B:
+    # P/B = (ROE - g) / (Ke - g). Financials use the forecast ROE, others the
+    # through-cycle ROE. ROE at or below g gives zero, which is a real result
+    # and still blended; falling back to the peer median there would value a
+    # weak company above a slightly better one.
+    pb_roe = roe_decimal if archetype in NO_CASHFLOW_MODELS else float(normalized_roe or 0.0)
+    pb_roe_known = pb_roe != 0.0
+    pb_fundamental_applies = pb_roe_known and required_return > stable_growth
     justified_pb_fundamental = 0.0
-    if archetype in NO_CASHFLOW_MODELS and roe_decimal > stable_growth and required_return > stable_growth:
-        justified_pb_fundamental = (roe_decimal - stable_growth) / (required_return - stable_growth)
+    if pb_fundamental_applies:
+        justified_pb_fundamental = (pb_roe - stable_growth) / (required_return - stable_growth)
         justified_pb_fundamental = max(0.0, min(justified_pb_fundamental, 8.0))
-    if justified_pb_fundamental > 0 and pb_used > 0:
+    if pb_fundamental_applies and pb_used > 0:
         pb_used = 0.60 * justified_pb_fundamental + 0.40 * pb_used
         pb_method = '60% justified_pb_roe + 40% icb_peer_median'
     elif justified_pb_fundamental > 0:
@@ -296,42 +306,48 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     cashflow_components = inputs.get('cashflow_components') or {}
     operating_cf_base = _to_float(cashflow_components.get('operating_cf'))
     capex_net_base = _to_float(cashflow_components.get('capex_net'))
-    net_borrowing_base = _to_float(cashflow_components.get('net_borrowing'))
     interest_expense_base = abs(_to_float(cashflow_components.get('financial_expense')))
     interest_after_tax_base = interest_expense_base * (1.0 - tax_rate)
     depreciation_base = _to_float(cashflow_components.get('depreciation'))
     net_income_base = _to_float(cashflow_components.get('net_income')) or net_income_ttm
 
-    # FCFE = Operating CF (cfa18) - Capex + Net New Borrowing
-    # FCFF = Operating CF (cfa18) + After-tax Interest - Capex
-    # One trailing year swings with working capital, capex timing and
-    # one-off borrowing, so the DCF base is the average of the trailing year
-    # and up to two prior fiscal years.
-    def fcfe_of(c):
-        return _to_float(c.get('operating_cf')) - _to_float(c.get('capex_net')) + _to_float(c.get('net_borrowing'))
-
-    def fcff_of(c):
-        interest = abs(_to_float(c.get('financial_expense'))) * (1.0 - tax_rate)
-        return _to_float(c.get('operating_cf')) - _to_float(c.get('capex_net')) + interest
-
+    # One trailing year swings with working capital and capex timing, so the
+    # DCF base is the average of the trailing year and up to two prior years.
+    #   FCFE = operating cash flow - capex + sustainable borrowing
+    #   FCFF = operating cash flow - capex + after-tax interest
     base_periods = [cashflow_components] if cashflow_components.get('source', 'missing') != 'missing' else []
     base_periods += list(inputs.get('cashflow_history') or [])
     if base_periods:
-        fcfe_base_total = sum(fcfe_of(c) for c in base_periods) / len(base_periods)
-        fcff_base_total = sum(fcff_of(c) for c in base_periods) / len(base_periods)
-    else:
-        fcfe_base_total = operating_cf_base - capex_net_base + net_borrowing_base
-        fcff_base_total = operating_cf_base - capex_net_base + interest_after_tax_base
-    base_period_labels = [str(c.get('source')) for c in base_periods]
-    if base_periods:
-        # Report the averaged components, so the Excel model rebuilds the
-        # same base from them.
-        n = len(base_periods)
-        operating_cf_base = sum(_to_float(c.get('operating_cf')) for c in base_periods) / n
-        capex_net_base = sum(_to_float(c.get('capex_net')) for c in base_periods) / n
-        net_borrowing_base = sum(_to_float(c.get('net_borrowing')) for c in base_periods) / n
-        interest_expense_base = sum(abs(_to_float(c.get('financial_expense'))) for c in base_periods) / n
+        def average(field):
+            return sum(_to_float(c.get(field)) for c in base_periods) / len(base_periods)
+        operating_cf_base = average('operating_cf')
+        capex_net_base = average('capex_net')
+        depreciation_base = average('depreciation')
+        interest_expense_base = sum(abs(_to_float(c.get('financial_expense'))) for c in base_periods) / len(base_periods)
         interest_after_tax_base = interest_expense_base * (1.0 - tax_rate)
+        reported_borrowing = average('net_borrowing')
+        group_profit_base = average('group_net_income')
+    else:
+        reported_borrowing = _to_float(cashflow_components.get('net_borrowing'))
+        group_profit_base = net_income_ttm
+    # Past borrowing cannot recur every year. At a stable capital structure
+    # debt grows with the business, so only that much supports equity cash flow.
+    net_borrowing_base = total_debt * stable_growth
+    fcfe_base_total = operating_cf_base - capex_net_base + net_borrowing_base
+    fcff_base_total = operating_cf_base - capex_net_base + interest_after_tax_base
+    base_period_labels = [str(c.get('source')) for c in base_periods]
+    # Two things lift cash flow for a while but not forever: spending less than
+    # depreciation, and releasing working capital. The perpetuity therefore
+    # assumes enough capex to replace assets, and no more cash than profit.
+    replacement_gap = max(0.0, depreciation_base - capex_net_base)
+
+    def terminal_factor(base_total, profit):
+        if base_total <= 0:
+            return 1.0
+        return max(0.0, min(base_total - replacement_gap, profit) / base_total)
+
+    fcfe_terminal_factor = terminal_factor(fcfe_base_total, group_profit_base)
+    fcff_terminal_factor = terminal_factor(fcff_base_total, group_profit_base + interest_after_tax_base)
 
     fcfe_base_per_share = (fcfe_base_total / shares_outstanding) if shares_outstanding > 0 else 0.0
     fcff_base_per_share = (fcff_base_total / shares_outstanding) if shares_outstanding > 0 else 0.0
@@ -342,6 +358,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         discount_rate=float(required_return),
         terminal_growth_rate=float(terminal_growth),
         years=int(projection_years),
+        terminal_factor=fcfe_terminal_factor,
     )
     fcff_enterprise_value, fcff_details = _dcf_per_share(
         base_cashflow_per_share=float(fcff_base_per_share),
@@ -349,13 +366,39 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         discount_rate=float(wacc),
         terminal_growth_rate=float(terminal_growth),
         years=int(projection_years),
+        terminal_factor=fcff_terminal_factor,
     )
     net_debt = _to_float(balance_sheet_components.get('net_debt'))
     net_debt_per_share = (net_debt / shares_outstanding) if shares_outstanding > 0 else 0.0
-    # FCFF discounts cash flows available to both debt and equity holders. The
-    # DCF result is therefore EV/share, not the equity value shown to users.
-    fcff_value = max(0.0, fcff_enterprise_value - net_debt_per_share) if fcff_base_per_share > 0 else 0.0
+    # Under Vietnamese accounting, interest and dividends received are investing
+    # cash flows, so operating cash flow leaves out what cash and long-term
+    # stakes earn. Add those assets, and deduct the part of a consolidated group
+    # that belongs to minority owners. FCFF also repays debt; FCFE does not,
+    # because its cash flow is already after interest and borrowing.
+    def per_share(field):
+        return _to_float(balance_sheet_components.get(field)) / shares_outstanding if shares_outstanding > 0 else 0.0
+    cash_per_share = per_share('cash')
+    investments_per_share = per_share('long_term_investments')
+    minority_per_share = per_share('minority_interest')
+    debt_per_share = per_share('total_debt')
+    fcfe_bridge = cash_per_share + investments_per_share - minority_per_share
+    fcff_bridge = fcfe_bridge - debt_per_share
+    fcfe_operating_value = fcfe_value
+    fcfe_value = max(0.0, fcfe_operating_value + fcfe_bridge) if fcfe_base_per_share > 0 else 0.0
+    fcff_value = max(0.0, fcff_enterprise_value + fcff_bridge) if fcff_base_per_share > 0 else 0.0
+    equity_bridge = {
+        'cash_per_share': float(cash_per_share),
+        'long_term_investments_per_share': float(investments_per_share),
+        'minority_interest_per_share': float(minority_per_share),
+        'debt_per_share': float(debt_per_share),
+    }
+    fcfe_details.update({
+        **equity_bridge,
+        'operating_value_per_share': float(fcfe_operating_value),
+        'equity_value_per_share': float(fcfe_value),
+    })
     fcff_details.update({
+        **equity_bridge,
         'enterprise_value_per_share': float(fcff_enterprise_value),
         'net_debt': float(net_debt),
         'net_debt_per_share': float(net_debt_per_share),
@@ -383,6 +426,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         if not available:
             if key == 'fcfe':
                 fcfe_value = 0.0
+                fcfe_details['equity_value_per_share'] = 0.0
             else:
                 fcff_value = 0.0
                 fcff_details['equity_value_per_share'] = 0.0
@@ -418,28 +462,30 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         'models_used': models_used,
         'weight_share': round(used_weight / intended_weight, 4) if intended_weight > 0 else 0.0,
     }
+    # Models that disagree by a wide margin make the average less meaningful.
+    used_values = [_to_float(valuations[key]) for key in models_used]
+    model_coverage['spread'] = round(max(used_values) / min(used_values), 2) if used_values else 0.0
+    model_coverage['wide_spread'] = model_coverage['spread'] >= 2.5
     model_coverage['low'] = len(models_used) <= 1 or model_coverage['weight_share'] < 0.5
     valuations['weighted_average'] = float(weighted_avg)
     news_overlay = summarize_symbol_news_signal(default_news_db_path(), inputs['symbol'])
     news_context_target = float(weighted_avg * (1.0 + _to_float(news_overlay.get('adjustment_pct')))) if weighted_avg > 0 else 0.0
 
-    scenarios = _build_default_scenarios(
-        fcfe_base_per_share=float(fcfe_base_per_share),
-        fcff_base_per_share=float(fcff_base_per_share),
-        net_debt_per_share=float(net_debt_per_share),
-        eps=float(eps_for_pe),
-        bvps=float(bvps),
-        pe_used=float(pe_used),
-        pb_used=float(pb_used),
-        graham=float(graham),
+    scenarios = build_scenarios(
+        base_values=valuations,
         weights=weights,
-        projection_years=int(projection_years),
+        fcfe_base=float(fcfe_base_per_share),
+        fcff_base=float(fcff_base_per_share),
+        fcfe_terminal_factor=fcfe_terminal_factor,
+        fcff_terminal_factor=fcff_terminal_factor,
+        fcfe_bridge=float(fcfe_bridge),
+        fcff_bridge=float(fcff_bridge),
+        years=int(projection_years),
         growth=float(growth),
         terminal_growth=float(terminal_growth),
         required_return=float(required_return),
         wacc=float(wacc),
         current_price=float(current_price),
-        cashflow_models_applicable=archetype not in NO_CASHFLOW_MODELS,
     )
 
     quality = None
@@ -531,7 +577,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         },
         'calculation': {
             'dcf_fcfe': {
-                'cashflow_proxy': 'FCFE = operating_cf (cfa18) - capex_net + net_borrowing',
+                'cashflow_proxy': 'FCFE = operating_cf (cfa18) - capex_net + total_debt * stable_growth',
                 'base_method': 'average of trailing year and up to two prior fiscal years',
                 'base_periods': base_period_labels,
                 'operating_cf': float(operating_cf_base),
@@ -539,6 +585,11 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'shares_outstanding': float(shares_outstanding),
                 'depreciation': float(depreciation_base),
                 'net_borrowing': float(net_borrowing_base),
+                'reported_net_borrowing': float(reported_borrowing),
+                'total_debt': float(total_debt),
+                'replacement_gap': float(replacement_gap),
+                'group_net_income': float(group_profit_base),
+                'terminal_factor': float(fcfe_terminal_factor),
                 'capex_net': float(capex_net_base),
                 'base_cashflow_total': float(fcfe_base_total),
                 'base_cashflow_per_share': float(fcfe_base_per_share),
@@ -558,6 +609,9 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'operating_cf': float(operating_cf_base),
                 'net_income': float(net_income_base),
                 'depreciation': float(depreciation_base),
+                'replacement_gap': float(replacement_gap),
+                'group_net_income': float(group_profit_base),
+                'terminal_factor': float(fcff_terminal_factor),
                 'interest_expense': float(interest_expense_base),
                 'interest_after_tax': float(interest_after_tax_base),
                 'tax_rate': float(tax_rate),
@@ -585,7 +639,10 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'roe_used_pct': float(roe_pct_used),
                 'roe_source': roe_source,
                 'pe_used': float(pe_used),
-                'peer_median_pe': float(industry_median_pe or 0.0),
+                'peer_median_pe': float(peer_pe),
+                'peer_pe_used': float(peer_pe_used),
+                'peer_pe_is_forward': bool(use_forward_eps),
+                'normalized_roe': float(normalized_roe) if normalized_roe is not None else None,
                 'fundamental_applies': archetype in {'technology', 'general', 'utility'},
                 'stable_growth': float(stable_growth),
                 'fundamental_pe': float(justified_pe_fundamental),
@@ -598,7 +655,8 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'bvps_source': inputs['bvps_source'],
                 'pb_used': float(pb_used),
                 'peer_median_pb': float(industry_median_pb or 0.0),
-                'fundamental_applies': archetype in NO_CASHFLOW_MODELS,
+                'fundamental_applies': bool(pb_fundamental_applies),
+                'roe_used': float(pb_roe),
                 'fundamental_pb': float(justified_pb_fundamental),
                 'method': pb_method,
                 'formula': 'bvps * pb_used',
@@ -708,94 +766,49 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
 
 
 def calculate_sensitivity(symbol: str, request_data: dict) -> dict:
+    """FCFF value per share across WACC and growth, on the main model's inputs."""
     request_data = validate_valuation_request(request_data)
-    current_price_override = _to_float(request_data.get('currentPrice'))
-    inputs = load_inputs(
-        symbol=symbol,
-        current_price_override=current_price_override if current_price_override > 0 else None,
-    )
-    if not inputs.get('success'):
-        return inputs
+    request = dict(request_data)
+    if request_data.get('baseWacc') is not None:
+        request['wacc'] = request_data['baseWacc']
+    if request_data.get('baseGrowth') is not None:
+        request['revenueGrowth'] = request_data['baseGrowth']
+    valuation = calculate_valuation(symbol, request)
+    if not valuation.get('success'):
+        return valuation
+    diagnostic = valuation['model_diagnostics']['fcff']
+    if not diagnostic['available']:
+        reason = 'not applicable to this type of company' if not diagnostic['applicable'] else 'not available'
+        return {'success': False, 'symbol': valuation['symbol'], 'error': f'FCFF cash flow is {reason}'}
 
-    archetype = sector_archetype(
-        inputs.get('industry'), inputs.get('industry_screening_name'), is_bank=bool(inputs.get('is_bank')),
-    )
-    if archetype in NO_CASHFLOW_MODELS:
-        return {'success': False, 'symbol': inputs['symbol'], 'error': f'Enterprise cash-flow DCF is not applicable to {archetype} companies'}
-
-    cashflow_components = inputs.get('cashflow_components') or {}
-    shares = float(inputs.get('shares_outstanding') or 0.0)
-    operating_cf = _to_float(cashflow_components.get('operating_cf'))
-    capex = _to_float(cashflow_components.get('capex_net'))
-    tax = _to_float(request_data.get('taxRate'), 20.0) / 100.0
-    periods = [cashflow_components] if cashflow_components.get('source', 'missing') != 'missing' else []
-    periods += list(inputs.get('cashflow_history') or [])
-    if periods:
-        # Same normalized base as calculate_valuation.
-        fcff_total = sum(
-            _to_float(c.get('operating_cf')) - _to_float(c.get('capex_net'))
-            + abs(_to_float(c.get('financial_expense'))) * (1.0 - tax)
-            for c in periods
-        ) / len(periods)
-    else:
-        fcff_total = operating_cf - capex + abs(_to_float(cashflow_components.get('financial_expense'))) * (1.0 - tax)
-    fcff_per_share = (fcff_total / shares) if shares > 0 else 0.0
-    if fcff_per_share <= 0:
-        return {
-            'success': False,
-            'symbol': str(symbol).upper(),
-            'error': 'FCFF cash flow is not available for sensitivity calculation',
-        }
-
-    is_bank = bool(inputs.get('is_bank', False))
-    wacc_suggestion = _suggest_wacc(symbol, is_bank=is_bank)
-    default_wacc_pct = round(wacc_suggestion['wacc'] * 100, 1)
-    base_wacc = _to_float(request_data.get('baseWacc'), default_wacc_pct) / 100.0
-    base_growth = _to_float(request_data.get('baseGrowth'), 8.0) / 100.0
-    terminal_growth = _to_float(request_data.get('terminalGrowth'), 3.0) / 100.0
-    projection_years = int(_to_float(request_data.get('projectionYears'), 5))
-    projection_years = max(1, min(projection_years, 20))
-
-    # +/-2 percentage points around base assumptions.
-    wacc_axis = [
-        round((base_wacc + delta) * 100.0, 2)
-        for delta in (-0.02, -0.01, 0.0, 0.01, 0.02)
-    ]
-    growth_axis = [
-        round((base_growth + delta) * 100.0, 2)
-        for delta in (-0.02, -0.01, 0.0, 0.01, 0.02)
-    ]
-
-    matrix: list[list[float]] = []
-    for wacc_pct in wacc_axis:
-        row: list[float] = []
-        wacc = max(0.04, min(0.40, wacc_pct / 100.0))
-        for growth_pct in growth_axis:
-            growth = max(-0.20, min(0.35, growth_pct / 100.0))
-            tg = max(0.0, min(0.10, terminal_growth))
-            val, _details = _dcf_per_share(
-                base_cashflow_per_share=float(fcff_per_share),
-                annual_growth=float(growth),
-                discount_rate=float(wacc),
-                terminal_growth_rate=float(tg),
-                years=int(projection_years),
+    details = valuation['fcff_details']
+    base_wacc, base_growth = details['discount_rate'], details['annual_growth']
+    bridge = (details['cash_per_share'] + details['long_term_investments_per_share']
+              - details['minority_interest_per_share'] - details['debt_per_share'])
+    steps = (-0.02, -0.01, 0.0, 0.01, 0.02)
+    wacc_axis = [round((base_wacc + step) * 100.0, 2) for step in steps]
+    growth_axis = [round((base_growth + step) * 100.0, 2) for step in steps]
+    matrix = []
+    for wacc_step in steps:
+        row = []
+        for growth_step in steps:
+            value, _ = _dcf_per_share(
+                details['base_cashflow_per_share'], base_growth + growth_step, base_wacc + wacc_step,
+                details['terminal_growth'], details['years'], details['terminal_factor'],
             )
-            net_debt = _to_float((inputs.get('balance_sheet_components') or {}).get('net_debt'))
-            net_debt_per_share = net_debt / shares if shares > 0 else 0.0
-            row.append(float(round(max(0.0, _to_float(val) - net_debt_per_share), 4)))
+            row.append(float(round(max(0.0, value + bridge), 4)))
         matrix.append(row)
-
     return {
         'success': True,
-        'symbol': inputs['symbol'],
+        'symbol': valuation['symbol'],
         'wacc_axis': wacc_axis,
         'growth_axis': growth_axis,
         'matrix': matrix,
-        'eps_used': float(inputs.get('eps_ttm') or 0.0),
-        'fcff_per_share_used': float(fcff_per_share),
+        'eps_used': valuation['inputs']['eps_ttm'],
+        'fcff_per_share_used': details['base_cashflow_per_share'],
         'base_wacc': round(base_wacc * 100.0, 2),
         'base_growth': round(base_growth * 100.0, 2),
-        'terminal_growth': round(terminal_growth * 100.0, 2),
-        'projection_years': int(projection_years),
+        'terminal_growth': round(details['terminal_growth'] * 100.0, 2),
+        'projection_years': details['years'],
         'source': 'valuation_service._dcf_per_share',
     }

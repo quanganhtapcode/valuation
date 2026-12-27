@@ -4,9 +4,10 @@ import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { formatNumber } from '@/lib/api';
 import { calculateValuation } from '@/lib/api/stock';
-import { isModelAvailable, reconcileModelSelection, weightedValuation, type ModelKey } from '@/lib/stock/valuationModels';
+import { isModelAvailable, reconcileModelSelection, verdictOf, weightedValuation, type ModelKey } from '@/lib/stock/valuationModels';
+import type { ReportFormat } from '@/lib/stock/report';
 import { RiDownloadLine, RiRefreshLine } from '@remixicon/react';
-import type { ValuationResult, StockApiData } from '@/lib/types';
+import type { ValuationResult } from '@/lib/types';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { translations } from '@/lib/i18n/translations';
@@ -19,36 +20,7 @@ interface ValuationTabProps {
     symbol: string;
     currentPrice: number;
     isBank?: boolean;
-    stockData?: StockApiData;
 }
-
-const MODEL_META: Record<ModelKey, { formulaVi: string; formulaEn: string; formulaCn: string }> = {
-    fcfe: {
-        formulaVi: 'CFO − CapEx + Vay ròng',
-        formulaEn: 'CFO − CapEx + Net Borrowing',
-        formulaCn: 'CFO − CapEx + 净借款',
-    },
-    fcff: {
-        formulaVi: 'CFO − CapEx + Lãi vay×(1−t), sau đó EV − Nợ ròng',
-        formulaEn: 'CFO − CapEx + Interest×(1−t), then EV − Net Debt',
-        formulaCn: 'CFO − CapEx + 利息×(1−t)，再计算 EV − 净债务',
-    },
-    justified_pe: {
-        formulaVi: 'EPS × P/E trung vị ngành',
-        formulaEn: 'EPS × Industry median P/E',
-        formulaCn: 'EPS × 行业 P/E 中位数',
-    },
-    justified_pb: {
-        formulaVi: 'BVPS × P/B trung vị ngành',
-        formulaEn: 'BVPS × Industry median P/B',
-        formulaCn: 'BVPS × 行业 P/B 中位数',
-    },
-    graham: {
-        formulaVi: '√(22.5 × EPS × BVPS)',
-        formulaEn: '√(22.5 × EPS × BVPS)',
-        formulaCn: '√(22.5 × EPS × BVPS)',
-    },
-};
 
 const fmt = (v: number) => (v > 0 ? formatNumber(Math.round(v)) : '—');
 const pct = (v: number) => (v > 0 ? '+' : '') + v.toFixed(1) + '%';
@@ -73,12 +45,13 @@ function Notice({ tone = 'amber', title, children }: { tone?: 'amber' | 'rose'; 
     );
 }
 
-const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBank, stockData }) => {
+const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBank }) => {
     const { lang } = useLanguage();
     const copy = translations[lang].detail.valuationTab;
     const text = localizedCopy[lang].components_StockDetail_ValuationTab;
     const [loading, setLoading] = useState(false);
-    const [exportLoading, setExportLoading] = useState(false);
+    const [exporting, setExporting] = useState<ReportFormat | null>(null);
+    const [exportFailed, setExportFailed] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
     const [inputsChanged, setInputsChanged] = useState(false);
     const activeRequest = useRef<AbortController | null>(null);
@@ -163,28 +136,18 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         graham: models.graham.enabled ? models.graham.weight : 0,
     }), [models]);
 
-    const handleFullExport = async () => {
-        setExportLoading(true);
+    const handleDownload = async (format: ReportFormat) => {
+        if (!result || inputsChanged) return;
+        setExporting(format);
+        setExportFailed(false);
         try {
-            if (!result || inputsChanged) {
-                alert(text.exportMissing);
-                return;
-            }
-
-            const { ReportGenerator } = await import('@/lib/stock/report');
-            const generator = new ReportGenerator();
-            await generator.exportReport(
-                (stockData || result.metrics || result) as unknown as Record<string, unknown>,
-                result as unknown as Record<string, unknown>,
-                assumptions,
-                getModelWeights(),
-                symbol,
-            );
+            const { downloadReport } = await import('@/lib/stock/report');
+            await downloadReport(format, symbol, lang, result, getModelWeights());
         } catch (error) {
-            console.error('Export error:', error);
-            alert(text.exportFailed + (error as any).message);
+            console.error('Report download failed:', error);
+            setExportFailed(true);
         } finally {
-            setExportLoading(false);
+            setExporting(null);
         }
     };
 
@@ -297,10 +260,10 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         used?: number; analyst_profit_growth?: number; historical_used?: number;
     } | undefined;
 
-    const recommendation = weightedAvg <= 0 ? copy.noData
-        : finalUpside >= 15 ? copy.strongBuy : finalUpside >= 5 ? copy.accumulate : finalUpside <= -10 ? copy.sell : copy.hold;
-    const recommendationTone = weightedAvg <= 0 ? mutedClass
-        : finalUpside >= 5 ? 'text-emerald-600 dark:text-emerald-400' : finalUpside <= -10 ? 'text-rose-600 dark:text-rose-400' : 'text-amber-600 dark:text-amber-400';
+    const verdict = verdictOf(weightedAvg, manualPrice);
+    const recommendation = verdict ? copy[verdict] : copy.noData;
+    const recommendationTone = !verdict ? mutedClass
+        : verdict === 'sell' ? 'text-rose-600 dark:text-rose-400' : verdict === 'hold' ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400';
     const limitedModels = result?.model_diagnostics
         && Object.values(result.model_diagnostics).some(model => model && (!model.applicable || model.notes.length > 0));
     const capm = result?.wacc_suggestion && !result.wacc_suggestion.is_fallback ? result.wacc_suggestion : null;
@@ -309,7 +272,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         { key: 'price', label: copy.currentPrice, value: manualPrice },
         { key: 'requiredReturn', label: copy.requiredReturn, value: assumptions.requiredReturn },
         { key: 'wacc', label: copy.discountRate, value: assumptions.wacc },
-        { key: 'revenueGrowth', label: copy.revenueGrowth, value: assumptions.revenueGrowth },
+        { key: 'revenueGrowth', label: copy.cashflowGrowth, value: assumptions.revenueGrowth },
         { key: 'terminalGrowth', label: copy.terminalGrowth, value: assumptions.terminalGrowth },
         { key: 'taxRate', label: copy.taxRate, value: assumptions.taxRate },
     ];
@@ -318,13 +281,19 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         <div className="space-y-4 pb-8">
             <div className="flex items-center justify-between gap-3">
                 <TableTitle>{copy.title}</TableTitle>
-                <button type="button" onClick={handleFullExport} disabled={loading || exportLoading || inputsChanged || !result} aria-busy={exportLoading} className={secondaryButton}>
-                    <RiDownloadLine aria-hidden="true" className="size-4" />{exportLoading ? text.exporting : text.downloadExcel}
-                </button>
+                <div className="flex gap-2">
+                    {(['pdf', 'excel'] as const).map(format => (
+                        <button key={format} type="button" onClick={() => void handleDownload(format)} disabled={loading || exporting !== null || inputsChanged || !result} aria-busy={exporting === format} aria-label={text[format]} title={text[format]} className={secondaryButton}>
+                            {exporting === format ? <RiRefreshLine aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" /> : <RiDownloadLine aria-hidden="true" className="size-4" />}{format === 'pdf' ? 'PDF' : 'Excel'}
+                        </button>
+                    ))}
+                </div>
             </div>
 
             {errorMessage && <Notice tone="rose" title={copy.calculationFailed}>{errorMessage}</Notice>}
-            {result?.model_coverage?.low && <Notice title={copy.lowCoverageTitle}>{copy.lowCoverageHint}</Notice>}
+            {exportFailed && <Notice tone="rose" title={text.exportFailed}>{text.exportRetry}</Notice>}
+            {result?.model_coverage?.low ? <Notice title={copy.lowCoverageTitle}>{copy.lowCoverageHint}</Notice>
+                : result?.model_coverage?.wide_spread && <Notice title={copy.wideSpreadTitle}>{copy.wideSpreadHint}</Notice>}
 
             {!result && loading && <div aria-busy="true" className="h-48 animate-pulse rounded-xl bg-slate-100 motion-reduce:animate-none dark:bg-slate-800" />}
 
@@ -391,8 +360,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                 {(Object.keys(models) as ModelKey[]).map(key => {
                                     const model = models[key];
-                                    const meta = MODEL_META[key];
-                                    const formula = { vi: meta.formulaVi, en: meta.formulaEn, cn: meta.formulaCn }[lang];
+                                    const formula = text.formulas[key];
                                     const available = isModelAvailable(key, result, isBank);
                                     const value = available ? Number(result.valuations?.[key] || 0) : 0;
                                     return (

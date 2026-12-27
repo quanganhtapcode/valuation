@@ -144,7 +144,7 @@ def _log_returns(prices: list[float]) -> list[float]:
 
 
 def _beta_ols(stock_ret: list[float], index_ret: list[float]) -> tuple[float, int]:
-    """OLS Beta = Cov(stock, index) / Var(index). Blume-adjusted."""
+    """Raw OLS beta = Cov(stock, index) / Var(index); suggest_wacc adjusts it."""
     n = min(len(stock_ret), len(index_ret))
     if n < 30:
         return FALLBACK_BETA, n
@@ -157,8 +157,7 @@ def _beta_ols(stock_ret: list[float], index_ret: list[float]) -> tuple[float, in
     if var_x <= 0:
         return FALLBACK_BETA, n
     raw_beta = max(-2.0, min(4.0, cov / var_x))
-    adjusted = 0.67 * raw_beta + 0.33 * 1.0
-    return float(round(adjusted, 3)), n
+    return float(round(raw_beta, 3)), n
 
 
 def calculate_beta(ticker: str, lookback_days: int = 252) -> dict:

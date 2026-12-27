@@ -781,7 +781,6 @@ export default function StockDetailClient({ initialStockInfo, isBank, children }
                             key={symbol}
                             symbol={symbol}
                             currentPrice={priceData?.price || 0}
-                            stockData={rawOverviewData ?? undefined}
                             isBank={isBank}
                         />
                     </div>

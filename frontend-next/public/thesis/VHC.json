@@ -1,0 +1,152 @@
+{
+  "symbol": "VHC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Cá tra có lợi thế về giá tại EU khi nguồn cá tuyết hạn chế",
+        "en": "Limited cod supply strengthens pangasius pricing in Europe",
+        "cn": "鳕鱼供应受限凸显巴沙鱼在欧盟的价格优势"
+      },
+      "text": {
+        "vi": "Thuế nhập khẩu phi lê cá tra đông lạnh vào EU đã về 0% theo EVFTA. Hạn ngạch cá tuyết thấp giúp cá tra cạnh tranh về giá. Nếu sản lượng sang EU tăng 10% năm 2027 như dự báo, VHC có thể phân bổ chi phí nhà máy trên nhiều đơn hàng hơn.",
+        "en": "EU import duty on frozen pangasius fillets is now zero under the EVFTA. Low cod quotas favour cheaper pangasius. If EU shipments grow 10% in 2027 as forecast, VHC could spread plant costs over more orders.",
+        "cn": "越欧自贸协定下，冷冻巴沙鱼片进入欧盟已免税。鳕鱼配额偏低凸显巴沙鱼价格优势。若2027年对欧销量如预期增长10%，工厂固定成本可由更多订单分摊。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "VHC vượt rào thuế quan",
+          "date": "2026-12-06",
+          "url": "https://diendandoanhnghiep.vn/vhc-vuot-rao-thue-quan-10188563.html"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VHC – Lợi thế cạnh tranh được củng cố trong bối cảnh khó khăn của ngành",
+          "date": "2026-08-04",
+          "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/vhc-kha-quan-13-9-loi-the-canh-tranh-duoc-cung-co-trong-boi-canh-kho-khan-cua-nganh-cap-nhat"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đối chiếu sản lượng sang EU với dự báo tăng 10% năm 2027 và kiểm tra giá bán bình quân có giảm hay không.",
+        "en": "Compare EU shipments with the 10% growth forecast for 2027 and check for lower average selling prices.",
+        "cn": "对照2027年增长10%的预测，检查对欧销量和平均售价是否走弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Chênh lệch thuế giúp VHC giữ thị phần tại Mỹ",
+        "en": "US duty advantage could protect market share",
+        "cn": "美国关税差异有助于守住市场份额"
+      },
+      "text": {
+        "vi": "Theo kết quả sơ bộ kỳ rà soát POR22, VHC được miễn thuế chống bán phá giá. Tổng thuế ước tính ở mức 12,5%, so với 42–100% của các doanh nghiệp bị rà soát, tạo dư địa cạnh tranh về giá trong năm 2027.",
+        "en": "Preliminary POR22 results exempt VHC from anti-dumping duties. Estimated total duties of 12.5%, against 42–100% for producers under review, could give VHC room to compete on price in 2027.",
+        "cn": "根据POR22初裁，VHC免征反倾销税。其综合税率估计为12.5%，而受审企业为42%至100%，有望为2027年的价格竞争提供空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "VHC vượt rào thuế quan",
+          "date": "2026-12-06",
+          "url": "https://diendandoanhnghiep.vn/vhc-vuot-rao-thue-quan-10188563.html"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi chênh lệch thuế cuối cùng và thị phần Mỹ. Thuế đối thủ giảm có thể thu hẹp lợi thế về giá.",
+        "en": "Track final duty gaps and US market share. Lower duties on competitors could erode the price advantage.",
+        "cn": "跟踪最终税差与美国市场份额，竞争对手关税下降可能削弱价格优势。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Mở rộng vùng nuôi giúp kiểm soát chi phí cá nguyên liệu",
+        "en": "More farming area could stabilise raw fish costs",
+        "cn": "扩大养殖面积有助于稳定原料鱼成本"
+      },
+      "text": {
+        "vi": "Kế hoạch năm 2026 dự kiến mở rộng vùng nuôi thêm 100–200 ha. Sau vụ thu hoạch đầu tiên, sản lượng tự nuôi có thể giảm nhu cầu mua cá lúc giá cao. Mức cải thiện dòng tiền còn phụ thuộc vốn đầu tư ao và chi phí nuôi mỗi kg.",
+        "en": "VHC planned 100–200 additional hectares of ponds for 2026. Once harvested, own fish could reduce purchases at peak prices. The cash benefit depends on pond investment and farming cost per kg.",
+        "cn": "2026年计划新增100至200公顷养殖面积。投产后，自产鱼可减少高价外购。现金流改善程度取决于鱼塘投资和每公斤养殖成本。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDirect",
+          "date": "2026-05-05",
+          "title": "VHC – Tăng trưởng ổn định giữa biến động, duy trì cổ tức cao",
+          "url": "https://cafef.vn/du-lieu/report/vhc-tang-truong-on-dinh-giua-bien-dong-duy-tri-co-tuc-cao-6a06da5e0c16ac472bbb2d80.chn"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Nếu tỷ lệ tự chủ tăng mà giá vốn mỗi kg không giảm, cần kiểm tra lại hiệu quả vốn đầu tư ao nuôi.",
+        "en": "If self-supply rises without a fall in cost per kg, reassess returns on pond investment.",
+        "cn": "若自给率上升而单位成本未降，需重新评估鱼塘投资回报。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thiếu cá giống làm tăng chi phí nuôi",
+        "en": "Fingerling shortages could raise farming costs",
+        "cn": "鱼苗短缺可能推高养殖成本"
+      },
+      "text": {
+        "vi": "Nếu nguồn cá giống tiếp tục khan hiếm như cuối năm 2025, giá cá giống tăng có thể đẩy chi phí nuôi lên trong các vụ sau.",
+        "en": "A repeat of the late-2025 fingerling shortage could make juvenile fish more expensive and lift costs for subsequent harvests.",
+        "cn": "若2025年底的鱼苗短缺重现，鱼苗涨价可能推高后续养殖批次的成本。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDirect",
+          "date": "2026-05-05",
+          "title": "VHC – Tăng trưởng ổn định giữa biến động, duy trì cổ tức cao",
+          "url": "https://cafef.vn/du-lieu/report/vhc-tang-truong-on-dinh-giua-bien-dong-duy-tri-co-tuc-cao-6a06da5e0c16ac472bbb2d80.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thuế tại Mỹ có thể thay đổi sau kết quả sơ bộ",
+        "en": "Final US tariffs could exceed preliminary estimates",
+        "cn": "美国最终关税可能高于预期"
+      },
+      "text": {
+        "vi": "Nếu mức thuế bổ sung được chốt cao hơn dự kiến vào tháng 3/2027, chi phí nhập khẩu cá tra tại Mỹ có thể tăng.",
+        "en": "Higher-than-expected additional duties in the potential March 2027 decision could raise the cost of importing pangasius into the US.",
+        "cn": "若可能于2027年3月敲定的额外关税高于预期，美国进口巴沙鱼的成本可能上升。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "VHC vượt rào thuế quan",
+          "date": "2026-12-06",
+          "url": "https://diendandoanhnghiep.vn/vhc-vuot-rao-thue-quan-10188563.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lỗ tỷ giá có thể làm giảm lợi nhuận",
+        "en": "Currency losses can erode earnings",
+        "cn": "汇兑损失可能侵蚀利润"
+      },
+      "text": {
+        "vi": "Quý III/2026, thu nhập tài chính ròng âm 46,7 tỷ đồng chủ yếu do lỗ tỷ giá, cho thấy biến động tiền tệ có thể làm giảm lợi nhuận.",
+        "en": "Net financial income fell to negative VND 46.7 billion in Q3 2026, mainly because of exchange losses, illustrating the sensitivity of earnings to currency moves.",
+        "cn": "2026年第三季度净财务收益为负467亿越南盾，主要源于汇兑损失，显示汇率波动可能拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "VHC vượt rào thuế quan",
+          "date": "2026-12-06",
+          "url": "https://diendandoanhnghiep.vn/vhc-vuot-rao-thue-quan-10188563.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "symbol": "MWG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Bách Hóa Xanh mở rộng mạng lưới có lãi",
+        "en": "Bach Hoa Xanh scales its profitable store network",
+        "cn": "Bách Hóa Xanh扩大盈利门店网络"
+      },
+      "text": {
+        "vi": "Bách Hóa Xanh có 4.626 cửa hàng cuối tháng 11/2026 và doanh thu 11 tháng tăng hơn 36%. Nhóm cửa hàng mở trong năm đã có lãi ở cấp cửa hàng sau khấu hao và logistics. Nếu tiếp tục tăng doanh số khi ổn định, các điểm bán này có thể nâng lợi nhuận chuỗi trong 2027.",
+        "en": "Bach Hoa Xanh reached 4,626 stores by end-November 2026 and grew 11M sales by more than 36%. The 2026 openings were profitable at store level after depreciation and logistics costs. Rising sales as they mature could lift chain earnings in 2027.",
+        "cn": "Bách Hóa Xanh于2026年11月底达4,626家门店，前11个月收入增长逾36%。2026年新店计入折旧和物流成本后已实现门店层面盈利。随着新店成熟、销售提升，2027年连锁业务利润有望增长。"
+      },
+      "watch": {
+        "vi": "Nhóm cửa hàng mở năm 2026 quay lại lỗ ở cấp cửa hàng trong 2027.",
+        "en": "The 2026 store cohort returns to store-level losses in 2027.",
+        "cn": "2026年新开门店在2027年转为门店层面亏损。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        },
+        {
+          "publisher": "ABS",
+          "title": "Cập nhật kết quả kinh doanh MWG Q3/2026",
+          "date": "2026-11-13",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/11/MWG_261113_Note.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cửa hàng Điện Máy Xanh hiện hữu bán hiệu quả hơn",
+        "en": "Dien May Xanh earns more from existing stores",
+        "cn": "Điện Máy Xanh现有门店盈利能力提升"
+      },
+      "text": {
+        "vi": "Doanh thu cùng cửa hàng của Điện Máy Xanh tăng 28% trong 11 tháng đầu 2026. Trả góp 0% giúp hạn chế giảm giá trực tiếp. Nếu doanh số trên mỗi cửa hàng vẫn tăng trong 2027, chuỗi có thể phân bổ tiền thuê và chi phí nhân sự trên doanh thu cao hơn, hỗ trợ biên hoạt động.",
+        "en": "Dien May Xanh same-store sales rose 28% in 11M 2026. Zero-interest instalments helped limit direct discounts. If sales per store keep growing in 2027, the chain can spread rent and staffing costs over more revenue and support operating margin.",
+        "cn": "Điện Máy Xanh在2026年前11个月同店销售额增长28%。零息分期减少了直接降价的需要。若2027年店均销售继续增长，租金和人工成本占收入的比重有望下降，从而支撑营业利润率。"
+      },
+      "watch": {
+        "vi": "Doanh thu cùng cửa hàng Điện Máy Xanh giảm so với cùng kỳ trong 2027.",
+        "en": "Dien May Xanh same-store sales turn negative year on year in 2027.",
+        "cn": "2027年Điện Máy Xanh同店销售同比转负。"
+      },
+      "driver": "margin",
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        },
+        {
+          "publisher": "ABS",
+          "title": "Cập nhật kết quả kinh doanh MWG Q3/2026",
+          "date": "2026-11-13",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/11/MWG_261113_Note.pdf"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "MWG Update",
+          "date": "2026-08-17",
+          "url": "https://acbs.com.vn/en/report/mwg-update-buy-2"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "EraBlue bổ sung lợi nhuận từ Indonesia",
+        "en": "EraBlue adds an earnings stream in Indonesia",
+        "cn": "EraBlue增加印尼市场利润来源"
+      },
+      "text": {
+        "vi": "EraBlue có 404 cửa hàng, doanh thu 11 tháng đầu 2026 tăng 83% và đặt mục tiêu 500 cửa hàng trong quý I/2027. Vốn mới có thể tài trợ cửa hàng và kho vận. Nếu mở rộng có lãi, phần lợi nhuận ghi nhận theo phương pháp vốn chủ sở hữu tại Điện Máy Xanh có thể tăng, dù tỷ lệ sở hữu có thể giảm còn 40,5%.",
+        "en": "EraBlue reached 404 stores, grew 11M 2026 sales by 83% and targets 500 stores in Q1 2027. New equity could fund stores and logistics. Profitable expansion could increase Dien May Xanh’s equity-accounted earnings even if its stake falls to 40.5%.",
+        "cn": "EraBlue于2026年前11个月收入增长83%，门店达到404家，目标是2027年一季度达到500家。增发可支持开店和物流。若扩张保持盈利，即使Điện Máy Xanh持股降至40.5%，按权益法确认的利润仍有望增长。"
+      },
+      "watch": {
+        "vi": "Lãi từ EraBlue ghi nhận tại Điện Máy Xanh năm 2027 không tăng so với 2026.",
+        "en": "Dien May Xanh’s equity-accounted profit from EraBlue fails to grow in 2027.",
+        "cn": "2027年Điện Máy Xanh确认的EraBlue权益法利润未增长。"
+      },
+      "driver": "roe",
+      "sources": [
+        {
+          "publisher": "MWG",
+          "title": "CDH Investments trở thành cổ đông mới của EraBlue",
+          "date": "2026-12-17",
+          "url": "https://mwg.vn/tin-tuc/cdh-investments-tro-thanh-co-dong-moi-cua-erablue-dong-hanh-cung-erajaya-digital-va-dmx-trong-giai-doan-tang-toc-5002760"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Mở cửa hàng nhanh có thể làm giảm doanh số mỗi điểm",
+        "en": "Fast openings can dilute sales per grocery store",
+        "cn": "杂货门店扩张过快或拉低店均销售"
+      },
+      "text": {
+        "vi": "Bách Hóa Xanh thêm 722 cửa hàng từ cuối tháng 9 đến cuối tháng 11/2026. Nếu doanh thu bình quân mỗi cửa hàng tiếp tục giảm so với cùng kỳ trong 2027, chi phí mở rộng có thể bào mòn lợi nhuận chuỗi.",
+        "en": "Bach Hoa Xanh added 722 stores from end-September to end-November 2026. If sales per store keep falling year on year in 2027, expansion costs could erode chain profit.",
+        "cn": "Bách Hóa Xanh在2026年9月底至11月底增加722家门店。若2027年店均收入继续同比下降，扩张成本可能侵蚀连锁业务利润。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hết lợi thế tồn kho có thể kéo biên gộp xuống",
+        "en": "Loss of the inventory advantage could cut margin",
+        "cn": "库存成本优势消退或拖累毛利率"
+      },
+      "text": {
+        "vi": "Tồn kho nhập sớm hỗ trợ lãi gộp laptop quý III/2026. Nếu giá nhập tăng nhanh hơn giá bán khi tái nhập, lợi thế này mất đi và biên gộp điện máy có thể giảm so với cùng kỳ.",
+        "en": "Pre-stocked laptops helped Q3 2026 margins. If replenishment costs rise faster than retail prices, that advantage could fade and electronics gross margin could fall year on year.",
+        "cn": "提前备货支撑了2026年三季度笔记本电脑毛利。若补货成本涨幅超过零售价，成本优势可能消失，电器业务毛利率也可能同比下降。"
+      },
+      "sources": [
+        {
+          "publisher": "ABS",
+          "title": "Cập nhật kết quả kinh doanh MWG Q3/2026",
+          "date": "2026-11-13",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/11/MWG_261113_Note.pdf"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "MWG Update",
+          "date": "2026-08-17",
+          "url": "https://acbs.com.vn/en/report/mwg-update-buy-2"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng làm giảm phần lãi từ EraBlue",
+        "en": "Dilution reduces the share of EraBlue profit",
+        "cn": "股权稀释减少EraBlue利润份额"
+      },
+      "text": {
+        "vi": "Nếu tỷ lệ sở hữu EraBlue giảm từ 45% xuống 40,5%, lợi nhuận EraBlue phải tăng hơn khoảng 11,1% để phần lãi tính theo tỷ lệ sở hữu tại Điện Máy Xanh tăng.",
+        "en": "If the EraBlue stake falls from 45% to 40.5%, EraBlue profit must grow by more than about 11.1% for Dien May Xanh’s proportionate share of earnings to rise.",
+        "cn": "若EraBlue持股比例由45%降至40.5%，其利润增幅须超过约11.1%，Điện Máy Xanh按持股比例计算的利润份额才会增加。"
+      },
+      "sources": [
+        {
+          "publisher": "MWG",
+          "title": "CDH Investments trở thành cổ đông mới của EraBlue",
+          "date": "2026-12-17",
+          "url": "https://mwg.vn/tin-tuc/cdh-investments-tro-thanh-co-dong-moi-cua-erablue-dong-hanh-cung-erajaya-digital-va-dmx-trong-giai-doan-tang-toc-5002760"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        }
+      ]
+    }
+  ]
+}

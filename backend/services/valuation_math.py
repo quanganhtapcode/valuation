@@ -50,7 +50,11 @@ def _dcf_per_share(
     discount_rate: float,
     terminal_growth_rate: float,
     years: int,
+    terminal_factor: float = 1.0,
 ) -> tuple[float, dict]:
+    """Two-part DCF. ``terminal_factor`` scales the cash flow that enters the
+    perpetuity, for companies whose capex is below what replaces their assets.
+    """
     details = {
         'base_cashflow_per_share': float(base_cashflow_per_share),
         'annual_growth': float(annual_growth),
@@ -96,7 +100,7 @@ def _dcf_per_share(
         cashflows.append({'t': year, 'growth': growth_t, 'cashflow': cf_t, 'pv': pv_t})
 
     cf_n = cf_t
-    terminal_value = float((cf_n * (1.0 + growth)) / (discount_rate - growth))
+    terminal_value = float((cf_n * terminal_factor * (1.0 + growth)) / (discount_rate - growth))
     tv_disc = float(terminal_value / ((1.0 + discount_rate) ** years))
     result = float(pv_sum + tv_disc)
 
@@ -105,6 +109,7 @@ def _dcf_per_share(
     details['terminal_value_discounted'] = float(tv_disc)
     details['cashflows'] = cashflows
     details['terminal_growth_used'] = float(growth)
+    details['terminal_factor'] = float(terminal_factor)
     details['result'] = float(result)
     details['terminal_value_share'] = tv_disc / result if result > 0 else 0.0
     return result, details
@@ -202,152 +207,63 @@ def _build_quality_score(inputs: dict, pe_count: int, pb_count: int) -> dict:
     }
 
 
-def _calc_scenario(
-    name: str,
-    fcfe_base_per_share: float,
-    fcff_base_per_share: float,
-    net_debt_per_share: float,
-    eps: float,
-    bvps: float,
-    pe_used: float,
-    pb_used: float,
-    graham: float,
-    weights: dict,
-    projection_years: int,
-    growth: float,
-    terminal_growth: float,
-    required_return: float,
-    wacc: float,
-    multiple_factor: float,
-    current_price: float,
-    cashflow_models_applicable: bool = True,
-) -> dict:
-    fcfe_value, _ = _dcf_per_share(
-        base_cashflow_per_share=float(fcfe_base_per_share),
-        annual_growth=float(growth),
-        discount_rate=float(required_return),
-        terminal_growth_rate=float(terminal_growth),
-        years=int(projection_years),
-    )
-    fcff_enterprise_value, _ = _dcf_per_share(
-        base_cashflow_per_share=float(fcff_base_per_share),
-        annual_growth=float(growth),
-        discount_rate=float(wacc),
-        terminal_growth_rate=float(terminal_growth),
-        years=int(projection_years),
-    )
-    fcff_value = max(0.0, fcff_enterprise_value - net_debt_per_share) if fcff_base_per_share > 0 else 0.0
-
-    if not cashflow_models_applicable:
-        fcfe_value = fcff_value = 0.0
-
-    vals = {
-        'fcfe': float(fcfe_value),
-        'fcff': float(fcff_value),
-        'justified_pe': float(eps * pe_used * multiple_factor) if eps > 0 else 0.0,
-        'justified_pb': float(bvps * pb_used * multiple_factor) if bvps > 0 else 0.0,
-        'graham': float(graham),
-    }
-    weighted = _compute_weighted_average(vals, weights)
-    vals['weighted_average'] = float(weighted)
-
-    upside = 0.0
-    if _to_float(current_price) > 0 and weighted > 0:
-        upside = ((weighted - current_price) / current_price) * 100.0
-
+def scenario_assumptions(growth: float, terminal_growth: float, required_return: float, wacc: float) -> dict:
+    """Bear, base and bull inputs around the base case."""
     return {
-        'name': name,
-        'assumptions': {
-            'growth': float(growth),
-            'terminal_growth': float(terminal_growth),
-            'required_return': float(required_return),
-            'wacc': float(wacc),
-            'multiple_factor': float(multiple_factor),
-        },
-        'valuations': vals,
-        'upside_pct': float(upside),
+        'bear': {'growth': max(-0.10, growth - 0.02), 'terminal_growth': max(0.0, terminal_growth - 0.005),
+                 'required_return': min(0.35, required_return + 0.01), 'wacc': min(0.35, wacc + 0.01),
+                 'multiple_factor': 0.9},
+        'base': {'growth': growth, 'terminal_growth': terminal_growth,
+                 'required_return': required_return, 'wacc': wacc, 'multiple_factor': 1.0},
+        'bull': {'growth': min(0.30, growth + 0.02), 'terminal_growth': min(0.08, terminal_growth + 0.005),
+                 'required_return': max(0.05, required_return - 0.01), 'wacc': max(0.05, wacc - 0.01),
+                 'multiple_factor': 1.1},
     }
 
 
-def _build_default_scenarios(
-    fcfe_base_per_share: float,
-    fcff_base_per_share: float,
-    net_debt_per_share: float,
-    eps: float,
-    bvps: float,
-    pe_used: float,
-    pb_used: float,
-    graham: float,
+def build_scenarios(
+    *,
+    base_values: dict,
     weights: dict,
-    projection_years: int,
+    fcfe_base: float,
+    fcff_base: float,
+    fcfe_terminal_factor: float,
+    fcff_terminal_factor: float,
+    fcfe_bridge: float,
+    fcff_bridge: float,
+    years: int,
     growth: float,
     terminal_growth: float,
     required_return: float,
     wacc: float,
     current_price: float,
-    cashflow_models_applicable: bool = True,
 ) -> dict:
-    base = _calc_scenario(
-        name='base',
-        fcfe_base_per_share=fcfe_base_per_share,
-        fcff_base_per_share=fcff_base_per_share,
-        net_debt_per_share=net_debt_per_share,
-        eps=eps,
-        bvps=bvps,
-        pe_used=pe_used,
-        pb_used=pb_used,
-        graham=graham,
-        weights=weights,
-        projection_years=projection_years,
-        growth=growth,
-        terminal_growth=terminal_growth,
-        required_return=required_return,
-        wacc=wacc,
-        multiple_factor=1.0,
-        current_price=current_price,
-        cashflow_models_applicable=cashflow_models_applicable,
-    )
+    """Value the company under bear, base and bull assumptions.
 
-    bull = _calc_scenario(
-        name='bull',
-        fcfe_base_per_share=fcfe_base_per_share,
-        fcff_base_per_share=fcff_base_per_share,
-        net_debt_per_share=net_debt_per_share,
-        eps=eps,
-        bvps=bvps,
-        pe_used=pe_used,
-        pb_used=pb_used,
-        graham=graham,
-        weights=weights,
-        projection_years=projection_years,
-        growth=min(0.30, growth + 0.02),
-        terminal_growth=min(0.08, terminal_growth + 0.005),
-        required_return=max(0.05, required_return - 0.01),
-        wacc=max(0.05, wacc - 0.01),
-        multiple_factor=1.1,
-        current_price=current_price,
-        cashflow_models_applicable=cashflow_models_applicable,
-    )
-
-    bear = _calc_scenario(
-        name='bear',
-        fcfe_base_per_share=fcfe_base_per_share,
-        fcff_base_per_share=fcff_base_per_share,
-        net_debt_per_share=net_debt_per_share,
-        eps=eps,
-        bvps=bvps,
-        pe_used=pe_used,
-        pb_used=pb_used,
-        graham=graham,
-        weights=weights,
-        projection_years=projection_years,
-        growth=max(-0.10, growth - 0.02),
-        terminal_growth=max(0.0, terminal_growth - 0.005),
-        required_return=min(0.35, required_return + 0.01),
-        wacc=min(0.35, wacc + 0.01),
-        multiple_factor=0.9,
-        current_price=current_price,
-        cashflow_models_applicable=cashflow_models_applicable,
-    )
-
-    return {'bear': bear, 'base': base, 'bull': bull}
+    Every case uses exactly the models that produced a value in the base case.
+    A DCF that debt wipes out in the bear case counts as zero; dropping it
+    would let the bear value exceed the base value.
+    """
+    models = [key for key, weight in weights.items() if _to_float(weight) > 0 and _to_float(base_values.get(key)) > 0]
+    total_weight = sum(_to_float(weights[key]) for key in models)
+    result = {}
+    for name, case in scenario_assumptions(growth, terminal_growth, required_return, wacc).items():
+        vals = {key: _to_float(base_values.get(key)) for key in ('fcfe', 'fcff', 'justified_pe', 'justified_pb', 'graham')}
+        for key, base, factor, bridge, rate in (
+            ('fcfe', fcfe_base, fcfe_terminal_factor, fcfe_bridge, case['required_return']),
+            ('fcff', fcff_base, fcff_terminal_factor, fcff_bridge, case['wacc']),
+        ):
+            if vals[key] > 0:
+                operating, _ = _dcf_per_share(base, case['growth'], rate, case['terminal_growth'], years, factor)
+                vals[key] = max(0.0, operating + bridge)
+        for key in ('justified_pe', 'justified_pb'):
+            vals[key] *= case['multiple_factor']
+        weighted = sum(vals[key] * _to_float(weights[key]) for key in models) / total_weight if total_weight > 0 else 0.0
+        vals['weighted_average'] = weighted
+        result[name] = {
+            'name': name,
+            'assumptions': {key: float(value) for key, value in case.items()},
+            'valuations': {key: float(value) for key, value in vals.items()},
+            'upside_pct': (weighted / current_price - 1.0) * 100.0 if current_price > 0 and weighted > 0 else 0.0,
+        }
+    return result

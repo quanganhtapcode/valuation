@@ -1,0 +1,170 @@
+{
+  "symbol": "VCB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Tiền gửi không kỳ hạn giúp giữ biên lãi",
+        "en": "Low-cost deposits help protect the interest margin",
+        "cn": "低成本活期存款支撑净息差"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, CASA đạt 33,1%, giúp giảm chi phí vốn. NIM quý đạt 2,9%, tăng 0,3 điểm phần trăm so với cùng kỳ, và thu nhập lãi thuần tăng 39,1%. Nếu giữ được tỷ trọng tiền gửi giá rẻ trong 2027, dư nợ tăng sẽ đóng góp nhiều hơn vào lợi nhuận.",
+        "en": "In Q3 2026, a 33.1% CASA ratio helped contain funding costs. Quarterly NIM reached 2.9%, up 0.3 percentage points YoY, and net interest income rose 39.1%. Retaining low-cost deposits in 2027 would help turn loan growth into higher earnings.",
+        "cn": "2026年第三季度末，活期存款占比33.1%，有助于控制资金成本。季度净息差为2.9%，同比上升0.3个百分点，净利息收入增长39.1%。2027年若能留住低成本存款，贷款增长将更有利于盈利。"
+      },
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi CASA và NIM quý năm 2027. Cả hai giảm dưới mốc quý 3/2026 là 33,1% và 2,9% sẽ làm yếu luận điểm.",
+        "en": "Track quarterly CASA and NIM in 2027. A decline below both Q3 2026 levels of 33.1% and 2.9% would weaken the thesis.",
+        "cn": "跟踪2027年各季活期存款占比和净息差。两项均跌破2026年第三季度的33.1%和2.9%则削弱论点。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcombank",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "url": "https://vietcombank.com.vn/-/media/Project/VCB-Sites/VCB/Nha-Dau-tu/Files/BC-dinh-ky/BCTC/2026/20261030---VCB---BCTC-hop-nhat-Q3-2026.pdf",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "SBBS",
+          "title": "Vietcombank (HOSE: VCB) | 3Q26 Earnings First Take",
+          "url": "https://sbbs.com.vn/research-center/company-reports/3q-26-earnings-first-take-vcb",
+          "date": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bộ đệm dự phòng tạo dư địa phục hồi lợi nhuận",
+        "en": "Provisioning buffer gives earnings room to recover",
+        "cn": "拨备缓冲为利润恢复留出空间"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, nợ xấu ở mức 0,71%, với tỷ lệ bao phủ 243%. Quý này đã trích thêm khoảng 5.000 tỷ đồng cho trái phiếu doanh nghiệp. Nếu chất lượng tín dụng ổn định và khoản trích lớn không lặp lại, chi phí dự phòng thấp hơn sẽ hỗ trợ lợi nhuận trước thuế 2027.",
+        "en": "At end-Q3 2026, the NPL ratio was 0.71% and coverage was 243%. VCB added about VND 5 trillion in corporate bond provisions that quarter. If asset quality holds and the large charge does not recur, lower provisions would lift 2027 pre-tax profit.",
+        "cn": "2026年第三季度末，不良贷款率为0.71%，拨备覆盖率为243%。当季新增约5万亿越南盾企业债券拨备。若资产质量稳定且大额计提不再发生，拨备费用下降将支撑2027年税前利润。"
+      },
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi chi phí dự phòng năm 2027. Nếu bằng hoặc cao hơn năm 2026, kỳ vọng lợi nhuận phục hồi nhờ giảm trích lập suy yếu.",
+        "en": "Track 2027 provision expense. A result at or above 2026 would weaken the expected earnings benefit from lower charges.",
+        "cn": "跟踪2027年拨备费用。若达到或超过2026年水平，拨备减少带动盈利的预期减弱。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset",
+          "title": "Ngân hàng TMCP Ngoại Thương Việt Nam – Cập nhật KQKD Q3/2026",
+          "url": "https://masvn.com/api/attachment/file/1793612215699-VCB_EarningsUpdate_VN_3Q26.pdf",
+          "date": "2026-11-02"
+        },
+        {
+          "publisher": "SBBS",
+          "title": "Vietcombank (HOSE: VCB) | 3Q26 Earnings First Take",
+          "url": "https://sbbs.com.vn/research-center/company-reports/3q-26-earnings-first-take-vcb",
+          "date": "2026-11-02"
+        },
+        {
+          "publisher": "DSC",
+          "title": "VCB (Q3/2026): Thận trọng trong mở rộng tín dụng",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vcb-capnhat26q3",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành riêng lẻ mở thêm dư địa cho vay",
+        "en": "Private placement adds room to grow lending",
+        "cn": "定向增发扩大信贷增长空间"
+      },
+      "text": {
+        "vi": "Phương án bán 357,7 triệu cổ phiếu giá 49.815 đồng dự kiến huy động 17.817 tỷ đồng cho tín dụng 2027–2028. Khi hoàn tất và giải ngân, vốn mới giúp ngân hàng mở rộng tài sản sinh lãi, qua đó tăng thu nhập lãi thuần và lợi nhuận trước thuế.",
+        "en": "A proposed placement of 357.7 million shares at VND 49,815 would raise VND 17.817 trillion for 2027–2028 lending. If the placement closes and the funds are deployed, a larger earning asset base could lift net interest income and pre-tax profit.",
+        "cn": "拟以每股49,815越南盾定向发行3.577亿股，募资17.817万亿越南盾，用于2027至2028年信贷业务。若发行完成并投放资金，生息资产扩大有望提高净利息收入和税前利润。"
+      },
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi số tiền chào bán thực thu. Thấp hơn mức dự kiến 17.817 tỷ đồng làm giảm lượng vốn bổ sung cho tín dụng.",
+        "en": "Track actual placement proceeds. Raising less than the planned VND 17.817 trillion would reduce incremental lending capacity.",
+        "cn": "跟踪定增实际募资。低于计划的17.817万亿越南盾将削弱新增放贷能力。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcombank",
+          "title": "Các nghị quyết HĐQT liên quan đến việc chào bán cổ phiếu riêng lẻ",
+          "url": "https://vietcombank.com.vn/-/media/Project/VCB-Sites/VCB/Nha-Dau-tu/Files/Cong-bo-thong-tin/Thong-tin-cong-bo/2026/20261204---VCB---CBTT-cac-NQ-HDQT-lien-quan-den-viec-chao-ban-co-phieu-rieng-le_v2.pdf",
+          "date": "2026-12-04"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tiền gửi có kỳ hạn làm tăng chi phí vốn",
+        "en": "A shift to term deposits raises funding costs",
+        "cn": "存款定期化可能推高资金成本"
+      },
+      "text": {
+        "vi": "CASA giảm từ 35,6% xuống 33,1% trong một năm. Nếu CASA tiếp tục giảm và NIM quý dưới 2,9%, chi phí vốn có thể lấn át phần tăng thu nhập từ dư nợ mới.",
+        "en": "CASA fell from 35.6% to 33.1% in a year. If it falls further and quarterly NIM drops below 2.9%, rising funding costs could erode the earnings benefit of new loans.",
+        "cn": "活期存款占比一年内从35.6%降至33.1%。若占比继续下降且季度净息差低于2.9%，资金成本上升可能削弱新增贷款的利润贡献。"
+      },
+      "sources": [
+        {
+          "publisher": "SBBS",
+          "title": "Vietcombank (HOSE: VCB) | 3Q26 Earnings First Take",
+          "url": "https://sbbs.com.vn/research-center/company-reports/3q-26-earnings-first-take-vcb",
+          "date": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ xấu tăng có thể bù hết phần dự phòng tiết kiệm",
+        "en": "Rising bad loans could offset provision savings",
+        "cn": "不良贷款增加可能抵消拨备节省"
+      },
+      "text": {
+        "vi": "Tỷ lệ nợ xấu đã lên 0,71% từ 0,61% quý trước. Nếu vượt 1% trong 2027, dự phòng cho vay có thể tăng, hạn chế đà phục hồi của lợi nhuận trước thuế.",
+        "en": "NPLs rose to 0.71% from 0.61% the previous quarter. If the ratio exceeds 1% in 2027, loan provisions could rise and curb a recovery in pre-tax profit.",
+        "cn": "不良贷款率从上季度的0.61%升至0.71%。若2027年突破1%，贷款拨备可能增加，限制税前利润回升。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset",
+          "title": "Ngân hàng TMCP Ngoại Thương Việt Nam – Cập nhật KQKD Q3/2026",
+          "url": "https://masvn.com/api/attachment/file/1793612215699-VCB_EarningsUpdate_VN_3Q26.pdf",
+          "date": "2026-11-02"
+        },
+        {
+          "publisher": "DSC",
+          "title": "VCB (Q3/2026): Thận trọng trong mở rộng tín dụng",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vcb-capnhat26q3",
+          "date": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng nếu vốn mới sinh lời chậm",
+        "en": "Slow deployment could dilute earnings per share",
+        "cn": "新增资本投放缓慢可能摊薄每股收益"
+      },
+      "text": {
+        "vi": "Đợt chào bán dự kiến tăng số cổ phiếu khoảng 4,3%. Nếu lợi nhuận tăng chậm hơn số cổ phiếu bình quân sau phát hành, EPS có thể giảm dù tổng lợi nhuận tăng.",
+        "en": "The placement would increase the share count by about 4.3%. If profit grows more slowly than the average share count after issuance, EPS could fall even as total profit rises.",
+        "cn": "定向增发预计使股数增加约4.3%。若发行后利润增速低于加权平均股数增速，即使总利润增长，每股收益也可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcombank",
+          "title": "Các nghị quyết HĐQT liên quan đến việc chào bán cổ phiếu riêng lẻ",
+          "url": "https://vietcombank.com.vn/-/media/Project/VCB-Sites/VCB/Nha-Dau-tu/Files/Cong-bo-thong-tin/Thong-tin-cong-bo/2026/20261204---VCB---CBTT-cac-NQ-HDQT-lien-quan-den-viec-chao-ban-co-phieu-rieng-le_v2.pdf",
+          "date": "2026-12-04"
+        }
+      ]
+    }
+  ]
+}
