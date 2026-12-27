@@ -39,14 +39,14 @@ function parse(json: string | undefined): Row {
 }
 
 async function loadPrices(symbol: string): Promise<Extras['prices']> {
-    const response = await apiFetch(`${API.PRICE_HISTORY(symbol)}?period=1Y`);
+    const response = await apiFetch(`${API.PRICE_HISTORY(symbol)}?period=1Y`, { cache: 'no-store' });
     if (!response.ok) return [];
     const rows = decodePriceHistory(await response.json())?.data ?? [];
     return rows.map(row => ({ date: String(row.date ?? row.time ?? '').slice(0, 10), close: num(row.close) })).filter(row => row.date && row.close > 0);
 }
 
 async function loadTechnical(symbol: string): Promise<Extras['technical']> {
-    const response = await apiFetch(API.STOCK_TECHNICAL(symbol));
+    const response = await apiFetch(API.STOCK_TECHNICAL(symbol), { cache: 'no-store' });
     if (!response.ok) return null;
     const payload = obj(await response.json());
     return readTechnical(obj(payload.data ?? payload));

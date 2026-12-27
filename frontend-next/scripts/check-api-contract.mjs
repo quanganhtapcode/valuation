@@ -23,7 +23,7 @@ function load(name) {
         fetch: async (url, options) => { calls.push({ url, options }); return responseFactory(); },
         require: (id) => id.endsWith('.json')
             ? JSON.parse(fs.readFileSync(path.join(root, 'src/lib', path.dirname(name), id), 'utf8'))
-            : load(path.join(path.dirname(name), id)),
+            : load(id.startsWith('@/lib/') ? id.slice(6) : path.join(path.dirname(name), id)),
     }, { filename });
     memo.set(name, sandboxModule.exports);
     return sandboxModule.exports;
@@ -70,3 +70,30 @@ assert.equal(new URL(calls.at(-1).url).pathname, '/v1/valuation/market/news');
 assert.equal(new URL(calls.at(-1).url).searchParams.get('schema'), '2');
 assert.equal(apiUrl('/market/p2p'), 'https://trading-api.quanganh.org/v1/valuation/market/p2p');
 console.log(`PASS: ${fixtures.length} cross-language response fixtures, legacy fallback, typed envelopes, URL negotiation, binary downloads and unchanged POST bodies.`);
+
+// Exports must bypass the quote memo and never reuse a stale screen calculation.
+const { refreshValuation } = load('stock/report/refresh');
+let marketPrice = 47100;
+responseFactory = () => {
+    const { url, options } = calls.at(-1);
+    if (url.includes('/quote?')) {
+        assert.equal(options.cache, 'no-store');
+        return Response.json({ symbol: 'FPT', current_price: marketPrice });
+    }
+    const input = JSON.parse(options.body);
+    return Response.json({ success: true, inputs: { current_price: input.currentPrice } });
+};
+for (const price of [47100, 48000]) {
+    marketPrice = price;
+    const result = await refreshValuation('FPT', { projectionYears: 6 });
+    assert.equal(result.inputs.current_price, price);
+    assert.equal(JSON.parse(calls.at(-1).options.body).projectionYears, 6);
+}
+const beforeManual = calls.length;
+await refreshValuation('FPT', { currentPrice: 50000 }, { justified_pe: 100 });
+assert.equal(calls.length, beforeManual + 1);
+assert.deepEqual(JSON.parse(calls.at(-1).options.body), {
+    currentPrice: 50000, modelWeights: { justified_pe: 100 }, useCustomWeights: true,
+});
+marketPrice = 0;
+await assert.rejects(refreshValuation('FPT', {}), /Missing report price/);

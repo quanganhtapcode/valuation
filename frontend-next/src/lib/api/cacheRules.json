@@ -28,6 +28,10 @@
   },
   "rules": [
     {
+      "pattern": "^stocks/[^/]+/thesis$|^report-fonts/",
+      "mode": "realtime"
+    },
+    {
       "pattern": "^market/polymarket-events$",
       "mode": "medium"
     },

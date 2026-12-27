@@ -1,9 +1,8 @@
 # Valuation reports: Excel model and PDF
 
-The Valuation tab offers two downloads, both built in the browser from the result on
-screen and in the page's language (vi, en, cn). `lib/stock/report/index.ts` loads the
+The Valuation tab offers two downloads, both built in the browser in the page's language (vi, en, cn). Each click requests a fresh VPS quote and recalculates the valuation with the last successful assumptions and current model selection. An explicitly entered price overrides the market quote. A missing price or failed recalculation stops the export. `lib/stock/report/index.ts` loads the
 data, `model.ts` turns the valuation response into one `Report` object, and `excel.ts`
-or `pdf.ts` draws it. The two files therefore always show the same numbers.
+or `pdf.ts` draws it. Separate downloads may differ when the market moves.
 
 ## Excel model
 
@@ -23,7 +22,7 @@ peers, price action, five-year financials and method.
 
 | Part | Source |
 | --- | --- |
-| Three theses and three risks | `public/thesis/SYMBOL.json`, researched from broker reports and news |
+| Three theses and three risks | `/stocks/SYMBOL/thesis` on the VPS, researched from broker reports and news |
 | Fallback theses and risks | rules in `thesis.ts`, each tied to a number in the report |
 | News summary, catalysts | `/stocks/SYMBOL/ai-analysis` and the valuation news overlay (Vietnamese) |
 | Forecasts | VCI forecasts in the valuation response |
@@ -35,7 +34,7 @@ Any part can be missing; its section then shows a short note or is left out.
 
 Keep unfinished research in `docs/thesis-drafts/` at the repository root. The original
 drafts remain there for comparison after revision. Only reviewed files belong in
-`frontend-next/public/thesis/`. Each file needs the ticker as `symbol`, an ISO calendar
+the VPS publication directory. Each file needs the ticker as `symbol`, an ISO calendar
 date as `asOf`, and two arrays of exactly three items each.
 
 - `points` describes three distinct growth drivers, strongest first. Separate plans
@@ -76,7 +75,25 @@ component value within one dong per share. Each test starts from the same fair v
 
 ### Fonts
 
-jsPDF needs embedded fonts. `public/fonts/` holds a Manrope subset, and a Noto Sans SC
+jsPDF needs embedded fonts. The VPS `/report-fonts/<name>` endpoint holds a Manrope subset, and a Noto Sans SC
 subset that loads only for Chinese and contains only the characters in use. After
-changing Chinese text or theses, run `scripts/report-fonts.py`; `check-thesis.mjs` fails
-when a character is missing.
+changing Chinese text, use the publication command below if any glyph is missing.
+
+## Publish on the VPS
+
+Run from the repository root. The tracked `reports/` snapshot seeds a new installation
+once with `python3 automation/publish_theses.py --init`. The live files are separate
+under `data/stock-reports/current/`. Back up this directory and its release targets.
+Copy the current JSON to a working directory, edit it, then publish only changed tickers.
+
+```sh
+python3 automation/publish_theses.py /path/to/FPT.json /path/to/VCB.json
+```
+
+The command locks concurrent publishers, copies the current release, validates all
+languages and font coverage with Node, then switches a symlink atomically. Failed
+validation leaves the previous release live. For new glyphs use the same command
+with `--fonts /path/to/Manrope.ttf /path/to/NotoSansSC.ttf` and a Python interpreter
+with fonttools. To restore one ticker, republish its JSON from a previous release.
+The public GET routes load the current release on demand. No backend restart, Git push
+or Vercel build is required for content changes. There is no public write endpoint.

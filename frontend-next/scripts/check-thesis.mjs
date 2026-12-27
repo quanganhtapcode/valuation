@@ -1,10 +1,12 @@
-// Checks the researched investment theses in public/thesis, and without arguments also that the
+// Checks the researched investment theses in reports/thesis, and without arguments also that the
 // report fonts hold every character they need. Usage: node scripts/check-thesis.mjs [SYMBOL...]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const folder = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public', 'thesis');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const assets = process.env.REPORT_ASSETS || path.resolve(root, '..', 'reports');
+const folder = path.join(assets, 'thesis');
 const symbols = process.argv.slice(2);
 const files = symbols.length ? symbols.map(symbol => `${symbol}.json`) : fs.readdirSync(folder).filter(file => file.endsWith('.json'));
 const limits = {
@@ -97,15 +99,14 @@ function fontCharacters(file) {
 }
 
 if (!symbols.length) {
-    const root = path.join(folder, '..', '..');
     // The same sources as CHINESE_SOURCES in report-fonts.py.
-    const sources = ['src/lib/stock/report/text.ts', 'src/lib/stock/sectors.ts', 'src/lib/i18n/translations.ts', ...files.map(file => `public/thesis/${file}`)];
-    const used = new Set(sources.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('').match(/[\u3000-\u9fff\uff00-\uffef]/g));
+    const sources = ['src/lib/stock/report/text.ts', 'src/lib/stock/sectors.ts', 'src/lib/i18n/translations.ts', ...files.map(file => path.join(folder, file))];
+    const used = new Set(sources.map(file => fs.readFileSync(path.resolve(root, file), 'utf8')).join('').match(/[\u3000-\u9fff\uff00-\uffef]/g));
     for (const style of ['regular', 'bold']) {
-        const latinFont = fontCharacters(path.join(root, `public/fonts/report-${style}.ttf`));
+        const latinFont = fontCharacters(path.join(assets, `fonts/report-${style}.ttf`));
         const missingLatin = [...latin].filter(char => !latinFont.has(char.codePointAt(0)));
         if (missingLatin.length) { failed++; console.error(`report-${style}.ttf lacks ${missingLatin.join('')}: check scripts/report-fonts.py`); }
-        const has = fontCharacters(path.join(root, `public/fonts/report-cn-${style}.ttf`));
+        const has = fontCharacters(path.join(assets, `fonts/report-cn-${style}.ttf`));
         const missing = [...used].filter(char => !has.has(char.codePointAt(0)));
         if (missing.length) { failed++; console.error(`report-cn-${style}.ttf lacks ${missing.join('')}: run scripts/report-fonts.py`); }
     }

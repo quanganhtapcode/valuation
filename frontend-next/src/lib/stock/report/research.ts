@@ -1,3 +1,4 @@
+import { apiUrl } from '../../api/config';
 import type { Lang } from '@/lib/i18n/translations';
 
 type Words = Record<Lang, string>;
@@ -48,6 +49,6 @@ export function currentResearch(data: unknown, symbol: string, today: Date): Res
 }
 
 export async function loadResearch(symbol: string): Promise<Research | null> {
-    const response = await fetch(`/thesis/${encodeURIComponent(symbol)}.json`);
+    const response = await fetch(apiUrl(`/stocks/${encodeURIComponent(symbol)}/thesis`), { cache: 'no-store' });
     return response.ok ? currentResearch(await response.json(), symbol, new Date()) : null;
 }

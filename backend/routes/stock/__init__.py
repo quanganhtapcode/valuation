@@ -23,6 +23,7 @@ def register_stock_routes(bp: Blueprint | None = None) -> None:
     from .revenue_profit import register as register_revenue_profit
     from .financial_dashboard import register as register_financial_dashboard
     from .valuation import register as register_valuation
+    from .reports import register as register_reports
     from .companies import register as register_companies
     from .financials import register as register_financials
     from .peers import register as register_peers
@@ -43,6 +44,7 @@ def register_stock_routes(bp: Blueprint | None = None) -> None:
     register_revenue_profit(target)
     register_financial_dashboard(target)
     register_valuation(target)
+    register_reports(target)
     register_companies(target)
     register_financials(target)
     register_peers(target)

@@ -55,6 +55,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
     const [errorMessage, setErrorMessage] = useState('');
     const [inputsChanged, setInputsChanged] = useState(false);
     const activeRequest = useRef<AbortController | null>(null);
+    const calculatedInputs = useRef<Record<string, unknown>>({});
     const editVersion = useRef(0);
     const customSelection = useRef(false);
     useEffect(() => () => activeRequest.current?.abort(), []);
@@ -141,8 +142,10 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         setExporting(format);
         setExportFailed(false);
         try {
+            const inputs = { ...calculatedInputs.current, currentPrice: userEditedPrice ? manualPrice : undefined };
+            const weights = getModelWeights();
             const { downloadReport } = await import('@/lib/stock/report');
-            await downloadReport(format, symbol, lang, result, getModelWeights());
+            await downloadReport(format, symbol, lang, inputs, userCustomizedModels ? weights : undefined);
         } catch (error) {
             console.error('Report download failed:', error);
             setExportFailed(true);
@@ -159,7 +162,7 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
         setLoading(true);
         setErrorMessage('');
         try {
-            const data = await calculateValuation(symbol, {
+            const inputs = {
                 ...(reset ? defaultAssumptions : assumptions),
                 revenueGrowth: !reset && userEditedGrowth ? assumptions.revenueGrowth : undefined,
                 ...(!reset && userCustomizedModels ? { modelWeights: getModelWeights(), useCustomWeights: true } : {}),
@@ -167,12 +170,14 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                 includeComparableLists: true,
                 comparableListLimit: 30,
                 includeQuality: true,
-            }, controller.signal);
+            };
+            const data = await calculateValuation(symbol, inputs, controller.signal);
             if (controller.signal.aborted || activeRequest.current !== controller) return;
             if (!data?.success) {
                 setErrorMessage(copy.calculationError);
                 return;
             }
+            calculatedInputs.current = inputs;
             setResult(data);
             setModels(prev => reconcileModelSelection(prev, data, customSelection.current));
             if (version === editVersion.current) {

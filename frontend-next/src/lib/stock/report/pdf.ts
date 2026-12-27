@@ -1,3 +1,4 @@
+import { apiUrl } from '@/lib/api/config';
 import { jsPDF } from 'jspdf';
 import { locales } from '@/lib/i18n/localePath';
 import { translations, type Lang } from '@/lib/i18n/translations';
@@ -27,7 +28,7 @@ const BOTTOM = HEIGHT - 48;
 export interface Fonts { regular: string; bold: string; hanRegular?: string; hanBold?: string }
 
 async function fontFile(name: string): Promise<string> {
-    const response = await fetch(`/fonts/${name}.ttf`);
+    const response = await fetch(apiUrl(`/report-fonts/${name}`), { cache: 'no-cache' });
     if (!response.ok) throw new Error(`Font ${name} failed to load (${response.status})`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     let text = '';
