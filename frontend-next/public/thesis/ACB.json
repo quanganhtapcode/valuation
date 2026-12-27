@@ -1,0 +1,163 @@
+{
+  "symbol": "ACB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Cho vay doanh nghiệp mở rộng nguồn thu lãi",
+        "en": "Corporate lending widens the interest income base",
+        "cn": "企业贷款扩大利息收入基础"
+      },
+      "text": {
+        "vi": "Tín dụng của nhóm doanh nghiệp vừa và lớn tăng 31,8% trong 9 tháng đầu 2026, dẫn dắt dư nợ toàn ngân hàng lên hơn 768.000 tỷ đồng. Nếu nhu cầu vốn doanh nghiệp duy trì trong 2027, dư nợ bình quân cao hơn có thể tăng thu nhập lãi thuần và lợi nhuận trước dự phòng.",
+        "en": "Mid-sized and large corporate lending grew 31.8% in 9M 2026, helping lift total credit above VND768tn. If corporate borrowing demand holds in 2027, higher average loan balances could support net interest income and pre-provision earnings.",
+        "cn": "2026年前九个月中大型企业贷款增长31.8%，推动总信贷超过768万亿越南盾。若2027年企业融资需求企稳，平均贷款余额上升有望增加净利息收入和拨备前利润。"
+      },
+      "watch": {
+        "vi": "Dư nợ doanh nghiệp vừa và lớn không tăng trong 2027.",
+        "en": "Mid-sized and large corporate lending fails to grow in 2027.",
+        "cn": "2027年中大型企业贷款余额未增长。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "ACB",
+          "title": "Kết quả kinh doanh ACB 9 tháng 2026",
+          "date": "2026-10-27",
+          "url": "https://acb.com.vn/ve-chung-toi/kqkd-acb-9-thang-2026-tin-dung-tang-115-fitchratings-nang-xep-hang-tin-nhiem-len-bb-trien-vong-on-dinh"
+        },
+        {
+          "publisher": "ACB",
+          "title": "Tài liệu kết quả kinh doanh 9 tháng 2026",
+          "url": "https://acb.com.vn/acbwebsite/files/ACB%20AM%20RECAP%20-%209%20M%2026%20%28%20VN%20%29.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn hợp vốn quốc tế giúp đa dạng nguồn huy động",
+        "en": "International syndicated loan diversifies funding",
+        "cn": "国际银团贷款拓宽融资来源"
+      },
+      "text": {
+        "vi": "ACB ký khoản vay hợp vốn 500 triệu USD kỳ hạn 3 năm với 20 định chế ngày 1/12/2026. Nguồn vốn trung hạn này có thể giảm nhu cầu huy động ngắn hạn trong 2027 và hỗ trợ tăng trưởng cho vay nếu chi phí sau phòng ngừa tỷ giá cạnh tranh.",
+        "en": "On 1 December 2026, ACB signed a USD500mn three-year syndicated loan with 20 lenders. The facility can reduce the need for short-term funding and support 2027 loan growth if its hedged funding cost is competitive.",
+        "cn": "2026年12月1日，ACB与20家机构签订5亿美元三年期银团贷款。若对冲后的融资成本具竞争力，这笔中期资金可减少短期融资需求，支持2027年贷款增长。"
+      },
+      "watch": {
+        "vi": "Chi phí vốn bình quân năm 2027 vẫn tăng so với 2026.",
+        "en": "Average funding costs still rise in 2027 versus 2026.",
+        "cn": "2027年平均资金成本仍高于2026年。"
+      },
+      "driver": "margin",
+      "sources": [
+        {
+          "publisher": "ACB",
+          "title": "ACB huy động 500 triệu USD từ 20 định chế tài chính quốc tế",
+          "date": "2026-12-01",
+          "url": "https://acb.com.vn/ve-chung-toi/acb-huy-dong-500-trieu-usd-tu-20-dinh-che-tai-chinh-quoc-te-lien-tiep-duoc-moodys-va-fitch-nang-hang-tin-nhiem-trong-vong-2"
+        },
+        {
+          "publisher": "ACB",
+          "title": "Tài liệu kết quả kinh doanh 9 tháng 2026",
+          "url": "https://acb.com.vn/acbwebsite/files/ACB%20AM%20RECAP%20-%209%20M%2026%20%28%20VN%20%29.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "ACB Q3/2026 Earnings Flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/acb-in-line-results-q3-nim-expansion-strong-core-offsetting-higher-credit-costs-earnings-flash"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tăng vốn công ty chứng khoán mở dư địa cho vay ký quỹ",
+        "en": "More securities capital supports margin lending",
+        "cn": "证券子公司增资扩大融资融券空间"
+      },
+      "text": {
+        "vi": "Vốn điều lệ công ty chứng khoán tăng từ 11.000 lên 13.000 tỷ đồng trong tháng 10/2026. Dư nợ ký quỹ đã tăng 39% từ đầu năm đến hết quý III. Vốn mới có thể mở rộng cho vay ký quỹ và thu nhập lãi của công ty con trong 2027 nếu thanh khoản thị trường duy trì.",
+        "en": "The securities subsidiary raised charter capital from VND11tn to VND13tn in October 2026. Margin loans had already grown 39% through Q3. The added capital can support margin lending and subsidiary interest income in 2027 if trading liquidity holds.",
+        "cn": "证券子公司于2026年10月将注册资本从11万亿增至13万亿越南盾。截至三季度末，融资融券余额较年初增长39%。若市场交易活跃，新增资本有望扩大2027年融资业务及利息收入。"
+      },
+      "watch": {
+        "vi": "Dư nợ ký quỹ của công ty chứng khoán không tăng trong 2027.",
+        "en": "The securities subsidiary’s margin loan balance fails to grow in 2027.",
+        "cn": "2027年证券子公司融资融券余额未增长。"
+      },
+      "driver": "capital",
+      "sources": [
+        {
+          "publisher": "ACB",
+          "title": "Tài liệu kết quả kinh doanh 9 tháng 2026",
+          "url": "https://acb.com.vn/acbwebsite/files/ACB%20AM%20RECAP%20-%209%20M%2026%20%28%20VN%20%29.pdf"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "Bản cáo bạch tháng 11/2026",
+          "date": "2026-11-17",
+          "url": "https://acbs.com.vn/acbsmedia/2026/11/20261117-VNM.ACBS_.9M.136-CBTT-Thong-bao-phat-hanh-BCB.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu tăng làm dày chi phí dự phòng",
+        "en": "More bad loans raise provisioning costs",
+        "cn": "不良贷款上升推高拨备成本"
+      },
+      "text": {
+        "vi": "Tỷ lệ nợ xấu cuối quý III/2026 lên 1,15%, tăng 13 điểm cơ bản so với quý trước. Nếu tiếp tục tăng trong 2027, dự phòng có thể bào mòn phần thu lãi tăng thêm.",
+        "en": "The NPL ratio rose 13 bps quarter on quarter to 1.15% at end-Q3 2026. If it keeps rising in 2027, additional provisions could absorb gains in interest income.",
+        "cn": "2026年三季度末不良贷款率环比上升13个基点至1.15%。若2027年继续上升，新增拨备可能抵消利息收入增量。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "ACB Q3/2026 Earnings Flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/acb-in-line-results-q3-nim-expansion-strong-core-offsetting-higher-credit-costs-earnings-flash"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá vốn tăng nhanh hơn lợi suất tài sản",
+        "en": "Funding costs could outpace asset yields",
+        "cn": "资金成本可能快于资产收益率上升"
+      },
+      "text": {
+        "vi": "Quý III/2026, chi phí vốn tăng 47 điểm cơ bản so với quý trước, gần bằng mức tăng 49 điểm của lợi suất tài sản sinh lãi. Nếu đảo chiều, biên lãi ròng có thể giảm dưới 3,08%.",
+        "en": "In Q3 2026, funding costs rose 47 bps quarter on quarter, close to the 49 bps rise in earning-asset yields. If funding costs overtake yields, NIM may fall below 3.08%.",
+        "cn": "2026年三季度资金成本环比上升47个基点，接近生息资产收益率的49个基点。若资金成本增幅反超，净息差可能低于3.08%。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "ACB Q3/2026 Earnings Flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/acb-in-line-results-q3-nim-expansion-strong-core-offsetting-higher-credit-costs-earnings-flash"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thu hồi nợ chậm có thể làm hụt thu nhập",
+        "en": "Slower recoveries could hurt earnings",
+        "cn": "债务回收放缓可能拖累利润"
+      },
+      "text": {
+        "vi": "ACB thu hồi khoảng 2.600 tỷ đồng nợ trong 9 tháng đầu 2026. Nếu nợ đã xử lý thu hồi thấp hơn cùng kỳ trong 2027, thu nhập từ thu hồi nợ có thể giảm.",
+        "en": "ACB recovered about VND2.6tn of debt in 9M 2026. If recoveries on written-off loans fall year on year in 2027, recovery income could decline.",
+        "cn": "2026年前九个月ACB回收约2.6万亿越南盾债务。若2027年已核销贷款回收额同比下降，相关收入可能减少。"
+      },
+      "sources": [
+        {
+          "publisher": "ACB",
+          "title": "Tài liệu kết quả kinh doanh 9 tháng 2026",
+          "url": "https://acb.com.vn/acbwebsite/files/ACB%20AM%20RECAP%20-%209%20M%2026%20%28%20VN%20%29.pdf"
+        }
+      ]
+    }
+  ]
+}

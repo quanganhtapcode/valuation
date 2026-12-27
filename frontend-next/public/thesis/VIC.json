@@ -1,0 +1,162 @@
+{
+  "symbol": "VIC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Hàng đã bán tạo doanh thu bàn giao 2027",
+        "en": "Property backlog supports 2027 deliveries",
+        "cn": "已售房源支撑2027年交付"
+      },
+      "text": {
+        "vi": "Vinhomes còn 185.600 tỷ đồng doanh số chưa ghi nhận cuối quý 3/2026, gấp 1,7 lần bình quân 2021–2025. Bàn giao nhà thấp tầng Hạ Long trong 2027 sẽ giúp chuyển đơn hàng thành doanh thu và lợi nhuận hợp nhất.",
+        "en": "Vinhomes ended Q3 2026 with VND 185.6 trillion in unbilled sales, 1.7 times the 2021–2025 average. Ha Long low-rise handovers in 2027 can convert signed sales into consolidated revenue and profit.",
+        "cn": "2026年第三季度末，Vinhomes已售未确认金额为185.6万亿越南盾，是2021至2025年均值的1.7倍。2027年下龙低层住宅交付有望带来合并收入及利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinhomes",
+          "title": "Q3 2026 Earnings Presentation",
+          "url": "https://storage.googleapis.com/vinhomes-data-02/261021_VHM_3Q2026_Earnings%20Presentation%20Draft%202.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VIC Q3 2026 Earnings Flash and Analyst Meeting",
+          "url": "https://www.vietcap.com.vn/en/research-center/vic-strong-property-earnings-more-than-offset-higher-than-expected-industrial-ebit-loss-financial-expenses-in-9m-2026-earnings-flash-analyst-meeting-note"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi bàn giao nhà thấp tầng Hạ Long. Chưa bàn giao căn nào cuối 2027 làm yếu luận điểm.",
+        "en": "Track Ha Long low-rise handovers. Zero deliveries by end-2027 weakens the thesis.",
+        "cn": "跟踪下龙低层住宅交付。若2027年底仍未交付则削弱论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Quy mô xe điện có thể thu hẹp lỗ công nghiệp",
+        "en": "Higher EV volumes can narrow industrial losses",
+        "cn": "电动车销量扩大有望收窄工业亏损"
+      },
+      "text": {
+        "vi": "VinFast giao 211.242 ô tô điện trong 9 tháng 2026, tăng 91%. Biên EBIT công nghiệp quý 3 của tập đoàn thu hẹp từ âm 98% quý trước về âm 52%. Nếu sản lượng tiếp tục tăng trong 2027 và hấp thụ thêm chi phí cố định, khoản lỗ tại tập đoàn có thể giảm.",
+        "en": "VinFast delivered 211,242 EVs in 9M 2026, up 91%. The group’s industrial EBIT margin improved from −98% in Q2 to −52% in Q3. Further volume growth in 2027 could improve fixed-cost absorption and reduce group losses.",
+        "cn": "VinFast在2026年前九个月交付211,242辆电动车，同比增长91%。集团工业板块息税前利润率从第二季度的负98%改善至第三季度的负52%。2027年若销量继续增长，有望摊薄固定成本并减少亏损。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "VIC Q3 2026 Earnings Flash and Analyst Meeting",
+          "url": "https://www.vietcap.com.vn/en/research-center/vic-strong-property-earnings-more-than-offset-higher-than-expected-industrial-ebit-loss-financial-expenses-in-9m-2026-earnings-flash-analyst-meeting-note"
+        },
+        {
+          "publisher": "VinFast",
+          "title": "Q3 2026 earnings release filed with the SEC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1913510/000118518526005719/vfsex99-1.htm"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên EBIT công nghiệp 2027. Biên từ âm 52% trở xuống cho thấy đà thu hẹp lỗ suy yếu.",
+        "en": "Track industrial EBIT margin in 2027. A margin at or below −52% would weaken the thesis.",
+        "cn": "跟踪2027年工业板块息税前利润率。若降至负52%或更低则削弱论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Khách sạn bán thêm đêm phòng với giá cao hơn",
+        "en": "Hotels are selling more room nights at higher rates",
+        "cn": "酒店间夜销量和房价双升"
+      },
+      "text": {
+        "vi": "Vinpearl bán 2,24 triệu đêm phòng trong 9 tháng 2026, tăng 20%; giá phòng bình quân quý 3 tăng 10%. Duy trì đà này trong 2027 giúp phân bổ chi phí vận hành trên nhiều phòng có khách hơn, hỗ trợ lợi nhuận mảng du lịch của VIC.",
+        "en": "Vinpearl sold 2.24 million room nights in 9M 2026, up 20%, and Q3 average room rates rose 10%. Keeping that momentum in 2027 would spread operating costs across more occupied rooms and support VIC’s hospitality profit.",
+        "cn": "Vinpearl在2026年前九个月售出224万间夜，同比增长20%，第三季度平均房价上涨10%。2027年若延续这一趋势，可摊薄运营成本并支撑VIC旅游板块利润。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Vingroup Q3 2026 Earnings Update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261116_VIC_Q3_2026_Business_Results_Update.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VIC Q3 2026 Earnings Flash and Analyst Meeting",
+          "url": "https://www.vietcap.com.vn/en/research-center/vic-strong-property-earnings-more-than-offset-higher-than-expected-industrial-ebit-loss-financial-expenses-in-9m-2026-earnings-flash-analyst-meeting-note"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi đêm phòng bán ra trong 9 tháng 2027. Mức dưới 2,24 triệu sẽ làm yếu lợi thế quy mô.",
+        "en": "Track 9M 2027 room nights sold. A total below 2.24 million would weaken operating leverage.",
+        "cn": "跟踪2027年前九个月间夜销量。低于224万会削弱规模效应。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tiến độ bàn giao chậm",
+        "en": "Slower handovers",
+        "cn": "交付放缓"
+      },
+      "text": {
+        "vi": "Nếu Hạ Long chưa bàn giao nhà thấp tầng cuối 2027, doanh thu từ lượng hàng đã ký có thể chuyển sang 2028.",
+        "en": "If Ha Long delivers no low-rise homes by end-2027, revenue from those sales could move into 2028.",
+        "cn": "若下龙低层住宅到2027年底仍未交付，相应已签销售的收入可能推迟至2028年。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinhomes",
+          "title": "Q3 2026 Earnings Presentation",
+          "url": "https://storage.googleapis.com/vinhomes-data-02/261021_VHM_3Q2026_Earnings%20Presentation%20Draft%202.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "VinFast cần thêm vốn",
+        "en": "VinFast needs more funding",
+        "cn": "VinFast可能需要更多资金"
+      },
+      "text": {
+        "vi": "Nguồn vốn khả dụng của VinFast còn 679 triệu USD cuối quý 3/2026. Nếu tiếp tục giảm khi lỗ gộp chưa thu hẹp, tập đoàn có thể phải cấp thêm vốn.",
+        "en": "VinFast had USD 679 million of available funding at end-Q3 2026. If funding falls while gross losses persist, the group may need to inject more capital.",
+        "cn": "截至2026年第三季度末，VinFast可用资金为6.79亿美元。若资金继续下降且毛亏未收窄，集团可能需要追加投入。"
+      },
+      "sources": [
+        {
+          "publisher": "VinFast",
+          "title": "Q3 2026 earnings release filed with the SEC",
+          "url": "https://www.sec.gov/Archives/edgar/data/1913510/000118518526005719/vfsex99-1.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đòn bẩy tăng do đầu tư hạ tầng",
+        "en": "Infrastructure spending could lift leverage",
+        "cn": "基建支出可能推高杠杆"
+      },
+      "text": {
+        "vi": "Nếu nợ ròng/EBITDA vượt mục tiêu khoảng 3 lần, đầu tư hạ tầng có thể làm tăng chi phí lãi và thu hẹp vốn cho các mảng khác.",
+        "en": "If net debt/EBITDA exceeds the target of about 3x, infrastructure spending could raise interest costs and leave less capital for other segments.",
+        "cn": "若净债务与息税折旧摊销前利润之比超过约3倍的目标，基建支出可能推高利息并挤压其他业务资金。"
+      },
+      "sources": [
+        {
+          "publisher": "BBW",
+          "title": "Vinhomes đứng trước bài toán xoay vốn",
+          "date": "2026-12-07",
+          "url": "https://bbw.vn/vinhomes-dung-truoc-bai-toan-62058.html"
+        },
+        {
+          "publisher": "DNSE (báo cáo SSI)",
+          "title": "Vingroup cập nhật loạt dự án tỷ USD, VinFast mở rộng sang bất động sản",
+          "date": "2026-10-08",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/vingroup-cap-nhat-loat-du-an-ty-usd-vinfast-mo-rong-sang-bat-dong-san-35287996"
+        }
+      ]
+    }
+  ]
+}

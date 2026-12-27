@@ -1,0 +1,176 @@
+{
+  "symbol": "MBB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Dư nợ tăng nhanh mở rộng nguồn thu lãi",
+        "en": "Fast loan growth expands interest income",
+        "cn": "贷款快速增长扩大利息收入"
+      },
+      "text": {
+        "vi": "Tín dụng tăng 18,8% từ đầu năm đến hết quý III/2026, so với khoảng 11,6% toàn ngành. Dư nợ lớn hơn giúp thu nhập lãi thuần quý III tăng 4.845 tỷ đồng so với cùng kỳ. Đà tăng dư nợ sang 2027 có thể tiếp tục nâng lợi nhuận trước dự phòng nếu biên lãi giữ ổn định.",
+        "en": "Credit rose 18.8% through Q3 2026 versus about 11.6% system-wide. The larger loan book helped lift quarterly net interest income by VND4.85tn year on year. Sustained loan growth in 2027 could raise pre-provision earnings if margins hold.",
+        "cn": "截至2026年三季度，信贷较年初增长18.8%，高于全行业约11.6%。贷款规模扩大推动单季净利息收入同比增加4.85万亿越南盾。若2027年贷款继续增长且息差稳定，拨备前利润有望上升。"
+      },
+      "watch": {
+        "vi": "Tăng trưởng tín dụng MBB không còn vượt mức toàn ngành trong 2027.",
+        "en": "MBB credit growth falls to or below the banking system rate in 2027.",
+        "cn": "2027年信贷增速不再高于银行业整体水平。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Báo cáo kết quả kinh doanh MBB quý III/2026",
+          "date": "2026-11-02",
+          "url": "https://www.vndirect.com.vn/MBB_BCKQKD_20261102.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "MBB 3Q2026 Earnings Update",
+          "date": "2026-11-09",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261109_MBB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phí dịch vụ tăng bổ sung lợi nhuận",
+        "en": "Higher service fees add to earnings",
+        "cn": "服务费增长增加利润"
+      },
+      "text": {
+        "vi": "Phí dịch vụ thuần quý III/2026 tăng 26,5% lên 1.678 tỷ đồng so với cùng kỳ. Nếu đà tăng giữ được trong 2027, phí dịch vụ có thể bổ sung lợi nhuận trước dự phòng mà không cần mở rộng dư nợ tương ứng.",
+        "en": "Net fee income rose 26.5% year on year to VND1.68tn in Q3 2026. If growth holds in 2027, fees can add to pre-provision earnings without a corresponding expansion in lending.",
+        "cn": "2026年三季度净手续费收入同比增长26.5%至1.68万亿越南盾。若增势延续至2027年，银行可增加拨备前利润，无需相应扩大贷款规模。"
+      },
+      "watch": {
+        "vi": "Phí dịch vụ thuần theo quý giảm so với cùng kỳ trong 2027.",
+        "en": "Quarterly net fee income turns negative year on year in 2027.",
+        "cn": "2027年单季净手续费收入同比下降。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Báo cáo kết quả kinh doanh MBB quý III/2026",
+          "date": "2026-11-02",
+          "url": "https://www.vndirect.com.vn/MBB_BCKQKD_20261102.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "MBB 3Q2026 Earnings Update",
+          "date": "2026-11-09",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261109_MBB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí hoạt động tăng chậm hơn thu nhập",
+        "en": "Operating costs grow slower than income",
+        "cn": "营业费用增速低于收入"
+      },
+      "text": {
+        "vi": "Quý III/2026, tổng thu nhập hoạt động tăng 35,2% trong khi chi phí hoạt động tăng 21,4%, góp phần nâng lợi nhuận trước dự phòng. Nếu doanh thu từ khách hàng hiện hữu tiếp tục tăng nhanh hơn chi phí phục vụ trong 2027, MB có thể giữ lại nhiều thu nhập hơn trước dự phòng.",
+        "en": "In Q3 2026, operating income rose 35.2% while operating expenses rose 21.4%, lifting pre-provision earnings. If income from existing clients keeps growing faster than the cost of serving them in 2027, MB can retain more of it before provisions.",
+        "cn": "2026年三季度营业收入增长35.2%，营业费用增长21.4%，推动拨备前利润上升。若2027年现有客户贡献的收入继续快于服务成本增长，拨备前盈利能力有望改善。"
+      },
+      "watch": {
+        "vi": "Chi phí hoạt động tăng nhanh hơn tổng thu nhập hoạt động trong 2027.",
+        "en": "Operating expenses outgrow total operating income in 2027.",
+        "cn": "2027年营业费用增速超过营业收入增速。"
+      },
+      "driver": "margin",
+      "sources": [
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật MBB",
+          "date": "2026-11-19",
+          "url": "https://acbs.com.vn/acbsmedia/2026/11/MBB_cap-nhat_ACBS_19.11.2026-VN.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "MBB 3Q2026 Earnings Update",
+          "date": "2026-11-09",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261109_MBB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Huy động chậm hơn cho vay gây sức ép lên biên lãi",
+        "en": "Slower deposit growth pressures net interest margin",
+        "cn": "存款增长落后使净息差承压"
+      },
+      "text": {
+        "vi": "Trong 9 tháng đầu 2026, tiền gửi tăng 7,9% trong khi tín dụng tăng 18,8%. Nếu chênh lệch kéo dài, MB có thể cần huy động qua giấy tờ có giá với chi phí cao hơn.",
+        "en": "Deposits grew 7.9% versus 18.8% credit growth in 9M 2026. If the gap persists, MB could need more expensive funding through debt securities.",
+        "cn": "2026年前九个月存款增长7.9%，低于信贷的18.8%。若差距持续，MB可能需要增发成本较高的债务证券。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Báo cáo kết quả kinh doanh MBB quý III/2026",
+          "date": "2026-11-02",
+          "url": "https://www.vndirect.com.vn/MBB_BCKQKD_20261102.pdf"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật MBB",
+          "date": "2026-11-19",
+          "url": "https://acbs.com.vn/acbsmedia/2026/11/MBB_cap-nhat_ACBS_19.11.2026-VN.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ nhóm 2 tăng báo hiệu áp lực dự phòng",
+        "en": "More watch-list loans signal provisioning pressure",
+        "cn": "关注类贷款增加带来拨备压力"
+      },
+      "text": {
+        "vi": "Nợ nhóm 2 lên 1,32% cuối quý III/2026, còn tỷ lệ bao phủ nợ xấu giảm xuống 84,7%. Nếu nợ nhóm 2 chuyển thành nợ xấu trong 2027, chi phí dự phòng có thể tăng.",
+        "en": "Watch-list loans reached 1.32% at end-Q3 2026, while NPL coverage fell to 84.7%. If those loans turn nonperforming in 2027, provisioning costs could rise.",
+        "cn": "2026年三季度末关注类贷款率升至1.32%，不良贷款拨备覆盖率降至84.7%。若相关贷款在2027年转为不良，拨备费用可能上升。"
+      },
+      "sources": [
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật MBB",
+          "date": "2026-11-19",
+          "url": "https://acbs.com.vn/acbsmedia/2026/11/MBB_cap-nhat_ACBS_19.11.2026-VN.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phí dịch vụ giảm theo quý có thể kéo giảm thu nhập",
+        "en": "Sequential fee weakness could weigh on income",
+        "cn": "手续费环比走弱可能拖累收入"
+      },
+      "text": {
+        "vi": "Phí dịch vụ thuần quý III/2026 giảm 7,1% so với quý trước. Nếu phí tiếp tục giảm theo quý vào đầu 2027, phần thu ngoài lãi sẽ khó bù áp lực biên lãi.",
+        "en": "Net fee income fell 7.1% quarter on quarter in Q3 2026. Further sequential declines in early 2027 would weaken the offset to net interest margin pressure.",
+        "cn": "2026年三季度净手续费收入环比下降7.1%。若2027年初继续环比回落，非息收入将更难抵消净息差压力。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Báo cáo kết quả kinh doanh MBB quý III/2026",
+          "date": "2026-11-02",
+          "url": "https://www.vndirect.com.vn/MBB_BCKQKD_20261102.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "MBB 3Q2026 Earnings Update",
+          "date": "2026-11-09",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261109_MBB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    }
+  ]
+}

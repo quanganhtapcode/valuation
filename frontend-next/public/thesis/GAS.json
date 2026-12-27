@@ -1,0 +1,184 @@
+{
+  "symbol": "GAS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Hợp đồng dài hạn ổn định nguồn LNG",
+        "en": "Term supply secures LNG volumes",
+        "cn": "长期采购合同保障液化天然气供应"
+      },
+      "text": {
+        "vi": "Kế hoạch 2027 là nhập khoảng 1,6 tỷ m³ LNG quy đổi, so với khoảng 1,5 tỷ m³ ước tính 2026. Hợp đồng với Shell giai đoạn 2027–2031 giúp chủ động nguồn hàng cho khách hàng điện và công nghiệp, tạo dư địa tăng doanh thu khi nhu cầu thực tế hấp thụ sản lượng.",
+        "en": "The 2027 plan calls for roughly 1.6 bcm of LNG on a gas-equivalent basis, versus about 1.5 bcm estimated for 2026. The 2027–2031 Shell contract secures supply for power and industrial customers, supporting sales as demand absorbs the volumes.",
+        "cn": "预计2026年进口液化天然气折合约15亿立方米，2027年计划约16亿立方米。2027至2031年与Shell的合同保障电力和工业客户气源，需求若能消化增量，有望支撑销售。"
+      },
+      "sources": [
+        {
+          "publisher": "PV GAS",
+          "title": "Term LNG supply agreement for 2027–2031",
+          "url": "https://www.pvgas.com.vn/en-us/news/pv-gas-ky-hop-dong-mua-lng-dinh-han-dau-tien-cua-viet-nam-giai-doan-2027-2031"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "Doanh thu và lợi nhuận năm của PV GAS lập đỉnh lịch sử",
+          "date": "2026-12-22",
+          "url": "https://vietnambiz.vn/doanh-thu-va-loi-nhuan-nam-cua-pv-gas-lap-dinh-lich-su-20261222113718422.htm"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "PV Gas signs Vietnam's first term LNG supply agreement for 2027-2031",
+          "date": "2026-07-07",
+          "url": "https://theinvestor.vn/pv-gas-signs-vietnams-first-term-lng-supply-agreement-for-2027-2031-d19474.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi nhập LNG năm 2027. Sản lượng thấp hơn 1,5 tỷ m³ quy đổi cho thấy nguồn doanh thu chưa tăng về lượng.",
+        "en": "Track 2027 LNG imports. Volume below 1.5 bcm equivalent would weaken the growth case.",
+        "cn": "跟踪2027年液化天然气进口量。若折合不足15亿立方米则削弱增长论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Lô B bổ sung nguồn khí nội địa",
+        "en": "Block B adds a domestic gas supply",
+        "cn": "B区块项目补充本土气源"
+      },
+      "text": {
+        "vi": "Chuỗi Lô B–Ô Môn công suất khoảng 5,06 tỷ m³/năm hướng đến dòng khí đầu tiên trong 2027. Giữa tháng 12/2026 đã hoàn thành bọc ống gói PC1. Khi đường ống và nhà máy điện sẵn sàng, nguồn khí mới hỗ trợ doanh thu vận chuyển và giúp bù suy giảm ở các mỏ hiện hữu.",
+        "en": "The Block B–O Mon chain targets first gas in 2027 and about 5.06 bcm of annual capacity. PC1 pipe coating was finished by mid-December 2026. Once the pipeline and power plants are ready, the new gas can add transmission revenue and offset output declines at existing fields.",
+        "cn": "B区块至Ô Môn项目目标于2027年实现首批供气，年产能约50.6亿立方米。2026年12月中旬完成PC1管道涂覆。管线及电厂就绪后，新气源有望增加输气收入并弥补老气田减产。"
+      },
+      "sources": [
+        {
+          "publisher": "Petrovietnam",
+          "title": "Tiến độ các dự án năng lượng trọng điểm tháng 12/2026",
+          "url": "https://www.petrovietnam.vn/petrovietnam-tang-toc-trien-khai-cac-du-an-nang-luong-trong-diem-37213"
+        },
+        {
+          "publisher": "MBS Research",
+          "title": "Triển vọng ngành dầu khí 2027",
+          "url": "https://www.mbs.com.vn/files/uploads/2026/12/OG_20261203.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi dòng khí thương mại Lô B. Nếu chưa cấp khí cuối 2027, đóng góp doanh thu sẽ lùi sang kỳ sau.",
+        "en": "Track Block B commercial gas. No deliveries by end-2027 would push the revenue contribution into a later period.",
+        "cn": "跟踪B区块商业供气。若2027年底尚未供气，收入贡献将推迟。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Kho Vũng Áng mở thị trường khí miền Trung",
+        "en": "Vung Ang terminal opens a Central Vietnam market",
+        "cn": "Vung Ang接收站拓展越南中部市场"
+      },
+      "text": {
+        "vi": "Kho LNG Vũng Áng có tổng mức đầu tư hơn 30.000 tỷ đồng, dự kiến khởi công cuối tháng 12/2026. Thỏa thuận khung cấp khí cho Quảng Trạch II và III tạo đầu ra tiềm năng cho công suất tái hóa, đem lại doanh thu hạ tầng khi kho và các nhà máy đi vào vận hành.",
+        "en": "The Vung Ang LNG terminal is a project of more than VND 30 trillion, with groundbreaking scheduled for late December 2026. A framework agreement to supply Quang Trach II and III offers an outlet for regasification capacity and potential infrastructure revenue once commissioned.",
+        "cn": "Vung Ang液化天然气接收站投资超过30万亿越南盾，计划于2026年12月底开工。向Quang Trach II和III供气的框架协议为气化能力提供潜在需求，项目投产后有望贡献基础设施收入。"
+      },
+      "sources": [
+        {
+          "publisher": "PV GAS",
+          "title": "Kết quả hoạt động 2026 và nhiệm vụ 2027",
+          "url": "https://www.pvgas.com.vn/tin-tuc/hoi-nghi-nguoi-lao-dong-pv-gas-nam-2026-doi-moi-tu-duy-but-pha-tang-truong-dan-dat-thi-truong"
+        },
+        {
+          "publisher": "PetroTimes",
+          "title": "PV GAS chuẩn bị khởi công Kho LNG Vũng Áng",
+          "url": "https://petrovietnam.petrotimes.vn/pv-gas-sap-khoi-cong-kho-lng-hon-30-000-ty-dong-tai-vung-ang-749938.html"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi hợp đồng cấp khí Vũng Áng. Chưa có hợp đồng ràng buộc cho cả hai nhà máy cuối 2027 làm yếu triển vọng đầu ra.",
+        "en": "Track Vung Ang offtake. No binding gas supply agreement for either plant by end-2027 weakens utilization visibility.",
+        "cn": "跟踪Vung Ang供气协议。若2027年底两座电厂均无约束性协议，产能消化前景减弱。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chậm đồng bộ mỏ khí và nhà máy điện",
+        "en": "Gas and power schedules may diverge",
+        "cn": "气田与电厂进度可能不同步"
+      },
+      "text": {
+        "vi": "Nếu Lô B chưa cấp khí thương mại cuối 2027 hoặc Ô Môn I chưa chuyển đổi nhiên liệu, doanh thu vận chuyển có thể lùi sang 2028.",
+        "en": "If Block B has yet to supply commercial gas or O Mon I has not completed fuel conversion by end-2027, transmission revenue could shift into 2028.",
+        "cn": "若2027年底B区块尚未商业供气，或Ô Môn I电厂未完成燃料转换，输气收入可能推迟至2028年。"
+      },
+      "sources": [
+        {
+          "publisher": "Petrovietnam",
+          "title": "Tiến độ các dự án năng lượng trọng điểm tháng 12/2026",
+          "url": "https://www.petrovietnam.vn/petrovietnam-tang-toc-trien-khai-cac-du-an-nang-luong-trong-diem-37213"
+        },
+        {
+          "publisher": "MBS Research",
+          "title": "Triển vọng ngành dầu khí 2027",
+          "url": "https://www.mbs.com.vn/files/uploads/2026/12/OG_20261203.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá bán khí giảm từ nền cao",
+        "en": "Gas pricing could fall from a high base",
+        "cn": "天然气售价可能从高位回落"
+      },
+      "text": {
+        "vi": "Kế hoạch lãi trước thuế 2027 là 12.900 tỷ đồng, thấp hơn 43% so với ước tính 2026. Nếu giá bán khí giảm, tăng sản lượng có thể không bù đủ.",
+        "en": "The VND 12.9 trillion 2027 pre-tax profit plan is 43% below the 2026 estimate. If gas selling prices fall, higher throughput may not offset the impact.",
+        "cn": "2027年税前利润计划为12.9万亿越南盾，较2026年估算低43%。若天然气售价下跌，销量增加可能不足以抵消影响。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "Doanh thu và lợi nhuận năm của PV GAS lập đỉnh lịch sử",
+          "date": "2026-12-22",
+          "url": "https://vietnambiz.vn/doanh-thu-va-loi-nhuan-nam-cua-pv-gas-lap-dinh-lich-su-20261222113718422.htm"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Nhiều “ông lớn” dầu khí vượt kế hoạch năm 2026, năm 2027 có còn thuận lợi?",
+          "date": "2026-12-21",
+          "url": "https://nhipsongkinhdoanh.vn/nhieu--ong-lon--dau-khi-vuot-ke-hoach-nam-2026--nam-2027-co-con-thuan-loi-36352.htm"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "PV GAS Q3 2026 flash note",
+          "url": "https://acbs.com.vn/en/report/gas_flash-note-13-11-2026"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kho LNG mới khóa vốn trước khi có đầu ra",
+        "en": "A new terminal ties up cash ahead of demand",
+        "cn": "接收站先期投资可能占用资金"
+      },
+      "text": {
+        "vi": "Nếu chi phí Kho Vũng Áng vượt dự toán trên 30.000 tỷ đồng trong khi hợp đồng đầu ra chưa chốt, dòng tiền tự do sẽ chịu thêm áp lực.",
+        "en": "If Vung Ang costs exceed the investment estimate of more than VND 30 trillion before offtake is secured, free cash flow would face extra pressure.",
+        "cn": "若Vung Ang接收站在锁定供气客户前已超出逾30万亿越南盾的投资预算，自由现金流将承压。"
+      },
+      "sources": [
+        {
+          "publisher": "PV GAS",
+          "title": "Kết quả hoạt động 2026 và nhiệm vụ 2027",
+          "url": "https://www.pvgas.com.vn/tin-tuc/hoi-nghi-nguoi-lao-dong-pv-gas-nam-2026-doi-moi-tu-duy-but-pha-tang-truong-dan-dat-thi-truong"
+        },
+        {
+          "publisher": "PetroTimes",
+          "title": "PV GAS chuẩn bị khởi công Kho LNG Vũng Áng",
+          "url": "https://petrovietnam.petrotimes.vn/pv-gas-sap-khoi-cong-kho-lng-hon-30-000-ty-dong-tai-vung-ang-749938.html"
+        }
+      ]
+    }
+  ]
+}

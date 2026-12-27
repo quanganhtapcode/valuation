@@ -1,0 +1,167 @@
+{
+  "symbol": "CTG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Biên lãi cao hơn nâng thu nhập lãi",
+        "en": "Wider interest margin supports net interest income",
+        "cn": "息差扩大支撑净利息收入"
+      },
+      "text": {
+        "vi": "NIM quý 3/2026 đạt 3,01%, tăng 0,42 điểm phần trăm so với cùng kỳ. Nếu chi phí huy động được kiềm chế, mức chênh lệch lãi này mang lại thêm thu nhập trên cùng quy mô tài sản sinh lãi.",
+        "en": "Q3 2026 NIM reached 3.01%, up 0.42 percentage points year on year. If funding costs stay contained, the wider spread earns more income on the same level of earning assets.",
+        "cn": "2026年三季度净息差升至3.01%，同比增加0.42个百分点。若资金成本受控，同等规模的生息资产可贡献更多收入。"
+      },
+      "sources": [
+        {
+          "publisher": "MarketTimes",
+          "title": "Nợ cần chú ý tăng mạnh, VietinBank (CTG) mạnh tay trích lập dự phòng rủi ro tín dụng gần 21.000 tỷ đồng sau 9 tháng",
+          "date": "2026-11-21",
+          "url": "https://markettimes.vn/no-can-chu-y-tang-manh-vietinbank-ctg-manh-tay-trich-lap-du-phong-rui-ro-tin-dung-gan-21-000-ty-dong-sau-9-thang-134717.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Dự báo NIM của các ngân hàng Vietcombank, VietinBank, BIDV, VPBank, HDBank, MB, Techcombank, Sacombank,... trong năm 2027",
+          "date": "2026-12-20",
+          "url": "https://cafef.vn/du-bao-nim-cua-cac-ngan-hang-vietcombank-vietinbank-bidv-vpbank-hdbank-mb-techcombank-sacombank-trong-nam-2027-188261220150930908.chn"
+        },
+        {
+          "publisher": "VietinBank",
+          "title": "Điểm tin BCTC | Quý III và 9T2026",
+          "url": "https://investor.vietinbank.vn/documents/20126/1871971/Diem%20tin%20BCTC%203Q2026.pdf.pdf/9f814750-b93d-08aa-9d88-6a2031688108"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "NIM giảm dưới 3,01% do chi phí huy động tăng nhanh hơn lợi suất cho vay.",
+        "en": "NIM falls below 3.01% as funding costs rise faster than loan yields.",
+        "cn": "资金成本增速超过贷款收益率，净息差跌破3.01%。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Vốn hóa lợi nhuận mở dư địa tăng tín dụng",
+        "en": "Capitalisation of retained earnings supports lending",
+        "cn": "留存收益转增股本支持放贷"
+      },
+      "text": {
+        "vi": "HĐQT thông qua phương án dùng hơn 14.119 tỷ đồng lợi nhuận 2024–2025 để chia cổ tức bằng cổ phiếu, còn chờ phê duyệt. Công ty giữ tiền trong ngân hàng để phục vụ tăng tài sản sinh lãi nếu có đủ nguồn huy động.",
+        "en": "The board approved a plan to issue stock dividends from about VND14.1 trillion of 2024–2025 earnings, pending regulatory approval. Cash stays in the bank to support growth in earning assets if funding is available.",
+        "cn": "董事会拟用2024至2025年约14.1万亿越南盾利润派发股票股利，尚待批准。现金留在银行，融资到位时可支持生息资产扩张。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "VietinBank chuẩn bị chia cổ tức bằng cổ phiếu, tăng vốn điều lệ lên gần 92.000 tỷ đồng",
+          "date": "2026-12-17",
+          "url": "https://cafef.vn/vietinbank-chuan-bi-chia-co-tuc-bang-co-phieu-tang-von-dieu-le-len-gan-92000-ty-dong-188261217145643377.chn"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Phương án chậm được duyệt hoặc tài sản sinh lãi không tăng sau khi nâng vốn điều lệ.",
+        "en": "Approval slips or earning assets fail to grow after the charter-capital increase.",
+        "cn": "方案审批推迟，或股本增加后生息资产未增长。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Dự phòng sẵn có giảm áp lực nếu nợ xấu ổn định",
+        "en": "Reserve buffer can ease pressure if bad loans stabilise",
+        "cn": "坏账稳定时拨备缓冲可减轻压力"
+      },
+      "text": {
+        "vi": "Dự phòng cuối quý 3/2026 bằng 160,4% số dư nợ xấu. Nếu dòng nợ xấu mới giảm, bộ đệm này có thể giảm nhu cầu trích thêm và giúp thu nhập lãi chuyển thành lợi nhuận sau dự phòng.",
+        "en": "Reserves covered 160.4% of bad loans at end-Q3 2026. If new bad loans decline, that buffer can limit additional charges and let more interest income reach profit after provisions.",
+        "cn": "2026年三季度末拨备覆盖率160.4%。若新增不良贷款减少，现有缓冲可减轻新增计提，使更多利息收入转化为拨备后利润。"
+      },
+      "sources": [
+        {
+          "publisher": "MarketTimes",
+          "title": "Nợ cần chú ý tăng mạnh, VietinBank (CTG) mạnh tay trích lập dự phòng rủi ro tín dụng gần 21.000 tỷ đồng sau 9 tháng",
+          "date": "2026-11-21",
+          "url": "https://markettimes.vn/no-can-chu-y-tang-manh-vietinbank-ctg-manh-tay-trich-lap-du-phong-rui-ro-tin-dung-gan-21-000-ty-dong-sau-9-thang-134717.html"
+        },
+        {
+          "publisher": "VietinBank",
+          "title": "Điểm tin BCTC | Quý III và 9T2026",
+          "url": "https://investor.vietinbank.vn/documents/20126/1871971/Diem%20tin%20BCTC%203Q2026.pdf.pdf/9f814750-b93d-08aa-9d88-6a2031688108"
+        }
+      ],
+      "driver": "roe",
+      "watch": {
+        "vi": "Bao phủ nợ xấu giảm dưới 160,4% đồng thời nợ nhóm 2 tăng tiếp theo quý.",
+        "en": "Coverage slips below 160.4% while special-mention loans keep rising quarter on quarter.",
+        "cn": "拨备覆盖率低于160.4%，同时关注类贷款环比继续增加。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ cần chú ý tăng nhanh",
+        "en": "Special-mention loans rise quickly",
+        "cn": "关注类贷款快速增加"
+      },
+      "text": {
+        "vi": "Quý 3/2026 nợ nhóm 2 tăng 17,9% theo quý, nhóm 3 tăng 50,3%. Nếu nợ tiếp tục chuyển nhóm, trích lập có thể tăng và giảm lãi ròng.",
+        "en": "In Q3 2026 special-mention loans rose 17.9% quarter on quarter and group 3 loans rose 50.3%. More downgrades could raise provisions and cut net profit.",
+        "cn": "2026年三季度关注类贷款环比增17.9%，次级贷款增50.3%；继续下迁可能增加拨备并压低净利润。"
+      },
+      "sources": [
+        {
+          "publisher": "MarketTimes",
+          "title": "Nợ cần chú ý tăng mạnh, VietinBank (CTG) mạnh tay trích lập dự phòng rủi ro tín dụng gần 21.000 tỷ đồng sau 9 tháng",
+          "date": "2026-11-21",
+          "url": "https://markettimes.vn/no-can-chu-y-tang-manh-vietinbank-ctg-manh-tay-trich-lap-du-phong-rui-ro-tin-dung-gan-21-000-ty-dong-sau-9-thang-134717.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi tiền gửi tăng làm co biên lãi",
+        "en": "Higher deposit rates compress lending spreads",
+        "cn": "存款利率上升压缩息差"
+      },
+      "text": {
+        "vi": "NIM đạt 3,01% trong quý 3/2026. Khi tiền gửi được tái định giá nhanh hơn khoản vay, một phần lợi ích từ biên lãi hiện tại sẽ mất đi.",
+        "en": "NIM reached 3.01% in Q3 2026. Deposits repricing faster than loans could erode the benefit of the current spread.",
+        "cn": "2026年三季度净息差为3.01%。若存款重定价快于贷款，当前息差优势将减弱。"
+      },
+      "sources": [
+        {
+          "publisher": "MarketTimes",
+          "title": "Nợ cần chú ý tăng mạnh, VietinBank (CTG) mạnh tay trích lập dự phòng rủi ro tín dụng gần 21.000 tỷ đồng sau 9 tháng",
+          "date": "2026-11-21",
+          "url": "https://markettimes.vn/no-can-chu-y-tang-manh-vietinbank-ctg-manh-tay-trich-lap-du-phong-rui-ro-tin-dung-gan-21-000-ty-dong-sau-9-thang-134717.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Dự báo NIM của các ngân hàng Vietcombank, VietinBank, BIDV, VPBank, HDBank, MB, Techcombank, Sacombank,... trong năm 2027",
+          "date": "2026-12-20",
+          "url": "https://cafef.vn/du-bao-nim-cua-cac-ngan-hang-vietcombank-vietinbank-bidv-vpbank-hdbank-mb-techcombank-sacombank-trong-nam-2027-188261220150930908.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền gửi không kỳ hạn giảm tỷ trọng",
+        "en": "A smaller low-cost deposit share raises funding risk",
+        "cn": "低成本存款占比下降"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, CASA còn 23,4%, giảm 2,2 điểm phần trăm từ cuối 2025. Dịch chuyển sang tiền gửi có kỳ hạn làm chi phí vốn nhạy hơn với lãi suất.",
+        "en": "CASA was 23.4% at end-Q3 2026, down 2.2 points from end-2025. A shift into term deposits makes funding costs more sensitive to interest rates.",
+        "cn": "2026年三季度末活期存款占比23.4%，较2025年底降2.2个百分点。转向定期存款会增强资金成本对利率的敏感性。"
+      },
+      "sources": [
+        {
+          "publisher": "VietinBank",
+          "title": "Điểm tin BCTC | Quý III và 9T2026",
+          "url": "https://investor.vietinbank.vn/documents/20126/1871971/Diem%20tin%20BCTC%203Q2026.pdf.pdf/9f814750-b93d-08aa-9d88-6a2031688108"
+        }
+      ]
+    }
+  ]
+}

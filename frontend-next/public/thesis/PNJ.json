@@ -1,0 +1,171 @@
+{
+  "symbol": "PNJ",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Định giá thu đổi theo thị trường bảo vệ biên lợi nhuận",
+        "en": "Market-priced diamond buybacks protect margin",
+        "cn": "钻石按市价回购有助保护毛利率"
+      },
+      "text": {
+        "vi": "Từ 1/12/2026, hóa đơn kim cương mới áp dụng giá thu đổi theo thị trường thay cho cam kết 75–95% giá hóa đơn. Trong 2027, chính sách này có thể giảm chênh lệch giữa giá mua lại và giá bán lại, qua đó giảm nguy cơ trích lập mới và bảo vệ biên gộp.",
+        "en": "Diamond sales from 1 December 2026 carry market-priced buybacks, replacing a commitment of 75–95% of invoice value. In 2027, pricing closer to resale values can reduce new provisions and support gross margin.",
+        "cn": "自2026年12月1日起新售钻石按市场价回购，取代按发票金额75%至95%回购的承诺。2027年，新政策有望缩小回购价和转售价差，减少新增拨备并支撑毛利率。"
+      },
+      "sources": [
+        {
+          "publisher": "PNJ",
+          "title": "CEO PNJ chia sẻ về chính sách thu đổi sau khủng hoảng",
+          "url": "https://www.pnj.com.vn/blog/ceo-pnj-chung-toi-da-sai-trong-cach-xu-ly-thu-doi-sau-khung-hoang/"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        }
+      ],
+      "watch": {
+        "vi": "Hóa đơn mới từ tháng 12/2026 vẫn phát sinh dự phòng lỗ thu đổi trong 2027.",
+        "en": "Invoices issued from December 2026 still require buyback loss provisions in 2027.",
+        "cn": "2026年12月起的新销售在2027年仍需计提回购损失。"
+      },
+      "driver": "margin"
+    },
+    {
+      "title": {
+        "vi": "Vốn cổ phần mới có thể ổn định thanh khoản",
+        "en": "New equity could stabilize liquidity",
+        "cn": "增发股本有望改善流动性"
+      },
+      "text": {
+        "vi": "Cổ đông duyệt phát hành riêng lẻ tối đa 550 triệu cổ phiếu, hướng tới khoảng 8.000 tỷ đồng. Nếu huy động được vốn trong 2027, số tiền này có thể tài trợ thu đổi và bổ sung hàng bán, giúp giảm nguy cơ thiếu hàng và chi phí vay ngắn hạn.",
+        "en": "Shareholders approved a private placement of up to 550 million shares to raise about VND8tn. A 2027 raise could fund buybacks and replenish merchandise, reducing the risk of stock shortages and reliance on short-term borrowing.",
+        "cn": "股东批准私募发行最多5.5亿股，拟筹资约8万亿越南盾。若2027年融资完成，可用于回购与补充库存，缓解缺货风险并减少对短期借款的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "PNJ",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "date": "2026-10-30",
+          "url": "https://cdn.pnj.io/images/quan-he-co-dong/2026/3b_-_20261030_-_PNJ_-_Consolidated_Financial_Statement_Q3.2026.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "PNJ extraordinary general meeting note",
+          "url": "https://www.vietcap.com.vn/en/research-center/pnj-all-proposals-approved-weak-preliminary-q3-results-medium-term-guidance-points-to-slow-recovery-egm-note"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        }
+      ],
+      "watch": {
+        "vi": "Chưa công bố kết quả phát hành riêng lẻ đến cuối 2027.",
+        "en": "Private placement results remain undisclosed at end-2027.",
+        "cn": "到2027年底仍未公布私募发行结果。"
+      },
+      "driver": "capital"
+    },
+    {
+      "title": {
+        "vi": "Tinh gọn cửa hàng có thể hỗ trợ phục hồi lợi nhuận",
+        "en": "Store rationalization could aid earnings recovery",
+        "cn": "优化门店网络有助恢复盈利"
+      },
+      "text": {
+        "vi": "PNJ dự kiến đóng 25–30 cửa hàng kém hiệu quả và mở có chọn lọc khoảng 10 cửa hàng trong 2026. Tiết kiệm tiền thuê và nhân sự có thể hỗ trợ kế hoạch lãi khoảng 100 tỷ đồng năm 2027, với điều kiện huy động được vốn và thực hiện được chương trình thu đổi.",
+        "en": "PNJ planned to close 25–30 underperforming stores and open about 10 selectively in 2026. Lower rent and staffing costs could help deliver its VND100bn 2027 profit plan, which also assumes a capital raise and execution of the buyback program.",
+        "cn": "PNJ计划于2026年关闭25至30家低效门店，并择机新开约10家。节省租金及人工支出有助实现2027年约1,000亿越南盾的盈利目标，前提是顺利融资并执行回购计划。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "PNJ extraordinary general meeting note",
+          "url": "https://www.vietcap.com.vn/en/research-center/pnj-all-proposals-approved-weak-preliminary-q3-results-medium-term-guidance-points-to-slow-recovery-egm-note"
+        }
+      ],
+      "watch": {
+        "vi": "Tỷ lệ chi phí bán hàng trên doanh thu không giảm so với cùng kỳ trong 2027.",
+        "en": "Selling expenses as a share of sales fail to decline year on year in 2027.",
+        "cn": "2027年销售费用率同比未下降。"
+      },
+      "driver": "margin"
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Cam kết cũ có thể tiếp tục rút tiền mặt",
+        "en": "Legacy buybacks may keep draining cash",
+        "cn": "旧回购承诺可能持续消耗现金"
+      },
+      "text": {
+        "vi": "Giá trị hàng thuộc cam kết thu đổi tăng từ khoảng 21.000 tỷ đồng cuối quý III lên gần 26.000 tỷ đồng cuối tháng 11/2026. Nếu khách chọn nhận tiền nhiều hơn hàng, dòng tiền có thể tiếp tục giảm.",
+        "en": "Goods subject to buyback commitments rose from about VND21tn at end-Q3 to nearly VND26tn by end-November 2026. Cash outflows could rise if more customers choose cash over goods.",
+        "cn": "纳入回购承诺的商品价值从2026年三季度末约21万亿越南盾升至11月底近26万亿。若更多客户选择现金而非换货，现金流出可能增加。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành riêng lẻ pha loãng lợi nhuận mỗi cổ phiếu",
+        "en": "Private placement dilutes earnings per share",
+        "cn": "私募发行摊薄每股收益"
+      },
+      "text": {
+        "vi": "Nếu phát hành đủ 550 triệu cổ phiếu so với khoảng 511 triệu cổ phiếu hiện hữu, số cổ phiếu sẽ hơn gấp đôi. Lợi nhuận phục hồi khi đó chia cho số cổ phiếu lớn hơn.",
+        "en": "Issuing all 550 million authorized shares against about 511 million existing shares would more than double the share count, spreading any earnings recovery over more shares.",
+        "cn": "若发行全部获批的5.5亿股，加上现有约5.11亿股，总股数将超过原来的两倍，利润恢复后对应的每股收益将被摊薄。"
+      },
+      "sources": [
+        {
+          "publisher": "PNJ",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "date": "2026-10-30",
+          "url": "https://cdn.pnj.io/images/quan-he-co-dong/2026/3b_-_20261030_-_PNJ_-_Consolidated_Financial_Statement_Q3.2026.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "PNJ extraordinary general meeting note",
+          "url": "https://www.vietcap.com.vn/en/research-center/pnj-all-proposals-approved-weak-preliminary-q3-results-medium-term-guidance-points-to-slow-recovery-egm-note"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Doanh số bán lẻ yếu cản trở phục hồi",
+        "en": "Weak jewelry sales hinder recovery",
+        "cn": "珠宝零售疲软拖累复苏"
+      },
+      "text": {
+        "vi": "Doanh thu bán lẻ quý III/2026 giảm 20% so với cùng kỳ. Nếu doanh thu quý tiếp tục giảm trong 2027, tiết kiệm chi phí cửa hàng có thể không đủ bù phần lãi gộp mất đi.",
+        "en": "Retail sales fell 20% year on year in Q3 2026. If quarterly sales keep falling in 2027, store cost savings may fall short of the lost gross profit.",
+        "cn": "2026年三季度零售收入同比下降20%。若2027年单季收入继续下滑，门店节支可能不足以弥补毛利损失。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "PNJ extraordinary general meeting note",
+          "url": "https://www.vietcap.com.vn/en/research-center/pnj-all-proposals-approved-weak-preliminary-q3-results-medium-term-guidance-points-to-slow-recovery-egm-note"
+        },
+        {
+          "publisher": "PNJ",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "date": "2026-10-30",
+          "url": "https://cdn.pnj.io/images/quan-he-co-dong/2026/3b_-_20261030_-_PNJ_-_Consolidated_Financial_Statement_Q3.2026.pdf"
+        }
+      ]
+    }
+  ]
+}

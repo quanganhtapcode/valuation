@@ -1,0 +1,179 @@
+{
+  "symbol": "VNM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Sữa cao cấp đẩy doanh thu trong nước",
+        "en": "Premium dairy lifts domestic sales",
+        "cn": "高端乳品拉动国内销售"
+      },
+      "text": {
+        "vi": "Doanh thu nội địa quý 3/2026 tăng 8,8%. Tỷ trọng sản phẩm cao cấp lớn hơn có thể nâng giá bán bình quân và lãi gộp nếu chi phí nguyên liệu và khuyến mãi được kiểm soát.",
+        "en": "Domestic sales rose 8.8% in Q3 2026. A greater share of premium products can lift average selling prices and gross profit if ingredient and promotion costs stay in check.",
+        "cn": "2026年三季度国内销售增长8.8%。高端产品占比提升可拉高均价，原料及促销成本受控时有助毛利。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhà Quản Lý (ACBS)",
+          "title": "Vinamilk tăng trưởng mạnh, vì sao lợi nhuận năm tới khó bứt phá?",
+          "date": "2026-11-27",
+          "url": "https://nhaquanly.vn/vinamilk-tang-truong-manh-vi-sao-loi-nhuan-nam-toi-kho-but-pha-a20054.html"
+        },
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Quý 3/2026, Vinamilk đạt doanh thu 18.465 tỷ đồng",
+          "date": "2026-11-09",
+          "url": "https://diendandoanhnghiep.vn/quy-3-2026-vinamilk-dat-doanh-thu-18-465-ty-dong-10187254.html"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Doanh thu nội địa chững lại hoặc biên gộp giảm so với cùng kỳ dù danh mục cao cấp hơn.",
+        "en": "Domestic sales stall or gross margin falls year on year despite a richer mix.",
+        "cn": "国内销售停滞，或产品结构升级但毛利率同比下降。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tăng trưởng ngoài Việt Nam mở rộng thị trường",
+        "en": "Overseas growth widens the customer base",
+        "cn": "海外增长扩大客户覆盖"
+      },
+      "text": {
+        "vi": "Doanh thu nước ngoài tăng 27,9% trong 9 tháng 2026. Doanh thu cao hơn từ xuất khẩu và các công ty con có thể bổ sung lợi nhuận nếu phí vận chuyển và đầu vào được chuyển vào giá bán.",
+        "en": "Overseas revenue rose 27.9% in the first nine months of 2026. More sales at export and subsidiary operations can add earnings if freight and input costs are reflected in pricing.",
+        "cn": "2026年前九个月海外收入增长27.9%。出口和海外子公司的销售扩张可增厚利润，前提是售价能覆盖运费及投入成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhà Quản Lý (ACBS)",
+          "title": "Vinamilk tăng trưởng mạnh, vì sao lợi nhuận năm tới khó bứt phá?",
+          "date": "2026-11-27",
+          "url": "https://nhaquanly.vn/vinamilk-tang-truong-manh-vi-sao-loi-nhuan-nam-toi-kho-but-pha-a20054.html"
+        },
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Quý 3/2026, Vinamilk đạt doanh thu 18.465 tỷ đồng",
+          "date": "2026-11-09",
+          "url": "https://diendandoanhnghiep.vn/quy-3-2026-vinamilk-dat-doanh-thu-18-465-ty-dong-10187254.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tăng trưởng nước ngoài giảm dưới 8,3% của quý 3/2026 hoặc biên gộp mảng này giảm.",
+        "en": "Overseas growth slips below Q3 2026’s 8.3% or its gross margin shrinks.",
+        "cn": "海外增速低于2026年三季度的8.3%，或海外毛利率下滑。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Mạng lưới bán lẻ giúp phân phối sản phẩm mới",
+        "en": "Store network helps distribute new products",
+        "cn": "门店网络助力新品铺货"
+      },
+      "text": {
+        "vi": "Hệ thống đã vượt 1.000 cửa hàng trong quý 3/2026. Bán thêm sữa cao đạm và ít đường qua điểm bán hiện hữu có thể nâng doanh thu mỗi cửa hàng mà không phải thuê thêm nhiều mặt bằng.",
+        "en": "The network exceeded 1,000 outlets in Q3 2026. Selling more high-protein and low-sugar dairy through existing stores can raise sales per outlet without widespread leasing of new space.",
+        "cn": "2026年三季度门店超过1,000家。通过现有网点扩大高蛋白和低糖乳品销售，可提升单店收入并减少新增租赁需求。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhà Quản Lý (ACBS)",
+          "title": "Vinamilk tăng trưởng mạnh, vì sao lợi nhuận năm tới khó bứt phá?",
+          "date": "2026-11-27",
+          "url": "https://nhaquanly.vn/vinamilk-tang-truong-manh-vi-sao-loi-nhuan-nam-toi-kho-but-pha-a20054.html"
+        },
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Quý 3/2026, Vinamilk đạt doanh thu 18.465 tỷ đồng",
+          "date": "2026-11-09",
+          "url": "https://diendandoanhnghiep.vn/quy-3-2026-vinamilk-dat-doanh-thu-18-465-ty-dong-10187254.html"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật kết quả kinh doanh Quý 3/2026 – VNM",
+          "url": "https://static1.vietstock.vn/edocs/23269/20261126_VNM_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu mỗi cửa hàng đi ngang hoặc giảm khi tăng số sản phẩm mới.",
+        "en": "Sales per store stall or fall as the company adds new products.",
+        "cn": "新品增加但单店销售持平或下滑。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Sữa bột đắt lên ép biên gộp",
+        "en": "Higher milk powder prices squeeze gross margin",
+        "cn": "奶粉涨价挤压毛利率"
+      },
+      "text": {
+        "vi": "Giá sữa bột gầy tháng 11/2026 cao hơn 63,4% so với cuối 2025. Giá mua tăng có thể ép biên khi các hợp đồng chốt giá hết hạn.",
+        "en": "Skim milk powder prices rose 63.4% from end-2025 to November 2026. Higher purchasing costs could squeeze margins when fixed-price contracts expire.",
+        "cn": "2026年11月脱脂奶粉价格较2025年底上涨63.4%，锁价合同到期后采购成本可能挤压毛利率。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "VNM - Dư địa tăng trưởng giữa áp lực chi phí và cạnh tranh (Kỳ 1)",
+          "url": "https://vietstock.vn/2026/12/vnm-du-dia-tang-truong-giua-ap-luc-chi-phi-va-canh-tranh-ky-1-582-1524319.htm"
+        },
+        {
+          "publisher": "Nhà Quản Lý (ACBS)",
+          "title": "Vinamilk tăng trưởng mạnh, vì sao lợi nhuận năm tới khó bứt phá?",
+          "date": "2026-11-27",
+          "url": "https://nhaquanly.vn/vinamilk-tang-truong-manh-vi-sao-loi-nhuan-nam-toi-kho-but-pha-a20054.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí vận chuyển cản lợi nhuận xuất khẩu",
+        "en": "Freight costs weigh on export profits",
+        "cn": "运费拖累出口利润"
+      },
+      "text": {
+        "vi": "Tăng trưởng doanh thu nước ngoài giảm còn 8,3% trong quý 3/2026. Gián đoạn tuyến Trung Đông có thể làm giao hàng chậm và tăng phí vận chuyển.",
+        "en": "Overseas sales growth slowed to 8.3% in Q3 2026. Middle East route disruptions can delay deliveries and raise freight costs.",
+        "cn": "2026年三季度海外销售增速降至8.3%；中东航线中断可能推迟交货并抬高运费。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhà Quản Lý (ACBS)",
+          "title": "Vinamilk tăng trưởng mạnh, vì sao lợi nhuận năm tới khó bứt phá?",
+          "date": "2026-11-27",
+          "url": "https://nhaquanly.vn/vinamilk-tang-truong-manh-vi-sao-loi-nhuan-nam-toi-kho-but-pha-a20054.html"
+        },
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Quý 3/2026, Vinamilk đạt doanh thu 18.465 tỷ đồng",
+          "date": "2026-11-09",
+          "url": "https://diendandoanhnghiep.vn/quy-3-2026-vinamilk-dat-doanh-thu-18-465-ty-dong-10187254.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí bán hàng làm giảm lãi từ tăng doanh số",
+        "en": "Selling expenses absorb part of sales growth",
+        "cn": "销售费用消耗部分增长收益"
+      },
+      "text": {
+        "vi": "Chi phí bán hàng và quản lý quý 3/2026 tăng 9,5% so với cùng kỳ. Nếu chi phí tiếp tục tăng nhanh hơn doanh số, phần lãi từ sản phẩm mới sẽ giảm.",
+        "en": "Selling and administrative costs rose 9.5% year on year in Q3 2026. If costs keep outpacing sales, new products will contribute less incremental profit.",
+        "cn": "2026年三季度销售及管理费用同比增长9.5%。若费用持续快于销售增长，新品增量利润将减少。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật kết quả kinh doanh Quý 3/2026 – VNM",
+          "url": "https://static1.vietstock.vn/edocs/23269/20261126_VNM_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        }
+      ]
+    }
+  ]
+}

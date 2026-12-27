@@ -1,0 +1,150 @@
+{
+  "symbol": "MSN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "WinCommerce nhân rộng cửa hàng nông thôn sinh lời",
+        "en": "WinCommerce expands profitable rural stores",
+        "cn": "WinCommerce扩张盈利的乡村门店"
+      },
+      "text": {
+        "vi": "WinCommerce mở ròng 345 cửa hàng trong quý 3/2026, nâng mạng lưới lên 5.486 điểm. Cửa hàng nông thôn có biên EBITDA cao nhất chuỗi và hoàn vốn dưới ba năm. Nếu hiệu quả được duy trì khi mở thêm trong 2027, lợi nhuận bán lẻ có thể tăng nhanh hơn doanh thu.",
+        "en": "WinCommerce added 345 net stores in Q3 2026, reaching 5,486. Rural stores have the chain’s highest EBITDA margins and payback periods below three years. Maintaining those economics through 2027 expansion could lift retail profit faster than sales.",
+        "cn": "WinCommerce在2026年第三季度净增345家门店，总数达5,486家。乡村门店的息税折旧摊销前利润率为全网最高，回收期不足三年。若2027年扩张仍保持这一效率，零售利润有望快于收入增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan Group",
+          "title": "Masan Group Q3 2026 operating results",
+          "url": "https://www.masangroup.com/news/press-releases/masan-groups-earnings-more-than-double-in-3q2026-9-month-profit-beats-full-year-base-case-guidance/"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thời gian hoàn vốn cửa hàng nông thôn mới năm 2027. Mốc từ ba năm trở lên làm yếu hiệu quả mở rộng.",
+        "en": "Track new rural store payback in 2027. A payback of three years or more would weaken the expansion case.",
+        "cn": "跟踪2027年新增乡村门店回收期。若达三年或更长则削弱扩张论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Đơn hàng vonfram hỗ trợ tăng sản lượng",
+        "en": "Tungsten orders support higher output",
+        "cn": "钨订单支撑产量增长"
+      },
+      "text": {
+        "vi": "Sản lượng vonfram chứa trong sản phẩm quý 3/2026 đạt 1.786 tấn, tăng 55%. Công suất APT và ôxít vonfram khoảng 8.000 tấn WO₃ mỗi năm dự kiến chạy tối đa từ quý 1/2027, với đơn hàng 2027 gần lấp đầy kế hoạch sản xuất. Sản lượng cao hơn hỗ trợ lợi nhuận khi giá bán được giữ.",
+        "en": "Contained tungsten production rose 55% to 1,786 tonnes in Q3 2026. APT and tungsten oxide capacity of about 8,000 tonnes of WO₃ annually is expected to run at full capacity from Q1 2027. Orders nearly cover planned 2027 output, supporting earnings if prices hold.",
+        "cn": "2026年第三季度钨含量产量增长55%至1,786吨。约8,000吨三氧化钨当量的年产能预计从2027年第一季度起满负荷运行，2027年订单已接近计划产量。若售价稳定，增产有望支撑利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan Group",
+          "title": "Masan Group Q3 2026 operating results",
+          "url": "https://www.masangroup.com/news/press-releases/masan-groups-earnings-more-than-double-in-3q2026-9-month-profit-beats-full-year-base-case-guidance/"
+        },
+        {
+          "publisher": "Masan Group",
+          "title": "Masan High-Tech Materials production capacity update",
+          "url": "https://www.masangroup.com/news/masan-news/masan-high-tech-materials-projects-2026-profit-of-usd260-280-million/"
+        },
+        {
+          "publisher": "Masan High-Tech Materials",
+          "title": "Q3 2026 investor presentation",
+          "url": "https://masanhightechmaterials.com/wp-content/uploads/2026/11/EN_Q3_16.11.2026-3.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi công suất APT và ôxít vonfram sử dụng quý 1/2027. Chưa vận hành hết công suất cho thấy đà tăng chậm hơn kế hoạch.",
+        "en": "Track APT and tungsten oxide utilization in Q1 2027. Falling short of full utilization weakens the ramp-up thesis.",
+        "cn": "跟踪2027年第一季度仲钨酸铵和氧化钨产能利用率。未满产则削弱增产论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Giảm đòn bẩy giúp giảm chi phí tài chính",
+        "en": "Deleveraging can reduce financing expense",
+        "cn": "降低杠杆有望减少财务费用"
+      },
+      "text": {
+        "vi": "Nợ ròng/EBITDA 12 tháng giảm từ 2,7 lần cuối 2025 xuống 2,0 lần cuối quý 3/2026, hoặc khoảng 2,4 lần sau giao dịch mua thêm cổ phần MCH tháng 10. Dùng dòng tiền 2027 để trả nợ công ty mẹ có thể giảm chi phí lãi và hỗ trợ lợi nhuận ròng.",
+        "en": "Net debt to trailing EBITDA fell from 2.7x at end-2025 to 2.0x in Q3 2026, or about 2.4x after October’s additional MCH purchase. Using 2027 cash flow to repay holding-company debt could reduce interest expense and support net profit.",
+        "cn": "净债务与过去12个月息税折旧摊销前利润之比由2025年底的2.7倍降至2026年第三季度末的2.0倍，计入10月增持MCH后约为2.4倍。2027年用现金流偿还控股公司债务，有望减少利息并支撑净利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan Group",
+          "title": "Masan Group Q3 2026 operating results",
+          "url": "https://www.masangroup.com/news/press-releases/masan-groups-earnings-more-than-double-in-3q2026-9-month-profit-beats-full-year-base-case-guidance/"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi nợ ròng/EBITDA cuối 2027. Từ 2,4 lần trở lên cho thấy đòn bẩy chưa giảm so với sau giao dịch MCH.",
+        "en": "Track net debt/EBITDA at end-2027. A reading at or above 2.4x would signal no improvement from the post-MCH level.",
+        "cn": "跟踪2027年底净债务与息税折旧摊销前利润之比。达到或超过2.4倍则表明杠杆未改善。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Mở cửa hàng chậm hoàn vốn",
+        "en": "New stores may take longer to pay back",
+        "cn": "新店回收期可能延长"
+      },
+      "text": {
+        "vi": "Nếu cửa hàng nông thôn mới cần từ ba năm để hoàn vốn, mở rộng mạng lưới có thể làm giảm dòng tiền tự do dù doanh thu tăng.",
+        "en": "If new rural stores take three years or more to pay back, the expanded footprint could reduce free cash flow even as sales rise.",
+        "cn": "若新增乡村店需三年或更久收回投资，即使销售增长，扩张也可能压低自由现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan Group",
+          "title": "Masan Group Q3 2026 operating results",
+          "url": "https://www.masangroup.com/news/press-releases/masan-groups-earnings-more-than-double-in-3q2026-9-month-profit-beats-full-year-base-case-guidance/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá vonfram giảm hạn chế lợi nhuận",
+        "en": "Lower tungsten prices limit profit",
+        "cn": "钨价下跌限制利润"
+      },
+      "text": {
+        "vi": "Nếu giá APT giảm bền vững dưới vùng 3.000 USD/mtu ghi nhận cuối 2026, sản lượng tăng có thể không bù được phần doanh thu mất đi do giá bán thấp.",
+        "en": "If APT prices stay below the roughly USD 3,000/mtu level reported in late 2026, higher output may not offset the loss of revenue from lower prices.",
+        "cn": "若仲钨酸铵价格持续低于2026年末每吨度约3,000美元的水平，增产可能无法抵消售价下跌造成的收入损失。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan Group",
+          "title": "Masan High-Tech Materials production capacity update",
+          "url": "https://www.masangroup.com/news/masan-news/masan-high-tech-materials-projects-2026-profit-of-usd260-280-million/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mua thêm cổ phần có thể làm chậm giảm nợ",
+        "en": "Further acquisitions could delay debt reduction",
+        "cn": "进一步收购可能拖慢去杠杆"
+      },
+      "text": {
+        "vi": "Thương vụ MCH tháng 10 nâng nợ ròng/EBITDA từ 2,0 lên khoảng 2,4 lần trên cơ sở giả định. Nếu tỷ lệ vượt 2,4 lần trong 2027, chi phí lãi có thể tiếp tục cao.",
+        "en": "The October MCH deal took pro forma net debt/EBITDA from 2.0x to about 2.4x. If leverage exceeds 2.4x in 2027, interest expense may stay elevated.",
+        "cn": "10月增持MCH使备考净债务与息税折旧摊销前利润之比从2.0倍升至约2.4倍。若2027年超过2.4倍，利息支出可能维持高位。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan Group",
+          "title": "Masan Group Q3 2026 operating results",
+          "url": "https://www.masangroup.com/news/press-releases/masan-groups-earnings-more-than-double-in-3q2026-9-month-profit-beats-full-year-base-case-guidance/"
+        }
+      ]
+    }
+  ]
+}

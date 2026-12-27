@@ -1,0 +1,184 @@
+{
+  "symbol": "VPB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Room tín dụng ưu đãi mở rộng tài sản sinh lãi",
+        "en": "Preferential credit quota supports loan growth",
+        "cn": "优惠信贷额度支持放贷增长"
+      },
+      "text": {
+        "vi": "Nhận chuyển giao bắt buộc tạo dư địa tín dụng, với dự báo tăng 34,8% mỗi năm 2026–2027. Quy mô cho vay cao hơn có thể tăng lãi ròng nếu chênh lệch lãi đủ bù chi phí huy động và dự phòng.",
+        "en": "The mandatory bank transfer gives VPBank extra lending headroom, with loan growth forecast at 34.8% in both 2026 and 2027. The larger book can add net profit if lending yields cover funding and credit costs.",
+        "cn": "强制接收银行为VPBank带来额外信贷空间，预计2026和2027年贷款各增34.8%。若贷款利差能覆盖融资和信用成本，贷款规模扩大可提高净利。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "VPBank được dự báo vượt một ngân hàng Big 4 về lợi nhuận trong năm 2027",
+          "date": "2026-12-05",
+          "url": "https://nguoiquansat.vn/vpbank-duoc-du-bao-vuot-mot-ngan-hang-big-4-ve-loi-nhuan-trong-nam-2027-331898.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Dự báo NIM của các ngân hàng Vietcombank, VietinBank, BIDV, VPBank, HDBank, MB, Techcombank, Sacombank,... trong năm 2027",
+          "date": "2026-12-20",
+          "url": "https://cafef.vn/du-bao-nim-cua-cac-ngan-hang-vietcombank-vietinbank-bidv-vpbank-hdbank-mb-techcombank-sacombank-trong-nam-2027-188261220150930908.chn"
+        },
+        {
+          "publisher": "VPBank",
+          "title": "VPBank đạt lợi nhuận gần 30.000 tỷ đồng sau 9 tháng",
+          "url": "https://www.vpbank.com.vn/tin-tuc/thong-cao-bao-chi/2026/vpbank-dat-loi-nhuan-gan-30000-ty-dong-sau-9-thang-tang-gan-47-so-voi-cung-ky-nam-ngoai"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tăng tín dụng thấp hơn dự báo 34,8% hoặc dự phòng tăng nhanh hơn thu nhập lãi thuần.",
+        "en": "Loan growth misses the 34.8% forecast or provisions grow faster than net interest income.",
+        "cn": "贷款增速低于34.8%的预测，或拨备增长快于净利息收入。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Chào bán riêng lẻ có thể bổ sung vốn",
+        "en": "Private placement could add equity capital",
+        "cn": "定向增发可补充资本"
+      },
+      "text": {
+        "vi": "Phương án chào bán hơn 624 triệu cổ phiếu cho nhà đầu tư nước ngoài có thể bổ sung vốn cho tăng trưởng. Lợi ích trên mỗi cổ phiếu phụ thuộc vào giá phát hành và lãi tạo ra từ vốn mới đủ bù pha loãng.",
+        "en": "A proposed private placement of over 624 million shares to a foreign investor could add capital for expansion. Per-share benefits depend on the issue price and whether returns on the proceeds offset dilution.",
+        "cn": "拟向境外投资者定向发行逾6.24亿股，可为扩张补充资本。每股收益能否改善取决于发行价和新增资本回报能否抵消摊薄。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Hợp tác chiến lược với SMBC thúc đẩy khả năng sinh lời của VPBank",
+          "date": "2026-10-16",
+          "url": "https://cafef.vn/hop-tac-chien-luoc-voi-smbc-thuc-day-kha-nang-sinh-loi-cua-vpbank-188261015155853039.chn"
+        },
+        {
+          "publisher": "VPBank",
+          "title": "VPBank đạt lợi nhuận gần 30.000 tỷ đồng sau 9 tháng",
+          "url": "https://www.vpbank.com.vn/tin-tuc/thong-cao-bao-chi/2026/vpbank-dat-loi-nhuan-gan-30000-ty-dong-sau-9-thang-tang-gan-47-so-voi-cung-ky-nam-ngoai"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Thương vụ chậm hoàn tất hoặc EPS giảm sau khi giải ngân vốn mới.",
+        "en": "The placement slips or EPS falls after deployment of the proceeds.",
+        "cn": "增发延迟，或投放募集资金后每股收益下降。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Phí dịch vụ tăng thêm nguồn thu",
+        "en": "Growing fees diversify earnings",
+        "cn": "手续费增长拓宽收益来源"
+      },
+      "text": {
+        "vi": "Thu nhập phí thuần riêng ngân hàng đạt 4.690 tỷ đồng trong 9 tháng 2026, gần gấp đôi cùng kỳ. Phí từ khách hàng hiện hữu có thể nâng lãi mà không cần tăng tương ứng tài sản cho vay.",
+        "en": "Standalone net fee income reached VND4.69 trillion in the first nine months of 2026, almost double the prior year. Fees from existing customers can lift earnings without a proportional rise in loans.",
+        "cn": "2026年前九个月母行净手续费收入约4.69万亿越南盾，接近上年同期两倍。现有客户贡献的费用可提升利润，无需贷款规模同步增长。"
+      },
+      "sources": [
+        {
+          "publisher": "VPBank",
+          "title": "Separate Financial Statements 3Q26",
+          "url": "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/2026/Separate-Financial-Statements-3Q26.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Thu nhập phí thuần riêng lẻ ngừng tăng so với cùng kỳ.",
+        "en": "Standalone net fee income stops growing year on year.",
+        "cn": "母行净手续费收入同比停止增长。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tập trung cho vay bất động sản",
+        "en": "Property lending concentration",
+        "cn": "房地产贷款集中"
+      },
+      "text": {
+        "vi": "Dư nợ kinh doanh bất động sản tăng 40,3% trong 9 tháng 2026, chiếm 24% tổng dư nợ. Dự án chậm bán có thể làm tăng nợ xấu và trích lập.",
+        "en": "Property business loans rose 40.3% in the first nine months of 2026 to 24% of loans. Slower sales at projects could raise bad debts and provisions.",
+        "cn": "2026年前九个月房地产经营贷款增40.3%，占总贷款24%。项目去化放慢可能增加坏账和拨备。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Hé lộ khoản cho vay bất động sản khổng lồ tại 1 ngân hàng",
+          "date": "2026-10-27",
+          "url": "https://24hmoney.vn/news/he-lo-khoan-cho-vay-bat-dong-san-khong-lo-tai-1-ngan-hang-c1a2850404.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "VPBank tăng trưởng lợi nhuận quý III nhờ tín dụng, áp lực nợ nhóm 2 còn hiện hữu",
+          "date": "2026-10-27",
+          "url": "https://vnbusiness.vn/vpbank-tang-truong-loi-nhuan-quy-iii-nho-tin-dung-ap-luc-no-nhom-2-con-hien-huu.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tăng trưởng nhanh gây áp lực huy động",
+        "en": "Fast growth raises funding pressure",
+        "cn": "快速增长加大融资压力"
+      },
+      "text": {
+        "vi": "Tiền gửi và giấy tờ có giá tăng 34,2% từ đầu năm đến cuối quý 3/2026. Cạnh tranh huy động có thể đẩy chi phí vốn lên trước khi các khoản vay kịp điều chỉnh lãi suất.",
+        "en": "Deposits and debt papers rose 34.2% year to date by Q3 2026. Competition for funding could push up costs before loans reprice.",
+        "cn": "截至2026年三季度末，存款及有价凭证年内增长34.2%。揽资竞争可能先推高成本，贷款利率调整随后才跟上。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "VPBank được dự báo vượt một ngân hàng Big 4 về lợi nhuận trong năm 2027",
+          "date": "2026-12-05",
+          "url": "https://nguoiquansat.vn/vpbank-duoc-du-bao-vuot-mot-ngan-hang-big-4-ve-loi-nhuan-trong-nam-2027-331898.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Dự báo NIM của các ngân hàng Vietcombank, VietinBank, BIDV, VPBank, HDBank, MB, Techcombank, Sacombank,... trong năm 2027",
+          "date": "2026-12-20",
+          "url": "https://cafef.vn/du-bao-nim-cua-cac-ngan-hang-vietcombank-vietinbank-bidv-vpbank-hdbank-mb-techcombank-sacombank-trong-nam-2027-188261220150930908.chn"
+        },
+        {
+          "publisher": "VPBank",
+          "title": "VPBank đạt lợi nhuận gần 30.000 tỷ đồng sau 9 tháng",
+          "url": "https://www.vpbank.com.vn/tin-tuc/thong-cao-bao-chi/2026/vpbank-dat-loi-nhuan-gan-30000-ty-dong-sau-9-thang-tang-gan-47-so-voi-cung-ky-nam-ngoai"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bao phủ nợ xấu thấp so với dư nợ rủi ro",
+        "en": "Low bad-loan coverage limits the buffer",
+        "cn": "不良覆盖率偏低限制缓冲"
+      },
+      "text": {
+        "vi": "Tỷ lệ bao phủ nợ xấu khoảng 54% cuối quý 3/2026. Nếu nợ nhóm 2 chuyển thành nợ xấu, chi phí dự phòng mới có thể hấp thụ thêm thu nhập lãi.",
+        "en": "Bad-loan coverage was about 54% at end-Q3 2026. If special-mention loans become non-performing, new provisions could absorb more interest income.",
+        "cn": "2026年三季度末拨备覆盖率约54%。关注类贷款一旦转为不良，新增拨备可能消耗更多利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Hé lộ khoản cho vay bất động sản khổng lồ tại 1 ngân hàng",
+          "date": "2026-10-27",
+          "url": "https://24hmoney.vn/news/he-lo-khoan-cho-vay-bat-dong-san-khong-lo-tai-1-ngan-hang-c1a2850404.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "VPBank tăng trưởng lợi nhuận quý III nhờ tín dụng, áp lực nợ nhóm 2 còn hiện hữu",
+          "date": "2026-10-27",
+          "url": "https://vnbusiness.vn/vpbank-tang-truong-loi-nhuan-quy-iii-nho-tin-dung-ap-luc-no-nhom-2-con-hien-huu.html"
+        }
+      ]
+    }
+  ]
+}

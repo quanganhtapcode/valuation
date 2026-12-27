@@ -1,0 +1,153 @@
+{
+  "symbol": "ACV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Khách quốc tế tăng tại các sân bay hiện hữu",
+        "en": "International traffic supports airport revenue",
+        "cn": "国际旅客增长带动机场收入"
+      },
+      "text": {
+        "vi": "Các sân bay ACV phục vụ 36 triệu lượt khách quốc tế trong 9 tháng đầu 2026, tăng 4%. Nếu đà tăng kéo dài sang 2027, phí hành khách và doanh thu phục vụ chuyến bay có thể tăng trên hạ tầng hiện hữu, giúp cải thiện lợi nhuận khai thác.",
+        "en": "ACV airports handled 36 million international passengers in 9M 2026, up 4%. If growth continues in 2027, passenger charges and aircraft service revenue can rise across existing facilities, supporting operating earnings.",
+        "cn": "2026年前九个月，ACV旗下机场国际旅客吞吐量增长4%至3,600万人次。若增势延续至2027年，现有设施的旅客服务收费和航班服务收入有望增加，带动营业利润。"
+      },
+      "watch": {
+        "vi": "Lượt khách quốc tế qua các sân bay ACV không tăng so với cùng kỳ trong 2027.",
+        "en": "International traffic at ACV airports fails to grow year on year in 2027.",
+        "cn": "2027年ACV机场国际旅客吞吐量同比未增长。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "ACV Q3/2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/acv-lnst-sau-loi-ich-cdts-quy-3-giam-35-yoy-do-chi-phi-sua-chua-va-lo-ty-gia-rui-ro-dieu-chinh-giam-doi-voi-du-bao-nam-2026-bao-cao-kqkd"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Long Thành mở thêm công suất và nguồn thu phí",
+        "en": "Long Thanh adds capacity and passenger fees",
+        "cn": "隆城机场增加容量及旅客收费收入"
+      },
+      "text": {
+        "vi": "Giai đoạn 1 Long Thành có công suất thiết kế 25 triệu khách/năm, với phương án khai thác từ tháng 10/2027. Mức phí khách quốc tế 25 USD so với 20 USD tại Tân Sơn Nhất có thể tăng doanh thu trên khách chuyển sang, giúp bù chi phí vận hành và khấu hao khi lượng khách tăng.",
+        "en": "Long Thanh’s first phase is designed for 25 million passengers a year, with an October 2027 opening proposed. Its USD25 international passenger fee versus USD20 at Tan Son Nhat can lift revenue per transferred passenger and help cover operating costs and depreciation as volumes rise.",
+        "cn": "隆城机场一期设计年吞吐量为2,500万人次，拟于2027年10月启用。国际旅客服务费为25美元，高于新山一机场的20美元，有望提高转场旅客的单位收入，随客流增长分担运营和折旧成本。"
+      },
+      "watch": {
+        "vi": "Long Thành chưa khai thác thương mại vào cuối năm 2027.",
+        "en": "Long Thanh remains closed to commercial traffic at end-2027.",
+        "cn": "到2027年底隆城机场仍未商业运营。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "ACV 2026 AGM Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/acv-in-line-h1-results-but-h2-costs-pose-downside-risks-to-forecast-lth-maintains-end-2026-operation-target-agm-note"
+        },
+        {
+          "publisher": "Vietnam.vn",
+          "title": "Proposed postponement of Long Thanh operations to October 2027",
+          "url": "https://www.vietnam.vn/en/trinh-chinh-phu-lui-khai-thac-san-bay-long-thanh-sang-thang-10-2027"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Nhiều biến số trong lộ trình khai thác sân bay Long Thành",
+          "date": "2026-12-25",
+          "url": "https://www.vietnam.vn/en/nhieu-bien-so-trong-lo-trinh-khai-thac-san-bay-long-thanh"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhà ga mới mở rộng doanh thu bán lẻ",
+        "en": "New terminal space expands commercial sales",
+        "cn": "新航站楼扩大商业收入来源"
+      },
+      "text": {
+        "vi": "Tân Sơn Nhất đón 42 triệu lượt khách năm 2025. Trong 2027, diện tích thương mại tại nhà ga T3 và T2 Nội Bài có thể tạo thêm nguồn thu từ bán lẻ, ăn uống và quảng cáo, giúp tăng lợi nhuận khi tỷ lệ lấp đầy cải thiện.",
+        "en": "Tan Son Nhat handled 42 million passengers in 2025. In 2027, commercial space at its T3 and Noi Bai’s T2 can generate more retail, food and beverage, and advertising revenue, supporting earnings as occupancy rises.",
+        "cn": "新山一机场2025年旅客吞吐量为4,200万人次。2027年，其T3和内排机场T2的商业空间有望增加零售、餐饮及广告收入，并随商铺出租率提高带动利润。"
+      },
+      "watch": {
+        "vi": "Doanh thu phi hàng không trên mỗi lượt khách không tăng trong 2027.",
+        "en": "Non-aeronautical revenue per passenger fails to rise in 2027.",
+        "cn": "2027年人均非航空收入未增长。"
+      },
+      "driver": "margin",
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "ACV 2026 AGM Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/acv-in-line-h1-results-but-h2-costs-pose-downside-risks-to-forecast-lth-maintains-end-2026-operation-target-agm-note"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Khấu hao Long Thành có thể vượt phần lãi mới",
+        "en": "Long Thanh depreciation could outpace new earnings",
+        "cn": "隆城机场折旧或超过新增利润"
+      },
+      "text": {
+        "vi": "Khấu hao Long Thành ước khoảng 720 tỷ đồng mỗi quý. Nếu EBIT trước khấu hao của sân bay thấp hơn mức đó sau khi mở cửa, dự án có thể làm giảm lợi nhuận hoạt động.",
+        "en": "Long Thanh depreciation could reach about VND720bn per quarter. If the airport earns less than that before depreciation once open, it could dilute operating profit.",
+        "cn": "隆城机场单季折旧估计约7,200亿越南盾。若投运后扣除折旧前的营业利润低于该水平，项目可能拖累营业利润。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Long Thanh International Airport postpones commercial operation",
+          "date": "2026-12-03",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/20261203_LongThanh_Event_Report_Commercial_Operation_Delay.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí sửa chữa làm giảm biên lợi nhuận",
+        "en": "Repair costs squeeze gross margin",
+        "cn": "维修费用挤压毛利率"
+      },
+      "text": {
+        "vi": "Chi phí sửa chữa quý III/2026 lên 934 tỷ đồng, cùng khấu hao tăng kéo biên gộp xuống 47,4%. Biên gộp có thể tiếp tục dưới 50% nếu sửa chữa vẫn ở mức cao.",
+        "en": "Q3 2026 repairs reached VND934bn and, with higher depreciation, took gross margin down to 47.4%. Gross margin could stay below 50% if repair costs remain elevated.",
+        "cn": "2026年三季度维修费达9,340亿越南盾，叠加折旧增加，毛利率降至47.4%。若维修开支持续高企，毛利率可能继续低于50%。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "ACV Q3/2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/acv-lnst-sau-loi-ich-cdts-quy-3-giam-35-yoy-do-chi-phi-sua-chua-va-lo-ty-gia-rui-ro-dieu-chinh-giam-doi-voi-du-bao-nam-2026-bao-cao-kqkd"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thanh toán xây dựng gây áp lực dòng tiền",
+        "en": "Contractor payments strain liquidity",
+        "cn": "工程款支付加重流动性压力"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026, tiền và đầu tư ngắn hạn còn 10.151 tỷ đồng. Nếu thanh toán cho nhà thầu Long Thành vượt dòng tiền hoạt động, ACV có thể cần thêm vốn vay.",
+        "en": "Cash and short-term investments fell to VND10.15tn at end-Q3 2026. If Long Thanh contractor payments exceed operating cash flow, ACV may need to borrow more.",
+        "cn": "2026年三季度末现金和短期投资降至10.15万亿越南盾。若隆城机场工程款支出超过经营现金流，ACV可能需要增加借款。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Long Thanh International Airport postpones commercial operation",
+          "date": "2026-12-03",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/20261203_LongThanh_Event_Report_Commercial_Operation_Delay.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "symbol": "DMX",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Bán trả chậm nâng doanh số cửa hàng hiện hữu",
+        "en": "Installments lift sales at existing stores",
+        "cn": "分期付款带动现有门店销售"
+      },
+      "text": {
+        "vi": "Doanh thu cùng cửa hàng tăng 28% trong 11 tháng 2026. Trả chậm 0% mở rộng khả năng chi trả cho thiết bị giá cao mà không phải tăng mạnh số cửa hàng. Lãi tăng nếu phần lãi gộp từ giao dịch mới vượt chi phí hỗ trợ trả chậm.",
+        "en": "Same-store sales rose 28% in the first 11 months of 2026. Zero-interest installments make pricier items more affordable at existing stores. Profit grows if gross profit from added purchases covers financing subsidies.",
+        "cn": "2026年前11个月同店销售增长28%。零息分期让现有门店更易销售高价商品。新增销售毛利超过分期补贴时，利润可增加。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Điện Máy Xanh dự kiến lợi nhuận năm 2026 vượt 43% kế hoạch, nâng mục tiêu lãi năm 2030 lên 18.300 tỷ đồng",
+          "date": "2026-10-29",
+          "url": "https://nhipsongkinhdoanh.vn/dien-may-xanh-du-kien-loi-nhuan-nam-2026-vuot-43--ke-hoach--nang-muc-tieu-lai-nam-2030-len-18-300-ty-dong-34561.htm"
+        },
+        {
+          "publisher": "Điện Máy Xanh",
+          "title": "Dien May Xanh: From retail expansion to integrated ecosystem, targeting net profit of VND 13 trillion",
+          "date": "2026-04-29",
+          "url": "https://www.dmx.vn/eng/news/dien-may-xanh-from-retail-expansion-to-integrated-ecosystem-targeting-net-profit-vnd-13-trillion-5002394"
+        },
+        {
+          "publisher": "Điện Máy Xanh",
+          "title": "Doanh thu 11 tháng đạt 123.785 tỷ đồng",
+          "url": "https://www.dmx.vn/tin-tuc/doanh-thu-11-thang-dat-123785-ty-dong-dmx-ve-dich-ke-hoach-nam-som-mot-thang-5002745"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tăng trưởng doanh thu cùng cửa hàng chậm lại trong khi chi phí hỗ trợ trả chậm tăng.",
+        "en": "Same-store growth slows while the cost of installment subsidies rises.",
+        "cn": "同店销售增长放缓，同时分期补贴成本上升。"
+      }
+    },
+    {
+      "title": {
+        "vi": "EraBlue tạo nguồn lãi mới ở Indonesia",
+        "en": "EraBlue opens a profit stream in Indonesia",
+        "cn": "EraBlue在印尼开辟利润来源"
+      },
+      "text": {
+        "vi": "EraBlue có 404 cửa hàng cuối tháng 11/2026. Trong 9 tháng, lãi sau thuế tính bằng rupiah tăng 77%. Cửa hàng mới có thể tăng phần lãi của DMX nếu đủ doanh thu bù tiền thuê và vận hành khi qua giai đoạn đầu.",
+        "en": "EraBlue reached 404 stores at end-November 2026. Its nine-month after-tax profit rose 77% in rupiah. New stores can add to DMX’s share of earnings if sales cover rent and running costs as they mature.",
+        "cn": "EraBlue于2026年11月底达到404家门店，前九个月税后利润按印尼盾计增长77%。新门店成熟后，销售覆盖租金和运营成本才可增加DMX应占利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Sau Bách Hóa Xanh, CDH Investments dự kiến mua tối đa 10% cổ phần phát hành mới của EraBlue",
+          "date": "2026-12-16",
+          "url": "https://nhipsongkinhdoanh.vn/sau-bach-hoa-xanh--cdh-investments-du-kien-mua-toi-da-10--co-phan-phat-hanh-moi-cua-erablue-36204.htm"
+        },
+        {
+          "publisher": "Điện Máy Xanh",
+          "title": "Kết quả kinh doanh Quý 3 và 9 tháng 2026",
+          "url": "https://cdnv2-tmdt.dmx.vn/dmxvn/investorrelations/files/posts/2026/10/0/f7/75/f7759125d2a449d790e9695c89179a9a.pdf"
+        }
+      ],
+      "driver": "roe",
+      "watch": {
+        "vi": "Số cửa hàng tăng nhưng lợi nhuận EraBlue theo rupiah giảm so với cùng kỳ.",
+        "en": "The store count rises but EraBlue’s rupiah-denominated profit falls year on year.",
+        "cn": "门店增加，但EraBlue按印尼盾计的利润同比下降。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Dịch vụ tận dụng mạng lưới hiện hữu",
+        "en": "Services monetise the existing store network",
+        "cn": "服务业务利用现有门店网络"
+      },
+      "text": {
+        "vi": "Trong 11 tháng 2026, mạng lưới xử lý 66 triệu giao dịch thanh toán tiện ích và ngân hàng. Cùng với lắp đặt và hậu mãi, dịch vụ có thể tăng thu nhập trên mỗi điểm bán nếu phí thu được đủ bù thời gian nhân viên và chi phí phục vụ.",
+        "en": "The network processed 66 million bill and banking transactions in the first 11 months of 2026. Alongside installation and aftersales, services can add earnings per store if fees cover staff time and delivery costs.",
+        "cn": "2026年前11个月门店网络处理6,600万笔缴费及银行交易。若收费能覆盖人力和服务成本，连同安装和售后业务可增加单店收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Điện Máy Xanh",
+          "title": "Doanh thu 11 tháng đạt 123.785 tỷ đồng",
+          "url": "https://www.dmx.vn/tin-tuc/doanh-thu-11-thang-dat-123785-ty-dong-dmx-ve-dich-ke-hoach-nam-som-mot-thang-5002745"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Số giao dịch dịch vụ tăng nhưng thu nhập dịch vụ trên mỗi cửa hàng giảm.",
+        "en": "Service transactions increase but service income per store falls.",
+        "cn": "服务交易量增加，但单店服务收入下降。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "VAT trở lại 10% gây áp lực lên nhu cầu",
+        "en": "Return to 10% VAT pressures demand",
+        "cn": "增值税恢复至10%压制需求"
+      },
+      "text": {
+        "vi": "Nếu VAT trở lại 10% từ đầu 2027 như dự kiến, người mua có thể hoãn nâng cấp thiết bị. Tác động lớn hơn nếu khách đã mua sớm vì ưu đãi năm 2026.",
+        "en": "If VAT returns to 10% in early 2027 as scheduled, buyers may defer replacements. Earlier purchases brought forward by 2026 tax relief could amplify the effect.",
+        "cn": "若增值税按计划于2027年初恢复至10%，消费者可能推迟换新。2026年优惠促成的提前消费或放大影响。"
+      },
+      "sources": [
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Từ ngày 1/1/2027, thuế GTGT đối với hàng hóa, dịch vụ đang giảm 2% sẽ quay lại mức 10%",
+          "url": "https://thoibaotaichinhvietnam.vn/tu-ngay-1-1-2027-thue-gia-tri-gia-tang-doi-voi-hang-hoa-dich-vu-dang-giam-2-se-quay-lai-muc-10-209105.html"
+        },
+        {
+          "publisher": "Elibook (MBS)",
+          "title": "MWG: Lợi nhuận 2027 được dự báo đứng yên, ba động lực để vẫn tích lũy",
+          "date": "2026-10-14",
+          "url": "https://elibook.vn/2026/10/14/mwg-loi-nhuan-2027-duoc-du-bao-dung-yen-ba-dong-luc-de-van-tich-luy/"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Điện Máy Xanh dự kiến lợi nhuận năm 2026 vượt 43% kế hoạch, nâng mục tiêu lãi năm 2030 lên 18.300 tỷ đồng",
+          "date": "2026-10-29",
+          "url": "https://nhipsongkinhdoanh.vn/dien-may-xanh-du-kien-loi-nhuan-nam-2026-vuot-43--ke-hoach--nang-muc-tieu-lai-nam-2030-len-18-300-ty-dong-34561.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hỗ trợ lãi suất có thể bào biên",
+        "en": "Interest subsidies can erode margins",
+        "cn": "贴息可能侵蚀毛利"
+      },
+      "text": {
+        "vi": "DMX muốn tỷ trọng trả chậm tăng từ 35% năm 2025 lên 55% vào 2030. Nếu hãng tài chính hoặc nhà cung cấp giảm hỗ trợ, DMX phải chịu thêm chi phí kích cầu.",
+        "en": "DMX aims to raise installment penetration from 35% in 2025 to 55% by 2030. Less support from finance partners or suppliers could leave DMX bearing more of the cost.",
+        "cn": "DMX拟将分期占比从2025年的35%提高到2030年的55%。若金融伙伴或供应商减少补贴，促销成本可能更多由DMX承担。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Điện Máy Xanh dự kiến lợi nhuận năm 2026 vượt 43% kế hoạch, nâng mục tiêu lãi năm 2030 lên 18.300 tỷ đồng",
+          "date": "2026-10-29",
+          "url": "https://nhipsongkinhdoanh.vn/dien-may-xanh-du-kien-loi-nhuan-nam-2026-vuot-43--ke-hoach--nang-muc-tieu-lai-nam-2030-len-18-300-ty-dong-34561.htm"
+        },
+        {
+          "publisher": "Điện Máy Xanh",
+          "title": "Dien May Xanh: From retail expansion to integrated ecosystem, targeting net profit of VND 13 trillion",
+          "date": "2026-04-29",
+          "url": "https://www.dmx.vn/eng/news/dien-may-xanh-from-retail-expansion-to-integrated-ecosystem-targeting-net-profit-vnd-13-trillion-5002394"
+        },
+        {
+          "publisher": "Điện Máy Xanh",
+          "title": "Doanh thu 11 tháng đạt 123.785 tỷ đồng",
+          "url": "https://www.dmx.vn/tin-tuc/doanh-thu-11-thang-dat-123785-ty-dong-dmx-ve-dich-ke-hoach-nam-som-mot-thang-5002745"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mở rộng nhanh ở Indonesia kéo nhu cầu vốn",
+        "en": "Fast Indonesian expansion ties up capital",
+        "cn": "印尼门店快速扩张占用资本"
+      },
+      "text": {
+        "vi": "Từ 404 cửa hàng cuối tháng 11/2026, EraBlue hướng tới khoảng 1.000 cửa hàng năm 2030. Hàng tồn kho và thuê mặt bằng có thể đi trước dòng tiền nếu cửa hàng mới lên doanh số chậm.",
+        "en": "From 404 stores at end-November 2026, EraBlue targets around 1,000 by 2030. Inventory and leases can consume cash before sales ramp up at new stores.",
+        "cn": "EraBlue从2026年11月底的404家店迈向2030年约1,000家。若新店销售爬坡慢，存货和租赁会先占用现金。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Sau Bách Hóa Xanh, CDH Investments dự kiến mua tối đa 10% cổ phần phát hành mới của EraBlue",
+          "date": "2026-12-16",
+          "url": "https://nhipsongkinhdoanh.vn/sau-bach-hoa-xanh--cdh-investments-du-kien-mua-toi-da-10--co-phan-phat-hanh-moi-cua-erablue-36204.htm"
+        },
+        {
+          "publisher": "Điện Máy Xanh",
+          "title": "Kết quả kinh doanh Quý 3 và 9 tháng 2026",
+          "url": "https://cdnv2-tmdt.dmx.vn/dmxvn/investorrelations/files/posts/2026/10/0/f7/75/f7759125d2a449d790e9695c89179a9a.pdf"
+        }
+      ]
+    }
+  ]
+}

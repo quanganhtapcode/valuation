@@ -1,0 +1,169 @@
+{
+  "symbol": "BID",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Khoản vay nhà hết ưu đãi hỗ trợ biên lãi",
+        "en": "Mortgage repricing supports net interest margin",
+        "cn": "房贷优惠期结束支撑净息差"
+      },
+      "text": {
+        "vi": "Khoảng 62.000 tỷ đồng vay mua nhà sẽ hết lãi suất ưu đãi trong 12 tháng sau quý 3/2026, chuyển sang lãi suất thả nổi cao hơn 2–3 điểm phần trăm. Khoản tái định giá này có thể nâng thu nhập lãi thuần nếu chi phí huy động tăng chậm hơn.",
+        "en": "About VND 62 trillion of mortgages are due to leave promotional rates in the 12 months after Q3 2026, repricing 2–3 percentage points higher. The reset can lift net interest income if funding costs rise more slowly.",
+        "cn": "约62万亿越南盾的房贷将在2026年第三季度后的12个月内结束优惠期，转为高2至3个百分点的浮动利率。若资金成本涨幅较小，重定价有望增加净利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BIDV cập nhật Analyst Meeting Q3 2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BIDV_Cap_nhat_Analyst_Meeting_Q3_2026_d4cfa5645c.pdf"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi NIM quý do ngân hàng công bố. NIM dưới 2,07% sau khi tái định giá sẽ làm yếu luận điểm.",
+        "en": "Track reported quarterly NIM. A reading below 2.07% after mortgage resets would weaken the thesis.",
+        "cn": "跟踪银行披露的季度净息差。若重定价后仍低于2.07%则削弱论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tín dụng doanh nghiệp tăng kéo thu nhập lãi",
+        "en": "Corporate lending growth lifts interest income",
+        "cn": "企业贷款增长带动利息收入"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tín dụng bán buôn tăng 11,5% từ đầu năm và đóng góp khoảng 76% tăng trưởng dư nợ. Thu nhập lãi thuần quý tăng 12,4%. Nếu cho vay doanh nghiệp giữ đà trong 2027, quy mô dư nợ lớn hơn hỗ trợ lợi nhuận trước dự phòng.",
+        "en": "Wholesale loans rose 11.5% YTD through Q3 2026 and accounted for around 76% of loan growth. Quarterly net interest income rose 12.4% YoY. Sustained corporate lending in 2027 would expand the asset base and support pre-provision earnings.",
+        "cn": "截至2026年第三季度末，批发贷款较年初增长11.5%，贡献约76%的贷款增量。季度净利息收入同比增长12.4%。2027年若企业贷款延续增长，将扩大生息资产并支撑拨备前利润。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BIDV cập nhật Analyst Meeting Q3 2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BIDV_Cap_nhat_Analyst_Meeting_Q3_2026_d4cfa5645c.pdf"
+        },
+        {
+          "publisher": "SBBS",
+          "title": "BIDV 3Q26 Earnings First Take",
+          "url": "https://sbbs.com.vn/research-center/company-reports/3q-26-earnings-first-take-bid"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi dư nợ bán buôn sau 9 tháng 2027. Tăng thấp hơn 11,5% từ đầu năm cho thấy động lực suy yếu.",
+        "en": "Track wholesale loans in 9M 2027. YTD growth below 11.5% would indicate weaker momentum.",
+        "cn": "跟踪2027年前九个月批发贷款。较年初增长不足11.5%表明动能减弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tăng vốn hỗ trợ mở rộng tín dụng",
+        "en": "New equity can support loan growth",
+        "cn": "补充股本为信贷增长提供空间"
+      },
+      "text": {
+        "vi": "BIDV nghiên cứu phát hành riêng lẻ khoảng 780 triệu cổ phiếu, tương đương khoảng 10% vốn hiện hữu. Tỷ lệ an toàn vốn và vốn cấp 1 lần lượt ở 10,13% và 7,14%. Nếu huy động được tiền trong 2027, ngân hàng có thể tài trợ thêm tài sản sinh lãi.",
+        "en": "BIDV is considering a private placement of around 780 million shares, about 10% of existing capital. Its capital adequacy and Tier 1 ratios were 10.13% and 7.14%. Proceeds in 2027 could support more interest-earning assets.",
+        "cn": "BIDV正研究定向发行约7.8亿股，约为现有股本的10%。资本充足率为10.13%，一级资本比率为7.14%。若2027年募资落地，可支持生息资产扩张。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BIDV cập nhật Analyst Meeting Q3 2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BIDV_Cap_nhat_Analyst_Meeting_Q3_2026_d4cfa5645c.pdf"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Ngân hàng lớn nhất Việt Nam đặt mục tiêu tăng trưởng tín dụng 16% năm 2027, lên kế hoạch phát hành riêng lẻ 780 triệu cổ phiếu",
+          "date": "2026-11-22",
+          "url": "https://cafef.vn/ngan-hang-lon-nhat-viet-nam-dat-muc-tieu-tang-truong-tin-dung-16-nam-2027-len-ke-hoach-phat-hanh-rieng-le-780-trieu-co-phieu-188261122163933055.chn"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "BIDV hé lộ kế hoạch năm 2027: Bổ sung 30.300 tỷ đồng vốn chủ sở hữu, tín dụng tăng 15-16%",
+          "date": "2026-11-16",
+          "url": "https://nguoiquansat.vn/bidv-he-lo-ke-hoach-nam-2027-bo-sung-30-300-ty-dong-von-chu-so-huu-tin-dung-tang-15-16-328515.html"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi kết quả phát hành và vốn cấp 1. Nếu chưa phát hành vào cuối 2027, nguồn vốn dự kiến chưa được bổ sung.",
+        "en": "Track placement completion and Tier 1 capital. No closing by end-2027 means the expected capital is still unavailable.",
+        "cn": "跟踪增发完成情况和一级资本。若2027年底仍未完成，预期资金尚未到位。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dự phòng có thể tăng trở lại",
+        "en": "Provision expense could rebound",
+        "cn": "拨备费用可能反弹"
+      },
+      "text": {
+        "vi": "Bao phủ nợ xấu giảm từ 99,9% cuối 2025 xuống 73,4% cuối quý 3/2026. Nếu dư nợ xấu tiếp tục tăng, ngân hàng có thể phải tăng dự phòng để phục hồi bộ đệm.",
+        "en": "NPL coverage fell from 99.9% at end-2025 to 73.4% at end-Q3 2026. Further growth in bad loans could require higher provisions to rebuild the buffer.",
+        "cn": "不良贷款拨备覆盖率从2025年底的99.9%降至2026年第三季度末的73.4%。若不良贷款继续增加，银行可能需要增加拨备以恢复缓冲。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BIDV cập nhật Analyst Meeting Q3 2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BIDV_Cap_nhat_Analyst_Meeting_Q3_2026_d4cfa5645c.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền gửi đắt hơn làm giảm lợi ích tái định giá",
+        "en": "Costlier deposits can offset mortgage repricing",
+        "cn": "存款成本上升可能抵消房贷重定价"
+      },
+      "text": {
+        "vi": "CASA giảm từ 21,1% cuối 2025 xuống 19,9% cuối quý 3/2026. Nếu CASA tiếp tục giảm dưới mốc này, chi phí huy động có thể lấn át lợi suất tăng từ khoản vay nhà.",
+        "en": "CASA fell from 21.1% at end-2025 to 19.9% at end-Q3 2026. A further decline could raise funding costs enough to offset the gain from mortgage repricing.",
+        "cn": "活期存款占比从2025年底的21.1%降至2026年第三季度末的19.9%。若继续下滑，资金成本上升可能抵消房贷利率上调的收益。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BIDV cập nhật Analyst Meeting Q3 2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BIDV_Cap_nhat_Analyst_Meeting_Q3_2026_d4cfa5645c.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng khi vốn mới sinh lời chậm",
+        "en": "Slow deployment can dilute earnings per share",
+        "cn": "资金投放缓慢可能摊薄每股收益"
+      },
+      "text": {
+        "vi": "Nếu phát hành 780 triệu cổ phiếu mà lợi nhuận tăng chậm hơn số cổ phiếu bình quân, EPS có thể giảm trong 2027 dù dư nợ tiếp tục tăng.",
+        "en": "If BIDV issues 780 million shares and profit growth trails growth in average shares outstanding, 2027 EPS could fall even as lending expands.",
+        "cn": "若BIDV发行7.8亿股且利润增速低于平均股数增速，即使贷款扩张，2027年每股收益也可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BIDV cập nhật Analyst Meeting Q3 2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BIDV_Cap_nhat_Analyst_Meeting_Q3_2026_d4cfa5645c.pdf"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Ngân hàng lớn nhất Việt Nam đặt mục tiêu tăng trưởng tín dụng 16% năm 2027, lên kế hoạch phát hành riêng lẻ 780 triệu cổ phiếu",
+          "date": "2026-11-22",
+          "url": "https://cafef.vn/ngan-hang-lon-nhat-viet-nam-dat-muc-tieu-tang-truong-tin-dung-16-nam-2027-len-ke-hoach-phat-hanh-rieng-le-780-trieu-co-phieu-188261122163933055.chn"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "BIDV hé lộ kế hoạch năm 2027: Bổ sung 30.300 tỷ đồng vốn chủ sở hữu, tín dụng tăng 15-16%",
+          "date": "2026-11-16",
+          "url": "https://nguoiquansat.vn/bidv-he-lo-ke-hoach-nam-2027-bo-sung-30-300-ty-dong-von-chu-so-huu-tin-dung-tang-15-16-328515.html"
+        }
+      ]
+    }
+  ]
+}

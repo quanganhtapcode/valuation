@@ -1,0 +1,185 @@
+{
+  "symbol": "TCB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Hạ tầng mở thêm dư địa cho vay",
+        "en": "Infrastructure lending opens growth headroom",
+        "cn": "基建项目扩大放贷空间"
+      },
+      "text": {
+        "vi": "Cuối quý 2/2026, dư nợ tại nhóm 18 dự án đủ điều kiện ngoài hạn mức tín dụng khoảng 20.000 tỷ đồng. Giải ngân thêm có thể nâng thu nhập lãi khi khoản vay tạo đủ lợi suất sau chi phí vốn và dự phòng.",
+        "en": "At end-Q2 2026, Techcombank had around VND20 trillion outstanding across 18 projects eligible for lending outside the credit quota. Further disbursement can lift net interest income and earnings if returns cover funding and provisions.",
+        "cn": "2026年二季度末，18个符合信贷额度豁免条件的项目贷款余额约20万亿越南盾。新增放款在收益覆盖融资和拨备时可增厚利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "MBS Research dự báo Techcombank có thể tăng dư nợ tại 18 dự án của Vingroup, Sun Group, Masterise lên 50.000 tỷ đồng",
+          "date": "2026-09-23",
+          "url": "https://nguoiquansat.vn/mbs-research-du-bao-techcombank-co-the-tang-du-no-tai-18-du-an-cua-vingroup-sun-group-masterise-len-50-000-ty-dong-317966.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "NHNN mở cơ chế đặc biệt, 176.000 tỷ đồng đã được giải ngân cho loạt dự án lớn của Vingroup, Sun Group, Masterise",
+          "date": "2026-12-23",
+          "url": "https://nguoiquansat.vn/nhnn-mo-co-che-dac-biet-176-000-ty-dong-da-duoc-giai-ngan-cho-loat-du-an-lon-cua-vingroup-sun-group-masterise-334884.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Dư nợ 18 dự án không tăng từ mốc 20.000 tỷ đồng hoặc phát sinh nợ quá hạn.",
+        "en": "The 18-project loan book stalls at VND20 trillion or starts showing overdue balances.",
+        "cn": "18个项目贷款余额停留在20万亿越南盾，或出现逾期。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Phí bảo hiểm đa dạng nguồn thu",
+        "en": "Insurance fees diversify earnings",
+        "cn": "保险手续费拓宽收益来源"
+      },
+      "text": {
+        "vi": "Phí bảo hiểm 9 tháng 2026 tăng 106,1% lên 1.700 tỷ đồng, bù một phần phí ngân hàng đầu tư giảm. Thu phí từ khách hàng hiện hữu có thể nâng lợi nhuận với ít nhu cầu vốn tín dụng hơn.",
+        "en": "Insurance fees rose 106.1% to VND1.7 trillion in the first nine months of 2026, partly offsetting lower investment banking fees. Cross-selling to existing customers can add earnings with limited use of lending capital.",
+        "cn": "2026年前九个月保险手续费增106.1%至1.7万亿越南盾，部分抵消投行手续费下降。向现有客户交叉销售可增加利润，并减少对新增信贷资本的需求。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nguồn thu dịch vụ tăng 40%, Techcombank củng cố vị thế dẫn đầu, lợi nhuận quý 3 lập kỉ lục mới",
+          "date": "2026-10-20",
+          "url": "https://cafef.vn/nguon-thu-dich-vu-tang-40-techcombank-cung-co-vi-the-dan-dau-loi-nhuan-quy-3-lap-ki-luc-moi-188261020173703973.chn"
+        },
+        {
+          "publisher": "Investing.com (Vietstock)",
+          "title": "Techcombank đặt cược vào hạ tầng, tín dụng tiêu dùng và thu nhập phí cho chu kỳ tăng trưởng mới",
+          "date": "2026-10-23",
+          "url": "https://vn.investing.com/news/economy-news/techcombank-dat-cuoc-vao-ha-tang-tin-dung-tieu-dung-va-thu-nhap-phi-cho-chu-ky-tang-truong-moi-2742277"
+        },
+        {
+          "publisher": "Techcombank",
+          "title": "Kết quả kinh doanh Quý 3 và 9 tháng 2026",
+          "url": "https://techcombank.com/content/dam/techcombank/public-site/documents/3q26-press-release-vie.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Phí bảo hiểm giảm theo năm hoặc phí thuần toàn ngân hàng giảm dù phí bảo hiểm tăng.",
+        "en": "Insurance fees fall year on year or total net fees decline despite insurance growth.",
+        "cn": "保险手续费同比下降，或保险增长但全行净手续费下滑。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Thanh khoản tốt hơn giảm áp lực huy động",
+        "en": "Better liquidity eases funding pressure",
+        "cn": "流动性改善减轻揽资压力"
+      },
+      "text": {
+        "vi": "Tỷ lệ cho vay trên tiền gửi giảm từ 80,1% xuống 77,7% trong quý 3/2026. Nguồn vốn đa dạng hơn giúp ngân hàng giảm sức ép trả lãi cao để giữ tiền gửi, qua đó có thể bảo vệ biên lãi.",
+        "en": "The loan-to-deposit ratio fell from 80.1% to 77.7% in Q3 2026. More diverse funding can ease pressure to pay up for deposits, helping protect net interest margin.",
+        "cn": "2026年三季度贷存比从80.1%降至77.7%。融资来源多元可减轻高息揽储压力，有助于维持净息差。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcombank",
+          "title": "Kết quả kinh doanh Quý 3 và 9 tháng 2026",
+          "url": "https://techcombank.com/content/dam/techcombank/public-site/documents/3q26-press-release-vie.pdf"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Tỷ lệ cho vay trên tiền gửi tăng lại trên 80,1% đồng thời NIM giảm theo quý.",
+        "en": "Loan-to-deposit rises back above 80.1% while NIM falls quarter on quarter.",
+        "cn": "贷存比回升至80.1%以上，同时净息差环比下降。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tín dụng dự án tập trung theo chủ đầu tư",
+        "en": "Project lending is concentrated among developers",
+        "cn": "项目贷款集中于少数开发商"
+      },
+      "text": {
+        "vi": "Khoản vay mới tại 18 dự án tập trung vào một số nhóm chủ đầu tư. Chậm thi công hoặc chậm bán có thể đồng thời làm yếu dòng tiền trả nợ của nhiều khoản vay.",
+        "en": "New lending to the 18 projects centres on a few developer groups. Building or sales delays could weaken repayment cash flow on several loans at once.",
+        "cn": "18个项目的新增贷款集中在少数开发商集团。工程或销售延误可能同时削弱多笔贷款的偿债现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "MBS Research dự báo Techcombank có thể tăng dư nợ tại 18 dự án của Vingroup, Sun Group, Masterise lên 50.000 tỷ đồng",
+          "date": "2026-09-23",
+          "url": "https://nguoiquansat.vn/mbs-research-du-bao-techcombank-co-the-tang-du-no-tai-18-du-an-cua-vingroup-sun-group-masterise-len-50-000-ty-dong-317966.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "NHNN mở cơ chế đặc biệt, 176.000 tỷ đồng đã được giải ngân cho loạt dự án lớn của Vingroup, Sun Group, Masterise",
+          "date": "2026-12-23",
+          "url": "https://nguoiquansat.vn/nhnn-mo-co-che-dac-biet-176-000-ty-dong-da-duoc-giai-ngan-cho-loat-du-an-lon-cua-vingroup-sun-group-masterise-334884.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cho vay tín chấp làm tăng rủi ro tín dụng",
+        "en": "Unsecured lending raises credit risk",
+        "cn": "无抵押贷款增加信用风险"
+      },
+      "text": {
+        "vi": "Nợ xấu tăng từ 1,15% lên 1,36% trong quý 3/2026. Nếu các khoản vay mới không có tài sản bảo đảm xuống nhóm, chi phí tín dụng có thể tăng.",
+        "en": "Bad loans rose from 1.15% to 1.36% in Q3 2026. If newer unsecured loans deteriorate, credit costs could rise.",
+        "cn": "2026年三季度不良率从1.15%升至1.36%。若新增无抵押贷款质量恶化，信用成本可能上升。"
+      },
+      "sources": [
+        {
+          "publisher": "Investing.com (Vietstock)",
+          "title": "Techcombank đặt cược vào hạ tầng, tín dụng tiêu dùng và thu nhập phí cho chu kỳ tăng trưởng mới",
+          "date": "2026-10-23",
+          "url": "https://vn.investing.com/news/economy-news/techcombank-dat-cuoc-vao-ha-tang-tin-dung-tieu-dung-va-thu-nhap-phi-cho-chu-ky-tang-truong-moi-2742277"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Nguồn thu dịch vụ tăng 40%, Techcombank củng cố vị thế dẫn đầu, lợi nhuận quý 3 lập kỉ lục mới",
+          "date": "2026-10-20",
+          "url": "https://cafef.vn/nguon-thu-dich-vu-tang-40-techcombank-cung-co-vi-the-dan-dau-loi-nhuan-quy-3-lap-ki-luc-moi-188261020173703973.chn"
+        },
+        {
+          "publisher": "Techcombank",
+          "title": "Kết quả kinh doanh Quý 3 và 9 tháng 2026",
+          "url": "https://techcombank.com/content/dam/techcombank/public-site/documents/3q26-press-release-vie.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phí ngân hàng đầu tư nhạy với thị trường",
+        "en": "Investment banking fees are market-sensitive",
+        "cn": "投行手续费对市场敏感"
+      },
+      "text": {
+        "vi": "Phí ngân hàng đầu tư giảm 17,5% xuống 2.800 tỷ đồng trong 9 tháng 2026. Nếu phát hành trái phiếu và giao dịch chậm, mảng này có thể tiếp tục kéo giảm thu dịch vụ.",
+        "en": "Investment banking fees fell 17.5% to VND2.8 trillion in the first nine months of 2026. Weak bond issuance and deal activity could continue to weigh on fee income.",
+        "cn": "2026年前九个月投行手续费下降17.5%至2.8万亿越南盾。若债券发行和交易持续低迷，相关收入仍会承压。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nguồn thu dịch vụ tăng 40%, Techcombank củng cố vị thế dẫn đầu, lợi nhuận quý 3 lập kỉ lục mới",
+          "date": "2026-10-20",
+          "url": "https://cafef.vn/nguon-thu-dich-vu-tang-40-techcombank-cung-co-vi-the-dan-dau-loi-nhuan-quy-3-lap-ki-luc-moi-188261020173703973.chn"
+        },
+        {
+          "publisher": "Investing.com (Vietstock)",
+          "title": "Techcombank đặt cược vào hạ tầng, tín dụng tiêu dùng và thu nhập phí cho chu kỳ tăng trưởng mới",
+          "date": "2026-10-23",
+          "url": "https://vn.investing.com/news/economy-news/techcombank-dat-cuoc-vao-ha-tang-tin-dung-tieu-dung-va-thu-nhap-phi-cho-chu-ky-tang-truong-moi-2742277"
+        }
+      ]
+    }
+  ]
+}
