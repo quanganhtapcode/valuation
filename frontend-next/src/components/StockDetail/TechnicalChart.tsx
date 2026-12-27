@@ -1,10 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { Bar, CartesianGrid, Cell, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { priceBars, studySeries, type PriceBar, type Study } from '@/lib/market/indicators';
 import { chartAxisTick, chartColors, chartCursor, chartTooltipClass } from '@/lib/chartTheme';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { translations } from '@/lib/i18n/translations';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import { macroDate } from '../Macro/macroData';
 
@@ -14,9 +16,9 @@ const options = studies.map(id => ({ id, label: id, hint: labels[id] }));
 const activeDot = { r: 4, stroke: 'var(--chart-surface)', strokeWidth: 2 };
 const guides: Record<Study, number[]> = { RSI: [30, 70], MA: [], MACD: [0], ATR: [], Stoch: [20, 80], ROC: [0] };
 
-export default function TechnicalChart({ history, weekly }: { history: readonly PriceBar[]; weekly: boolean }) {
+function TechnicalChart({ history, weekly }: { history: readonly PriceBar[]; weekly: boolean }) {
     const { lang } = useLanguage();
-    const vi = lang === 'vi';
+    const copy = localizedCopy[lang].components_StockDetail_TechnicalChart;
     const [study, setStudy] = useState<Study>('RSI');
     const bars = useMemo(() => priceBars(history, weekly), [history, weekly]);
     const rows = useMemo(() => studySeries(bars, study).slice(-90).map(({ time: date, value, signal }) => ({
@@ -35,17 +37,15 @@ export default function TechnicalChart({ history, weekly }: { history: readonly 
     };
     const last = rows.at(-1);
     const bounded = study === 'RSI' || study === 'Stoch';
-    const secondary = study === 'MA' ? 'SMA 50' : vi ? 'Tín hiệu (9)' : 'Signal (9)';
-    const formatter = new Intl.NumberFormat(vi ? 'vi-VN' : 'en-US', { maximumFractionDigits: 2 });
+    const secondary = study === 'MA' ? 'SMA 50' : copy.signal;
+    const formatter = new Intl.NumberFormat(translations[lang].overview.locale, { maximumFractionDigits: 2 });
     const format = (value: number) => formatter.format(value) + (study === 'ROC' ? '%' : '');
-    const source = weekly
-        ? (vi ? 'Theo tuần đến' : 'Weekly through')
-        : (vi ? 'Theo ngày đến' : 'Daily through');
+    const source = weekly ? copy.weeklyThrough : copy.dailyThrough;
 
     return (
         <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900 sm:p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <SegmentedControl ariaLabel={vi ? 'Chỉ báo' : 'Indicator'} value={study} onChange={setStudy} options={options}
+                <SegmentedControl ariaLabel={copy.indicator} value={study} onChange={setStudy} options={options}
                     className="[&_button]:px-2 [&_button]:py-1 [&_button]:text-xs sm:[&_button]:px-3" />
                 <span className="hidden text-xs text-slate-500 dark:text-slate-400 sm:inline">{source} {bars.at(-1)?.time}</span>
             </div>
@@ -83,7 +83,10 @@ export default function TechnicalChart({ history, weekly }: { history: readonly 
                         </ComposedChart>
                     </ResponsiveContainer>
                 </div>
-            </> : <p className="py-8 text-center text-sm text-slate-500">{vi ? 'Chưa đủ lịch sử giá cho chỉ báo này.' : 'Insufficient price history for this indicator.'}</p>}
+            </> : <p className="py-8 text-center text-sm text-slate-500">{copy.notEnoughHistory}</p>}
         </section>
     );
 }
+
+// Drawn from daily history only, so live quotes must not redraw it.
+export default memo(TechnicalChart);

@@ -410,7 +410,15 @@ const vi = {
         "updatedAt": "Ngày cập nhật",
         "noDataForThisSection": "Chưa có dữ liệu."
     },
+    "components_StockDetail_TechnicalChart": {
+        "signal": "Tín hiệu (9)",
+        "weeklyThrough": "Theo tuần đến",
+        "dailyThrough": "Theo ngày đến",
+        "indicator": "Chỉ báo",
+        "notEnoughHistory": "Chưa đủ lịch sử giá cho chỉ báo này."
+    },
     "components_StockDetail_TechnicalTab": {
+        "timeframe": "Khung thời gian",
         "neutral": "Trung lập",
         "level": "Mức giá",
         "rResistanceSSupportPivotPivot": "R: Kháng cự · S: Hỗ trợ · Pivot: Điểm xoay",
@@ -833,7 +841,15 @@ const en = {
         "updatedAt": "Updated At",
         "noDataForThisSection": "No data for this section."
     },
+    "components_StockDetail_TechnicalChart": {
+        "signal": "Signal (9)",
+        "weeklyThrough": "Weekly through",
+        "dailyThrough": "Daily through",
+        "indicator": "Indicator",
+        "notEnoughHistory": "Insufficient price history for this indicator."
+    },
     "components_StockDetail_TechnicalTab": {
+        "timeframe": "Technical analysis timeframe",
         "neutral": "Neutral",
         "level": "Level",
         "rResistanceSSupportPivotPivot": "R: Resistance · S: Support · Pivot: Pivot point",

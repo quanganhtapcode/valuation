@@ -31,7 +31,7 @@ function formatRelativeTime(dateStr: string, tOv: typeof translations.vi.overvie
 
 // Source logo mapping
 const SOURCE_LOGOS: Record<string, string> = {
-    'fireant': 'https://fireant.vn/images/favicon/favicon-32x32.png',
+    'fireant': 'https://fireant.vn/favicon.ico',
     'vietstock': 'https://vietstock.vn/favicon.ico',
     'cafef': 'https://cafef.vn/favicon.ico',
     'tinnhanhchungkhoan': 'https://www.tinnhanhchungkhoan.vn/favicon.ico',

@@ -5,6 +5,7 @@ import React, { useEffect, useState, useTransition } from 'react';
 import Pagination from '@/components/ui/Pagination';
 import { formatNumber } from '@/lib/api';
 import type { PriceData } from '@/lib/types';
+import type { HistoryPeriod } from '@/lib/stock/navigationData';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import { DownloadIcon, StockTabDropdown, StockTabIconButton } from './StockTabControls';
@@ -14,7 +15,7 @@ interface PriceHistoryTabProps {
     data: PriceData[];
     isLoading: boolean;
     hasError: boolean;
-    onLoadOlderHistory?: () => void;
+    onLoadOlderHistory?: (target?: HistoryPeriod) => void;
 }
 
 type PeriodType = '1M' | '6M' | '1Y' | '3Y' | '5Y';
@@ -37,7 +38,9 @@ function PriceHistoryTab({ symbol, data: allPriceData, isLoading, hasError, onLo
 
     // The page owns the single history request shared with the chart.
     useEffect(() => {
-        if (period === '3Y' || period === '5Y') onLoadOlderHistory?.();
+        if (period === '3Y') onLoadOlderHistory?.('5Y');
+        // 'ALL' because the backend's 5Y window can miss the first day of this filter.
+        if (period === '5Y') onLoadOlderHistory?.('ALL');
     }, [period, onLoadOlderHistory]);
 
     const priceData = React.useMemo(() => {

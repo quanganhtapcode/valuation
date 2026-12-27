@@ -9,6 +9,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import TechnicalChart from './TechnicalChart';
 import type { PriceBar } from '@/lib/market/indicators';
+import type { HistoryPeriod } from '@/lib/stock/navigationData';
 import { StockTabDropdown } from './StockTabControls';
 
 const TIMEFRAMES: TechnicalTimeframe[] = ['1h', '1d', '1w'];
@@ -24,6 +25,7 @@ interface TechnicalTabProps {
     history: readonly PriceBar[];
     currentPrice?: number;
     dailyTechnical?: TechnicalApiResponse | null;
+    onLoadHistory: (target: HistoryPeriod) => void;
 }
 
 const OTHER_TIMEFRAMES = ['1h', '1w'] as const;
@@ -245,7 +247,7 @@ function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: 'vi' | 'en' 
     );
 }
 
-export default function TechnicalTab({ symbol, dailyTechnical, history, currentPrice }: TechnicalTabProps) {
+export default function TechnicalTab({ symbol, dailyTechnical, history, currentPrice, onLoadHistory }: TechnicalTabProps) {
     const { lang } = useLanguage();
     const copy = translations[lang].detail.technical;
     const [activeFrame, setActiveFrame] = useState<TechnicalTimeframe>('1d');
@@ -269,6 +271,11 @@ export default function TechnicalTab({ symbol, dailyTechnical, history, currentP
 
         return () => controller.abort();
     }, [symbol]);
+
+    // One year holds only about 52 weekly bars, too few for a weekly SMA 50.
+    useEffect(() => {
+        if (activeFrame === '1w') onLoadHistory('2Y');
+    }, [activeFrame, onLoadHistory]);
 
     const frames = { ...(snapshots?.symbol === symbol ? snapshots.frames : {}), '1d': dailyTechnical };
     const current = frames[activeFrame];
@@ -304,7 +311,7 @@ export default function TechnicalTab({ symbol, dailyTechnical, history, currentP
                                 ),
                             };
                         })}
-                        ariaLabel={lang === 'vi' ? 'Khung thời gian' : 'Technical analysis timeframe'}
+                        ariaLabel={localizedCopy[lang].components_StockDetail_TechnicalTab.timeframe}
                     />
                 </div>
             </div>

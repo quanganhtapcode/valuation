@@ -5,7 +5,7 @@ import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { apiFetch } from '@/lib/api/fetch';
 
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { API_BASE } from '@/lib/api';
 import { DownloadIcon, StockTabDropdown, StockTabIconButton } from './StockTabControls';
@@ -80,7 +80,7 @@ function formatOwnershipPct(value?: number | null): string {
     return `${pct.toFixed(6)}%`;
 }
 
-export default function HoldersTab({ symbol }: HoldersTabProps) {
+function HoldersTab({ symbol }: HoldersTabProps) {
     const { lang } = useLanguage();
     const vi = lang === 'vi';
     const labels = {
@@ -261,3 +261,6 @@ export default function HoldersTab({ symbol }: HoldersTabProps) {
         </div>
     );
 }
+
+// The page re-renders on every quote; this tab does not depend on it.
+export default memo(HoldersTab);

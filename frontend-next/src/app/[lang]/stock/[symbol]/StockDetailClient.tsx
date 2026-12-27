@@ -19,7 +19,7 @@ import { translations } from "@/lib/i18n/translations";
 import { profileToText } from '@/lib/stock/profileText';
 import { quoteSessionDate } from '@/lib/market/liveCandle';
 import { requestStockQuote } from '@/lib/stock/quoteRequest';
-import { peekStockHistory, requestStockHistory, requestStockSummary } from '@/lib/stock/navigationData';
+import { peekStockHistory, requestStockHistory, requestStockSummary, type HistoryPeriod } from '@/lib/stock/navigationData';
 import { useDailyTechnical } from '@/lib/stock/technical';
 import OverviewTab from '@/components/StockDetail/OverviewTab';
 import { useHnxPhase } from '@/lib/market/useHnxPhase';
@@ -100,7 +100,13 @@ interface HistoricalData {
 }
 
 const EMPTY_HISTORY: HistoricalData[] = [];
-type HistoryPeriod = '1Y' | '2Y' | '5Y' | 'ALL';
+const HISTORY_PERIODS: readonly HistoryPeriod[] = ['1Y', '2Y', '5Y', 'ALL'];
+
+/** Periodic refreshes usually return the same sessions; keeping the old array avoids redrawing charts. */
+function sameHistory(a: readonly HistoricalData[], b: readonly HistoricalData[]) {
+    return a.length === b.length && a.every((row, i) => row.time === b[i].time && row.open === b[i].open && row.high === b[i].high
+        && row.low === b[i].low && row.close === b[i].close && row.volume === b[i].volume);
+}
 
 interface FinancialData {
     pe?: number;
@@ -117,8 +123,9 @@ interface FinancialData {
     currentRatio?: number;
 }
 
-export default function StockDetailClient({ initialStockInfo, children }: {
+export default function StockDetailClient({ initialStockInfo, isBank, children }: {
     initialStockInfo: StockInfo;
+    isBank: boolean;
     /** Server-rendered summary. It stays in the first HTML for search engines and shows under Overview only. */
     children?: ReactNode;
 }) {
@@ -159,24 +166,22 @@ export default function StockDetailClient({ initialStockInfo, children }: {
     const historyPeriod: HistoryPeriod = historyRequest.symbol === symbol ? historyRequest.period : '1Y';
     const [historyError, setHistoryError] = useState(false);
     const [isChartLoading, setIsChartLoading] = useState(true);
-    const loadOlderHistory = useCallback(() => {
-        if (historyPeriod === 'ALL') return;
+    /** Load at least `target`, or the next longer period when omitted. */
+    const loadOlderHistory = useCallback((target?: HistoryPeriod) => {
+        const current = HISTORY_PERIODS.indexOf(historyPeriod);
+        const next = target ? HISTORY_PERIODS.indexOf(target) : current + 1;
+        if (next <= current || next >= HISTORY_PERIODS.length) return;
         setIsChartLoading(true);
         setHistoryError(false);
-        setHistoryRequest(previous => {
-            const current = previous.symbol === symbol ? previous.period : '1Y';
-            const next: HistoryPeriod = current === '1Y' ? '2Y'
-                : current === '2Y' ? '5Y'
-                : current === '5Y' ? 'ALL'
-                : 'ALL';
-            return { symbol, period: next };
-        });
+        setHistoryRequest({ symbol, period: HISTORY_PERIODS[next] });
     }, [symbol, historyPeriod]);
     const [isDescExpanded, setIsDescExpanded] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<StockTabId>('overview');
-    const primaryReady = priceRequestSettled && !isChartLoading;
+    // Stays true while older sessions load, so the AI card is not reset and refetched.
+    const [historySettled, setHistorySettled] = useState(false);
+    const primaryReady = priceRequestSettled && historySettled;
     const dailyTechnical = useDailyTechnical(
         symbol,
         activeTab === 'technical' || (activeTab === 'overview' && primaryReady),
@@ -489,7 +494,7 @@ export default function StockDetailClient({ initialStockInfo, children }: {
                         }));
                         // Sort by date ascending to ensure proper charting
                         mapped.sort((a: any, b: any) => new Date(a.time).getTime() - new Date(b.time).getTime());
-                        setHistory({ symbol, rows: mapped });
+                        setHistory(prev => prev.symbol === symbol && sameHistory(prev.rows, mapped) ? prev : { symbol, rows: mapped });
                         setHistoryError(false);
                         retryDelay = 2_000;
                         clearTimeout(retryTimer);
@@ -505,7 +510,10 @@ export default function StockDetailClient({ initialStockInfo, children }: {
                 }
             } finally {
                 fetching = false;
-                if (!controller.signal.aborted) setIsChartLoading(false);
+                if (!controller.signal.aborted) {
+                    setIsChartLoading(false);
+                    setHistorySettled(true);
+                }
             }
         }
         // The chart is visible on arrival; start its request alongside the quote.
@@ -720,13 +728,7 @@ export default function StockDetailClient({ initialStockInfo, children }: {
                         primaryReady={primaryReady}
                         dailyTechnical={dailyTechnical}
                         news={news}
-                        isBank={
-                            (stockInfo as any)?.isbank === true ||
-                            stockInfo?.sector === 'Ngân hàng' ||
-                            ['VCB','BID','CTG','VPB','MBB','TCB','ACB','HDB','VIB','STB',
-                             'TPB','MSB','LPB','SHB','OCB','VBB','BAB','BVB','EIB','KLB',
-                             'SGB','PGB','NVB','VAB'].includes(symbol)
-                        }
+                        isBank={isBank}
                     />
                 </div>
 
@@ -779,7 +781,7 @@ export default function StockDetailClient({ initialStockInfo, children }: {
                             symbol={symbol}
                             currentPrice={priceData?.price || 0}
                             stockData={rawOverviewData ?? undefined}
-                            isBank={stockInfo?.sector === 'Ngân hàng' || ['VCB', 'BID', 'CTG', 'VPB', 'MBB', 'TCB', 'ACB', 'HDB', 'VIB', 'STB', 'TPB', 'MSB', 'LPB', 'SHB', 'OCB', 'VBB', 'BAB', 'BVB', 'EIB', 'KLB', 'SGB', 'PGB', 'NVB', 'VAB'].includes(symbol)}
+                            isBank={isBank}
                         />
                     </div>
                 )}
@@ -799,7 +801,7 @@ export default function StockDetailClient({ initialStockInfo, children }: {
                 {/* Technical Tab - Lazy & Persistent */}
                 {visitedTabs.has('technical') && (
                     <div className={activeTab === 'technical' ? 'block' : 'hidden'}>
-                        <TechnicalTab symbol={symbol} currentPrice={priceData?.price} history={historicalData} dailyTechnical={dailyTechnical} />
+                        <TechnicalTab symbol={symbol} currentPrice={priceData?.price} history={historicalData} dailyTechnical={dailyTechnical} onLoadHistory={loadOlderHistory} />
                     </div>
                 )}
             </div>

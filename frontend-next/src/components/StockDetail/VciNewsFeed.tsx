@@ -2,7 +2,7 @@
 
 import { apiUrl } from '@/lib/api/core';
 
-import { useState, useEffect, useCallback } from 'react';
+import { memo, useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
 import { localizedCopy } from '@/lib/i18n/copy';
@@ -247,7 +247,7 @@ function ErrorState({ message, lang }: { message: string; lang: 'vi' | 'en' }) {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function VciNewsFeed({ symbol }: { symbol: string }) {
+function VciNewsFeed({ symbol }: { symbol: string }) {
   const { lang } = useLanguage();
   const copy = translations[lang].detail.newsFeed;
   const [activeTab, setActiveTab] = useState<FeedTab>('news');
@@ -308,3 +308,6 @@ export default function VciNewsFeed({ symbol }: { symbol: string }) {
     </div>
   );
 }
+
+// The page re-renders on every quote; this tab does not depend on it.
+export default memo(VciNewsFeed);

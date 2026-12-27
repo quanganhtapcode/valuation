@@ -3,7 +3,7 @@
 import { TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { apiUrl } from '@/lib/api/core';
-import { useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { fetchAPI } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/lib/i18n/translations';
@@ -27,7 +27,7 @@ const NONE_OPEN: ReadonlySet<number> = new Set();
 
 // ── Main Component ────────────────────────────────────────────────────────────
 
-export default function FinancialsTab({
+function FinancialsTab({
     symbol,
     period,
     setPeriod,
@@ -277,3 +277,6 @@ export default function FinancialsTab({
         </div>
     );
 }
+
+// The page re-renders on every quote; this tab does not depend on it.
+export default memo(FinancialsTab);

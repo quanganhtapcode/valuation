@@ -18,6 +18,7 @@ export default async function StockDetailPage({ params }: { params: Promise<{ la
     return (
         <StockDetailClient
             key={`${symbol}:${lang}`}
+            isBank={ticker.sector === 'Ngân hàng'}
             initialStockInfo={{
                 symbol,
                 companyName: (lang === 'en' ? ticker.en_name : ticker.name) || ticker.name || symbol,
