@@ -1,5 +1,5 @@
 // Checks the researched investment theses in public/thesis, and without arguments also that the
-// Chinese report fonts hold every character they need. Usage: node scripts/check-thesis.mjs [SYMBOL...]
+// report fonts hold every character they need. Usage: node scripts/check-thesis.mjs [SYMBOL...]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,7 @@ const day = /^\d{4}-\d{2}-\d{2}$/;
 const validDay = value => typeof value === 'string' && day.test(value) && Number.isFinite(Date.parse(value))
     && new Date(value).toISOString().startsWith(value);
 const populated = value => typeof value === 'string' && value.trim().length > 0;
+const latin = new Set();
 let failed = 0;
 
 for (const file of files) {
@@ -43,7 +44,11 @@ for (const file of files) {
                     if (part === 'points' && (!populated(watch) || watch.length > (lang === 'cn' ? 75 : 150))) {
                         problems.push(`${name} ${lang} watch: ${watch.length} characters`);
                     }
-                    const source = `${title} ${text} ${watch}`.match(cited);
+                    const displayed = `${title} ${text} ${watch}`.normalize('NFC');
+                    for (const ch of displayed) {
+                        if (!/[\u3000-\u9fff\uff00-\uffef]/.test(ch)) latin.add(ch);
+                    }
+                    const source = displayed.match(cited);
                     if (source) problems.push(`${name} ${lang} names a source: "${source[0]}"`);
                 }
                 if (!Array.isArray(entry.sources) || !entry.sources.length || entry.sources.length > 3) problems.push(`${name} needs 1 to 3 sources`);
@@ -85,6 +90,9 @@ if (!symbols.length) {
     const sources = ['src/lib/stock/report/text.ts', 'src/lib/stock/sectors.ts', 'src/lib/i18n/translations.ts', ...files.map(file => `public/thesis/${file}`)];
     const used = new Set(sources.map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('').match(/[\u3000-\u9fff\uff00-\uffef]/g));
     for (const style of ['regular', 'bold']) {
+        const latinFont = fontCharacters(path.join(root, `public/fonts/report-${style}.ttf`));
+        const missingLatin = [...latin].filter(char => !latinFont.has(char.codePointAt(0)));
+        if (missingLatin.length) { failed++; console.error(`report-${style}.ttf lacks ${missingLatin.join('')}: check scripts/report-fonts.py`); }
         const has = fontCharacters(path.join(root, `public/fonts/report-cn-${style}.ttf`));
         const missing = [...used].filter(char => !has.has(char.codePointAt(0)));
         if (missing.length) { failed++; console.error(`report-cn-${style}.ttf lacks ${missing.join('')}: run scripts/report-fonts.py`); }
