@@ -29,7 +29,6 @@ function assumptionsSheet(book: ExcelJS.Workbook, report: Report, t: ReportText)
     const eps = pad.entry(`${t.eps} (${t.units.vnd})`, report.eps, 'money', 'input');
     const bvps = pad.entry(`${t.bvps} (${t.units.vnd})`, report.bvps, 'money', 'input');
     pad.entry(`${t.marketCap} (${t.units.billion})`, f`${price}*${shares}/${BILLION}`, 'billion');
-    if (report.target > 0) pad.entry(`${t.target} (${t.units.vnd})`, report.target, 'money', 'data');
     pad.gap();
 
     // The calculated rate applies unless the user typed one. When the page used
@@ -337,7 +336,6 @@ function summarySheet(pad: Pad, report: Report, t: ReportText, a: Assumptions, d
     const upside = pad.entry(t.upside, f`IF(AND(${price}>0,${fair}>0),${fair}/${price}-1,"")`, 'change', 'total');
     const { strongBuy, accumulate, sell } = VERDICT_LIMITS;
     pad.entry(t.verdict, f`IF(${upside}="","${t.noValue}",IF(ROUND(${upside},6)>=${strongBuy},"${verdicts.strongBuy}",IF(ROUND(${upside},6)>=${accumulate},"${verdicts.accumulate}",IF(ROUND(${upside},6)<=${sell},"${verdicts.sell}","${verdicts.hold}"))))`, 'text', 'total');
-    if (report.target > 0) pad.entry(`${t.target} (${t.units.vnd})`, report.target, 'money', 'data');
     if (report.coverage.low) pad.note(t.lowCoverage);
     else if (report.coverage.wide) pad.note(t.wideSpread);
     pad.gap();

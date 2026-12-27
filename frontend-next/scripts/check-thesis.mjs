@@ -58,7 +58,7 @@ for (const file of files) {
                     for (const ch of displayed) {
                         if (!/[\u3000-\u9fff\uff00-\uffef]/.test(ch)) latin.add(ch);
                     }
-                    const source = displayed.match(cited);
+                    const source = displayed.match(cited) ?? (thesis.symbol !== 'VCI' && displayed.match(/viet\s*cap\b|\bVCSC\b/i));
                     if (source) problems.push(`${name} ${lang} names a source: "${source[0]}"`);
                 }
                 if (!Array.isArray(entry.sources) || !entry.sources.length || entry.sources.length > 3) problems.push(`${name} needs 1 to 3 sources`);

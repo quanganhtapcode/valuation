@@ -69,12 +69,14 @@ export function readExtras(result: ValuationResult, analysis: Row, prices: Extra
     const years = list(obj(obj(result.inputs).analyst_forecast).years);
     const financials = obj(analysis.financials);
     const strip = (title: string) => title.replace(new RegExp(`^${result.symbol}:\\s*`), '');
-    const points = (value: unknown) => list(value).map(entry => text(typeof entry === 'string' ? entry : entry.point)).filter(Boolean);
+    // Exclude third-party commentary as a whole. Never remove attribution from a quoted claim.
+    const editorial = (value: string) => result.symbol !== 'VCI' && /viet\s*cap\b|\bVCSC\b/i.test(value) ? '' : value;
+    const points = (value: unknown) => list(value).map(entry => text(typeof entry === 'string' ? entry : entry.point)).map(editorial).filter(Boolean);
     const seen = new Set<string>();
     const news = [
         ...list(obj(result.news_overlay).items).map(item => ({ date: text(item.publish_date).slice(0, 10), title: strip(text(item.title)), source: text(item.source), url: text(item.url) })),
         ...list(analysis.sources).map(item => ({ date: text(item.date).slice(0, 10), title: strip(text(item.title)), source: text(item.source), url: text(item.url) })),
-    ].filter(item => item.title && !seen.has(item.title) && seen.add(item.title)).sort((a, b) => b.date.localeCompare(a.date));
+    ].filter(item => editorial(item.title) && (!item.source || editorial(item.source)) && !seen.has(item.title) && seen.add(item.title)).sort((a, b) => b.date.localeCompare(a.date));
     return {
         forecasts: years.filter(row => num(row.eps) !== 0).map(row => ({
             year: num(row.year), forecast: row.is_forecast === true, eps: num(row.eps),
@@ -82,7 +84,7 @@ export function readExtras(result: ValuationResult, analysis: Row, prices: Extra
             roe: maybe(row.roe, 0.01), dividendYield: maybe(row.dividend_yield, 0.01),
         })).sort((a, b) => a.year - b.year).slice(-5),
         news,
-        summary: text(analysis.summary), catalysts: points(analysis.bull_case), concerns: points(analysis.bear_case), watch: text(analysis.watch_out),
+        summary: editorial(text(analysis.summary)), catalysts: points(analysis.bull_case), concerns: points(analysis.bear_case), watch: editorial(text(analysis.watch_out)),
         quarter: financials.period ? {
             period: text(financials.period).replace('.', '/'), revenue: maybe(financials.revenue), revenueChange: maybe(financials.revenue_yoy, 0.01),
             profit: maybe(financials.profit), profitChange: maybe(financials.profit_yoy, 0.01), operatingCash: maybe(financials.operating_cash),

@@ -5,7 +5,7 @@ import { translations, type Lang } from '@/lib/i18n/translations';
 import type { Extras } from './extras';
 import { dcfValue, type Report } from './model';
 import { ratiosOf, readStatements, topLine, type LineKey } from './statements';
-import { fill, reportText, thesisText } from './text';
+import { fill, reportText, scenarioSummary, thesisText } from './text';
 import { buildThesis, formatter, side, thesisReference, valuationBridge } from './thesis';
 
 type Color = [number, number, number];
@@ -307,7 +307,6 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
         [t.fair, fair > 0 ? n.money(fair) : '—', INK],
         [t.price, price > 0 ? n.money(price) : '—', INK],
         [t.upside, fair > 0 && price > 0 ? n.signed(upside) : '—', fair > 0 ? tone(upside) : SOFT],
-        ...(report.target > 0 ? [[t.target, n.money(report.target), INK] as [string, string, Color]] : []),
     ];
     const cell = INNER / facts.length;
     paper.line(EDGE, 82, WIDTH - EDGE, NAVY, 0.9);
@@ -318,12 +317,9 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
     paper.line(EDGE, 124, WIDTH - EDGE);
     paper.y = 134;
 
-    // Say so when this report and the VCI target point in opposite directions.
-    const apart = report.target > 0 && fair > 0 && Math.sign(upside) !== Math.sign(report.targetUpside) && Math.abs(report.targetUpside - upside) > 0.1;
     const lead = fair > 0 && price > 0 ? [
         fill(p.lead[side(upside)], { fair: n.money(fair), pct: n.percent(Math.abs(upside)), price: n.money(price) }),
         cases[0].value > 0 ? fill(p.caseRange, { low: n.money(cases[0].value), high: n.money(cases[2].value) }) : '',
-        apart ? fill(p.targetApart[report.targetUpside > 0 ? 'above' : 'below'], { target: n.money(report.target), pct: n.percent(Math.abs(report.targetUpside)) }) : '',
         report.coverage.low ? t.lowCoverage : report.coverage.wide ? t.wideSpread : '',
     ].filter(Boolean).join(lang === 'cn' ? '' : ' ') : p.noFair;
     paper.paragraph(lead, { size: 10, bold: true, gap: 8 });
@@ -359,6 +355,26 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
     paper.write(p.keyData, sideX, paper.y + 8, { size: 9, bold: true });
     paper.y += 13;
     paper.table([{ width: 98 }, { width: sideWidth - 98 }], null, keyData.map(cells => ({ cells })), { x: sideX, size: 7.5, height: 14 });
+    // Compare the model and market using one common, observable earnings or book-value base.
+    if (price > 0 && cases.every(entry => entry.value > 0)) {
+        const copy = scenarioSummary[lang];
+        const useBook = kind !== 'general' || report.eps <= 0;
+        const denominator = useBook ? report.bvps : report.eps;
+        const multiple = (value: number) => denominator > 0 ? n.times(value / denominator) : '—';
+        paper.write(copy.heading, sideX, paper.y + 9, { size: 9.5, bold: true, color: NAVY });
+        paper.y += 14;
+        paper.table([{ width: 51 }, { width: 43 }, { width: 39 }, { width: sideWidth - 133 }],
+            ['', copy.value, useBook ? 'P/B' : 'P/E', copy.gap], [
+                { cells: [copy.price, n.money(price), multiple(price), '—'] },
+                ...cases.map(({ key, value, upside }): TableRow => ({
+                    cells: [t.cases[key], n.money(value), multiple(value), n.signed(upside)],
+                    colors: [undefined, undefined, undefined, tone(upside)],
+                    bold: key === 'base', fills: key === 'base' ? [PALE, PALE, PALE, PALE] : undefined,
+                })),
+            ], { x: sideX, size: 7.2, height: 14 });
+        if (denominator > 0) paper.paragraph(fill(copy.basis, { basis: useBook ? 'BVPS' : 'EPS' }),
+            { x: sideX, width: sideWidth, size: 7, gap: 3, color: SOFT });
+    }
     const sideEnd = paper.y;
 
     paper.y = start;

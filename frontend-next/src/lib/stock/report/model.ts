@@ -148,7 +148,6 @@ export function buildReport({ symbol, name, lang, result, weights, history, date
 
     const archetype = String(policy.archetype ?? (inputs.is_bank ? 'bank' : 'general'));
     const kind: CompanyKind = archetype === 'bank' || archetype === 'insurance' ? archetype : 'general';
-    const target = num(result.target_price);
     const coverage = obj(result.model_coverage);
 
     return {
@@ -156,7 +155,6 @@ export function buildReport({ symbol, name, lang, result, weights, history, date
         industry: sectorName(String(inputs.industry ?? ''), lang),
         price, shares, fair, upside: change(fair), verdict: verdictOf(fair, price),
         marketCap: num(capital.market_cap, price * shares),
-        target, targetUpside: change(target),
         eps: num(inputs.eps_ttm), bvps: num(inputs.bvps),
         lines, cases,
         rates: {
