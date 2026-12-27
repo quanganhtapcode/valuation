@@ -1,0 +1,164 @@
+{
+  "symbol": "F88",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Dư nợ cuối 2027 dưới khoảng 13.000 tỷ đồng hoặc tăng trưởng quý chậm rõ so với cùng kỳ.",
+        "en": "Loans end 2027 below about VND 13,000 billion, or year-on-year growth slows sharply.",
+        "cn": "2027年末贷款低于约130000亿越南盾，或同比增速明显放缓。"
+      },
+      "title": {
+        "vi": "Dư nợ cầm cố còn dư địa tăng mạnh đến 2027",
+        "en": "Secured lending still has strong room to grow to 2027",
+        "cn": "抵押贷款到2027年仍有较大增长空间"
+      },
+      "text": {
+        "vi": "Dư nợ cuối quý 3/2026 đạt gần 9.540 tỷ đồng, tăng 48,8%, qua 1.000 phòng giao dịch. Dư nợ được dự báo đạt 10.416 tỷ đồng cuối 2026 và 13.622 tỷ đồng cuối 2027, đưa lãi sau thuế 2027 lên khoảng 1.506 tỷ đồng.",
+        "en": "Loans reached nearly VND 9,540 billion at end-Q3 2026, up 48.8%, through 1,000 outlets. They are forecast at VND 10,416 billion at end-2026 and 13,622 billion at end-2027, taking 2027 net profit to about VND 1,506 billion.",
+        "cn": "2026年三季度末贷款近95400亿越南盾，增长48.8%，网点达1,000个。预计2026年末104160亿、2027年末136220亿越南盾，2027年税后利润约15060亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "FiinRatings có thể nâng bậc tín nhiệm F88 trong trung hạn",
+          "date": "2026-12-22",
+          "url": "https://theleader.vn/fiinratings-co-the-nang-bac-tin-nhiem-f88-trong-trung-han-d49087.html"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Tăng trưởng dư nợ gần 49%, F88 duy trì hạng tín nhiệm BBB",
+          "date": "2026-12-22",
+          "url": "https://www.tinnhanhchungkhoan.vn/tang-truong-du-no-gan-49-f88-duy-tri-hang-tin-nhiem-bbb-post403626.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Tỷ lệ chi phí trên thu nhập năm 2027 trên 45% hoặc chi phí vốn quay lại trên 15%.",
+        "en": "Cost-to-income stays above 45% in 2027, or the cost of funds climbs back above 15%.",
+        "cn": "2027年成本收入比高于45%，或资金成本回升至15%以上。"
+      },
+      "title": {
+        "vi": "Quy mô lớn và vốn rẻ hơn cải thiện hiệu quả",
+        "en": "Scale and cheaper funding improve efficiency",
+        "cn": "规模扩大与资金成本下降提升效率"
+      },
+      "text": {
+        "vi": "Tỷ lệ chi phí hoạt động trên thu nhập giảm từ 72,8% năm 2022 xuống 44,7% cuối quý 3/2026 và công ty đặt mục tiêu dưới 42% năm 2027. Chi phí vốn bình quân cũng giảm từ 15,6% năm 2024 còn 14,4% nhờ tất toán các khoản vay cũ lãi cao.",
+        "en": "The cost-to-income ratio fell from 72.8% in 2022 to 44.7% at end-Q3 2026, and the company targets below 42% in 2027. The average cost of funds also dropped from 15.6% in 2024 to 14.4% as older high-rate loans were repaid.",
+        "cn": "成本收入比由2022年的72.8%降至2026年三季度末的44.7%，公司目标2027年低于42%。随着旧的高息借款偿清，平均资金成本也由2024年的15.6%降至14.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "FiinRatings có thể nâng bậc tín nhiệm F88 trong trung hạn",
+          "date": "2026-12-22",
+          "url": "https://theleader.vn/fiinratings-co-the-nang-bac-tin-nhiem-f88-trong-trung-han-d49087.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu bảo hiểm quý trong 2027 tăng dưới 20% so với cùng kỳ.",
+        "en": "Quarterly insurance revenue grows by less than 20% year on year in 2027.",
+        "cn": "2027年单季保险收入同比增速低于20%。"
+      },
+      "title": {
+        "vi": "Phân phối bảo hiểm thành nguồn phí đáng kể",
+        "en": "Insurance distribution becomes a meaningful fee source",
+        "cn": "保险分销成为重要收费来源"
+      },
+      "text": {
+        "vi": "Doanh thu phân phối bảo hiểm 9 tháng 2026 gần 583 tỷ đồng, tăng 75%, bán qua khoảng 1.000 phòng giao dịch và mạng cộng tác viên. Riêng quý 3 có gần 575.000 hợp đồng, tăng 35%, trong đó bảo hiểm bán độc lập tăng khoảng 3,6 lần.",
+        "en": "Insurance distribution revenue was almost VND 583 billion in 9M 2026, up 75%, sold through about 1,000 outlets and an agent network. Q3 alone saw nearly 575,000 policies, up 35%, with standalone policies up about 3.6 times.",
+        "cn": "2026年前九个月保险分销收入近5830亿越南盾，增长75%，经约1,000个网点和代理网络销售。仅三季度保单近575,000份，增长35%，其中独立销售保单约增至3.6倍。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Doanh thu bảo hiểm của F88 chính thức vượt mốc 1.000 tỷ đồng",
+          "date": "2026-11-15",
+          "url": "https://vietnamfinance.vn/doanh-thu-bao-hiem-cua-f88-chinh-thuc-vuot-moc-1000-ty-dong-d153710.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí tín dụng cao và đang tăng",
+        "en": "Credit costs are high and rising",
+        "cn": "信用成本高且持续上升"
+      },
+      "text": {
+        "vi": "Chi phí tín dụng lên 20,6% dư nợ bình quân (2025: 17,6%) và tỷ lệ thu hồi nợ đã xóa sổ giảm từ 35,9% còn 23,5%.",
+        "en": "Credit cost rose to 20.6% of average loans (17.6% in 2025) and recoveries of written-off debt fell from 35.9% to 23.5%.",
+        "cn": "信用成本升至平均贷款的20.6%（2025年17.6%），核销贷款回收率由35.9%降至23.5%。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "FiinRatings có thể nâng bậc tín nhiệm F88 trong trung hạn",
+          "date": "2026-12-22",
+          "url": "https://theleader.vn/fiinratings-co-the-nang-bac-tin-nhiem-f88-trong-trung-han-d49087.html"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Tăng trưởng dư nợ gần 49%, F88 duy trì hạng tín nhiệm BBB",
+          "date": "2026-12-22",
+          "url": "https://www.tinnhanhchungkhoan.vn/tang-truong-du-no-gan-49-f88-duy-tri-hang-tin-nhiem-bbb-post403626.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi suất cho vay bình quân sẽ giảm dần",
+        "en": "Average lending yields are set to fall",
+        "cn": "平均贷款收益率将下行"
+      },
+      "text": {
+        "vi": "Lãi và phí cho vay bình quân được dự báo giảm từ 57,5% quý 3/2026 còn 54,8% cuối 2027, nên lợi nhuận phụ thuộc vào tăng quy mô và kiểm soát nợ.",
+        "en": "Average interest and fees are forecast to fall from 57.5% in Q3 2026 to 54.8% by end-2027, leaving profit reliant on volume and collections.",
+        "cn": "平均利息及费用率预计由2026年三季度的57.5%降至2027年末的54.8%，利润更依赖规模增长与回款控制。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Tăng trưởng dư nợ gần 49%, F88 duy trì hạng tín nhiệm BBB",
+          "date": "2026-12-22",
+          "url": "https://www.tinnhanhchungkhoan.vn/tang-truong-du-no-gan-49-f88-duy-tri-hang-tin-nhiem-bbb-post403626.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khung pháp lý cho vay ngoài ngân hàng còn nhiều rủi ro",
+        "en": "Non-bank lending carries regulatory risk",
+        "cn": "非银行放贷存在监管风险"
+      },
+      "text": {
+        "vi": "Mức tín nhiệm tham chiếu của ngành cho vay thay thế chỉ là BB; môi trường pháp lý hoặc khả năng huy động vốn xấu đi có thể khiến F88 bị hạ bậc.",
+        "en": "The reference credit rating for alternative lending is only BB, and a weaker legal climate or funding access could lead to a downgrade of F88.",
+        "cn": "替代性放贷行业参考评级仅为BB，若法律环境或融资能力恶化，F88可能遭下调评级。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "FiinRatings có thể nâng bậc tín nhiệm F88 trong trung hạn",
+          "date": "2026-12-22",
+          "url": "https://theleader.vn/fiinratings-co-the-nang-bac-tin-nhiem-f88-trong-trung-han-d49087.html"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Tăng trưởng dư nợ gần 49%, F88 duy trì hạng tín nhiệm BBB",
+          "date": "2026-12-22",
+          "url": "https://www.tinnhanhchungkhoan.vn/tang-truong-du-no-gan-49-f88-duy-tri-hang-tin-nhiem-bbb-post403626.html"
+        }
+      ]
+    }
+  ]
+}

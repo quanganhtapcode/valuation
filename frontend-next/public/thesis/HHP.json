@@ -1,0 +1,170 @@
+{
+  "symbol": "HHP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Chưa công bố vận hành thương mại đến hết quý II/2027 sẽ làm yếu luận điểm.",
+        "en": "No announced commercial operation by end-Q2 2027 would weaken the thesis.",
+        "cn": "若到2027年二季度末仍未宣布商业运营，论点将减弱。"
+      },
+      "title": {
+        "vi": "Nhà máy Phú Yên nâng công suất khoảng 80%",
+        "en": "Phu Yen mill lifts capacity by about 80%",
+        "cn": "富安工厂使产能提高约80%"
+      },
+      "text": {
+        "vi": "Nhà máy Hoàng Hà Phú Yên công suất 100.000 tấn/năm chạy thử từ cuối tháng 6/2026. Khi vận hành ổn định, tổng công suất HHP đạt 225.000 tấn/năm và mở thêm thị trường miền Trung, giúp doanh thu được dự báo tăng khoảng 16% trong 2027.",
+        "en": "The 100,000-tonne-a-year Phu Yen mill began trial runs in late June 2026. Once stable, it takes capacity to 225,000 tonnes and opens the central Vietnam market, with revenue forecast to grow about 16% in 2027.",
+        "cn": "年产能10万吨的富安工厂自2026年6月底试运行。稳定运营后总产能将达22.5万吨并开拓越南中部市场，预计2027年收入增长约16%。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "HHP (Q3/2026): Chờ vận hành thương mại nhà máy Phú Yên, áp lực biên lợi nhuận còn lớn",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/hhp-capnhat26q3",
+          "date": "2026-12-09"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "HHP Global bị xử phạt giữa lúc cổ phiếu liên tục giảm sàn",
+          "url": "https://nguoiquansat.vn/hhp-global-bi-xu-phat-giua-luc-co-phieu-lien-tuc-giam-san-328999.html",
+          "date": "2026-11-19"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp hợp nhất các quý 2027 không vượt 7,8% sẽ làm yếu luận điểm.",
+        "en": "Consolidated gross margin failing to exceed 7.8% in 2027 quarters would weaken the thesis.",
+        "cn": "若2027年各季合并毛利率未能超过7.8%，论点将减弱。"
+      },
+      "title": {
+        "vi": "Thêm giấy tự sản xuất cải thiện cơ cấu biên lãi",
+        "en": "More own-made paper can improve the margin mix",
+        "cn": "自产纸占比提升有望改善利润结构"
+      },
+      "text": {
+        "vi": "Mảng sản xuất giấy có biên gộp khoảng 16,1%, so với 2,7% của thương mại, mảng chiếm khoảng 63% doanh thu 9 tháng 2026. Sản lượng Phú Yên tăng trong 2027 sẽ nâng tỷ trọng giấy tự sản xuất, qua đó có thể cải thiện biên gộp 7,8% của quý III.",
+        "en": "Paper manufacturing earns about a 16.1% gross margin against 2.7% for trading, which made up about 63% of 9M 2026 revenue. Phu Yen output in 2027 would raise the own-made share and could improve the 7.8% gross margin seen in Q3.",
+        "cn": "造纸业务毛利率约16.1%，而占2026年前九个月收入约63%的贸易业务仅2.7%。2027年富安产量提升将提高自产纸占比，有望改善三季度7.8%的整体毛利率。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "HHP (Q3/2026): Chờ vận hành thương mại nhà máy Phú Yên, áp lực biên lợi nhuận còn lớn",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/hhp-capnhat26q3",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý 2027 không tăng so với cùng kỳ sẽ làm yếu luận điểm.",
+        "en": "Quarterly revenue failing to grow year on year in 2027 would weaken the thesis.",
+        "cn": "若2027年单季收入同比不增长，论点将减弱。"
+      },
+      "title": {
+        "vi": "Nhu cầu bao bì giấy hỗ trợ đầu ra mới",
+        "en": "Packaging paper demand supports new output",
+        "cn": "包装纸需求支撑新增产量"
+      },
+      "text": {
+        "vi": "Tiêu thụ giấy bao bì nội địa 9 tháng 2026 tăng khoảng 12,7%; giá giấy khu vực được đỡ bởi các đợt tăng giá tại Trung Quốc và xu hướng thay bao bì nhựa. Đây là điều kiện thuận lợi để HHP bán sản lượng tăng thêm trong 2027.",
+        "en": "Domestic packaging paper consumption rose about 12.7% in 9M 2026, while regional prices are supported by Chinese price rises and the shift away from plastic packaging. These conditions help HHP place its extra output in 2027.",
+        "cn": "2026年前九个月国内包装纸消费增长约12.7%，中国纸企提价及以纸代塑趋势支撑区域纸价，有利于HHP在2027年消化新增产量。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "HHP (Q3/2026): Chờ vận hành thương mại nhà máy Phú Yên, áp lực biên lợi nhuận còn lớn",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/hhp-capnhat26q3",
+          "date": "2026-12-09"
+        },
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/dhc-capnhat26q3",
+          "date": "2026-11-27"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay lớn, lãi vay lấn át lợi nhuận",
+        "en": "Heavy debt and interest outweigh profit",
+        "cn": "债务沉重，利息超过利润"
+      },
+      "text": {
+        "vi": "Nợ vay hơn 2.300 tỷ đồng cuối quý III/2026; chi phí đi vay 9 tháng gần 98 tỷ đồng, tăng 35% và hơn gấp đôi lãi sau thuế 45,4 tỷ đồng.",
+        "en": "Debt exceeded VND 2,300 bn at end-Q3 2026; 9M borrowing costs of nearly VND 98 bn rose 35% and were over twice the VND 45.4 bn net profit.",
+        "cn": "2026年三季度末借款超过23000亿越南盾；前九个月借款成本近980亿越南盾，增长35%，超过454亿越南盾税后利润的两倍。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "HHP Global bị xử phạt giữa lúc cổ phiếu liên tục giảm sàn",
+          "url": "https://nguoiquansat.vn/hhp-global-bi-xu-phat-giua-luc-co-phieu-lien-tuc-giam-san-328999.html",
+          "date": "2026-11-19"
+        },
+        {
+          "publisher": "DSC",
+          "title": "HHP (Q3/2026): Chờ vận hành thương mại nhà máy Phú Yên, áp lực biên lợi nhuận còn lớn",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/hhp-capnhat26q3",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phú Yên tăng công suất chậm, cạnh tranh tăng",
+        "en": "Slow Phu Yen ramp-up and rising competition",
+        "cn": "富安爬坡缓慢且竞争加剧"
+      },
+      "text": {
+        "vi": "Nhà máy chưa vận hành thương mại đến hết quý III/2026, trong khi một nhà máy 300.000 tấn/năm tại Nam Định có thể gây sức ép giá từ quý IV/2026.",
+        "en": "The mill had not started commercial operation by end-Q3 2026, while a 300,000-tonne plant in Nam Dinh may pressure prices from Q4 2026.",
+        "cn": "截至2026年三季度末该厂尚未商业运营，南定一座年产30万吨的纸厂可能自四季度起带来价格压力。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "HHP (Q3/2026): Chờ vận hành thương mại nhà máy Phú Yên, áp lực biên lợi nhuận còn lớn",
+          "url": "https://dsc.com.vn/en/bao-cao-phan-tich/hhp-capnhat26q3",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vi phạm công bố thông tin, dự án nhà ở chậm",
+        "en": "Disclosure breaches and a delayed housing project",
+        "cn": "信息披露违规且住房项目延迟"
+      },
+      "text": {
+        "vi": "Công ty bị phạt 242,5 triệu đồng vì vi phạm công bố thông tin; dự án nhà ở xã hội vốn góp 316 tỷ đồng vẫn chờ giải phóng mặt bằng.",
+        "en": "The company was fined VND 242.5 million for disclosure breaches, and its social housing project, with VND 316 bn of HHP capital, still awaits site clearance.",
+        "cn": "公司因信息披露违规被罚2.425亿越南盾；公司出资3160亿越南盾的社会住房项目仍在等待征地拆迁。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "HHP Global bị xử phạt giữa lúc cổ phiếu liên tục giảm sàn",
+          "url": "https://nguoiquansat.vn/hhp-global-bi-xu-phat-giua-luc-co-phieu-lien-tuc-giam-san-328999.html",
+          "date": "2026-11-19"
+        },
+        {
+          "publisher": "DSC",
+          "title": "HHP (Q3/2026): Chờ vận hành thương mại nhà máy Phú Yên, áp lực biên lợi nhuận còn lớn",
+          "url": "https://dsc.com.vn/en/bao-cao-phan-tich/hhp-capnhat26q3",
+          "date": "2026-12-09"
+        }
+      ]
+    }
+  ]
+}

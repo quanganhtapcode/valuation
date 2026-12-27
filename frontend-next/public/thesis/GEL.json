@@ -1,0 +1,150 @@
+{
+  "symbol": "GEL",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tây Phổ Yên và Phù Ninh chưa khởi công vào cuối 2027 làm yếu luận điểm.",
+        "en": "Tay Pho Yen and Phu Ninh not breaking ground by end-2027 would weaken the thesis.",
+        "cn": "到2027年底西普安和符宁仍未开工则论点减弱。"
+      },
+      "title": {
+        "vi": "Bàn giao đất khu công nghiệp và quỹ đất mới mở rộng nguồn thu",
+        "en": "Industrial-park handovers and new land widen revenue",
+        "cn": "工业园交地与新增土地扩大收入"
+      },
+      "text": {
+        "vi": "Khu công nghiệp và bất động sản đạt hơn 4.300 tỷ đồng doanh thu 9 tháng 2026, biên gộp 49,6%. Khu Green One Hưng Yên khởi công tháng 10/2026, Tây Phổ Yên và Phù Ninh đang chuẩn bị; công ty đặt mục tiêu thêm khoảng 2.000 ha đất công nghiệp giai đoạn 2026–2030.",
+        "en": "Industrial parks and property earned over VND 4,300 bn in 9M 2026 at a 49.6% gross margin. Green One Hung Yen broke ground in October 2026, Tay Pho Yen and Phu Ninh are being prepared, and the company aims to add about 2,000 ha of industrial land in 2026–2030.",
+        "cn": "2026年前九个月工业园及地产收入超43000亿越南盾，毛利率49.6%。Green One兴安园区于2026年10月开工，西普安和符宁项目筹备中；公司计划2026至2030年新增约2000公顷工业用地。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Hạ tầng GELEX: Lợi nhuận trước thuế 9 tháng vượt 52% kế hoạch năm",
+          "url": "https://doanhnhan.baophapluat.vn/ha-tang-gelex-gel-loi-nhuan-truoc-thue-9-thang-vuot-52-ke-hoach-nam-dong-luc-tu-khu-cong-nghiep.html"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "Hạ tầng Gelex (GEL) mở rộng cuộc chơi",
+          "url": "https://vcci.com.vn/news/ha-tang-gelex-gel-mo-rong-cuoc-choi"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lãi gộp vật liệu xây dựng năm 2027 không tăng so với 2026 làm yếu luận điểm.",
+        "en": "Building-materials gross profit failing to grow in 2027 would weaken the thesis.",
+        "cn": "2027年建材毛利未较2026年增长则论点减弱。"
+      },
+      "title": {
+        "vi": "Tái cơ cấu vật liệu xây dựng nâng lợi nhuận gộp",
+        "en": "Building-materials restructuring lifts gross profit",
+        "cn": "建材业务重组提升毛利"
+      },
+      "text": {
+        "vi": "Mảng vật liệu xây dựng đạt hơn 7.400 tỷ đồng doanh thu 9 tháng 2026, tăng 18%, còn lãi gộp tăng 31% lên hơn 1.500 tỷ đồng nhờ tái cơ cấu và tự động hóa. Thuế chống bán phá giá kính nhập khẩu trong 2026 hỗ trợ thêm cho đầu ra mảng kính.",
+        "en": "Building-materials revenue rose 18% to over VND 7,400 bn in 9M 2026, while gross profit rose 31% to over VND 1,500 bn on restructuring and automation. Anti-dumping duties on imported glass in 2026 add support for glass sales.",
+        "cn": "2026年前九个月建材收入增长18%至超74000亿越南盾，重组和自动化使毛利增长31%至超15000亿越南盾。2026年对进口玻璃征收反倾销税，进一步支撑玻璃销售。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Hạ tầng GELEX: Lợi nhuận trước thuế 9 tháng vượt 52% kế hoạch năm",
+          "url": "https://doanhnhan.baophapluat.vn/ha-tang-gelex-gel-loi-nhuan-truoc-thue-9-thang-vuot-52-ke-hoach-nam-dong-luc-tu-khu-cong-nghiep.html"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "Hạ tầng Gelex (GEL) mở rộng cuộc chơi",
+          "url": "https://vcci.com.vn/news/ha-tang-gelex-gel-mo-rong-cuoc-choi"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu nước sạch năm 2027 không tăng so với 2026 làm yếu luận điểm.",
+        "en": "Clean-water revenue failing to grow in 2027 would weaken the thesis.",
+        "cn": "2027年供水收入未较2026年增长则论点减弱。"
+      },
+      "title": {
+        "vi": "Nhà máy nước Sông Đà mở rộng tăng doanh thu ổn định",
+        "en": "Larger Song Da water plant adds steady revenue",
+        "cn": "沱江水厂扩产带来稳定收入"
+      },
+      "text": {
+        "vi": "Doanh thu nước sạch 9 tháng 2026 đạt 882 tỷ đồng, tăng 34%, khi giai đoạn 2 của nhà máy Sông Đà vận hành ổn định. Công suất đang được nâng dần về 600.000 m³/ngày đêm, tạo thêm sản lượng bán trong các năm tới.",
+        "en": "Clean-water revenue rose 34% to VND 882 bn in 9M 2026 as phase 2 of the Song Da plant ran stably. Capacity is being raised toward 600,000 m³ a day, leaving room for more volume in coming years.",
+        "cn": "随着沱江水厂二期稳定运行，2026年前九个月供水收入增长34%至8820亿越南盾。产能正逐步提升至日均60万立方米，为未来几年增加售水量留出空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Hạ tầng GELEX: Lợi nhuận trước thuế 9 tháng vượt 52% kế hoạch năm",
+          "url": "https://doanhnhan.baophapluat.vn/ha-tang-gelex-gel-loi-nhuan-truoc-thue-9-thang-vuot-52-ke-hoach-nam-dong-luc-tu-khu-cong-nghiep.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay lớn, lãi vay bào mòn lợi nhuận công ty mẹ",
+        "en": "Heavy debt and interest erode parent profit",
+        "cn": "高额债务利息侵蚀母公司利润"
+      },
+      "text": {
+        "vi": "Nợ vay 22.600 tỷ đồng cuối quý 3/2026; lợi nhuận thuộc cổ đông công ty mẹ 9 tháng chỉ khoảng 73 tỷ đồng, giảm 83%, một phần do chi phí lãi vay tăng.",
+        "en": "Borrowings were VND 22,600 bn at end-Q3 2026; 9M profit to parent shareholders was only about VND 73 bn, down 83%, partly on higher interest costs.",
+        "cn": "2026年三季度末借款226000亿越南盾；前九个月归母利润仅约730亿越南盾，下降83%，部分因利息支出增加。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Hạ tầng GELEX: Lợi nhuận trước thuế 9 tháng vượt 52% kế hoạch năm",
+          "url": "https://doanhnhan.baophapluat.vn/ha-tang-gelex-gel-loi-nhuan-truoc-thue-9-thang-vuot-52-ke-hoach-nam-dong-luc-tu-khu-cong-nghiep.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn lớn chôn vào sân bay Gia Bình, thu hồi chậm",
+        "en": "Large Gia Binh airport stake with slow payback",
+        "cn": "嘉平机场投资大、回收慢"
+      },
+      "text": {
+        "vi": "Công ty góp khoảng 20% dự án sân bay, đã rót 8.100 tỷ đồng đến hết quý 1/2026, trong khi thời gian hoàn vốn dự kiến khoảng 40 năm và chậm tiến độ sẽ đọng vốn thêm.",
+        "en": "It holds about 20% of the airport, with VND 8,100 bn paid in by end-Q1 2026 and a planned payback of about 40 years; delays would tie up capital longer.",
+        "cn": "公司持股约20%，截至2026年一季度末已投入81000亿越南盾，计划回收期约40年；工期延误将进一步占用资金。"
+      },
+      "sources": [
+        {
+          "publisher": "VCCI",
+          "title": "Hạ tầng Gelex (GEL) mở rộng cuộc chơi",
+          "url": "https://vcci.com.vn/news/ha-tang-gelex-gel-mo-rong-cuoc-choi"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành riêng lẻ làm pha loãng cổ phiếu",
+        "en": "Private placement would dilute shareholders",
+        "cn": "定向增发将摊薄股权"
+      },
+      "text": {
+        "vi": "Kế hoạch bán riêng lẻ 100 triệu cổ phiếu trong quý 3/2026 đến quý 2/2027, bằng 11,2% số đang lưu hành, sẽ làm loãng lợi nhuận trên mỗi cổ phiếu.",
+        "en": "A planned private sale of 100 million shares between Q3 2026 and Q2 2027, 11.2% of those outstanding, would dilute earnings per share.",
+        "cn": "公司计划在2026年三季度至2027年二季度定向发行1亿股，相当于现有流通股的11.2%，将摊薄每股收益。"
+      },
+      "sources": [
+        {
+          "publisher": "VCCI",
+          "title": "Hạ tầng Gelex (GEL) mở rộng cuộc chơi",
+          "url": "https://vcci.com.vn/news/ha-tang-gelex-gel-mo-rong-cuoc-choi"
+        }
+      ]
+    }
+  ]
+}

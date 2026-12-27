@@ -1,0 +1,157 @@
+{
+  "symbol": "AMY",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tổng công suất chưa vượt 75 triệu m² vào cuối 2027 làm yếu luận điểm.",
+        "en": "Total capacity still at or below 75 million m² by end-2027 weakens the thesis.",
+        "cn": "到2027年底总产能仍未超过7500万平方米则论点减弱。"
+      },
+      "title": {
+        "vi": "Mở rộng công suất gạch và sàn vinyl đến 2030",
+        "en": "Tile and vinyl capacity expansion through 2030",
+        "cn": "瓷砖与乙烯基地板扩产至2030年"
+      },
+      "text": {
+        "vi": "Công ty đặt mục tiêu nâng tổng công suất từ khoảng 75 triệu m²/năm lên 121 triệu m² vào năm 2030, trọng tâm là sàn SPC và tấm tường. Công suất mới, nếu lấp đầy được, tạo dư địa tăng doanh thu nhiều năm từ 2027.",
+        "en": "The company aims to lift total capacity from about 75 million m² a year to 121 million m² by 2030, led by SPC flooring and wall panels. If filled, the new lines give several years of revenue headroom from 2027.",
+        "cn": "公司计划将总产能从目前约每年7500万平方米提升至2030年的1.21亿平方米，重点为SPC地板和墙板。若新产能得以消化，2027年起将带来多年收入增长空间。"
+      },
+      "sources": [
+        {
+          "publisher": "VTC News",
+          "title": "AMY GRUPO công bố kế hoạch IPO",
+          "url": "https://vtcnews.vn/amy-grupo-cong-bo-ke-hoach-ipo-ky-vong-von-hoa-hon-7-850-ty-dong-ar1028848.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Vietcap: AMY Grupo sẵn sàng bước vào chu kỳ tăng trưởng mới",
+          "url": "https://24hmoney.vn/news/vietcap-a-my-grupo-san-sang-buoc-vao-chu-ky-tang-truong-moi-c77a2819205.html",
+          "date": "2026-08-11"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu năm 2027 thấp hơn mức gần 7.000 tỷ đồng của 2025 làm yếu luận điểm.",
+        "en": "2027 revenue below the roughly VND 7,000 bn of 2025 would weaken the thesis.",
+        "cn": "2027年收入低于2025年近70000亿越南盾的水平则论点减弱。"
+      },
+      "title": {
+        "vi": "Sàn vinyl hưởng lợi khi khách Mỹ đa dạng nguồn cung",
+        "en": "Vinyl flooring gains as US buyers diversify supply",
+        "cn": "美国买家分散采购利好乙烯基地板"
+      },
+      "text": {
+        "vi": "Sàn vinyl chiếm 64% doanh thu 2025 và công ty thuộc nhóm 5 nhà xuất khẩu sàn vinyl lớn nhất sang Mỹ. Khi nhà nhập khẩu giảm phụ thuộc Trung Quốc, doanh thu mảng này được dự báo tăng khoảng 26%/năm trong giai đoạn 2025–2028.",
+        "en": "Vinyl flooring made up 64% of 2025 revenue, and the company ranks among the top five vinyl flooring exporters to the US. As importers rely less on China, segment revenue is forecast to grow about 26% a year over 2025–2028.",
+        "cn": "2025年乙烯基地板占收入64%，公司位列对美乙烯基地板出口前五。随着进口商降低对中国的依赖，预计2025至2028年该业务收入年增约26%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Vietcap: AMY Grupo sẵn sàng bước vào chu kỳ tăng trưởng mới",
+          "url": "https://24hmoney.vn/news/vietcap-a-my-grupo-san-sang-buoc-vao-chu-ky-tang-truong-moi-c77a2819205.html",
+          "date": "2026-08-11"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "AMY Grupo trước thềm IPO: lợi nhuận bán niên đi lùi, áp lực nợ vay",
+          "url": "https://doanhnhan.baophapluat.vn/amy-grupo-truoc-them-ipo-loi-nhuan-ban-nien-di-lui-dong-tien-am-lo-dien-ap-luc-no-vay.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tổng nợ vay cuối 2027 vẫn trên 2.400 tỷ đồng làm yếu luận điểm.",
+        "en": "Borrowings still above VND 2,400 bn at end-2027 would weaken the thesis.",
+        "cn": "2027年底借款总额仍高于24000亿越南盾则论点减弱。"
+      },
+      "title": {
+        "vi": "Vốn IPO trả bớt nợ, giảm áp lực lãi vay",
+        "en": "IPO proceeds cut debt and interest burden",
+        "cn": "IPO募资还债，减轻利息负担"
+      },
+      "text": {
+        "vi": "Đợt chào bán 16,1 triệu cổ phiếu giá 48.900 đồng dự kiến thu khoảng 787 tỷ đồng, trong đó 480 tỷ đồng dùng trả nợ ngân hàng ngắn hạn và phần còn lại bổ sung vốn lưu động. Lãi vay thấp hơn có thể hỗ trợ lợi nhuận từ năm 2027.",
+        "en": "The sale of 16.1 million shares at VND 48,900 was set to raise about VND 787 bn, with VND 480 bn to repay short-term bank loans and the rest for working capital. Lower interest costs could support profit from 2027.",
+        "cn": "按每股48900越南盾发售1610万股，预计募资约7870亿越南盾，其中4800亿用于偿还短期银行贷款，其余补充营运资金。利息支出下降有望自2027年起支撑利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "AMY Grupo trước thềm IPO: lợi nhuận bán niên đi lùi, áp lực nợ vay",
+          "url": "https://doanhnhan.baophapluat.vn/amy-grupo-truoc-them-ipo-loi-nhuan-ban-nien-di-lui-dong-tien-am-lo-dien-ap-luc-no-vay.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận quý 3/2026 giảm sâu",
+        "en": "Q3 2026 profit fell sharply",
+        "cn": "2026年三季度利润大幅下滑"
+      },
+      "text": {
+        "vi": "Doanh thu quý 3 giảm 32,5% và lãi sau thuế giảm 65,8% còn khoảng 82 tỷ đồng, biên gộp xuống 15,2%; đà giảm kéo dài sẽ đe dọa kế hoạch mở rộng.",
+        "en": "Q3 revenue fell 32.5% and after-tax profit 65.8% to about VND 82 bn, with gross margin at 15.2%; continued weakness would threaten the expansion.",
+        "cn": "三季度收入下降32.5%，税后利润下降65.8%至约820亿越南盾，毛利率降至15.2%；若持续走弱将危及扩产计划。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Công nghiệp Á Mỹ: lãnh đạo bán mạnh cổ phiếu, lãi quý 3 giảm sâu",
+          "url": "https://doanhnhan.baophapluat.vn/cong-nghiep-a-my-amy-lanh-dao-ban-manh-co-phieu-lai-quy-3-giam-sau.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay cao và dòng tiền kinh doanh âm",
+        "en": "High debt and negative operating cash flow",
+        "cn": "负债高企且经营现金流为负"
+      },
+      "text": {
+        "vi": "Nợ vay 2.695 tỷ đồng cuối quý 3/2026, bằng 126% vốn chủ sở hữu và chủ yếu là ngắn hạn; dòng tiền kinh doanh 9 tháng âm 21 tỷ đồng.",
+        "en": "Borrowings were VND 2,695 bn at end-Q3 2026, 126% of equity and mostly short-term; 9M operating cash flow was negative VND 21 bn.",
+        "cn": "2026年三季度末借款26950亿越南盾，为权益的126%且以短期为主；前九个月经营现金流为负210亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Công nghiệp Á Mỹ: lãnh đạo bán mạnh cổ phiếu, lãi quý 3 giảm sâu",
+          "url": "https://doanhnhan.baophapluat.vn/cong-nghiep-a-my-amy-lanh-dao-ban-manh-co-phieu-lai-quy-3-giam-sau.html"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "AMY Grupo trước thềm IPO: lợi nhuận bán niên đi lùi, áp lực nợ vay",
+          "url": "https://doanhnhan.baophapluat.vn/amy-grupo-truoc-them-ipo-loi-nhuan-ban-nien-di-lui-dong-tien-am-lo-dien-ap-luc-no-vay.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phụ thuộc thị trường Mỹ và rào cản thương mại",
+        "en": "Reliance on the US and trade barriers",
+        "cn": "依赖美国市场与贸易壁垒"
+      },
+      "text": {
+        "vi": "Mỹ chiếm khoảng 62,5% doanh thu 2025; thuế hoặc biện pháp phòng vệ mới đối với sàn vinyl, gạch Việt Nam có thể làm giảm mạnh đơn hàng.",
+        "en": "The US was about 62.5% of 2025 revenue; new tariffs or trade remedies on Vietnamese vinyl flooring or tiles could cut orders sharply.",
+        "cn": "2025年美国约占收入62.5%；若对越南乙烯基地板或瓷砖加征关税或采取贸易救济措施，订单可能大减。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "AMY Grupo trước thềm IPO: lợi nhuận bán niên đi lùi, áp lực nợ vay",
+          "url": "https://doanhnhan.baophapluat.vn/amy-grupo-truoc-them-ipo-loi-nhuan-ban-nien-di-lui-dong-tien-am-lo-dien-ap-luc-no-vay.html"
+        }
+      ]
+    }
+  ]
+}

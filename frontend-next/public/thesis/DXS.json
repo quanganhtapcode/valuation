@@ -1,0 +1,158 @@
+{
+  "symbol": "DXS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu môi giới nửa đầu 2027 không tăng so với cùng kỳ.",
+        "en": "Brokerage revenue does not grow year on year in H1 2027.",
+        "cn": "2027年上半年经纪收入同比未增长。"
+      },
+      "title": {
+        "vi": "Môi giới được dự báo phục hồi trong 2027",
+        "en": "Brokerage is forecast to recover in 2027",
+        "cn": "经纪业务预计2027年复苏"
+      },
+      "text": {
+        "vi": "Công ty có thị phần môi giới bất động sản ước tính khoảng 30-35%. Khi nguồn cung mở bán mới và hạ tầng cải thiện, doanh thu môi giới được dự báo tăng khoảng 20% lên 2.282 tỷ đồng trong 2027, từ mức nền thấp của 2026.",
+        "en": "The company holds an estimated 30-35% share of property brokerage. With more new launches and better infrastructure, brokerage revenue is forecast to rise about 20% to VND2,282 bn in 2027 from a low 2026 base.",
+        "cn": "公司房地产经纪市场份额估计约30-35%。随着新盘供应增加和基建改善，预计2027年经纪收入在2026年低基数上增长约20%，达2.282万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Pháp luật",
+          "title": "Vietcap điều chỉnh giá mục tiêu cổ phiếu Đất Xanh Services (DXS) về 4.600 đồng",
+          "date": "2026-12-06",
+          "url": "https://doanhnhan.baophapluat.vn/vietcap-dieu-chinh-gia-muc-tieu-co-phieu-dat-xanh-services-dxs-ve-4-600-dong-du-bao-loi-nhuan-nam-2026-giam-71-4.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "The Privé hoặc các dự án của tập đoàn mẹ hoãn mở bán sang sau 2027.",
+        "en": "The Prive or other parent projects push sales beyond 2027.",
+        "cn": "The Privé等母公司项目推迟到2027年之后销售。"
+      },
+      "title": {
+        "vi": "Giỏ hàng từ tập đoàn mẹ bảo đảm nguồn bán",
+        "en": "Parent-group projects secure sales inventory",
+        "cn": "母公司项目保障可售房源"
+      },
+      "text": {
+        "vi": "The Privé, Gem Sky World, Ngọc Khánh và Opal Cityview của tập đoàn mẹ được dự báo đóng góp khoảng 17% doanh thu môi giới giai đoạn 2027-2029. Riêng The Privé có khoảng 3.100-3.200 căn, mở bán từ tháng 8/2025.",
+        "en": "The parent group's The Prive, Gem Sky World, Ngoc Khanh and Opal Cityview are forecast to supply about 17% of brokerage revenue in 2027-2029. The Prive alone has about 3,100-3,200 apartments, on sale since August 2025.",
+        "cn": "母公司的The Privé、Gem Sky World、Ngọc Khánh和Opal Cityview预计贡献2027至2029年约17%的经纪收入。仅The Privé就有约3,100-3,200套公寓，2025年8月开售。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Pháp luật",
+          "title": "Vietcap điều chỉnh giá mục tiêu cổ phiếu Đất Xanh Services (DXS) về 4.600 đồng",
+          "date": "2026-12-06",
+          "url": "https://doanhnhan.baophapluat.vn/vietcap-dieu-chinh-gia-muc-tieu-co-phieu-dat-xanh-services-dxs-ve-4-600-dong-du-bao-loi-nhuan-nam-2026-giam-71-4.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Lộ diện mảnh ghép quan trọng trong câu chuyện tăng trưởng của Đất Xanh",
+          "date": "2026-01-08",
+          "url": "https://nguoiquansat.vn/lo-dien-manh-ghep-quan-trong-trong-cau-chuyen-tang-truong-cua-dat-xanh-265319.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lợi nhuận hoạt động năm 2027 thấp hơn 317 tỷ đồng.",
+        "en": "2027 operating profit comes in below VND317 bn.",
+        "cn": "2027年营业利润低于3,170亿越南盾。"
+      },
+      "title": {
+        "vi": "Lợi nhuận hoạt động bật lại từ đáy 2026",
+        "en": "Operating profit rebounds from a 2026 trough",
+        "cn": "营业利润从2026年低谷回升"
+      },
+      "text": {
+        "vi": "Lực lượng bán hàng đã thu gọn còn 3.089 người cuối quý III/2026 từ 3.908 người đầu năm. Khi doanh số hồi phục, lợi nhuận hoạt động được dự báo tăng khoảng 33% lên 421 tỷ đồng và lãi cổ đông mẹ tăng khoảng 66% trong 2027.",
+        "en": "The sales force was trimmed to 3,089 at end-Q3 2026 from 3,908 at the start of the year. As sales recover, operating profit is forecast to rise about 33% to VND421 bn and parent profit about 66% in 2027.",
+        "cn": "销售团队由年初的3,908人精简至2026年三季度末的3,089人。随着销售复苏，预计2027年营业利润增长约33%至4,210亿越南盾，归母利润增长约66%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Pháp luật",
+          "title": "Vietcap điều chỉnh giá mục tiêu cổ phiếu Đất Xanh Services (DXS) về 4.600 đồng",
+          "date": "2026-12-06",
+          "url": "https://doanhnhan.baophapluat.vn/vietcap-dieu-chinh-gia-muc-tieu-co-phieu-dat-xanh-services-dxs-ve-4-600-dong-du-bao-loi-nhuan-nam-2026-giam-71-4.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thị trường chậm kéo lợi nhuận 2026 giảm sâu",
+        "en": "A slow market is cutting 2026 profit sharply",
+        "cn": "市场放缓使2026年利润大幅下滑"
+      },
+      "text": {
+        "vi": "Giao dịch sơ cấp giảm 36% trong quý III/2026; lãi cổ đông mẹ cả năm được dự báo chỉ 100 tỷ đồng, thấp xa kế hoạch 527 tỷ.",
+        "en": "Primary-market deals fell 36% in Q3 2026; full-year parent profit is forecast at only VND100 bn, far below the VND527 bn plan.",
+        "cn": "2026年三季度一级市场成交降36%；全年归母利润预计仅1,000亿越南盾，远低于5,270亿的计划。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Pháp luật",
+          "title": "Vietcap điều chỉnh giá mục tiêu cổ phiếu Đất Xanh Services (DXS) về 4.600 đồng",
+          "date": "2026-12-06",
+          "url": "https://doanhnhan.baophapluat.vn/vietcap-dieu-chinh-gia-muc-tieu-co-phieu-dat-xanh-services-dxs-ve-4-600-dong-du-bao-loi-nhuan-nam-2026-giam-71-4.html"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "ĐHĐCĐ DatXanh Services: có 3 động lực để đạt mục tiêu lãi 527 tỷ",
+          "date": "2026-04-24",
+          "url": "https://vietnambiz.vn/dhdcd-datxanh-services-lanh-dao-giai-thich-nguyen-nhan-khong-dat-ke-hoach-2025-co-3-dong-luc-de-dat-muc-tieu-lai-527-ty-202642464210775.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền bị giữ ở ký quỹ, dòng tiền kinh doanh âm",
+        "en": "Cash is tied up in deposits and cash flow is negative",
+        "cn": "资金沉淀于保证金，经营现金流为负"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026 đặt cọc phân phối hơn 5.512 tỷ đồng, dòng tiền kinh doanh 9 tháng âm 277 tỷ và tiền mặt giảm hơn 56%.",
+        "en": "At end-Q3 2026 distribution deposits topped VND5,512 bn, 9M operating cash flow was minus VND277 bn and cash was down over 56%.",
+        "cn": "2026年三季度末包销保证金逾5.512万亿越南盾，前9个月经营现金流为负2,770亿，现金减少逾56%。"
+      },
+      "sources": [
+        {
+          "publisher": "Việt Báo",
+          "title": "Đất Xanh Services (DXS) tính góp thêm 276 tỷ đồng vào công ty con, dòng tiền kinh doanh tiếp tục âm",
+          "date": "2026-12-24",
+          "url": "https://vietbao.vn/dat-xanh-services-dxs-tinh-gop-them-276-ty-dong-vao-cong-ty-con-dong-tien-kinh-doanh-tiep-tuc-am-619864.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Doanh thu bàn giao bất động sản có khoảng trống",
+        "en": "Property handover revenue faces a gap",
+        "cn": "房产交付收入出现空档"
+      },
+      "text": {
+        "vi": "Hàng còn lại ít nên doanh thu bàn giao 2027 được dự báo giảm 28%, trong khi Regal Complex Đà Nẵng phải đến 2028 mới bàn giao.",
+        "en": "With little stock left, 2027 handover revenue is forecast to fall 28%, and Regal Complex in Da Nang only delivers from 2028.",
+        "cn": "由于剩余房源不多，预计2027年交付收入下降28%，岘港Regal Complex要到2028年才交付。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Pháp luật",
+          "title": "Vietcap điều chỉnh giá mục tiêu cổ phiếu Đất Xanh Services (DXS) về 4.600 đồng",
+          "date": "2026-12-06",
+          "url": "https://doanhnhan.baophapluat.vn/vietcap-dieu-chinh-gia-muc-tieu-co-phieu-dat-xanh-services-dxs-ve-4-600-dong-du-bao-loi-nhuan-nam-2026-giam-71-4.html"
+        }
+      ]
+    }
+  ]
+}

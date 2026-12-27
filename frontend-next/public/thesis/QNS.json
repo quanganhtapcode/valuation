@@ -1,0 +1,170 @@
+{
+  "symbol": "QNS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng sữa đậu nành từng quý 2027. Không còn tăng so với cùng kỳ (quý 3/2026 tăng 16%) thì luận điểm yếu đi.",
+        "en": "Track quarterly soy milk volume in 2027. No year-on-year growth, against 16% in Q3 2026, would weaken the thesis.",
+        "cn": "跟踪2027年各季豆奶销量。若同比不再增长（2026年第三季度增16%），论点减弱。"
+      },
+      "title": {
+        "vi": "Sữa đậu nành tăng cả sản lượng lẫn giá bán",
+        "en": "Soy milk grows in both volume and price",
+        "cn": "豆奶业务量价齐升"
+      },
+      "text": {
+        "vi": "9 tháng 2026, Vinasoy bán 225 triệu lít, tăng 12%; doanh thu đạt 4.373 tỷ đồng, tăng 22%, và lãi trước thuế 725 tỷ đồng, tăng 16%. Sản phẩm trung và cao cấp mới có biên gộp cao hơn loại truyền thống 3-5%, hỗ trợ lợi nhuận 2027.",
+        "en": "In 9M 2026 Vinasoy sold 225 million litres, up 12%; revenue rose 22% to VND 4,373 bn and pre-tax profit 16% to VND 725 bn. New mid- and high-end products carry gross margins 3-5% above traditional lines, supporting 2027 profit.",
+        "cn": "2026年前九个月Vinasoy销量2.25亿升，增12%；收入43730亿越南盾，增22%，税前利润7250亿越南盾，增16%。新推中高端产品毛利率较传统产品高3-5%，支撑2027年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Đường Quảng Ngãi (QNS): Lãi 9 tháng vượt 1.400 tỷ đồng nhờ lực đẩy từ Vinasoy, hé lộ dự án Ethanol 1.700 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/duong-quang-ngai-qns-lai-9-thang-vuot-1-400-ty-dong-nho-luc-day-tu-vinasoy-he-lo-dai-du-an-ethanol-1-700-ty-dong.html",
+          "date": "2026-10-27"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Đường Quảng Ngãi (QNS) ước lãi trước thuế quý III/2026 tăng gần 20%",
+          "url": "https://doanhnhan.baophapluat.vn/duong-quang-ngai-qns-uoc-lai-truoc-thue-quy-iii-2026-tang-gan-20-mang-sua-dau-nanh-tiep-tuc-dan-dat.html",
+          "date": "2026-10-15"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi giá bán đường bình quân trong nửa đầu 2027. Không cao hơn mức 15.726 đồng/kg của quý 3/2026 thì luận điểm yếu đi.",
+        "en": "Track the average sugar selling price in H1 2027. Failing to exceed the Q3 2026 level of VND 15,726 per kg would weaken the thesis.",
+        "cn": "跟踪2027年上半年食糖均价。若未高于2026年第三季度的每公斤15,726越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Giá đường hồi phục mở dư địa cải thiện biên lãi",
+        "en": "A sugar price recovery leaves room for better margins",
+        "cn": "糖价回升打开利润率改善空间"
+      },
+      "text": {
+        "vi": "Giá đường trong nước đã hồi từ 16.000-17.000 lên 18.000-19.000 đồng/kg (gồm VAT). Quý 3/2026 công ty còn giao theo hợp đồng cũ giá thấp; khi hợp đồng giá mới chiếm tỷ trọng lớn hơn, lãi mảng đường sẽ cải thiện từ 2027.",
+        "en": "Domestic sugar has recovered from VND 16,000-17,000 to 18,000-19,000 per kg including VAT. In Q3 2026 the company was still delivering older, cheaper contracts; as new-price contracts take a larger share, sugar profit should improve from 2027.",
+        "cn": "国内糖价已从每公斤16,000-17,000越南盾回升至18,000-19,000越南盾（含增值税）。2026年第三季度公司仍在执行低价旧合同；随着新价合同占比提高，糖业利润有望自2027年改善。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Đường Quảng Ngãi (QNS) ước lãi trước thuế quý III/2026 tăng gần 20%",
+          "url": "https://doanhnhan.baophapluat.vn/duong-quang-ngai-qns-uoc-lai-truoc-thue-quy-iii-2026-tang-gan-20-mang-sua-dau-nanh-tiep-tuc-dan-dat.html",
+          "date": "2026-10-15"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Đường Quảng Ngãi (QNS): Lãi 9 tháng vượt 1.400 tỷ đồng nhờ lực đẩy từ Vinasoy, hé lộ dự án Ethanol 1.700 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/duong-quang-ngai-qns-lai-9-thang-vuot-1-400-ty-dong-nho-luc-day-tu-vinasoy-he-lo-dai-du-an-ethanol-1-700-ty-dong.html",
+          "date": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tiến độ ba dự án trong 2027. Mục tiêu vận hành ethanol lùi sau vụ 2028-2029 thì luận điểm yếu đi.",
+        "en": "Track progress on the three projects in 2027. An ethanol start slipping beyond the 2028-2029 season would weaken the thesis.",
+        "cn": "跟踪2027年三个项目进度。若乙醇项目投产晚于2028-2029榨季，论点减弱。"
+      },
+      "title": {
+        "vi": "Cụm dự án An Khê bổ sung công suất đường, điện và ethanol",
+        "en": "An Khe projects add sugar, power and ethanol capacity",
+        "cn": "安溪项目群新增糖、电与乙醇产能"
+      },
+      "text": {
+        "vi": "Nhà máy đường An Khê đang nâng công suất từ 18.000 lên 25.000 tấn mía/ngày, điện sinh khối từ 95 lên 135 MW. Dự án ethanol 1.700 tỷ đồng, 60 triệu lít/năm, hướng tới vận hành vụ 2028-2029, mở thêm nguồn doanh thu từ vùng mía.",
+        "en": "An Khe sugar capacity is being raised from 18,000 to 25,000 tonnes of cane a day and biomass power from 95 to 135 MW. A VND 1,700 bn, 60 million litre ethanol plant targets the 2028-2029 season, adding revenue from the cane base.",
+        "cn": "安溪糖厂日榨能力正从1.8万吨提至2.5万吨甘蔗，生物质发电从95兆瓦扩至135兆瓦。投资17000亿越南盾、年产6000万升的乙醇项目力争2028-2029榨季投产，拓展甘蔗链收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Đường Quảng Ngãi",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://static2.vietstock.vn/vietstock/2026/3/17/4_qns_2026_3_17_8d93bcb_vi_baocaothuongnien_2025.pdf",
+          "date": "2026-03-17"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Đường Quảng Ngãi (QNS): Lãi 9 tháng vượt 1.400 tỷ đồng nhờ lực đẩy từ Vinasoy, hé lộ dự án Ethanol 1.700 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/duong-quang-ngai-qns-lai-9-thang-vuot-1-400-ty-dong-nho-luc-day-tu-vinasoy-he-lo-dai-du-an-ethanol-1-700-ty-dong.html",
+          "date": "2026-10-27"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đường nhập lậu và nguồn cung dư ép mảng đường",
+        "en": "Smuggled and surplus sugar squeeze the sugar arm",
+        "cn": "走私糖与供应过剩挤压糖业"
+      },
+      "text": {
+        "vi": "Lãi trước thuế mảng đường 9 tháng 2026 giảm 29% còn 330 tỷ đồng; đường lậu, đường lỏng và tồn kho cao có thể lại kéo giá xuống.",
+        "en": "Sugar pre-tax profit fell 29% to VND 330 bn in 9M 2026; smuggling, liquid sweeteners and high stocks could push prices down again.",
+        "cn": "2026年前九个月糖业税前利润降29%至3300亿越南盾；走私糖、液体糖浆和高库存可能再度压低糖价。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Đường Quảng Ngãi (QNS): Lãi 9 tháng vượt 1.400 tỷ đồng nhờ lực đẩy từ Vinasoy, hé lộ dự án Ethanol 1.700 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/duong-quang-ngai-qns-lai-9-thang-vuot-1-400-ty-dong-nho-luc-day-tu-vinasoy-he-lo-dai-du-an-ethanol-1-700-ty-dong.html",
+          "date": "2026-10-27"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mảng sữa dẫn dắt, Đường Quảng Ngãi (QNS) được dự báo lãi vượt 1.900 tỷ đồng",
+          "url": "https://nguoiquansat.vn/mang-sua-dan-dat-duong-quang-ngai-qns-duoc-du-bao-lai-vuot-1-900-ty-dong-317992.html",
+          "date": "2026-09-23"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí bán hàng tăng nhanh hơn doanh thu",
+        "en": "Selling costs are rising faster than revenue",
+        "cn": "销售费用增速快于收入"
+      },
+      "text": {
+        "vi": "Chi phí bán hàng quý 3/2026 tăng 37% trong khi doanh thu tăng 14%; cạnh tranh ngành sữa kéo dài sẽ bào mòn lợi nhuận.",
+        "en": "Selling expenses rose 37% in Q3 2026 against 14% revenue growth; prolonged competition in dairy would erode profit.",
+        "cn": "2026年第三季度销售费用增37%，而收入仅增14%；乳品竞争若持续将侵蚀利润。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Chủ hãng sữa Fami lãi ròng gần 450 tỷ đồng trong quý III/2026",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/chu-hang-sua-fami-lai-rong-gan-450-ty-dong-trong-quy-iii2026-bien-loi-nhuan-gop-cai-thien-35289168",
+          "date": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dự án ethanol chưa có hợp đồng bao tiêu",
+        "en": "The ethanol project has no offtake contract yet",
+        "cn": "乙醇项目尚无包销合同"
+      },
+      "text": {
+        "vi": "Vốn đầu tư ethanol dự kiến 1.700 tỷ đồng nhưng chưa ký hợp đồng tiêu thụ; chậm tiến độ hay thiếu đầu ra sẽ làm giảm hiệu quả vốn.",
+        "en": "Ethanol is planned at VND 1,700 bn with no sales contract signed; delays or weak demand would cut returns on that capital.",
+        "cn": "乙醇项目计划投资17000亿越南盾，尚未签订销售合同；进度延误或销路不足将拉低资本回报。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Đường Quảng Ngãi (QNS): Lãi 9 tháng vượt 1.400 tỷ đồng nhờ lực đẩy từ Vinasoy, hé lộ dự án Ethanol 1.700 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/duong-quang-ngai-qns-lai-9-thang-vuot-1-400-ty-dong-nho-luc-day-tu-vinasoy-he-lo-dai-du-an-ethanol-1-700-ty-dong.html",
+          "date": "2026-10-27"
+        }
+      ]
+    }
+  ]
+}

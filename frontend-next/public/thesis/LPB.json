@@ -1,0 +1,174 @@
+{
+  "symbol": "LPB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Cho vay hạ tầng mở rộng tài sản sinh lãi",
+        "en": "Infrastructure loans expand the earning asset base",
+        "cn": "基建贷款扩大生息资产"
+      },
+      "text": {
+        "vi": "Tín dụng quý 3/2026 tăng 12,1% so với quý trước nhờ cho vay dự án hạ tầng ngoài hạn mức. Riêng dư nợ xây dựng tăng 47.800 tỷ đồng. Vào 2027, các khoản vay đã giải ngân có thể đóng góp thu nhập lãi cả kỳ nếu được trả đúng hạn.",
+        "en": "Credit expanded 12.1% QoQ in Q3 2026, helped by infrastructure lending outside the quota. Construction loans alone rose VND 47.8 trillion. Loans already disbursed can provide full-period interest income in 2027 if borrowers pay on schedule.",
+        "cn": "2026年第三季度信贷环比增长12.1%，额度外基建贷款是推动因素。建筑业贷款增加47.8万亿越南盾。若借款人按期还款，已投放贷款可贡献2027年整期利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "LPB Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/lpb-q3-earnings-growth-improves-as-surging-fee-income-and-robust-credit-expansion-offset-nim-compression-higher-credit-costs-earnings-flash"
+        },
+        {
+          "publisher": "Stockbiz (Chứng khoán Nhất Việt)",
+          "title": "LPB 9M2026 business results update",
+          "date": "2026-10-31",
+          "url": "https://stockbiz.vn/en/markets/research/85338"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "LPBank lấy ý kiến cổ đông về tăng vốn điều lệ trong 2027",
+          "date": "2026-12-24",
+          "url": "https://vneconomy.vn/lpbank-lay-y-kien-co-dong-ve-tang-von-dieu-le-trong-2027.htm"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu nhập lãi thuần 2027. Nếu vẫn giảm so với cùng kỳ dù dư nợ tăng, khoản vay mới chưa phát huy hiệu quả.",
+        "en": "Track 2027 net interest income. Continued YoY declines despite higher loan balances weaken the thesis.",
+        "cn": "跟踪2027年净利息收入。若贷款增加而净利息收入继续同比下降，则削弱论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Phí dịch vụ có thể mở rộng thu nhập ngoài lãi",
+        "en": "Service fees could broaden non-interest income",
+        "cn": "服务费有望扩大非利息收入"
+      },
+      "text": {
+        "vi": "Lãi thuần dịch vụ đạt 3.395 tỷ đồng trong quý 3/2026, so với 853 tỷ đồng cùng kỳ, giúp lợi nhuận trước dự phòng tăng 63%. Phần đóng góp tăng mạnh từ dịch vụ khác. Nếu phí loại này lặp lại trong 2027, ngân hàng có thêm nguồn lợi nhuận ngoài cho vay.",
+        "en": "Net service income reached VND 3.395 trillion in Q3 2026 from VND 853 billion a year earlier, helping lift pre-provision profit 63%. Other service fees drove the increase. If repeatable in 2027, those fees would add an earnings stream beyond lending.",
+        "cn": "2026年第三季度服务净收入由上年同期的8,530亿增至3.395万亿越南盾，推动拨备前利润增长63%。增长主要来自其他服务费。若2027年该收入可持续，将拓宽贷款以外的盈利来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "LPB Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/lpb-q3-earnings-growth-improves-as-surging-fee-income-and-robust-credit-expansion-offset-nim-compression-higher-credit-costs-earnings-flash"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "LPB Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261026_LPB_Earnings_Update_Q3_2026.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi thuần dịch vụ quý năm 2027. Nếu trở về 853 tỷ đồng hoặc thấp hơn, khoản tăng năm 2026 khó duy trì.",
+        "en": "Track quarterly 2027 net service income. A return to VND 853 billion or below would show the 2026 uplift did not persist.",
+        "cn": "跟踪2027年季度服务净收入。若回落至8,530亿越南盾或以下，2026年的增量未能持续。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Phương án tăng vốn có thể củng cố năng lực cho vay",
+        "en": "A capital increase could support future lending",
+        "cn": "增资计划有望增强放贷能力"
+      },
+      "text": {
+        "vi": "Vốn điều lệ đạt 29.873 tỷ đồng tại cuối quý 3/2026. LPBank dự kiến xin ý kiến cổ đông về tăng vốn trong quý 1/2027. Nếu phương án có vốn mới thực góp, ngân hàng có thể củng cố bộ đệm trước khi mở rộng dư nợ và thu nhập lãi.",
+        "en": "Charter capital stood at VND 29.873 trillion at end-Q3 2026. LPBank plans a shareholder vote on a capital increase in Q1 2027. Fresh paid-in capital would strengthen loss absorption and could support new loans and associated interest income.",
+        "cn": "2026年第三季度末注册资本为29.873万亿越南盾。LPBank拟于2027年第一季度就增资征求股东意见。若获得新增实缴资本，可增强损失吸收能力并支持放贷及利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "CVS",
+          "title": "LPBank lấy ý kiến cổ đông về tăng vốn điều lệ trong 2027",
+          "url": "https://news.cvs.vn/lpbank-lay-y-kien-co-dong-ve-tang-von-dieu-le-76431"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi nghị quyết quý 1/2027. Nếu chưa công bố phương án có vốn mới thực góp, dư địa cho vay chưa tăng.",
+        "en": "Track the Q1 2027 resolution. A plan without fresh paid-in capital would weaken the lending-capacity case.",
+        "cn": "跟踪2027年第一季度决议。若方案无新增实缴资本，放贷能力的支撑减弱。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dư nợ xây dựng tập trung hơn",
+        "en": "Construction loan concentration rises",
+        "cn": "建筑业贷款集中度上升"
+      },
+      "text": {
+        "vi": "Xây dựng và bất động sản chiếm 24,1% dư nợ quý 3/2026. Nếu tỷ trọng tiếp tục tăng và nợ quá hạn tăng theo, dự phòng sẽ gây sức ép lên lợi nhuận.",
+        "en": "Construction and real estate represented 24.1% of Q3 2026 loans. If their share and arrears both rise, additional provisions could weigh on profit.",
+        "cn": "2026年第三季度建筑及房地产贷款占比达24.1%。若占比及逾期贷款同时上升，新增拨备可能压低利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz (Chứng khoán Nhất Việt)",
+          "title": "LPB 9M2026 business results update",
+          "date": "2026-10-31",
+          "url": "https://stockbiz.vn/en/markets/research/85338"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "LPBank lấy ý kiến cổ đông về tăng vốn điều lệ trong 2027",
+          "date": "2026-12-24",
+          "url": "https://vneconomy.vn/lpbank-lay-y-kien-co-dong-ve-tang-von-dieu-le-trong-2027.htm"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "LPB Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261026_LPB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nguồn vốn đắt làm hẹp NIM",
+        "en": "Costlier funding compresses NIM",
+        "cn": "高成本资金压缩净息差"
+      },
+      "text": {
+        "vi": "Chi phí vốn lên 6,6% và NIM giảm về 2,5% trong quý 3/2026. Nếu NIM tiếp tục xuống dưới 2,5%, tăng dư nợ có thể không đủ phục hồi lãi thuần.",
+        "en": "Funding costs reached 6.6% and NIM fell to 2.5% in Q3 2026. A further drop in NIM could keep net interest income from recovering despite loan growth.",
+        "cn": "2026年第三季度资金成本升至6.6%，净息差降至2.5%。若净息差继续下降，贷款增长也可能无法带动净利息收入复苏。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "LPB Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261026_LPB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bộ đệm nợ xấu giảm",
+        "en": "Bad-loan buffer has thinned",
+        "cn": "不良贷款缓冲收窄"
+      },
+      "text": {
+        "vi": "Nợ xấu lên 1,87% trong quý 3/2026 trong khi bao phủ giảm còn 62,8%. Nếu cả hai chỉ tiêu xấu đi trong 2027, ngân hàng có thể phải tăng dự phòng.",
+        "en": "NPLs reached 1.87% in Q3 2026 as coverage fell to 62.8%. If both metrics deteriorate further in 2027, LPBank may need to raise provisions.",
+        "cn": "2026年第三季度不良率升至1.87%，覆盖率降至62.8%。若两项指标在2027年继续恶化，银行可能需要提高拨备。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "LPB Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/lpb-q3-earnings-growth-improves-as-surging-fee-income-and-robust-credit-expansion-offset-nim-compression-higher-credit-costs-earnings-flash"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "LPB Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261026_LPB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    }
+  ]
+}

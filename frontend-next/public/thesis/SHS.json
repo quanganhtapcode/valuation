@@ -1,0 +1,158 @@
+{
+  "symbol": "SHS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ và doanh thu cho vay năm 2027. Dư nợ xuống dưới 12.435 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track the loan book and lending revenue in 2027. A book below VND 12,435 bn would weaken the thesis.",
+        "cn": "跟踪2027年融资余额和收入。余额低于12.435万亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Cho vay ký quỹ lập đỉnh và còn dư địa so với vốn chủ",
+        "en": "Record margin lending still has room against equity",
+        "cn": "融资余额创新高且相对净资产仍有空间"
+      },
+      "text": {
+        "vi": "Dư nợ cho vay đạt 12.435 tỷ đồng cuối quý 3/2026, tăng 36,1% so với cùng kỳ; doanh thu cho vay quý 3 tăng 33,3% lên 341 tỷ. Dư nợ mới bằng 0,99 lần vốn chủ sở hữu, thấp xa trần 2 lần, nên còn khả năng mở rộng trong 2027.",
+        "en": "Loans reached VND 12,435 bn at end-Q3 2026, up 36.1% year on year, and Q3 lending revenue rose 33.3% to VND 341 bn. The book is 0.99 times equity, well under the 2x cap, leaving room to expand in 2027.",
+        "cn": "2026年第三季度末融资余额12.435万亿越南盾，同比增36.1%；当季融资收入增33.3%至3410亿。余额为净资产的0.99倍，远低于2倍上限，2027年仍可扩张。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – SHS",
+          "date": "2026-10-30",
+          "url": "https://finance.vietstock.vn/downloadedoc/22768"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi lãi vay bình quân hằng quý. Nếu giữa 2027 vẫn từ 9,2% trở lên, luận điểm không còn đúng.",
+        "en": "Track average borrowing cost each quarter. Still 9.2% or higher by mid-2027 would break the thesis.",
+        "cn": "跟踪各季平均借款利率。若2027年中仍不低于9.2%，论点不成立。"
+      },
+      "title": {
+        "vi": "Lãi suất hạ sẽ giảm gánh chi phí vốn đang rất cao",
+        "en": "Lower rates would ease an unusually heavy funding bill",
+        "cn": "利率下行将减轻偏高的资金成本"
+      },
+      "text": {
+        "vi": "Lãi vay bình quân quý 3/2026 lên 9,2%/năm trên nợ vay ngắn hạn 15.935 tỷ đồng. Từ tháng 10/2026, Ngân hàng Nhà nước yêu cầu giảm lãi suất huy động; vì toàn bộ nợ là ngắn hạn, chi phí có thể được định giá lại thấp hơn trong các quý tới.",
+        "en": "Average borrowing cost reached 9.2% in Q3 2026 on VND 15,935 bn of short-term debt. The central bank has pushed deposit rates down since October 2026, and with all debt short-term, costs can reprice lower in coming quarters.",
+        "cn": "2026年第三季度平均借款利率达9.2%，短期借款15.935万亿越南盾。越南央行自2026年10月起推动存款利率下调，由于债务全为短期，未来几个季度成本可望下调。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – SHS",
+          "date": "2026-10-30",
+          "url": "https://finance.vietstock.vn/downloadedoc/22768"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi cổ tức và lãi từ danh mục FVTPL hằng quý. Xuống dưới 98 tỷ đồng (mức quý 2/2026) trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track quarterly FVTPL dividend and interest income. Falling below VND 98 bn (the Q2 2026 level) in 2027 would weaken the thesis.",
+        "cn": "跟踪各季FVTPL股息利息收入。2027年若低于980亿越南盾（2026年第二季度水平）将削弱论点。"
+      },
+      "title": {
+        "vi": "Danh mục trái phiếu lớn tạo thêm nguồn thu lãi",
+        "en": "A large bond book adds a stream of interest income",
+        "cn": "大规模债券组合带来利息收入来源"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, SHS nắm 5.875 tỷ đồng trái phiếu, chiếm 70,3% danh mục FVTPL, tăng từ 43,7% đầu năm. Cổ tức và tiền lãi từ danh mục đạt 150 tỷ đồng trong quý 3, so với 98 tỷ ở quý 2, giúp bù một phần chi phí vốn và bớt phụ thuộc vào giá cổ phiếu.",
+        "en": "SHS held VND 5,875 bn of bonds at end-Q3 2026, 70.3% of its FVTPL book against 43.7% at the start of the year. Dividend and interest income was VND 150 bn in Q3, up from 98 bn in Q2, offsetting part of funding costs with less reliance on share prices.",
+        "cn": "2026年第三季度末SHS持有债券5.875万亿越南盾，占FVTPL组合70.3%，年初为43.7%。第三季度股息利息收入1500亿，高于第二季度的980亿，可抵消部分资金成本并降低对股价的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – SHS",
+          "date": "2026-10-30",
+          "url": "https://finance.vietstock.vn/downloadedoc/22768"
+        },
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q2/2026 – SHS",
+          "date": "2026-08-17",
+          "url": "https://finance.vietstock.vn/downloadedoc/21677"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí lãi vay đã vượt doanh thu cho vay ký quỹ",
+        "en": "Interest expense now exceeds margin lending revenue",
+        "cn": "利息支出已超过融资收入"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay quý 3/2026 tăng 386,3% lên 349 tỷ đồng, cao hơn doanh thu cho vay 341 tỷ; lãi trước thuế 9 tháng giảm 55% còn 621 tỷ.",
+        "en": "Q3 2026 interest expense jumped 386.3% to VND 349 bn, above VND 341 bn of lending revenue; nine-month pre-tax profit fell 55% to VND 621 bn.",
+        "cn": "2026年第三季度利息支出增386.3%至3490亿越南盾，超过3410亿融资收入；前9个月税前利润降55%至6210亿。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – SHS",
+          "date": "2026-10-30",
+          "url": "https://finance.vietstock.vn/downloadedoc/22768"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Danh mục tự doanh đang lỗ chưa thực hiện",
+        "en": "The trading book carries unrealised losses",
+        "cn": "自营组合仍有浮亏"
+      },
+      "text": {
+        "vi": "Đánh giá lại danh mục FVTPL âm 451 tỷ đồng trong quý 3/2026, lỗ chưa thực hiện còn 323 tỷ; lợi suất trái phiếu và giá cổ phiếu có thể làm lỗ tăng.",
+        "en": "FVTPL revaluation cost VND 451 bn in Q3 2026, leaving a VND 323 bn unrealised loss; bond yields and share prices could deepen it.",
+        "cn": "2026年第三季度FVTPL重估净亏4510亿越南盾，浮亏余3230亿；债券收益率和股价波动可能使亏损扩大。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – SHS",
+          "date": "2026-10-30",
+          "url": "https://finance.vietstock.vn/downloadedoc/22768"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch tăng vốn chưa triển khai, có thể khó bán",
+        "en": "The capital raise is still pending and may not sell",
+        "cn": "增资计划尚未实施且可能难以发行"
+      },
+      "text": {
+        "vi": "Đợt bán riêng lẻ 47 triệu cổ phiếu có giá sàn 14.011 đồng, cao hơn thị giá 12.600 đồng ngày 20/10/2026; chậm tăng vốn buộc công ty tiếp tục dựa vào nợ vay.",
+        "en": "A 47-million-share placement has a VND 14,011 floor, above the VND 12,600 share price on 20 October 2026; delay would keep the firm reliant on debt.",
+        "cn": "4700万股定向增发底价14011越南盾，高于2026年10月20日股价12600越南盾；增资延迟将使公司继续依赖借款。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – SHS",
+          "date": "2026-10-30",
+          "url": "https://finance.vietstock.vn/downloadedoc/22768"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp Luật)",
+          "title": "Phân bổ hàng triệu cổ phiếu ESOP cho lãnh đạo, SHS tiến tới mốc vốn vạn tỷ",
+          "date": "2026-09-19",
+          "url": "https://doanhnhan.baophapluat.vn/phan-bo-hang-trieu-co-phieu-esop-cho-lanh-dao-chung-khoan-sai-gon-ha-noi-shs-tien-toi-moc-von-van-ty.html"
+        }
+      ]
+    }
+  ]
+}

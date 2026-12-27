@@ -1,0 +1,152 @@
+{
+  "symbol": "DXG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi mốc bàn giao The Privé. Nếu chưa bàn giao trong nửa cuối 2027, luận điểm yếu đi.",
+        "en": "Watch The Privé handover date. No handovers by the second half of 2027 would weaken the thesis.",
+        "cn": "关注The Privé交付时点。若2027年下半年仍未交付则论点削弱。"
+      },
+      "title": {
+        "vi": "Bàn giao The Privé mở chu kỳ doanh thu mới từ 2027",
+        "en": "The Privé handovers open a new revenue cycle from 2027",
+        "cn": "The Privé交付自2027年开启新收入周期"
+      },
+      "text": {
+        "vi": "Người mua trả trước đạt kỷ lục 9.057 tỷ đồng cuối quý 3/2026, gấp 3 lần cùng kỳ, chủ yếu từ The Privé. Bàn giao dự kiến từ quý 2/2027, đưa doanh thu 2027 được dự báo tăng 30% lên 4.360 tỷ đồng.",
+        "en": "Buyer advances hit a record VND 9,057 bn at end-Q3 2026, three times a year earlier, mostly from The Privé. Handovers are due from Q2 2027, with 2027 revenue forecast up 30% to VND 4,360 bn.",
+        "cn": "2026年第三季度末预收款创纪录达90,570亿越南盾，为上年同期三倍，主要来自The Privé。预计2027年第二季度起交付，2027年收入预计增长30%至43,600亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Quý III/2026 – DXG",
+          "date": "2026-11-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261127_DXG_Bao_cao_cap_nhat_KQKD_Quy_3_Nam_2026.pdf"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Hơn 1.500 căn The Privé đã bán, Bluemarq Group (DXG) được dự báo lãi hơn 1.500 tỷ năm 2027",
+          "date": "2026-08-25",
+          "url": "https://nguoiquansat.vn/hon-1-500-can-the-prive-da-ban-bluemarq-group-dxg-duoc-du-bao-lai-hon-1-500-ty-dong-nam-2027-312497.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi pháp lý và mở bán Gem Premium, Opal. Chưa mở bán dự án nào trước cuối 2028 làm yếu luận điểm.",
+        "en": "Track approvals and launches of Gem Premium and Opal. No launch by end-2028 weakens the thesis.",
+        "cn": "跟踪Gem Premium与Opal的审批和开盘。若2028年底前均未开盘则论点削弱。"
+      },
+      "title": {
+        "vi": "Quỹ dự án tại TP.HCM và vùng ven nối dài nguồn bán",
+        "en": "Projects in and around HCMC extend the sales pipeline",
+        "cn": "胡志明市及周边项目延续销售储备"
+      },
+      "text": {
+        "vi": "Các dự án Opal và DXH Park tại khu vực Bình Dương cũ được dự báo mang về khoảng 38.000 tỷ đồng tiền bán hàng trong 2028–2032. Gem Premium (khoảng 2.600 căn) là nguồn bổ sung khi hoàn tất pháp lý.",
+        "en": "The Opal and DXH Park projects in former Binh Duong are forecast to bring about VND 38 trillion of sales in 2028–2032. Gem Premium (about 2,600 units) adds to this once its legal work is done.",
+        "cn": "原平阳地区的Opal和DXH Park项目预计2028至2032年带来约38万亿越南盾销售额。Gem Premium（约2,600套）在完成法律手续后将提供增量。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Hơn 1.500 căn The Privé đã bán, Bluemarq Group (DXG) được dự báo lãi hơn 1.500 tỷ năm 2027",
+          "date": "2026-08-25",
+          "url": "https://nguoiquansat.vn/hon-1-500-can-the-prive-da-ban-bluemarq-group-dxg-duoc-du-bao-lai-hon-1-500-ty-dong-nam-2027-312497.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi nợ vay trên vốn chủ. Vượt 40% trong 2027 làm yếu luận điểm.",
+        "en": "Track debt to equity. A ratio above 40% in 2027 would weaken the thesis.",
+        "cn": "跟踪借款与权益之比。若2027年超过40%则论点削弱。"
+      },
+      "title": {
+        "vi": "Đòn bẩy thấp tạo dư địa vốn cho đợt triển khai mới",
+        "en": "Low leverage leaves room to fund the next projects",
+        "cn": "低杠杆为新项目留出融资空间"
+      },
+      "text": {
+        "vi": "Tổng vay 5.576 tỷ đồng, bằng 26% vốn chủ, gần cân bằng với tiền và đầu tư ngắn hạn 5.107 tỷ đồng tại quý 3/2026. Nợ ròng khoảng 470 tỷ đồng giúp công ty còn dư địa vay để triển khai dự án trong 2027–2028.",
+        "en": "Borrowings of VND 5,576 bn (26% of equity) were nearly matched by VND 5,107 bn of cash and short-term investments at Q3 2026. Net debt of about VND 470 bn leaves room to borrow for project work in 2027–2028.",
+        "cn": "2026年第三季度借款55,760亿越南盾（权益的26%），与51,070亿越南盾现金及短期投资基本相当。净债务仅约4,700亿越南盾，2027至2028年开发项目仍有举债空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Quý III/2026 – DXG",
+          "date": "2026-11-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261127_DXG_Bao_cao_cap_nhat_KQKD_Quy_3_Nam_2026.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận về cổ đông công ty mẹ còn rất mỏng",
+        "en": "Profit left for parent shareholders is very thin",
+        "cn": "归属母公司股东的利润很薄"
+      },
+      "text": {
+        "vi": "Lãi công ty mẹ 9 tháng 2026 chỉ 106 tỷ đồng, giảm 52%, do cổ đông thiểu số hưởng 58% lợi nhuận; cả năm được dự báo khoảng 135 tỷ đồng.",
+        "en": "9M 2026 profit to the parent fell 52% to VND 106 bn as minorities took 58% of earnings; the full year is forecast at about VND 135 bn.",
+        "cn": "2026年前九个月归母利润下降52%至1,060亿越南盾，少数股东占利润58%；全年预计约1,350亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Quý III/2026 – DXG",
+          "date": "2026-11-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261127_DXG_Bao_cao_cap_nhat_KQKD_Quy_3_Nam_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dòng tiền âm và phải thu lớn",
+        "en": "Negative cash flow and large receivables",
+        "cn": "现金流为负且应收款庞大"
+      },
+      "text": {
+        "vi": "Dòng tiền thuần 9 tháng âm 1.837 tỷ đồng, tiền mặt còn 1.309 tỷ đồng, trong khi phải thu ngắn hạn lên 14.589 tỷ đồng, bằng 35% tổng tài sản.",
+        "en": "Net cash flow was minus VND 1,837 bn in 9M, leaving VND 1,309 bn of cash, while short-term receivables reached VND 14,589 bn, 35% of assets.",
+        "cn": "前九个月净现金流为负18,370亿越南盾，现金余13,090亿越南盾；短期应收款达145,890亿越南盾，占总资产35%。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Quý III/2026 – DXG",
+          "date": "2026-11-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261127_DXG_Bao_cao_cap_nhat_KQKD_Quy_3_Nam_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi vay mua nhà cao làm sức mua yếu",
+        "en": "High mortgage rates are weighing on demand",
+        "cn": "高房贷利率抑制需求"
+      },
+      "text": {
+        "vi": "Doanh thu quý 3/2026 giảm 36% còn 683 tỷ đồng khi người mua thận trọng; lãi suất cao kéo dài sẽ làm chậm mở bán và thu tiền.",
+        "en": "Q3 2026 revenue fell 36% to VND 683 bn as buyers held back; persistently high rates would slow launches and collections.",
+        "cn": "购房者观望使2026年第三季度收入下降36%至6,830亿越南盾；利率持续高企将拖慢开盘与回款。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Quý III/2026 – DXG",
+          "date": "2026-11-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261127_DXG_Bao_cao_cap_nhat_KQKD_Quy_3_Nam_2026.pdf"
+        }
+      ]
+    }
+  ]
+}

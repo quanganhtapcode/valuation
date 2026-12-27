@@ -1,0 +1,158 @@
+{
+  "symbol": "BAF",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng bán nửa đầu 2027 dưới 1 triệu con sẽ làm yếu luận điểm.",
+        "en": "Fewer than 1 million pigs sold in H1 2027 would weaken the thesis.",
+        "cn": "2027年上半年销量低于100万头将削弱论点。"
+      },
+      "title": {
+        "vi": "Trại mới nâng công suất, sản lượng heo tăng mạnh",
+        "en": "New farms ramp up and lift pig sales sharply",
+        "cn": "新猪场爬坡，生猪销量大增"
+      },
+      "text": {
+        "vi": "Sản lượng heo bán 9 tháng 2026 tăng 55%. Các trại vận hành trong 2026, riêng Tây An Khánh khoảng 150.000 heo/năm, được dự báo đưa sản lượng 2027 lên khoảng 2,05 triệu con, là động lực chính của doanh thu.",
+        "en": "Pig sales volume rose 55% in the first nine months of 2026. Farms opened in 2026, including Tay An Khanh at about 150,000 pigs a year, are forecast to lift 2027 sales to about 2.05 million head, the main revenue driver.",
+        "cn": "2026年前九个月生猪销量增长55%。2026年投产的猪场（其中Tay An Khanh年产约15万头）预计推动2027年销量升至约205万头，是收入增长的主要动力。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "BAF (Q3/2026): Doanh thu tăng mạnh, lãi vay bào mòn lợi nhuận",
+          "date": "2026-12-09",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/BAF-Capnhat26Q3"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý trong 2027 không vượt mức 16,5% của quý 3/2026.",
+        "en": "Quarterly gross margin in 2027 staying at or below Q3 2026's 16.5%.",
+        "cn": "2027年季度毛利率未超过2026年三季度的16.5%。"
+      },
+      "title": {
+        "vi": "Quy mô lớn hơn giúp hạ chi phí cố định mỗi con",
+        "en": "Greater scale lowers fixed cost per pig",
+        "cn": "规模扩大摊薄每头固定成本"
+      },
+      "text": {
+        "vi": "Khi trại đã vận hành nâng tỷ lệ sử dụng chuồng trong 2027, chi phí cố định trên mỗi con được dự báo giảm. Lợi nhuận sau thuế cổ đông mẹ có thể đạt khoảng 1.112 tỷ đồng, so với 318 tỷ đồng dự báo cho 2026, nếu giá heo phục hồi.",
+        "en": "As operating farms fill more pens in 2027, fixed cost per pig is forecast to fall. Profit to parent shareholders could reach about VND 1,112 bn, against a forecast VND 318 bn for 2026, if hog prices recover.",
+        "cn": "随着现有猪场2027年提高栏舍利用率，单头固定成本预计下降。若猪价回升，归母税后利润有望达约1.112万亿越南盾，而2026年预计为3180亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "BAF (Q3/2026): Doanh thu tăng mạnh, lãi vay bào mòn lợi nhuận",
+          "date": "2026-12-09",
+          "url": "https://www.dsc.com.vn/en/bao-cao-phan-tich/BAF-Capnhat26Q3"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Đến cuối 2027 dự án Muyuan và nhà máy thức ăn thứ ba chưa có tiến độ rõ ràng.",
+        "en": "No clear progress on the Muyuan project and third feed mill by end-2027.",
+        "cn": "到2027年底牧原项目和第三座饲料厂仍无明确进展。"
+      },
+      "title": {
+        "vi": "Chuỗi 3F và dự án trại cao tầng mở rộng dài hạn",
+        "en": "Integrated chain and high-rise farms extend growth",
+        "cn": "一体化产业链与高层猪舍拓展长期增长"
+      },
+      "text": {
+        "vi": "BAF đặt mục tiêu 2,5 triệu heo thịt vào 2030 nhờ dự án trại cao tầng với Muyuan (64.000 nái, nhà máy thức ăn 600.000 tấn/năm), cùng nhà máy thức ăn thứ ba 300.000 tấn. Tự chủ thức ăn giúp kiểm soát giá thành.",
+        "en": "BAF targets 2.5 million market pigs by 2030 through a high-rise farm project with Muyuan (64,000 sows and a 600,000-tonne feed mill) and a third 300,000-tonne feed mill. In-house feed helps control costs.",
+        "cn": "BAF目标2030年出栏商品猪250万头，依托与牧原合作的高层猪舍项目（母猪6.4万头、年产60万吨饲料厂）及第三座30万吨饲料厂。饲料自给有助于控制成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "BAF: Tiếp tục mở rộng quy mô trang trại; mảng 3F bước vào giai đoạn hái quả",
+          "date": "2026-01-15",
+          "url": "https://finance.vietstock.vn/downloadedoc/18571"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá heo hơi thấp làm mỏng hoặc xóa lợi nhuận",
+        "en": "Weak hog prices can thin or erase profit",
+        "cn": "生猪价格低迷可能吞噬利润"
+      },
+      "text": {
+        "vi": "Giá heo hơi ngày 25/12/2026 chỉ 48.000–52.000 đồng/kg; nếu giá không hồi phục sau Tết khi nguồn cung tăng, lợi nhuận 2027 có thể thấp xa dự báo.",
+        "en": "Live hog prices were only VND 48,000–52,000 per kg on 25 December 2026; no recovery after Tet, as supply rises, would leave 2027 profit far below forecasts.",
+        "cn": "2026年12月25日生猪价格仅每公斤4.8万至5.2万越南盾；若春节后供应增加而价格不回升，2027年利润可能远低于预期。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Lào Cai",
+          "title": "Giá lợn hơi hôm nay 25/12: Ba địa phương giảm, về mức 49.000 đồng/kg",
+          "date": "2026-12-25",
+          "url": "https://baolaocai.vn/gia-lon-hoi-hom-nay-2512-ba-dia-phuong-giam-ve-muc-49000-dongkg-post918443.html"
+        },
+        {
+          "publisher": "DSC",
+          "title": "BAF (Q3/2026): Doanh thu tăng mạnh, lãi vay bào mòn lợi nhuận",
+          "date": "2026-12-09",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/BAF-Capnhat26Q3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi vay bào mòn lợi nhuận và dòng tiền",
+        "en": "Interest costs eat into profit and cash flow",
+        "cn": "利息支出侵蚀利润与现金流"
+      },
+      "text": {
+        "vi": "Lãi vay quý 3/2026 là 141,8 tỷ đồng, bằng 6,9% doanh thu, trong khi lãi trước thuế chỉ 20,5 tỷ đồng; chi đầu tư mở rộng còn gây áp lực dòng tiền.",
+        "en": "Q3 2026 interest expense was VND 141.8 bn, 6.9% of revenue, against pre-tax profit of just VND 20.5 bn, while expansion spending still strains cash flow.",
+        "cn": "2026年三季度利息支出1418亿越南盾，占收入6.9%，而税前利润仅205亿越南盾；扩张投资继续压迫现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "BAF (Q3/2026): Doanh thu tăng mạnh, lãi vay bào mòn lợi nhuận",
+          "date": "2026-12-09",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/BAF-Capnhat26Q3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch bệnh làm gián đoạn đàn và kế hoạch",
+        "en": "Disease could disrupt herds and the plan",
+        "cn": "疫病可能打乱猪群和计划"
+      },
+      "text": {
+        "vi": "Dịch tả heo châu Phi hoặc thời tiết xấu có thể làm chậm nhập đàn và xuất bán, khiến sản lượng 2027 thấp hơn mức 2,05 triệu con được dự báo.",
+        "en": "African swine fever or severe weather could slow restocking and sales, leaving 2027 volume short of the forecast 2.05 million head.",
+        "cn": "非洲猪瘟或恶劣天气可能拖慢补栏和出栏，使2027年销量低于预计的205万头。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "BAF: Tiếp tục mở rộng quy mô trang trại; mảng 3F bước vào giai đoạn hái quả",
+          "date": "2026-01-15",
+          "url": "https://finance.vietstock.vn/downloadedoc/18571"
+        },
+        {
+          "publisher": "DSC",
+          "title": "BAF (Q3/2026): Doanh thu tăng mạnh, lãi vay bào mòn lợi nhuận",
+          "date": "2026-12-09",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/BAF-Capnhat26Q3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "symbol": "PHR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền đền bù ghi nhận trong 2027 thấp hơn 1.000 tỷ đồng.",
+        "en": "Land compensation booked in 2027 falls below VND 1,000 bn.",
+        "cn": "2027年确认的土地补偿低于1万亿越南盾。"
+      },
+      "title": {
+        "vi": "Tiền đền bù đất khu công nghiệp dồn vào 2027",
+        "en": "Industrial park land payments peak in 2027",
+        "cn": "工业园土地补偿在2027年集中"
+      },
+      "text": {
+        "vi": "Hai dự án VSIP III và Bắc Tân Uyên 1 được dự báo mang về khoảng 1.000 tỷ đồng và 870 tỷ đồng trong 2027; tổng tiền đền bù 2026-2028 hơn 3.700 tỷ đồng. Khoản này nâng mạnh lợi nhuận và tiền mặt, nhưng không lặp lại.",
+        "en": "The VSIP III and Bac Tan Uyen 1 parks are forecast to bring about VND 1,000 bn and VND 870 bn in 2027, with over VND 3,700 bn of compensation across 2026-2028. This sharply lifts profit and cash, but is one-off.",
+        "cn": "VSIP三期和北新渊一号园区预计2027年分别带来约1万亿和8700亿越南盾补偿，2026至2028年合计超3.7万亿越南盾。这将大幅增厚利润和现金，但属一次性收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Nhường đất cho hai dự án KCN, Cao su Phước Hòa được dự báo lãi vượt cả doanh thu trong năm 2027",
+          "date": "2026-12-21",
+          "url": "https://kinhtechungkhoan.vn/nhuong-dat-cho-hai-du-an-kcn-cao-su-phuoc-hoa-phr-duoc-du-bao-lai-vuot-ca-doanh-thu-trong-nam-2027"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tân Lập 1 chưa được chấp thuận chủ trương đầu tư trước cuối 2027.",
+        "en": "Tan Lap 1 lacks investment approval by end-2027.",
+        "cn": "到2027年底新立一号仍未获投资立项批准。"
+      },
+      "title": {
+        "vi": "Quỹ đất khu công nghiệp tạo nguồn thu dài hạn",
+        "en": "Industrial park land builds long-term income",
+        "cn": "工业园土地构筑长期收入"
+      },
+      "text": {
+        "vi": "Công ty đang làm quy hoạch cho Tân Lập 1, Bắc Tân Uyên 2 và các dự án khác, trong đó Tân Lập 1 dự kiến cho thuê từ 2028. PHR còn nắm 32,85% Khu công nghiệp Nam Tân Uyên, góp 56 tỷ đồng lãi trong nửa đầu 2026.",
+        "en": "Planning is under way for Tan Lap 1, Bac Tan Uyen 2 and other parks, with Tan Lap 1 leasing expected from 2028. PHR also owns 32.85% of Nam Tan Uyen Industrial Park, which contributed VND 56 bn of profit in H1 2026.",
+        "cn": "公司正为新立一号、北新渊二号等园区编制规划，其中新立一号预计2028年起招租。PHR还持有南新渊工业园32.85%股份，2026年上半年贡献利润560亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "PHR báo lãi vượt kế hoạch năm sau 9 tháng, đẩy mạnh mở rộng quỹ đất công nghiệp",
+          "url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Q2/2026 – PHR",
+          "date": "2026-08-12",
+          "url": "https://finance.vietstock.vn/downloadedoc/21574"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Nhường đất cho hai dự án KCN, Cao su Phước Hòa được dự báo lãi vượt cả doanh thu trong năm 2027",
+          "date": "2026-12-21",
+          "url": "https://kinhtechungkhoan.vn/nhuong-dat-cho-hai-du-an-kcn-cao-su-phuoc-hoa-phr-duoc-du-bao-lai-vuot-ca-doanh-thu-trong-nam-2027"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức thực chi cho 2026 dưới 340 tỷ đồng.",
+        "en": "Dividends paid for 2026 fall short of VND 340 bn.",
+        "cn": "2026年度实际分红低于3400亿越南盾。"
+      },
+      "title": {
+        "vi": "Tiền ròng lớn hỗ trợ cổ tức và đầu tư",
+        "en": "Large net cash backs dividends and investment",
+        "cn": "大额净现金支撑分红和投资"
+      },
+      "text": {
+        "vi": "Giữa 2026, tiền ròng đạt 2.505 tỷ đồng, nợ vay chỉ 160 tỷ đồng; lãi tiền gửi 6 tháng 68,6 tỷ đồng, tăng 41,6%. Đại hội cổ đông đặt kế hoạch cổ tức 2026 tối thiểu 340 tỷ đồng, so với 189,7 tỷ đồng cho 2025.",
+        "en": "Net cash was VND 2,505 bn at mid-2026 against debt of only VND 160 bn, and H1 deposit interest rose 41.6% to VND 68.6 bn. The shareholder-approved plan sets at least VND 340 bn of 2026 dividends, up from VND 189.7 bn for 2025.",
+        "cn": "2026年中净现金2.505万亿越南盾，借款仅1600亿越南盾，上半年存款利息增41.6%至686亿越南盾。股东大会计划2026年分红至少3400亿越南盾，2025年为1897亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Q2/2026 – PHR",
+          "date": "2026-08-12",
+          "url": "https://finance.vietstock.vn/downloadedoc/21574"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đền bù chậm thu hoặc lùi thời điểm",
+        "en": "Land payments arrive late",
+        "cn": "土地补偿回款延迟"
+      },
+      "text": {
+        "vi": "Đến cuối quý III/2026 mới thu khoảng 281 trên 637 tỷ đồng đền bù đã ghi nhận. Chậm thanh toán gây áp lực dòng tiền; thủ tục đất đai kéo dài còn có thể làm chậm ghi nhận các khoản đền bù mới.",
+        "en": "By end-Q3 2026, PHR had collected about VND 281 bn of VND 637 bn in recognized compensation. Late payments pressure cash flow, while land procedures could delay recognition of new compensation.",
+        "cn": "截至2026年第三季度末，PHR已确认的6370亿越南盾补偿仅收回约2810亿。付款延迟会影响现金流，土地手续拖延也可能推迟确认新增补偿。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Nhường đất cho hai dự án KCN, Cao su Phước Hòa được dự báo lãi vượt cả doanh thu trong năm 2027",
+          "date": "2026-12-21",
+          "url": "https://kinhtechungkhoan.vn/nhuong-dat-cho-hai-du-an-kcn-cao-su-phuoc-hoa-phr-duoc-du-bao-lai-vuot-ca-doanh-thu-trong-nam-2027"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mảng cao su thu hẹp",
+        "en": "Shrinking rubber business",
+        "cn": "橡胶主业收缩"
+      },
+      "text": {
+        "vi": "Bàn giao đất làm giảm sản lượng mủ, cộng giá bán được dự báo giảm khoảng 3%, có thể khiến doanh thu cao su 2027 giảm tới 25%.",
+        "en": "Land handovers cut latex output and, with prices forecast to ease about 3%, rubber revenue could fall by up to 25% in 2027.",
+        "cn": "交地使胶乳产量下降，加之售价预计回落约3%，2027年橡胶收入可能减少多达25%。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Nhường đất cho hai dự án KCN, Cao su Phước Hòa được dự báo lãi vượt cả doanh thu trong năm 2027",
+          "date": "2026-12-21",
+          "url": "https://kinhtechungkhoan.vn/nhuong-dat-cho-hai-du-an-kcn-cao-su-phuoc-hoa-phr-duoc-du-bao-lai-vuot-ca-doanh-thu-trong-nam-2027"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền thuê đất tăng mạnh",
+        "en": "Sharply higher land rent",
+        "cn": "土地租金大幅上涨"
+      },
+      "text": {
+        "vi": "Cơ quan thuế thông báo tiền thuê đất 2026 là 413,8 tỷ đồng, đơn giá gấp khoảng 5,6 lần; mức công ty đề nghị xem xét lại này có thể làm giá vốn tăng đáng kể.",
+        "en": "Tax authorities billed VND 413.8 bn of 2026 land rent, at about 5.6 times the old unit rate; the company is contesting it, and costs could rise materially.",
+        "cn": "税务部门通知2026年土地租金4138亿越南盾，单价约为此前5.6倍；公司已提请复核，成本可能明显上升。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Q2/2026 – PHR",
+          "date": "2026-08-12",
+          "url": "https://finance.vietstock.vn/downloadedoc/21574"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Nhường đất cho hai dự án KCN, Cao su Phước Hòa được dự báo lãi vượt cả doanh thu trong năm 2027",
+          "date": "2026-12-21",
+          "url": "https://kinhtechungkhoan.vn/nhuong-dat-cho-hai-du-an-kcn-cao-su-phuoc-hoa-phr-duoc-du-bao-lai-vuot-ca-doanh-thu-trong-nam-2027"
+        }
+      ]
+    }
+  ]
+}

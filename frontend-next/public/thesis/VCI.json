@@ -1,0 +1,151 @@
+{
+  "symbol": "VCI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu tư vấn và bảo lãnh từng quý năm 2027. Hai quý liền dưới 131 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track quarterly advisory and underwriting revenue in 2027. Two straight quarters below VND 131 bn would weaken the thesis.",
+        "cn": "跟踪2027年各季顾问及承销收入。连续两季低于1310亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Danh mục tư vấn đã ký mở đường cho phí ngân hàng đầu tư",
+        "en": "Signed advisory mandates open up investment banking fees",
+        "cn": "已签约顾问项目为投行收入打开空间"
+      },
+      "text": {
+        "vi": "Công ty cho biết danh mục thương vụ đã ký khoảng 400-500 triệu USD. Doanh thu tư vấn và bảo lãnh quý 3/2026 đạt 131 tỷ đồng, cao nhất sáu quý, so với 8 tỷ cùng kỳ. Làn sóng IPO và niêm yết mới giúp chuyển danh mục này thành phí trong 2027.",
+        "en": "The firm has cited about USD 400-500 million of signed deals. Advisory and underwriting revenue reached VND 131 bn in Q3 2026, a six-quarter high, against VND 8 bn a year earlier. A wave of IPOs and listings can turn the pipeline into fees in 2027.",
+        "cn": "公司称已签约项目规模约4亿至5亿美元。2026年第三季度顾问及承销收入1310亿越南盾，为六个季度最高，上年同期仅80亿。IPO与新上市热潮有助于该储备项目在2027年转化为费用收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – VCI",
+          "date": "2026-10-22",
+          "url": "https://finance.vietstock.vn/downloadedoc/22604"
+        },
+        {
+          "publisher": "SHS Research",
+          "title": "Ngành Chứng khoán: triển vọng 2027",
+          "url": "https://finance.vietstock.vn/downloadedoc/23437"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ cho vay. Nếu cuối 2027 vẫn quanh 17.308 tỷ đồng, dư địa vốn chưa tạo thêm lợi nhuận.",
+        "en": "Track the loan book. If it is still around VND 17,308 bn at end-2027, the spare capital is not adding profit.",
+        "cn": "跟踪融资余额。若2027年末仍在17.308万亿越南盾左右，说明闲置空间未带来增量利润。"
+      },
+      "title": {
+        "vi": "Vốn chủ lớn hơn để lại nhiều dư địa cho vay ký quỹ",
+        "en": "A larger equity base leaves ample room for margin lending",
+        "cn": "更大的净资产为融资业务留出充足空间"
+      },
+      "text": {
+        "vi": "Vốn chủ sở hữu tăng 33,8% so với cùng kỳ lên 16.948 tỷ đồng cuối quý 3/2026. Dư nợ 17.308 tỷ mới bằng 1,02 lần vốn chủ, còn khoảng 16.600 tỷ dư địa đến trần 2 lần. Doanh thu cho vay quý 3 đạt 472 tỷ đồng, tăng 50,5%.",
+        "en": "Equity rose 33.8% year on year to VND 16,948 bn at end-Q3 2026. The VND 17,308 bn loan book is only 1.02 times equity, leaving about VND 16,600 bn of room to the 2x cap. Q3 lending revenue rose 50.5% to VND 472 bn.",
+        "cn": "2026年第三季度末净资产同比增33.8%至16.948万亿越南盾。融资余额17.308万亿仅为净资产的1.02倍，距2倍上限尚有约16.6万亿空间。第三季度融资收入增长50.5%至4720亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – VCI",
+          "date": "2026-10-22",
+          "url": "https://finance.vietstock.vn/downloadedoc/22604"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thị phần HOSE và doanh thu môi giới đến tháng 9/2027. Thị phần dưới 7% sẽ làm yếu luận điểm.",
+        "en": "Track HOSE share and brokerage revenue to September 2027. A share below 7% would weaken the thesis.",
+        "cn": "跟踪至2027年9月的HOSE份额和经纪收入。份额低于7%将削弱论点。"
+      },
+      "title": {
+        "vi": "Thị phần hạng 4 đón dòng vốn nâng hạng FTSE",
+        "en": "A number-four broker positioned for FTSE upgrade flows",
+        "cn": "第四大券商有望承接富时升级资金"
+      },
+      "text": {
+        "vi": "Thị phần môi giới HOSE quý 3/2026 tăng lên 7,80% từ 7%, đứng thứ 4, với thế mạnh khách hàng tổ chức. Cổ phiếu Việt Nam được đưa vào rổ FTSE theo bốn đợt, từ 10% đến đủ 100% tỷ trọng vào tháng 9/2027, hỗ trợ giao dịch của khối ngoại.",
+        "en": "HOSE brokerage share rose to 7.80% from 7% in Q3 2026, ranking fourth, with a strong institutional client base. Vietnamese stocks enter FTSE indices in four steps, from 10% to the full weight by September 2027, supporting foreign trading.",
+        "cn": "2026年第三季度HOSE经纪份额由7%升至7.80%，排名第四，机构客户是其强项。越南股票分四步纳入富时指数，权重从10%起，到2027年9月达到100%，有利于外资交易。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – VCI",
+          "date": "2026-10-22",
+          "url": "https://finance.vietstock.vn/downloadedoc/22604"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí lãi vay tăng nhanh hơn thu từ cho vay",
+        "en": "Interest costs are rising faster than lending income",
+        "cn": "利息成本增速快于融资收入"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay quý 3/2026 tăng 101,1% lên 385 tỷ đồng, còn doanh thu cho vay tăng 50,5%; lãi vay bình quân lên 6,9% từ 6,4% ở quý 2.",
+        "en": "Q3 2026 interest expense rose 101.1% to VND 385 bn while lending revenue rose 50.5%; average borrowing cost climbed to 6.9% from 6.4% in Q2.",
+        "cn": "2026年第三季度利息支出增101.1%至3850亿越南盾，融资收入仅增50.5%；平均借款利率由第二季度的6.4%升至6.9%。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – VCI",
+          "date": "2026-10-22",
+          "url": "https://finance.vietstock.vn/downloadedoc/22604"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi chưa thực hiện của danh mục AFS co lại mạnh",
+        "en": "Unrealised AFS gains have shrunk sharply",
+        "cn": "AFS组合浮盈大幅缩水"
+      },
+      "text": {
+        "vi": "Lãi chưa thực hiện AFS giảm 2.324 tỷ đồng trong 9 tháng 2026, kéo vốn chủ giảm và thu hẹp nguồn lãi có thể chốt trong các năm tới.",
+        "en": "Unrealised AFS gains fell by VND 2,324 bn in the first nine months of 2026, cutting equity and the pool of gains available to book later.",
+        "cn": "2026年前9个月AFS浮盈减少2.324万亿越南盾，拖累净资产，也缩小了日后可兑现的收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – VCI",
+          "date": "2026-10-22",
+          "url": "https://finance.vietstock.vn/downloadedoc/22604"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Môi giới giảm sâu theo thanh khoản thị trường",
+        "en": "Brokerage has fallen hard with market liquidity",
+        "cn": "经纪业务随市场流动性大幅下滑"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới quý 3/2026 giảm 49,2% còn 192 tỷ đồng, biên lãi gộp chỉ 7,7%; thanh khoản thấp kéo dài sẽ tiếp tục ép lợi nhuận mảng này.",
+        "en": "Q3 2026 brokerage revenue fell 49.2% to VND 192 bn with a 7.7% gross margin; a long spell of thin trading would keep squeezing this business.",
+        "cn": "2026年第三季度经纪收入降49.2%至1920亿越南盾，毛利率仅7.7%；若成交持续低迷，该业务利润将继续受压。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Báo cáo cập nhật KQKD Q3/2026 – VCI",
+          "date": "2026-10-22",
+          "url": "https://finance.vietstock.vn/downloadedoc/22604"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "symbol": "VTZ",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tăng trưởng doanh thu năm 2027 xuống dưới 10%.",
+        "en": "Revenue growth slows below 10% in 2027.",
+        "cn": "2027年收入增速低于10%。"
+      },
+      "title": {
+        "vi": "Doanh thu tăng nhanh nhờ quy mô mở rộng",
+        "en": "Fast revenue growth as scale expands",
+        "cn": "规模扩张带动收入快速增长"
+      },
+      "text": {
+        "vi": "9 tháng 2026, doanh thu thuần đạt hơn 4.436 tỷ đồng, tăng 26%, vượt cả mức 3.543 tỷ đồng của năm 2024; chi phí bán hàng và quản lý chỉ tăng nhẹ nên lợi nhuận đạt gần 58 tỷ đồng, tăng khoảng 23%.",
+        "en": "Net revenue rose 26% to over VND 4,436 bn in 9M 2026, already above the full-year 2024 figure of VND 3,543 bn. Selling and administrative costs rose only slightly, lifting profit about 23% to nearly VND 58 bn.",
+        "cn": "2026年前九个月净收入增长26%，超4.436万亿越南盾，已超过2024年全年的3.543万亿越南盾。销售和管理费用仅小幅增加，利润增长约23%至近580亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "VTZ triển khai phát hành hơn 7,6 triệu cổ phiếu tăng vốn từ nguồn vốn chủ sở hữu",
+          "url": "https://doanhnhan.baophapluat.vn/nhua-viet-thanh-vtz-trien-khai-phat-hanh-hon-7-6-trieu-co-phieu-tang-von-dieu-le-tu-nguon-von-chu-so-huu.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Nhựa Việt Thành đầu tư 400 tỷ xây nhà máy công nghệ quay ly tâm",
+          "url": "https://nguoiquansat.vn/nhua-viet-thanh-dau-tu-400-ty-xay-nha-may-cong-nghe-quay-ly-tam-san-xuat-ca-bong-pickleball-262282.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến giữa 2027 công ty chưa công bố nhà máy quay ly tâm vận hành.",
+        "en": "No confirmed start-up of the rotational moulding plant by mid-2027.",
+        "cn": "到2027年年中公司仍未公布滚塑工厂投产。"
+      },
+      "title": {
+        "vi": "Dự án nhà máy quay ly tâm mở dòng sản phẩm mới",
+        "en": "Rotational moulding plant adds new products",
+        "cn": "滚塑新厂拓展产品线"
+      },
+      "text": {
+        "vi": "Dự án 400 tỷ đồng tại Tây Ninh có công suất giai đoạn 1 là 50.000 tấn/năm, theo kế hoạch vận hành quý II-III/2026; giai đoạn 2 nâng lên 90.000 tấn vào quý III/2027. Công ty đặt mục tiêu doanh thu giai đoạn 1 đạt 2.500-3.000 tỷ đồng mỗi năm.",
+        "en": "The VND 400 bn Tay Ninh project has a 50,000-tonne-a-year first phase scheduled for Q2-Q3 2026, rising to 90,000 tonnes in Q3 2027. The company targets VND 2,500-3,000 bn of annual revenue from phase one.",
+        "cn": "西宁4000亿越南盾项目一期年产能5万吨，原计划2026年二至三季度投产，二期2027年三季度提升至9万吨。公司目标一期年收入2.5万亿至3万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Nhựa Việt Thành đầu tư 400 tỷ xây nhà máy công nghệ quay ly tâm",
+          "url": "https://nguoiquansat.vn/nhua-viet-thanh-dau-tu-400-ty-xay-nha-may-cong-nghe-quay-ly-tam-san-xuat-ca-bong-pickleball-262282.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Đợt phát hành không hoàn tất trong 2027 hoặc tiền thu được không dùng để trả nợ.",
+        "en": "The sale is not completed in 2027, or proceeds do not go to debt repayment.",
+        "cn": "定增未在2027年完成，或募资未用于偿债。"
+      },
+      "title": {
+        "vi": "Đợt tăng vốn 720 tỷ đồng để trả nợ vay",
+        "en": "VND 720 bn share sale aimed at repaying debt",
+        "cn": "拟募资7200亿越南盾偿债"
+      },
+      "text": {
+        "vi": "Đại hội cổ đông 2026 đã duyệt bán riêng lẻ 36 triệu cổ phiếu giá 20.000 đồng để thu 720 tỷ đồng trả nợ 9 ngân hàng; ba cổ đông lớn dự kiến mua 655 tỷ đồng. Nếu hoàn tất, dư nợ khoảng 2.400 tỷ đồng và chi phí lãi vay sẽ giảm đáng kể.",
+        "en": "Shareholders in 2026 approved a private sale of 36 million shares at VND 20,000 to raise VND 720 bn to repay nine banks, with three major holders due to buy VND 655 bn. Completion would cut debt, about VND 2,400 bn now, and interest costs.",
+        "cn": "2026年股东大会批准以每股2万越南盾定增3600万股，募资7200亿越南盾偿还9家银行借款，三名大股东拟认购6550亿越南盾。若完成，约2.4万亿越南盾借款及利息支出将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Rục rịch huy động hơn 700 tỷ, một doanh nghiệp bị phạt nặng vì dùng sai mục đích vốn phát hành",
+          "date": "2026-12-10",
+          "url": "https://cafef.vn/ruc-rich-huy-dong-hon-700-ty-mot-doanh-nghiep-bi-phat-nang-vi-dung-sai-muc-dich-480-ty-von-phat-hanh-truoc-do-phai-hoan-tien-kem-lai-cho-nha-dau-tu-188261210132053939.chn"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vi phạm sử dụng vốn, có thể phải hoàn tiền",
+        "en": "Misused proceeds may force refunds",
+        "cn": "募资违规或须退款"
+      },
+      "text": {
+        "vi": "Tháng 12/2026 công ty bị phạt 417,5 triệu đồng vì dùng sai 480 tỷ đồng vốn phát hành 2023-2024 và phải hoàn tiền kèm lãi nếu nhà đầu tư yêu cầu trong 60 ngày.",
+        "en": "Fined VND 417.5 million in December 2026 for misusing VND 480 bn raised in 2023-2024, the company must refund investors with interest if they ask within 60 days.",
+        "cn": "2026年12月公司因违规使用2023至2024年募集的4800亿越南盾被罚4.175亿越南盾，投资者60天内要求时须退款付息。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Rục rịch huy động hơn 700 tỷ, một doanh nghiệp bị phạt nặng vì dùng sai mục đích vốn phát hành",
+          "date": "2026-12-10",
+          "url": "https://cafef.vn/ruc-rich-huy-dong-hon-700-ty-mot-doanh-nghiep-bi-phat-nang-vi-dung-sai-muc-dich-480-ty-von-phat-hanh-truoc-do-phai-hoan-tien-kem-lai-cho-nha-dau-tu-188261210132053939.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay lớn trên nền lãi rất mỏng",
+        "en": "Heavy debt on very thin margins",
+        "cn": "利润微薄而负债沉重"
+      },
+      "text": {
+        "vi": "Nợ vay khoảng 2.400 tỷ đồng, gấp 2,6 lần vốn chủ, trong khi lãi 9 tháng gần 58 tỷ đồng chỉ bằng 1,3% doanh thu; lãi suất tăng có thể xóa phần lớn lợi nhuận.",
+        "en": "Debt of about VND 2,400 bn is 2.6 times equity, while 9M profit of nearly VND 58 bn is just 1.3% of revenue; higher rates could erase much of it.",
+        "cn": "借款约2.4万亿越南盾，为净资产2.6倍，而前九个月近580亿越南盾利润仅占收入1.3%，利率上升可能吞噬大部分利润。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Rục rịch huy động hơn 700 tỷ, một doanh nghiệp bị phạt nặng vì dùng sai mục đích vốn phát hành",
+          "date": "2026-12-10",
+          "url": "https://cafef.vn/ruc-rich-huy-dong-hon-700-ty-mot-doanh-nghiep-bi-phat-nang-vi-dung-sai-muc-dich-480-ty-von-phat-hanh-truoc-do-phai-hoan-tien-kem-lai-cho-nha-dau-tu-188261210132053939.chn"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "VTZ triển khai phát hành hơn 7,6 triệu cổ phiếu tăng vốn từ nguồn vốn chủ sở hữu",
+          "url": "https://doanhnhan.baophapluat.vn/nhua-viet-thanh-vtz-trien-khai-phat-hanh-hon-7-6-trieu-co-phieu-tang-von-dieu-le-tu-nguon-von-chu-so-huu.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng từ phát hành thêm cổ phiếu",
+        "en": "Dilution from new shares",
+        "cn": "增发带来股权稀释"
+      },
+      "text": {
+        "vi": "Đợt bán riêng lẻ 36 triệu cổ phiếu và phát hành cổ phiếu thưởng 10% làm số cổ phiếu tăng mạnh từ mức hơn 76 triệu, kéo giảm lãi trên mỗi cổ phiếu.",
+        "en": "A 36 million share private sale plus a 10% bonus issue would sharply raise the count from over 76 million shares and dilute earnings per share.",
+        "cn": "3600万股定增加上10%送股，将使股本从7600多万股大幅增加，摊薄每股收益。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Rục rịch huy động hơn 700 tỷ, một doanh nghiệp bị phạt nặng vì dùng sai mục đích vốn phát hành",
+          "date": "2026-12-10",
+          "url": "https://cafef.vn/ruc-rich-huy-dong-hon-700-ty-mot-doanh-nghiep-bi-phat-nang-vi-dung-sai-muc-dich-480-ty-von-phat-hanh-truoc-do-phai-hoan-tien-kem-lai-cho-nha-dau-tu-188261210132053939.chn"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "VTZ triển khai phát hành hơn 7,6 triệu cổ phiếu tăng vốn từ nguồn vốn chủ sở hữu",
+          "url": "https://doanhnhan.baophapluat.vn/nhua-viet-thanh-vtz-trien-khai-phat-hanh-hon-7-6-trieu-co-phieu-tang-von-dieu-le-tu-nguon-von-chu-so-huu.html"
+        }
+      ]
+    }
+  ]
+}

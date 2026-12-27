@@ -1,0 +1,164 @@
+{
+  "symbol": "VVS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu 2027; nửa đầu năm thấp hơn 7.026 tỷ đồng làm yếu luận điểm.",
+        "en": "Track 2027 revenue; a first half below VND 7,026 bn weakens the thesis.",
+        "cn": "跟踪2027年收入；若上半年低于7.026万亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Đầu tư công kéo nhu cầu xe tải tăng",
+        "en": "Public investment is driving truck demand",
+        "cn": "公共投资拉动卡车需求"
+      },
+      "text": {
+        "vi": "Nhu cầu xe phục vụ hạ tầng và vận tải giúp doanh thu 6 tháng 2026 đạt 7.026 tỷ đồng, tăng 119%. Sản lượng xe bán được dự báo tăng thêm 28% và doanh thu tăng khoảng 30% trong năm 2027.",
+        "en": "Demand for infrastructure and freight trucks lifted H1 2026 revenue 119% to VND 7,026 bn. Vehicle sales volume is forecast to grow a further 28% and revenue about 30% in 2027.",
+        "cn": "基建和货运用车需求使2026年上半年收入增长119%至7.026万亿越南盾。预计2027年销量再增28%，收入增长约30%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VVS: chu kỳ xe tải tăng trưởng và câu chuyện chuyển mình sang lắp ráp",
+          "date": "2026-10-05",
+          "url": "https://24hmoney.vn/news/vvs-chu-ky-xe-tai-tang-truong-va-cau-chuyen-chuyen-minh-sang-lap-rap-c30a2840501.html"
+        },
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "Lợi nhuận gộp 8 doanh nghiệp ô tô trên sàn tăng 24% trong quý III/2026",
+          "date": "2026-11-20",
+          "url": "https://doanhnhan.baophapluat.vn/loi-nhuan-gop-8-doanh-nghiep-o-to-tren-san-tang-24-trong-quy-iii-2026-nhom-xe-thuong-mai-chiem-77-tong-lai-rong.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp các quý 2027; dưới 6,7% làm yếu luận điểm.",
+        "en": "Track quarterly gross margin in 2027; below 6.7% weakens the thesis.",
+        "cn": "跟踪2027年各季毛利率；若低于6.7%则削弱论点。"
+      },
+      "title": {
+        "vi": "Biên lợi nhuận phân phối cải thiện",
+        "en": "Distribution margins are improving",
+        "cn": "分销利润率改善"
+      },
+      "text": {
+        "vi": "Biên lợi nhuận gộp quý 3/2026 tăng từ 6,7% lên 7,2% nhờ quản lý tồn kho và giá vốn, đồng thời công ty giảm nợ ngắn hạn. Dịch chuyển dần sang phụ tùng và dịch vụ biên cao hơn có thể hỗ trợ lợi nhuận từ 2027.",
+        "en": "Gross margin rose from 6.7% to 7.2% in Q3 2026 on inventory and cost control, while short-term debt was cut. A gradual shift to higher-margin parts and services could support profit from 2027.",
+        "cn": "得益于库存和成本管理，2026年三季度毛利率由6.7%升至7.2%，短期债务同时下降。逐步转向利润率更高的配件和服务，有望自2027年起支撑利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "Lợi nhuận gộp 8 doanh nghiệp ô tô trên sàn tăng 24% trong quý III/2026",
+          "date": "2026-11-20",
+          "url": "https://doanhnhan.baophapluat.vn/loi-nhuan-gop-8-doanh-nghiep-o-to-tren-san-tang-24-trong-quy-iii-2026-nhom-xe-thuong-mai-chiem-77-tong-lai-rong.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "VVS: chu kỳ xe tải tăng trưởng và câu chuyện chuyển mình sang lắp ráp",
+          "date": "2026-10-05",
+          "url": "https://24hmoney.vn/news/vvs-chu-ky-xe-tai-tang-truong-va-cau-chuyen-chuyen-minh-sang-lap-rap-c30a2840501.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi tiến độ xây dựng VMASS; lịch vận hành lùi sau 2028 làm yếu luận điểm.",
+        "en": "Track VMASS construction; a start slipping past 2028 weakens the thesis.",
+        "cn": "跟踪VMASS建设进度；若投产推迟至2028年以后则削弱论点。"
+      },
+      "title": {
+        "vi": "Nhà máy lắp ráp VMASS đưa công ty lên khâu sản xuất",
+        "en": "The VMASS plant moves the company into assembly",
+        "cn": "VMASS工厂推动公司进入组装环节"
+      },
+      "text": {
+        "vi": "Nhà máy tại Hải Phòng, vốn khoảng 1.300 tỷ đồng, công suất 15.000 xe mỗi năm, khởi công tháng 7/2026 với hỗ trợ công nghệ từ Sinotruk. Dự kiến vận hành từ 2028, mở thêm giá trị từ lắp ráp trong nước.",
+        "en": "The roughly VND 1,300 bn Hai Phong plant, with capacity of 15,000 vehicles a year, broke ground in July 2026 with Sinotruk technology support. Operation is expected from 2028, adding value from local assembly.",
+        "cn": "海防工厂投资约1.3万亿越南盾、年产能1.5万辆，2026年7月开工，获中国重汽技术支持。预计2028年起投产，带来本地组装增值。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VVS: chu kỳ xe tải tăng trưởng và câu chuyện chuyển mình sang lắp ráp",
+          "date": "2026-10-05",
+          "url": "https://24hmoney.vn/news/vvs-chu-ky-xe-tai-tang-truong-va-cau-chuyen-chuyen-minh-sang-lap-rap-c30a2840501.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc thu nhập tài chính",
+        "en": "Profit relies heavily on financial income",
+        "cn": "利润高度依赖金融收入"
+      },
+      "text": {
+        "vi": "Quý 3/2026, thu nhập tài chính gần 180 tỷ đồng trong khi lãi ròng khoảng 226 tỷ, nên lợi nhuận có thể giảm mạnh nếu khoản này không duy trì.",
+        "en": "Financial income was nearly VND 180 bn against net profit of about 226 bn in Q3 2026, so profit could drop sharply if it fades.",
+        "cn": "2026年三季度金融收入近1800亿越南盾，净利润约2260亿；该收入若不可持续，利润或大幅下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "Lợi nhuận gộp 8 doanh nghiệp ô tô trên sàn tăng 24% trong quý III/2026",
+          "date": "2026-11-20",
+          "url": "https://doanhnhan.baophapluat.vn/loi-nhuan-gop-8-doanh-nghiep-o-to-tren-san-tang-24-trong-quy-iii-2026-nhom-xe-thuong-mai-chiem-77-tong-lai-rong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phụ thuộc Sinotruk và tỷ giá",
+        "en": "Dependence on Sinotruk and FX",
+        "cn": "依赖中国重汽及汇率风险"
+      },
+      "text": {
+        "vi": "Công ty phụ thuộc một nhà cung cấp, phải trả Sinotruk khoảng 7.100 tỷ đồng cuối quý 2/2026; tỷ giá tăng hoặc đầu tư công chậm sẽ bất lợi.",
+        "en": "With one key supplier and about VND 7,100 bn owed to Sinotruk at end-Q2 2026, a weaker dong or slower public investment would hurt.",
+        "cn": "公司依赖单一供应商，2026年二季度末欠中国重汽约7.1万亿越南盾；越南盾贬值或公共投资放缓均不利。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VVS: chu kỳ xe tải tăng trưởng và câu chuyện chuyển mình sang lắp ráp",
+          "date": "2026-10-05",
+          "url": "https://24hmoney.vn/news/vvs-chu-ky-xe-tai-tang-truong-va-cau-chuyen-chuyen-minh-sang-lap-rap-c30a2840501.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng và vay thêm cho nhà máy",
+        "en": "Dilution and new borrowing for the plant",
+        "cn": "股权摊薄与建厂新增借款"
+      },
+      "text": {
+        "vi": "Kế hoạch phát hành quyền mua tỷ lệ 1:1 giá 25.000 đồng làm cổ phiếu tăng gấp đôi, còn nhà máy dự kiến dùng khoảng 65% vốn vay.",
+        "en": "A planned 1:1 rights issue at VND 25,000 would double the share count, and about 65% of the plant is to be debt-funded.",
+        "cn": "拟以25,000越南盾按1:1配股将使股本翻倍，工厂预计约65%依靠借款。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "VIMID chào bán cổ phiếu giá 25.000 đồng để trả nợ ngân hàng",
+          "date": "2026-05-14",
+          "url": "https://doanhnhan.baophapluat.vn/vimid-vvs-chao-ban-co-phieu-gia-25-000-dong-cp-de-tra-no-ngan-hang-loi-nhuan-quy-i-tang-vot.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "VVS: chu kỳ xe tải tăng trưởng và câu chuyện chuyển mình sang lắp ráp",
+          "date": "2026-10-05",
+          "url": "https://24hmoney.vn/news/vvs-chu-ky-xe-tai-tang-truong-va-cau-chuyen-chuyen-minh-sang-lap-rap-c30a2840501.html"
+        }
+      ]
+    }
+  ]
+}

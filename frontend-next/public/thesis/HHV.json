@@ -1,0 +1,170 @@
+{
+  "symbol": "HHV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu thu phí nửa đầu 2027 tăng dưới 8% so với cùng kỳ.",
+        "en": "Toll revenue grows less than 8% year on year in H1 2027.",
+        "cn": "2027年上半年通行费收入同比增幅低于8%。"
+      },
+      "title": {
+        "vi": "Lưu lượng và lộ trình tăng phí nâng thu phí BOT",
+        "en": "Traffic and scheduled toll rises lift BOT income",
+        "cn": "车流与调价推动收费收入增长"
+      },
+      "text": {
+        "vi": "Doanh thu thu phí 9 tháng 2026 đạt 1.835 tỷ đồng, tăng 13%; mảng này tạo hơn 90% lãi gộp trong 2021–2025. Doanh thu thu phí được dự báo tăng khoảng 11% mỗi năm đến 2030 nhờ thêm xe và tăng phí 15–18% tại một số trạm từ 2027.",
+        "en": "Toll revenue rose 13% to VND 1,835bn in 9M 2026; tolls earned over 90% of gross profit in 2021–2025. Toll revenue is forecast to grow about 11% a year to 2030 on more traffic and 15–18% fee rises at some stations from 2027.",
+        "cn": "2026年前九个月通行费收入18350亿越南盾，增长13%；该业务在2021至2025年贡献九成以上毛利。受车流增长及2027年起部分收费站调价15%至18%带动，预计到2030年年均增长约11%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "HHV - Báo cáo cập nhật định giá",
+          "date": "2026-09-23",
+          "url": "https://finance.vietstock.vn/downloadedoc/22309"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Đèo Cả (HHV) ước doanh thu 9 tháng đạt gần 3.000 tỷ đồng",
+          "date": "2026-10-14",
+          "url": "https://24hmoney.vn/news/deo-ca-hhv-uoc-doanh-thu-9-thang-dat-gan-3-000-ty-dong-c2a2844368.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Đằng sau khoản lãi 602 tỷ đồng của Đèo Cả là hơn 7.000 tỷ đồng lãi vay chưa trả",
+          "date": "2026-11-10",
+          "url": "https://vnbusiness.vn/dang-sau-khoan-lai-602-ty-dong-cua-deo-ca-la-hon-7000-ty-dong-lai-vay-chua-tra.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Khoản hỗ trợ chưa được phê duyệt giải ngân vào cuối 2027.",
+        "en": "The support is still not approved for payment by end-2027.",
+        "cn": "到2027年底补助仍未获批拨付。"
+      },
+      "title": {
+        "vi": "Vốn nhà nước hỗ trợ hai dự án BOT giúp giảm nợ",
+        "en": "State support for two BOT projects can cut debt",
+        "cn": "国家补助两项BOT工程有望降低债务"
+      },
+      "text": {
+        "vi": "Đề xuất ngân sách hỗ trợ 6.860 tỷ đồng, gồm 4.580 tỷ đồng cho cao tốc Bắc Giang – Lạng Sơn và 2.280 tỷ đồng cho hầm Đèo Cả, đang chờ phê duyệt. Tiền về sẽ giúp trả bớt nợ và giảm lãi vay những năm tới.",
+        "en": "State support of VND 6,860bn, including VND 4,580bn for the Bac Giang–Lang Son expressway and VND 2,280bn for the Deo Ca tunnel, awaits approval. The cash would repay debt and lower interest costs in later years.",
+        "cn": "总额68600亿越南盾的财政支持正待审批，其中北江至谅山高速45800亿、大岗隧道22800亿越南盾。资金到位后可偿还部分债务，降低以后年度利息。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Đèo Cả (HHV) ước doanh thu 9 tháng đạt gần 3.000 tỷ đồng",
+          "date": "2026-10-14",
+          "url": "https://24hmoney.vn/news/deo-ca-hhv-uoc-doanh-thu-9-thang-dat-gan-3-000-ty-dong-c2a2844368.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "HHV - Báo cáo cập nhật định giá",
+          "date": "2026-09-23",
+          "url": "https://finance.vietstock.vn/downloadedoc/22309"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu xây lắp nửa đầu 2027 không tăng so với cùng kỳ.",
+        "en": "Construction revenue fails to grow year on year in H1 2027.",
+        "cn": "2027年上半年施工收入同比未增长。"
+      },
+      "title": {
+        "vi": "Đầu tư công mang thêm việc xây lắp",
+        "en": "Public investment brings more construction work",
+        "cn": "公共投资带来更多施工订单"
+      },
+      "text": {
+        "vi": "Hợp đồng xây lắp ký mới 9 tháng 2026 hơn 5.300 tỷ đồng, so với doanh thu xây lắp 893 tỷ đồng cùng kỳ. Các gói cao tốc và hầm này tạo nguồn việc trung hạn; doanh thu xây lắp 2026 được dự báo tăng 16,4%.",
+        "en": "New construction contracts exceeded VND 5,300bn in 9M 2026, against VND 893bn of construction revenue in the period. These expressway and tunnel packages feed medium-term work; 2026 construction revenue is forecast to rise 16.4%.",
+        "cn": "2026年前九个月新签施工合同超过53000亿越南盾，同期施工收入为8930亿越南盾。这些高速公路和隧道标段支撑中期工作量；2026年施工收入预计增长16.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Đèo Cả (HHV) ước doanh thu 9 tháng đạt gần 3.000 tỷ đồng",
+          "date": "2026-10-14",
+          "url": "https://24hmoney.vn/news/deo-ca-hhv-uoc-doanh-thu-9-thang-dat-gan-3-000-ty-dong-c2a2844368.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "HHV - Báo cáo cập nhật định giá",
+          "date": "2026-09-23",
+          "url": "https://finance.vietstock.vn/downloadedoc/22309"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ lớn và nhiều lãi vay chưa phải trả ngay",
+        "en": "Heavy debt and large unpaid accrued interest",
+        "cn": "债务沉重，应付未付利息庞大"
+      },
+      "text": {
+        "vi": "Nợ gốc 17.706 tỷ đồng cùng hơn 7.000 tỷ đồng lãi phải trả dài hạn; lãi chờ phân bổ 9.381 tỷ đồng sẽ còn đè lên lợi nhuận các năm sau.",
+        "en": "Principal of VND 17,706bn sits alongside more than VND 7 trillion of long-term interest payable, and VND 9,381bn of deferred interest will weigh on later profits.",
+        "cn": "借款本金177060亿越南盾，另有超过7万亿越南盾长期应付利息；93810亿越南盾待摊利息将继续拖累以后利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Đằng sau khoản lãi 602 tỷ đồng của Đèo Cả là hơn 7.000 tỷ đồng lãi vay chưa trả",
+          "date": "2026-11-10",
+          "url": "https://vnbusiness.vn/dang-sau-khoan-lai-602-ty-dong-cua-deo-ca-la-hon-7000-ty-dong-lai-vay-chua-tra.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thanh khoản ngắn hạn phụ thuộc việc ngân hàng tái tục vay",
+        "en": "Short-term liquidity relies on loan rollovers",
+        "cn": "短期偿债依赖银行续贷"
+      },
+      "text": {
+        "vi": "Nghĩa vụ đến hạn trong 12 tháng là 2.826 tỷ đồng so với 470 tỷ đồng tiền mặt cuối tháng 9/2026, trong khi một ngân hàng chiếm 95% dư nợ.",
+        "en": "Obligations due within 12 months were VND 2,826bn against VND 470bn of cash at end-September 2026, and one bank holds 95% of the debt.",
+        "cn": "2026年9月底12个月内到期债务28260亿越南盾，现金仅4700亿越南盾，且95%的借款来自同一家银行。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Đằng sau khoản lãi 602 tỷ đồng của Đèo Cả là hơn 7.000 tỷ đồng lãi vay chưa trả",
+          "date": "2026-11-10",
+          "url": "https://vnbusiness.vn/dang-sau-khoan-lai-602-ty-dong-cua-deo-ca-la-hon-7000-ty-dong-lai-vay-chua-tra.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chậm tiền hỗ trợ làm tăng chi phí vốn",
+        "en": "Delayed state support would raise financing costs",
+        "cn": "补助延迟将推高资金成本"
+      },
+      "text": {
+        "vi": "Nếu giải ngân chậm một năm, giá trị hiện tại khoản hỗ trợ giảm khoảng 567 tỷ đồng và chi phí vay có thể tăng tới 722 tỷ đồng trong hai năm.",
+        "en": "A one-year delay would cut the present value of the support by about VND 567bn and could add up to VND 722bn of borrowing cost over two years.",
+        "cn": "若拨款推迟一年，补助现值将减少约5670亿越南盾，两年内借款成本最多增加7220亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "HHV - Báo cáo cập nhật định giá",
+          "date": "2026-09-23",
+          "url": "https://finance.vietstock.vn/downloadedoc/22309"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "symbol": "TOS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu 2027. Thấp hơn 5.000 tỷ đồng cho thấy khối lượng công việc đang cạn.",
+        "en": "Track 2027 revenue. Below VND 5,000bn would suggest the workload is running out.",
+        "cn": "跟踪2027年收入。若低于50000亿越南盾，说明在手工作量减少。"
+      },
+      "title": {
+        "vi": "Công trình ngoài khơi và hạ tầng biển đẩy doanh thu",
+        "en": "Offshore and marine infrastructure work lifts revenue",
+        "cn": "海上及海洋基建工程推动收入"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 đạt hơn 5.036 tỷ đồng, tăng 42%, vượt kế hoạch doanh thu cả năm. Công ty tham gia khí Lô B – Ô Môn, điện gió ngoài khơi và san lấp Cần Giờ, là các việc còn kéo dài sau 2026.",
+        "en": "9M 2026 revenue passed VND 5,036bn, up 42% and above the full-year revenue plan. Work on the Block B – O Mon gas project, offshore wind and the Can Gio reclamation extends beyond 2026.",
+        "cn": "2026年前九个月收入超50360亿越南盾，增长42%，已超全年收入计划。公司参与Block B–O Mon天然气、海上风电及Can Gio填海工程，相关业务延续至2026年之后。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh thu lập kỷ lục 2.300 tỷ đồng, cổ phiếu công ty quân đội vẫn lao dốc 21%",
+          "date": "2026-10-29",
+          "url": "https://cafef.vn/doanh-thu-lap-ky-luc-2300-ty-dong-co-phieu-cong-ty-quan-doi-van-lao-doc-21-mat-hon-1500-ty-von-hoa-188261029152131091.chn"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Dịch vụ biển Tân Cảng (TOS) báo lãi tăng trưởng trước thềm chuyển sàn HOSE",
+          "date": "2026-07-30",
+          "url": "https://cafef.vn/dich-vu-bien-tan-cang-tos-bao-lai-tang-truong-truoc-them-chuyen-san-hose-188260730100810264.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi hai tàu mới và biên lãi gộp. Chưa khai thác tàu trong 2027 làm yếu luận điểm.",
+        "en": "Track the two new ships and gross margin. Ships not in service during 2027 would weaken the thesis.",
+        "cn": "跟踪两艘新船及毛利率。若2027年新船仍未投入运营则削弱论点。"
+      },
+      "title": {
+        "vi": "Đầu tư đội tàu và thiết bị mở thêm năng lực dịch vụ",
+        "en": "Fleet and equipment spending adds service capacity",
+        "cn": "船队与设备投资扩充服务能力"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 gồm hoàn tất đóng 2 tàu container tại Trung Quốc, đầu tư robot ngầm ROV cho dầu khí và bổ sung tàu. Công ty cũng nhắm mở rộng sang UAE, Brunei, Malaysia, tạo nguồn thu mới từ 2027.",
+        "en": "The 2026 plan covers completing 2 container ships being built in China, buying ROV subsea robots for oil and gas and adding vessels. Expansion to the UAE, Brunei and Malaysia offers new revenue from 2027.",
+        "cn": "2026年计划包括完成在中国建造的2艘集装箱船、购置油气水下机器人（ROV）并扩充船队。公司还拟拓展阿联酋、文莱和马来西亚市场，2027年起带来新收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Dịch vụ biển Tân Cảng lên kế hoạch chuyển sàn, tăng vốn",
+          "url": "https://mekongasean.vn/dich-vu-bien-tan-cang-len-ke-hoach-chuyen-san-tang-von-54665.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày vận hành Lạch Huyện và hợp đồng thuê đất Thanh Hóa. Chưa có gì đến hết 2027 làm yếu luận điểm.",
+        "en": "Track Lach Huyen opening and Thanh Hoa land leases. Neither by end-2027 would weaken the thesis.",
+        "cn": "跟踪Lach Huyen投运及清化土地租约。若到2027年底均无进展则削弱论点。"
+      },
+      "title": {
+        "vi": "Logistics và khu công nghiệp tạo nguồn thu mới",
+        "en": "Logistics and an industrial park diversify income",
+        "cn": "物流与工业园开辟多元收入"
+      },
+      "text": {
+        "vi": "Trung tâm logistics Lạch Huyện giai đoạn 1 rộng 12,4 ha, bãi gần 8.000 TEU, làm cùng đối tác Xuân Cầu. Khu công nghiệp Tân Cảng Thanh Hóa giai đoạn 1 rộng 161 ha, vốn khoảng 1.969 tỷ đồng, gần cảng Nghi Sơn.",
+        "en": "Phase 1 of the Lach Huyen logistics centre, built with Xuan Cau, covers 12.4 ha with yard space for nearly 8,000 TEU. Phase 1 of the Tan Cang Thanh Hoa industrial park covers 161 ha, about VND 1,969bn, near Nghi Son port.",
+        "cn": "与Xuan Cau合作的Lach Huyen物流中心一期占地12.4公顷，堆场近8,000标箱。清化新港工业园一期161公顷，投资约19690亿越南盾，邻近Nghi Son港。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Dịch vụ biển Tân Cảng (TOS) báo lãi tăng trưởng trước thềm chuyển sàn HOSE",
+          "date": "2026-07-30",
+          "url": "https://cafef.vn/dich-vu-bien-tan-cang-tos-bao-lai-tang-truong-truoc-them-chuyen-san-hose-188260730100810264.chn"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Doanh thu tăng nhưng biên lợi nhuận co mạnh",
+        "en": "Margins are shrinking despite higher revenue",
+        "cn": "收入增长但利润率大幅收窄"
+      },
+      "text": {
+        "vi": "Biên lãi gộp quý 3/2026 giảm từ 35% xuống 19,1%, khiến lãi sau thuế giảm 16% dù doanh thu tăng 69%.",
+        "en": "Q3 2026 gross margin fell from 35% to 19.1%, cutting net profit 16% even as revenue rose 69%.",
+        "cn": "2026年第三季毛利率从35%降至19.1%，收入增69%而税后利润反降16%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh thu lập kỷ lục 2.300 tỷ đồng, cổ phiếu công ty quân đội vẫn lao dốc 21%",
+          "date": "2026-10-29",
+          "url": "https://cafef.vn/doanh-thu-lap-ky-luc-2300-ty-dong-co-phieu-cong-ty-quan-doi-van-lao-doc-21-mat-hon-1500-ty-von-hoa-188261029152131091.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đầu tư dàn trải làm tăng chi phí vốn và khấu hao",
+        "en": "Heavy investment raises interest and depreciation",
+        "cn": "多项投资推高利息与折旧"
+      },
+      "text": {
+        "vi": "Nhiều dự án triển khai cùng lúc; chi phí tài chính quý 3/2026 tăng 33% lên gần 57 tỷ đồng, và kế hoạch lãi trước thuế 2026 đã giảm 15% còn 910 tỷ đồng.",
+        "en": "Several projects run at once; Q3 2026 financial expenses rose 33% to nearly VND 57bn and the 2026 pre-tax profit plan was set 15% lower at VND 910bn.",
+        "cn": "多个项目同时推进；2026年第三季财务费用增33%至近570亿越南盾，2026年税前利润计划下调15%至9100亿。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh thu lập kỷ lục 2.300 tỷ đồng, cổ phiếu công ty quân đội vẫn lao dốc 21%",
+          "date": "2026-10-29",
+          "url": "https://cafef.vn/doanh-thu-lap-ky-luc-2300-ty-dong-co-phieu-cong-ty-quan-doi-van-lao-doc-21-mat-hon-1500-ty-von-hoa-188261029152131091.chn"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Dịch vụ biển Tân Cảng (TOS) báo lãi tăng trưởng trước thềm chuyển sàn HOSE",
+          "date": "2026-07-30",
+          "url": "https://cafef.vn/dich-vu-bien-tan-cang-tos-bao-lai-tang-truong-truoc-them-chuyen-san-hose-188260730100810264.chn"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Dịch vụ biển Tân Cảng lên kế hoạch chuyển sàn, tăng vốn",
+          "url": "https://mekongasean.vn/dich-vu-bien-tan-cang-len-ke-hoach-chuyen-san-tang-von-54665.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu biến động mạnh và sẽ còn phát hành thêm",
+        "en": "Volatile shares and more shares to come",
+        "cn": "股价波动大且股本继续扩张"
+      },
+      "text": {
+        "vi": "Giá giảm hơn 21% trong 4 phiên cuối tháng 10/2026; đợt cổ phiếu thưởng 25 triệu cổ phiếu dự kiến trước đại hội 2027 sẽ làm số cổ phiếu tăng thêm 33%.",
+        "en": "The shares fell over 21% in four sessions in late October 2026, and a planned 25 million bonus shares before the 2027 AGM would raise the count by 33%.",
+        "cn": "2026年10月下旬股价4个交易日下跌逾21%；2027年股东会前拟送红股2,500万股，股本将再增33%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh thu lập kỷ lục 2.300 tỷ đồng, cổ phiếu công ty quân đội vẫn lao dốc 21%",
+          "date": "2026-10-29",
+          "url": "https://cafef.vn/doanh-thu-lap-ky-luc-2300-ty-dong-co-phieu-cong-ty-quan-doi-van-lao-doc-21-mat-hon-1500-ty-von-hoa-188261029152131091.chn"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Dịch vụ biển Tân Cảng lên kế hoạch chuyển sàn, tăng vốn",
+          "url": "https://mekongasean.vn/dich-vu-bien-tan-cang-len-ke-hoach-chuyen-san-tang-von-54665.html"
+        }
+      ]
+    }
+  ]
+}

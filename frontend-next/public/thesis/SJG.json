@@ -1,0 +1,151 @@
+{
+  "symbol": "SJG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi từ công ty liên kết cả năm 2027 thấp hơn 507 tỷ đồng.",
+        "en": "Associate profit for full-year 2027 comes in below VND 507bn.",
+        "cn": "2027年全年联营收益低于5070亿越南盾。"
+      },
+      "title": {
+        "vi": "Lãi từ công ty liên kết, gồm mảng điện, tăng mạnh",
+        "en": "Profit from associates, including power, has jumped",
+        "cn": "含电力在内的联营收益大幅增长"
+      },
+      "text": {
+        "vi": "Lãi từ công ty liên doanh, liên kết đạt khoảng 507 tỷ đồng trong 9 tháng 2026, riêng quý 3 là 333 tỷ đồng, nhờ sản lượng và doanh thu bán điện cải thiện. Sản lượng điện cả năm được dự báo đạt 2,13 tỷ kWh, tạo nguồn lợi nhuận đều hơn xây lắp.",
+        "en": "Profit from associates and joint ventures was about VND 507bn in 9M 2026, VND 333bn of it in Q3, on better power output and sales. Full-year electricity output is forecast at 2.13bn kWh, a steadier profit source than construction.",
+        "cn": "2026年前九个月联营及合营收益约5070亿越南盾，其中第三季度3330亿，得益于发电量和售电收入改善。全年发电量预计21.3亿千瓦时，利润来源比施工业务更稳定。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Tổng Công ty Sông Đà giảm kế hoạch lợi nhuận năm 2026 dù lãi 9 tháng tăng 60%",
+          "url": "https://mekongasean.vn/tong-cong-ty-song-da-giam-ke-hoach-loi-nhuan-nam-2026-du-lai-9-thang-tang-60-62777.html"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Lãi tăng gần 60% sau 9 tháng, Tổng Công ty Sông Đà (SJG) bất ngờ hạ mạnh kế hoạch kinh doanh",
+          "url": "https://kinhtechungkhoan.vn/lai-tang-gan-60-sau-9-thang-tong-cong-ty-song-da-sjg-bat-ngo-ha-manh-ke-hoach-kinh-doanh"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Nợ vay tăng trở lại trên 6.500 tỷ đồng trong năm 2027.",
+        "en": "Borrowings rise back above VND 6,500bn during 2027.",
+        "cn": "2027年借款回升至65000亿越南盾以上。"
+      },
+      "title": {
+        "vi": "Giảm nợ vay giúp chi phí lãi thấp hơn nhiều",
+        "en": "Debt reduction has cut interest costs sharply",
+        "cn": "降债使利息支出大幅下降"
+      },
+      "text": {
+        "vi": "Nợ vay giảm còn hơn 5.700 tỷ đồng cuối tháng 9/2026. Chi phí lãi vay giảm từ 517 tỷ đồng năm 2024 xuống 403 tỷ đồng năm 2025; tiếp tục giảm nợ sẽ giúp giữ lại thêm lợi nhuận.",
+        "en": "Borrowings fell to just over VND 5,700 bn at end-September 2026. Interest expense dropped from VND 517 bn in 2024 to VND 403 bn in 2025. Further deleveraging would help protect profit.",
+        "cn": "截至2026年9月末借款降至略高于5.7万亿越南盾。利息支出从2024年的5170亿降至2025年的4030亿越南盾，进一步降低杠杆有助于维持利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Tổng công ty Sông Đà",
+          "title": "Báo cáo tài chính hợp nhất năm 2025 đã kiểm toán",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/2/2_sjg_2026_4_2_74d1b48_vn_baocaotaichinh_nam_2025ky.pdf"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Tổng Công ty Sông Đà giảm kế hoạch lợi nhuận năm 2026 dù lãi 9 tháng tăng 60%",
+          "url": "https://mekongasean.vn/tong-cong-ty-song-da-giam-ke-hoach-loi-nhuan-nam-2026-du-lai-9-thang-tang-60-62777.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Trúng thầu cả năm 2027 dưới 6.500 tỷ đồng hoặc doanh thu thuần tiếp tục giảm.",
+        "en": "2027 contract wins miss VND 6,500bn or net revenue keeps falling.",
+        "cn": "2027年中标额低于65000亿越南盾，或净收入继续下降。"
+      },
+      "title": {
+        "vi": "Mục tiêu trúng thầu cao hơn tạo nguồn việc xây lắp",
+        "en": "Higher bid targets support the construction workload",
+        "cn": "更高的中标目标支撑施工业务量"
+      },
+      "text": {
+        "vi": "Giá trị trúng thầu 2026 ước đạt 6.000 tỷ đồng và công ty đặt mục tiêu 6.500 tỷ đồng cho 2027, cùng mức tăng trưởng từ 10% trở lên. Giá trị sản xuất kinh doanh 2026 ước đạt 8.921 tỷ đồng, tăng 11%, tạo nền cho doanh thu các năm sau.",
+        "en": "Contract wins are estimated at VND 6,000bn for 2026 and the company targets VND 6,500bn in 2027 with growth of at least 10%. Output value for 2026 is estimated at VND 8,921bn, up 11%, a base for later revenue.",
+        "cn": "2026年中标额预计6万亿越南盾，公司目标2027年达65000亿并实现10%以上增长。2026年生产经营产值预计89210亿越南盾，增长11%，为以后收入打下基础。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Tổng Công ty Sông Đà giảm kế hoạch lợi nhuận năm 2026 dù lãi 9 tháng tăng 60%",
+          "url": "https://mekongasean.vn/tong-cong-ty-song-da-giam-ke-hoach-loi-nhuan-nam-2026-du-lai-9-thang-tang-60-62777.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Báo cáo tài chính bị kiểm toán ngoại trừ nhiều năm",
+        "en": "Accounts have carried audit qualifications for years",
+        "cn": "财报连续多年被出具保留意见"
+      },
+      "text": {
+        "vi": "Kiểm toán ngoại trừ các năm 2023-2025 về công nợ khó thu tại Sông Đà 4 và Sông Đà 6 khiến cổ phiếu bị cảnh báo từ tháng 4/2026.",
+        "en": "Audit qualifications for 2023-2025 over doubtful receivables at Song Da 4 and Song Da 6 put the shares under warning from April 2026.",
+        "cn": "因Song Da 4和Song Da 6的应收款回收问题，2023至2025年财报被出具保留意见，股票自2026年4月起受警示。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Tổng Công ty Sông Đà nêu phương án khắc phục tình trạng cổ phiếu bị cảnh báo",
+          "date": "2026-05-06",
+          "url": "https://cafef.vn/tong-cong-ty-song-da-neu-phuong-an-khac-phuc-tinh-trang-co-phieu-bi-canh-bao-188260506110113761.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận có phần từ hoàn nhập, kế hoạch bị hạ",
+        "en": "Profit leans on a write-back and the plan was cut",
+        "cn": "利润部分依赖拨备转回且目标下调"
+      },
+      "text": {
+        "vi": "Lãi 9 tháng 2026 gồm 468 tỷ đồng hoàn nhập dự phòng trong khi doanh thu giảm 14%; kế hoạch lãi trước thuế cả năm bị hạ 30% còn 1.680 tỷ đồng.",
+        "en": "9M 2026 profit included a VND 468bn provision write-back while revenue fell 14%; the full-year pre-tax target was cut 30% to VND 1,680bn.",
+        "cn": "2026年前九个月利润含4680亿越南盾拨备转回，收入下降14%；全年税前利润目标下调30%至16800亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Tổng Công ty Sông Đà giảm kế hoạch lợi nhuận năm 2026 dù lãi 9 tháng tăng 60%",
+          "url": "https://mekongasean.vn/tong-cong-ty-song-da-giam-ke-hoach-loi-nhuan-nam-2026-du-lai-9-thang-tang-60-62777.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu gần như không có thanh khoản",
+        "en": "The shares are barely traded",
+        "cn": "股票几乎没有流动性"
+      },
+      "text": {
+        "vi": "Cổ đông nhà nước SCIC nắm 99,79% vốn, nên lượng cổ phiếu giao dịch rất nhỏ, có giai đoạn ba phiên liền không khớp lệnh.",
+        "en": "State investor SCIC owns 99.79%, leaving a tiny free float; at one point in December 2026 the shares went three sessions without a trade.",
+        "cn": "国有股东SCIC持股99.79%，流通股极少，2026年12月曾连续三个交易日无成交。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Tổng Công ty Sông Đà giảm kế hoạch lợi nhuận năm 2026 dù lãi 9 tháng tăng 60%",
+          "url": "https://mekongasean.vn/tong-cong-ty-song-da-giam-ke-hoach-loi-nhuan-nam-2026-du-lai-9-thang-tang-60-62777.html"
+        }
+      ]
+    }
+  ]
+}

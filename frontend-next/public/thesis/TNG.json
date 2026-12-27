@@ -1,0 +1,162 @@
+{
+  "symbol": "TNG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lãi gộp năm 2027 không cao hơn năm 2026.",
+        "en": "2027 gross margin does not exceed 2026.",
+        "cn": "2027年毛利率未高于2026年。"
+      },
+      "title": {
+        "vi": "Gắn kết với Decathlon mở đường lên đơn thiết kế",
+        "en": "Decathlon tie opens the way to design-led orders",
+        "cn": "深化迪卡侬合作迈向设计代工"
+      },
+      "text": {
+        "vi": "Decathlon, gần 30% doanh thu, đã xếp TNG vào nhóm 3 nhà cung cấp toàn cầu và chuyển trung tâm phát triển sản phẩm từ Vũ Hán về chi nhánh Sông Công. Điều này mở đường cho đơn tự thiết kế biên cao hơn trong các năm tới.",
+        "en": "Decathlon, nearly 30% of revenue, ranks TNG among its top 3 global suppliers and has moved a product development centre from Wuhan to TNG's Song Cong site. This opens the way to higher-margin design-led orders in coming years.",
+        "cn": "占收入近30%的迪卡侬将TNG列为全球前三供应商，并把产品开发中心从武汉迁至TNG的宋公厂区。这为未来数年承接利润率更高的设计代工订单铺路。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo phân tích chi tiết TNG",
+          "date": "2026-06-10",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/06/TNG_Bao_cao_phan_tich_chi_tiet_VI-1.pdf"
+        },
+        {
+          "publisher": "SHS",
+          "title": "TNG – Báo cáo cập nhật",
+          "date": "2026-08-11",
+          "url": "https://s3-storage.shs.com.vn/shs-website/TNG_Update_08_26_74aa405688.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Nhà máy Đại Từ 2 chưa vận hành vào cuối 2027.",
+        "en": "Dai Tu 2 is not running by end-2027.",
+        "cn": "到2027年底大慈二厂仍未投产。"
+      },
+      "title": {
+        "vi": "Nhà máy Đại Từ 2 thêm công suất từ nửa cuối 2027",
+        "en": "Dai Tu 2 plant adds capacity from H2 2027",
+        "cn": "大慈二厂2027年下半年起增产"
+      },
+      "text": {
+        "vi": "Nhà máy Đại Từ 2 vốn 400 tỷ đồng dự kiến khởi công cuối 2026, vận hành từ nửa cuối 2027, mở thêm dư địa nhận đơn. Doanh thu 11 tháng 2026 đã vượt kế hoạch cả năm 9.500 tỷ đồng.",
+        "en": "The VND 400 bn Dai Tu 2 plant is due to break ground in late 2026 and run from the second half of 2027, adding room for orders. Revenue for the first 11 months of 2026 had already passed the full-year plan of VND 9,500 bn.",
+        "cn": "投资4000亿越南盾的大慈二厂预计2026年底开工、2027年下半年投产，拓展接单空间。2026年前11个月收入已超过全年9.5万亿越南盾的计划。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo phân tích chi tiết TNG",
+          "date": "2026-06-10",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/06/TNG_Bao_cao_phan_tich_chi_tiet_VI-1.pdf"
+        },
+        {
+          "publisher": "TNG",
+          "title": "Bản tin IR tháng 11/2026",
+          "url": "https://tng.vn/userfiles/files/Quan%20H%E1%BA%B9%20c%E1%BB%95%20%C4%91%C3%B4ng/2026/T10/TNG_BanTin_IR_Thang11_2026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa ghi nhận doanh thu cho thuê đất đáng kể tại Sơn Cẩm 1.",
+        "en": "No material Son Cam 1 land-lease revenue by end-2027.",
+        "cn": "到2027年底山锦一号仍无可观土地租赁收入。"
+      },
+      "title": {
+        "vi": "Cụm công nghiệp Sơn Cẩm 1 thêm nguồn lãi ngoài may mặc",
+        "en": "Son Cam 1 park adds profit beyond garments",
+        "cn": "山锦一号工业园增添服装外利润"
+      },
+      "text": {
+        "vi": "Giá cho thuê đất tại Sơn Cẩm 1, rộng 70 ha, đã nâng lên 130 USD/m² từ tháng 3/2026. Dự án được ước tính mang về khoảng 290 tỷ đồng lợi nhuận lũy kế trong ba năm sau khi phát triển xong toàn bộ quỹ đất.",
+        "en": "Land rent at the 70-hectare Son Cam 1 park was raised to USD 130 per square metre from March 2026. The project is estimated to earn about VND 290 bn of cumulative profit over three years once all the land is developed.",
+        "cn": "占地70公顷的山锦一号工业园自2026年3月起将租金提高至每平方米130美元。土地全部开发完成后，预计三年累计利润约2900亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo phân tích chi tiết TNG",
+          "date": "2026-06-10",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/06/TNG_Bao_cao_phan_tich_chi_tiet_VI-1.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Khoản phải thu từ khách hàng Mỹ phá sản",
+        "en": "Receivable from a bankrupt US customer",
+        "cn": "美国破产客户应收款"
+      },
+      "text": {
+        "vi": "The Children's Place nộp đơn phá sản tháng 11/2026 khi còn nợ 163 tỷ đồng, khoảng 8% vốn chủ; trích lập có thể kéo giảm lãi quý IV/2026 và quý I/2027.",
+        "en": "The Children's Place filed for bankruptcy in November 2026 owing VND 163 bn, about 8% of equity; provisions could cut Q4 2026 and Q1 2027 profit.",
+        "cn": "The Children's Place于2026年11月申请破产，尚欠1630亿越南盾，约占净资产8%；计提拨备可能拖累2026年四季度和2027年一季度利润。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "TNG: Khách hàng Mỹ nộp đơn phá sản, lợi nhuận chịu ảnh hưởng ra sao?",
+          "url": "https://24hmoney.vn/posts/-c55a2864826.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đòn bẩy tài chính cao",
+        "en": "High financial leverage",
+        "cn": "财务杠杆高"
+      },
+      "text": {
+        "vi": "Tổng nợ vay 4.417 tỷ đồng tại 30/6/2026, gấp 2,2 lần vốn chủ, khiến lợi nhuận nhạy với lãi suất và nhu cầu vốn lưu động.",
+        "en": "Debt of VND 4,417 bn at 30 June 2026, 2.2 times equity, leaves profit exposed to interest rates and working-capital needs.",
+        "cn": "2026年6月30日借款4.417万亿越南盾，为净资产2.2倍，利润对利率和营运资金需求敏感。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "TNG – Báo cáo cập nhật",
+          "date": "2026-08-11",
+          "url": "https://s3-storage.shs.com.vn/shs-website/TNG_Update_08_26_74aa405688.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phụ thuộc khách hàng lớn và thuế quan Mỹ",
+        "en": "Customer concentration and US tariffs",
+        "cn": "大客户依赖与美国关税"
+      },
+      "text": {
+        "vi": "Decathlon chiếm gần 30% doanh thu và Mỹ khoảng 42%; khách lớn cắt đơn hoặc thuế, quy tắc xuất xứ của Mỹ siết lại sẽ ảnh hưởng công suất và biên lãi.",
+        "en": "Decathlon is nearly 30% of revenue and the US about 42%; order cuts or tighter US tariffs and origin rules would hit utilisation and margins.",
+        "cn": "迪卡侬占收入近30%，美国约占42%；大客户砍单或美国关税与原产地规则收紧，将影响产能利用率和利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo phân tích chi tiết TNG",
+          "date": "2026-06-10",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/06/TNG_Bao_cao_phan_tich_chi_tiet_VI-1.pdf"
+        },
+        {
+          "publisher": "SHS",
+          "title": "TNG – Báo cáo cập nhật",
+          "date": "2026-08-11",
+          "url": "https://s3-storage.shs.com.vn/shs-website/TNG_Update_08_26_74aa405688.pdf"
+        }
+      ]
+    }
+  ]
+}

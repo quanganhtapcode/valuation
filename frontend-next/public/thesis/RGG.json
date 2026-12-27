@@ -1,0 +1,158 @@
+{
+  "symbol": "RGG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tiến độ phần thân hai tòa tháp. Chưa cất nóc vào cuối 2027 làm yếu luận điểm.",
+        "en": "Track the towers' construction. Not topping out by end-2027 would weaken the thesis.",
+        "cn": "跟踪两栋塔楼施工。若2027年底仍未封顶则论点削弱。"
+      },
+      "title": {
+        "vi": "Regal Complex đủ điều kiện bán, đang xây phần thân",
+        "en": "Regal Complex is cleared for sale and rising",
+        "cn": "Regal Complex获准销售并进入主体施工"
+      },
+      "text": {
+        "vi": "Hai tòa tháp 683 căn hộ tại Đà Nẵng đủ điều kiện bán từ tháng 6/2026 và đã xong nắp hầm tháng 11. Dự án dự kiến đưa vào khai thác từ quý 1/2028, khi doanh số bán có thể chuyển dần thành doanh thu.",
+        "en": "The two Da Nang towers, with 683 flats, were cleared for sale in June 2026 and finished the basement slab in November. Operation is due from Q1 2028, when sales can start turning into revenue.",
+        "cn": "岘港两栋共683套公寓于2026年6月获准销售，11月完成地下室顶板。项目预计2028年第一季度起投入使用，届时销售额可逐步转为收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Regal Group",
+          "title": "Regal Complex chính thức ký hợp đồng mua bán: bảo chứng pháp lý và bài toán tối ưu dòng tiền",
+          "date": "2026-06-26",
+          "url": "https://regalgroup.vn/news/regal-complex-chinh-thuc-ky-hop-dong-mua-ban-bao-chung-phap-ly-va-bai-toan-toi-uu-dong-tien/"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Regal Complex hoàn thành nắp hầm, hai tòa tháp 20 tầng tại Đà Nẵng bước vào giai đoạn mới",
+          "date": "2026-11-30",
+          "url": "https://kinhtechungkhoan.vn/regal-complex-hoan-thanh-nap-ham-hai-toa-thap-20-tang-tai-da-nang-buoc-vao-giai-doan-moi"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số dư trả trước. Giảm dưới 973 tỷ đồng khi chưa bàn giao trong 2027 làm yếu luận điểm.",
+        "en": "Track advances. A fall below VND 973 bn in 2027 without handovers would weaken the thesis.",
+        "cn": "跟踪预收款余额。若2027年无交付而余额低于9,730亿越南盾则论点削弱。"
+      },
+      "title": {
+        "vi": "Tiền khách trả trước tăng gần gấp ba",
+        "en": "Buyer advances have nearly tripled",
+        "cn": "预收房款增至近三倍"
+      },
+      "text": {
+        "vi": "Người mua trả tiền trước ngắn hạn đạt khoảng 973 tỷ đồng cuối quý 3/2026, so với 349 tỷ đồng đầu năm. Đây là tiền đã thu cho các sản phẩm chưa ghi doanh thu, tạo nguồn lợi nhuận khi bàn giao.",
+        "en": "Short-term buyer advances were about VND 973 bn at end-Q3 2026, up from VND 349 bn at the start of the year. This cash for unbooked units can become profit on handover.",
+        "cn": "2026年第三季度末短期预收房款约9,730亿越南盾，年初为3,490亿越南盾。这些款项对应尚未确认收入的房源，交付时可形成利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Phụ Nữ Việt Nam",
+          "title": "Gần 3.800 tỷ đồng hàng tồn kho liên quan gì đến khoản lỗ tiền tỷ của Regal Group?",
+          "date": "2026-11-03",
+          "url": "https://phunuvietnam.vn/gan-3800-ty-dong-hang-ton-kho-lien-quan-gi-den-khoan-lo-tien-ty-cua-regal-group-238261102125512115.htm"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi mở bán ba dự án mới. Chưa dự án nào đủ điều kiện bán vào cuối 2027 làm yếu luận điểm.",
+        "en": "Watch the three launches. None cleared for sale by end-2027 would weaken the thesis.",
+        "cn": "关注三个新项目开盘。若2027年底均未获准销售则论点削弱。"
+      },
+      "title": {
+        "vi": "Danh mục dự án miền Trung bổ sung hàng để bán",
+        "en": "A Central Vietnam pipeline adds stock to sell",
+        "cn": "越南中部项目储备增加可售货源"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 có thêm Regal Residence Đồng Hới trong quý 3, cùng Regal Heritage Retreat Hội An và Regal Capital Huế trong quý 4. Nếu ra hàng đúng tiến độ, đây là nguồn bán cho 2027–2028.",
+        "en": "The 2026 plan adds Regal Residence Dong Hoi in Q3, then Regal Heritage Retreat Hoi An and Regal Capital Hue in Q4. If launched on schedule, they would supply sales in 2027–2028.",
+        "cn": "2026年计划第三季度推出Regal Residence Đồng Hới，第四季度推出会安Regal Heritage Retreat和顺化Regal Capital。若按期开盘，可为2027至2028年提供货源。"
+      },
+      "sources": [
+        {
+          "publisher": "VnExpress",
+          "title": "Regal Group đặt kế hoạch doanh thu 15.000 tỷ đồng năm 2026",
+          "date": "2026-03-11",
+          "url": "https://vnexpress.net/regal-group-dat-ke-hoach-doanh-thu-15-000-ty-dong-nam-2026-5049250.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đang lỗ và tiền mặt rất mỏng so với nợ ngắn hạn",
+        "en": "Losses and very little cash against short-term debt",
+        "cn": "亏损且现金相对短债极少"
+      },
+      "text": {
+        "vi": "Quý 3/2026 công ty lỗ hơn 34 tỷ đồng; tiền mặt giảm từ 167 tỷ còn 24,5 tỷ đồng trong khi vay ngắn hạn lên 867 tỷ đồng.",
+        "en": "The company lost over VND 34 bn in Q3 2026; cash fell from VND 167 bn to VND 24.5 bn while short-term loans rose to VND 867 bn.",
+        "cn": "2026年第三季度亏损逾340亿越南盾；现金从1,670亿降至245亿越南盾，短期借款升至8,670亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Phụ Nữ Việt Nam",
+          "title": "Gần 3.800 tỷ đồng hàng tồn kho liên quan gì đến khoản lỗ tiền tỷ của Regal Group?",
+          "date": "2026-11-03",
+          "url": "https://phunuvietnam.vn/gan-3800-ty-dong-hang-ton-kho-lien-quan-gi-den-khoan-lo-tien-ty-cua-regal-group-238261102125512115.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch 2026 rất xa thực tế",
+        "en": "The 2026 plan is far from reality",
+        "cn": "2026年计划与现实差距很大"
+      },
+      "text": {
+        "vi": "Mục tiêu doanh thu 15.000 tỷ đồng rất lớn so với 973 tỷ đồng khách trả trước; dự án mới chậm ra hàng sẽ khiến kết quả hụt xa kế hoạch.",
+        "en": "The VND 15,000 bn revenue target dwarfs VND 973 bn of buyer advances; late launches would leave results far short.",
+        "cn": "150,000亿越南盾的收入目标远高于9,730亿越南盾预收款；项目推迟开盘将使业绩远低于计划。"
+      },
+      "sources": [
+        {
+          "publisher": "VnExpress",
+          "title": "Regal Group đặt kế hoạch doanh thu 15.000 tỷ đồng năm 2026",
+          "date": "2026-03-11",
+          "url": "https://vnexpress.net/regal-group-dat-ke-hoach-doanh-thu-15-000-ty-dong-nam-2026-5049250.html"
+        },
+        {
+          "publisher": "Phụ Nữ Việt Nam",
+          "title": "Gần 3.800 tỷ đồng hàng tồn kho liên quan gì đến khoản lỗ tiền tỷ của Regal Group?",
+          "date": "2026-11-03",
+          "url": "https://phunuvietnam.vn/gan-3800-ty-dong-hang-ton-kho-lien-quan-gi-den-khoan-lo-tien-ty-cua-regal-group-238261102125512115.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Ưu đãi bán hàng lớn có thể ăn vào biên lợi nhuận",
+        "en": "Generous sales incentives may erode margins",
+        "cn": "大额销售优惠可能侵蚀利润率"
+      },
+      "text": {
+        "vi": "Chính sách hỗ trợ lãi suất 0% trong 24 tháng và chiết khấu lũy kế tới 28% có thể làm tăng chi phí bán hàng, nhất là khi sức mua chậm.",
+        "en": "Zero-interest support for 24 months and cumulative discounts of up to 28% could raise selling costs, especially if demand is slow.",
+        "cn": "24个月零利率支持及最高28%的累计折扣可能推高销售成本，需求偏弱时尤甚。"
+      },
+      "sources": [
+        {
+          "publisher": "Regal Group",
+          "title": "Regal Complex chính thức ký hợp đồng mua bán: bảo chứng pháp lý và bài toán tối ưu dòng tiền",
+          "date": "2026-06-26",
+          "url": "https://regalgroup.vn/news/regal-complex-chinh-thuc-ky-hop-dong-mua-ban-bao-chung-phap-ly-va-bai-toan-toi-uu-dong-tien/"
+        }
+      ]
+    }
+  ]
+}

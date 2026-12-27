@@ -1,0 +1,167 @@
+{
+  "symbol": "BMP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng bán năm 2027 không tăng so với 2026 làm yếu luận điểm.",
+        "en": "Sales volumes failing to grow in 2027 would weaken the thesis.",
+        "cn": "2027年销量未较2026年增长则论点减弱。"
+      },
+      "title": {
+        "vi": "Xây dựng phục hồi và công suất dư tạo dư địa sản lượng",
+        "en": "Construction recovery and spare capacity allow growth",
+        "cn": "建筑复苏与闲置产能带来增量空间"
+      },
+      "text": {
+        "vi": "Khoảng 90% doanh thu đến từ xây dựng dân dụng, mạng lưới hơn 2.300 nhà phân phối, công suất 150.000 tấn/năm còn dư 25–30%. Nhà ở hồi phục và đầu tư công giai đoạn 2026–2030 có thể nâng sản lượng mà chưa cần đầu tư lớn.",
+        "en": "About 90% of revenue comes from civil construction, with over 2,300 distributors and 25–30% of 150,000 tonnes a year of capacity unused. A housing recovery and 2026–2030 public investment could lift volumes without major capital spending.",
+        "cn": "约90%收入来自民用建筑，经销商逾2300家，年产能15万吨中尚有25%至30%闲置。住房复苏和2026至2030年公共投资有望在无需大额资本开支下提升销量。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS Research",
+          "title": "BMP: Dẫn đầu miền Nam, bứt phá từ chu kỳ mới",
+          "url": "https://finance.vietstock.vn/downloadedoc/20542",
+          "date": "2026-05-26"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý dưới 38% trong 2027 làm yếu luận điểm.",
+        "en": "A quarterly gross margin below 38% in 2027 would weaken the thesis.",
+        "cn": "2027年单季毛利率低于38%则论点减弱。"
+      },
+      "title": {
+        "vi": "Nguồn PVC trong tập đoàn SCG giảm rủi ro cung ứng",
+        "en": "In-group PVC supply within SCG cuts supply risk",
+        "cn": "SCG集团内PVC供应降低供货风险"
+      },
+      "text": {
+        "vi": "BMP có kênh mua hạt PVC từ TPC Vina cùng tập đoàn SCG, nhà máy 200.000 tấn/năm tại Đồng Nai, giảm rủi ro vận chuyển và tỷ giá. Trong 9 tháng 2026, lãi sau thuế vẫn tăng 2,4% lên 990 tỷ đồng dù giá nguyên liệu biến động mạnh.",
+        "en": "BMP can buy PVC resin from TPC Vina, a 200,000-tonne-a-year plant in Dong Nai within the SCG group, cutting logistics and currency risk. After-tax profit still rose 2.4% to VND 990 bn in 9M 2026 despite sharp input price swings.",
+        "cn": "BMP可向同属SCG集团、位于同奈、年产20万吨的TPC Vina采购PVC树脂，降低物流和汇率风险。尽管原料价格大幅波动，2026年前九个月税后利润仍增长2.4%至9900亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS Research",
+          "title": "BMP: Dẫn đầu miền Nam, bứt phá từ chu kỳ mới",
+          "url": "https://finance.vietstock.vn/downloadedoc/20542",
+          "date": "2026-05-26"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Ép chặt chi phí, lợi nhuận Nhựa Bình Minh vẫn đi lùi",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/ep-chat-chi-phi-loi-nhuan-nhua-binh-minh-van-di-lui-35288760"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt cho năm 2026 dưới 1.000 tỷ đồng làm yếu luận điểm.",
+        "en": "Cash dividends for 2026 below VND 1,000 bn would weaken the thesis.",
+        "cn": "2026年度现金股利低于10000亿越南盾则论点减弱。"
+      },
+      "title": {
+        "vi": "Gần như không nợ vay, dòng tiền đủ trả cổ tức tiền mặt cao",
+        "en": "Almost debt-free cash flow funds high cash dividends",
+        "cn": "几无负债，现金流支撑高现金分红"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền và đầu tư tài chính ngắn hạn khoảng 2.183 tỷ đồng, còn vay ngắn hạn chỉ 55 tỷ đồng. Dòng tiền kinh doanh quý 3 đạt 548 tỷ đồng; cổ tức tiền mặt cho năm 2025 đạt 1.044 tỷ đồng.",
+        "en": "At end-Q3 2026, cash and short-term investments were about VND 2,183 bn against just VND 55 bn of short-term loans. Q3 operating cash flow was VND 548 bn, and cash dividends for 2025 totalled VND 1,044 bn.",
+        "cn": "2026年三季度末现金及短期金融投资约21830亿越南盾，短期借款仅550亿越南盾。三季度经营现金流5480亿越南盾；2025年度现金股利达10440亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Ép chặt chi phí, lợi nhuận Nhựa Bình Minh vẫn đi lùi",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/ep-chat-chi-phi-loi-nhuan-nhua-binh-minh-van-di-lui-35288760"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "BMP: Ngăn kéo chiết khấu cứu quý 3, giá dầu cầm lái năm 2027",
+          "url": "https://elibook.vn/2026/10/22/bmp-ngan-keo-chiet-khau-cuu-quy-3-gia-dau-cam-lai-nam-2027/",
+          "date": "2026-10-22"
+        },
+        {
+          "publisher": "Chứng khoán Vikki",
+          "title": "Báo cáo cập nhật KQKD CTCP Nhựa Bình Minh",
+          "url": "https://vikkibanks.vn/trung-tam-phan-tich/bao-cao-phan-tich/bao-cao-cap-nhat-kqkd-ctcp-nhua-binh-minh-hose-bmp",
+          "date": "2026-11-20"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá PVC cao thu hẹp biên gộp",
+        "en": "High PVC prices squeeze gross margin",
+        "cn": "PVC高价压缩毛利率"
+      },
+      "text": {
+        "vi": "Biên gộp quý 3/2026 còn 40,3%, giảm 7,6 điểm phần trăm; giá PVC hồi phục từ đầu quý 4 có thể tiếp tục kéo lợi nhuận 2027 đi xuống.",
+        "en": "Q3 2026 gross margin fell 7.6 points to 40.3%; a PVC price rebound since early Q4 could keep pulling 2027 profit down.",
+        "cn": "2026年三季度毛利率下降7.6个百分点至40.3%；四季度初以来PVC价格回升，或继续拖累2027年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "BMP: Ngăn kéo chiết khấu cứu quý 3, giá dầu cầm lái năm 2027",
+          "url": "https://elibook.vn/2026/10/22/bmp-ngan-keo-chiet-khau-cuu-quy-3-gia-dau-cam-lai-nam-2027/",
+          "date": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hết dư địa cắt chiết khấu để giữ lợi nhuận",
+        "en": "Little room left to protect profit by cutting discounts",
+        "cn": "削减折扣保利润的空间已有限"
+      },
+      "text": {
+        "vi": "Chi phí hệ thống phân phối đã giảm từ 133 xuống 39 tỷ đồng trong quý 3/2026; nếu phải tăng hỗ trợ đại lý để giữ thị phần, lợi nhuận sẽ giảm.",
+        "en": "Distribution-system costs already fell from VND 133 bn to VND 39 bn in Q3 2026; raising dealer support to defend share would cut profit.",
+        "cn": "2026年三季度分销体系费用已从1330亿降至390亿越南盾；若为守住份额提高经销商支持，利润将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "BMP: Ngăn kéo chiết khấu cứu quý 3, giá dầu cầm lái năm 2027",
+          "url": "https://elibook.vn/2026/10/22/bmp-ngan-keo-chiet-khau-cuu-quy-3-gia-dau-cam-lai-nam-2027/",
+          "date": "2026-10-22"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Sản lượng tiêu thụ yếu",
+        "en": "Weak sales volumes",
+        "cn": "销量疲弱"
+      },
+      "text": {
+        "vi": "Sản lượng quý 3/2026 ước giảm khoảng 18% so với cùng kỳ; doanh thu 9 tháng gần như đi ngang và khó đạt kế hoạch 6.053 tỷ đồng của cả năm.",
+        "en": "Q3 2026 volumes fell an estimated 18% year on year; 9M revenue was flat, making the VND 6,053 bn full-year plan hard to reach.",
+        "cn": "2026年三季度销量估计同比下降约18%；前九个月收入基本持平，全年60530亿越南盾目标难以达成。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "BMP: Ngăn kéo chiết khấu cứu quý 3, giá dầu cầm lái năm 2027",
+          "url": "https://elibook.vn/2026/10/22/bmp-ngan-keo-chiet-khau-cuu-quy-3-gia-dau-cam-lai-nam-2027/",
+          "date": "2026-10-22"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Ép chặt chi phí, lợi nhuận Nhựa Bình Minh vẫn đi lùi",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/ep-chat-chi-phi-loi-nhuan-nhua-binh-minh-van-di-lui-35288760"
+        }
+      ]
+    }
+  ]
+}

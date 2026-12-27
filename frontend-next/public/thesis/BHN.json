@@ -1,0 +1,180 @@
+{
+  "symbol": "BHN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Phủ thêm điểm bán ngoài miền Bắc",
+        "en": "Distribution expands beyond the northern market",
+        "cn": "分销扩展至北部以外市场"
+      },
+      "text": {
+        "vi": "Habeco mở rộng ở miền Trung và miền Nam, với doanh thu toàn công ty quý 3/2026 tăng 12,5%. Doanh số từ điểm bán mới có thể góp lãi nếu khách mua lại đủ để giảm chi phí khuyến mãi trên mỗi đơn vị.",
+        "en": "Habeco is expanding in central and southern Vietnam, with total Q3 2026 sales up 12.5%. Sales from new outlets can add profit if repeat purchases lower promotional costs per unit.",
+        "cn": "Habeco向越南中部和南部扩张，2026年三季度总销售增12.5%。新网点的复购有望摊薄单位促销成本，帮助新增销售转化为利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "ĐHĐCĐ Habeco 2026: chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam",
+          "date": "2026-04-22",
+          "url": "https://stockbiz.vn/tin-tuc/bhn-dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam/39622691"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu tăng 12,5%, vì sao lợi nhuận quý III của Habeco giảm hơn 17%?",
+          "date": "2026-10-30",
+          "url": "https://vnbusiness.vn/doanh-thu-tang-125-vi-sao-loi-nhuan-quy-iii-cua-habeco-giam-hon-17.html"
+        },
+        {
+          "publisher": "Tâm An Chứng Khoán",
+          "title": "BHN quý 3/2026: doanh thu +12,5%, lãi −17,4%, không vay",
+          "url": "https://tamanchungkhoan.vn/phan-tich/bhn-quy-3-2026-doanh-thu-12-5-lai-sau-thue-17-4-ban-hang-44-0-giai-ma-mo-hinh-kinh-doanh-158"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu miền Trung và miền Nam chậm tăng trong khi tỷ lệ chi phí bán hàng vẫn gần 19,7%.",
+        "en": "Central and southern sales growth slows while selling expenses remain near 19.7% of revenue.",
+        "cn": "中南部销售增长放缓，而销售费用率仍接近19.7%。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Lãi gộp tăng nhanh hơn doanh thu",
+        "en": "Gross profit outpaces net sales",
+        "cn": "毛利增速超过收入"
+      },
+      "text": {
+        "vi": "Quý 3/2026, doanh thu tăng 12,5% và lợi nhuận gộp tăng nhanh hơn doanh thu. Giữ lãi gộp mỗi đơn vị có thể chuyển doanh số thành lãi ròng nếu chi phí bán hàng ổn định lại.",
+        "en": "Q3 2026 sales rose 12.5% and gross profit grew faster. Keeping gross profit per unit could translate future sales into net earnings if selling costs stabilise.",
+        "cn": "2026年三季度收入增12.5%，毛利增长更快。销售费用趋稳时，维持单位毛利可将后续销售转化为净利。"
+      },
+      "sources": [
+        {
+          "publisher": "Tâm An Chứng Khoán",
+          "title": "BHN quý 3/2026: doanh thu +12,5%, lãi −17,4%, không vay",
+          "url": "https://tamanchungkhoan.vn/phan-tich/bhn-quy-3-2026-doanh-thu-12-5-lai-sau-thue-17-4-ban-hang-44-0-giai-ma-mo-hinh-kinh-doanh-158"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp giảm trong khi tỷ lệ chi phí bán hàng trên doanh thu tiếp tục tăng.",
+        "en": "Gross margin falls while selling expenses continue to rise as a share of revenue.",
+        "cn": "毛利率下滑且销售费用率继续上升。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tiền gửi lớn tạo thu nhập tài chính",
+        "en": "Large deposit balances generate interest",
+        "cn": "大额存款贡献利息收入"
+      },
+      "text": {
+        "vi": "Tiền và đầu tư ngắn hạn cuối quý 3/2026 hơn 5.718 tỷ đồng. Thu nhập tài chính quý đạt 92,5 tỷ đồng, giúp bù phần áp lực từ chi phí bán hàng và bổ sung tiền cho cổ tức.",
+        "en": "Cash and short-term investments exceeded VND5.72 trillion at end-Q3 2026. Quarterly finance income of VND92.5bn helped cushion selling costs and can help fund distributions.",
+        "cn": "2026年三季度末现金与短期投资超过5.718万亿越南盾，当季财务收入925亿，可缓解销售费用压力并为分红提供资金。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu tăng 12,5%, vì sao lợi nhuận quý III của Habeco giảm hơn 17%?",
+          "date": "2026-10-30",
+          "url": "https://vnbusiness.vn/doanh-thu-tang-125-vi-sao-loi-nhuan-quy-iii-cua-habeco-giam-hon-17.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "ĐHĐCĐ Habeco 2026: chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam",
+          "date": "2026-04-22",
+          "url": "https://stockbiz.vn/tin-tuc/bhn-dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam/39622691"
+        }
+      ],
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Thu nhập tài chính quý giảm so với cùng kỳ hoặc cổ tức tiền mặt thấp hơn kế hoạch.",
+        "en": "Quarterly finance income falls year on year or cash dividends miss plan.",
+        "cn": "季度财务收入同比下降，或现金分红低于计划。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí khuyến mãi gây áp lực lợi nhuận",
+        "en": "Higher selling costs weigh on earnings",
+        "cn": "营销费用上涨拖累利润"
+      },
+      "text": {
+        "vi": "Chi phí bán hàng quý 3/2026 tăng khoảng 44%, nhanh hơn doanh thu 12,5%. Nếu mức chi này duy trì, tăng thị phần có thể đi kèm lãi ròng thấp hơn.",
+        "en": "Q3 2026 selling costs rose roughly 44%, faster than 12.5% revenue growth. Persistently higher spending could leave net profit lower despite market share gains.",
+        "cn": "2026年三季度销售费用增约44%，快于收入的12.5%。若高投入持续，份额增长也可能伴随净利下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "ĐHĐCĐ Habeco 2026: chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam",
+          "date": "2026-04-22",
+          "url": "https://stockbiz.vn/tin-tuc/bhn-dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam/39622691"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu tăng 12,5%, vì sao lợi nhuận quý III của Habeco giảm hơn 17%?",
+          "date": "2026-10-30",
+          "url": "https://vnbusiness.vn/doanh-thu-tang-125-vi-sao-loi-nhuan-quy-iii-cua-habeco-giam-hon-17.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thuế tiêu thụ đặc biệt tăng từ 2027",
+        "en": "Beer excise rises from 2027",
+        "cn": "啤酒消费税从2027年起上调"
+      },
+      "text": {
+        "vi": "Thuế bia dự kiến tăng 5 điểm phần trăm mỗi năm giai đoạn 2027–2031. Nếu khách nhạy giá, Habeco khó chuyển toàn bộ mức tăng vào giá bán.",
+        "en": "Beer excise is scheduled to rise five points annually in 2027–2031. Price-sensitive customers may limit how much of the increase Habeco can pass through.",
+        "cn": "啤酒消费税计划在2027至2031年每年上调5个百分点，价格敏感的客户可能限制转嫁幅度。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "ĐHĐCĐ Habeco 2026: chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam",
+          "date": "2026-04-22",
+          "url": "https://stockbiz.vn/tin-tuc/bhn-dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam/39622691"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Sabeco faces market share pressure, rising costs ahead of excise tax hikes",
+          "url": "https://theinvestor.vn/sabeco-faces-market-share-pressure-rising-costs-ahead-of-excise-tax-hikes-d20509.html",
+          "date": "2026-11-23"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận nhạy với lãi suất tiền gửi",
+        "en": "Earnings are sensitive to deposit rates",
+        "cn": "盈利对存款利率敏感"
+      },
+      "text": {
+        "vi": "Tiền và đầu tư ngắn hạn chiếm 68,4% tài sản cuối quý 3/2026. Tiền gửi tái tục ở lãi suất thấp hơn sẽ làm giảm thu nhập ngoài hoạt động bia.",
+        "en": "Cash and short-term investments represented 68.4% of assets at end-Q3 2026. Rolling deposits at lower rates would reduce earnings outside the beer business.",
+        "cn": "2026年三季度末现金和短期投资占资产68.4%。若定存续作利率降低，啤酒业务之外的收益将减少。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu tăng 12,5%, vì sao lợi nhuận quý III của Habeco giảm hơn 17%?",
+          "date": "2026-10-30",
+          "url": "https://vnbusiness.vn/doanh-thu-tang-125-vi-sao-loi-nhuan-quy-iii-cua-habeco-giam-hon-17.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "ĐHĐCĐ Habeco 2026: chỉ tiêu lợi nhuận giảm sâu, tham vọng mở rộng thị phần phía Nam",
+          "date": "2026-04-22",
+          "url": "https://stockbiz.vn/tin-tuc/bhn-dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam/39622691"
+        }
+      ]
+    }
+  ]
+}

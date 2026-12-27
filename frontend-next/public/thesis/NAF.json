@@ -1,0 +1,164 @@
+{
+  "symbol": "NAF",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu thuần; luận điểm yếu đi nếu 2027 không vượt 3.000 tỷ đồng.",
+        "en": "Track net revenue; the case weakens if 2027 does not exceed VND 3,000 bn.",
+        "cn": "跟踪净收入；若2027年未超过3万亿越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Nhà máy mới ở Gia Lai, Long An thêm công suất",
+        "en": "New Gia Lai and Long An capacity adds volume",
+        "cn": "嘉莱与隆安新产能带来增量"
+      },
+      "text": {
+        "vi": "Tổ hợp Gia Lai vốn 744 tỷ đồng được thiết kế chế biến 100.000 tấn nguyên liệu/năm, giai đoạn 2 theo kế hoạch chạy từ tháng 6/2026; giai đoạn 2 Long An đang đầu tư. Công suất mới mở đường tăng doanh thu 2027-2028.",
+        "en": "The VND 744 bn Gia Lai complex is designed for 100,000 tonnes of fruit a year, with phase two planned to run from June 2026; Long An phase two is being built. The new capacity opens room for 2027-2028 revenue.",
+        "cn": "投资7440亿越南盾的嘉莱项目设计年处理原料10万吨，二期原定2026年6月投产；隆安二期正在建设。新产能为2027至2028年收入增长打开空间。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Passion fruit king Nafoods expands fruit processing investment in central Vietnam",
+          "date": "2025-12-17",
+          "url": "https://theinvestor.vn/passion-fruit-king-nafoods-expands-fruit-processing-investment-in-central-vietnam-d17873.html"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Nafoods Group: lợi nhuận nửa đầu năm tăng 96%, hoàn thành 70% kế hoạch năm chỉ sau hai quý",
+          "date": "2026-07-31",
+          "url": "https://baodautu.vn/nafoods-group-loi-nhuan-nua-dau-nam-tang-96-hoan-thanh-70-ke-hoach-nam-chi-sau-hai-quy-d658699.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên lãi gộp; luận điểm yếu đi nếu xuống dưới 24% trong 2027.",
+        "en": "Watch gross margin; the case weakens if it drops below 24% in 2027.",
+        "cn": "关注毛利率；若2027年低于24%，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Chế biến sâu nâng biên lợi nhuận",
+        "en": "Deeper processing lifts margins",
+        "cn": "深加工提升利润率"
+      },
+      "text": {
+        "vi": "Chuyển sang sản phẩm chế biến sâu đưa biên lãi gộp 6 tháng 2026 lên 27,1% từ 22,3%; lãi sau thuế 9 tháng đạt khoảng 185,6 tỷ đồng, tăng 60,8%. Tỷ trọng hàng giá trị cao tăng tiếp sẽ giữ đà lãi 2027.",
+        "en": "A shift to deep-processed products lifted first-half 2026 gross margin to 27.1% from 22.3%, and nine-month net profit was about VND 185.6 bn, up 60.8%. A richer mix would sustain profit growth into 2027.",
+        "cn": "转向深加工产品使2026年上半年毛利率由22.3%升至27.1%，前九个月净利润约1856亿越南盾，增长60.8%。高附加值占比继续提升可支撑2027年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Nafoods Group: lợi nhuận nửa đầu năm tăng 96%, hoàn thành 70% kế hoạch năm chỉ sau hai quý",
+          "date": "2026-07-31",
+          "url": "https://baodautu.vn/nafoods-group-loi-nhuan-nua-dau-nam-tang-96-hoan-thanh-70-ke-hoach-nam-chi-sau-hai-quy-d658699.html"
+        },
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Vừa kết thúc đợt chào bán riêng lẻ, Nafoods Group (NAF) rót 250 tỷ đồng vào hai công ty con",
+          "date": "2026-12-10",
+          "url": "https://doanhnhan.baophapluat.vn/vua-ket-thuc-dot-chao-ban-rieng-le-nafoods-group-naf-rot-250-ty-dong-vao-hai-cong-ty-con.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi chi phí lãi vay; luận điểm yếu đi nếu một quý 2027 vượt 27,5 tỷ đồng.",
+        "en": "Track interest expense; the case weakens if a 2027 quarter exceeds VND 27.5 bn.",
+        "cn": "跟踪利息支出；若2027年单季超过275亿越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Vốn cổ phần mới tài trợ đợt mở rộng",
+        "en": "New equity funds the expansion",
+        "cn": "新股本为扩张提供资金"
+      },
+      "text": {
+        "vi": "Đợt chào bán riêng lẻ kết thúc 7/12/2026 thu gần 500 tỷ đồng từ khoảng 13,7 triệu cổ phiếu giá 36.500 đồng; 250 tỷ được rót vào hai công ty con trong quý 4/2026-quý 1/2027, giúp đầu tư mà bớt dựa vào vay.",
+        "en": "A private placement closed on 7 December 2026 raised nearly VND 500 bn from about 13.7 million shares at VND 36,500; VND 250 bn goes to two subsidiaries in Q4 2026-Q1 2027, easing reliance on debt.",
+        "cn": "2026年12月7日结束的定向增发以每股36,500越南盾发行约1370万股，募资近5000亿越南盾；其中2500亿将于2026年四季度至2027年一季度投入两家子公司，降低对借款的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Vừa kết thúc đợt chào bán riêng lẻ, Nafoods Group (NAF) rót 250 tỷ đồng vào hai công ty con",
+          "date": "2026-12-10",
+          "url": "https://doanhnhan.baophapluat.vn/vua-ket-thuc-dot-chao-ban-rieng-le-nafoods-group-naf-rot-250-ty-dong-vao-hai-cong-ty-con.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Doanh thu chững lại, công suất mới có thể thừa",
+        "en": "Sales are stalling as capacity grows",
+        "cn": "收入放缓，新产能或闲置"
+      },
+      "text": {
+        "vi": "Doanh thu quý 3/2026 giảm 10% trong khi công suất đang mở rộng; bán không kịp sẽ làm chi phí khấu hao và lãi vay đè lên lợi nhuận.",
+        "en": "Q3 2026 revenue fell 10% while capacity is expanding; if sales lag, depreciation and interest would weigh on profit.",
+        "cn": "2026年三季度收入下降10%，而产能仍在扩张；若销售跟不上，折旧与利息将拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Vừa kết thúc đợt chào bán riêng lẻ, Nafoods Group (NAF) rót 250 tỷ đồng vào hai công ty con",
+          "date": "2026-12-10",
+          "url": "https://doanhnhan.baophapluat.vn/vua-ket-thuc-dot-chao-ban-rieng-le-nafoods-group-naf-rot-250-ty-dong-vao-hai-cong-ty-con.html"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Nafoods Group: lợi nhuận nửa đầu năm tăng 96%, hoàn thành 70% kế hoạch năm chỉ sau hai quý",
+          "date": "2026-07-31",
+          "url": "https://baodautu.vn/nafoods-group-loi-nhuan-nua-dau-nam-tang-96-hoan-thanh-70-ke-hoach-nam-chi-sau-hai-quy-d658699.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí lãi vay tăng nhanh",
+        "en": "Interest costs are rising fast",
+        "cn": "利息支出快速增加"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay quý 2/2026 tăng lên 27,5 tỷ đồng từ 16 tỷ cùng kỳ; vay thêm để đầu tư sẽ tiếp tục bào mòn lãi.",
+        "en": "Q2 2026 interest expense rose to VND 27.5 bn from 16 bn a year earlier; more borrowing for capex would erode profit further.",
+        "cn": "2026年二季度利息支出由上年同期160亿增至275亿越南盾；继续举债投资将进一步侵蚀利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Nafoods Group: lợi nhuận nửa đầu năm tăng 96%, hoàn thành 70% kế hoạch năm chỉ sau hai quý",
+          "date": "2026-07-31",
+          "url": "https://baodautu.vn/nafoods-group-loi-nhuan-nua-dau-nam-tang-96-hoan-thanh-70-ke-hoach-nam-chi-sau-hai-quy-d658699.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu bị pha loãng sau đợt chào bán",
+        "en": "Dilution after the share placement",
+        "cn": "增发后股权摊薄"
+      },
+      "text": {
+        "vi": "Khoảng 13,7 triệu cổ phiếu mới làm lợi nhuận trên mỗi cổ phiếu tăng chậm hơn tổng lãi nếu dự án chưa sinh lời ngay.",
+        "en": "About 13.7 million new shares mean earnings per share will lag total profit if the projects are slow to pay off.",
+        "cn": "约1370万股新股意味着若项目回报缓慢，每股收益增速将落后于利润总额。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Vừa kết thúc đợt chào bán riêng lẻ, Nafoods Group (NAF) rót 250 tỷ đồng vào hai công ty con",
+          "date": "2026-12-10",
+          "url": "https://doanhnhan.baophapluat.vn/vua-ket-thuc-dot-chao-ban-rieng-le-nafoods-group-naf-rot-250-ty-dong-vao-hai-cong-ty-con.html"
+        }
+      ]
+    }
+  ]
+}

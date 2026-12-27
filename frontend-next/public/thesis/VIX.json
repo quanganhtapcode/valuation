@@ -1,0 +1,170 @@
+{
+  "symbol": "VIX",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Dư nợ ký quỹ không vượt mức đầu năm 2026 (15.359 tỷ đồng) trước giữa 2027.",
+        "en": "Margin loans do not exceed the start-2026 level (VND 15,359 billion) by mid-2027.",
+        "cn": "到2027年年中融资余额仍未超过2026年初水平（153590亿越南盾）。"
+      },
+      "title": {
+        "vi": "Vốn mới tạo dư địa lớn để mở rộng cho vay ký quỹ",
+        "en": "New capital leaves ample room for margin lending",
+        "cn": "新增资本为融资业务留出充足空间"
+      },
+      "text": {
+        "vi": "Vốn chủ sở hữu cuối quý 3/2026 đạt 32.866 tỷ đồng, tăng hơn 11.400 tỷ đồng từ đầu năm, trong khi dư nợ ký quỹ mới 12.416 tỷ đồng. Vốn lớn hơn còn cho phép cấp khoản vay lớn hơn cho từng khách hàng, giúp tăng thu lãi khi giải ngân trong 2027.",
+        "en": "Equity reached VND 32,866 billion at end-Q3 2026, up over 11,400 billion year to date, while margin loans were only 12,416 billion. More capital also allows bigger loans per client, which would lift interest income as it is deployed in 2027.",
+        "cn": "2026年三季度末权益328660亿越南盾，较年初增加逾114000亿，而融资余额仅124160亿越南盾。更大资本还可提高单一客户放贷额度，2027年投放后将增加利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Chứng khoán VIX (VIX) lãi quý III lao dốc 93%, danh mục tự doanh vượt 23.000 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://thuongtruong.com.vn/news/chung-khoan-vix-vix-lai-quy-iii-lao-doc-93-danh-muc-tu-doanh-vuot-23000-ty-dong-170949.html"
+        },
+        {
+          "publisher": "Báo Pháp luật Việt Nam",
+          "title": "ĐHĐCĐ Chứng khoán VIX 2026: chốt tăng vốn lên 25.700 tỷ đồng",
+          "date": "2026-06-26",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-chung-khoan-vix-2026-von-nho-khong-choi-duoc-voi-khach-lon-chot-tang-von-len-25-700-ty-dong-giua-128-000-co-dong-nho-le.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Vay nợ tăng lại mạnh nhưng dư nợ cho vay không tăng tương ứng trong 2027.",
+        "en": "Borrowing rebounds in 2027 without a matching rise in client loans.",
+        "cn": "2027年借款大幅回升而客户贷款未相应增加。"
+      },
+      "title": {
+        "vi": "Giảm mạnh vay nợ giúp nhẹ gánh chi phí vốn",
+        "en": "Much lower debt eases funding costs",
+        "cn": "大幅降债减轻资金成本"
+      },
+      "text": {
+        "vi": "Nợ phải trả giảm từ 12.712 tỷ đồng đầu năm còn 6.995 tỷ đồng cuối quý 3/2026, riêng vay ngắn hạn giảm một nửa còn 5.650 tỷ đồng. Đòn bẩy thấp giúp tiết kiệm chi phí lãi và giữ khả năng vay thêm khi nhu cầu cho vay tăng.",
+        "en": "Liabilities fell from VND 12,712 billion at the start of 2026 to 6,995 billion at end-Q3, with short-term borrowing halved to 5,650 billion. Low leverage saves interest and preserves borrowing capacity for when loan demand rises.",
+        "cn": "负债由2026年初的127120亿降至三季度末的69950亿越南盾，其中短期借款减半至56500亿。低杠杆节省利息，并为贷款需求回升时保留举债能力。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Chứng khoán VIX (VIX) lãi quý III lao dốc 93%, danh mục tự doanh vượt 23.000 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://thuongtruong.com.vn/news/chung-khoan-vix-vix-lai-quy-iii-lao-doc-93-danh-muc-tu-doanh-vuot-23000-ty-dong-170949.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "VIXEX không được cấp phép hoạt động trong năm 2027.",
+        "en": "VIXEX does not receive an operating licence during 2027.",
+        "cn": "VIXEX在2027年内未获得运营牌照。"
+      },
+      "title": {
+        "vi": "Sàn tài sản mã hóa là quyền chọn tăng trưởng mới",
+        "en": "A digital asset exchange is a new growth option",
+        "cn": "数字资产交易所提供新的增长机会"
+      },
+      "text": {
+        "vi": "VIX góp 15% vào VIXEX, một trong năm doanh nghiệp qua vòng sơ tuyển thí điểm thị trường tài sản mã hóa. Tháng 12/2026, SBI, FPT, GELEX và VIXEX ký ghi nhớ; SBI xem xét đầu tư hướng tới sở hữu 49% nếu được phê duyệt. Sàn chưa được cấp phép hoạt động.",
+        "en": "VIX holds 15% of VIXEX, one of five firms through the first screening for the crypto-asset market pilot. In December 2026 SBI, FPT, GELEX and VIXEX signed an MOU, with SBI weighing a stake of up to 49% if approved. The exchange is not yet licensed.",
+        "cn": "VIX持有VIXEX 15%股份，后者是通过加密资产市场试点初审的五家企业之一。2026年12月SBI、FPT、GELEX与VIXEX签署备忘录，SBI考虑在获批前提下持股至49%。交易所尚未获得运营牌照。"
+      },
+      "sources": [
+        {
+          "publisher": "FPT",
+          "title": "SBI Holdings, FPT, GELEX và VIXEX hợp tác thúc đẩy công nghệ blockchain và tài chính số",
+          "date": "2026-12-25",
+          "url": "https://fpt.com/vi/tin-tuc/sbi-holdings-fpt-gelex-va-vixex-hop-tac-thuc-day-cong-nghe-blockchain-va-tai-chinh-so"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Crypto stakes: VIX bets big on digital coins",
+          "date": "2025-09-03",
+          "url": "https://en.vietstock.vn/2025/09/crypto-stakes-vix-bets-big-on-digital-coins-52011-619869.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Danh mục tự doanh lớn, tập trung và biến động",
+        "en": "A large, concentrated and volatile trading book",
+        "cn": "自营组合庞大、集中且波动大"
+      },
+      "text": {
+        "vi": "Danh mục FVTPL đạt 23.099 tỷ đồng cuối quý III/2026, chiếm khoảng 58% tổng tài sản. Nếu VIX vẫn nắm giữ GEX, EIB, GEE và VPB, đà giảm của các cổ phiếu này đầu quý IV tạo rủi ro đánh giá lại.",
+        "en": "The FVTPL portfolio reached VND 23,099 bn at end-Q3 2026, or about 58% of total assets. If VIX still holds GEX, EIB, GEE and VPB, their early-Q4 declines pose a mark-to-market risk.",
+        "cn": "截至2026年第三季度末，FVTPL组合为23.099万亿越南盾，约占总资产的58%。若VIX仍持有GEX、EIB、GEE和VPB，相关股价在第四季度初的下跌将带来重估风险。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Chứng khoán VIX (VIX) lãi quý III lao dốc 93%, danh mục tự doanh vượt 23.000 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://thuongtruong.com.vn/news/chung-khoan-vix-vix-lai-quy-iii-lao-doc-93-danh-muc-tu-doanh-vuot-23000-ty-dong-170949.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Ôm loạt cổ phiếu giảm sâu, tự doanh VIX có thể lỗ lớn ngay trong tháng đầu quý IV",
+          "date": "2026-11-12",
+          "url": "https://nguoiquansat.vn/om-loat-co-phieu-giam-sau-tu-doanh-vix-co-the-lo-lon-ngay-trong-thang-dau-quy-iv-327817.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận lao dốc và còn xa kế hoạch năm",
+        "en": "Profit has collapsed and is far from the annual plan",
+        "cn": "利润暴跌且远未达年度计划"
+      },
+      "text": {
+        "vi": "Lãi trước thuế 9 tháng 2026 giảm khoảng 92% còn 424 tỷ đồng, mới đạt khoảng 12% kế hoạch 3.500 tỷ đồng; doanh thu môi giới quý 3 giảm gần 60%.",
+        "en": "9M 2026 pre-tax profit fell about 92% to VND 424 billion, only about 12% of the 3,500 billion plan, and Q3 brokerage revenue fell nearly 60%.",
+        "cn": "2026年前九个月税前利润下降约92%至4240亿越南盾，仅完成35000亿计划的约12%；三季度经纪收入下降近60%。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Chứng khoán VIX (VIX) lãi quý III lao dốc 93%, danh mục tự doanh vượt 23.000 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://thuongtruong.com.vn/news/chung-khoan-vix-vix-lai-quy-iii-lao-doc-93-danh-muc-tu-doanh-vuot-23000-ty-dong-170949.html"
+        },
+        {
+          "publisher": "Báo Pháp luật Việt Nam",
+          "title": "ĐHĐCĐ Chứng khoán VIX 2026: chốt tăng vốn lên 25.700 tỷ đồng",
+          "date": "2026-06-26",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-chung-khoan-vix-2026-von-nho-khong-choi-duoc-voi-khach-lon-chot-tang-von-len-25-700-ty-dong-giua-128-000-co-dong-nho-le.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tăng vốn liên tiếp pha loãng lợi nhuận mỗi cổ phiếu",
+        "en": "Repeated share issues dilute per-share earnings",
+        "cn": "连续增发摊薄每股收益"
+      },
+      "text": {
+        "vi": "Vốn góp tăng từ 15.314 lên 25.728 tỷ đồng trong 9 tháng 2026; nếu vốn mới không sinh lời tương xứng, tỷ suất sinh lời sẽ giảm.",
+        "en": "Contributed capital rose from VND 15,314 billion to 25,728 billion in 9M 2026, and returns will sink if the new money does not earn its keep.",
+        "cn": "2026年前九个月实缴资本由153140亿增至257280亿越南盾，若新资金回报不足，收益率将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Chứng khoán VIX (VIX) lãi quý III lao dốc 93%, danh mục tự doanh vượt 23.000 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://thuongtruong.com.vn/news/chung-khoan-vix-vix-lai-quy-iii-lao-doc-93-danh-muc-tu-doanh-vuot-23000-ty-dong-170949.html"
+        }
+      ]
+    }
+  ]
+}

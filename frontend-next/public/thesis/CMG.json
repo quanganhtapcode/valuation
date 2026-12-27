@@ -1,0 +1,153 @@
+{
+  "symbol": "CMG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Dự án 30MW tại TP.HCM chưa vận hành vào cuối 2027, hoặc Tân Thuận chưa lấp đầy trên 90%.",
+        "en": "The 30MW HCMC site is not running by end-2027, or Tan Thuan stays below 90% filled.",
+        "cn": "到2027年底胡志明市30MW项目仍未投运，或新顺出租率低于90%。"
+      },
+      "title": {
+        "vi": "Công suất trung tâm dữ liệu mở rộng từ 2027",
+        "en": "Data centre capacity expands from 2027",
+        "cn": "数据中心容量自2027年起扩张"
+      },
+      "text": {
+        "vi": "Ba trung tâm dữ liệu hiện có khoảng 12MW, riêng Tân Thuận lấp đầy khoảng 77% và hướng tới kín chỗ năm 2027. Dự án hyperscale 30MW tại TP.HCM và các dự án ở Hà Nội đưa mục tiêu công suất lên khoảng 70MW vào 2030.",
+        "en": "Three data centres offer about 12MW, and Tan Thuan is about 77% filled with full take-up targeted for 2027. A 30MW hyperscale site in HCMC and Hanoi projects underpin a target of about 70MW by 2030.",
+        "cn": "现有三座数据中心约12MW，新顺中心出租率约77%，目标2027年满租。胡志明市30MW超大规模项目及河内项目支撑2030年约70MW的容量目标。"
+      },
+      "sources": [
+        {
+          "publisher": "ASEAN Securities",
+          "title": "CMG - Building the foundation for a new growth cycle in Data Centers and AI",
+          "date": "2026-08-25",
+          "url": "https://static.fireant.vn/reports/content/84703"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu kinh doanh toàn cầu tăng dưới 15% trong năm 2027.",
+        "en": "Global business revenue grows by less than 15% in 2027.",
+        "cn": "2027年海外业务收入增速低于15%。"
+      },
+      "title": {
+        "vi": "Kinh doanh quốc tế tăng nhanh nhất tập đoàn",
+        "en": "Overseas business is the fastest-growing segment",
+        "cn": "海外业务是增长最快的板块"
+      },
+      "text": {
+        "vi": "Doanh thu kinh doanh toàn cầu đạt 1.746 tỷ đồng năm 2025, tăng khoảng 24%, và được dự báo đạt 2.043 tỷ đồng trong 2026. Công ty đang mở thêm pháp nhân ở nhiều nước và chuyển từ gia công sang dịch vụ AI, chuyển đổi số có giá trị cao hơn.",
+        "en": "Global business revenue rose about 24% to VND1,746 bn in 2025 and is forecast to reach VND2,043 bn in 2026. The group is adding overseas entities and shifting from outsourcing to higher-value AI and digital services.",
+        "cn": "2025年海外业务收入约增24%至1.746万亿越南盾，预计2026年达2.043万亿。公司正增设海外实体，并从外包转向附加值更高的AI与数字化服务。"
+      },
+      "sources": [
+        {
+          "publisher": "ASEAN Securities",
+          "title": "CMG - Building the foundation for a new growth cycle in Data Centers and AI",
+          "date": "2026-08-25",
+          "url": "https://static.fireant.vn/reports/content/84703"
+        },
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo CMG Q3/2026",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_CMG_Q3_2026_20261208_1112_24dd1e4a2c.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Đến giữa 2027 dự thảo giá điện cho trung tâm dữ liệu vẫn chưa được ban hành.",
+        "en": "The data centre tariff change is still not adopted by mid-2027.",
+        "cn": "到2027年年中数据中心电价调整仍未实施。"
+      },
+      "title": {
+        "vi": "Đề xuất giá điện sản xuất có thể giảm chi phí",
+        "en": "A production power tariff would cut a major cost",
+        "cn": "改按生产电价有望降低主要成本"
+      },
+      "text": {
+        "vi": "Điện chiếm khoảng 20-50% chi phí vận hành trung tâm dữ liệu. Ngày 19/11/2026, dự thảo đề xuất đưa nhóm này vào diện áp giá điện sản xuất thay vì giá kinh doanh; nếu được thông qua, biên lãi mảng hạ tầng số, nguồn hơn 2/3 lãi trước thuế, sẽ cải thiện.",
+        "en": "Power is about 20-50% of data centre operating cost. A 19 November 2026 draft would move data centres to the cheaper production tariff; if adopted, it would lift margins in digital infrastructure, source of over two thirds of pre-tax profit.",
+        "cn": "电费约占数据中心运营成本的20%至50%。2026年11月19日的草案拟将其改按较低的生产电价收费；若通过，贡献三分之二以上税前利润的数字基建业务利润率将改善。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo CMG Q3/2026",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_CMG_Q3_2026_20261208_1112_24dd1e4a2c.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá điện kinh doanh làm chi phí tăng mạnh",
+        "en": "Business power tariffs have pushed costs up",
+        "cn": "商业电价大幅推高成本"
+      },
+      "text": {
+        "vi": "Trung tâm dữ liệu vẫn trả giá điện kinh doanh; chi phí điện tại một cơ sở đã tăng hơn 50%, và ưu đãi giá mới chỉ là dự thảo.",
+        "en": "Data centres still pay the business tariff; one site saw its power bill rise over 50%, and the cheaper rate is only a draft.",
+        "cn": "数据中心仍按商业电价缴费，某一设施电费涨幅超过50%，优惠电价仍只是草案。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo CMG Q3/2026",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_CMG_Q3_2026_20261208_1112_24dd1e4a2c.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vay nợ tăng nhanh ghìm lợi nhuận",
+        "en": "Fast-rising debt is holding back profit",
+        "cn": "债务快速上升压制利润"
+      },
+      "text": {
+        "vi": "Nợ vay tăng hơn gấp đôi từ khoảng 1.800 tỷ đồng, lãi vay 6 tháng từ tháng 4/2026 tăng 78% khiến lãi trước thuế giảm 4,5%.",
+        "en": "Debt has more than doubled from about VND1.8 trillion; interest rose 78% in April-September 2026 and pre-tax profit fell 4.5%.",
+        "cn": "债务从约1.8万亿越南盾增加一倍多，2026年4至9月利息支出增78%，税前利润下降4.5%。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo CMG Q3/2026",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_CMG_Q3_2026_20261208_1112_24dd1e4a2c.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Công suất mới lấp đầy chậm",
+        "en": "New capacity may fill slowly",
+        "cn": "新增容量上架可能偏慢"
+      },
+      "text": {
+        "vi": "Nếu trung tâm 30MW chậm khởi công hoặc thiếu khách thuê dài hạn sau quý II/2027, khấu hao và lãi vay sẽ đè lên lợi nhuận.",
+        "en": "If the 30MW site slips or lacks long-term tenants after Q2 2027, depreciation and interest would weigh on profit.",
+        "cn": "若30MW项目延期，或2027年二季度后缺少长期租户，折旧与利息将拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "ASEAN Securities",
+          "title": "CMG - Building the foundation for a new growth cycle in Data Centers and AI",
+          "date": "2026-08-25",
+          "url": "https://static.fireant.vn/reports/content/84703"
+        },
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo CMG Q3/2026",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_CMG_Q3_2026_20261208_1112_24dd1e4a2c.pdf"
+        }
+      ]
+    }
+  ]
+}

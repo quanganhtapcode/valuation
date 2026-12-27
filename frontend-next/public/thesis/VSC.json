@@ -1,0 +1,160 @@
+{
+  "symbol": "VSC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Giá dịch vụ cảng hỗ trợ doanh thu trên mỗi TEU",
+        "en": "Port tariffs support revenue per container",
+        "cn": "港口服务费率支撑单位箱量收入"
+      },
+      "text": {
+        "vi": "Quý 3/2026, ba cảng ở Hải Phòng xử lý 411.536 TEU, tăng 2,1%, trong khi doanh thu hợp nhất tăng 10,7% lên 935 tỷ đồng nhờ giá dịch vụ tốt hơn và doanh thu tàu. Nếu giữ được giá và sản lượng trong 2027, lãi gộp cảng có thể tăng.",
+        "en": "VSC’s three Hai Phong terminals handled 411,536 TEU in Q3 2026, up 2.1%. Group revenue rose 10.7% to VND 935 billion on better service pricing and vessel revenue. Holding tariffs and throughput in 2027 would support port gross profit.",
+        "cn": "2026年第三季度，VSC在海防的三个港口处理411,536标准箱，同比增长2.1%。受服务费率改善及船舶收入带动，集团收入增长10.7%至9,350亿越南盾。若2027年费率和吞吐量稳定，将支撑港口毛利。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Viconship Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261125_VSC_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "Viconship Q3 2026 and financial leverage",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vsc-capnhat26q3"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi sản lượng và giá dịch vụ. Nếu cả hai thấp hơn cùng kỳ trong 2027, động lực tăng lợi nhuận cảng suy yếu.",
+        "en": "Track throughput and service prices. If both decline YoY in 2027, the port profit thesis weakens.",
+        "cn": "跟踪港口吞吐量和服务费率。若2027年两项均同比下降，则削弱港口盈利论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tàu đóng mới mở rộng công suất vận tải",
+        "en": "New vessels expand shipping capacity",
+        "cn": "新造船扩大集装箱运输能力"
+      },
+      "text": {
+        "vi": "VSC dự kiến dùng 290 tỷ đồng từ phát hành cổ phiếu để góp vốn vào Hải An Green Shipping. Hai tàu container đang đóng dự kiến nhận trong 2028. Công suất mới có thể tăng doanh thu vận tải và bổ sung nguồn hàng cho cảng nếu có đủ tải.",
+        "en": "VSC plans to allocate VND 290 billion of equity proceeds to Hai An Green Shipping. Two new container ships under construction are expected in 2028. Added capacity could lift shipping revenue and feed more cargo to terminals if vessel utilization is sufficient.",
+        "cn": "VSC计划用股权融资中的2,900亿越南盾入资Hai An Green Shipping。两艘在建集装箱船预计于2028年交付。若装载利用率充足，新增运力可增加运输收入并向港口导入货量。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Viconship Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261125_VSC_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        },
+        {
+          "publisher": "Viconship",
+          "title": "Biên bản đại hội cổ đông 2026 và phương án phát hành",
+          "url": "https://viconship.com/wp-content/uploads/2026/05/1.Bien-ban-hop-Dai-hoi-dong-co-dong-thuong-nien-nam-2026-va-cac-tai-lieu-dinh-kem.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi bàn giao hai tàu. Nếu nhận ít hơn hai chiếc cuối 2028, công suất sẽ tăng ít hơn dự kiến.",
+        "en": "Track the newbuild deliveries. Fewer than two by end-2028 would put capacity additions below plan.",
+        "cn": "跟踪新船交付。若2028年底少于两艘，新增运力低于计划。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tiền phát hành có thể giảm áp lực lãi vay",
+        "en": "Equity proceeds can lower interest pressure",
+        "cn": "股权募资可减轻利息压力"
+      },
+      "text": {
+        "vi": "VSC dự kiến thu khoảng 1.872 tỷ đồng từ phát hành quyền mua, với 1.582 tỷ đồng dành để trả nợ. Nợ vay và thuê tài chính cuối quý 3/2026 là 8.465 tỷ đồng. Nếu kế hoạch hoàn tất năm 2027, giảm nợ có thể hỗ trợ lợi nhuận sau chi phí tài chính.",
+        "en": "The rights issue is expected to raise about VND 1.872 trillion, with VND 1.582 trillion earmarked for debt repayment. Borrowings and leases reached VND 8.465 trillion at end-Q3 2026. Completing the plan in 2027 could reduce interest drag on earnings.",
+        "cn": "配股预计募资约1.872万亿越南盾，其中1.582万亿用于偿债。2026年第三季度末借款及融资租赁余额为8.465万亿越南盾。若2027年完成计划，偿债有望减少利息对利润的拖累。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Viconship Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261125_VSC_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        },
+        {
+          "publisher": "Viconship",
+          "title": "Biên bản đại hội cổ đông 2026 và phương án phát hành",
+          "url": "https://viconship.com/wp-content/uploads/2026/05/1.Bien-ban-hop-Dai-hoi-dong-co-dong-thuong-nien-nam-2026-va-cac-tai-lieu-dinh-kem.pdf"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi số tiền thực trả nợ từ phát hành. Mức dưới 1.582 tỷ đồng giảm lợi ích tiết kiệm lãi.",
+        "en": "Track actual debt repayments from the issue. Less than VND 1.582 trillion would limit interest savings.",
+        "cn": "跟踪配股资金实际偿债额。若低于1.582万亿越南盾，节省利息的效果将减弱。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Danh mục cổ phiếu làm lợi nhuận biến động",
+        "en": "Equity portfolio increases earnings volatility",
+        "cn": "股票投资组合增加利润波动"
+      },
+      "text": {
+        "vi": "Danh mục chứng khoán có giá gốc 2.697 tỷ đồng cuối quý 3/2026, với dự phòng 44 tỷ đồng trong quý. Nếu mức trích tăng, phần lãi từ cảng có thể bị bù trừ.",
+        "en": "The trading portfolio cost VND 2.697 trillion at end-Q3 2026 and incurred VND 44 billion of provisions that quarter. Higher charges could offset port profit.",
+        "cn": "2026年第三季度末交易性证券成本为2.697万亿越南盾，当季计提440亿越南盾。若计提增加，港口利润可能被抵消。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Viconship Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261125_VSC_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tàu đóng mới cần thêm vốn trước khi khai thác",
+        "en": "Newbuilds require funding before entering service",
+        "cn": "新船投运前仍需筹资"
+      },
+      "text": {
+        "vi": "Hải An Green Shipping còn phải trả 3.658 tỷ đồng cho hai tàu mới. Nếu chưa thu xếp được vốn hoặc nhận tàu lùi sau 2028, chi phí tài chính sẽ phát sinh lâu hơn.",
+        "en": "Hai An Green Shipping still owes VND 3.658 trillion on two newbuilds. If funding remains unsettled or delivery slips beyond 2028, financing costs can run for longer.",
+        "cn": "Hai An Green Shipping仍需支付两艘新船款3.658万亿越南盾。若融资未落实或交付推迟到2028年后，财务成本可能持续更久。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Viconship Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261125_VSC_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng sau phát hành quyền mua",
+        "en": "Rights issue can dilute EPS",
+        "cn": "配股可能摊薄每股收益"
+      },
+      "text": {
+        "vi": "Quyền mua và cổ tức cổ phiếu có thể tăng số cổ phần khoảng 55%. Nếu lợi nhuận tăng chậm hơn số cổ phần bình quân, EPS giảm dù lãi vay tiết kiệm.",
+        "en": "The rights issue and stock dividend could increase the share count about 55%. EPS could fall if profits lag average share growth despite lower interest expense.",
+        "cn": "配股和股票股利可能使股数增加约55%。即使利息支出减少，若利润增速低于平均股数增速，每股收益也可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Viconship Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261125_VSC_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        },
+        {
+          "publisher": "Viconship",
+          "title": "Biên bản đại hội cổ đông 2026 và phương án phát hành",
+          "url": "https://viconship.com/wp-content/uploads/2026/05/1.Bien-ban-hop-Dai-hoi-dong-co-dong-thuong-nien-nam-2026-va-cac-tai-lieu-dinh-kem.pdf"
+        }
+      ]
+    }
+  ]
+}

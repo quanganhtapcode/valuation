@@ -1,0 +1,169 @@
+{
+  "symbol": "MSH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu gia công theo quý trong nửa đầu 2027 thấp hơn cùng kỳ, hoặc biên gộp toàn công ty dưới 20%.",
+        "en": "Quarterly CMT revenue falls year on year in H1 2027, or group gross margin drops below 20%.",
+        "cn": "2027年上半年单季加工收入同比下降，或整体毛利率低于20%。"
+      },
+      "title": {
+        "vi": "Đơn gia công dịch chuyển từ Trung Quốc kéo doanh thu",
+        "en": "Orders moving out of China lift contract sewing revenue",
+        "cn": "订单自中国外移拉动加工收入"
+      },
+      "text": {
+        "vi": "Khách hàng chuyển bớt công đoạn may từ Trung Quốc sang Việt Nam giúp doanh thu gia công (CMT) quý 2/2026 đạt 563 tỷ đồng, tăng 52%. Biên gộp mảng này là 36%, nên đơn hàng tăng thêm trong 2027 có thể đóng góp đáng kể vào lãi gộp.",
+        "en": "As customers move some sewing from China to Vietnam, contract (CMT) revenue rose 52% to VND 563 billion in Q2 2026. The segment earned a 36% gross margin, so further orders in 2027 could add meaningfully to gross profit.",
+        "cn": "客户将部分缝制环节从中国转至越南，2026年第二季度来料加工（CMT）收入增长52%至5630亿越南盾。该业务毛利率36%，2027年订单继续增加可明显增厚毛利。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "MSH: Linh hoạt chuyển dịch đơn hàng duy trì nhịp tăng trưởng, thuế Section 301 là phép thử của nửa cuối 2026",
+          "date": "2026-09-03",
+          "url": "https://stockbiz.vn/tin-tuc/msh-linh-hoat-chuyen-dich-don-hang-duy-tri-nhip-tang-truong-thue-section-301-la-phep-thu-cua-nua-cuoi-2026/41651361"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tổng lao động và doanh thu năm 2027 không tăng so với 2026, cho thấy nhà máy mới chưa được lấp đầy.",
+        "en": "Total headcount and 2027 revenue fail to rise from 2026, showing the new plant is not filling up.",
+        "cn": "2027年员工总数和收入较2026年没有增长，说明新工厂未能填满。"
+      },
+      "title": {
+        "vi": "Nhà máy Xuân Trường mở rộng năng lực may xuất khẩu",
+        "en": "Xuan Truong plant expands export sewing capacity",
+        "cn": "春长工厂扩大出口服装产能"
+      },
+      "text": {
+        "vi": "Nhà máy Xuân Trường II đã đi vào vận hành, quy mô 50 chuyền may, công suất 3 triệu áo jacket quy chuẩn/năm. Khi đạt tối đa công suất, dự kiến trong 2027, tổng công suất công ty tăng khoảng 25%, tạo dư địa nhận thêm đơn hàng và tăng doanh thu.",
+        "en": "The Xuan Truong II plant is operating, with 50 sewing lines and capacity of 3 million standard jackets a year. At full capacity, expected in 2027, it lifts company capacity about 25%, leaving room for more orders and revenue.",
+        "cn": "春长二厂已投产，设50条缝纫线，年产能300万件标准夹克。预计2027年达满产，使公司总产能提高约25%，为承接更多订单和增收留出空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "MSH: Linh hoạt chuyển dịch đơn hàng duy trì nhịp tăng trưởng, thuế Section 301 là phép thử của nửa cuối 2026",
+          "date": "2026-09-03",
+          "url": "https://stockbiz.vn/tin-tuc/msh-linh-hoat-chuyen-dich-don-hang-duy-tri-nhip-tang-truong-thue-section-301-la-phep-thu-cua-nua-cuoi-2026/41651361"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Sắp vận hành nhà máy 3 triệu sản phẩm/năm, May Sông Hồng muốn tăng vốn thêm 50%",
+          "date": "2025-03-03",
+          "url": "https://tapchicongthuong.vn/sap-van-hanh-nha-may-3-trieu-san-pham-nam--may-song-hong--msh--muon-tang-von-them-50-135515.htm"
+        },
+        {
+          "publisher": "Mirae Asset",
+          "title": "MSH: Tác động tích cực từ mức thuế mới của Mỹ",
+          "date": "2026-03-06",
+          "url": "https://new.bsc.com.vn/Report/ReportFile/12767444"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tổng cổ tức tiền mặt cho năm 2027 thấp hơn 4.000 đồng/cổ phiếu.",
+        "en": "Total cash dividends for 2027 come in below VND 4,000 a share.",
+        "cn": "2027年度现金股利合计低于每股4000越南盾。"
+      },
+      "title": {
+        "vi": "Cổ tức tiền mặt cao trả lại dòng tiền cho cổ đông",
+        "en": "A large cash dividend returns cash to shareholders",
+        "cn": "高额现金股利回馈股东"
+      },
+      "text": {
+        "vi": "Công ty tạm ứng cổ tức 2026 bằng tiền 4.000 đồng/cổ phiếu, tổng hơn 450 tỷ đồng, trả ngày 19/1/2027. Lợi nhuận sau thuế 9 tháng 2026 đạt 480,9 tỷ đồng, tăng 2,8%, và công ty định hướng giữ chính sách cổ tức ổn định.",
+        "en": "The company is paying an interim 2026 cash dividend of VND 4,000 a share, over VND 450 billion, on 19 January 2027. Nine-month 2026 net profit rose 2.8% to VND 480.9 billion, and it aims to keep dividends stable.",
+        "cn": "公司将于2027年1月19日派发2026年中期现金股利每股4000越南盾，合计超过4500亿越南盾。2026年前九个月税后利润增长2.8%至4809亿越南盾，公司拟保持股利稳定。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "May Sông Hồng dự kiến chi hơn 450 tỷ đồng tạm ứng cổ tức năm 2026",
+          "url": "https://doanhnhan.baophapluat.vn/may-song-hong-msh-du-kien-chi-hon-450-ty-dong-tam-ung-co-tuc-nam-2026.html"
+        },
+        {
+          "publisher": "VNDirect",
+          "title": "MSH: Báo cáo ĐHCĐ - Duy trì tăng trưởng trên nền cao",
+          "date": "2026-04-29",
+          "url": "https://www.vndirect.com.vn/cmsupload/beta/MSH_BCDHCD_20260429.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thuế Mỹ có thể làm giảm đơn hàng và ép giá",
+        "en": "US tariffs could cut orders and squeeze prices",
+        "cn": "美国关税可能压缩订单与价格"
+      },
+      "text": {
+        "vi": "Mỹ chiếm khoảng 80% doanh thu xuất khẩu, trong khi phía Mỹ đang xem xét mức thuế tới 35% với hàng Việt Nam, điều trần dự kiến từ 25/1/2027.",
+        "en": "The US takes about 80% of export revenue and is weighing tariffs of up to 35% on Vietnamese goods, with hearings due from 25 January 2027.",
+        "cn": "美国占出口收入约80%，且正考虑对越南商品征收最高35%的关税，听证会预计2027年1月25日开始。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "MSH: Linh hoạt chuyển dịch đơn hàng duy trì nhịp tăng trưởng, thuế Section 301 là phép thử của nửa cuối 2026",
+          "date": "2026-09-03",
+          "url": "https://stockbiz.vn/tin-tuc/msh-linh-hoat-chuyen-dich-don-hang-duy-tri-nhip-tang-truong-thue-section-301-la-phep-thu-cua-nua-cuoi-2026/41651361"
+        },
+        {
+          "publisher": "DSC",
+          "title": "TCM (Q3/2026): Biên lợi nhuận thu hẹp, phục hồi còn chậm",
+          "date": "2026-12-10",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_TCM_Q3_2026_20261215_1311_84704f33fc.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tồn kho và nợ vay tăng gây sức ép lên dòng tiền",
+        "en": "Higher inventory and debt strain cash flow",
+        "cn": "库存与债务上升压制现金流"
+      },
+      "text": {
+        "vi": "Lưu chuyển tiền kinh doanh nửa đầu 2026 âm 638,1 tỷ đồng và hàng tồn kho tăng 83,5% lên 1.002,3 tỷ đồng; nếu giao hàng chậm, vốn sẽ bị chôn lâu hơn.",
+        "en": "Operating cash flow was negative VND 638.1 billion in H1 2026 as inventory rose 83.5% to VND 1,002.3 billion; slower shipments would tie up cash longer.",
+        "cn": "2026年上半年经营现金流为-6381亿越南盾，库存增长83.5%至1.0023万亿越南盾；若出货放缓，资金占用时间将延长。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "MSH: Linh hoạt chuyển dịch đơn hàng duy trì nhịp tăng trưởng, thuế Section 301 là phép thử của nửa cuối 2026",
+          "date": "2026-09-03",
+          "url": "https://stockbiz.vn/tin-tuc/msh-linh-hoat-chuyen-dich-don-hang-duy-tri-nhip-tang-truong-thue-section-301-la-phep-thu-cua-nua-cuoi-2026/41651361"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mảng FOB chủ lực đi ngang và biên thu hẹp",
+        "en": "The core FOB business is flat with thinner margins",
+        "cn": "核心FOB业务停滞且利润率下滑"
+      },
+      "text": {
+        "vi": "Doanh thu FOB và chăn ga gối đệm quý 2/2026 gần như đi ngang ở 1.094 tỷ đồng, biên gộp FOB giảm từ 18% xuống 17% do áp lực giá bán.",
+        "en": "FOB and bedding revenue was flat at VND 1,094 billion in Q2 2026, and the FOB gross margin slipped from 18% to 17% on price pressure.",
+        "cn": "2026年第二季度FOB及床上用品收入基本持平于1.094万亿越南盾，FOB毛利率因价格压力从18%降至17%。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "MSH: Linh hoạt chuyển dịch đơn hàng duy trì nhịp tăng trưởng, thuế Section 301 là phép thử của nửa cuối 2026",
+          "date": "2026-09-03",
+          "url": "https://stockbiz.vn/tin-tuc/msh-linh-hoat-chuyen-dich-don-hang-duy-tri-nhip-tang-truong-thue-section-301-la-phep-thu-cua-nua-cuoi-2026/41651361"
+        }
+      ]
+    }
+  ]
+}

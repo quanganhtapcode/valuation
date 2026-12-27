@@ -1,0 +1,170 @@
+{
+  "symbol": "CSV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng phốt pho vàng quý trong 2027 thấp hơn cùng kỳ hoặc giá bán quay đầu giảm.",
+        "en": "Quarterly yellow phosphorus volume falls year on year in 2027, or selling prices turn down.",
+        "cn": "2027年黄磷单季销量同比下降，或售价转跌。"
+      },
+      "title": {
+        "vi": "Phốt pho vàng tăng cả sản lượng lẫn giá bán",
+        "en": "Yellow phosphorus gains in both volume and price",
+        "cn": "黄磷量价齐升"
+      },
+      "text": {
+        "vi": "Quý 3/2026, công ty con bán phốt pho vàng tăng 56% về sản lượng, giá tăng 22%, doanh thu tăng 83,86%. Nhu cầu từ bán dẫn, pin lithium phosphate và việc Trung Quốc siết xuất khẩu được dự báo hỗ trợ giá trong 2027.",
+        "en": "In Q3 2026 the subsidiary sold 56% more yellow phosphorus at 22% higher prices, lifting its revenue 83.86%. Demand from chips and LFP batteries, plus tighter Chinese exports, is expected to support prices in 2027.",
+        "cn": "2026年第三季度子公司黄磷销量增长56%、售价上涨22%，收入增长83.86%。半导体、磷酸铁锂电池需求及中国收紧出口，预计将在2027年支撑价格。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "CSV báo lãi tăng 60%, giá bán một loại hóa chất tăng tới 289%",
+          "url": "https://moneyf.vn/csv-bao-lai-tang-60-gia-ban-mot-loai-hoa-chat-tang-9611pjee"
+        },
+        {
+          "publisher": "Hóa chất Cơ bản Miền Nam",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CSV/Bao_cao_thuong_nien_nam_2025_.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý xuống dưới 20% trong nửa đầu 2027, so với 23,1% của quý 3/2026.",
+        "en": "Quarterly gross margin drops below 20% in H1 2027, against 23.1% in Q3 2026.",
+        "cn": "2027年上半年单季毛利率跌破20%（2026年第三季度为23.1%）。"
+      },
+      "title": {
+        "vi": "Giá axit cao đưa lợi nhuận công ty mẹ đi lên",
+        "en": "High acid prices are lifting earnings",
+        "cn": "酸类高价推动盈利增长"
+      },
+      "text": {
+        "vi": "Giá bán bình quân axit sulfuric quý 3/2026 tăng 289%, axit clohydric tăng 72%, góp phần đưa doanh thu công ty mẹ tăng 42,22%. Lợi nhuận sau thuế hợp nhất 9 tháng đạt 275,8 tỷ đồng, tăng 46,8%.",
+        "en": "Average selling prices in Q3 2026 rose 289% for sulphuric acid and 72% for hydrochloric acid, helping parent revenue grow 42.22%. Nine-month consolidated net profit rose 46.8% to VND 275.8 billion.",
+        "cn": "2026年第三季度硫酸平均售价上涨289%、盐酸上涨72%，推动母公司收入增长42.22%。前九个月合并税后利润增长46.8%至2758亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "CSV báo lãi tăng 60%, giá bán một loại hóa chất tăng tới 289%",
+          "url": "https://moneyf.vn/csv-bao-lai-tang-60-gia-ban-mot-loai-hoa-chat-tang-9611pjee"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Hóa chất Cơ bản Miền Nam (CSV) báo lãi quý 3 tăng 48%, hưởng lợi từ đà tăng giá axit và phốt pho vàng",
+          "url": "https://doanhnhan.baophapluat.vn/hoa-chat-co-ban-mien-nam-csv-bao-lai-quy-3-tang-48-huong-loi-tu-da-tang-gia-axit-va-phot-pho-vang.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền và tiền gửi trừ nợ vay chuyển sang âm trước khi nhà máy mới vận hành.",
+        "en": "Cash net of debt turns negative before the new plant is running.",
+        "cn": "新厂投产前现金扣除借款后转为负值。"
+      },
+      "title": {
+        "vi": "Tiền mặt dồi dào đỡ vốn cho nhà máy mới",
+        "en": "Ample cash helps fund the new plant",
+        "cn": "充裕现金支撑新厂投资"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền và tiền gửi hơn 785 tỷ đồng, so với nợ vay 260 tỷ đồng. Đây là đệm vốn cho dự án Nhơn Trạch 1.844 tỷ đồng, quy mô 307.900 tấn sản phẩm/năm, hoàn thành vào cuối 2031.",
+        "en": "At end-Q3 2026, cash and deposits topped VND 785 billion against VND 260 billion of debt. This cushions the VND 1,844 billion Nhon Trach project, sized at 307,900 tonnes a year and due for completion by late 2031.",
+        "cn": "2026年第三季度末现金及存款逾7850亿越南盾，借款2600亿越南盾，为1.844万亿越南盾的仁泽项目提供缓冲；项目年产能30.79万吨，计划2031年底完工。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Hóa chất Cơ bản Miền Nam (CSV) báo lãi quý 3 tăng 48%, hưởng lợi từ đà tăng giá axit và phốt pho vàng",
+          "url": "https://doanhnhan.baophapluat.vn/hoa-chat-co-ban-mien-nam-csv-bao-lai-quy-3-tang-48-huong-loi-tu-da-tang-gia-axit-va-phot-pho-vang.html"
+        },
+        {
+          "publisher": "Hóa chất Cơ bản Miền Nam",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CSV/Bao_cao_thuong_nien_nam_2025_.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Di dời nhà máy có thể làm hụt sản lượng",
+        "en": "Relocation could leave an output gap",
+        "cn": "搬迁可能造成产量缺口"
+      },
+      "text": {
+        "vi": "Nhà máy Tân Bình 2 dừng sau 15/8/2026, Nhà máy Đồng Nai đóng từ 1/1/2027, trong khi dự án Nhơn Trạch đến tháng 12/2031 mới phải hoàn thành toàn bộ.",
+        "en": "Tan Binh 2 stopped after 15 August 2026 and the Dong Nai plant closes from 1 January 2027, while Nhon Trach is only due to be fully complete in December 2031.",
+        "cn": "新平2号工厂2026年8月15日后停产，同奈工厂2027年1月1日起关闭，而仁泽项目到2031年12月才须全部完工。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "CSV: Sau cưỡng chế, công ty hóa chất phải dừng nhà máy sau ngày 15/8",
+          "url": "https://stockbiz.vn/tin-tuc/csv-sau-cuong-che-cong-ty-hoa-chat-2400-ty-tren-san-phai-dung-nha-may-sau-ngay-158/41270729"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "CSV đóng cửa Nhà máy Hóa chất Đồng Nai từ ngày 1/1/2027 để di dời về Nhơn Trạch 6",
+          "url": "https://doanhnhan.baophapluat.vn/hoa-chat-co-ban-mien-nam-csv-dong-cua-nha-may-hoa-chat-dong-nai-tu-ngay-1-1-2027-de-di-doi-ve-nhon-trach-6.html"
+        },
+        {
+          "publisher": "Hóa chất Cơ bản Miền Nam",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CSV/Bao_cao_thuong_nien_nam_2025_.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thuế xuất khẩu phốt pho vàng tăng",
+        "en": "Higher export tax on yellow phosphorus",
+        "cn": "黄磷出口税上调"
+      },
+      "text": {
+        "vi": "Thuế xuất khẩu phốt pho vàng là 10% trong 2026 và lên 15% từ 2027, trong khi quặng apatit chất lượng cao còn phụ thuộc nhập khẩu.",
+        "en": "The export tax on yellow phosphorus is 10% in 2026 and rises to 15% from 2027, while high-grade apatite ore still depends on imports.",
+        "cn": "黄磷出口税2026年为10%，2027年起升至15%，同时高品位磷灰石仍依赖进口。"
+      },
+      "sources": [
+        {
+          "publisher": "Hóa chất Cơ bản Miền Nam",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CSV/Bao_cao_thuong_nien_nam_2025_.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí đầu vào tăng nhanh hơn giá bán",
+        "en": "Costs rising faster than selling prices",
+        "cn": "成本涨幅快于售价"
+      },
+      "text": {
+        "vi": "Giá vốn quý 3/2026 tăng 65,9%, nhanh hơn doanh thu 59,6%, làm biên gộp giảm từ 26% xuống 23,1%; giá axit hạ nhiệt sẽ càng ép biên.",
+        "en": "Cost of sales rose 65.9% in Q3 2026 against 59.6% revenue growth, cutting gross margin from 26% to 23.1%; softer acid prices would squeeze it further.",
+        "cn": "2026年第三季度营业成本增长65.9%，快于收入的59.6%，毛利率从26%降至23.1%；若酸价回落，利润率将进一步承压。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "CSV báo lãi tăng 60%, giá bán một loại hóa chất tăng tới 289%",
+          "url": "https://moneyf.vn/csv-bao-lai-tang-60-gia-ban-mot-loai-hoa-chat-tang-9611pjee"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Hóa chất Cơ bản Miền Nam (CSV) báo lãi quý 3 tăng 48%, hưởng lợi từ đà tăng giá axit và phốt pho vàng",
+          "url": "https://doanhnhan.baophapluat.vn/hoa-chat-co-ban-mien-nam-csv-bao-lai-quy-3-tang-48-huong-loi-tu-da-tang-gia-axit-va-phot-pho-vang.html"
+        }
+      ]
+    }
+  ]
+}

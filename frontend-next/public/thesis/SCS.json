@@ -1,0 +1,165 @@
+{
+  "symbol": "SCS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Long Thành lùi lịch kéo dài thời gian khai thác",
+        "en": "Long Thanh delays extend existing operations",
+        "cn": "Long Thanh延期延长现有业务窗口"
+      },
+      "text": {
+        "vi": "Khoảng 80% sản lượng SCS là hàng quốc tế. Nếu việc chuyển chuyến bay lùi đến tháng 10/2027, SCS có thêm thời gian bán dịch vụ tại Tân Sơn Nhất trên tài sản hiện hữu.",
+        "en": "About 80% of SCS throughput is international cargo. A transfer delay to October 2027 would give SCS longer to sell handling services at Tan Son Nhat using existing assets.",
+        "cn": "约80%的SCS吞吐量为国际货物。若航班转移推迟至2027年10月，公司可用现有设施在Tan Son Nhat多经营一段时间。"
+      },
+      "sources": [
+        {
+          "publisher": "FiLi",
+          "title": "TCBS: Sân bay Long Thành có thể lùi đến tháng 10/2027, tác động ra sao tới các doanh nghiệp hàng không?",
+          "url": "https://fili.vn/2026/12/tcbs-san-bay-long-thanh-co-the-lui-den-thang-102027-tac-dong-ra-sao-toi-cac-doanh-nghiep-hang-khong-4222-1521738.htm"
+        },
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "Long Thành lùi khai thác: ACV giảm áp lực khấu hao, SCS giữ lợi thế tại Tân Sơn Nhất",
+          "date": "2026-12-08",
+          "url": "https://thitruongtaichinhtiente.vn/long-thanh-lui-khai-thac-acv-giam-ap-luc-khau-hao-scs-giu-loi-the-tai-tan-son-nhat-87598.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tấn hàng quốc tế giảm nhanh hơn trước hoặc lịch chuyển chuyến diễn ra trước tháng 10/2027.",
+        "en": "International tonnage falls faster or flight transfers start before October 2027.",
+        "cn": "国际货量降幅扩大，或航班早于2027年10月转场。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Giá dịch vụ hỗ trợ doanh thu mỗi tấn",
+        "en": "Handling fees support revenue per tonne",
+        "cn": "装卸单价支撑吨收入"
+      },
+      "text": {
+        "vi": "Giá dịch vụ bình quân tăng 1,4% trong quý 3/2026, giúp doanh thu hàng hóa giảm ít hơn sản lượng. Mức phí cao hơn giúp bù một phần chi phí cố định khi sản lượng thấp.",
+        "en": "Average service fees rose 1.4% in Q3 2026, cushioning the revenue impact of declining volumes. Higher fees help absorb some fixed costs when throughput is low.",
+        "cn": "2026年三季度平均服务费增1.4%，缓解货量下降对营收的冲击。吞吐量较低时，提高单价有助分摊部分固定成本。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "SCS Báo cáo cập nhật kết quả kinh doanh quý 3/2026",
+          "url": "https://static1.vietstock.vn/edocs/23035/BC_SCS_Q3_2026_a0db5b7232.pdf"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Phí mỗi tấn giảm so với cùng kỳ hoặc biên gộp tiếp tục giảm.",
+        "en": "Fees per tonne fall year on year or gross margin continues to decline.",
+        "cn": "吨收费同比下降，或毛利率继续回落。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Dòng tiền hiện hữu hỗ trợ phân phối cổ tức",
+        "en": "Existing cash generation supports dividends",
+        "cn": "现有现金收入支持分红"
+      },
+      "text": {
+        "vi": "ĐHĐCĐ 2026 thông qua cổ tức tiền mặt năm 2025 ở mức 5.000 đồng/cổ phiếu. Dòng tiền khai thác hiện hữu có thể tiếp tục hỗ trợ chi trả nếu công ty giữ được sản lượng và kiểm soát nhu cầu đầu tư.",
+        "en": "The 2026 AGM approved a 2025 cash dividend of VND 5,000 per share. Cash flow from existing operations could support future payouts if the company maintains volumes and manages investment needs.",
+        "cn": "2026年股东大会批准2025年度每股5,000越南盾的现金股息。若公司维持货运量并控制投资需求，现有业务现金流可继续支持派息。"
+      },
+      "sources": [
+        {
+          "publisher": "SCSC / HOSE",
+          "title": "Báo cáo tài chính soát xét 6 tháng đầu năm 2026",
+          "date": "2026-08-13",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2488817/20260813%20-%20SCS%20-%20Bao%20cao%20tai%20chinh%20soat%20xet%206%20thang%20dau%20nam%202026.pdf#page=31"
+        }
+      ],
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Dòng tiền tự do cả năm giảm xuống dưới khoảng 477 tỷ đồng.",
+        "en": "Full-year free cash flow falls below roughly VND477bn.",
+        "cn": "全年自由现金流低于约4,770亿越南盾。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chuyển chuyến quốc tế làm mất hàng Tân Sơn Nhất",
+        "en": "International flight transfers threaten cargo",
+        "cn": "国际航班转场威胁货量"
+      },
+      "text": {
+        "vi": "Hàng quốc tế chiếm khoảng 80% sản lượng SCS. Khi hãng bay chuyển sang Long Thành, lượng hàng và phí thu tại Tân Sơn Nhất có thể giảm đáng kể.",
+        "en": "International freight is about 80% of SCS tonnage. Shifting flights to Long Thanh could substantially reduce its cargo and handling fees at Tan Son Nhat.",
+        "cn": "国际货物约占SCS货量80%。航班转往Long Thanh后，Tan Son Nhat的货量及服务收入或明显下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "SCS có quý suy yếu về doanh thu, lợi nhuận, giá cổ phiếu gần chia đôi so với đỉnh",
+          "date": "2026-10-22",
+          "url": "https://vietstock.vn/2026/10/scs-co-quy-suy-yeu-ve-doanh-thu-loi-nhuan-gia-co-phieu-gan-chia-doi-so-voi-dinh-737-1505202.htm"
+        },
+        {
+          "publisher": "FiLi",
+          "title": "TCBS: Sân bay Long Thành có thể lùi đến tháng 10/2027, tác động ra sao tới các doanh nghiệp hàng không?",
+          "url": "https://fili.vn/2026/12/tcbs-san-bay-long-thanh-co-the-lui-den-thang-102027-tac-dong-ra-sao-toi-cac-doanh-nghiep-hang-khong-4222-1521738.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vai trò tại Long Thành còn chưa xác định",
+        "en": "Long Thanh operating role is undecided",
+        "cn": "Long Thanh运营角色仍未确定"
+      },
+      "text": {
+        "vi": "Biên bản ghi nhớ với ACV chưa xác định phần công việc hoặc cơ chế chia doanh thu. SCS có thể không giữ được thu nhập từ các hãng chuyển sân bay.",
+        "en": "The ACV memorandum leaves responsibilities and revenue sharing open. SCS may lose income from airlines that relocate.",
+        "cn": "与ACV的备忘录尚未明确业务分工或分成机制，SCS可能失去转场航司带来的收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "SCS có quý suy yếu về doanh thu, lợi nhuận, giá cổ phiếu gần chia đôi so với đỉnh",
+          "date": "2026-10-22",
+          "url": "https://vietstock.vn/2026/10/scs-co-quy-suy-yeu-ve-doanh-thu-loi-nhuan-gia-co-phieu-gan-chia-doi-so-voi-dinh-737-1505202.htm"
+        },
+        {
+          "publisher": "FiLi",
+          "title": "TCBS: Sân bay Long Thành có thể lùi đến tháng 10/2027, tác động ra sao tới các doanh nghiệp hàng không?",
+          "url": "https://fili.vn/2026/12/tcbs-san-bay-long-thanh-co-the-lui-den-thang-102027-tac-dong-ra-sao-toi-cac-doanh-nghiep-hang-khong-4222-1521738.htm"
+        },
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "Long Thành lùi khai thác: ACV giảm áp lực khấu hao, SCS giữ lợi thế tại Tân Sơn Nhất",
+          "date": "2026-12-08",
+          "url": "https://thitruongtaichinhtiente.vn/long-thanh-lui-khai-thac-acv-giam-ap-luc-khau-hao-scs-giu-loi-the-tai-tan-son-nhat-87598.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Sản lượng đã giảm trước khi chuyển sân bay",
+        "en": "Throughput is already declining before transfers",
+        "cn": "转场前货量已出现下滑"
+      },
+      "text": {
+        "vi": "Sản lượng quý 3/2026 giảm gần 11% theo năm. Mức phí cao hơn chỉ bù một phần doanh thu mất đi khi số tấn xử lý giảm.",
+        "en": "Q3 2026 tonnage fell about 11% year on year. Higher service fees offset only part of the lost revenue from handling less cargo.",
+        "cn": "2026年三季度货量同比下降近11%，费率提升只能弥补部分因货量减少而损失的收入。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "SCS Báo cáo cập nhật kết quả kinh doanh quý 3/2026",
+          "url": "https://static1.vietstock.vn/edocs/23035/BC_SCS_Q3_2026_a0db5b7232.pdf"
+        }
+      ]
+    }
+  ]
+}

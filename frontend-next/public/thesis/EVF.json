@@ -1,0 +1,163 @@
+{
+  "symbol": "EVF",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Dư nợ cuối 2026 dưới 76.000 tỷ đồng hoặc lãi 2026 không đạt kế hoạch 1.325 tỷ đồng.",
+        "en": "Loans end 2026 below VND 76,000 billion, or 2026 profit misses the VND 1,325 billion plan.",
+        "cn": "2026年末贷款低于760000亿越南盾，或2026年利润未达13250亿越南盾计划。"
+      },
+      "title": {
+        "vi": "Dư nợ và tài sản sinh lãi tiếp tục mở rộng",
+        "en": "Loans and earning assets keep expanding",
+        "cn": "贷款与生息资产持续扩张"
+      },
+      "text": {
+        "vi": "Dư nợ cuối quý 3/2026 đạt 69.735 tỷ đồng, tăng 12,9% từ đầu năm, và được dự báo khoảng 76.000 tỷ đồng cuối 2026, tăng 23,1%. Thu nhập lãi thuần 9 tháng tăng 19,5% lên 1.713 tỷ đồng, lãi trước thuế đạt 1.036 tỷ đồng, tăng 14,5%.",
+        "en": "Loans reached VND 69,735 billion at end-Q3 2026, up 12.9% year to date, and are forecast at about 76,000 billion at end-2026, up 23.1%. 9M net interest income rose 19.5% to VND 1,713 billion and pre-tax profit 14.5% to 1,036 billion.",
+        "cn": "2026年三季度末贷款697350亿越南盾，较年初增长12.9%，预计2026年末约760000亿越南盾，增长23.1%。前九个月净利息收入增长19.5%至17130亿，税前利润增长14.5%至10360亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "TCBS dự báo EVF vượt kế hoạch lợi nhuận năm 2026, tổng tài sản vượt mốc 100.000 tỷ đồng",
+          "date": "2026-12-22",
+          "url": "https://nguoiquansat.vn/tcbs-du-bao-evf-vuot-ke-hoach-loi-nhuan-nam-2026-tong-tai-san-vuot-moc-100-000-ty-dong-334616.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "EVF tính huy động gần 8.850 tỷ đồng, cùng lúc mua lại trái phiếu trước hạn",
+          "date": "2026-11-25",
+          "url": "https://vnbusiness.vn/evf-tinh-huy-dong-gan-8850-ty-dong-cung-luc-mua-lai-trai-phieu-truoc-han.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Đợt cổ phiếu riêng lẻ và trái phiếu quốc tế chưa hoàn tất trước cuối 2027.",
+        "en": "The private placement and offshore bond are not completed by end-2027.",
+        "cn": "定向增发与境外债券到2027年末仍未完成。"
+      },
+      "title": {
+        "vi": "Vốn ngoại và cổ phần mới tạo dư địa cho vay",
+        "en": "Foreign funding and new equity add lending room",
+        "cn": "外资与新股本扩大放贷空间"
+      },
+      "text": {
+        "vi": "Dư nợ vay quốc tế đạt khoảng 400 triệu USD, gồm 35 triệu USD mới từ Proparco và Finnfund. EVF còn chuẩn bị phát hành tối đa 300 triệu USD trái phiếu quốc tế và 85 triệu cổ phiếu giá 13.500 đồng cho bốn tổ chức đầu tư, thu tối đa 1.147,5 tỷ đồng.",
+        "en": "International borrowing is about USD 400 million, including a new USD 35 million from Proparco and Finnfund. EVF also plans up to USD 300 million of offshore bonds and 85 million shares at VND 13,500 to four institutions, raising up to VND 1,147.5 billion.",
+        "cn": "国际借款余额约4亿美元，包括Proparco与Finnfund新增的3500万美元。公司还拟发行最多3亿美元境外债券，并以每股13,500越南盾向四家机构配售8500万股，最多募资11475亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "EVF tính huy động gần 8.850 tỷ đồng, cùng lúc mua lại trái phiếu trước hạn",
+          "date": "2026-11-25",
+          "url": "https://vnbusiness.vn/evf-tinh-huy-dong-gan-8850-ty-dong-cung-luc-mua-lai-trai-phieu-truoc-han.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "EVF mở rộng huy động vốn quốc tế, kết nối hơn 50 định chế tài chính toàn cầu",
+          "date": "2026-12-25",
+          "url": "https://nguoiquansat.vn/evf-mo-rong-huy-dong-von-quoc-te-ket-noi-hon-50-dinh-che-tai-chinh-toan-cau-335258.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Tỷ lệ nợ xấu vượt 1,5% hoặc bao phủ nợ xấu xuống dưới 100%.",
+        "en": "The bad-debt ratio exceeds 1.5%, or coverage drops below 100%.",
+        "cn": "不良率超过1.5%，或拨备覆盖率低于100%。"
+      },
+      "title": {
+        "vi": "Nợ xấu thấp giúp chi phí dự phòng giảm",
+        "en": "Low bad debt is keeping provisions down",
+        "cn": "低不良率压低拨备成本"
+      },
+      "text": {
+        "vi": "Nợ xấu cuối quý 3/2026 chỉ khoảng 0,93% dư nợ, tỷ lệ bao phủ tăng lên 128,7%. Nợ xấu mới phát sinh ít giúp chi phí dự phòng quý 3 giảm 55,9% còn 154,6 tỷ đồng, đỡ cho lợi nhuận.",
+        "en": "Bad debt was only about 0.93% of loans at end-Q3 2026, with coverage up to 128.7%. Low new bad-debt formation cut Q3 provision expense 55.9% to VND 154.6 billion, supporting profit.",
+        "cn": "2026年三季度末不良率仅约0.93%，拨备覆盖率升至128.7%。新增不良较少使三季度拨备费用下降55.9%至1546亿越南盾，支撑利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "TCBS dự báo EVF vượt kế hoạch lợi nhuận năm 2026, tổng tài sản vượt mốc 100.000 tỷ đồng",
+          "date": "2026-12-22",
+          "url": "https://nguoiquansat.vn/tcbs-du-bao-evf-vuot-ke-hoach-loi-nhuan-nam-2026-tong-tai-san-vuot-moc-100-000-ty-dong-334616.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "EVF tính huy động gần 8.850 tỷ đồng, cùng lúc mua lại trái phiếu trước hạn",
+          "date": "2026-11-25",
+          "url": "https://vnbusiness.vn/evf-tinh-huy-dong-gan-8850-ty-dong-cung-luc-mua-lai-trai-phieu-truoc-han.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dư nợ tập trung vào khách hàng lớn và vài ngành",
+        "en": "Loans are concentrated in large clients and few sectors",
+        "cn": "贷款集中于大客户和少数行业"
+      },
+      "text": {
+        "vi": "Bất động sản, năng lượng và ô tô xe máy chiếm khoảng 57,8% dư nợ, còn 20 khách hàng lớn nhất chiếm 22-23%, nên vài khoản gặp khó có thể ảnh hưởng mạnh.",
+        "en": "Property, energy and vehicle-related loans are about 57.8% of the book and the top 20 clients 22-23%, so trouble at a few could hurt sharply.",
+        "cn": "房地产、能源及汽摩相关贷款约占57.8%，前20大客户占22%至23%，少数项目出问题即可能造成较大冲击。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "Rủi ro tập trung phía sau tỷ lệ nợ xấu 1% của EVF",
+          "url": "https://theleader.vn/rui-ro-tap-trung-phia-sau-ty-le-no-xau-1-cua-evf-d48333.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thu nhập hoạt động quý 3 giảm, lãi dựa vào dự phòng",
+        "en": "Q3 income fell and profit leaned on lower provisions",
+        "cn": "三季度收入下降，利润依赖拨备减少"
+      },
+      "text": {
+        "vi": "Tổng thu nhập hoạt động quý 3/2026 giảm 16,6% còn 591 tỷ đồng; lãi vẫn tăng chủ yếu nhờ dự phòng giảm, điều khó lặp lại nếu nợ xấu tăng.",
+        "en": "Q3 2026 operating income fell 16.6% to VND 591 billion; profit still rose mainly on lower provisions, which would not repeat if bad debt climbs.",
+        "cn": "2026年三季度营业收入下降16.6%至5910亿越南盾，利润增长主要靠拨备减少，若不良上升则难以持续。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "TCBS dự báo EVF vượt kế hoạch lợi nhuận năm 2026, tổng tài sản vượt mốc 100.000 tỷ đồng",
+          "date": "2026-12-22",
+          "url": "https://nguoiquansat.vn/tcbs-du-bao-evf-vuot-ke-hoach-loi-nhuan-nam-2026-tong-tai-san-vuot-moc-100-000-ty-dong-334616.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đòn bẩy tăng và cổ phiếu bị pha loãng",
+        "en": "Leverage rises and shares are diluted",
+        "cn": "杠杆上升且股权摊薄"
+      },
+      "text": {
+        "vi": "Phát hành hết 300 triệu USD trái phiếu sẽ đưa nợ trên vốn chủ từ 7,81 lên 8,54 lần; đợt 85 triệu cổ phiếu riêng lẻ làm pha loãng cổ đông hiện hữu.",
+        "en": "Issuing the full USD 300 million would lift liabilities to equity from 7.81 to 8.54 times, and the 85-million-share placement dilutes holders.",
+        "cn": "若足额发行3亿美元债券，负债权益比将由7.81倍升至8.54倍；8500万股定向增发将摊薄现有股东。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "EVF tính huy động gần 8.850 tỷ đồng, cùng lúc mua lại trái phiếu trước hạn",
+          "date": "2026-11-25",
+          "url": "https://vnbusiness.vn/evf-tinh-huy-dong-gan-8850-ty-dong-cung-luc-mua-lai-trai-phieu-truoc-han.html"
+        }
+      ]
+    }
+  ]
+}

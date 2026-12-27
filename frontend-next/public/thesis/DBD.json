@@ -1,0 +1,163 @@
+{
+  "symbol": "DBD",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi chứng nhận EU-GMP của dây chuyền tiêm; chưa có vào cuối 2027 làm yếu luận điểm.",
+        "en": "Track EU-GMP certification of the injectable line; none by end-2027 weakens the thesis.",
+        "cn": "跟踪注射剂生产线EU-GMP认证；若2027年底仍未取得则削弱论点。"
+      },
+      "title": {
+        "vi": "Thuốc tiêm ung thư chuẩn EU-GMP mở nhóm thầu giá cao",
+        "en": "EU-GMP oncology injectables would open higher-priced tenders",
+        "cn": "抗肿瘤注射剂通过EU-GMP可进入高价招标组"
+      },
+      "text": {
+        "vi": "Dây chuyền thuốc tiêm ung thư được kỳ vọng đạt EU-GMP chậm nhất cuối 2027, cho phép dự thầu nhóm 1 và 2. Cùng hoạt chất, giá trúng thầu nhóm 1 cao gấp 4–12 lần sản phẩm hiện tại của công ty, nhóm 2 cao hơn 24–70%.",
+        "en": "The oncology injectable line is expected to meet EU-GMP by end-2027 at the latest, qualifying it for tender groups 1 and 2. For the same ingredients, group 1 prices are 4–12 times those of current products, and group 2 prices 24–70% higher.",
+        "cn": "抗肿瘤注射剂生产线预计最迟于2027年底达到EU-GMP标准，可参与第1、2组招标。同一活性成分，第1组中标价是公司现有产品的4至12倍，第2组高24%至70%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "DBD Valuation Update Report",
+          "date": "2025-11-25",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2025/12/04/DBDValuationUpdateReport_714df6c6.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "DBD cập nhật Q1/2026",
+          "date": "2026-06-17",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/DBD_Q1_2026_6ee0896538.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi GMP-WHO trong 2026–2027; chưa vận hành thương mại trước cuối 2027 làm yếu luận điểm.",
+        "en": "Track WHO-GMP approval in 2026–2027; no commercial output by end-2027 weakens the thesis.",
+        "cn": "跟踪2026至2027年WHO-GMP认证；若2027年底前未商业投产则削弱论点。"
+      },
+      "title": {
+        "vi": "Nhà máy thuốc vô trùng Nhơn Hội tăng mạnh công suất",
+        "en": "The new Nhon Hoi sterile plant adds large capacity",
+        "cn": "仁会无菌药品新厂大幅扩充产能"
+      },
+      "text": {
+        "vi": "Nhà máy 840 tỷ đồng, công suất thiết kế 120 triệu sản phẩm mỗi năm, đã xây xong và đang thẩm định. Công ty dự kiến đạt GMP-WHO cuối 2026 và EU-GMP năm 2028, tạo thêm nguồn thu từ kháng sinh tiêm.",
+        "en": "The VND 840 bn plant, designed for 120 million units a year, is built and under appraisal. It is due to reach WHO-GMP by end-2026 and EU-GMP in 2028, adding a new revenue source in injectable antibiotics.",
+        "cn": "投资8400亿越南盾、设计年产能1.2亿支的工厂已建成并在验证中。预计2026年底达到WHO-GMP、2028年达到EU-GMP，为注射抗生素带来新收入来源。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DBD cập nhật Q1/2026",
+          "date": "2026-06-17",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/DBD_Q1_2026_6ee0896538.pdf"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "DBD Valuation Update Report",
+          "date": "2025-11-25",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2025/12/04/DBDValuationUpdateReport_714df6c6.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số đăng ký thuốc đích; chưa được cấp trong 2027 làm yếu luận điểm.",
+        "en": "Track targeted-drug registrations; none granted during 2027 weakens the thesis.",
+        "cn": "跟踪靶向药注册批件；若2027年内仍未获批则削弱论点。"
+      },
+      "title": {
+        "vi": "Thuốc ung thư đích dạng uống bổ sung nhóm sản phẩm giá cao",
+        "en": "Oral targeted cancer drugs would add a pricier product group",
+        "cn": "口服靶向抗癌药有望增添高价产品线"
+      },
+      "text": {
+        "vi": "Công ty đang dẫn đầu nhóm doanh nghiệp nội ở thầu thuốc ung thư nhóm 4–5 với 58,3% thị phần và đã nộp hồ sơ đăng ký thuốc đích dạng uống. Nhóm này có giá bình quân cao gấp 4,5 lần thuốc hóa trị hiện bán, mở thêm doanh thu từ 2027 nếu được cấp phép.",
+        "en": "The company leads domestic makers in group 4–5 oncology tenders with a 58.3% share and has filed to register oral targeted drugs. These average 4.5 times the price of its current chemotherapy drugs, adding sales from 2027 if approved.",
+        "cn": "公司在本土企业参与的第4、5组抗肿瘤药招标中以58.3%份额居首，并已提交口服靶向药注册申请。其均价约为现有化疗药的4.5倍，若获批可自2027年起增加收入。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "DBD Valuation Update Report",
+          "date": "2025-11-25",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2025/12/04/DBDValuationUpdateReport_714df6c6.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chậm đạt chuẩn EU-GMP",
+        "en": "EU-GMP approval could slip",
+        "cn": "EU-GMP认证可能推迟"
+      },
+      "text": {
+        "vi": "Dây chuyền ung thư đang chậm tiến độ và khâu thẩm định có thể kéo dài 12–24 tháng, khiến doanh thu từ nhóm thầu giá cao bị lùi.",
+        "en": "The oncology line is behind schedule and review can take 12–24 months, which would delay sales from the higher-priced tender groups.",
+        "cn": "抗肿瘤生产线进度落后，审评可能需12至24个月，高价招标组收入或相应推迟。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DBD cập nhật Q1/2026",
+          "date": "2026-06-17",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/DBD_Q1_2026_6ee0896538.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá nguyên liệu ung thư ép biên lợi nhuận",
+        "en": "Oncology ingredient costs can squeeze margins",
+        "cn": "抗肿瘤原料价格挤压利润率"
+      },
+      "text": {
+        "vi": "Giá nguyên liệu nhập tăng từng kéo biên lợi nhuận gộp quý 3/2025 xuống 42,6%, giảm 8,5 điểm phần trăm, trong khi giá bán thầu khó điều chỉnh.",
+        "en": "Costlier imported ingredients cut gross margin by 8.5 points to 42.6% in Q3 2025, while tender selling prices were hard to adjust.",
+        "cn": "进口原料涨价曾使2025年三季度毛利率降8.5个百分点至42.6%，而中标售价难以调整。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "DBD Valuation Update Report",
+          "date": "2025-11-25",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2025/12/04/DBDValuationUpdateReport_714df6c6.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Áp lực vốn đầu tư và pha loãng",
+        "en": "Funding needs and dilution",
+        "cn": "资金压力与股权摊薄"
+      },
+      "text": {
+        "vi": "Tiền mặt còn 28,9 tỷ đồng tại 30/9/2026 trong khi đầu tư nhà máy còn lớn; kế hoạch phát hành riêng lẻ 23,3 triệu cổ phiếu sẽ pha loãng cổ đông.",
+        "en": "Cash was down to VND 28.9 bn on 30/9/2026 with large plant spending ahead, and a planned 23.3 million-share private placement would dilute holders.",
+        "cn": "2026年9月30日现金仅289亿越南盾而建厂支出仍大，拟定向增发2330万股将摊薄股东权益。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "Bidiphar báo lãi quý III/2026 tăng 40%",
+          "date": "2026-10-30",
+          "url": "https://vietbao.vn/bidiphar-bao-lai-quy-iii2026-tang-40-khoan-lai-tu-cong-ty-lien-ket-dao-chieu-613811.html"
+        },
+        {
+          "publisher": "Index.vn",
+          "title": "Bidiphar plans private placement of 23.3 million shares",
+          "url": "https://index.vn/en/news/bidiphar-plans-private-placement-of-233-million-shares-worth-vnd-1165-trillion-to-fund-two-drug-manufacturing-projects"
+        }
+      ]
+    }
+  ]
+}

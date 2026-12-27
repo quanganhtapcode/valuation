@@ -1,0 +1,155 @@
+{
+  "symbol": "VCK",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Dư địa cho vay ký quỹ trên nền vốn mới",
+        "en": "Equity headroom supports margin lending",
+        "cn": "股本充足支持融资业务扩张"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, dư nợ cho vay đạt 25.623 tỷ đồng, bằng khoảng 0,8 lần vốn chủ sở hữu 32.074 tỷ đồng. Thu nhập cho vay đạt 948 tỷ đồng, tăng 34,3%. Nếu nhà đầu tư quay lại giao dịch trong 2027, VCK có dư địa nâng dư nợ và thu nhập lãi.",
+        "en": "At end-Q3 2026, loans of VND 25.623 trillion were about 0.8 times the VND 32.074 trillion equity base. Lending revenue rose 34.3% to VND 948 billion. Stronger client trading in 2027 could help VCK deploy spare lending capacity and increase interest income.",
+        "cn": "2026年第三季度末贷款余额为25.623万亿越南盾，约为32.074万亿越南盾权益的0.8倍。贷款收入增长34.3%至9,480亿越南盾。若2027年客户交易回升，VCK有空间扩大贷款并提高利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VPS Securities Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VCK_Q3_2026_Business_Results_Update.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "VPS Securities Q3 2026 and funding costs",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vck-capnhat26q3"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi dư nợ cho vay 2027. Nếu dưới 25.623 tỷ đồng dù thanh khoản thị trường tăng, vốn chưa được sử dụng hiệu quả.",
+        "en": "Track 2027 loans. A balance below VND 25.623 trillion despite higher trading activity would weaken the thesis.",
+        "cn": "跟踪2027年贷款余额。若市场交易回升但余额低于25.623万亿越南盾，则削弱论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tệp giao dịch lớn giúp đón thanh khoản hồi phục",
+        "en": "A large trading franchise can capture a volume recovery",
+        "cn": "大规模经纪客户群有望受益于成交回暖"
+      },
+      "text": {
+        "vi": "VCK giữ thị phần môi giới HOSE 11,54% quý 3/2026 dù thị trường giao dịch yếu. Doanh thu môi giới và lưu ký đạt 494 tỷ đồng. Nếu thanh khoản hồi phục trong 2027 và công ty giữ được thị phần, doanh thu phí có thể tăng trở lại.",
+        "en": "VCK retained an 11.54% HOSE brokerage share in Q3 2026 despite weak trading. Brokerage and custody revenue reached VND 494 billion. A recovery in market turnover in 2027 could lift fees if VCK holds its share.",
+        "cn": "尽管市场交易疲弱，VCK在2026年第三季度仍拥有11.54%的HOSE经纪份额，经纪和托管收入为4,940亿越南盾。若2027年成交回暖且份额维持，手续费收入有望回升。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VPS Securities Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VCK_Q3_2026_Business_Results_Update.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thị phần HOSE và doanh thu phí quý. Nếu thị phần dưới 11,54% dù giá trị giao dịch tăng, khả năng phục hồi yếu đi.",
+        "en": "Track HOSE share and quarterly fees. Share below 11.54% despite a turnover recovery would weaken the thesis.",
+        "cn": "跟踪HOSE经纪份额和季度手续费。若成交回暖而份额低于11.54%，恢复动力减弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Bảo lãnh phát hành bổ sung phí ngoài môi giới",
+        "en": "Underwriting adds fees beyond brokerage",
+        "cn": "承销业务补充经纪以外收入"
+      },
+      "text": {
+        "vi": "Quý 3/2026, tư vấn và bảo lãnh phát hành đem về 61 tỷ đồng, trong đó 60 tỷ đồng từ bảo lãnh. Nếu VCK chốt thêm thương vụ trong 2027, thu phí phát hành có thể bổ sung lợi nhuận khi môi giới còn biến động.",
+        "en": "Advisory and underwriting generated VND 61 billion in Q3 2026, including VND 60 billion from underwriting. Closing more mandates in 2027 could add earnings when brokerage activity is volatile.",
+        "cn": "2026年第三季度咨询和承销收入为610亿越南盾，其中承销贡献600亿。若VCK在2027年完成更多交易，发行服务费用可在经纪业务波动时补充利润。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VPS Securities Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VCK_Q3_2026_Business_Results_Update.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu tư vấn và bảo lãnh 2027. Nếu hai quý liên tiếp không phát sinh doanh thu, nguồn thu chưa ổn định.",
+        "en": "Track advisory and underwriting revenue in 2027. Two consecutive quarters without revenue would weaken the repeatability case.",
+        "cn": "跟踪2027年咨询和承销收入。若连续两个季度无收入，收入持续性仍弱。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thị phần tiếp tục giảm",
+        "en": "Brokerage share could keep sliding",
+        "cn": "经纪份额可能继续下滑"
+      },
+      "text": {
+        "vi": "Thị phần HOSE giảm từ 15,32% quý 1 xuống 11,54% quý 3/2026. Nếu xuống tiếp dưới mốc này, phục hồi thanh khoản có thể không chuyển thành tăng phí.",
+        "en": "HOSE share fell from 15.32% in Q1 to 11.54% in Q3 2026. Further losses could prevent stronger market trading from translating into fee growth.",
+        "cn": "HOSE经纪份额从2026年第一季度的15.32%降至第三季度的11.54%。若继续下滑，市场成交回暖可能无法转化为手续费增长。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VPS Securities Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VCK_Q3_2026_Business_Results_Update.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "VPS Securities Q3 2026 and funding costs",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vck-capnhat26q3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dư nợ ký quỹ co lại khi giao dịch yếu",
+        "en": "Margin loans contract when turnover stalls",
+        "cn": "成交疲弱可能导致融资余额收缩"
+      },
+      "text": {
+        "vi": "Dư nợ quý 3/2026 giảm 18,2% so với quý trước. Nếu dư nợ giảm tiếp và lãi cho vay dưới 948 tỷ đồng mỗi quý, lợi nhuận hoạt động sẽ chịu sức ép.",
+        "en": "The Q3 2026 loan book contracted 18.2% QoQ. Further contraction alongside quarterly lending income below VND 948 billion would pressure operating profit.",
+        "cn": "2026年第三季度贷款余额环比下降18.2%。若余额继续下降且季度贷款收入低于9,480亿越南盾，经营利润将承压。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VPS Securities Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VCK_Q3_2026_Business_Results_Update.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí vốn làm giảm lãi trên mỗi khoản vay",
+        "en": "Funding costs can erode lending spreads",
+        "cn": "资金成本可能侵蚀融资利差"
+      },
+      "text": {
+        "vi": "Chênh lệch lợi suất cho vay và chi phí vốn đạt 7,8 điểm phần trăm quý 3/2026. Nếu chi phí vốn tăng và chênh lệch về dưới 7,8 điểm, biên lãi sẽ giảm.",
+        "en": "Lending yield exceeded funding costs by 7.8 percentage points in Q3 2026. If funding costs rise and the spread drops below 7.8 points, loan margins will narrow.",
+        "cn": "2026年第三季度贷款收益率比资金成本高7.8个百分点。若资金成本上升使该差值低于7.8个百分点，贷款利润率将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VPS Securities Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VCK_Q3_2026_Business_Results_Update.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "VPS Securities Q3 2026 and funding costs",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vck-capnhat26q3"
+        }
+      ]
+    }
+  ]
+}

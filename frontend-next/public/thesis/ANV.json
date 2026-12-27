@@ -1,0 +1,194 @@
+{
+  "symbol": "ANV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Xuất khẩu rô phi Việt Nam 2027 tăng dưới 10% sẽ làm yếu luận điểm.",
+        "en": "Vietnam tilapia exports growing under 10% in 2027 would weaken the thesis.",
+        "cn": "2027年越南罗非鱼出口增幅低于10%将削弱论点。"
+      },
+      "title": {
+        "vi": "Cá rô phi mở thêm thị trường, dẫn đầu xuất khẩu",
+        "en": "Tilapia opens markets with ANV in the lead",
+        "cn": "罗非鱼开拓市场，公司领跑出口"
+      },
+      "text": {
+        "vi": "Xuất khẩu rô phi của Việt Nam 9 tháng 2026 đạt 104 triệu USD, vượt cả năm 2025; ANV chiếm khoảng 65% trong nửa đầu năm. Vùng nuôi Bình Phú chuyển 70% công suất sang rô phi, còn Brazil chiếm gần nửa thị trường.",
+        "en": "Vietnam's tilapia exports reached USD 104 million in 9M 2026, above all of 2025, and ANV held about 65% in H1. Its Binh Phu farm shifted 70% of capacity to tilapia, while Brazil takes nearly half of exports.",
+        "cn": "2026年前九个月越南罗非鱼出口达1.04亿美元，超过2025年全年；上半年公司约占65%。Binh Phu养殖区70%产能转向罗非鱼，巴西占出口近一半。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Xuất khẩu cá tra hướng tới tăng trưởng năm 2027, lợi nhuận doanh nghiệp vẫn chịu sức ép",
+          "date": "2026-12-16",
+          "url": "https://thuongtruong.com.vn/news/xuat-khau-ca-tra-huong-toi-tang-truong-nam-2027-loi-nhuan-doanh-nghiep-van-chiu-suc-ep-173319.html"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "ANV và VHC sau POR21: cá rô phi giữ nhịp cho ANV",
+          "date": "2026-09-04",
+          "url": "https://elibook.vn/2026/09/04/anv-va-vhc-sau-por21-ca-ro-phi-giu-nhip-cho-anv-nhung-hsc-va-mirae-asset-dang-lech-pha-dinh-gia-gan-30/"
+        },
+        {
+          "publisher": "DSC",
+          "title": "ANV (Q1/2026): Động lực từ mảng cá rô phi",
+          "date": "2026-05-25",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/anv_capnhat26q1"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Xuất khẩu cá tra toàn ngành 2027 tăng dưới 5% sẽ làm yếu luận điểm.",
+        "en": "Industry pangasius exports growing under 5% in 2027 would weaken it.",
+        "cn": "2027年全行业巴沙鱼出口增幅低于5%将削弱论点。"
+      },
+      "title": {
+        "vi": "Cá tra hồi phục về sản lượng và giá",
+        "en": "Pangasius volumes and prices are recovering",
+        "cn": "巴沙鱼量价回升"
+      },
+      "text": {
+        "vi": "Quý 3/2026, xuất khẩu cá tra của ANV ước đạt 48,5 triệu USD, tăng 24%, với giá bình quân tăng 12%. Toàn ngành 9 tháng tăng 11% lên 1,74 tỷ USD và được dự báo tăng thêm 5–10% trong 2027.",
+        "en": "ANV's Q3 2026 pangasius exports were an estimated USD 48.5 million, up 24%, with average prices up 12%. Industry exports rose 11% to USD 1.74 billion in 9M and are forecast to grow another 5–10% in 2027.",
+        "cn": "2026年三季度公司巴沙鱼出口估计为4850万美元，增长24%，均价上涨12%。全行业前九个月出口增长11%至17.4亿美元，预计2027年再增5%至10%。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "ANV: lãi quý 3 vượt dự báo 40%, nhưng cá rô phi đã đổi vai với cá tra",
+          "date": "2026-10-28",
+          "url": "https://elibook.vn/2026/10/28/anv-lai-quy-3-vuot-du-bao-40-nhung-ca-ro-phi-da-doi-vai-voi-ca-tra/"
+        },
+        {
+          "publisher": "Thương Trường",
+          "title": "Xuất khẩu cá tra hướng tới tăng trưởng năm 2027, lợi nhuận doanh nghiệp vẫn chịu sức ép",
+          "date": "2026-12-16",
+          "url": "https://thuongtruong.com.vn/news/xuat-khau-ca-tra-huong-toi-tang-truong-nam-2027-loi-nhuan-doanh-nghiep-van-chiu-suc-ep-173319.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý trong 2027 xuống dưới 15,6% sẽ làm yếu luận điểm.",
+        "en": "A 2027 quarterly gross margin below 15.6% would weaken the thesis.",
+        "cn": "2027年季度毛利率跌破15.6%将削弱论点。"
+      },
+      "title": {
+        "vi": "Chuỗi tự chủ giúp biên gộp hồi phục",
+        "en": "Integrated supply chain helps margins recover",
+        "cn": "自给产业链助力毛利率修复"
+      },
+      "text": {
+        "vi": "ANV tự chủ thức ăn và cá nguyên liệu, biên gộp đã hồi từ 15,6% quý 2 lên 19,5% quý 3/2026. Áp lực giá đầu vào được dự báo dịu lại từ nửa cuối 2027, tạo dư địa để lợi nhuận cải thiện.",
+        "en": "ANV supplies its own feed and raw fish, and gross margin recovered from 15.6% in Q2 to 19.5% in Q3 2026. Input cost pressure is forecast to ease from H2 2027, leaving room for profit to improve.",
+        "cn": "公司自给饲料和原料鱼，毛利率已从2026年二季度的15.6%回升至三季度的19.5%。投入成本压力预计自2027年下半年缓解，为利润改善留出空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "ANV: lãi quý 3 vượt dự báo 40%, nhưng cá rô phi đã đổi vai với cá tra",
+          "date": "2026-10-28",
+          "url": "https://elibook.vn/2026/10/28/anv-lai-quy-3-vuot-du-bao-40-nhung-ca-ro-phi-da-doi-vai-voi-ca-tra/"
+        },
+        {
+          "publisher": "DSC",
+          "title": "ANV (Q1/2026): Động lực từ mảng cá rô phi",
+          "date": "2026-05-25",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/anv_capnhat26q1"
+        },
+        {
+          "publisher": "Thương Trường",
+          "title": "Xuất khẩu cá tra hướng tới tăng trưởng năm 2027, lợi nhuận doanh nghiệp vẫn chịu sức ép",
+          "date": "2026-12-16",
+          "url": "https://thuongtruong.com.vn/news/xuat-khau-ca-tra-huong-toi-tang-truong-nam-2027-loi-nhuan-doanh-nghiep-van-chiu-suc-ep-173319.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thuế chống bán phá giá cá tra tại Mỹ tăng mạnh",
+        "en": "Sharply higher US duty on pangasius",
+        "cn": "美国巴沙鱼反倾销税大幅上调"
+      },
+      "text": {
+        "vi": "Kết quả sơ bộ tháng 11/2026 áp cho Nam Việt 2,61 USD/kg, cao hơn nhiều mức 0,84 USD/kg đợt trước; nếu giữ nguyên, cá tra ANV khó bán vào Mỹ.",
+        "en": "November 2026 preliminary results set Nam Viet's duty at USD 2.61 per kg, far above the prior USD 0.84; if upheld, its pangasius would struggle in the US.",
+        "cn": "2026年11月初裁对公司征税每公斤2.61美元，远高于此前的0.84美元；若维持，其巴沙鱼将难以进入美国市场。"
+      },
+      "sources": [
+        {
+          "publisher": "Federal Register",
+          "title": "Certain Frozen Fish Fillets from Vietnam: Preliminary Results of Antidumping Duty Administrative Review 2024-2025",
+          "date": "2026-11-16",
+          "url": "https://public-inspection.federalregister.gov/2026-23257.pdf"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "ANV: lãi quý 3 vượt dự báo 40%, nhưng cá rô phi đã đổi vai với cá tra",
+          "date": "2026-10-28",
+          "url": "https://elibook.vn/2026/10/28/anv-lai-quy-3-vuot-du-bao-40-nhung-ca-ro-phi-da-doi-vai-voi-ca-tra/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí đầu vào cao kéo lợi nhuận giảm",
+        "en": "High input costs drag down profit",
+        "cn": "投入成本高企拖累利润"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 giảm 28,2% còn 537 tỷ đồng, mới đạt khoảng một nửa kế hoạch 1.070 tỷ đồng; giá cá và thức ăn có thể còn cao đến giữa 2027.",
+        "en": "9M 2026 net profit fell 28.2% to VND 537 bn, only about half the VND 1,070 bn plan; fish and feed costs may stay high until mid-2027.",
+        "cn": "2026年前九个月税后利润下降28.2%至5370亿越南盾，仅约完成1.07万亿越南盾计划的一半；鱼价和饲料成本或高企至2027年中。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Nam Việt: lợi nhuận quý III hụt hơi, tiền gửi ngân hàng tăng vọt",
+          "date": "2026-10-23",
+          "url": "https://vietnamfinance.vn/nam-viet-loi-nhuan-quy-iii-hut-hoi-tien-gui-ngan-hang-tang-vot-d152519.html"
+        },
+        {
+          "publisher": "Thương Trường",
+          "title": "Xuất khẩu cá tra hướng tới tăng trưởng năm 2027, lợi nhuận doanh nghiệp vẫn chịu sức ép",
+          "date": "2026-12-16",
+          "url": "https://thuongtruong.com.vn/news/xuat-khau-ca-tra-huong-toi-tang-truong-nam-2027-loi-nhuan-doanh-nghiep-van-chiu-suc-ep-173319.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cạnh tranh làm giá cá rô phi giảm",
+        "en": "Competition is pushing tilapia prices down",
+        "cn": "竞争压低罗非鱼价格"
+      },
+      "text": {
+        "vi": "Quý 3/2026, giá rô phi xuất khẩu của ANV ước giảm 21% còn khoảng 4 USD/kg dù sản lượng tăng 39%; thêm nguồn cung có thể ép biên lợi nhuận.",
+        "en": "ANV's tilapia export price fell an estimated 21% to about USD 4 per kg in Q3 2026 despite 39% higher volume; more supply could squeeze margins.",
+        "cn": "2026年三季度公司罗非鱼出口价估计下降21%至约每公斤4美元，尽管销量增长39%；供应增加可能继续挤压利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "ANV: lãi quý 3 vượt dự báo 40%, nhưng cá rô phi đã đổi vai với cá tra",
+          "date": "2026-10-28",
+          "url": "https://elibook.vn/2026/10/28/anv-lai-quy-3-vuot-du-bao-40-nhung-ca-ro-phi-da-doi-vai-voi-ca-tra/"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "ANV và VHC sau POR21: cá rô phi giữ nhịp cho ANV",
+          "date": "2026-09-04",
+          "url": "https://elibook.vn/2026/09/04/anv-va-vhc-sau-por21-ca-ro-phi-giu-nhip-cho-anv-nhung-hsc-va-mirae-asset-dang-lech-pha-dinh-gia-gan-30/"
+        }
+      ]
+    }
+  ]
+}

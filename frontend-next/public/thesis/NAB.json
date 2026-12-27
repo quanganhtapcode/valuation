@@ -1,0 +1,176 @@
+{
+  "symbol": "NAB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi nợ xấu trong 2027; vượt 2% sẽ làm yếu luận điểm.",
+        "en": "Track NPLs in 2027; a ratio above 2% would weaken the thesis.",
+        "cn": "跟踪2027年不良率；超过2%则论点减弱。"
+      },
+      "title": {
+        "vi": "Nợ xấu giảm giúp bớt chi phí dự phòng",
+        "en": "Cleaner loan book eases provisioning",
+        "cn": "不良下降减轻拨备压力"
+      },
+      "text": {
+        "vi": "Nợ xấu trước CIC về quanh 1,5% tại 30/9/2026, giảm 1,1 điểm phần trăm, nợ nhóm 2 chỉ 0,6% và bao phủ tăng 12,6 điểm. Sau khi trích mạnh năm 2025, chi phí tín dụng thấp hơn giúp lợi nhuận 9 tháng tăng 25% và hỗ trợ tiếp trong 2027.",
+        "en": "Pre-CIC NPLs fell 1.1 points to about 1.5% at 30 September 2026, group-2 loans were 0.6% and coverage rose 12.6 points. After heavy 2025 provisioning, lower credit costs helped 9M profit rise 25% and can support 2027.",
+        "cn": "2026年9月末CIC调整前不良率降1.1个百分点至约1.5%，关注类贷款仅0.6%，覆盖率上升12.6个百分点。2025年大额计提后，信用成本下降助前9个月利润增长25%，并可支撑2027年。"
+      },
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "Nam A Bank đạt 80% lợi nhuận, ROE tiệm cận 20% trong 9 tháng đầu năm 2026",
+          "url": "https://viettimes.vn/nam-a-bank-dat-80-loi-nhuan-roe-tiem-can-20-trong-9-thang-dau-nam-2026-post206557.html"
+        },
+        {
+          "publisher": "Doanh Nhân VN",
+          "title": "Triển vọng cổ phiếu ngân hàng tầm trung: NAB hướng đến mở rộng hệ sinh thái tài chính",
+          "url": "https://doanhnhanvn.vn/trien-vong-co-phieu-ngan-hang-tam-trung-nab-huong-den-mo-rong-he-sinh-thai-tai-chinh-msb-ky-vong-thu-hoi-no-xau-thuc-day-loi-nhuan.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng tín dụng 2027; dưới 15% cho thấy vốn mới chưa sinh lời.",
+        "en": "Track 2027 credit growth; below 15% would show the new capital is idle.",
+        "cn": "跟踪2027年信贷增速；低于15%说明新资本尚未见效。"
+      },
+      "title": {
+        "vi": "Vốn mới và trái phiếu cấp 2 mở thêm dư địa cho vay",
+        "en": "New equity and tier-2 bonds add lending room",
+        "cn": "新股本和二级资本债拓展放贷空间"
+      },
+      "text": {
+        "vi": "Ngày 15/12/2026, ngân hàng công bố hoàn tất bán riêng lẻ 100 triệu cổ phiếu, thu 1.320 tỷ đồng, sau khi phát hành gần 4.150 tỷ đồng trái phiếu cấp 2. CAR đạt 11,3% cuối quý 3; nguồn vốn này hỗ trợ tăng dư nợ và thu nhập lãi trong 2027.",
+        "en": "On 15 December 2026 the bank announced completion of a 100-million-share placement raising VND 1,320 billion, after nearly VND 4,150 billion of tier-2 bonds. CAR was 11.3% at end-Q3; the capital supports loan and interest income growth in 2027.",
+        "cn": "2026年12月15日该行公告完成1亿股定向增发，募资13200亿越南盾，此前已发行近41500亿越南盾二级资本债。第三季度末资本充足率11.3%；资本支撑2027年贷款和利息收入增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Nam A Bank (NAB) hoàn tất phát hành cổ phiếu riêng lẻ 100 triệu cổ phiếu",
+          "url": "https://www.tinnhanhchungkhoan.vn/post-403295.html"
+        },
+        {
+          "publisher": "VietTimes",
+          "title": "Nam A Bank đạt 80% lợi nhuận, ROE tiệm cận 20% trong 9 tháng đầu năm 2026",
+          "url": "https://viettimes.vn/nam-a-bank-dat-80-loi-nhuan-roe-tiem-can-20-trong-9-thang-dau-nam-2026-post206557.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi NIM 2027; thấp hơn mức 2,6% của 2025 cho thấy vốn mới chưa giúp được biên lãi.",
+        "en": "Track 2027 NIM; below the 2025 level of 2.6% would show the new funding is not helping the margin.",
+        "cn": "跟踪2027年净息差；低于2025年的2.6%说明新资金未能支撑息差。"
+      },
+      "title": {
+        "vi": "Vốn quốc tế dài hạn đa dạng hóa nguồn huy động",
+        "en": "Long-term offshore funding diversifies the base",
+        "cn": "长期境外资金使负债来源多元化"
+      },
+      "text": {
+        "vi": "Từ đầu năm đến tháng 6/2026, ngân hàng huy động gần 350 triệu USD từ định chế quốc tế cho tín dụng xanh, doanh nghiệp nhỏ và tài trợ thương mại; tháng 9 có thêm khoản 30 triệu USD kỳ hạn 5 năm. Vốn dài hạn giúp ổn định cơ cấu huy động.",
+        "en": "By June 2026 the bank had raised nearly USD 350 million from international institutions that year for green, small-business and trade lending, adding a five-year USD 30 million loan in September. Term money helps stabilise funding.",
+        "cn": "截至2026年6月，该行当年从国际机构筹得近3.5亿美元，用于绿色、小企业和贸易信贷；9月又获3000万美元五年期贷款。长期资金有助于稳定负债结构。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "Nam A Bank nâng quy mô hợp tác với BlueOrchard lên 100 triệu USD",
+          "url": "https://stockbiz.vn/tin-tuc/nab-nam-a-bank-nang-quy-mo-hop-tac-voi-blueorchard-len-100-trieu-usd-tiep-tuc-mo-rong-tin-dung-voi-cac-doi-tac-thuy-si/41465331"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Nam A Bank (NAB) hoàn tất phát hành cổ phiếu riêng lẻ 100 triệu cổ phiếu",
+          "url": "https://www.tinnhanhchungkhoan.vn/post-403295.html"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Nam A Bank (NAB) đặt mục tiêu lợi nhuận đạt 6.200 tỷ đồng trong 2026",
+          "url": "https://www.tinnhanhchungkhoan.vn/nam-a-bank-nab-dat-muc-tieu-loi-nhuan-dat-6200-ty-dong-trong-2026-post386062.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Biên lãi mỏng trong môi trường lãi suất cao",
+        "en": "A thin margin in a high-rate setting",
+        "cn": "高利率环境下息差偏薄"
+      },
+      "text": {
+        "vi": "NIM năm 2025 chỉ khoảng 2,6%; chi phí huy động còn cao hoặc cạnh tranh tiền gửi trong 2027 có thể bào mòn thu nhập lãi.",
+        "en": "NIM was only about 2.6% in 2025; persistently high funding costs or deposit competition in 2027 could erode interest income.",
+        "cn": "2025年净息差仅约2.6%；2027年若资金成本居高或存款竞争加剧，利息收入可能受蚀。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Nam A Bank (NAB) đặt mục tiêu lợi nhuận đạt 6.200 tỷ đồng trong 2026",
+          "url": "https://www.tinnhanhchungkhoan.vn/nam-a-bank-nab-dat-muc-tieu-loi-nhuan-dat-6200-ty-dong-trong-2026-post386062.html"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "MBS dự báo lợi nhuận ngành ngân hàng tăng 20,5% năm 2027 dù lãi suất khó hạ, nợ xấu tăng",
+          "url": "https://nhipsongkinhdoanh.vn/mbs-du-bao-loi-nhuan-nganh-ngan-hang-tang-20-5--nam-2027-du-lai-suat-kho-ha--no-xau-tang-35836.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tăng trưởng còn xa kế hoạch",
+        "en": "Growth is well behind plan",
+        "cn": "业务增长明显落后于计划"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 là cho vay tăng 21% và huy động tăng 33%, nhưng sau 9 tháng tín dụng mới tăng 10,8% và huy động gần 20%.",
+        "en": "The 2026 plan called for 21% loan and 33% funding growth, but after nine months credit was up only 10.8% and funding nearly 20%.",
+        "cn": "2026年计划贷款增长21%、筹资增长33%，但前9个月信贷仅增10.8%，筹资增近20%。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Nam A Bank đặt mục tiêu lãi trước thuế 6.200 tỷ đồng, nâng vốn điều lệ lên xấp xỉ 22.600 tỷ",
+          "url": "https://nhipsongkinhdoanh.vn/nam-a-bank-dat-muc-tieu-lai-truoc-thue-6-200-ty-dong--nang-von-dieu-le-len-xap-xi-22-600-ty-26198.htm"
+        },
+        {
+          "publisher": "VietTimes",
+          "title": "Nam A Bank đạt 80% lợi nhuận, ROE tiệm cận 20% trong 9 tháng đầu năm 2026",
+          "url": "https://viettimes.vn/nam-a-bank-dat-80-loi-nhuan-roe-tiem-can-20-trong-9-thang-dau-nam-2026-post206557.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Số cổ phiếu tăng nhanh làm loãng lợi nhuận mỗi cổ phiếu",
+        "en": "Fast share growth dilutes earnings per share",
+        "cn": "股本快速扩张摊薄每股收益"
+      },
+      "text": {
+        "vi": "Ba đợt phát hành 2026 nâng vốn điều lệ khoảng 32% lên hơn 22.588 tỷ đồng; lợi nhuận tăng chậm hơn sẽ khiến EPS giảm.",
+        "en": "Three 2026 issues lift charter capital about 32% to over VND 22,588 billion; if profit grows more slowly, EPS will fall.",
+        "cn": "2026年三次发行使注册资本增约32%至225880亿越南盾以上；若利润增速较慢，每股收益将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Nam A Bank (NAB) hoàn tất phát hành cổ phiếu riêng lẻ 100 triệu cổ phiếu",
+          "url": "https://www.tinnhanhchungkhoan.vn/post-403295.html"
+        },
+        {
+          "publisher": "Nam A Bank",
+          "title": "Nghị quyết triển khai phương án tăng vốn điều lệ năm 2026",
+          "url": "https://www.namabank.com.vn/Data/Sites/1/userfiles/64/nghi-quyet-trien-khai-phuong-an-tang-von-dieu-le-2026-nab.pdf",
+          "date": "2026-03-27"
+        }
+      ]
+    }
+  ]
+}

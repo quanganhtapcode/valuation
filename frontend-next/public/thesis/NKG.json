@@ -1,0 +1,168 @@
+{
+  "symbol": "NKG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng tiêu thụ quý trong năm 2027 không vượt 254.000 tấn của quý 3/2026.",
+        "en": "No 2027 quarter sells more than the 254,000 tonnes of Q3 2026.",
+        "cn": "2027年任一季度销量均未超过2026年三季度的25.4万吨。"
+      },
+      "title": {
+        "vi": "Nhà máy Phú Mỹ nâng gấp đôi công suất",
+        "en": "The Phu My mill roughly doubles capacity",
+        "cn": "富美工厂使产能大致翻倍"
+      },
+      "text": {
+        "vi": "Nhà máy 1,2 triệu tấn/năm chạy từ cuối tháng 11/2026, đưa tổng công suất lên hơn 2,2 triệu tấn. Doanh thu được dự báo tăng khoảng 54% trong 2027 khi công suất nhà máy mới mới đạt 30%, rồi tăng dần lên 90% vào 2030.",
+        "en": "The 1.2-million-tonne mill started in late November 2026, taking total capacity above 2.2 million tonnes. Revenue is forecast to rise about 54% in 2027 with the new mill only 30% utilised, climbing to 90% by 2030.",
+        "cn": "年产120万吨的新厂于2026年11月下旬投产，总产能超过220万吨。新厂2027年利用率仅30%时收入即预计增长约54%，利用率到2030年有望升至90%。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chi 6.200 tỷ đồng xây nhà máy mới, Thép Nam Kim (NKG) tìm được đường trở lại thị trường Mỹ",
+          "url": "https://nguoiquansat.vn/chi-6-200-ty-dong-xay-nha-may-moi-thep-nam-kim-nkg-tim-duoc-duong-tro-lai-thi-truong-my-335174.html"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "NKG: Cập nhật triển vọng và định giá",
+          "date": "2026-10-27",
+          "url": "https://static1.vietstock.vn/edocs/22778/NKG_20261027_PHTT.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng xuất khẩu quý trong năm 2027 xuống dưới 92.000 tấn của quý 2/2026.",
+        "en": "Quarterly exports in 2027 fall below the 92,000 tonnes of Q2 2026.",
+        "cn": "2027年单季出口量低于2026年二季度的9.2万吨。"
+      },
+      "title": {
+        "vi": "Thép cán nguội ủ mở lại thị trường Mỹ và Brazil",
+        "en": "Annealed cold-rolled steel reopens the US and Brazil",
+        "cn": "退火冷轧钢重新打开美国与巴西市场"
+      },
+      "text": {
+        "vi": "Đầu tháng 11/2026 công ty xuất gần 20.000 tấn sang Mỹ; dòng cán nguội ủ không chịu thuế chống bán phá giá áp cho tôn mạ. Xuất khẩu quý 3/2026 đạt 144.000 tấn, tăng 149%, nâng tỷ trọng xuất khẩu lên 57%.",
+        "en": "Nearly 20,000 tonnes were shipped to the US in early November 2026; annealed cold-rolled steel escapes the anti-dumping duty on coated sheet. Q3 2026 exports rose 149% to 144,000 tonnes, or 57% of sales.",
+        "cn": "2026年11月初公司向美国出口近2万吨，退火冷轧钢不适用针对镀层板的反倾销税。2026年三季度出口增长149%至14.4万吨，占销量57%。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chi 6.200 tỷ đồng xây nhà máy mới, Thép Nam Kim (NKG) tìm được đường trở lại thị trường Mỹ",
+          "url": "https://nguoiquansat.vn/chi-6-200-ty-dong-xay-nha-may-moi-thep-nam-kim-nkg-tim-duoc-duong-tro-lai-thi-truong-my-335174.html"
+        },
+        {
+          "publisher": "VDSC",
+          "title": "NKG: Kỳ vọng ổn định sau quý cao điểm",
+          "url": "https://finance.vietstock.vn/downloadedoc/22364"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lợi nhuận gộp cả năm 2028 không cao hơn mức 9% của quý 3/2026.",
+        "en": "Full-year 2028 gross margin is no higher than the 9% of Q3 2026.",
+        "cn": "2028年全年毛利率未高于2026年三季度的9%。"
+      },
+      "title": {
+        "vi": "Sản phẩm giá trị cao mở đường cải thiện biên lãi",
+        "en": "Higher-value products open a path to better margins",
+        "cn": "高附加值产品打开利润率改善空间"
+      },
+      "text": {
+        "vi": "Nhà máy mới khép kín từ tẩy gỉ, cán nguội 1,2 triệu tấn/năm đến ủ 400.000 tấn/năm và mạ, hướng tới ô tô, vỏ pin xe điện và gia dụng, nơi còn phụ thuộc nhập khẩu. Khi được khách hàng chứng nhận, cơ cấu này có thể nâng biên gộp từ mức 9% của quý 3/2026.",
+        "en": "The new mill runs from pickling and 1.2 million tonnes a year of cold rolling to 400,000 tonnes of annealing and coating, aimed at import-reliant auto, EV battery casing and appliance users. Once customers certify it, the mix can lift gross margin from 9% in Q3 2026.",
+        "cn": "新厂涵盖酸洗、年产120万吨冷轧、40万吨退火及镀层工序，面向仍依赖进口的汽车、电动车电池壳和家电领域。通过客户认证后，产品结构有望把毛利率从2026年三季度的9%抬升。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chi 6.200 tỷ đồng xây nhà máy mới, Thép Nam Kim (NKG) tìm được đường trở lại thị trường Mỹ",
+          "url": "https://nguoiquansat.vn/chi-6-200-ty-dong-xay-nha-may-moi-thep-nam-kim-nkg-tim-duoc-duong-tro-lai-thi-truong-my-335174.html"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Chuẩn bị vận hành “siêu” dự án Phú Mỹ, Thép Nam Kim (NKG) kỳ vọng bứt tốc từ quý 3/2026",
+          "date": "2026-05-19",
+          "url": "https://tapchicongthuong.vn/chuan-bi-van-hanh--sieu--du-an-phu-my--thep-nam-kim--nkg--ky-vong-but-toc-tu-quy-3-2026-518977.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Khấu hao và lãi vay mới có thể kéo lãi 2027 đi xuống",
+        "en": "New depreciation and interest may cut 2027 profit",
+        "cn": "新增折旧与利息或压低2027年利润"
+      },
+      "text": {
+        "vi": "Lãi ròng thuộc cổ đông công ty mẹ được dự báo giảm 37% trong 2027 khi nhà máy mới chạy dưới công suất và phát sinh khấu hao, lãi vay. Lãi vay quý 3/2026 đã tăng 83% lên 100 tỷ đồng.",
+        "en": "Profit attributable to parent shareholders is forecast to fall 37% in 2027 as the new mill runs below capacity and adds depreciation and interest. Q3 2026 interest expense rose 83% to VND 100 bn.",
+        "cn": "新厂低负荷运行并增加折旧与利息支出，2027年归母净利润预计下降37%。2026年三季度利息支出已增83%至1000亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "NKG: Cập nhật triển vọng và định giá",
+          "date": "2026-10-27",
+          "url": "https://static1.vietstock.vn/edocs/22778/NKG_20261027_PHTT.pdf"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chi 6.200 tỷ đồng xây nhà máy mới, Thép Nam Kim (NKG) tìm được đường trở lại thị trường Mỹ",
+          "url": "https://nguoiquansat.vn/chi-6-200-ty-dong-xay-nha-may-moi-thep-nam-kim-nkg-tim-duoc-duong-tro-lai-thi-truong-my-335174.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay cao và khó huy động thêm vốn",
+        "en": "High debt and limited room to raise equity",
+        "cn": "负债偏高且再融资空间有限"
+      },
+      "text": {
+        "vi": "Nợ vay 8.635 tỷ đồng tại 30/9/2026. Nếu thị giá thấp hơn mức chào bán dự kiến 12.000 đồng/cổ phiếu, công ty có thể khó huy động thêm vốn để giảm áp lực vay.",
+        "en": "Debt was VND 8,635 bn at 30 September 2026. If the stock trades below the planned VND 12,000 offer price, Nam Kim may struggle to raise equity and ease its debt burden.",
+        "cn": "截至2026年9月末，借款为86350亿越南盾。若股价低于拟定的每股12000越南盾发行价，公司可能难以增资以缓解债务压力。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân Pháp luật",
+          "title": "Thép Nam Kim (NKG) vận hành nhà máy 6.200 tỷ đồng, lợi nhuận năm 2027 dự báo chịu áp lực chi phí",
+          "url": "https://doanhnhan.baophapluat.vn/thep-nam-kim-nkg-van-hanh-nha-may-6-200-ty-dong-loi-nhuan-nam-2027-du-bao-chiu-ap-luc-chi-phi.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chi 6.200 tỷ đồng xây nhà máy mới, Thép Nam Kim (NKG) tìm được đường trở lại thị trường Mỹ",
+          "url": "https://nguoiquansat.vn/chi-6-200-ty-dong-xay-nha-may-moi-thep-nam-kim-nkg-tim-duoc-duong-tro-lai-thi-truong-my-335174.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phòng vệ thương mại và dư cung ép giá bán",
+        "en": "Trade cases and oversupply pressure prices",
+        "cn": "贸易救济与供应过剩压制售价"
+      },
+      "text": {
+        "vi": "Sản lượng nội địa quý 3/2026 giảm 19%, và Malaysia áp thuế tạm thời 6,65% với kết luận cuối dự kiến tháng 3/2027.",
+        "en": "Domestic volume fell 19% in Q3 2026, and Malaysia has a 6.65% provisional duty with a final ruling due in March 2027.",
+        "cn": "2026年三季度内销量下降19%，马来西亚已征6.65%临时关税，终裁预计2027年3月作出。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chi 6.200 tỷ đồng xây nhà máy mới, Thép Nam Kim (NKG) tìm được đường trở lại thị trường Mỹ",
+          "url": "https://nguoiquansat.vn/chi-6-200-ty-dong-xay-nha-may-moi-thep-nam-kim-nkg-tim-duoc-duong-tro-lai-thi-truong-my-335174.html"
+        }
+      ]
+    }
+  ]
+}

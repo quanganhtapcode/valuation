@@ -1,0 +1,181 @@
+{
+  "symbol": "VCS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu xuất khẩu quý trong năm 2027 tiếp tục giảm so với mức khoảng 571 tỷ đồng của quý 3/2026.",
+        "en": "Quarterly export revenue in 2027 stays below the roughly VND 571bn recorded in Q3 2026.",
+        "cn": "2027年单季出口收入低于2026年第三季度的约5710亿越南盾。"
+      },
+      "title": {
+        "vi": "Đá ECO ít silica đáp ứng quy định mới tại Úc và California",
+        "en": "Low-silica ECO stone meets new rules in Australia and California",
+        "cn": "低硅ECO石材符合澳洲与加州新规"
+      },
+      "text": {
+        "vi": "Úc cấm đá nhân tạo có silica tinh thể từ 1% trở lên từ tháng 7/2024. Dòng ECO Surfaces dưới ngưỡng này đã có 36 sản phẩm tại Úc và California; showroom thứ hai ở Melbourne mở năm 2026 giúp mở rộng bán hàng, giữ doanh thu xuất khẩu khi tiêu chuẩn sản phẩm bị siết.",
+        "en": "Australia has banned engineered stone with 1% or more crystalline silica since July 2024. The ECO Surfaces range, below that level, had 36 products in Australia and California; a second Melbourne showroom opened in 2026 to widen sales and protect exports as standards tighten.",
+        "cn": "澳大利亚自2024年7月起禁止结晶二氧化硅含量1%及以上的人造石。低于该标准的ECO系列已有36款产品进入澳大利亚和加州；2026年墨尔本第二家展厅开业，有助于扩大销售，在标准收紧时稳住出口。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Sau thời lãi nghìn tỷ, Vicostone tìm động lực phục hồi mới từ hóa chất",
+          "date": "2026-11-03",
+          "url": "https://moneyf.vn/sau-thoi-lai-nghin-ty-vicostone-tim-dong-luc-phuc-c0k8c5am"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Vicostone phát huy hiệu quả quản trị rủi ro trước biến động thị trường quốc tế",
+          "url": "https://stockbiz.vn/tin-tuc/vicostone-phat-huy-hieu-qua-quan-tri-rui-ro-truoc-bien-dong-thi-truong-quoc-te/41243224"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lợi nhuận gộp quý xuống dưới 25% trong năm 2027.",
+        "en": "Quarterly gross margin drops below 25% in 2027.",
+        "cn": "2027年单季毛利率降至25%以下。"
+      },
+      "title": {
+        "vi": "Tự chủ nguyên liệu giúp giữ biên lợi nhuận khi doanh số giảm",
+        "en": "Own raw material supply helps defend margins as sales fall",
+        "cn": "原料自给有助于在销售下滑时守住毛利率"
+      },
+      "text": {
+        "vi": "Công ty làm chủ hơn 95% nguyên liệu đầu vào, với cristobalite từ công ty con và nhựa resin từ nhà máy của tập đoàn mẹ. Biên gộp quý III/2026 đạt khoảng 26,2%, cao hơn cùng kỳ. Lợi nhuận gộp giảm 3,6% so với cùng kỳ khi doanh thu giảm 10,2%.",
+        "en": "Vicostone controls more than 95% of its raw material supply, with cristobalite from a subsidiary and resin from the parent group’s plant. Q3 2026 gross margin rose year on year to about 26.2%, as gross profit fell 3.6% on a 10.2% sales decline.",
+        "cn": "Vicostone自主掌控超过95%的原料供应，方石英来自子公司，树脂来自母集团工厂。2026年第三季度毛利率同比升至约26.2%，销售额同比下降10.2%，毛利下降3.6%。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Sau thời lãi nghìn tỷ, Vicostone tìm động lực phục hồi mới từ hóa chất",
+          "date": "2026-11-03",
+          "url": "https://moneyf.vn/sau-thoi-lai-nghin-ty-vicostone-tim-dong-luc-phuc-c0k8c5am"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "ĐHĐCĐ Vicostone: Kế hoạch tăng trưởng thận trọng, đẩy mạnh đa dạng hoá thị trường phân phối",
+          "date": "2026-04-10",
+          "url": "https://baodautu.vn/dhdcd-vicostone-ke-hoach-tang-truong-than-trong-day-manh-da-dang-hoa-thi-truong-phan-phoi-d566139.html"
+        },
+        {
+          "publisher": "Vicostone",
+          "title": "Giải trình biến động lợi nhuận sau thuế hợp nhất quý III/2026",
+          "date": "2026-10-29",
+          "url": "https://vicostone.com/-/media/ng-files/tin-tuc-co-dong/2026/10/vi_giaitrinhlienquandenbctchopnhat_q3_2026_p4_signed.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Mức cổ tức tiền mặt công bố cho năm 2027 thấp hơn 2.000 đồng mỗi cổ phiếu.",
+        "en": "The cash dividend declared for 2027 falls below VND 2,000 a share.",
+        "cn": "2027年宣布的现金股息低于每股2000越南盾。"
+      },
+      "title": {
+        "vi": "Lợi nhuận vẫn đủ lớn để duy trì cổ tức tiền mặt",
+        "en": "Earnings remain large enough to support cash dividends",
+        "cn": "盈利规模仍可支撑现金分红"
+      },
+      "text": {
+        "vi": "Lợi nhuận sau thuế thuộc cổ đông công ty mẹ 9 tháng 2026 đạt khoảng 390 tỷ đồng dù doanh thu giảm. Ngày 29/6/2026, công ty chi tạm ứng cổ tức tiền mặt năm 2026 đợt một với mức 2.000 đồng/cổ phiếu.",
+        "en": "Nine-month 2026 net profit attributable to the parent’s shareholders was about VND 390 bn despite lower sales. On 29 June 2026, the company paid its first 2026 interim cash dividend of VND 2,000 per share.",
+        "cn": "尽管收入下降，2026年前九个月归母净利润仍约3900亿越南盾。公司于2026年6月29日支付当年首期中期现金股息，每股2000越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VSDC",
+          "title": "VCS: Tạm ứng cổ tức năm 2026 bằng tiền đợt 1",
+          "date": "2026-06-15",
+          "url": "https://vsdc.vn/vi/ad/196890"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "BCTC Quý 3/2026 VCS",
+          "date": "2026-11-16",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bctc-quy-32026-vcs-loi-nhuan-sau-thue-cong-ty-me-q32026-tang-117-so-voi-cung-ky-dat-13618-ty-dong-35300718"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thuế tự vệ của Mỹ đối với đá thạch anh trong bốn năm",
+        "en": "US safeguard duties on quartz surfaces for four years",
+        "cn": "美国对石英石实施为期四年的保障关税"
+      },
+      "text": {
+        "vi": "Từ ngày 15/8/2026, Mỹ áp thêm thuế 25% trong hạn ngạch và 50% ngoài hạn ngạch trong năm đầu, gây sức ép lên xuất khẩu, mảng chiếm khoảng 70% doanh thu.",
+        "en": "Since 15 August 2026 the US has added duties of 25% within quota and 50% above it in year one, pressuring exports, which are about 70% of revenue.",
+        "cn": "自2026年8月15日起，美国首年对配额内加征25%、配额外加征50%关税，冲击约占收入70%的出口业务。"
+      },
+      "sources": [
+        {
+          "publisher": "KPMG",
+          "title": "United States imposes safeguard tariff-rate quota on imports of quartz surface products",
+          "date": "2026-08-01",
+          "url": "https://kpmg.com/us/en/taxnewsflash/news/2026/08/united-states-quartz-surface-products-safeguard-trq.html"
+        },
+        {
+          "publisher": "C.H. Robinson",
+          "title": "U.S. Imposes Four-Year Safeguard Measures on Quartz Surface Product Imports",
+          "date": "2026-08-12",
+          "url": "https://www.chrobinson.com/en-gb/resources/insights-and-advisories/client-advisories/2026q3/08-12-26-client-advisory-us-imposes-four-year-safeguard-measures-on-quartz-surface-product-imports/"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Sau thời lãi nghìn tỷ, Vicostone tìm động lực phục hồi mới từ hóa chất",
+          "date": "2026-11-03",
+          "url": "https://moneyf.vn/sau-thoi-lai-nghin-ty-vicostone-tim-dong-luc-phuc-c0k8c5am"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn cho bên liên quan vay tăng mạnh",
+        "en": "Loans to related parties have risen sharply",
+        "cn": "向关联方放款大幅增加"
+      },
+      "text": {
+        "vi": "Cuối tháng 9/2026, khoản cho bên liên quan vay đạt 1.687 tỷ đồng, gần 26% tổng tài sản, trong khi nợ vay tăng từ khoảng 334 lên 1.041 tỷ đồng.",
+        "en": "Loans to related parties reached VND 1,687bn, nearly 26% of assets, at end-September 2026, while borrowings rose from about VND 334bn to VND 1,041bn.",
+        "cn": "2026年9月末关联方贷款达16870亿越南盾，占总资产近26%，同期借款由约3340亿增至10410亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Sau thời lãi nghìn tỷ, Vicostone tìm động lực phục hồi mới từ hóa chất",
+          "date": "2026-11-03",
+          "url": "https://moneyf.vn/sau-thoi-lai-nghin-ty-vicostone-tim-dong-luc-phuc-c0k8c5am"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhu cầu yếu kéo doanh thu và lợi nhuận đi xuống",
+        "en": "Weak demand keeps pulling down sales and profit",
+        "cn": "需求疲弱持续拖累收入与利润"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 giảm 19,5% và lãi sau thuế giảm 23,5%; riêng quý 3, doanh thu trong nước giảm 24,5%, còn lãi được hỗ trợ bởi thu nhập tài chính.",
+        "en": "Nine-month 2026 revenue fell 19.5% and net profit 23.5%; Q3 domestic sales dropped 24.5% and profit leaned on financial income.",
+        "cn": "2026年前九个月收入下降19.5%、净利润下降23.5%；第三季度内销下降24.5%，利润依赖财务收益支撑。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Sau thời lãi nghìn tỷ, Vicostone tìm động lực phục hồi mới từ hóa chất",
+          "date": "2026-11-03",
+          "url": "https://moneyf.vn/sau-thoi-lai-nghin-ty-vicostone-tim-dong-luc-phuc-c0k8c5am"
+        }
+      ]
+    }
+  ]
+}

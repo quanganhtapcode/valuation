@@ -1,0 +1,180 @@
+{
+  "symbol": "VJC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Đội tàu bay mới mở năng lực chở khách",
+        "en": "New aircraft expand passenger capacity",
+        "cn": "新机交付扩大客运能力"
+      },
+      "text": {
+        "vi": "Vietjet dự kiến nhận 14 máy bay trong hai tuần từ 19/12/2026, gồm A330neo cho đường bay quốc tế. Số ghế tăng có thể nâng doanh thu khi hãng bán đủ vé với mức giá bù chi phí thuê và khai thác.",
+        "en": "Vietjet planned 14 deliveries in two weeks from 19 December 2026, including A330neos for international routes. Extra seats can lift sales if fares and load factors cover lease and operating costs.",
+        "cn": "Vietjet计划自2026年12月19日起两周接收14架飞机，含用于国际航线的A330neo。客座率和票价足以覆盖租赁及运营成本时，新增座位可提高收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Hàng không (Reuters)",
+          "title": "Đàm phán giữa Vietjet với FW Aviation đã có tiến triển",
+          "date": "2026-12-18",
+          "url": "https://tapchihangkhong.vn/dam-phan-giua-vietjet-voi-fw-aviation-da-co-tien-trien-d16020.html"
+        },
+        {
+          "publisher": "Tạp chí Hàng không",
+          "title": "Vietjet sắp nhận 14 máy bay, chinh phục thị trường Australia",
+          "date": "2026-12-19",
+          "url": "https://tapchihangkhong.vn/vietjet-cua-ty-phu-nguyen-thi-phuong-thao-nhan-chiec-a330neo-dau-tien-dang-tren-duong-ve-viet-nam-d16026.html"
+        },
+        {
+          "publisher": "Airbus",
+          "title": "Airbus delivers first A330neo for Vietjet",
+          "url": "https://mediaassets.airbus.com/pm_38_949_949434-rv8t62axtv.pdf?fileName=en-airbus-delivers-first-a330neo-for-vietjet-air.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Giao tàu chậm hoặc số ghế tăng trong khi hệ số lấp đầy và doanh thu trên ghế giảm.",
+        "en": "Deliveries slip, or seats grow while load factor and revenue per seat fall.",
+        "cn": "交机延迟，或座位增加时客座率和每座收入双降。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tàu bay tiết kiệm nhiên liệu hỗ trợ chi phí ghế",
+        "en": "More efficient aircraft can reduce per-seat costs",
+        "cn": "节油机型可降低单位座位成本"
+      },
+      "text": {
+        "vi": "Chiếc A330neo đầu tiên được bàn giao tháng 12/2026 để phục vụ đường bay đông khách ở châu Á và một số tuyến dài. Hiệu suất nhiên liệu có thể giảm chi phí mỗi ghế nếu hãng giữ hệ số lấp đầy đủ cao để hấp thụ chi phí tàu thân rộng.",
+        "en": "The first A330neo was delivered in December 2026 for busy Asian routes and selected long-haul services. Better fuel efficiency can cut cost per seat if load factors are high enough to absorb widebody operating costs.",
+        "cn": "首架A330neo于2026年12月交付，拟用于亚洲高需求航线及部分远程航线。若客座率足以吸收宽体机运营成本，更高燃效可降低单位座位成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Airbus",
+          "title": "Airbus delivers first A330neo for Vietjet",
+          "url": "https://mediaassets.airbus.com/pm_38_949_949434-rv8t62axtv.pdf?fileName=en-airbus-delivers-first-a330neo-for-vietjet-air.pdf"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Chi phí nhiên liệu trên mỗi ghế-km không giảm hoặc hệ số lấp đầy đường dài đi xuống.",
+        "en": "Fuel cost per available seat-kilometre fails to decline or long-haul load factors fall.",
+        "cn": "每可用座公里燃油成本未降，或长途航线客座率下滑。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Giao dịch tàu bay bổ sung lợi nhuận gộp",
+        "en": "Aircraft transactions add gross profit",
+        "cn": "飞机交易贡献毛利"
+      },
+      "text": {
+        "vi": "Bán và cho thuê tàu bay, động cơ tạo khoảng 2.850 tỷ đồng lãi gộp quý 3/2026. Các giao dịch có thể bổ sung lãi khi bàn giao và ghi nhận đủ phần chênh lệch, trong khi tiền thuê phát sinh về sau cần được bù bằng doanh thu khai thác.",
+        "en": "Aircraft and engine sales and leasing generated about VND2.85 trillion of Q3 2026 gross profit. Deliveries can contribute transaction gains, while future lease costs need to be covered by operating revenue.",
+        "cn": "飞机及发动机销售和租赁于2026年三季度贡献约2.85万亿越南盾毛利。交付可贡献交易收益，后续租赁支出仍须由运营收入覆盖。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Hàng không",
+          "title": "Càng bay càng lỗ, vì sao Vietjet vẫn lãi nghìn tỷ đồng?",
+          "date": "2026-11-05",
+          "url": "https://tapchihangkhong.vn/cang-bay-cang-lo-vi-sao-vietjet-van-lai-nghin-ty-dong-d15280.html"
+        },
+        {
+          "publisher": "Kinh tế Môi trường (TCBS)",
+          "title": "Vietjet: Mảng bay cốt lõi lỗ gộp nghìn tỷ, đối mặt nghĩa vụ 251,6 triệu USD",
+          "date": "2026-12-03",
+          "url": "https://kinhtemoitruong.vn/vietjet-vjc-mang-bay-cot-loi-lo-gop-nghin-ty-doi-mat-nghia-vu-2516-trieu-usd-va-lenh-phong-toa-tai-san-o-nuoc-ngoai-120373.html"
+        }
+      ],
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Lãi giao dịch tàu bay giảm mạnh hoặc dòng tiền vận hành không đủ chi tiền thuê.",
+        "en": "Aircraft transaction gains drop sharply or operating cash falls short of lease payments.",
+        "cn": "飞机交易收益骤降，或经营现金不足以支付租金。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vận tải hàng không đang lỗ gộp",
+        "en": "Flying operations are gross loss-making",
+        "cn": "航空运输仍录得毛亏"
+      },
+      "text": {
+        "vi": "Mảng vận tải lỗ gộp khoảng 1.210 tỷ đồng quý 3/2026. Nếu thêm chuyến ở mức giá vé hiện tại mà chi phí đơn vị không giảm, phần lỗ có thể tăng.",
+        "en": "Air transport posted a gross loss of about VND1.21 trillion in Q3 2026. More flights at current fares can enlarge losses if unit costs stay high.",
+        "cn": "航空运输2026年三季度毛亏约1.21万亿越南盾。若单位成本居高不下，按当前票价增班或扩大亏损。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Hàng không",
+          "title": "Càng bay càng lỗ, vì sao Vietjet vẫn lãi nghìn tỷ đồng?",
+          "date": "2026-11-05",
+          "url": "https://tapchihangkhong.vn/cang-bay-cang-lo-vi-sao-vietjet-van-lai-nghin-ty-dong-d15280.html"
+        },
+        {
+          "publisher": "Kinh tế Môi trường (TCBS)",
+          "title": "Vietjet: Mảng bay cốt lõi lỗ gộp nghìn tỷ, đối mặt nghĩa vụ 251,6 triệu USD",
+          "date": "2026-12-03",
+          "url": "https://kinhtemoitruong.vn/vietjet-vjc-mang-bay-cot-loi-lo-gop-nghin-ty-doi-mat-nghia-vu-2516-trieu-usd-va-lenh-phong-toa-tai-san-o-nuoc-ngoai-120373.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá nhiên liệu có thể tiếp tục cao",
+        "en": "Jet fuel may stay costly",
+        "cn": "航空燃油成本可能维持高位"
+      },
+      "text": {
+        "vi": "Giá nhiên liệu bay bình quân năm 2027 được giả định ở mức 162 USD/thùng. Nếu giá cao kéo dài và khó tăng giá vé, chi phí sẽ làm chậm phục hồi biên.",
+        "en": "Jet fuel is assumed to average USD162 a barrel in 2027. Persistently high prices could delay margin recovery if the airline cannot pass costs through to passengers.",
+        "cn": "2027年航油价格假设均值为每桶162美元。若高价持续且机票难以提价，利润率修复可能延后。"
+      },
+      "sources": [
+        {
+          "publisher": "IATA",
+          "title": "Airline margins will be squeezed in 2027",
+          "date": "2026-12-08",
+          "url": "https://www.iata.org/en/pressroom/2026-releases/12-08-airline-margins-will-be-squeezed-in-2027"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dàn xếp tiền thuê máy bay gây áp lực tiền mặt",
+        "en": "Lease settlement adds cash demands",
+        "cn": "飞机租赁和解增加现金支出"
+      },
+      "text": {
+        "vi": "Vietjet được ghi nhận đã bắt đầu thanh toán cho FW Aviation trong tháng 12/2026. Thanh toán dàn xếp trùng giai đoạn nhận tàu bay có thể tăng nhu cầu tài trợ.",
+        "en": "Vietjet reportedly began paying FW Aviation in December 2026. Settlement outlays during a wave of aircraft deliveries could increase funding needs.",
+        "cn": "据披露，Vietjet于2026年12月开始向FW Aviation付款。和解支出与集中交机重叠，或增加融资需求。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Hàng không (Reuters)",
+          "title": "Đàm phán giữa Vietjet với FW Aviation đã có tiến triển",
+          "date": "2026-12-18",
+          "url": "https://tapchihangkhong.vn/dam-phan-giua-vietjet-voi-fw-aviation-da-co-tien-trien-d16020.html"
+        },
+        {
+          "publisher": "Tạp chí Hàng không",
+          "title": "Vietjet sắp nhận 14 máy bay, chinh phục thị trường Australia",
+          "date": "2026-12-19",
+          "url": "https://tapchihangkhong.vn/vietjet-cua-ty-phu-nguyen-thi-phuong-thao-nhan-chiec-a330neo-dau-tien-dang-tren-duong-ve-viet-nam-d16026.html"
+        },
+        {
+          "publisher": "Reuters",
+          "title": "Vietjet to take delivery of 14 new aircraft after legal dispute",
+          "date": "2026-12-19",
+          "url": "https://www.fidelity.com/news/article/company-news/202612182013RTRSNEWSCOMBINED_KCN3XO028-OUSBS_1"
+        }
+      ]
+    }
+  ]
+}

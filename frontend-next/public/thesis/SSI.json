@@ -1,0 +1,198 @@
+{
+  "symbol": "SSI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Nâng hạng theo từng đợt tạo cơ hội môi giới",
+        "en": "Index inclusion gives brokerage a volume opportunity",
+        "cn": "分批纳入指数带来经纪业务机会"
+      },
+      "text": {
+        "vi": "SSI chiếm 11,09% thị phần môi giới trên HOSE quý 3/2026. Các đợt thêm cổ phiếu Việt Nam vào chỉ số tháng 3, 6 và 9/2027 có thể tăng giao dịch của tổ chức quốc tế, tạo thêm doanh thu phí cho SSI nếu công ty giữ được thị phần.",
+        "en": "SSI held 11.09% of HOSE brokerage in Q3 2026. Index inclusion tranches in March, June and September 2027 could lift trading by international institutions, supporting fee income if SSI retains its market share.",
+        "cn": "SSI在2026年第三季度的HOSE经纪市占率为11.09%。越南股票于2027年3月、6月和9月分批纳入指数，可能增加国际机构交易。若SSI维持份额，佣金收入有望增长。"
+      },
+      "sources": [
+        {
+          "publisher": "FTSE Russell",
+          "title": "Vietnam reclassification and tranche schedule",
+          "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-faq-document-vietnam-reclassification.pdf"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "SSI lãi trước thuế 4.510 tỷ đồng sau 9 tháng, dư nợ cho vay ký quỹ đạt 38.294 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://www.tinnhanhchungkhoan.vn/ssi-lai-truoc-thue-4510-ty-dong-sau-9-thang-du-no-cho-vay-ky-quy-dat-38294-ty-dong-post399902.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Lợi nhuận quý 3 của SSI giảm hai chữ số, tạm lãi một mã ngân hàng",
+          "date": "2026-10-21",
+          "url": "https://mekongasean.vn/loi-nhuan-quy-3-cua-ssi-giam-hai-chu-so-tam-lai-mot-ma-ngan-hang-60921.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thị phần môi giới HOSE trong 2027. Mức dưới 11,09% cho thấy SSI có thể hấp thụ ít giao dịch mới hơn.",
+        "en": "Track 2027 HOSE brokerage share. A drop below 11.09% would weaken SSI’s ability to capture incremental volume.",
+        "cn": "跟踪2027年HOSE经纪市占率。若低于11.09%，新增成交量对SSI的贡献可能减弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Quy mô dư nợ ký quỹ hỗ trợ thu nhập lãi",
+        "en": "A large margin loan book supports interest income",
+        "cn": "融资余额规模支撑利息收入"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, dư nợ ký quỹ và ứng trước đạt 38.294 tỷ đồng, với lãi cho vay quý đạt 1.115 tỷ đồng, tăng 10,9%. Nếu thanh khoản thị trường tăng trong 2027, quy mô vốn cho vay hiện tại cho phép SSI chuyển nhu cầu giao dịch thành thu nhập lãi.",
+        "en": "Margin loans and advances reached VND 38.294 trillion at end-Q3 2026, and quarterly lending income rose 10.9% to VND 1.115 trillion. Deeper market liquidity in 2027 could help SSI convert more client trading demand into lending income.",
+        "cn": "2026年第三季度末，融资及预付款余额为38.294万亿越南盾，季度贷款收入增长10.9%至1.115万亿越南盾。若2027年市场流动性改善，SSI有望把更多客户交易需求转化为利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "SSI Q3 2026 earnings update",
+          "url": "https://www.bsi.com.vn/public/file/ssi-cap-nhat-kqkd-q32026_1794193124.pdf"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "SSI lãi trước thuế 4.510 tỷ đồng sau 9 tháng, dư nợ cho vay ký quỹ đạt 38.294 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://www.tinnhanhchungkhoan.vn/ssi-lai-truoc-thue-4510-ty-dong-sau-9-thang-du-no-cho-vay-ky-quy-dat-38294-ty-dong-post399902.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Lợi nhuận quý 3 của SSI giảm hai chữ số, tạm lãi một mã ngân hàng",
+          "date": "2026-10-21",
+          "url": "https://mekongasean.vn/loi-nhuan-quy-3-cua-ssi-giam-hai-chu-so-tam-lai-mot-ma-ngan-hang-60921.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi cho vay từng quý 2027. Nếu xuống dưới 1.115 tỷ đồng dù thị trường giao dịch sôi động hơn, luận điểm suy yếu.",
+        "en": "Track quarterly lending income in 2027. A drop below VND 1.115 trillion despite higher market activity weakens the thesis.",
+        "cn": "跟踪2027年季度贷款收入。若市场更活跃而收入低于1.115万亿越南盾，则削弱论点。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tài sản lãi cố định giúp ổn định nguồn thu",
+        "en": "Fixed-income assets diversify earnings",
+        "cn": "固定收益资产分散盈利来源"
+      },
+      "text": {
+        "vi": "Trái phiếu và chứng chỉ tiền gửi chiếm gần 98% tài sản FVTPL cuối quý 3/2026. Doanh thu tự doanh quý đạt 1.594 tỷ đồng. Nếu SSI duy trì chênh lệch dương giữa lợi suất danh mục và chi phí huy động trong 2027, thu nhập từ các tài sản này hỗ trợ lợi nhuận khi phí môi giới biến động.",
+        "en": "Bonds and certificates of deposit were nearly 98% of FVTPL assets at end-Q3 2026. Quarterly trading revenue reached VND 1.594 trillion. If asset yields stay above funding costs in 2027, the portfolio can support earnings through swings in brokerage fees.",
+        "cn": "2026年第三季度末，债券及存单占以公允价值计入损益的金融资产近98%，当季自营收入为1.594万亿越南盾。若2027年组合收益率仍高于资金成本，投资收入可缓冲经纪佣金波动。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "SSI Q3 2026 earnings update",
+          "url": "https://www.bsi.com.vn/public/file/ssi-cap-nhat-kqkd-q32026_1794193124.pdf"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "SSI lãi trước thuế 4.510 tỷ đồng sau 9 tháng, dư nợ cho vay ký quỹ đạt 38.294 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://www.tinnhanhchungkhoan.vn/ssi-lai-truoc-thue-4510-ty-dong-sau-9-thang-du-no-cho-vay-ky-quy-dat-38294-ty-dong-post399902.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Lợi nhuận quý 3 của SSI giảm hai chữ số, tạm lãi một mã ngân hàng",
+          "date": "2026-10-21",
+          "url": "https://mekongasean.vn/loi-nhuan-quy-3-cua-ssi-giam-hai-chu-so-tam-lai-mot-ma-ngan-hang-60921.html"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi lợi suất danh mục trái phiếu và chứng chỉ tiền gửi so với chi phí vốn. Chênh lệch bằng hoặc dưới 0 làm yếu luận điểm.",
+        "en": "Track bond and CD yields less funding costs. A spread at or below zero would weaken the thesis.",
+        "cn": "跟踪债券和存单收益率扣除资金成本后的利差。若不高于零则削弱论点。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí vốn ép lãi cho vay ký quỹ",
+        "en": "Funding costs can squeeze margin lending",
+        "cn": "资金成本可能压缩融资利差"
+      },
+      "text": {
+        "vi": "Chênh lệch lãi suất cho vay và chi phí vốn giảm còn 4,9 điểm phần trăm quý 3/2026. Giảm tiếp dưới mức này sẽ làm lãi tăng chậm hơn dư nợ.",
+        "en": "The lending spread narrowed to 4.9 percentage points in Q3 2026. A further decline would cause profit to lag growth in the margin book.",
+        "cn": "2026年第三季度融资利差缩至4.9个百分点。若进一步下降，融资业务利润增速可能低于余额增速。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "SSI Q3 2026 earnings update",
+          "url": "https://www.bsi.com.vn/public/file/ssi-cap-nhat-kqkd-q32026_1794193124.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "SSI Q3 2026 earnings update",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/ssi-capnhat26q3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thanh khoản thấp làm hụt phí môi giới",
+        "en": "Thin trading can erode brokerage fees",
+        "cn": "成交偏弱可能压低经纪佣金"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới quý 3/2026 giảm 62,1% còn 349 tỷ đồng. Nếu vẫn dưới mốc này trong các quý có nâng tỷ trọng 2027, tác động lên phí sẽ yếu.",
+        "en": "Q3 2026 brokerage revenue fell 62.1% to VND 349 billion. Readings below that level during the 2027 inclusion quarters would indicate a weak fee uplift.",
+        "cn": "2026年第三季度经纪收入下降62.1%至3,490亿越南盾。若2027年指数纳入当季仍低于此水平，佣金增量将偏弱。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "SSI Q3 2026 earnings update",
+          "url": "https://www.bsi.com.vn/public/file/ssi-cap-nhat-kqkd-q32026_1794193124.pdf"
+        },
+        {
+          "publisher": "FTSE Russell",
+          "title": "Vietnam reclassification and tranche schedule",
+          "url": "https://www.lseg.com/content/dam/ftse-russell/en_us/documents/policy-documents/ftse-faq-document-vietnam-reclassification.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Danh mục thu nhập cố định nhạy với lợi suất",
+        "en": "Fixed-income holdings are exposed to yields",
+        "cn": "固定收益组合面临利率风险"
+      },
+      "text": {
+        "vi": "Do trái phiếu và chứng chỉ tiền gửi chiếm gần 98% FVTPL, lợi suất thị trường tăng và lỗ đánh giá lại có thể làm lợi nhuận tự doanh giảm.",
+        "en": "With bonds and CDs at nearly 98% of FVTPL, rising market yields and mark-to-market losses could reduce proprietary trading profit.",
+        "cn": "债券和存单占相关金融资产近98%。若市场收益率上升并出现重估损失，自营利润可能下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "SSI lãi trước thuế 4.510 tỷ đồng sau 9 tháng, dư nợ cho vay ký quỹ đạt 38.294 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://www.tinnhanhchungkhoan.vn/ssi-lai-truoc-thue-4510-ty-dong-sau-9-thang-du-no-cho-vay-ky-quy-dat-38294-ty-dong-post399902.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Lợi nhuận quý 3 của SSI giảm hai chữ số, tạm lãi một mã ngân hàng",
+          "date": "2026-10-21",
+          "url": "https://mekongasean.vn/loi-nhuan-quy-3-cua-ssi-giam-hai-chu-so-tam-lai-mot-ma-ngan-hang-60921.html"
+        },
+        {
+          "publisher": "DSC",
+          "title": "SSI Q3 2026 earnings update",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/ssi-capnhat26q3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "symbol": "FCN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu 2027 không vượt mức của 2026 hoặc tiến độ phần ngầm metro trượt sang 2028.",
+        "en": "2027 revenue fails to top 2026, or metro underground work slips to 2028.",
+        "cn": "2027年收入未超过2026年，或地铁地下工程推迟至2028年。"
+      },
+      "title": {
+        "vi": "Công trình ngầm metro và hạ tầng lớn bổ sung nguồn việc",
+        "en": "Metro tunnelling and major infrastructure add workload",
+        "cn": "地铁地下工程与大型基建充实订单"
+      },
+      "text": {
+        "vi": "Hợp đồng chưa thực hiện khoảng 10.000 tỷ đồng, gồm sân bay Gia Bình, cảng Mỹ Thủy và metro Hà Nội; riêng tuyến số 5 đã ký khoảng 50% khối lượng phần ngầm trong nửa đầu 2026. Các gói ngầm dự kiến triển khai mạnh từ 2027, giúp duy trì tăng doanh thu.",
+        "en": "Unfinished contracts of about VND 10,000 bn include Gia Binh airport, My Thuy port and Hanoi metro; about 50% of Line 5 underground work was signed in H1 2026. Heavier underground work from 2027 should sustain revenue growth.",
+        "cn": "在手订单约100000亿越南盾，包括嘉平机场、美水港和河内地铁；其中5号线地下工程已于2026年上半年签下约50%。地下工程预计自2027年起放量，支撑收入增长。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "FECON đặt cược lớn vào metro và khu công nghiệp, Chủ tịch nói gì về kết luận thanh tra tại sân bay Long Thành?",
+          "url": "https://24hmoney.vn/news/fecon-dat-cuoc-lon-vao-metrovakhu-cong-nghiep-chu-tichnoi-gi-ve-ketluanthanh-tra-taisan-baylong-thanh-c1a2819764.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp hai quý liên tiếp trong 2027 dưới 13%.",
+        "en": "Gross margin stays below 13% for two straight quarters in 2027.",
+        "cn": "2027年毛利率连续两个季度低于13%。"
+      },
+      "title": {
+        "vi": "Biên gộp phục hồi khuếch đại lợi nhuận trên doanh thu lớn",
+        "en": "Recovering gross margin magnifies profit on a larger revenue base",
+        "cn": "毛利率回升放大更大收入规模的利润"
+      },
+      "text": {
+        "vi": "Quý III/2026, doanh thu tăng 63% lên 1.858 tỷ đồng và lợi nhuận gộp hơn gấp đôi lên 321 tỷ đồng, biên gộp khoảng 17% so với 9,6% quý II. Lợi nhuận sau thuế 9 tháng đạt 181 tỷ đồng, gấp hơn 5 lần cùng kỳ.",
+        "en": "Q3 2026 revenue rose 63% to VND 1,858 bn and gross profit more than doubled to VND 321 bn, a margin of about 17% against 9.6% in Q2. Nine-month net profit was VND 181 bn, over five times a year earlier.",
+        "cn": "2026年三季度收入增长63%至18580亿越南盾，毛利增至3210亿越南盾、同比翻倍以上，毛利率约17%，二季度为9.6%。前九个月税后利润1810亿越南盾，为上年同期的5倍多。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Fecon báo lãi quý 3 tăng hơn 500%, bất động sản đầu tư vượt 864 tỷ đồng",
+          "url": "https://mekongasean.vn/fecon-bao-lai-quy-3-tang-hon-500-bat-dong-san-dau-tu-vuot-864-ty-dong-61427.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Lợi nhuận tăng mạnh nhưng gần 71% tài sản FECON vẫn nằm ở phải thu và tồn kho",
+          "url": "https://vnbusiness.vn/loi-nhuan-tang-manh-nhung-gan-71-tai-san-fecon-van-nam-o-phai-thu-va-ton-kho.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa ghi nhận doanh thu cho thuê đáng kể từ cụm công nghiệp.",
+        "en": "No meaningful leasing revenue from the cluster by end-2027.",
+        "cn": "到2027年底该集群仍无可观租赁收入。"
+      },
+      "title": {
+        "vi": "Cụm công nghiệp Danh Thắng mở thêm nguồn thu cho thuê đất",
+        "en": "The Danh Thang industrial cluster opens a land-leasing income stream",
+        "cn": "丹胜工业集群开辟土地租赁收入"
+      },
+      "text": {
+        "vi": "Gần 848 tỷ đồng quyền sử dụng đất và hạ tầng cụm công nghiệp Danh Thắng – Đoan Bái (Bắc Ninh, khoảng 75 ha) đã chuyển sang bất động sản đầu tư để cho thuê tại 30/9/2026. Khi lấp đầy dần từ 2027, dự án có thể bổ sung dòng tiền ngoài xây lắp.",
+        "en": "Nearly VND 848 bn of land and infrastructure at the roughly 75-ha Danh Thang–Doan Bai cluster in Bac Ninh was moved to investment property for leasing by 30 September 2026. Take-up from 2027 could add cash beyond construction.",
+        "cn": "截至2026年9月30日，北宁约75公顷的丹胜—段拜工业集群近8480亿越南盾土地及基础设施已转为出租用投资性房地产。2027年起逐步出租，可带来施工以外的现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Fecon báo lãi quý 3 tăng hơn 500%, bất động sản đầu tư vượt 864 tỷ đồng",
+          "url": "https://mekongasean.vn/fecon-bao-lai-quy-3-tang-hon-500-bat-dong-san-dau-tu-vuot-864-ty-dong-61427.html"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Tập đoàn FECON (FCN): Khởi công cụm công nghiệp nghìn tỷ đồng, xúc tiến loạt dự án “khủng”",
+          "url": "https://tapchicongthuong.vn/tap-doan-fecon--fcn-khoi-cong-cum-cong-nghiep-nghin-ty-dong--xuc-tien-loat-du-an--khung-178893.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay lớn khiến lãi vay ăn vào lợi nhuận",
+        "en": "Heavy debt lets interest eat into profit",
+        "cn": "高负债使利息侵蚀利润"
+      },
+      "text": {
+        "vi": "Nợ vay và thuê tài chính 4.409 tỷ đồng tại 30/9/2026, cao hơn vốn chủ 3.529 tỷ đồng; chi phí lãi vay gần 72 tỷ đồng riêng quý III.",
+        "en": "Borrowings and leases of VND 4,409 bn at 30 September 2026 exceeded equity of VND 3,529 bn, and Q3 interest expense alone was nearly VND 72 bn.",
+        "cn": "2026年9月30日借款及融资租赁44090亿越南盾，高于35290亿越南盾的股东权益；仅三季度利息支出就近720亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Fecon báo lãi quý 3 tăng hơn 500%, bất động sản đầu tư vượt 864 tỷ đồng",
+          "url": "https://mekongasean.vn/fecon-bao-lai-quy-3-tang-hon-500-bat-dong-san-dau-tu-vuot-864-ty-dong-61427.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành thêm cổ phiếu gây pha loãng lớn",
+        "en": "New share issues cause heavy dilution",
+        "cn": "增发股份带来大幅摊薄"
+      },
+      "text": {
+        "vi": "Ba đợt phát hành gần 875 tỷ đồng trong quý IV/2026 đến quý II/2027 có thể nâng vốn điều lệ từ 1.574 lên 2.449 tỷ đồng, tăng khoảng 56%.",
+        "en": "Three share issues of nearly VND 875 bn between Q4 2026 and Q2 2027 could lift charter capital from VND 1,574 bn to VND 2,449 bn, up about 56%.",
+        "cn": "2026年四季度至2027年二季度三轮募资近8750亿越南盾，注册资本或由15740亿增至24490亿越南盾，增约56%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "FECON đặt cược lớn vào metro và khu công nghiệp, Chủ tịch nói gì về kết luận thanh tra tại sân bay Long Thành?",
+          "url": "https://24hmoney.vn/news/fecon-dat-cuoc-lon-vao-metrovakhu-cong-nghiep-chu-tichnoi-gi-ve-ketluanthanh-tra-taisan-baylong-thanh-c1a2819764.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn đọng ở phải thu và công trình dở dang",
+        "en": "Capital tied up in receivables and unfinished work",
+        "cn": "应收款与在建工程占用资金"
+      },
+      "text": {
+        "vi": "Phải thu ngắn hạn 4.476 tỷ đồng và tồn kho 3.583 tỷ đồng tại 30/9/2026 chiếm khoảng 69% tổng tài sản; chậm nghiệm thu, thanh toán sẽ làm thiếu tiền.",
+        "en": "Receivables of VND 4,476 bn and inventory of VND 3,583 bn made up about 69% of assets at 30 September 2026; slow certification or payment would strain cash.",
+        "cn": "2026年9月30日应收款44760亿、存货35830亿越南盾，约占总资产69%；验收或回款延迟将导致资金紧张。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Fecon báo lãi quý 3 tăng hơn 500%, bất động sản đầu tư vượt 864 tỷ đồng",
+          "url": "https://mekongasean.vn/fecon-bao-lai-quy-3-tang-hon-500-bat-dong-san-dau-tu-vuot-864-ty-dong-61427.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Lợi nhuận tăng mạnh nhưng gần 71% tài sản FECON vẫn nằm ở phải thu và tồn kho",
+          "url": "https://vnbusiness.vn/loi-nhuan-tang-manh-nhung-gan-71-tai-san-fecon-van-nam-o-phai-thu-va-ton-kho.html"
+        }
+      ]
+    }
+  ]
+}

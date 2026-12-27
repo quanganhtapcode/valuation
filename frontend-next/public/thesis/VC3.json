@@ -1,0 +1,169 @@
+{
+  "symbol": "VC3",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 dự án chưa mở bán hoặc chưa ghi nhận tiền đặt trước của khách.",
+        "en": "No sales launch or buyer advances for the project by end-2027.",
+        "cn": "到2027年底项目仍未开盘或未收到购房预付款。"
+      },
+      "title": {
+        "vi": "Grand Plaza mở ra chu kỳ doanh thu mới",
+        "en": "Grand Plaza opens a new revenue cycle",
+        "cn": "Grand Plaza开启新的收入周期"
+      },
+      "text": {
+        "vi": "Dự án căn hộ Nam Mekong Grand Plaza tại phường Bình Dương (TP.HCM) gồm 1.622 căn, vốn 3.733 tỷ đồng, khởi công tháng 4/2026 cạnh tuyến metro dự kiến. Quy mô này lớn gấp nhiều lần doanh thu 614 tỷ đồng của 2025, có thể tạo doanh thu trong các năm tới.",
+        "en": "Nam Mekong Grand Plaza in HCMC's Binh Duong ward has 1,622 apartments and VND3,733 bn of investment, started in April 2026 beside a planned metro line. It is several times 2025 revenue of VND614 bn and can feed sales for years.",
+        "cn": "胡志明市平阳坊的Nam Mekong Grand Plaza共1,622套公寓，投资3.733万亿越南盾，2026年4月开工，毗邻规划地铁。规模数倍于2025年6,140亿收入，可支撑未来数年销售。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeLand",
+          "title": "Nam Mekong Grand Plaza: Dự án căn hộ tại TP.HCM",
+          "url": "https://cafeland.vn/du-an/nam-mekong-grand-plaza-du-an-can-ho-tai-tphcm-5366.html"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "Tập đoàn Nam Mê Kông đón loạt tin vui từ các dự án trọng điểm",
+          "date": "2026-04-21",
+          "url": "https://www.vcci.com.vn/tin-tuc/tap-doan-nam-me-kong-don-loat-tin-vui-tu-cac-du-an-trong-diem-san-sang-bung-no-doanh-thu-nam-2026"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Tập đoàn Nam Mê Kông (VC3) vào danh sách kiểm tra thuế năm 2026, lên kế hoạch lãi 118 tỷ đồng",
+          "date": "2026-04-11",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-nam-me-kong-vc3-vao-danh-sach-kiem-tra-thue-nam-2026-len-ke-hoach-lai-118-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Người mua trả trước cho Bảo Ninh 2 giảm trong 2027 trong khi tồn kho vẫn trên 900 tỷ đồng.",
+        "en": "Bao Ninh 2 advances fall in 2027 while inventory stays above VND900 bn.",
+        "cn": "2027年Bao Ninh 2预付款下降而存货仍高于9,000亿越南盾。"
+      },
+      "title": {
+        "vi": "Bảo Ninh 2 còn hàng để bán và bàn giao",
+        "en": "Bao Ninh 2 still has stock to sell and deliver",
+        "cn": "Bao Ninh 2仍有待售待交付房源"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026 tồn kho dự án Bảo Ninh 2 tại Quảng Trị còn 1.012 tỷ đồng, người mua đã trả trước 136 tỷ đồng, tăng mạnh so với đầu năm. Lượng hàng này là nguồn doanh thu và tiền mặt cho giai đoạn 2027.",
+        "en": "At end-Q3 2026 the Bao Ninh 2 project in Quang Tri still carried VND1,012 bn of inventory, with VND136 bn of buyer advances, sharply up on the year. This stock is a source of revenue and cash for 2027.",
+        "cn": "2026年三季度末广治省Bao Ninh 2项目存货仍有1.012万亿越南盾，购房预付款1,360亿，较年初大增。这些房源是2027年收入与现金的来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Finhay",
+          "title": "Cổ phiếu VC3",
+          "date": "2026-12-22",
+          "url": "https://www.finhay.com.vn/co-phieu-vc3"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Không có dự án mới nào trong số này được mở bán trong 2027.",
+        "en": "None of these new projects opens sales during 2027.",
+        "cn": "这些新项目在2027年内均未开盘。"
+      },
+      "title": {
+        "vi": "Quỹ dự án kế tiếp tại Quảng Trị và Gia Lai",
+        "en": "A next wave of projects in Quang Tri and Gia Lai",
+        "cn": "广治与嘉莱的后续项目储备"
+      },
+      "text": {
+        "vi": "Công ty đang phát triển nhà ở xã hội Bảo Ninh 2 vốn 560 tỷ đồng và khu đô thị Bảo Ninh 2 vốn 2.390 tỷ đồng. Khu đô thị Cát Khánh khoảng 41,6 ha, gồm 981 nhà liền kề và 139 biệt thự, có tiến độ đến 2031.",
+        "en": "The group is developing Bao Ninh 2 social housing (VND560 bn) and the Bao Ninh 2 urban area (VND2,390 bn). The 41.6 ha Cat Khanh urban area, with 981 townhouses and 139 villas, runs on a schedule to 2031.",
+        "cn": "公司正开发Bao Ninh 2社会住房（投资5,600亿越南盾）和Bao Ninh 2新城区（2.39万亿）。约41.6公顷的Cát Khánh新城区含981套联排和139套别墅，进度排至2031年。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Tập đoàn Nam Mê Kông (VC3) vào danh sách kiểm tra thuế năm 2026, lên kế hoạch lãi 118 tỷ đồng",
+          "date": "2026-04-11",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-nam-me-kong-vc3-vao-danh-sach-kiem-tra-thue-nam-2026-len-ke-hoach-lai-118-ty-dong.html"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "Tập đoàn Nam Mê Kông đón loạt tin vui từ các dự án trọng điểm",
+          "date": "2026-04-21",
+          "url": "https://www.vcci.com.vn/tin-tuc/tap-doan-nam-me-kong-don-loat-tin-vui-tu-cac-du-an-trong-diem-san-sang-bung-no-doanh-thu-nam-2026"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vay nợ tăng nhanh để mở rộng",
+        "en": "Borrowing is rising fast to fund expansion",
+        "cn": "扩张带动借款快速增加"
+      },
+      "text": {
+        "vi": "Nợ vay 758 tỷ đồng cuối quý III/2026, tăng gần 53% từ đầu năm, chưa gồm 650 tỷ đồng phải trả ngắn hạn cho VINA INVEST.",
+        "en": "Borrowings hit VND758 bn at end-Q3 2026, up nearly 53% year to date, excluding VND650 bn short-term payable to VINA INVEST.",
+        "cn": "2026年三季度末借款7,580亿越南盾，较年初增近53%，未含应付VINA INVEST的6,500亿短期款项。"
+      },
+      "sources": [
+        {
+          "publisher": "Finhay",
+          "title": "Cổ phiếu VC3",
+          "date": "2026-12-22",
+          "url": "https://www.finhay.com.vn/co-phieu-vc3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Doanh thu, lợi nhuận đang đi xuống",
+        "en": "Revenue and profit are falling",
+        "cn": "收入与利润正在下滑"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 giảm 32% còn 60 tỷ đồng, mới khoảng một nửa kế hoạch 118 tỷ đồng của cả năm.",
+        "en": "Nine-month 2026 net profit fell 32% to VND60 bn, only about half of the VND118 bn full-year plan.",
+        "cn": "2026年前9个月税后利润下降32%至600亿越南盾，仅完成全年1,180亿计划的约一半。"
+      },
+      "sources": [
+        {
+          "publisher": "Finhay",
+          "title": "Cổ phiếu VC3",
+          "date": "2026-12-22",
+          "url": "https://www.finhay.com.vn/co-phieu-vc3"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Tập đoàn Nam Mê Kông (VC3) vào danh sách kiểm tra thuế năm 2026, lên kế hoạch lãi 118 tỷ đồng",
+          "date": "2026-04-11",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-nam-me-kong-vc3-vao-danh-sach-kiem-tra-thue-nam-2026-len-ke-hoach-lai-118-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dùng tài sản bảo đảm cho công ty liên quan",
+        "en": "Assets are pledged for a related company",
+        "cn": "以资产为关联公司担保"
+      },
+      "text": {
+        "vi": "VC3 thế chấp đất và công trình tại Đồng Hới cho khoản vay của công ty dự án Cát Khánh, nơi chỉ góp trực tiếp 15% vốn.",
+        "en": "VC3 pledged Dong Hoi land and buildings for loans to the Cat Khanh project company, in which it directly owns only 15%.",
+        "cn": "VC3以洞海土地及建筑为Cát Khánh项目公司贷款担保，而直接持股仅15%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Tập đoàn Nam Mê Kông (VC3) vào danh sách kiểm tra thuế năm 2026, lên kế hoạch lãi 118 tỷ đồng",
+          "date": "2026-04-11",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-nam-me-kong-vc3-vao-danh-sach-kiem-tra-thue-nam-2026-len-ke-hoach-lai-118-ty-dong.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "symbol": "VTP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Khai trương cửa khẩu Lào Cai trong quý 2/2027 và lượng xe qua Lạng Sơn; chậm sang 2028 sẽ làm yếu luận điểm.",
+        "en": "Lao Cai opening in Q2 2027 and Lang Son truck volumes; a slip to 2028 would weaken the thesis.",
+        "cn": "跟踪老街口岸2027年二季度启用及谅山车流量；推迟到2028年则削弱论点。"
+      },
+      "title": {
+        "vi": "Logistics cửa khẩu có thể thành nguồn lãi lớn thứ hai",
+        "en": "Border logistics could be a second profit engine",
+        "cn": "口岸物流有望成第二利润引擎"
+      },
+      "text": {
+        "vi": "Sau công viên logistics Lạng Sơn, VTP khởi công cửa khẩu thông minh hơn 860 tỷ đồng tại Lào Cai, chạy thử quý 1 và khai trương quý 2/2027. Mảng logistics biên giới được dự báo góp khoảng 29% lãi trước thuế khi đạt công suất tối đa từ 2029.",
+        "en": "After its Lang Son logistics park, VTP has started a smart border gate of over VND860bn in Lao Cai, with trials in Q1 and opening in Q2 2027. Border logistics is forecast to give about 29% of pre-tax profit at full capacity from 2029.",
+        "cn": "继谅山物流园后，VTP在老街开工投资逾8600亿越南盾的智慧口岸，2027年一季度试运行、二季度启用。边境物流预计自2029年满负荷后贡献约29%的税前利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Viettel Post khởi công dự án cửa khẩu thông minh hơn 860 tỷ đồng tại Lào Cai",
+          "url": "https://nguoiquansat.vn/viettel-post-khoi-cong-du-an-cua-khau-thong-minh-hon-860-ty-dong-tai-lao-cai-331448.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "VTP - Báo cáo cập nhật nhanh: Kỳ vọng từ mảng logistics biên giới",
+          "date": "2026-02-12",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/02/12/VTPFlashNote4Q25ThangNH2_0a16e86e.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lãi gộp theo quý; giảm về gần 4,6% trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Quarterly gross margin; sliding back towards 4.6% in 2027 would weaken the thesis.",
+        "cn": "跟踪季度毛利率；2027年回落至接近4.6%则削弱论点。"
+      },
+      "title": {
+        "vi": "Chuyển sang dịch vụ, bớt bán hàng biên mỏng",
+        "en": "Moving to services and off thin-margin trading",
+        "cn": "向服务转型，压缩低毛利贸易"
+      },
+      "text": {
+        "vi": "VTP thu hẹp bán thẻ cào và dồn lực cho chuyển phát, logistics: doanh thu dịch vụ quý 3/2026 tăng 31%, biên lãi gộp hợp nhất tăng từ 4,6% lên 6,5% và lãi sau thuế tăng 28%. Cơ cấu này có thể tiếp tục nâng lợi nhuận trong 2027.",
+        "en": "VTP is shrinking scratch-card sales to focus on delivery and logistics: Q3 2026 service revenue rose 31%, gross margin improved from 4.6% to 6.5% and net profit rose 28%. The new mix can keep lifting profit in 2027.",
+        "cn": "VTP缩减充值卡销售、聚焦快递与物流：2026年三季度服务收入增31%，综合毛利率由4.6%升至6.5%，净利润增28%。新业务结构有望在2027年继续提升利润。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VTP: Lợi nhuận quý 3 tăng 28%, đây đã là điểm đảo chiều?",
+          "date": "2026-10-31",
+          "url": "https://24hmoney.vn/posts/-c55a2852621.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu dịch vụ theo quý 2027; tăng dưới 10% so với cùng kỳ sẽ làm yếu luận điểm.",
+        "en": "Quarterly service revenue in 2027; growth below 10% year on year would weaken the thesis.",
+        "cn": "跟踪2027年季度服务收入；同比增速低于10%则削弱论点。"
+      },
+      "title": {
+        "vi": "FedEx và trung tâm Đà Nẵng mở thêm khách hàng",
+        "en": "FedEx and the Da Nang hub add new business",
+        "cn": "FedEx与岘港中心带来新业务"
+      },
+      "text": {
+        "vi": "Từ 26/4/2026, VTP là đối tác vận hành mạng lưới toàn quốc của FedEx tại Việt Nam, gồm giao nhận, kho và hỗ trợ thông quan. Trung tâm logistics Đà Nẵng rộng khoảng 8,6 ha, hơn 39.000 m2 kho, mở thêm năng lực phân loại và xử lý đơn hàng.",
+        "en": "Since 26 April 2026 VTP has run FedEx’s nationwide network in Vietnam, covering delivery, warehousing and customs support. Its Da Nang logistics centre, about 8.6 ha with over 39,000 sq m of warehousing, adds sorting and fulfilment capacity.",
+        "cn": "自2026年4月26日起，VTP为FedEx运营越南全国网络，涵盖派送、仓储及清关支持。岘港物流中心占地约8.6公顷、仓库逾3.9万平方米，新增分拣与订单履约能力。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát / FedEx",
+          "title": "FedEx partners with Viettel Post to strengthen delivery network in Vietnam",
+          "date": "2026-04-22",
+          "url": "https://newsroom.fedex.com/newsroom/asia-english/fedex-partners-with-viettel-post-to-strengthen-delivery-network-in-vietnam"
+        },
+        {
+          "publisher": "Tuổi Trẻ News",
+          "title": "Vietnam's Viettel Post shifts focus from delivery to cross-border logistics",
+          "date": "2026-09-06",
+          "url": "https://news.tuoitre.vn/vietnams-viettel-post-shifts-focus-from-delivery-to-cross-border-logistics-103260906152532698.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thương mại điện tử chậm lại kìm sản lượng",
+        "en": "Slowing e-commerce caps parcel growth",
+        "cn": "电商放缓限制包裹增长"
+      },
+      "text": {
+        "vi": "Sản lượng từ các sàn lớn quý 3/2026 còn tăng hơn 10% nhưng chậm hơn nửa đầu năm, trong khi chuyển phát là nguồn doanh thu chính.",
+        "en": "Volume from major e-commerce platforms still grew over 10% in Q3 2026 but slower than in H1, and delivery is the main revenue source.",
+        "cn": "2026年三季度来自大型电商平台的包裹量仍增逾10%，但慢于上半年，而快递是主要收入来源。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VTP: Lợi nhuận quý 3 tăng 28%, đây đã là điểm đảo chiều?",
+          "date": "2026-10-31",
+          "url": "https://24hmoney.vn/posts/-c55a2852621.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận chưa hồi phục vững",
+        "en": "Profit recovery is not yet secure",
+        "cn": "利润复苏尚不稳固"
+      },
+      "text": {
+        "vi": "Lãi 9 tháng 2026 giảm 14% còn 217 tỷ đồng; nhiên liệu chiếm khoảng 10,5% chi phí hoạt động nên giá dầu tăng có thể làm biên co lại.",
+        "en": "9M 2026 profit fell 14% to VND217bn, and with fuel about 10.5% of operating cost, dearer oil could shrink margins again.",
+        "cn": "2026年前9个月利润下降14%至2170亿越南盾；燃料约占经营成本10.5%，油价上涨或再压利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VTP: Lợi nhuận quý 3 tăng 28%, đây đã là điểm đảo chiều?",
+          "date": "2026-10-31",
+          "url": "https://24hmoney.vn/posts/-c55a2852621.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "VTP - Báo cáo cập nhật nhanh: Kỳ vọng từ mảng logistics biên giới",
+          "date": "2026-02-12",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/02/12/VTPFlashNote4Q25ThangNH2_0a16e86e.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dự án cửa khẩu có thể chậm và chưa sinh lời sớm",
+        "en": "Border projects may slip and pay off late",
+        "cn": "口岸项目或延期、回报偏晚"
+      },
+      "text": {
+        "vi": "Chậm hạ tầng cửa khẩu thông minh của Nhà nước tại Lạng Sơn có thể làm giảm tăng trưởng lượng xe; cửa khẩu Lào Cai đóng góp ít trong 2026.",
+        "en": "Delays to the state smart border gate at Lang Son could slow truck volume growth, and Lao Cai will add little profit in 2026.",
+        "cn": "国家在谅山的智慧口岸基建若延迟，车流增长将放缓；老街口岸2026年利润贡献有限。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "VTP - Báo cáo cập nhật nhanh: Kỳ vọng từ mảng logistics biên giới",
+          "date": "2026-02-12",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/02/12/VTPFlashNote4Q25ThangNH2_0a16e86e.pdf"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "VTP: Lợi nhuận quý 3 tăng 28%, đây đã là điểm đảo chiều?",
+          "date": "2026-10-31",
+          "url": "https://24hmoney.vn/posts/-c55a2852621.html"
+        }
+      ]
+    }
+  ]
+}

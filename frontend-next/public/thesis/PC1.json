@@ -1,0 +1,176 @@
+{
+  "symbol": "PC1",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Hai nhà máy chưa phát điện thương mại trong nửa đầu 2027 sẽ làm yếu luận điểm.",
+        "en": "No commercial output from the two plants in H1 2027 would weaken the thesis.",
+        "cn": "若两座电站2027年上半年仍未商业发电，论点减弱。"
+      },
+      "title": {
+        "vi": "Thêm 43 MW thủy điện nâng nguồn thu bán điện từ 2027",
+        "en": "43 MW of new hydro lifts power sales from 2027",
+        "cn": "新增43兆瓦水电，2027年起增厚售电收入"
+      },
+      "text": {
+        "vi": "Hai thủy điện Bảo Lạc A (30 MW) và Thượng Hà (13 MW) tăng khoảng 12% công suất sở hữu, đóng góp trọn năm từ 2027. Bán điện có biên gộp 53,2% trong 6 tháng 2026, nên sản lượng thêm sẽ làm dày lợi nhuận gộp.",
+        "en": "The Bao Lac A (30 MW) and Thuong Ha (13 MW) hydro plants add about 12% to owned capacity, with a full-year contribution from 2027. Power sales earned a 53.2% gross margin in H1 2026, so extra output should thicken gross profit.",
+        "cn": "保乐A（30兆瓦）和上河（13兆瓦）水电站使自有装机增加约12%，预计2027年起贡献全年收入。2026年上半年售电毛利率达53.2%，新增电量将增厚毛利。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "PC1 - Cập nhật KQKD quý 2/2026",
+          "date": "2026-08-05",
+          "url": "https://s3-storage.shs.com.vn/shs-website/PC_1_Cap_nhat_KQKD_Quy_2_2026_a496e6427b.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "PC1 (Q3/2026): Chờ tín hiệu từ mảng điện và bộ máy lãnh đạo mới",
+          "date": "2026-11-09",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/pc1_capnhat26q3"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu xây lắp nửa đầu 2027 không tăng so với cùng kỳ.",
+        "en": "Construction revenue fails to grow year on year in H1 2027.",
+        "cn": "2027年上半年施工收入同比未增长。"
+      },
+      "title": {
+        "vi": "Đầu tư lưới điện giúp xây lắp phục hồi",
+        "en": "Grid investment supports a recovery in power construction",
+        "cn": "电网投资推动电力施工回升"
+      },
+      "text": {
+        "vi": "PC1 bước vào 2026 với khối lượng hợp đồng chuyển tiếp kỷ lục trên 8.000 tỷ đồng, và Quy hoạch điện VIII điều chỉnh đòi hỏi đầu tư nguồn và lưới lớn giai đoạn 2026–2030. Mảng xây lắp được dự báo phục hồi trong 2027.",
+        "en": "PC1 entered 2026 with a record backlog of more than VND 8 trillion, while the revised Power Development Plan VIII calls for heavy generation and grid spending in 2026–2030. Construction is forecast to recover in 2027.",
+        "cn": "PC1进入2026年时在手合同超过8万亿越南盾，创历史新高；修订后的第八个电力规划要求2026至2030年大规模投资电源和电网。施工业务预计2027年回升。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "PC1 - Cập nhật KQKD quý 2/2026",
+          "date": "2026-08-05",
+          "url": "https://s3-storage.shs.com.vn/shs-website/PC_1_Cap_nhat_KQKD_Quy_2_2026_a496e6427b.pdf"
+        },
+        {
+          "publisher": "VNDIRECT",
+          "title": "PC1 - Điểm nhấn từ ĐHCĐ",
+          "date": "2026-04-23",
+          "url": "https://www.vndirect.com.vn/cmsupload/beta/PC1_DHCD_20260423.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "PC1 (Q3/2026): Chờ tín hiệu từ mảng điện và bộ máy lãnh đạo mới",
+          "date": "2026-11-09",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/pc1_capnhat26q3"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Chưa có hợp đồng thuê đất chính thức nào được ghi nhận doanh thu vào cuối 2027.",
+        "en": "No firm land lease has produced revenue by end-2027.",
+        "cn": "到2027年底仍无正式土地租约带来收入。"
+      },
+      "title": {
+        "vi": "Khu công nghiệp Nomura 2 mở nguồn thu mới từ 2027",
+        "en": "Nomura 2 industrial park opens a new income stream from 2027",
+        "cn": "野村二期工业园2027年起开辟新收入"
+      },
+      "text": {
+        "vi": "Dự án khoảng 200 ha tại Hải Phòng đã có biên bản ghi nhớ cho khoảng 25 ha với khách Nhật và được dự báo ghi nhận doanh thu từ 2027. Công ty đặt mục tiêu hơn 6.000 tỷ đồng doanh thu lũy kế đến năm 2030.",
+        "en": "The roughly 200 ha project in Hai Phong has a memorandum for about 25 ha with a Japanese client and is forecast to book revenue from 2027. The company targets more than VND 6 trillion in cumulative revenue by 2030.",
+        "cn": "海防约200公顷的项目已与日本客户签署约25公顷的意向备忘录，预计2027年起确认收入。公司目标到2030年累计收入超过6万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "PC1 - Điểm nhấn từ ĐHCĐ",
+          "date": "2026-04-23",
+          "url": "https://www.vndirect.com.vn/cmsupload/beta/PC1_DHCD_20260423.pdf"
+        },
+        {
+          "publisher": "SHS",
+          "title": "PC1 - Cập nhật KQKD quý 2/2026",
+          "date": "2026-08-05",
+          "url": "https://s3-storage.shs.com.vn/shs-website/PC_1_Cap_nhat_KQKD_Quy_2_2026_a496e6427b.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vụ án liên quan lãnh đạo chủ chốt chưa kết thúc",
+        "en": "Criminal case against former leaders is unresolved",
+        "cn": "前高管刑事案件尚未了结"
+      },
+      "text": {
+        "vi": "Bảy lãnh đạo, gồm Chủ tịch và Tổng Giám đốc, bị khởi tố ngày 16/5/2026; kết luận điều tra có thể phát sinh nghĩa vụ tài chính hoặc điều chỉnh hồi tố báo cáo tài chính.",
+        "en": "Seven managers, including the chairman and CEO, were charged on 16 May 2026; the findings could bring financial liabilities or restatement of past accounts.",
+        "cn": "董事长、总经理等7名管理人员于2026年5月16日被起诉，调查结论可能带来财务赔偿义务或追溯调整财务报表。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "PC1 - Cập nhật KQKD quý 2/2026",
+          "date": "2026-08-05",
+          "url": "https://s3-storage.shs.com.vn/shs-website/PC_1_Cap_nhat_KQKD_Quy_2_2026_a496e6427b.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xây lắp sụt giảm, lợi nhuận công ty mẹ dự báo giảm",
+        "en": "Construction is shrinking and parent profit is forecast to fall",
+        "cn": "施工收缩，归母利润预计下降"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 giảm 15,5% còn 6.825 tỷ đồng, và lãi cổ đông công ty mẹ năm 2027 được dự báo giảm khoảng 10%, còn 725 tỷ đồng.",
+        "en": "Revenue fell 15.5% to VND 6,825bn in 9M 2026, and profit to parent shareholders is forecast to drop about 10% to VND 725bn in 2027.",
+        "cn": "2026年前九个月收入下降15.5%至68250亿越南盾，2027年归母利润预计下降约10%至7250亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "PC1 (Q3/2026): Chờ tín hiệu từ mảng điện và bộ máy lãnh đạo mới",
+          "date": "2026-11-09",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/pc1_capnhat26q3"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Doanh thu quý III bốc hơi gần 660 tỷ đồng, PC1 vẫn báo lãi tăng",
+          "date": "2026-10-30",
+          "url": "https://vietnamfinance.vn/doanh-thu-quy-iii-boc-hoi-gan-660-ty-dong-pc1-van-bao-lai-tang-d152923.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dư nợ lớn gây áp lực lãi vay và dòng tiền",
+        "en": "Heavy debt weighs on interest costs and cash flow",
+        "cn": "债务较高，利息与现金流承压"
+      },
+      "text": {
+        "vi": "Nợ vay và trái phiếu 10.880 tỷ đồng cuối tháng 9/2026 bằng 1,14 lần vốn chủ sở hữu, lãi vay 9 tháng tăng khoảng 14% lên 575 tỷ đồng.",
+        "en": "Loans and bonds of VND 10,880bn at end-September 2026 equalled 1.14 times equity, and 9M interest expense rose about 14% to VND 575bn.",
+        "cn": "2026年9月底借款和债券达108800亿越南盾，为权益的1.14倍；前九个月利息支出增长约14%至5750亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Ông lớn ngành điện gánh nợ 10.880 tỷ",
+          "date": "2026-11-01",
+          "url": "https://24hmoney.vn/news/ong-lon-nganh-dien-ganh-no-10-880-ty-c1a2852923.html"
+        }
+      ]
+    }
+  ]
+}

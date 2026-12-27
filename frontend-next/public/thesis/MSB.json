@@ -1,0 +1,174 @@
+{
+  "symbol": "MSB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Vốn mới hỗ trợ giải ngân năm 2027",
+        "en": "New equity supports 2027 lending",
+        "cn": "新增资本支持2027年放贷"
+      },
+      "text": {
+        "vi": "MSB chào bán 936 triệu cổ phiếu để huy động 9.360 tỷ đồng, dự kiến dùng 85% cho vay. Lãi mỗi cổ phiếu chỉ tăng nếu lợi nhuận từ giải ngân mới bù được mức tăng 25% số cổ phiếu.",
+        "en": "MSB is offering 936 million shares for VND9.36 trillion, with 85% earmarked for loans. EPS benefits if profit from new lending offsets the 25% share count increase.",
+        "cn": "MSB拟发行9.36亿股募资9.36万亿越南盾，计划85%用于贷款。新增贷款利润抵消25%的股数增长后才可提升每股收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "MSB chốt ngày chào bán 936 triệu cổ phiếu",
+          "date": "2026-11-28",
+          "url": "https://nguoiquansat.vn/msb-chot-ngay-chao-ban-936-trieu-co-phieu-330619.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "MSB dự kiến huy động 9.360 tỷ đồng từ chào bán cổ phiếu, dành 85% để cho vay",
+          "date": "2026-11-10",
+          "url": "https://nguoiquansat.vn/msb-du-kien-huy-dong-9-360-ty-dong-tu-chao-ban-co-phieu-danh-85-de-cho-vay-327204.html"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Người nhà Thành viên HĐQT MSB đăng ký bán 1,26 triệu cp",
+          "date": "2026-12-22",
+          "url": "https://vietstock.vn/2026/12/co-phieu-giao-dich-thoa-thuan-soi-dong-nguoi-nha-thanh-vien-hdqt-msb-dang-ky-ban-126-trieu-cp-739-1525957.htm"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Huy động thiếu 9.360 tỷ đồng hoặc EPS giảm sau khi giải ngân vốn mới.",
+        "en": "Proceeds miss VND9.36 trillion or EPS falls after the new capital is deployed.",
+        "cn": "募资低于9.36万亿越南盾，或新资本投放后每股收益下降。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Thu hồi nợ đã xử lý có thể bổ sung lợi nhuận",
+        "en": "Recoveries could add to reported earnings",
+        "cn": "核销贷款回收可增加利润"
+      },
+      "text": {
+        "vi": "Nợ đã xử lý ngoại bảng đạt 22.277 tỷ đồng, gồm 7.895 tỷ đồng gốc. Phần tiền thu được từ nợ đã xóa có thể ghi vào thu nhập kỳ thu hồi.",
+        "en": "Written-off loans tracked off balance sheet total VND22.28 trillion, including VND7.90 trillion of principal. Cash recovered from these loans can add income in the period of collection.",
+        "cn": "表外已核销贷款约22.28万亿越南盾，其中本金约7.90万亿。实际收回的现金可增加回收当期收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Hơn 22.000 tỷ đồng nợ xấu ngoại bảng trở thành 'ẩn số' lợi nhuận của MSB",
+          "date": "2026-12-14",
+          "url": "https://nguoiquansat.vn/hon-22-000-ty-dong-no-xau-ngoai-bang-tro-thanh-an-so-loi-nhuan-cua-msb-333335.html"
+        }
+      ],
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền thu hồi trong quý 4/2026 thấp hơn 1.100 tỷ đồng dự phóng.",
+        "en": "Q4 2026 cash recoveries miss the VND1.1 trillion forecast.",
+        "cn": "2026年四季度回款低于1.1万亿越南盾预测。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tiền gửi giao dịch hỗ trợ biên lãi",
+        "en": "Transaction deposits help fund the loan book",
+        "cn": "交易性存款支撑净息差"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, CASA đạt 47.245 tỷ đồng. Nguồn vốn giao dịch chi phí thấp giúp hạn chế mức lãi MSB phải trả để tài trợ cho vay mới, qua đó hỗ trợ NIM.",
+        "en": "CASA reached VND47.25 trillion at end-Q3 2026. Low-cost transaction balances can reduce the rate MSB pays to fund new loans, supporting NIM.",
+        "cn": "2026年三季度末活期存款约47.25万亿越南盾。低成本交易余额有助于降低新增贷款资金成本并支撑净息差。"
+      },
+      "sources": [
+        {
+          "publisher": "MSB",
+          "title": "Cập nhật KQKD quý 3/2026",
+          "url": "https://www.msb.com.vn/msb-website/VN-05112026-Cap-nhat-KQKD-Quy-3.2026.pdf"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "CASA giảm từ 47.245 tỷ đồng trong khi NIM xuống dưới 3,2%.",
+        "en": "CASA falls from VND47.25 trillion while NIM dips below 3.2%.",
+        "cn": "活期存款低于47.25万亿越南盾且净息差跌破3.2%。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dự phòng mỏng khi nợ nhóm 2 tăng",
+        "en": "Coverage is thin as watchlist loans rise",
+        "cn": "关注类贷款增加而拨备偏薄"
+      },
+      "text": {
+        "vi": "Bao phủ nợ xấu giảm từ 51,5% xuống 47,2% trong quý 3/2026, trong khi nợ nhóm 2 ngân hàng mẹ tăng 32%. Nợ chuyển nhóm có thể đòi hỏi trích thêm dự phòng.",
+        "en": "Coverage fell from 51.5% to 47.2% in Q3 2026 as parent-bank watchlist loans rose 32%. Further downgrades could require more provisions.",
+        "cn": "2026年三季度拨备覆盖率从51.5%降至47.2%，母行关注类贷款增32%。继续下迁或需增加拨备。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Ngân hàng MSB: Nợ xấu gia tăng, 'tấm khiên' phòng thủ ngày càng thu hẹp",
+          "date": "2026-12-17",
+          "url": "https://moneyf.vn/ngan-hang-msb-no-xau-gia-tang-tam-khien-phong-thu-da5lta77"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "MSB: Giá tăng 63% nhờ thay máu cổ đông, lợi nhuận lõi vẫn đứng yên",
+          "date": "2026-11-13",
+          "url": "https://elibook.vn/2026/11/13/msb-gia-tang-63-nho-thay-mau-co-dong-loi-nhuan-loi-van-dung-yen/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chào bán tăng số cổ phiếu 25%",
+        "en": "Offering expands share count by 25%",
+        "cn": "配股增加25%股数"
+      },
+      "text": {
+        "vi": "Nếu phần vốn mới giải ngân chậm, số cổ phiếu tăng 25% có thể kéo giảm lãi trên mỗi cổ phiếu trước khi khoản vay mới tạo thu nhập.",
+        "en": "If proceeds are deployed slowly, a 25% share-count increase could reduce EPS before new loans start earning income.",
+        "cn": "若募集资金投放较慢，股数增加25%可能在新增贷款创造收入前压低每股收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "MSB chốt ngày chào bán 936 triệu cổ phiếu",
+          "date": "2026-11-28",
+          "url": "https://nguoiquansat.vn/msb-chot-ngay-chao-ban-936-trieu-co-phieu-330619.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "MSB dự kiến huy động 9.360 tỷ đồng từ chào bán cổ phiếu, dành 85% để cho vay",
+          "date": "2026-11-10",
+          "url": "https://nguoiquansat.vn/msb-du-kien-huy-dong-9-360-ty-dong-tu-chao-ban-co-phieu-danh-85-de-cho-vay-327204.html"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Người nhà Thành viên HĐQT MSB đăng ký bán 1,26 triệu cp",
+          "date": "2026-12-22",
+          "url": "https://vietstock.vn/2026/12/co-phieu-giao-dich-thoa-thuan-soi-dong-nguoi-nha-thanh-vien-hdqt-msb-dang-ky-ban-126-trieu-cp-739-1525957.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lãi chưa trở lại mức cùng kỳ",
+        "en": "Interest margin remains below prior-year level",
+        "cn": "净息差仍低于上年同期"
+      },
+      "text": {
+        "vi": "NIM 12 tháng quý 3/2026 đạt 3,20%, so với 3,45% cùng kỳ. Nếu tiền gửi tiếp tục tái định giá lên, thu nhập từ tăng dư nợ có thể bị bù trừ.",
+        "en": "Trailing NIM was 3.20% in Q3 2026 versus 3.45% a year earlier. Further deposit repricing could offset income from loan growth.",
+        "cn": "2026年三季度过去12个月净息差3.20%，上年同期为3.45%。存款利率继续上升可能抵消贷款增长收益。"
+      },
+      "sources": [
+        {
+          "publisher": "MSB",
+          "title": "Cập nhật KQKD quý 3/2026",
+          "url": "https://www.msb.com.vn/msb-website/VN-05112026-Cap-nhat-KQKD-Quy-3.2026.pdf"
+        }
+      ]
+    }
+  ]
+}

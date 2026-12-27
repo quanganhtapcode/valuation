@@ -1,0 +1,176 @@
+{
+  "symbol": "DCM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng NPK; luận điểm yếu đi nếu cả năm 2027 bán dưới 360.000 tấn.",
+        "en": "Track NPK volume; the case weakens if 2027 sales come in below 360,000 tonnes.",
+        "cn": "跟踪NPK销量；若2027年全年低于36万吨，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Bán thêm NPK mở rộng nguồn lãi ngoài urê",
+        "en": "Higher NPK sales widen earnings beyond urea",
+        "cn": "NPK放量拓宽尿素以外的盈利来源"
+      },
+      "text": {
+        "vi": "Sản lượng NPK được dự báo tăng từ 320.000 tấn năm 2026 lên 363.000 tấn năm 2027 và 532.000 tấn năm 2030, đưa thị phần nội địa từ 8,6% lên 12,6%. Lợi nhuận mảng NPK tăng mạnh được kỳ vọng bù phần sụt của urê trong 2027.",
+        "en": "NPK sales are forecast to rise from 320,000 tonnes in 2026 to 363,000 in 2027 and 532,000 in 2030, lifting domestic share from 8.6% to 12.6%. Sharply higher NPK profit is expected to offset weaker urea earnings in 2027.",
+        "cn": "NPK销量预计由2026年的32万吨增至2027年的36.3万吨、2030年的53.2万吨，国内市占率由8.6%升至12.6%。2027年NPK利润大增有望弥补尿素利润下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "Tối ưu lợi nhuận nhờ xuất khẩu (DCM)",
+          "date": "2026-10-13",
+          "url": "https://finance.vietstock.vn/downloadedoc/22472"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tiến độ cải hoán; luận điểm yếu đi nếu chưa xong trước cuối 2027.",
+        "en": "Follow the revamp; the case weakens if it is not finished by end-2027.",
+        "cn": "跟踪改造进度；若2027年底前未完工，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Nâng công suất urê lên 125% thêm sản lượng từ cuối 2027",
+        "en": "Lifting urea capacity to 125% adds output from late 2027",
+        "cn": "尿素产能提升至125%，2027年末起增量"
+      },
+      "text": {
+        "vi": "Công ty đặt mục tiêu nâng công suất urê từ khoảng 118,5% lên 125% thiết kế, vốn 800-1.000 tỷ đồng, khởi công cuối 2026 và xong khoảng tháng 8-9/2027. Phần sản lượng tăng thêm bổ sung doanh thu từ 2028.",
+        "en": "The company targets urea output of 125% of design capacity, up from about 118.5%, investing VND 800-1,000 bn from late 2026 with completion around August-September 2027. The extra tonnage adds revenue from 2028.",
+        "cn": "公司计划将尿素产能利用率由设计能力的约118.5%提高到125%，投资8000亿至1万亿越南盾，2026年末开工，约2027年8至9月完工，新增产量自2028年起贡献收入。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "ĐHĐCĐ Đạm Cà Mau: Giá urê tăng nhanh hơn giá khí, lợi nhuận quý I gần gấp đôi cùng kỳ",
+          "date": "2026-04-22",
+          "url": "https://vietnambiz.vn/dhdcd-dam-ca-mau-gia-ure-tang-nhanh-hon-gia-khi-loi-nhuan-quy-i-gan-gap-doi-cung-ky-2026422202346846.htm"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi sản lượng xuất khẩu; luận điểm yếu đi nếu 2027 xuất dưới 450.000 tấn.",
+        "en": "Track export volume; the case weakens if 2027 shipments fall below 450,000 tonnes.",
+        "cn": "跟踪出口量；若2027年出口低于45万吨，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Thuế xuất khẩu urê về 0% tăng lãi mỗi tấn xuất",
+        "en": "Zero urea export duty lifts profit on every tonne shipped",
+        "cn": "尿素出口税降至零，出口吨利提升"
+      },
+      "text": {
+        "vi": "Thuế xuất khẩu urê 5% về 0% từ 1/2/2027, ước tiết kiệm khoảng 203 tỷ đồng mỗi năm. Sản lượng urê xuất khẩu được dự báo đạt 514.000 tấn trong 2027.",
+        "en": "The 5% urea export duty falls to 0% on 1 February 2027, saving an estimated VND 203 bn a year. Urea exports are forecast at 514,000 tonnes in 2027.",
+        "cn": "5%的尿素出口税自2027年2月1日起降至0%，预计每年节省约2030亿越南盾。2027年尿素出口量预计为51.4万吨。"
+      },
+      "sources": [
+        {
+          "publisher": "Chính phủ",
+          "title": "Nghị định số 448/2026/NĐ-CP",
+          "date": "2026-12-18",
+          "url": "https://chinhphu.vn/?docid=220805&pageid=27160&typegroupid=4"
+        },
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Đề xuất giảm thuế xuất khẩu về 0%: Đạm Cà Mau (DCM) và Đạm Phú Mỹ (DPM) rộng cửa tiết kiệm hàng trăm tỷ đồng",
+          "date": "2026-10-20",
+          "url": "https://doanhnhan.baophapluat.vn/de-xuat-giam-thue-xuat-khau-ve-0-dam-ca-mau-dcm-va-dam-phu-my-dpm-rong-cua-tiet-kiem-hang-tram-ty-dong.html"
+        },
+        {
+          "publisher": "VDSC",
+          "title": "Tối ưu lợi nhuận nhờ xuất khẩu (DCM)",
+          "date": "2026-10-13",
+          "url": "https://finance.vietstock.vn/downloadedoc/22472"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Khí đầu vào đắt hơn bào mòn lợi nhuận",
+        "en": "Costlier feed gas erodes profit",
+        "cn": "原料气涨价侵蚀利润"
+      },
+      "text": {
+        "vi": "Hệ số giá khí Petronas được dự báo tăng từ 12,7% lên 13,7% giá Brent từ 2027, và khí Nam Du - U Minh từ cuối 2028 đắt hơn khoảng 35% so với các mỏ hiện hữu.",
+        "en": "The Petronas gas formula is forecast to rise from 12.7% to 13.7% of Brent from 2027, and Nam Du - U Minh gas from late 2028 costs about 35% more than existing fields.",
+        "cn": "Petronas气价系数预计自2027年起由布伦特油价的12.7%升至13.7%，2028年末起供应的Nam Du-U Minh气价比现有气田高约35%。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Xuất khẩu phân bón tăng mạnh, lợi nhuận Đạm Cà Mau",
+          "date": "2026-11-25",
+          "url": "https://moneyf.vn/xuat-khau-phan-bon-tang-manh-loi-nhuan-dam-ca-mau-9c32u533"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá urê giảm khi Trung Quốc xuất khẩu trở lại",
+        "en": "Urea prices fall as China resumes exports",
+        "cn": "中国恢复出口压低尿素价格"
+      },
+      "text": {
+        "vi": "Giá urê FOB Trung Đông đã rơi từ đỉnh 908 USD/tấn hồi tháng 4/2026 về khoảng 400 USD/tấn; giá thấp hơn dự kiến sẽ kéo giảm lãi từ 2027.",
+        "en": "Middle East FOB urea has dropped from a peak of USD 908 a tonne in April 2026 to about USD 400; prices below expectations would cut profit from 2027.",
+        "cn": "中东尿素离岸价已从2026年4月的高点每吨908美元跌至约400美元；若价格低于预期，2027年起利润将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiêu thụ NPK yếu có thể làm đọng vốn",
+        "en": "Weak NPK demand can tie up cash",
+        "cn": "NPK需求疲软或占压资金"
+      },
+      "text": {
+        "vi": "Sản lượng NPK quý 2/2026 giảm 39% so với cùng kỳ và số ngày tồn kho tăng thêm 42 ngày lên 99 ngày.",
+        "en": "NPK volume fell 39% year on year in Q2 2026 and inventory days rose by 42 to 99.",
+        "cn": "2026年二季度NPK销量同比下降39%，存货周转天数增加42天至99天。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "Tối ưu lợi nhuận nhờ xuất khẩu (DCM)",
+          "date": "2026-10-13",
+          "url": "https://finance.vietstock.vn/downloadedoc/22472"
+        }
+      ]
+    }
+  ]
+}

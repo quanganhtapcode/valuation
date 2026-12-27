@@ -1,0 +1,152 @@
+{
+  "symbol": "DIG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi đặt cọc chuyển thành doanh thu. Doanh thu 2027 thấp hơn 3.000 tỷ đồng làm yếu luận điểm.",
+        "en": "Track deposits turning into revenue. 2027 revenue below VND 3,000 bn would weaken the thesis.",
+        "cn": "跟踪定金转化为收入。若2027年收入低于30,000亿越南盾则论点削弱。"
+      },
+      "title": {
+        "vi": "Hơn 7.000 tỷ đồng tiền đặt chỗ, trả trước chờ ghi nhận",
+        "en": "Over VND 7 trillion of deposits and advances await booking",
+        "cn": "逾7万亿越南盾定金与预收款待确认"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, công ty giữ 4.546 tỷ đồng tiền đặt chỗ, tăng hơn 3.000 tỷ từ đầu năm, và 2.464 tỷ đồng trả trước. Khi chuyển thành hợp đồng và bàn giao, đây là nguồn doanh thu cho các năm tới.",
+        "en": "At end-Q3 2026 the company held VND 4,546 bn of booking deposits, up over VND 3,000 bn this year, and VND 2,464 bn of advances. Once converted to contracts and handed over, these become revenue.",
+        "cn": "2026年第三季度末公司持有45,460亿越南盾认购定金（较年初增加逾30,000亿）及24,640亿越南盾预收款。转为合同并交付后即为未来收入。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "DIG báo lãi quý 3 giảm hơn 60%, tiền khách hàng đặt cọc tăng vọt",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dig-bao-lai-quy-3-giam-hon-60-tien-khach-hang-dat-coc-tang-vot-35289541"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu từ A2 và Nam Vĩnh Yên. Chưa ghi nhận phần lớn đến cuối 2027 làm yếu luận điểm.",
+        "en": "Track A2 and Nam Vinh Yen revenue. Most still unbooked by end-2027 would weaken the thesis.",
+        "cn": "跟踪A2和Nam Vĩnh Yên收入。若2027年底大部分仍未确认则论点削弱。"
+      },
+      "title": {
+        "vi": "Nhiều dự án đã đến giai đoạn bán hàng",
+        "en": "Several projects have reached the selling stage",
+        "cn": "多个项目已进入销售阶段"
+      },
+      "text": {
+        "vi": "Công ty đặt kế hoạch nguồn thu từ căn hộ A2 khoảng 1.700 tỷ đồng và Nam Vĩnh Yên khoảng 1.300 tỷ đồng trong 2026. Dự án Phú Thọ có thể mang về 8.000–10.000 tỷ đồng nếu bán hết phần còn lại.",
+        "en": "The company planned about VND 1,700 bn from the A2 flats and VND 1,300 bn from Nam Vinh Yen in 2026. The Phu Tho project could bring VND 8–10 trillion if the remaining stock is sold.",
+        "cn": "公司2026年计划A2公寓贡献约17,000亿越南盾、Nam Vĩnh Yên约13,000亿越南盾。若剩余房源售罄，富寿项目可带来8至10万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "ĐHĐCĐ DIG: sẵn sàng khởi công 2 dự án trọng điểm, hé lộ nguồn thu từ 6 dự án",
+          "date": "2026-04-25",
+          "url": "https://cafef.vn/dhdcd-dig-san-sang-khoi-cong-2-du-an-trong-diem-he-lo-nguon-thu-tu-6-du-an-voi-diem-nhan-10000-ty-tu-du-an-phu-tho-188260425030433832.chn"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi nợ vay và đầu tư ngắn hạn. Nợ vượt 3.000 tỷ đồng khi tiền đầu tư giảm mạnh làm yếu luận điểm.",
+        "en": "Track debt and investments. Debt above VND 3,000 bn with sharply lower investments weakens the thesis.",
+        "cn": "跟踪借款与短期投资。若借款超30,000亿越南盾且投资大减则论点削弱。"
+      },
+      "title": {
+        "vi": "Nợ vay giảm, nguồn tiền đầu tư ngắn hạn dồi dào",
+        "en": "Less debt and ample short-term investments",
+        "cn": "借款减少，短期投资充裕"
+      },
+      "text": {
+        "vi": "Vay tài chính giảm từ hơn 2.200 tỷ xuống hơn 1.200 tỷ đồng trong 9 tháng 2026, trong khi đầu tư tài chính ngắn hạn vượt 5.000 tỷ đồng. Lãi tiền gửi, cho vay đạt 127 tỷ đồng, gấp khoảng 6 lần cùng kỳ.",
+        "en": "Financial debt fell from over VND 2,200 bn to over VND 1,200 bn in 9M 2026, while short-term investments topped VND 5,000 bn. Interest income reached VND 127 bn, about six times a year earlier.",
+        "cn": "2026年前九个月金融借款从逾22,000亿降至逾12,000亿越南盾，短期金融投资超50,000亿越南盾；利息收入1,270亿越南盾，约为上年同期6倍。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "DIG báo lãi quý 3 giảm hơn 60%, tiền khách hàng đặt cọc tăng vọt",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dig-bao-lai-quy-3-giam-hon-60-tien-khach-hang-dat-coc-tang-vot-35289541"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Kết quả 2026 chậm xa kế hoạch",
+        "en": "2026 results lag well behind plan",
+        "cn": "2026年业绩远落后于计划"
+      },
+      "text": {
+        "vi": "Lãi trước thuế 9 tháng đạt 242 tỷ đồng, 40% kế hoạch 600 tỷ; riêng quý 3 giảm 63%, nên chậm mở bán hay bàn giao sẽ làm hụt kế hoạch.",
+        "en": "9M pre-tax profit of VND 242 bn was 40% of the VND 600 bn plan and Q3 fell 63%, so any sales or handover delay would mean a miss.",
+        "cn": "前九个月税前利润2,420亿越南盾，仅为6,000亿计划的40%，第三季度下降63%；销售或交付延迟将导致完不成计划。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "DIG báo lãi quý 3 giảm hơn 60%, tiền khách hàng đặt cọc tăng vọt",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dig-bao-lai-quy-3-giam-hon-60-tien-khach-hang-dat-coc-tang-vot-35289541"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Long Tân, Bắc Vũng Tàu nhiều lần lùi khởi công",
+        "en": "Long Tan and North Vung Tau have slipped repeatedly",
+        "cn": "Long Tân与北头顿项目一再延期开工"
+      },
+      "text": {
+        "vi": "Bắc Vũng Tàu được hẹn từ cuối 2021 và Long Tân (332 ha) dự kiến quý 4/2026; tiếp tục chậm sẽ làm hụt nguồn tăng trưởng dài hạn.",
+        "en": "North Vung Tau has been promised since late 2021 and Long Tan (332 ha) was slated for Q4 2026; more delays would starve long-term growth.",
+        "cn": "北头顿项目自2021年底起一再承诺开工，Long Tân（332公顷）原定2026年第四季度；继续拖延将影响长期增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "DIC Corp và những dự án nối dài lịch chờ khởi công",
+          "date": "2026-09-17",
+          "url": "https://kinhtechungkhoan.vn/dic-corp-va-nhung-du-an-noi-dai-lich-cho-khoi-cong"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "ĐHĐCĐ DIG: sẵn sàng khởi công 2 dự án trọng điểm, hé lộ nguồn thu từ 6 dự án",
+          "date": "2026-04-25",
+          "url": "https://cafef.vn/dhdcd-dig-san-sang-khoi-cong-2-du-an-trong-diem-he-lo-nguon-thu-tu-6-du-an-voi-diem-nhan-10000-ty-tu-du-an-phu-tho-188260425030433832.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền mặt thấp, vốn nằm ở đầu tư và phải thu",
+        "en": "Cash is low, with funds in investments and receivables",
+        "cn": "现金偏低，资金沉淀于投资和应收款"
+      },
+      "text": {
+        "vi": "Tiền mặt giảm từ 3.279 tỷ còn 282 tỷ đồng tại 30/9/2026, phải thu ngắn hạn khoảng 5.900 tỷ đồng; thu hồi chậm sẽ gây khó vốn.",
+        "en": "Cash fell from VND 3,279 bn to VND 282 bn by 30 September 2026, with about VND 5,900 bn of short-term receivables; slow recovery would strain funding.",
+        "cn": "截至2026年9月30日现金从32,790亿降至2,820亿越南盾，短期应收款约59,000亿越南盾；回收缓慢将造成资金压力。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "DIG báo lãi quý 3 giảm hơn 60%, tiền khách hàng đặt cọc tăng vọt",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dig-bao-lai-quy-3-giam-hon-60-tien-khach-hang-dat-coc-tang-vot-35289541"
+        }
+      ]
+    }
+  ]
+}

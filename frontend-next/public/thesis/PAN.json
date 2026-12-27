@@ -1,0 +1,166 @@
+{
+  "symbol": "PAN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp cả năm 2027 giảm xuống dưới 19%.",
+        "en": "Full-year 2027 gross margin drops below 19%.",
+        "cn": "2027年全年毛利率降至19%以下。"
+      },
+      "title": {
+        "vi": "Giống cây trồng và thủy sản đỡ biên lợi nhuận",
+        "en": "Seed and seafood units support a wider margin",
+        "cn": "种业与水产业务支撑利润率扩张"
+      },
+      "text": {
+        "vi": "Biên gộp quý II/2026 tăng từ 19,2% lên 21,9%, giúp lợi nhuận gộp tăng 2,4% lên 793 tỷ đồng dù doanh thu giảm. Vinaseed, Thực phẩm Sao Ta và sự phục hồi của Khử trùng Việt Nam được xem là động lực chính cho năm 2026 và tiếp theo.",
+        "en": "Q2 2026 gross margin rose from 19.2% to 21.9%, lifting gross profit 2.4% to VND 793 bn despite lower revenue. Vinaseed, Sao Ta Foods and a recovery at Vietnam Fumigation are the main drivers for 2026 and beyond.",
+        "cn": "2026年二季度毛利率由19.2%升至21.9%，收入下降但毛利仍增2.4%至7930亿越南盾。种业公司Vinaseed、Sao Ta食品以及越南熏蒸公司复苏是2026年及以后的主要动力。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "PAN: Báo cáo cập nhật KQKD Q2/2026",
+          "url": "https://24hmoney.vn/bao-cao-phan-tich/pan-bao-cao-cap-nhat-kqkd-q2-2026-rpid5904.html"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "PAN Group họp ĐHĐCĐ 2026: Lộ kế hoạch lợi nhuận tăng 86%, sẵn tiền lớn cho M&A",
+          "url": "https://baodautu.vn/pan-group-hop-dhdcd-2026-lo-ke-hoach-loi-nhuan-tang-86-san-tien-lon-cho-ma-d575138.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tổng nợ vay tăng trở lại trên 6.000 tỷ đồng mà lợi nhuận không tăng.",
+        "en": "Debt climbs back above VND 6,000 bn without profit growth.",
+        "cn": "借款回升至60000亿越南盾以上而利润未增。"
+      },
+      "title": {
+        "vi": "Nợ vay giảm mạnh cắt chi phí tài chính",
+        "en": "Much lower debt cuts finance costs",
+        "cn": "债务大降削减财务费用"
+      },
+      "text": {
+        "vi": "Tổng nợ vay giảm 67% trong 2025 còn 3.809 tỷ đồng, bằng 41,9% vốn chủ. Chi phí tài chính quý II/2026 giảm 76,7% nhờ dư nợ thấp hơn, để lại nhiều lợi nhuận và dòng tiền hơn cho cổ đông nếu mức vay được giữ trong 2027.",
+        "en": "Borrowings fell 67% during 2025 to VND 3,809 bn, or 41.9% of equity. Q2 2026 finance costs dropped 76.7% on the lower balance, leaving more profit and cash for shareholders if debt stays down through 2027.",
+        "cn": "2025年借款总额下降67%至38090亿越南盾，相当于股东权益的41.9%。借款减少使2026年二季度财务费用降76.7%；若2027年保持低负债，可为股东留下更多利润和现金。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Tập đoàn PAN (PAN): Giảm 7.891 tỷ đồng nợ vay trong năm 2025",
+          "url": "https://www.tinnhanhchungkhoan.vn/tap-doan-pan-pan-giam-7891-ty-dong-no-vay-trong-nam-2025-post384409.html"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "PAN: Báo cáo cập nhật KQKD Q2/2026",
+          "url": "https://24hmoney.vn/bao-cao-phan-tich/pan-bao-cao-cap-nhat-kqkd-q2-2026-rpid5904.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa công bố khoản đầu tư lớn nào và cổ tức tiền mặt giảm.",
+        "en": "No major investment by end-2027 and the cash dividend is cut.",
+        "cn": "到2027年底仍无重大投资且现金股利下降。"
+      },
+      "title": {
+        "vi": "Tiền từ thoái vốn Bibica mở đường cổ tức và đầu tư mới",
+        "en": "Bibica sale cash funds dividends and new deals",
+        "cn": "出售Bibica所得支持分红与新投资"
+      },
+      "text": {
+        "vi": "Thương vụ thoái toàn bộ vốn Bibica tháng 3/2026 đem lại tổng lợi ích khoảng 2.630 tỷ đồng. Công ty chia cổ tức tiền mặt 3.000 đồng/cổ phiếu, khoảng 627 tỷ đồng, và còn dư tiền cho đầu tư hoặc mua bán sáp nhập để thêm lợi nhuận.",
+        "en": "The March 2026 sale of all of Bibica brought total benefits of about VND 2,630 bn. PAN set a VND 3,000-a-share cash dividend, about VND 627 bn, and keeps cash for investment or acquisitions that can add earnings.",
+        "cn": "2026年3月整体出售Bibica带来总收益约26300亿越南盾。公司派发每股3000越南盾现金股利（约6270亿越南盾），并保留资金用于投资或并购以增加利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Tập đoàn PAN",
+          "title": "Báo cáo tài chính riêng giữa niên độ 2026 đã soát xét",
+          "date": "2026-08-28",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2492863/20260828%20-%20PAN%20-%20BCTC%20H1%202026%20Rieng%20kiem%20toan%20%28cks%29.pdf"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "PAN Group họp ĐHĐCĐ 2026: Lộ kế hoạch lợi nhuận tăng 86%, sẵn tiền lớn cho M&A",
+          "url": "https://baodautu.vn/pan-group-hop-dhdcd-2026-lo-ke-hoach-loi-nhuan-tang-86-san-tien-lon-cho-ma-d575138.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 phụ thuộc khoản lãi một lần",
+        "en": "2026 profit leans on a one-off gain",
+        "cn": "2026年利润依赖一次性收益"
+      },
+      "text": {
+        "vi": "Lãi quý I/2026 của công ty mẹ chủ yếu từ 661 tỷ đồng cổ tức và 522 tỷ đồng lãi chuyển nhượng Bibica, sẽ không lặp lại trong 2027.",
+        "en": "The parent’s Q1 2026 profit came mostly from VND 661 bn of Bibica dividends and VND 522 bn of sale gains, which will not recur in 2027.",
+        "cn": "母公司2026年一季度利润主要来自Bibica分红6610亿和转让收益5220亿越南盾，2027年不会重现。"
+      },
+      "sources": [
+        {
+          "publisher": "Index.vn",
+          "title": "PAN Group posts Q1 2026 net profit of VND 1,094 billion, up about 40x from the same period",
+          "url": "https://index.vn/en/news/pan-group-posts-q1-2026-net-profit-of-vnd-1094-billion-up-about-40x-from-the-same-period"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mất doanh thu Bibica và chậm tìm động lực thay thế",
+        "en": "Bibica revenue is gone and a replacement is needed",
+        "cn": "失去Bibica收入、替代动力待定"
+      },
+      "text": {
+        "vi": "Doanh thu quý II/2026 giảm 10,1% còn 3.620 tỷ đồng; nếu tiền mặt chậm được đầu tư hiệu quả, lợi nhuận và ROE từ 2027 có thể giảm.",
+        "en": "Q2 2026 revenue fell 10.1% to VND 3,620 bn; if the cash is slow to find good uses, profit and ROE could fall from 2027.",
+        "cn": "2026年二季度收入降10.1%至36200亿越南盾；若现金迟迟未有效投资，2027年起利润与净资产收益率可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "PAN: Báo cáo cập nhật KQKD Q2/2026",
+          "url": "https://24hmoney.vn/bao-cao-phan-tich/pan-bao-cao-cap-nhat-kqkd-q2-2026-rpid5904.html"
+        },
+        {
+          "publisher": "Index.vn",
+          "title": "PAN Group posts Q1 2026 net profit of VND 1,094 billion, up about 40x from the same period",
+          "url": "https://index.vn/en/news/pan-group-posts-q1-2026-net-profit-of-vnd-1094-billion-up-about-40x-from-the-same-period"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nông nghiệp, thủy sản biên mỏng và chịu dịch bệnh, thời tiết",
+        "en": "Farm and seafood earnings face thin margins and shocks",
+        "cn": "农业水产利润薄且易受冲击"
+      },
+      "text": {
+        "vi": "Giống, gạo và thủy sản thường có biên mỏng; thiên tai hoặc dịch bệnh trên cây trồng, tôm có thể đẩy biên gộp xuống dưới mức 19,2% của quý II/2025.",
+        "en": "Seeds, rice and seafood run on slim margins; bad weather or disease in crops or shrimp could push gross margin below the 19.2% of Q2 2025.",
+        "cn": "种子、大米和水产利润微薄；天灾或作物、虾类病害可能使毛利率跌破2025年二季度的19.2%。"
+      },
+      "sources": [
+        {
+          "publisher": "Index.vn",
+          "title": "PAN Group posts Q1 2026 net profit of VND 1,094 billion, up about 40x from the same period",
+          "url": "https://index.vn/en/news/pan-group-posts-q1-2026-net-profit-of-vnd-1094-billion-up-about-40x-from-the-same-period"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "PAN: Báo cáo cập nhật KQKD Q2/2026",
+          "url": "https://24hmoney.vn/bao-cao-phan-tich/pan-bao-cao-cap-nhat-kqkd-q2-2026-rpid5904.html"
+        }
+      ]
+    }
+  ]
+}

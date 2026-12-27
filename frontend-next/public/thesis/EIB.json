@@ -1,0 +1,158 @@
+{
+  "symbol": "EIB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi lợi nhuận sau thuế 2027; thấp hơn 1.244 tỷ đồng nghĩa là phục hồi chậm.",
+        "en": "Track 2027 net profit; below VND 1,244 billion means a slower recovery.",
+        "cn": "跟踪2027年税后利润；低于12440亿越南盾说明复苏偏慢。"
+      },
+      "title": {
+        "vi": "Dọn nợ xấu tạo nền cho lợi nhuận phục hồi",
+        "en": "Cleaning up bad loans sets up a profit recovery",
+        "cn": "清理不良为利润复苏奠基"
+      },
+      "text": {
+        "vi": "Số dư nợ xấu giảm 24,7% trong 9 tháng 2026 còn khoảng 3.973 tỷ đồng, tỷ lệ 2,62%. Lợi nhuận sau thuế được dự báo phục hồi 49,7% lên 1.244 tỷ đồng trong 2027 từ nền thấp, khi áp lực trích lập và xử lý nợ bớt dần.",
+        "en": "The bad loan balance fell 24.7% in 9M 2026 to about VND 3,973 billion, a 2.62% ratio. Net profit is forecast to rebound 49.7% to VND 1,244 billion in 2027 from a low base as clean-up pressure eases.",
+        "cn": "2026年前9个月不良余额下降24.7%至约39730亿越南盾，不良率2.62%。随着清理压力减轻，预计2027年税后利润从低基数反弹49.7%至12440亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Eximbank quý III/2026: Lợi nhuận giảm 67%, chi phí dự phòng tăng",
+          "url": "https://doanhnghiepkinhtexanh.vn/eximbank-quy-iii2026-loi-nhuan-giam-67-chi-phi-du-phong-tang-a55353.html"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "MBS dự báo lợi nhuận ngành ngân hàng tăng 20,5% năm 2027 dù lãi suất khó hạ, nợ xấu tăng",
+          "url": "https://nhipsongkinhdoanh.vn/mbs-du-bao-loi-nhuan-nganh-ngan-hang-tang-20-5--nam-2027-du-lai-suat-kho-ha--no-xau-tang-35836.htm"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi chi phí hoạt động 2027; tăng nhanh hơn thu nhập sẽ làm yếu luận điểm.",
+        "en": "Track 2027 operating expense; growth above income growth would weaken the thesis.",
+        "cn": "跟踪2027年营业费用；增速超过收入则论点减弱。"
+      },
+      "title": {
+        "vi": "Tinh gọn bộ máy giúp giảm chi phí",
+        "en": "A leaner organisation is lowering costs",
+        "cn": "精简机构降低费用"
+      },
+      "text": {
+        "vi": "Ngân hàng giảm 506 nhân sự trong nửa đầu 2026, chi phí nhân viên giảm 29,5%. Chi phí hoạt động 9 tháng còn 2.831 tỷ đồng, giảm 1,9%; khi thu nhập phục hồi từ 2027, nền chi phí gọn hơn giúp lợi nhuận tăng nhanh hơn.",
+        "en": "Headcount fell by 506 in H1 2026 and staff costs dropped 29.5%. Nine-month operating expense was VND 2,831 billion, down 1.9%; once income recovers from 2027, the leaner base should let profit grow faster.",
+        "cn": "2026年上半年员工减少506人，人工成本下降29.5%。前9个月营业费用28310亿越南盾，降1.9%；2027年收入回升后，更精简的成本基数有利于利润更快增长。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "Eximbank cắt giảm hơn 500 nhân sự sau 6 tháng, chi phí nhân viên giảm gần 30%",
+          "url": "https://vietnambiz.vn/eximbank-cat-giam-hon-500-nhan-su-sau-6-thang-chi-phi-nhan-vien-giam-gan-30-2026730162240710.htm",
+          "date": "2026-07-30"
+        },
+        {
+          "publisher": "VietBao",
+          "title": "Eximbank kiên định với mục tiêu phát triển thận trọng và bền vững",
+          "url": "https://vietbao.vn/eximbank-kien-dinh-voi-muc-tieu-phat-trien-than-trong-va-ben-vung-613934.html",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ 2027; chưa vượt mức 188.000 tỷ đồng của giữa 2026 là tín hiệu yếu.",
+        "en": "Track 2027 loans; failing to regain mid-2026's VND 188 trillion is a weak sign.",
+        "cn": "跟踪2027年贷款；未超过2026年年中的188万亿越南盾属弱信号。"
+      },
+      "title": {
+        "vi": "Vốn và thanh khoản còn dư để cho vay trở lại",
+        "en": "Spare capital and liquidity to resume lending",
+        "cn": "资本与流动性充裕，可重启放贷"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, hệ số an toàn vốn trên 13% và tỷ lệ cho vay trên tiền gửi 73%. Sau giai đoạn thu hẹp danh mục rủi ro, bộ đệm này cho phép mở rộng tín dụng và thu nhập lãi trong 2027 mà chưa cần gọi thêm vốn.",
+        "en": "At end-Q3 2026 the capital adequacy ratio was above 13% and the loan-to-deposit ratio 73%. After shrinking risky exposures, these buffers allow lending and interest income to grow in 2027 without new equity.",
+        "cn": "2026年第三季度末资本充足率超13%，存贷比73%。在压缩高风险资产后，这些缓冲使2027年无需增发即可扩大信贷和利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "Eximbank kiên định với mục tiêu phát triển thận trọng và bền vững",
+          "url": "https://vietbao.vn/eximbank-kien-dinh-voi-muc-tieu-phat-trien-than-trong-va-ben-vung-613934.html",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Eximbank quý III/2026: Lợi nhuận giảm 67%, chi phí dự phòng tăng",
+          "url": "https://doanhnghiepkinhtexanh.vn/eximbank-quy-iii2026-loi-nhuan-giam-67-chi-phi-du-phong-tang-a55353.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Quy mô kinh doanh thu hẹp, lợi nhuận lao dốc",
+        "en": "Shrinking balance sheet and plunging profit",
+        "cn": "业务规模收缩，利润大跌"
+      },
+      "text": {
+        "vi": "9 tháng 2026, cho vay khách hàng giảm 17,6%, tổng tài sản giảm 11,6% và lãi trước thuế giảm 57,8%; thu nhập lãi khó sớm phục hồi.",
+        "en": "In 9M 2026 customer loans fell 17.6%, total assets 11.6% and pre-tax profit 57.8%; interest income may not recover soon.",
+        "cn": "2026年前9个月客户贷款降17.6%，总资产降11.6%，税前利润降57.8%；利息收入恐难快速恢复。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Eximbank quý III/2026: Lợi nhuận giảm 67%, chi phí dự phòng tăng",
+          "url": "https://doanhnghiepkinhtexanh.vn/eximbank-quy-iii2026-loi-nhuan-giam-67-chi-phi-du-phong-tang-a55353.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bộ đệm dự phòng rất mỏng",
+        "en": "The loss buffer is very thin",
+        "cn": "拨备缓冲极薄"
+      },
+      "text": {
+        "vi": "Dự phòng chỉ bằng khoảng 41% nợ xấu tại 30/9/2026; nợ xấu mới sẽ buộc trích thêm và có thể làm chậm đà phục hồi.",
+        "en": "Provisions covered only about 41% of bad loans at 30 September 2026; new bad debt would force more charges and delay recovery.",
+        "cn": "2026年9月末拨备覆盖率仅约41%；新增不良将迫使追加计提，拖慢复苏。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Eximbank quý III/2026: Lợi nhuận giảm 67%, chi phí dự phòng tăng",
+          "url": "https://doanhnghiepkinhtexanh.vn/eximbank-quy-iii2026-loi-nhuan-giam-67-chi-phi-du-phong-tang-a55353.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhân sự cấp cao biến động liên tục",
+        "en": "Repeated leadership changes",
+        "cn": "高层人事频繁变动"
+      },
+      "text": {
+        "vi": "Ba đại hội cổ đông trong nửa năm đến tháng 10/2026, gồm hai lần bất thường; bất ổn tiếp diễn có thể làm chậm tái cấu trúc.",
+        "en": "Three shareholder meetings in six months to October 2026, two of them extraordinary; further instability could slow the restructuring.",
+        "cn": "截至2026年10月的半年内召开三次股东大会，其中两次临时会议；若持续动荡，重组或放缓。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Eximbank: 3 đại hội trong nửa năm, bài toán tái cấu trúc vẫn chờ lời giải",
+          "url": "https://doanhnghiepkinhtexanh.vn/eximbank-3-dai-hoi-trong-nua-nam-bai-toan-tai-cau-truc-van-cho-loi-giai-a54577.html"
+        }
+      ]
+    }
+  ]
+}

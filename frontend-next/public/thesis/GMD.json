@@ -1,0 +1,160 @@
+{
+  "symbol": "GMD",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Gemalink giai đoạn 2 mở thêm công suất",
+        "en": "Gemalink phase 2 expands capacity",
+        "cn": "Gemalink二期扩大吞吐能力"
+      },
+      "text": {
+        "vi": "Gemalink đạt 153% công suất thiết kế trong 9 tháng 2026. Giai đoạn 2 dự kiến khai thác từ cuối 2027, tạo thêm lượt xếp dỡ. Lãi GMD tăng khi lượng hàng mới đủ bù chi phí vận hành và vốn đầu tư.",
+        "en": "Gemalink ran at 153% of design capacity in the first nine months of 2026. Phase 2 is targeted for late 2027 and creates room for more handling. GMD earns more if new volume covers operating and capital costs.",
+        "cn": "2026年前九个月Gemalink吞吐量达到设计能力的153%。二期计划2027年底投运，新增货量覆盖运营及资本成本时可贡献利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Gemadept (GMD) trong cuộc đua giành nguồn hàng tỷ USD",
+          "date": "2026-12-16",
+          "url": "https://nguoiquansat.vn/gemadept-gmd-trong-cuoc-dua-gianh-nguon-hang-ty-usd-333670.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Gemadept's Q3 revenue hits record high, Gemalink port remains biggest cash earner",
+          "date": "2026-11-17",
+          "url": "https://theinvestor.vn/gemadepts-q3-revenue-hits-record-high-gemalink-port-remains-biggest-cash-earner-d20470.html"
+        },
+        {
+          "publisher": "Gemadept",
+          "title": "Khảo sát các dự án trọng điểm",
+          "url": "https://www.gemadept.com.vn/bi-thu-thanh-uy-tphcm-tran-luu-quang-khao-sat-mot-so-du-an-trong-diem/"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Giai đoạn 2 chậm hơn quý 4/2027 hoặc sản lượng mới lên chậm sau khi mở bến.",
+        "en": "Phase 2 slips beyond Q4 2027 or incremental throughput ramps up slowly after opening.",
+        "cn": "二期晚于2027年四季度，或投运后新增货量爬坡放缓。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Phí xếp dỡ nước sâu hỗ trợ biên",
+        "en": "Deep-water handling rates support earnings",
+        "cn": "深水港装卸费支撑盈利"
+      },
+      "text": {
+        "vi": "Khung phí xếp dỡ cảng nước sâu tăng khoảng 10% từ tháng 2/2026. Gemalink có thể thu thêm trên mỗi TEU qua cảng nếu mức phí thực thu theo hợp đồng tăng và chi phí khai thác không tăng tương ứng.",
+        "en": "Deep-water tariff bands rose roughly 10% from February 2026. Gemalink can earn more per TEU if contract rates step up and operating costs rise more slowly.",
+        "cn": "2026年2月起深水港装卸费区间上调约10%。若合同实际收费提高且运营成本增幅较低，Gemalink单位标箱盈利可增加。"
+      },
+      "sources": [
+        {
+          "publisher": "Gemadept",
+          "title": "Terminal Handling Charge at deep – sea ports to rise starting February 1, 2026",
+          "date": "2026-01-08",
+          "url": "https://www.gemadept.com.vn/en/terminal-handling-charge-at-deep-sea-ports-to-rise-starting-february-1-2026/"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Gemadept's Q3 revenue hits record high, Gemalink port remains biggest cash earner",
+          "date": "2026-11-17",
+          "url": "https://theinvestor.vn/gemadepts-q3-revenue-hits-record-high-gemalink-port-remains-biggest-cash-earner-d20470.html"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Phí thực thu mỗi TEU không tăng hoặc phần lãi Gemalink giảm so với cùng kỳ.",
+        "en": "Fees realised per TEU fail to rise or Gemalink’s earnings contribution falls year on year.",
+        "cn": "每标箱实际收费未提高，或Gemalink贡献利润同比减少。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Cảng phía Nam đa dạng nguồn hàng",
+        "en": "Southern terminals diversify port cargo",
+        "cn": "南部码头拓宽货源"
+      },
+      "text": {
+        "vi": "Quý 2/2026, sản lượng ICD Phước Long và cảng Bình Dương khả quan, cùng phí dịch vụ bình quân cao hơn. Các cảng này có thể bổ sung lợi nhuận khi lượng hàng tăng mà chưa phải bổ sung chi phí cố định tương ứng.",
+        "en": "In Q2 2026, Phuoc Long ICD and Binh Duong port showed solid throughput alongside higher average service rates. These ports can add earnings if existing infrastructure handles extra cargo without matching growth in fixed costs.",
+        "cn": "2026年二季度Phuoc Long内陆港和Binh Duong港吞吐表现良好，平均服务费上升。若现有设施承接增量货物且固定成本增幅较小，可增加利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo KQKD GMD quý 2/2026",
+          "url": "https://trading.vietcap.com.vn/iq/report-detail/vi/gmd-loi-nhuan-bao-cao-vuot-du-bao-nho-khoan-lai-thoai-von-mot-lan-loi-nhuan-cot-loi-tang-19-qoq-va-17-yoy-nhin-chung-phu-hop-voi-ky-vong-bao-cao-kqkd"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng hoặc phí dịch vụ tại cảng phía Nam giảm so với cùng kỳ.",
+        "en": "Southern terminal throughput or handling rates fall year on year.",
+        "cn": "南部码头吞吐量或处理费同比下降。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nam Đình Vũ mất hàng sang bến cạnh tranh",
+        "en": "Nam Dinh Vu loses cargo to rival berths",
+        "cn": "Nam Dinh Vu货源流向竞争码头"
+      },
+      "text": {
+        "vi": "Nam Đình Vũ đạt 1,02 triệu TEU trong 9 tháng 2026, giảm 9%. Tuyến tàu chuyển sang Lạch Huyện làm giảm khả năng hấp thụ chi phí công suất mới.",
+        "en": "Nam Dinh Vu handled 1.02 million TEU in the first nine months of 2026, down 9%. Services moving to Lach Huyen reduce the volume absorbing the cost of new capacity.",
+        "cn": "2026年前九个月Nam Dinh Vu吞吐量102万标箱，同比降9%。航线转往Lach Huyen使新增产能的成本分摊承压。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Gemadept (GMD) trong cuộc đua giành nguồn hàng tỷ USD",
+          "date": "2026-12-16",
+          "url": "https://nguoiquansat.vn/gemadept-gmd-trong-cuoc-dua-gianh-nguon-hang-ty-usd-333670.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Gemalink phụ thuộc tiến độ triển khai",
+        "en": "Gemalink expansion depends on execution",
+        "cn": "Gemalink扩建面临进度风险"
+      },
+      "text": {
+        "vi": "Giai đoạn 2 cần hoàn tất thủ tục địa phương để đạt mục tiêu vận hành cuối 2027. Chi đầu tư kéo dài có thể đi trước dòng tiền khai thác.",
+        "en": "Phase 2 needs local approvals to meet its late-2027 start target. Extended construction spending could precede operating cash flow by longer than planned.",
+        "cn": "二期需完成地方手续才能实现2027年底投运；建设支出可能更久得不到经营现金回补。"
+      },
+      "sources": [
+        {
+          "publisher": "Gemadept",
+          "title": "Khảo sát các dự án trọng điểm",
+          "url": "https://www.gemadept.com.vn/bi-thu-thanh-uy-tphcm-tran-luu-quang-khao-sat-mot-so-du-an-trong-diem/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoản thoái vốn nâng nền so sánh lợi nhuận",
+        "en": "Disposal gain lifts the earnings comparison",
+        "cn": "处置收益抬高利润基数"
+      },
+      "text": {
+        "vi": "Quý 2/2026 có khoản lãi thoái vốn 609 tỷ đồng. Năm sau cần thêm lợi nhuận từ khai thác cảng để bù phần thu nhập không lặp lại này.",
+        "en": "Q2 2026 included a VND609bn disposal gain. Next-year port earnings need to grow to replace that non-recurring contribution.",
+        "cn": "2026年二季度确认6,090亿越南盾处置收益，下一年港口经营利润需增长才能弥补。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo KQKD GMD quý 2/2026",
+          "url": "https://trading.vietcap.com.vn/iq/report-detail/vi/gmd-loi-nhuan-bao-cao-vuot-du-bao-nho-khoan-lai-thoai-von-mot-lan-loi-nhuan-cot-loi-tang-19-qoq-va-17-yoy-nhin-chung-phu-hop-voi-ky-vong-bao-cao-kqkd"
+        }
+      ]
+    }
+  ]
+}

@@ -361,18 +361,24 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
     const sideEnd = paper.y;
 
     paper.y = start;
-    paper.write(p.thesis, EDGE, paper.y + 10, { size: 12, bold: true, color: NAVY });
-    paper.y += 20;
-    if (extras.research) {
-        extras.research.points.forEach((point, i) => {
+    // The case follows the call: what argues against the stock comes first when the report says sell.
+    const { research } = extras;
+    const cautious = report.verdict === 'sell' && !!(research || dangers.length);
+    const heading = (text: string) => {
+        paper.write(text, EDGE, paper.y + 10, { size: 12, bold: true, color: NAVY });
+        paper.y += 20;
+    };
+    heading(cautious ? p.caution : p.thesis);
+    if (research) {
+        (cautious ? research.risks : research.points).forEach((point, i) => {
             const title = `${i + 1}. ${point.title[lang]}`;
             const text = point.text[lang];
             paper.room((paper.wrap(title, mainWidth, 9.5, true).length + paper.wrap(text, mainWidth, 9).length) * 14 + 14);
             paper.paragraph(title, { width: mainWidth, size: 9.5, bold: true, gap: 1 });
             paper.paragraph(text, { width: mainWidth, gap: 8 });
         });
-        paper.paragraph(fill(p.researchNote, { date: n.day(extras.research.asOf) }), { width: mainWidth, size: 7, color: SOFT, gap: 6 });
-    } else paper.bullets(reasons, EDGE, mainWidth);
+        paper.paragraph(fill(p.researchNote, { date: n.day(research.asOf) }), { width: mainWidth, size: 7, color: SOFT, gap: 6 });
+    } else paper.bullets(cautious ? dangers.slice(0, 3) : reasons, EDGE, mainWidth, cautious ? RED : undefined);
     if (extras.quarter) {
         const { period, revenue, revenueChange, profit, profitChange, operatingCash } = extras.quarter;
         const text = [
@@ -382,17 +388,16 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
         ].filter(Boolean).join(lang === 'cn' ? '' : ' ');
         if (text) {
             paper.room(20 + paper.wrap(text, mainWidth, 9).length * 13.5);
-            paper.write(p.quarter, EDGE, paper.y + 10, { size: 12, bold: true, color: NAVY });
-            paper.y += 20;
+            heading(p.quarter);
             paper.paragraph(text, { width: mainWidth, gap: 8 });
         }
     }
-    const riskSummary = extras.research?.risks.map(risk => risk.title[lang]) ?? dangers.slice(0, 3);
-    if (riskSummary.length) {
-        paper.room(20 + paper.wrap(riskSummary[0], mainWidth - 11, 9).length * 13.5);
-        paper.write(p.risks, EDGE, paper.y + 10, { size: 12, bold: true, color: NAVY });
-        paper.y += 20;
-        paper.bullets(riskSummary, EDGE, mainWidth, RED);
+    const titles = (points: { title: Record<Lang, string> }[]) => points.map(point => point.title[lang]);
+    const other = cautious ? (research ? titles(research.points) : reasons) : research ? titles(research.risks) : dangers.slice(0, 3);
+    if (other.length) {
+        paper.room(20 + paper.wrap(other[0], mainWidth - 11, 9).length * 13.5);
+        heading(cautious ? p.support : p.risks);
+        paper.bullets(other, EDGE, mainWidth, cautious ? GREEN : RED);
     }
     if (doc.getNumberOfPages() === 1) paper.y = Math.max(paper.y, sideEnd);
 
@@ -425,21 +430,30 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
     } else paper.paragraph(p.noForecast);
     if (report.symbol === 'FPT') paper.paragraph(thesis.fpt, { size: 8.5, color: SOFT });
 
-    if (extras.research) {
+    if (research) {
         if (doc.getNumberOfPages() === 1) paper.newPage();
         paper.section(thesis.title);
         paper.paragraph(thesis.note, { size: 8.5, color: SOFT, gap: 10 });
-        extras.research.points.forEach((point, index) => {
-            const heading = `${index + 1}. ${point.title[lang]}`;
-            const watch = point.watch[lang];
+        research.points.forEach((point, index) => {
+            const name = `${index + 1}. ${point.title[lang]}`;
+            const sign = point.watch[lang];
+            // A bare condition needs a label, or it reads as a fact.
+            const watch = /^(Theo dõi|Track|Watch|Monitor|跟踪|关注|监测|追踪|观察)/.test(sign) ? sign : fill(thesis.sign, { text: sign });
             const reference = thesisReference(point.driver, report, extras);
             const indent = 96;
             const width = INNER - indent;
+            // Keep the driver label and its full explanation on the same page.
+            const height = paper.wrap(name, width, 9.5, true).length * 14.25 + 3
+                + (cautious ? paper.wrap(point.text[lang], width, 9).length * 13.5 + 3 : 0)
+                + paper.wrap(watch, width, 9).length * 13.5 + 3
+                + (reference ? paper.wrap(reference, width, 8).length * 12 + 4 : 0);
+            paper.room(Math.max(height, paper.wrap(thesis.drivers[point.driver], indent - 8, 8.5, true).length * 12.75 + 5));
             const start = paper.y;
             paper.paragraph(thesis.drivers[point.driver], { width: indent - 8, size: 8.5, color: BLUE, bold: true });
             const labelEnd = paper.y;
             paper.y = start;
-            paper.paragraph(heading, { x: EDGE + indent, width, bold: true, size: 9.5, gap: 3 });
+            paper.paragraph(name, { x: EDGE + indent, width, bold: true, size: 9.5, gap: 3 });
+            if (cautious) paper.paragraph(point.text[lang], { x: EDGE + indent, width, gap: 3 });
             paper.paragraph(watch, { x: EDGE + indent, width, gap: 3 });
             if (reference) paper.paragraph(reference, { x: EDGE + indent, width, size: 8, color: SOFT, gap: 4 });
             paper.y = Math.max(labelEnd, paper.y);
@@ -588,9 +602,11 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
     } else if (!extras.summary) paper.paragraph(p.noNews);
 
     // ── Risks and price action ──
-    if (extras.research || dangers.length || extras.concerns.length) {
-        paper.section(p.risks, extras.research ? 190 : 60);
-        for (const risk of extras.research?.risks ?? []) {
+    // The first page already gives the researched risks in full when it leads with them.
+    const risks = cautious ? [] : research?.risks ?? [];
+    if (risks.length || dangers.length || extras.concerns.length) {
+        paper.section(p.risks, risks.length ? 190 : 60);
+        for (const risk of risks) {
             const title = risk.title[lang];
             const text = risk.text[lang];
             paper.room(paper.wrap(title, INNER, 9.5, true).length * 14.25 + 1 + paper.wrap(text, INNER, 9).length * 13.5);

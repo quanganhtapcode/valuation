@@ -1,0 +1,188 @@
+{
+  "symbol": "HGI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến hết quý 4/2027 chưa có doanh thu cà phê sẽ làm yếu luận điểm.",
+        "en": "No coffee revenue by the end of Q4 2027 would weaken the thesis.",
+        "cn": "若到2027年第四季度末仍无咖啡收入，论点将减弱。"
+      },
+      "title": {
+        "vi": "Cà phê Arabica cho thu từ cuối 2027 và tăng nhanh sau đó",
+        "en": "Arabica coffee yields from late 2027 and scales fast",
+        "cn": "阿拉比卡咖啡2027年底起采收并快速放量"
+      },
+      "text": {
+        "vi": "Đến tháng 6/2026 đã trồng 2.464 ha cà phê, trong đó 1.549 ha được dự báo thu hoạch từ cuối 2027. Diện tích dự kiến lên 6.323 ha đến 2028, tạo nguồn doanh thu mới bên cạnh chuối và sầu riêng.",
+        "en": "By June 2026, 2,464 ha of coffee had been planted, with 1,549 ha expected to be harvested from late 2027. Planted area is set to reach 6,323 ha by 2028, adding a new revenue stream beside bananas and durian.",
+        "cn": "截至2026年6月已种植咖啡2464公顷，其中1549公顷预计自2027年底起采收。种植面积计划到2028年扩至6323公顷，在香蕉和榴莲之外新增收入来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin Nhanh Chứng Khoán",
+          "title": "IPO HGI, trả nợ hay trồng cà phê, tuy hai mà một",
+          "url": "https://m.tinnhanhchungkhoan.vn/ipo-dau-tu-quoc-te-hoang-anh-gia-lai-hgi-tra-no-hay-trong-ca-phe-tuy-hai-ma-mot-post396509.amp"
+        },
+        {
+          "publisher": "BSC",
+          "title": "CTCP Đầu tư Quốc tế HAGL (HGI) - IPO Note",
+          "date": "2026-08-25",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15822"
+        },
+        {
+          "publisher": "Tạp chí Doanh Nhân VN",
+          "title": "HGI của Bầu Đức IPO với giá 60.600 đồng/cp và câu chuyện chuỗi giá trị nông nghiệp xuyên biên giới",
+          "url": "https://baomoi.com/hgi-cua-bau-duc-ipo-voi-gia-60-600-dong-cp-va-cau-chuyen-chuoi-gia-tri-nong-nghiep-xuyen-bien-gioi-c55861445.epi"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Doanh thu sầu riêng 2027 không tăng hoặc biên gộp dưới 50% sẽ làm yếu luận điểm.",
+        "en": "No durian revenue growth in 2027, or margin under 50%, would weaken it.",
+        "cn": "2027年榴莲收入不增长或毛利率低于50%将削弱论点。"
+      },
+      "title": {
+        "vi": "Sầu riêng vào tuổi thu hoạch, biên gộp cao",
+        "en": "Maturing durian orchards add high-margin output",
+        "cn": "榴莲进入采收期，带来高毛利产量"
+      },
+      "text": {
+        "vi": "HGI có 1.713 ha sầu riêng; diện tích thu hoạch được dự báo tăng từ 775 ha năm 2026 lên 1.075 ha năm 2027. Mảng này đạt biên gộp 52,8% trong nửa đầu 2026, và Lào đã được xuất chính ngạch sang Trung Quốc từ 12/2025.",
+        "en": "HGI has 1,713 ha of durian, with harvested area forecast to rise from 775 ha in 2026 to 1,075 ha in 2027. The segment earned a 52.8% gross margin in H1 2026, and Lao durian has had formal access to China since December 2025.",
+        "cn": "HGI拥有榴莲1713公顷，采收面积预计从2026年的775公顷增至2027年的1075公顷。该业务2026年上半年毛利率为52.8%，老挝榴莲自2025年12月起获准正式出口中国。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Đầu tư Quốc tế HAGL (HGI) - IPO Note",
+          "date": "2026-08-25",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15822"
+        },
+        {
+          "publisher": "Tin Nhanh Chứng Khoán",
+          "title": "IPO HGI, trả nợ hay trồng cà phê, tuy hai mà một",
+          "url": "https://m.tinnhanhchungkhoan.vn/ipo-dau-tu-quoc-te-hoang-anh-gia-lai-hgi-tra-no-hay-trong-ca-phe-tuy-hai-ma-mot-post396509.amp"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Chi phí tài chính 2027 vượt 384 tỷ đồng (gấp đôi nửa đầu 2026) sẽ làm yếu luận điểm.",
+        "en": "2027 finance costs above VND 384 bn, twice H1 2026, would weaken it.",
+        "cn": "2027年财务费用超过3840亿越南盾（2026年上半年两倍）将削弱论点。"
+      },
+      "title": {
+        "vi": "Tiền IPO giúp giảm nợ và chi phí lãi vay",
+        "en": "IPO cash cuts debt and interest costs",
+        "cn": "上市募资降低债务和利息支出"
+      },
+      "text": {
+        "vi": "HGI đã chào bán 18,8 triệu cổ phiếu giá 60.600 đồng, thu khoảng 1.139 tỷ đồng, trong đó 1.063 tỷ đồng dành cơ cấu tài chính và trả vay. Tỷ lệ nợ trên vốn chủ được dự báo giảm từ 0,84 xuống 0,52 lần, nhẹ gánh lãi vay từ 2027.",
+        "en": "HGI sold 18.8 million shares at VND 60,600, raising about VND 1,139 bn, of which VND 1,063 bn is for restructuring and loan repayment. Debt-to-equity is forecast to fall from 0.84 to 0.52 times, easing interest from 2027.",
+        "cn": "HGI以每股60600越南盾出售1880万股，募资约1.139万亿越南盾，其中1.063万亿用于财务重组和还贷。负债权益比预计从0.84倍降至0.52倍，2027年起利息负担减轻。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "HGI lên sàn UPCoM với định giá vốn hóa vượt 11.300 tỷ đồng",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-quoc-te-hoang-anh-gia-lai-hgi-len-san-upcom-voi-dinh-gia-von-hoa-vuot-11-300-ty-dong.html"
+        },
+        {
+          "publisher": "Tin Nhanh Chứng Khoán",
+          "title": "IPO HGI, trả nợ hay trồng cà phê, tuy hai mà một",
+          "url": "https://m.tinnhanhchungkhoan.vn/ipo-dau-tu-quoc-te-hoang-anh-gia-lai-hgi-tra-no-hay-trong-ca-phe-tuy-hai-ma-mot-post396509.amp"
+        },
+        {
+          "publisher": "BSC",
+          "title": "CTCP Đầu tư Quốc tế HAGL (HGI) - IPO Note",
+          "date": "2026-08-25",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15822"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Doanh thu tập trung vào chuối",
+        "en": "Revenue is concentrated in bananas",
+        "cn": "收入高度依赖香蕉"
+      },
+      "text": {
+        "vi": "Chuối chiếm 74,9% doanh thu 2025, nên giá xuất khẩu giảm, dịch bệnh hoặc thời tiết xấu trên 2.365 ha có thể làm lợi nhuận và dòng tiền giảm mạnh.",
+        "en": "Bananas were 74.9% of 2025 revenue, so weaker export prices, disease or bad weather across the 2,365 ha could sharply cut profit and cash flow.",
+        "cn": "香蕉占2025年收入的74.9%，出口价格下跌、病害或恶劣天气若波及2365公顷蕉园，利润和现金流可能大幅下降。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Đầu tư Quốc tế HAGL (HGI) - IPO Note",
+          "date": "2026-08-25",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15822"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cà phê và sầu riêng chậm thu hoạch làm lệch kế hoạch",
+        "en": "Slow coffee or durian harvests would miss the plan",
+        "cn": "咖啡或榴莲采收延迟将打乱计划"
+      },
+      "text": {
+        "vi": "Kế hoạch lãi sau thuế 2027 là 2.967 tỷ đồng, so với 1.486 tỷ đồng năm 2025; chậm một chu kỳ trồng có thể đẩy thu hoạch lùi khoảng hai năm.",
+        "en": "The 2027 net profit plan is VND 2,967 bn versus VND 1,486 bn in 2025; a one-cycle planting delay could push a harvest back by about two years.",
+        "cn": "2027年税后利润计划为2.967万亿越南盾，2025年为1.486万亿；种植若延误一个周期，采收可能推迟约两年。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Đầu tư Quốc tế HAGL (HGI) - IPO Note",
+          "date": "2026-08-25",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15822"
+        },
+        {
+          "publisher": "Tin Nhanh Chứng Khoán",
+          "title": "IPO HGI, trả nợ hay trồng cà phê, tuy hai mà một",
+          "url": "https://m.tinnhanhchungkhoan.vn/ipo-dau-tu-quoc-te-hoang-anh-gia-lai-hgi-tra-no-hay-trong-ca-phe-tuy-hai-ma-mot-post396509.amp"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phụ thuộc vốn vay ngắn hạn và công ty mẹ",
+        "en": "Reliance on short-term loans and the parent",
+        "cn": "依赖短期贷款和母公司"
+      },
+      "text": {
+        "vi": "Ngày 30/6/2026, vay ngắn hạn 2.687 tỷ đồng, tiền chỉ 51 tỷ (thêm 1.462 tỷ đầu tư ngắn hạn); công ty dựa nhiều vào ngân hàng và công ty mẹ nắm 75,48% vốn.",
+        "en": "At 30 June 2026, short-term loans were VND 2,687 bn against VND 51 bn cash plus VND 1,462 bn short-term investments, with heavy reliance on banks and the parent.",
+        "cn": "2026年6月30日短期贷款2.687万亿越南盾，现金仅510亿（另有短期投资1.462万亿）；公司高度依赖银行和持股75.48%的母公司。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Đầu tư Quốc tế HAGL (HGI) - IPO Note",
+          "date": "2026-08-25",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15822"
+        },
+        {
+          "publisher": "Tin Nhanh Chứng Khoán",
+          "title": "IPO HGI, trả nợ hay trồng cà phê, tuy hai mà một",
+          "url": "https://m.tinnhanhchungkhoan.vn/ipo-dau-tu-quoc-te-hoang-anh-gia-lai-hgi-tra-no-hay-trong-ca-phe-tuy-hai-ma-mot-post396509.amp"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "HGI muốn huy động 127 tỷ đồng qua chào bán cổ phiếu, dùng toàn bộ để trả nợ vay",
+          "date": "2026-11-29",
+          "url": "https://doanhnhan.baophapluat.vn/hagl-invest-hgi-muon-huy-dong-127-ty-dong-qua-kenh-chao-ban-co-phieu-dung-toan-bo-de-tra-no-vay.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "symbol": "TLG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tăng trưởng xuất khẩu năm 2027 xuống dưới 10%.",
+        "en": "Export growth drops below 10% in 2027.",
+        "cn": "2027年出口增速低于10%。"
+      },
+      "title": {
+        "vi": "Đơn hàng gia công đẩy xuất khẩu tăng nhanh",
+        "en": "Contract manufacturing drives fast export growth",
+        "cn": "代工订单推动出口快速增长"
+      },
+      "text": {
+        "vi": "10 tháng 2026, xuất khẩu đạt 1.153 tỷ đồng, tăng 22,1% nhờ hợp đồng gia công cho khách quốc tế, đưa tỷ trọng lên 29,2%. Công ty đặt trọng tâm 2026-2027 vào Mỹ, châu Âu và Nhật Bản, mở thêm đầu ra cho nhà máy.",
+        "en": "Exports rose 22.1% to VND 1,153 bn in the first 10 months of 2026 on contract orders from foreign clients, lifting their share to 29.2%. The company is targeting the US, Europe and Japan in 2026-2027 to add demand for its plants.",
+        "cn": "2026年前十个月出口增长22.1%至1.153万亿越南盾，主要来自国际客户代工订单，占比升至29.2%。公司2026至2027年重点拓展美国、欧洲和日本市场，扩大工厂销路。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Thiên Long tăng trưởng doanh thu hai con số trong bối cảnh thay đổi quản trị",
+          "date": "2026-12-07",
+          "url": "https://cafef.vn/thien-long-tang-truong-doanh-thu-hai-con-so-trong-boi-canh-thay-doi-quan-tri-188261206212151403.chn"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "TLG đặt mục tiêu lợi nhuận 2026 đi ngang, ưu tiên giữ thị phần",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-thien-long-tlg-dat-muc-tieu-loi-nhuan-2026-di-ngang-uu-tien-giu-thi-phan-truoc-ap-luc-chi-phi.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa có chương trình sản phẩm hay đơn hàng chung nào với Kokuyo.",
+        "en": "No joint product or order programme with Kokuyo by end-2027.",
+        "cn": "到2027年底与国誉仍无联合产品或订单项目。"
+      },
+      "title": {
+        "vi": "Kokuyo nắm đa số HĐQT từ 2027",
+        "en": "Kokuyo takes a board majority from 2027",
+        "cn": "国誉2027年起掌握董事会多数"
+      },
+      "text": {
+        "vi": "Tập đoàn văn phòng phẩm Nhật Bản Kokuyo đã gián tiếp sở hữu 46,82% và dự kiến chào mua thêm 18,19%; đại diện hãng chiếm đa số HĐQT từ 1/1/2027. Hợp tác nghiên cứu sản phẩm và mạng lưới quốc tế có thể mở thêm đơn hàng và thị trường.",
+        "en": "Japanese stationery group Kokuyo indirectly owns 46.82%, plans a tender for another 18.19% and holds a board majority from 1 January 2027. Joint product research and its international network could bring new orders and markets.",
+        "cn": "日本文具集团国誉已间接持股46.82%，拟要约收购另外18.19%，并自2027年1月1日起占董事会多数。联合研发及其国际网络有望带来新订单和新市场。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Thiên Long tăng trưởng doanh thu hai con số trong bối cảnh thay đổi quản trị",
+          "date": "2026-12-07",
+          "url": "https://cafef.vn/thien-long-tang-truong-doanh-thu-hai-con-so-trong-boi-canh-thay-doi-quan-tri-188261206212151403.chn"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Đang kinh doanh khởi sắc, vì sao Thiên Long quyết định chuyển giao cho đối tác Nhật Bản?",
+          "date": "2026-11-09",
+          "url": "https://moneyf.vn/dang-kinh-doanh-khoi-sac-vi-sao-thien-long-tlg-quy-qkkuyl6z"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Doanh thu nội địa năm 2027 tăng dưới 5% hoặc chi phí bán hàng tăng nhanh hơn doanh thu.",
+        "en": "Domestic growth below 5% in 2027, or selling costs outpace revenue.",
+        "cn": "2027年内销增速低于5%，或销售费用增速超过收入。"
+      },
+      "title": {
+        "vi": "Thị trường nội địa biên cao phục hồi, chi phí được kiểm soát",
+        "en": "High-margin home market recovers, costs held",
+        "cn": "高毛利内销回升且费用受控"
+      },
+      "text": {
+        "vi": "Doanh thu nội địa 10 tháng 2026 tăng 8,6% lên 2.793 tỷ đồng nhờ bán lẻ hiện đại và thương mại điện tử; đây là mảng có biên gộp khoảng 56,6%. Quý III, chi phí bán hàng giảm 2,7% và lợi nhuận sau thuế tăng hơn 40%.",
+        "en": "Domestic sales, which earn a gross margin of about 56.6%, rose 8.6% to VND 2,793 bn in the first 10 months of 2026 through modern retail and e-commerce. In Q3, selling costs fell 2.7% and after-tax profit rose over 40%.",
+        "cn": "内销毛利率约56.6%，2026年前十个月借现代零售和电商增长8.6%至2.793万亿越南盾。三季度销售费用下降2.7%，税后利润增长逾40%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Thiên Long tăng trưởng doanh thu hai con số trong bối cảnh thay đổi quản trị",
+          "date": "2026-12-07",
+          "url": "https://cafef.vn/thien-long-tang-truong-doanh-thu-hai-con-so-trong-boi-canh-thay-doi-quan-tri-188261206212151403.chn"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Đang kinh doanh khởi sắc, vì sao Thiên Long quyết định chuyển giao cho đối tác Nhật Bản?",
+          "date": "2026-11-09",
+          "url": "https://moneyf.vn/dang-kinh-doanh-khoi-sac-vi-sao-thien-long-tlg-quy-qkkuyl6z"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Hàng giá rẻ ép giá bán và làm tăng chi phí",
+        "en": "Cheap imports cap prices and raise costs",
+        "cn": "低价进口品压价并抬高费用"
+      },
+      "text": {
+        "vi": "Văn phòng phẩm giá rẻ khiến công ty giữ giá dù đầu vào tăng; chi phí bán hàng 9 tháng 2026 gần 998 tỷ đồng, tăng 10,3%, có thể làm hẹp biên lãi.",
+        "en": "Cheap imports lead the company to hold prices despite higher inputs; 9M 2026 selling costs rose 10.3% to about VND 998 bn, which can squeeze margins.",
+        "cn": "低价进口文具使公司在成本上升时仍维持售价；2026年前九个月销售费用增10.3%至近9980亿越南盾，可能压缩利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "TLG đặt mục tiêu lợi nhuận 2026 đi ngang, ưu tiên giữ thị phần",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-thien-long-tlg-dat-muc-tieu-loi-nhuan-2026-di-ngang-uu-tien-giu-thi-phan-truoc-ap-luc-chi-phi.html"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Đang kinh doanh khởi sắc, vì sao Thiên Long quyết định chuyển giao cho đối tác Nhật Bản?",
+          "date": "2026-11-09",
+          "url": "https://moneyf.vn/dang-kinh-doanh-khoi-sac-vi-sao-thien-long-tlg-quy-qkkuyl6z"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Vì sao Thiên Long bán mình cho người Nhật",
+          "date": "2026-10-02",
+          "url": "https://cafef.vn/vi-sao-thien-long-ban-minh-cho-nguoi-nhat-188261002095022032.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Công nợ quá hạn và tồn kho tăng",
+        "en": "Overdue receivables and higher inventory",
+        "cn": "逾期应收款与存货增加"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026, phải thu quá hạn hơn 468 tỷ đồng, gần 47% phải thu khách hàng, và tồn kho tăng 39,8% lên hơn 1.138 tỷ đồng.",
+        "en": "At end-Q3 2026, overdue receivables topped VND 468 bn, nearly 47% of trade receivables, and inventory was up 39.8% at over VND 1,138 bn.",
+        "cn": "2026年三季度末逾期应收款超4680亿越南盾，占客户应收款近47%，存货增39.8%至超1.138万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Đang kinh doanh khởi sắc, vì sao Thiên Long quyết định chuyển giao cho đối tác Nhật Bản?",
+          "date": "2026-11-09",
+          "url": "https://moneyf.vn/dang-kinh-doanh-khoi-sac-vi-sao-thien-long-tlg-quy-qkkuyl6z"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xuất khẩu tăng làm mỏng biên lãi chung",
+        "en": "Export growth dilutes overall margin",
+        "cn": "出口增长摊薄整体毛利率"
+      },
+      "text": {
+        "vi": "Biên gộp xuất khẩu chỉ khoảng 32,8% so với 56,6% trong nước, nên tỷ trọng xuất khẩu càng cao thì biên lãi gộp toàn công ty càng thấp.",
+        "en": "Export gross margin is only about 32.8% against 56.6% at home, so a rising export share lowers the company-wide margin.",
+        "cn": "出口毛利率仅约32.8%，内销为56.6%，出口占比越高，公司整体毛利率越低。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Đang kinh doanh khởi sắc, vì sao Thiên Long quyết định chuyển giao cho đối tác Nhật Bản?",
+          "date": "2026-11-09",
+          "url": "https://moneyf.vn/dang-kinh-doanh-khoi-sac-vi-sao-thien-long-tlg-quy-qkkuyl6z"
+        }
+      ]
+    }
+  ]
+}

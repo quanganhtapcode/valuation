@@ -1,0 +1,152 @@
+{
+  "symbol": "PGS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lãi sau thuế cả năm 2027 thấp hơn 147,1 tỷ đồng.",
+        "en": "Full-year 2027 net profit falls below VND 147.1bn.",
+        "cn": "2027年全年税后利润低于1471亿越南盾。"
+      },
+      "title": {
+        "vi": "Kho chứa và nguồn nhập khẩu giúp nới biên LPG",
+        "en": "Storage and import sourcing widen LPG margins",
+        "cn": "仓储与进口采购扩大液化气利润"
+      },
+      "text": {
+        "vi": "Nhờ kho chứa, công ty chủ động mua hàng nhập khẩu giá cạnh tranh, đưa biên gộp mảng LPG quý III/2026 từ 14,78% lên 16,68%. Lãi sau thuế 9 tháng đạt 147,1 tỷ đồng, tăng 45,7%.",
+        "en": "Storage capacity let the company source imports competitively, lifting the Q3 2026 LPG gross margin from 14.78% to 16.68%. Nine-month net profit rose 45.7% to VND 147.1bn.",
+        "cn": "凭借仓储能力，公司以较优价格组织进口，2026年三季度液化气毛利率由14.78%升至16.68%。前九个月税后利润增长45.7%至1471亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Điện tử và Ứng dụng",
+          "title": "Lãi Khí miền Nam tăng 69%, máy móc đã hao mòn gần 93% giá trị",
+          "date": "2026-11-08",
+          "url": "https://dientuungdung.vn/lai-khi-mien-nam-tang-69-may-moc-da-hao-mon-gan-93-gia-tri-19358.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng LPG dân dụng năm 2026 thấp hơn 147.006 tấn.",
+        "en": "2026 household LPG volume is below 147,006 tonnes.",
+        "cn": "2026年民用液化气销量低于147,006吨。"
+      },
+      "title": {
+        "vi": "Mở rộng bán lẻ LPG dân dụng và khách dịch vụ ăn uống",
+        "en": "Expanding household and food-service LPG sales",
+        "cn": "拓展民用及餐饮液化气零售"
+      },
+      "text": {
+        "vi": "Sản lượng LPG năm 2025 đạt 205.886 tấn, vượt kế hoạch 4,8%, trong đó dân dụng 144.839 tấn. Công ty đặt mục tiêu 147.006 tấn dân dụng năm 2026 qua đại lý, khách nhà hàng, khách sạn và LPG chai công nghiệp.",
+        "en": "LPG volume reached 205,886 tonnes in 2025, 4.8% above plan, including 144,839 tonnes for households. The company targets 147,006 household tonnes in 2026 via dealers, hotels, restaurants and industrial cylinders.",
+        "cn": "2025年液化气销量205,886吨，超计划4.8%，其中民用144,839吨。公司计划2026年民用销量147,006吨，依靠经销商、酒店餐饮及工业瓶装客户。"
+      },
+      "sources": [
+        {
+          "publisher": "Gas South",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-03",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/3/2_pgs_2026_4_3_8554373_vi_baocaothuongnien_2025_signed.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt thấp hơn 20% mệnh giá ở kỳ chi trả 2027.",
+        "en": "The cash dividend paid in 2027 is below 20% of par.",
+        "cn": "2027年派发的现金股利低于面值的20%。"
+      },
+      "title": {
+        "vi": "Tiền gửi tăng mạnh hỗ trợ cổ tức và lãi tiền gửi",
+        "en": "Larger deposits support dividends and interest income",
+        "cn": "存款大增支撑分红与利息收入"
+      },
+      "text": {
+        "vi": "Tiền gửi kỳ hạn trên 3 tháng tăng từ 181 tỷ đồng đầu năm lên 660,3 tỷ đồng ngày 30/9/2026, giúp lợi nhuận tài chính quý III tăng 143%. Cổ tức năm 2024 đã được chi bằng tiền với tỷ lệ 20% mệnh giá.",
+        "en": "Deposits over three months rose from VND 181bn at the start of 2026 to VND 660.3bn at 30 September, lifting Q3 financial profit 143%. The 2024 dividend was paid in cash at 20% of par.",
+        "cn": "三个月以上存款从年初的1810亿增至9月30日的6603亿越南盾，三季度财务利润增长143%。2024年度已按面值20%派发现金股利。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Điện tử và Ứng dụng",
+          "title": "Lãi Khí miền Nam tăng 69%, máy móc đã hao mòn gần 93% giá trị",
+          "date": "2026-11-08",
+          "url": "https://dientuungdung.vn/lai-khi-mien-nam-tang-69-may-moc-da-hao-mon-gan-93-gia-tri-19358.html"
+        },
+        {
+          "publisher": "Gas South",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-03",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/3/2_pgs_2026_4_3_8554373_vi_baocaothuongnien_2025_signed.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lãi từ biến động giá LPG khó lặp lại",
+        "en": "LPG price-swing gains may not recur",
+        "cn": "液化气价格波动收益难以持续"
+      },
+      "text": {
+        "vi": "Giá CP tăng từ 590 lên 705 USD/tấn trong tháng 7–10/2026 đã giúp biên lãi; giá đảo chiều có thể làm hàng nhập thua thiệt.",
+        "en": "The CP price rose from USD 590 to 705 a tonne over July–October 2026, aiding margins; a reversal could hurt imported stock.",
+        "cn": "2026年7至10月CP价格由每吨590美元升至705美元利好毛利，若价格反转，进口库存可能受损。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Điện tử và Ứng dụng",
+          "title": "Lãi Khí miền Nam tăng 69%, máy móc đã hao mòn gần 93% giá trị",
+          "date": "2026-11-08",
+          "url": "https://dientuungdung.vn/lai-khi-mien-nam-tang-69-may-moc-da-hao-mon-gan-93-gia-tri-19358.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cạnh tranh gay gắt, nhu cầu khí công nghiệp yếu",
+        "en": "Fierce competition and weak industrial gas demand",
+        "cn": "竞争激烈，工业用气需求疲弱"
+      },
+      "text": {
+        "vi": "LNG giá chưa cạnh tranh và nhu cầu CNG chậm, nên kế hoạch 2026 chỉ đặt lãi trước thuế 128,6 tỷ đồng, thấp hơn 141,75 tỷ của 2025.",
+        "en": "Uncompetitive LNG and slow CNG demand led to a 2026 pre-tax plan of VND 128.6bn, below 2025's VND 141.75bn.",
+        "cn": "液化天然气价格缺乏竞争力、压缩天然气需求放缓，2026年税前利润计划仅1286亿越南盾，低于2025年的1417.5亿。"
+      },
+      "sources": [
+        {
+          "publisher": "Gas South",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-03",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/3/2_pgs_2026_4_3_8554373_vi_baocaothuongnien_2025_signed.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ khó đòi và chi phí quản lý tăng nhanh",
+        "en": "Doubtful receivables and rising overheads",
+        "cn": "坏账与管理费用上升"
+      },
+      "text": {
+        "vi": "Dự phòng nợ khó đòi 52,45 tỷ đồng, trong đó có khách ngành gạch và thép, còn chi phí quản lý quý III/2026 tăng 51,8%.",
+        "en": "Doubtful-debt provisions stand at VND 52.45bn, including tile and steel customers, and Q3 2026 administrative costs rose 51.8%.",
+        "cn": "坏账准备达524.5亿越南盾，涉及瓷砖和钢铁客户；2026年三季度管理费用增长51.8%。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Điện tử và Ứng dụng",
+          "title": "Lãi Khí miền Nam tăng 69%, máy móc đã hao mòn gần 93% giá trị",
+          "date": "2026-11-08",
+          "url": "https://dientuungdung.vn/lai-khi-mien-nam-tang-69-may-moc-da-hao-mon-gan-93-gia-tri-19358.html"
+        }
+      ]
+    }
+  ]
+}

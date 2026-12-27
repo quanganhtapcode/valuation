@@ -1,0 +1,164 @@
+{
+  "symbol": "VGT",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên lãi gộp quý trong 2027; dưới 12% sẽ làm yếu luận điểm.",
+        "en": "Track quarterly gross margin in 2027; below 12% would weaken the thesis.",
+        "cn": "跟踪2027年季度毛利率；低于12%将削弱论点。"
+      },
+      "title": {
+        "vi": "Năng suất cao hơn giúp giữ biên lãi",
+        "en": "Higher productivity helps protect margins",
+        "cn": "生产率提升有助守住利润率"
+      },
+      "text": {
+        "vi": "Biên lãi gộp quý 3/2026 đạt 15% so với 12% cùng kỳ, lãi ròng tăng 44%. Trong 2027, tập đoàn đẩy mạnh tự động hóa, số hóa, đặt mục tiêu năng suất tổng hợp tăng trên 5% và hướng sợi vào khách hàng thuộc chuỗi cung ứng lớn.",
+        "en": "Gross margin was 15% in Q3 2026 against 12% a year earlier, and net profit rose 44%. For 2027 the group is pushing automation and digital tools, targets total factor productivity growth above 5% and aims its yarn at major supply chains.",
+        "cn": "2026年第三季度毛利率为15%，上年同期12%，净利润增长44%。2027年集团推进自动化和数字化，目标全要素生产率提升超过5%，纱线业务面向大型供应链客户。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Vinatex (VGT): Lãi ròng 9 tháng bứt phá 53%, ngành sợi và may đồng loạt khởi sắc",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-det-may-viet-nam-vgt-lai-rong-9-thang-but-pha-53-nganh-soi-va-may-dong-loat-khoi-sac.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Vinatex ước lãi kỷ lục khi ngành sợi phục hồi",
+          "url": "https://24hmoney.vn/news/vinatex-uoc-lai-ky-luc-khi-nganh-soi-phuc-hoi-c2a2873789.html"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi lãi liên doanh, liên kết; dưới 162 tỷ đồng một quý kéo dài trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track associate profit; staying below VND 162 bn a quarter through 2027 would weaken the thesis.",
+        "cn": "跟踪联营收益；2027年持续低于每季1620亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Danh mục liên doanh, liên kết là nguồn lãi lớn",
+        "en": "A large associate portfolio feeds earnings",
+        "cn": "联营投资组合贡献利润"
+      },
+      "text": {
+        "vi": "Vốn góp vào công ty liên doanh, liên kết đạt 3.238 tỷ đồng cuối quý 3/2026 và mang về 162 tỷ đồng lãi trong quý, dù giảm 25%. Khi đơn hàng ngành may ổn định trở lại, nguồn lãi này hỗ trợ lợi nhuận 2027–2028.",
+        "en": "Investments in associates were VND 3,238 bn at end-Q3 2026 and earned VND 162 bn in the quarter, although down 25%. As garment orders steady, this income would support 2027–2028 earnings.",
+        "cn": "2026年第三季度末联营、合营投资为32,380亿越南盾，当季贡献利润1620亿越南盾，虽同比下降25%。成衣订单企稳后，该收益将支撑2027至2028年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Vinatex (VGT): Lãi ròng 9 tháng bứt phá 53%, ngành sợi và may đồng loạt khởi sắc",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-det-may-viet-nam-vgt-lai-rong-9-thang-but-pha-53-nganh-soi-va-may-dong-loat-khoi-sac.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi nợ vay ngắn hạn; tăng trở lại trên 4.900 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track short-term borrowing; a rebound above VND 4,900 bn would weaken the thesis.",
+        "cn": "跟踪短期借款；回升至49,000亿越南盾以上将削弱论点。"
+      },
+      "title": {
+        "vi": "Giảm vay và tăng tiền gửi làm nhẹ chi phí tài chính",
+        "en": "Less debt and more deposits ease finance costs",
+        "cn": "降负债、增存款减轻财务负担"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, vay ngắn hạn giảm 17% còn 4.084 tỷ đồng, đầu tư tài chính ngắn hạn tăng 40% lên 4.535 tỷ đồng. Chi phí tài chính quý 3 giảm 22%, giúp bảo vệ lợi nhuận khi lãi suất tăng.",
+        "en": "At end-Q3 2026, short-term borrowing was down 17% to VND 4,084 bn and short-term investments up 40% to VND 4,535 bn. Q3 finance costs fell 22%, a cushion for profit if rates rise.",
+        "cn": "2026年第三季度末短期借款下降17%至40,840亿越南盾，短期金融投资增长40%至45,350亿越南盾。当季财务费用下降22%，利率上升时可缓冲利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Vinatex (VGT): Lãi ròng 9 tháng bứt phá 53%, ngành sợi và may đồng loạt khởi sắc",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-det-may-viet-nam-vgt-lai-rong-9-thang-but-pha-53-nganh-soi-va-may-dong-loat-khoi-sac.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lãi ngành sợi có thể giảm mạnh trong 2027",
+        "en": "Yarn profit could drop sharply in 2027",
+        "cn": "2027年纱线利润或大幅下滑"
+      },
+      "text": {
+        "vi": "Giá bông neo cao khiến lãi ngành sợi, 446 tỷ đồng năm 2026, có thể giảm 30–50% trong 2027.",
+        "en": "With cotton prices high, the yarn division's VND 446 bn profit of 2026 could fall 30–50% in 2027.",
+        "cn": "棉价高企，纱线业务2026年4460亿越南盾的利润在2027年可能下降30%至50%。"
+      },
+      "sources": [
+        {
+          "publisher": "uAnalyze",
+          "title": "越南紡織龍頭Vinatex紗線獲利年增127%創31年高，然明年恐減3至5成",
+          "url": "https://uanalyze.com.tw/articles/3557264795",
+          "date": "2026-12-23"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Vinatex ước lãi kỷ lục khi ngành sợi phục hồi",
+          "url": "https://24hmoney.vn/news/vinatex-uoc-lai-ky-luc-khi-nganh-soi-phuc-hoi-c2a2873789.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đơn hàng may chưa kín và đơn giá giảm",
+        "en": "Garment order book is thin and prices are falling",
+        "cn": "成衣订单不足且单价下降"
+      },
+      "text": {
+        "vi": "Một số nhà máy mới có đơn đến tháng 1/2027, công suất tháng 3 đã nhận chỉ khoảng 20%, trong khi tổng cầu thế giới dự báo chỉ tăng khoảng 2%.",
+        "en": "Some plants are booked only to January 2027, with about 20% of March capacity filled, while world demand is forecast to grow only about 2%.",
+        "cn": "部分工厂订单仅排到2027年1月，3月产能仅接约两成，而全球需求预计只增约2%。"
+      },
+      "sources": [
+        {
+          "publisher": "uAnalyze",
+          "title": "越南紡織龍頭Vinatex紗線獲利年增127%創31年高，然明年恐減3至5成",
+          "url": "https://uanalyze.com.tw/articles/3557264795",
+          "date": "2026-12-23"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Vinatex ước lãi kỷ lục khi ngành sợi phục hồi",
+          "url": "https://24hmoney.vn/news/vinatex-uoc-lai-ky-luc-khi-nganh-soi-phuc-hoi-c2a2873789.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thuế quan Mỹ, lao động và chi phí vốn gây sức ép",
+        "en": "US tariffs, labour and funding costs add pressure",
+        "cn": "美国关税、用工与资金成本施压"
+      },
+      "text": {
+        "vi": "Lợi thế thuế quan khoảng 150 ngày của 2026 đã qua; mức thuế bổ sung có thể là 20%, cùng thiếu lao động và chi phí vốn tăng.",
+        "en": "The roughly 150-day tariff window of 2026 has passed; the added duty may be 20%, alongside labour shortages and higher funding costs.",
+        "cn": "2026年约150天的关税窗口期已过；附加关税可能为20%，同时面临用工短缺和资金成本上升。"
+      },
+      "sources": [
+        {
+          "publisher": "VnExpress",
+          "title": "Vinatex lãi cao nhất trong 31 năm",
+          "url": "https://vnexpress.net/vinatex-lai-cao-nhat-trong-31-nam-5158721.html",
+          "date": "2026-12-22"
+        },
+        {
+          "publisher": "uAnalyze",
+          "title": "越南紡織龍頭Vinatex紗線獲利年增127%創31年高，然明年恐減3至5成",
+          "url": "https://uanalyze.com.tw/articles/3557264795",
+          "date": "2026-12-23"
+        }
+      ]
+    }
+  ]
+}

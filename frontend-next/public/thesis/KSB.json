@@ -1,0 +1,157 @@
+{
+  "symbol": "KSB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng đá cả năm 2027 thấp hơn 4 triệu m³ hoặc mỏ Tân Mỹ chưa được nâng công suất.",
+        "en": "2027 stone sales fall short of 4 million m³ or Tan My is still not expanded.",
+        "cn": "2027年石料销量不足400万立方米，或Tan My矿仍未扩产。"
+      },
+      "title": {
+        "vi": "Công suất mỏ đá tăng đúng lúc hạ tầng phía Nam vào cao điểm",
+        "en": "Quarry capacity rises as southern infrastructure peaks",
+        "cn": "南部基建高峰期石矿产能提升"
+      },
+      "text": {
+        "vi": "Công ty đặt mục tiêu bán gần 4 triệu m³ đá trong 2026, tăng khoảng 770.000 m³. Mỏ Tân Mỹ dự kiến nâng công suất từ 2,2 lên 2,7 triệu m³/năm, gần các dự án Vành đai 3, Vành đai 4 và cao tốc TPHCM - Chơn Thành, giúp tăng doanh thu đá từ 2027.",
+        "en": "The company targets nearly 4 million m³ of stone sales in 2026, up about 770,000 m³. Tan My quarry is set to lift capacity from 2.2 to 2.7 million m³ a year near Ring Roads 3 and 4 and the HCMC - Chon Thanh expressway, supporting stone revenue from 2027.",
+        "cn": "公司目标2026年销售石料近400万立方米，增加约77万立方米。Tan My矿计划将年产能由220万提高到270万立方米，邻近三环、四环和胡志明市至Chon Thanh高速公路，有望自2027年起带动石料收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ KSB 2026: Ước lãi 6 tháng vượt 65% kế hoạch",
+          "date": "2026-06-21",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.html"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "Khoáng sản Bình Dương (KSB) dồn lực hơn 1.000 tỷ đồng mở rộng cụm mỏ đá và khu công nghiệp",
+          "date": "2026-09-18",
+          "url": "https://doanhnhan.baophapluat.vn/khoang-san-binh-duong-ksb-don-luc-hon-1-000-ty-dong-mo-rong-cum-mo-da-va-khu-cong-nghiep.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 phần 98 ha chưa ghi nhận hợp đồng cho thuê.",
+        "en": "No leases are signed on the 98 ha by the end of 2027.",
+        "cn": "到2027年底98公顷仍无租约落地。"
+      },
+      "title": {
+        "vi": "Mở rộng KCN Đất Cuốc thêm quỹ đất cho thuê",
+        "en": "Dat Cuoc industrial park expansion adds land to lease",
+        "cn": "Dat Cuoc工业园扩建新增可租土地"
+      },
+      "text": {
+        "vi": "Dự án mở rộng 310 ha đã được duyệt quy hoạch phân khu 1/2.000 vào tháng 6/2026, trong đó 98 ha đã đền bù xong và đang làm thủ tục khai thác. Phần còn lại dự kiến đền bù trong 2026-2027, tạo nguồn thu tiền thuê đất cho các năm sau.",
+        "en": "The 310 ha expansion had its 1/2,000 zoning plan approved in June 2026, with compensation done on 98 ha now being readied for leasing. The rest is due for compensation in 2026-2027, building a source of land rental cash for later years.",
+        "cn": "310公顷扩建项目的1/2000分区规划于2026年6月获批，其中98公顷已完成补偿并正在办理招租手续。其余土地计划于2026至2027年补偿，为以后年度提供土地租金来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ KSB 2026: Ước lãi 6 tháng vượt 65% kế hoạch",
+          "date": "2026-06-21",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.html"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "Khoáng sản Bình Dương (KSB) dồn lực hơn 1.000 tỷ đồng mở rộng cụm mỏ đá và khu công nghiệp",
+          "date": "2026-09-18",
+          "url": "https://doanhnhan.baophapluat.vn/khoang-san-binh-duong-ksb-don-luc-hon-1-000-ty-dong-mo-rong-cum-mo-da-va-khu-cong-nghiep.html"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi phần lãi từ VLB. Quý III/2027 không vượt 20,5 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track KSB’s share of VLB profit. A Q3 2027 result at or below VND 20.5 bn would weaken the thesis.",
+        "cn": "跟踪KSB确认的VLB投资收益。若2027年第三季度未超过205亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Khoản đầu tư liên kết vào VLB đóng góp lợi nhuận ngày càng lớn",
+        "en": "The VLB associate stake is contributing much more profit",
+        "cn": "联营公司VLB的利润贡献明显增加"
+      },
+      "text": {
+        "vi": "Riêng quý III/2026, phần lãi từ VLB tăng 48% so với cùng kỳ lên 20,5 tỷ đồng, giúp bù một phần áp lực chi phí ở mảng khai thác và cho thuê đất. Lợi nhuận sau thuế hợp nhất 9 tháng đạt hơn 160 tỷ đồng, tăng khoảng 40%.",
+        "en": "In Q3 2026, KSB’s share of profit from VLB rose 48% year on year to VND 20.5 bn, offsetting some pressure from the mining and land leasing businesses. Nine-month consolidated net profit rose about 40% to over VND 160 bn.",
+        "cn": "2026年第三季度，KSB确认的VLB投资收益同比增长48%至205亿越南盾，部分缓解采矿和土地租赁业务的压力。前九个月合并税后利润增长约40%，超过1600亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "KSB",
+          "title": "KSB: Lợi nhuận hợp nhất 9 tháng tăng 40%, hoàn thành 86% kế hoạch năm",
+          "date": "2026-10-30",
+          "url": "https://ksb.vn/2026/10/30/ksb-bao-cao-loi-nhuan/"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phát hành quyền mua tỷ lệ 1:1 gây pha loãng lớn",
+        "en": "A 1-for-1 rights issue would dilute heavily",
+        "cn": "1配1配股带来大幅摊薄"
+      },
+      "text": {
+        "vi": "Cổ đông đã thông qua chào bán 114,4 triệu cổ phiếu giá 10.000 đồng, tỷ lệ 100%, để huy động hơn 1.100 tỷ đồng trả nợ, bổ sung vốn và đầu tư KCN.",
+        "en": "Shareholders approved 114.4 million new shares at VND 10,000, one for each held, to raise over VND 1,100bn for debt, working capital and the park.",
+        "cn": "股东已批准按1配1、每股10000越南盾发行1.144亿股，募资超1.1万亿越南盾用于偿债、营运资金及工业园。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ KSB 2026: Ước lãi 6 tháng vượt 65% kế hoạch",
+          "date": "2026-06-21",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dòng tiền kinh doanh âm và tiền mặt cạn dần",
+        "en": "Negative operating cash flow and very little cash",
+        "cn": "经营现金流为负且现金所剩无几"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 âm 229 tỷ đồng, tiền và tương đương tiền cuối tháng 9 còn 19,6 tỷ đồng. Tiền lãi vay đã trả trong 9 tháng tăng 32,6% lên 113 tỷ đồng.",
+        "en": "Nine-month 2026 operating cash flow was negative VND 229 bn, with VND 19.6 bn in cash and equivalents at end-September. Interest paid over nine months rose 32.6% to VND 113 bn.",
+        "cn": "2026年前九个月经营现金净流出2290亿越南盾，9月底现金及现金等价物为196亿越南盾。前九个月已付借款利息增长32.6%至1130亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân Việt Nam",
+          "title": "KSB báo lãi 9 tháng tăng 40%, dòng tiền kinh doanh bất ngờ đảo chiều âm",
+          "url": "https://doanhnhanvn.vn/ksb-bao-lai-9-thang-tang-40-dong-tien-kinh-doanh-bat-ngo-dao-chieu-am.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vướng thủ tục cấp phép mỏ và giải phóng mặt bằng",
+        "en": "Quarry permits and land clearance could stall",
+        "cn": "矿权许可与征地可能受阻"
+      },
+      "text": {
+        "vi": "Giấy phép mỏ Phước Vĩnh hết hạn tháng 6/2027 và còn phải xin khai thác xuống sâu; KCN Hoa Lư đang khó giải phóng mặt bằng do giá bồi thường cao.",
+        "en": "The Phuoc Vinh quarry licence expires in June 2027 and deeper mining still needs approval; high compensation costs are slowing Hoa Lu park clearance.",
+        "cn": "Phuoc Vinh矿许可将于2027年6月到期，深部开采仍待审批；补偿价格高企使Hoa Lu工业园征地受阻。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ KSB 2026: Ước lãi 6 tháng vượt 65% kế hoạch",
+          "date": "2026-06-21",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.html"
+        }
+      ]
+    }
+  ]
+}

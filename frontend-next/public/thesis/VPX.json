@@ -1,0 +1,170 @@
+{
+  "symbol": "VPX",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Dư nợ ký quỹ giữa 2027 không tăng so với khoảng 40.000 tỷ đồng.",
+        "en": "Margin loans are not above about VND 40,000 billion by mid-2027.",
+        "cn": "到2027年年中融资余额仍未超过约400000亿越南盾。"
+      },
+      "title": {
+        "vi": "Vốn lớn mở đường tăng dư nợ cho vay ký quỹ",
+        "en": "A large capital base lets margin lending grow",
+        "cn": "雄厚资本支撑融资业务扩张"
+      },
+      "text": {
+        "vi": "Dư nợ ký quỹ và ứng trước cuối quý 3/2026 gần 40.000 tỷ đồng, đứng thứ hai thị trường, trên vốn chủ gần 36.300 tỷ đồng, còn dư địa gần 33.000 tỷ đồng. Công ty đặt mục tiêu doanh thu cho vay tăng từ 4.144 tỷ đồng năm 2026 lên 5.931 tỷ đồng năm 2027.",
+        "en": "Margin and advance loans were nearly VND 40,000 billion at end-Q3 2026, second in the market, on equity near 36,300 billion, leaving about 33,000 billion of room. The company targets lending revenue rising from VND 4,144 billion in 2026 to 5,931 billion in 2027.",
+        "cn": "2026年三季度末融资及预付余额近400000亿越南盾，居市场第二，权益近363000亿，尚有约330000亿越南盾空间。公司目标贷款业务收入由2026年的41440亿增至2027年的59310亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "VPBankS đạt lợi nhuận hơn 3.500 tỷ đồng sau 9 tháng, tăng 8% cùng kỳ",
+          "date": "2026-10-20",
+          "url": "https://cafef.vn/vpbanks-dat-loi-nhuan-hon-3500-ty-dong-sau-9-thang-tang-8-cung-ky-188261020144125119.chn"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "VPBankS sắp huy động 6,000 tỷ đồng qua kênh trái phiếu để cho vay margin",
+          "date": "2026-10-29",
+          "url": "https://vietstock.vn/2026/10/vpbanks-sap-huy-dong-6000-ty-dong-qua-kenh-trai-phieu-de-cho-vay-margin-3118-1508809.htm"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VPB: Hệ sinh thái với nền tảng vốn vững mạnh mở ra triển vọng tăng trưởng",
+          "date": "2026-11-18",
+          "url": "https://vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/tai-lieu-danh-cho-nha-dau-tu/bao-cao-phan-tich-cua-cac-cty-chung-khoan/VPB-20261118-MUA.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu tư vấn phát hành 2027 thấp hơn 2026.",
+        "en": "Issuance advisory revenue in 2027 falls below 2026.",
+        "cn": "2027年发行顾问收入低于2026年。"
+      },
+      "title": {
+        "vi": "Ngân hàng đầu tư tựa vào hệ sinh thái VPBank",
+        "en": "Investment banking draws on the VPBank ecosystem",
+        "cn": "投行业务依托VPBank生态圈"
+      },
+      "text": {
+        "vi": "Doanh thu tư vấn phát hành 9 tháng 2026 hơn 1.600 tỷ đồng, tăng 73%, với gần 32.000 tỷ đồng nợ và vốn được thu xếp. Mạng lưới hơn 40 triệu khách hàng của VPBank hỗ trợ phân phối; số khách hàng của công ty đạt 1,6 triệu, tăng gần 42% từ đầu năm.",
+        "en": "Issuance advisory revenue topped VND 1,600 billion in 9M 2026, up 73%, on nearly 32,000 billion of debt and equity arranged. VPBank's 40 million-plus customers aid distribution, and the firm's own clients reached 1.6 million, up almost 42% year to date.",
+        "cn": "2026年前九个月发行顾问收入超16000亿越南盾，增长73%，安排债券与股权近320000亿越南盾。VPBank逾4000万客户助力分销，公司客户达160万，较年初增长近42%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "VPBankS đạt lợi nhuận hơn 3.500 tỷ đồng sau 9 tháng, tăng 8% cùng kỳ",
+          "date": "2026-10-20",
+          "url": "https://cafef.vn/vpbanks-dat-loi-nhuan-hon-3500-ty-dong-sau-9-thang-tang-8-cung-ky-188261020144125119.chn"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Khoản vay 150 triệu USD chưa giải ngân trước giữa 2027.",
+        "en": "The USD 150 million loan is not drawn by mid-2027.",
+        "cn": "1.5亿美元贷款到2027年年中仍未提款。"
+      },
+      "title": {
+        "vi": "Tiếp cận vốn quốc tế hỗ trợ cho vay",
+        "en": "Access to international funding supports lending",
+        "cn": "国际融资渠道支持放贷"
+      },
+      "text": {
+        "vi": "Công ty đã huy động 200 triệu USD vay hợp vốn do SMBC thu xếp trong nửa đầu 2026 và triển khai tiếp khoản 150 triệu USD có điều khoản mở rộng. Nguồn này đa dạng hóa vốn cho kế hoạch cần thêm khoảng 11.704 tỷ đồng cho vay ký quỹ đến đầu 2027.",
+        "en": "The company raised USD 200 million in SMBC-arranged syndicated loans in 1H 2026 and is pursuing another USD 150 million with an upsize option. This diversifies funding for a plan needing about VND 11,704 billion more for margin lending into early 2027.",
+        "cn": "公司2026年上半年通过SMBC安排的银团贷款筹集2亿美元，并推进另一笔含增额条款的1.5亿美元贷款，为到2027年初新增约117040亿越南盾融资业务资金需求提供多元来源。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "VPBankS đạt lợi nhuận hơn 3.500 tỷ đồng sau 9 tháng, tăng 8% cùng kỳ",
+          "date": "2026-10-20",
+          "url": "https://cafef.vn/vpbanks-dat-loi-nhuan-hon-3500-ty-dong-sau-9-thang-tang-8-cung-ky-188261020144125119.chn"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "VPBankS sắp huy động 6,000 tỷ đồng qua kênh trái phiếu để cho vay margin",
+          "date": "2026-10-29",
+          "url": "https://vietstock.vn/2026/10/vpbanks-sap-huy-dong-6000-ty-dong-qua-kenh-trai-phieu-de-cho-vay-margin-3118-1508809.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận biến động mạnh và chậm kế hoạch",
+        "en": "Volatile profit is running well behind plan",
+        "cn": "利润波动大且远落后于计划"
+      },
+      "text": {
+        "vi": "Lãi sau thuế quý 3/2026 giảm 64% còn 669 tỷ đồng; lãi trước thuế 9 tháng mới đạt 54% kế hoạch 6.453 tỷ đồng của cả năm.",
+        "en": "Q3 2026 net profit fell 64% to VND 669 billion, and 9M pre-tax profit reached only 54% of the VND 6,453 billion full-year plan.",
+        "cn": "2026年三季度税后利润下降64%至6690亿越南盾，前九个月税前利润仅完成全年64530亿越南盾计划的54%。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "VPBankS báo lãi giảm mạnh 64%, chi phí hoạt động tăng vọt",
+          "date": "2026-10-21",
+          "url": "https://amp.baodautu.vn/vpbanks-bao-lai-giam-manh-64-chi-phi-hoat-dong-tang-vot-d728283.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Danh mục nhiều trái phiếu chưa niêm yết",
+        "en": "A large book of unlisted bonds",
+        "cn": "投资组合中未上市债券占比高"
+      },
+      "text": {
+        "vi": "Danh mục tài sản ghi theo giá thị trường hơn 25.895 tỷ đồng, gồm hơn 16.540 tỷ đồng trái phiếu chủ yếu chưa niêm yết, khó bán nhanh khi thị trường xấu.",
+        "en": "The fair-value book exceeds VND 25,895 billion, including over 16,540 billion of mostly unlisted bonds that may be hard to sell in a downturn.",
+        "cn": "按公允价值计量的资产超258950亿越南盾，其中逾165400亿为以未上市为主的债券，市场恶化时难以快速变现。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "VPBankS báo lãi giảm mạnh 64%, chi phí hoạt động tăng vọt",
+          "date": "2026-10-21",
+          "url": "https://baodautu.vn/vpbanks-bao-lai-giam-manh-64-chi-phi-hoat-dong-tang-vot-d728283.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thanh khoản thị trường giảm làm hụt phí môi giới",
+        "en": "Lower market turnover hits brokerage fees",
+        "cn": "市场成交下滑拖累经纪收入"
+      },
+      "text": {
+        "vi": "Thanh khoản thị trường giảm 45% trong quý 3/2026 và doanh thu môi giới của công ty giảm 56% còn hơn 80 tỷ đồng.",
+        "en": "Market turnover fell 45% in Q3 2026 and the firm's brokerage revenue dropped 56% to just over VND 80 billion.",
+        "cn": "2026年三季度市场成交额下降45%，公司经纪收入下降56%至800亿越南盾多一点。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "VPB: Hệ sinh thái với nền tảng vốn vững mạnh mở ra triển vọng tăng trưởng",
+          "date": "2026-11-18",
+          "url": "https://vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/tai-lieu-danh-cho-nha-dau-tu/bao-cao-phan-tich-cua-cac-cty-chung-khoan/VPB-20261118-MUA.pdf"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "VPBankS báo lãi giảm mạnh 64%, chi phí hoạt động tăng vọt",
+          "date": "2026-10-21",
+          "url": "https://baodautu.vn/vpbanks-bao-lai-giam-manh-64-chi-phi-hoat-dong-tang-vot-d728283.html"
+        }
+      ]
+    }
+  ]
+}

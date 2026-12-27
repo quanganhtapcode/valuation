@@ -1,0 +1,176 @@
+{
+  "symbol": "OIL",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng xăng dầu năm 2027 không tăng so với mức 7 triệu m³.",
+        "en": "2027 fuel volume does not grow from 7 million m³.",
+        "cn": "2027年成品油销量未超过700万立方米。"
+      },
+      "title": {
+        "vi": "Mạng lưới trạm mở rộng đẩy sản lượng tăng",
+        "en": "A growing station network drives volumes",
+        "cn": "加油站网络扩张带动销量"
+      },
+      "text": {
+        "vi": "Sản lượng xăng dầu năm 2026 đạt 7 triệu m³, tăng 16%; thêm 161 trạm mới, nâng hệ thống lên 1.124 trạm. Công ty đặt mục tiêu sản lượng tăng bình quân 5% mỗi năm đến 2030 và bán lẻ chiếm ít nhất 30%, kênh có lãi tốt hơn bán buôn.",
+        "en": "Fuel volume reached 7 million m³ in 2026, up 16%, and 161 new stations took the network to 1,124. The company targets 5% average annual volume growth to 2030 and at least a 30% share for higher-value retail sales.",
+        "cn": "2026年成品油销量达700万立方米，增长16%；新增161座加油站，网络增至1,124座。公司目标是到2030年销量年均增长5%，利润更好的零售占比不低于30%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Tổng Công ty Dầu Việt Nam đạt doanh thu 300 ngàn tỷ trong 2026, gần gấp đôi năm cũ",
+          "date": "2026-12-25",
+          "url": "https://24hmoney.vn/news/tong-cong-ty-dau-viet-nam-dat-doanh-thu-300-ngan-ty-trong-2026-gan-gap-doi-nam-cu-c2a2874430.html"
+        },
+        {
+          "publisher": "PVOIL",
+          "title": "Annual Report 2025",
+          "date": "2026-04-01",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/1/1_oil_2026_4_1_791158d_en_annualreport_2025.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Nghị định chưa có hiệu lực vào giữa 2027, hoặc biên gộp cả năm 2027 dưới 2,9%.",
+        "en": "No decree in force by mid-2027, or full-year 2027 gross margin below 2.9%.",
+        "cn": "到2027年年中法令仍未生效，或2027年全年毛利率低于2.9%。"
+      },
+      "title": {
+        "vi": "Cơ chế giá mới và xăng E10 hỗ trợ biên lãi",
+        "en": "New pricing rules and E10 support margins",
+        "cn": "新定价机制与E10汽油支撑利润率"
+      },
+      "text": {
+        "vi": "Dự thảo nghị định mới cho doanh nghiệp đầu mối tự chủ hơn về giá bán, dự kiến ban hành từ cuối 2026. PVOIL, thị phần khoảng 23% và đã bán E10 toàn hệ thống từ 2026, có thể hưởng lợi nhờ lãi gộp mỗi lít cao hơn từ 2027.",
+        "en": "A draft decree gives wholesalers more control over selling prices and is expected from late 2026. PVOIL, with about 23% of the market and E10 sold across its network since 2026, could earn more per litre from 2027.",
+        "cn": "新法令草案赋予批发商更大定价自主权，预计2026年底起出台。PVOIL市场份额约23%，2026年已全网销售E10汽油，2027年起每升毛利有望提高。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Nghị định xăng dầu mới và xăng E10 dự kiến thúc đẩy lợi nhuận (PLX)",
+          "date": "2026-10-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/22453"
+        },
+        {
+          "publisher": "PVOIL",
+          "title": "Annual Report 2025",
+          "date": "2026-04-01",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/1/1_oil_2026_4_1_791158d_en_annualreport_2025.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý 2/2026 – OIL",
+          "date": "2026-08-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/21436"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến hết quý II/2027 vẫn chưa có doanh thu Jet A-1.",
+        "en": "Still no Jet A-1 revenue by the end of Q2 2027.",
+        "cn": "到2027年二季度末仍无Jet A-1收入。"
+      },
+      "title": {
+        "vi": "Nhiên liệu bay Jet A-1 mở thêm nguồn thu",
+        "en": "Jet A-1 aviation fuel adds a new revenue line",
+        "cn": "Jet A-1航空燃油开辟新收入来源"
+      },
+      "text": {
+        "vi": "Công ty con nhiên liệu hàng không được lập cuối 2025, đang đầu tư xe tra nạp và kho tại sân bay, dự kiến có doanh thu Jet A-1 đầu tiên từ quý IV/2026. Đây là phân khúc mới ngoài xăng dầu mặt đất, có thể đóng góp rõ hơn trong 2027-2028.",
+        "en": "An aviation fuel subsidiary set up in late 2025 is adding refuelling trucks and airport storage, with first Jet A-1 sales expected from Q4 2026. This new segment beyond road fuel could contribute more clearly in 2027-2028.",
+        "cn": "2025年末成立的航空燃油子公司正在购置加油车、建设机场油库，预计2026年四季度起实现首批Jet A-1销售。这一陆用燃油以外的新业务有望在2027至2028年显现贡献。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "PVOIL targets 30% profit hike, expands into aviation fuel and EV charging",
+          "date": "2026-04-25",
+          "url": "https://theinvestor.vn/pvoil-targets-30-profit-hike-expands-into-aviation-fuel-and-ev-charging-d18930.html"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý 2/2026 – OIL",
+          "date": "2026-08-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/21436"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá dầu đảo chiều có thể đẩy công ty vào lỗ",
+        "en": "Oil price reversals can push results into loss",
+        "cn": "油价反转可能导致亏损"
+      },
+      "text": {
+        "vi": "Biên lãi mỏng nên dễ tổn thương: quý II/2026 biên gộp chỉ 1,42%, trích lập tồn kho 232 tỷ đồng và cổ đông mẹ lỗ 136 tỷ đồng.",
+        "en": "Thin margins leave little buffer: in Q2 2026 gross margin was 1.42%, inventory provisions VND232 bn and the parent loss VND136 bn.",
+        "cn": "利润率薄、缓冲小：2026年二季度毛利率仅1.42%，计提存货跌价2,320亿越南盾，归母亏损1,360亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý 2/2026 – OIL",
+          "date": "2026-08-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/21436"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí bán hàng và lãi vay ăn mòn lợi nhuận",
+        "en": "Selling costs and interest can absorb profit",
+        "cn": "销售费用与利息可能吞噬利润"
+      },
+      "text": {
+        "vi": "Quý II/2026 chi phí bán hàng và quản lý 1.367 tỷ đồng vượt lãi gộp 1.278 tỷ, lãi vay 185 tỷ gấp 2,5 lần cùng kỳ.",
+        "en": "In Q2 2026 selling and admin costs of VND1,367 bn exceeded gross profit of VND1,278 bn, and interest of VND185 bn was 2.5 times higher.",
+        "cn": "2026年二季度销售及管理费用1.367万亿越南盾超过毛利1.278万亿，利息支出1,850亿为上年同期2.5倍。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý 2/2026 – OIL",
+          "date": "2026-08-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/21436"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tồn đọng nhiên liệu sinh học Phú Thọ chưa xử lý xong",
+        "en": "The Phu Tho biofuel legacy is not fully resolved",
+        "cn": "富寿生物燃料历史问题尚未了结"
+      },
+      "text": {
+        "vi": "Còn khoảng 95 tỷ đồng dự kiến trích lập trong 2026 cho dự án Phú Thọ; nếu chưa gỡ ý kiến ngoại trừ, kế hoạch lên HoSE 2027 sẽ chậm.",
+        "en": "About VND95 bn is still to be provisioned in 2026 for Phu Tho; an unresolved audit qualification would delay the 2027 HoSE move.",
+        "cn": "富寿项目仍有约950亿越南盾计划在2026年计提；若审计保留意见未消除，2027年转板计划将推迟。"
+      },
+      "sources": [
+        {
+          "publisher": "BNews",
+          "title": "PVOIL đủ điều kiện chuyển lên sàn HoSE từ năm 2027",
+          "date": "2026-04-24",
+          "url": "https://bnews.vn/pvoil-du-dieu-kien-chuyen-len-san-hose-tu-nam-2027/418552.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "PVOIL targets 30% profit hike, expands into aviation fuel and EV charging",
+          "date": "2026-04-25",
+          "url": "https://theinvestor.vn/pvoil-targets-30-profit-hike-expands-into-aviation-fuel-and-ev-charging-d18930.html"
+        }
+      ]
+    }
+  ]
+}

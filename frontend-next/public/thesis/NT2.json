@@ -1,0 +1,170 @@
+{
+  "symbol": "NT2",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng 2027; thấp hơn 4 tỷ kWh là tín hiệu suy yếu.",
+        "en": "Watch 2027 output; below 4 billion kWh would weaken this.",
+        "cn": "关注2027年发电量；若低于40亿度，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Thiếu nước và phụ tải tăng kéo huy động điện khí",
+        "en": "Dry hydro and rising demand lift gas dispatch",
+        "cn": "水电偏枯与需求增长提升气电调度"
+      },
+      "text": {
+        "vi": "Sản lượng điện thương phẩm quý 3/2026 tăng 48% và doanh thu 9 tháng đạt 7.803 tỷ đồng, tăng 44%. Năm 2027, El Niño được dự báo cắt 6–10 tỷ kWh thủy điện trong khi nhu cầu điện tăng, tạo dư địa huy động thêm nhà máy khí.",
+        "en": "Q3 2026 commercial output rose 48% and 9M revenue reached VND 7,803 billion, up 44%. In 2027 El Niño is forecast to remove 6–10 billion kWh of hydro output while demand rises, leaving room to dispatch gas plants more.",
+        "cn": "2026年三季度商品电量增长48%，前九个月收入78030亿越南盾，增长44%。2027年厄尔尼诺预计使水电减少60至100亿度，而用电需求上升，气电调度空间扩大。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "NT2 (Q3/2026): Sản lượng bứt phá, định giá còn dư địa",
+          "date": "2026-12-03",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/nt2_capnhat26q3"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "NT2 báo lãi 9 tháng tăng mạnh 57%, vượt xa kế hoạch năm",
+          "date": "2026-10-21",
+          "url": "https://doanhnhan.baophapluat.vn/dien-luc-dau-khi-nhon-trach-2-nt2-bao-lai-9-thang-tang-manh-57-vuot-xa-ke-hoach-nam.html"
+        },
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp 2027; dưới 11% là tín hiệu suy yếu.",
+        "en": "Watch the 2027 gross margin; below 11% would weaken this.",
+        "cn": "关注2027年毛利率；若低于11%，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Khấu hao hết giúp biên gộp cao hơn",
+        "en": "Fully depreciated plant widens margins",
+        "cn": "设备折旧完毕抬高毛利率"
+      },
+      "text": {
+        "vi": "Biên lợi nhuận gộp 9 tháng 2026 đạt 13,65% so với 11,33% cùng kỳ, nhờ chi phí khấu hao thấp sau khi phần lớn thiết bị đã khấu hao xong. Khấu hao 2026 được dự báo giảm khoảng 390 tỷ đồng, lợi thế còn duy trì trong 2027.",
+        "en": "Gross margin for 9M 2026 was 13.65% against 11.33% a year earlier, helped by low depreciation now that most equipment is written off. Depreciation is forecast about VND 390 billion lower in 2026, an advantage that carries into 2027.",
+        "cn": "2026年前九个月毛利率为13.65%，上年同期为11.33%，主要设备已基本提足折旧、费用降低。预计2026年折旧减少约3900亿越南盾，该优势延续到2027年。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "NT2 báo lãi 9 tháng tăng mạnh 57%, vượt xa kế hoạch năm",
+          "date": "2026-10-21",
+          "url": "https://doanhnhan.baophapluat.vn/dien-luc-dau-khi-nhon-trach-2-nt2-bao-lai-9-thang-tang-manh-57-vuot-xa-ke-hoach-nam.html"
+        },
+        {
+          "publisher": "DSC",
+          "title": "NT2 (Q3/2026): Sản lượng bứt phá, định giá còn dư địa",
+          "date": "2026-12-03",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/nt2_capnhat26q3"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "NT2 Update Report: El Nino dự kiến hỗ trợ triển vọng lợi nhuận 2027",
+          "date": "2026-05-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/20536"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi số dư đầu tư ngắn hạn; dưới 3.000 tỷ đồng khi dự án mới chưa sinh lời là tín hiệu yếu.",
+        "en": "Watch short-term investments; below VND 3,000 billion before new projects earn would weaken this.",
+        "cn": "关注短期投资余额；若在新项目盈利前降至30000亿越南盾以下，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Tiền gửi lớn tạo lãi và nguồn đầu tư",
+        "en": "Large deposits fund income and investment",
+        "cn": "大额存款带来收益与投资资金"
+      },
+      "text": {
+        "vi": "Đầu tư ngắn hạn, chủ yếu tiền gửi, đạt hơn 5.362 tỷ đồng tại 30/9/2026, tăng gần 40% so với đầu năm; lãi tiền gửi 9 tháng khoảng 224 tỷ đồng. Nguồn tiền này hỗ trợ cổ tức và vốn cho dự án điện mới.",
+        "en": "Short-term investments, mainly deposits, exceeded VND 5,362 billion at 30 September 2026, up nearly 40% year to date, and earned about 224 billion in 9M. The cash can support dividends and equity for new power projects.",
+        "cn": "截至2026年9月30日，以存款为主的短期投资超过53620亿越南盾，较年初增长近40%，前九个月存款利息约2240亿越南盾。这些资金可支持分红和新电力项目。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "NT2 báo lãi 9 tháng tăng mạnh 57%, vượt xa kế hoạch năm",
+          "date": "2026-10-21",
+          "url": "https://doanhnhan.baophapluat.vn/dien-luc-dau-khi-nhon-trach-2-nt2-bao-lai-9-thang-tang-manh-57-vuot-xa-ke-hoach-nam.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2027 có thể giảm",
+        "en": "2027 earnings could fall",
+        "cn": "2027年利润可能下滑"
+      },
+      "text": {
+        "vi": "Lãi 2027 được dự báo có thể chỉ 729 tỷ đồng, giảm 14%, nếu El Niño yếu dần và chi phí bảo dưỡng dài hạn tăng.",
+        "en": "2027 profit is forecast as low as VND 729 billion, down 14%, if El Niño fades and long-term maintenance costs rise.",
+        "cn": "若厄尔尼诺减弱且长期维护费用上升，2027年利润预计可能仅7290亿越南盾，下降14%。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "NT2 (Q3/2026): Sản lượng bứt phá, định giá còn dư địa",
+          "date": "2026-12-03",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/nt2_capnhat26q3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá khí cao làm giảm sức cạnh tranh",
+        "en": "Costlier gas erodes competitiveness",
+        "cn": "气价走高削弱竞争力"
+      },
+      "text": {
+        "vi": "Giá khí được dự báo tăng từ 9,7 USD/triệu BTU năm 2026 lên 11,2 USD năm 2027; khi giá thị trường thấp hơn chi phí phát, nhà máy phải giảm phát.",
+        "en": "Gas is forecast to rise from USD 9.7/MMBtu in 2026 to 11.2 in 2027; when market prices fall below generation cost, the plant has to cut output.",
+        "cn": "气价预计由2026年的每百万英热单位9.7美元升至2027年的11.2美元；市场电价低于发电成本时，电厂须减发。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "NT2 Update Report: El Nino dự kiến hỗ trợ triển vọng lợi nhuận 2027",
+          "date": "2026-05-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/20536"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dự án mới ngốn vốn, cổ tức thấp hơn",
+        "en": "New projects absorb cash and dividends",
+        "cn": "新项目占用资金、压低分红"
+      },
+      "text": {
+        "vi": "Dự án nguồn điện mới Nhơn Trạch 5 cần khoảng 9.000 tỷ đồng vốn đầu tư, và cổ tức 2025 đã hạ còn 1.000 đồng/cổ phiếu.",
+        "en": "The planned Nhon Trach 5 project needs about VND 9,000 billion of capex, and the 2025 dividend was already cut to VND 1,000 a share.",
+        "cn": "拟建的仁泽5号项目资本开支约90000亿越南盾，2025年度股息已降至每股1000越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "NT2 Update Report: El Nino dự kiến hỗ trợ triển vọng lợi nhuận 2027",
+          "date": "2026-05-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/20536"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "symbol": "DCV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Phí quản lý quỹ nửa đầu 2027 không tăng so với cùng kỳ hoặc tài sản ròng các quỹ xuống dưới 35.000 tỷ đồng.",
+        "en": "Fund fees do not grow year on year in 1H 2027, or fund net assets drop below VND 35,000 billion.",
+        "cn": "2027年上半年基金管理费未同比增长，或基金净资产降至350000亿越南盾以下。"
+      },
+      "title": {
+        "vi": "Phí quản lý quỹ tăng nhanh, thành động lực chính",
+        "en": "Fast-growing fund management fees lead growth",
+        "cn": "基金管理费快速增长，成为主要动力"
+      },
+      "text": {
+        "vi": "Doanh thu quản lý quỹ đầu tư và công ty đầu tư chứng khoán 6 tháng 2026 đạt 211 tỷ đồng, tăng 38,7%, tương đương 38,1% doanh thu hoạt động và đóng góp phần lớn mức tăng trong kỳ. Cuối tháng 6, các quỹ do công ty quản lý có tài sản ròng gần 35.300 tỷ đồng.",
+        "en": "Fees from managing funds and investment companies reached VND 211 billion in 1H 2026, up 38.7%, making up 38.1% of operating revenue and most of its growth. Net assets of the funds under management were nearly VND 35,300 billion at end-June.",
+        "cn": "2026年上半年基金及证券投资公司管理收入2110亿越南盾，增长38.7%，占营业收入38.1%，贡献了大部分增量。6月末所管理基金净资产近353000亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dragon Capital Việt Nam (DCV) lãi gấp 3 lần cùng kỳ, mảng 'tư vấn đầu tư chứng khoán' gánh gần 60% doanh thu",
+          "date": "2026-07-21",
+          "url": "https://nguoiquansat.vn/dragon-capital-viet-nam-dcv-lai-gap-3-lan-cung-ky-mang-tu-van-dau-tu-chung-khoan-ganh-gan-60-doanh-thu-305497.html"
+        },
+        {
+          "publisher": "Báo Pháp luật Việt Nam",
+          "title": "Dragon Capital Việt Nam (DCVFM) báo lãi nửa đầu năm 2026 tăng 210%, quản lý khối tài sản hơn 35.000 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/dragon-capital-viet-nam-dcvfm-bao-lai-nua-dau-nam-2026-tang-210-quan-ly-khoi-tai-san-hon-35-000-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến giữa 2027 tổng tài sản các quỹ toàn ngành vẫn quanh 93.000 tỷ đồng và quỹ trong nước tiếp tục bị rút ròng.",
+        "en": "By mid-2027 industry fund assets are still near VND 93,000 billion and domestic funds keep seeing outflows.",
+        "cn": "到2027年年中行业基金资产仍约930000亿越南盾，且本土基金持续净赎回。"
+      },
+      "title": {
+        "vi": "Ngành quỹ còn nhiều dư địa sau nâng hạng thị trường",
+        "en": "The fund industry has ample room after the market upgrade",
+        "cn": "市场升级后基金业成长空间广阔"
+      },
+      "text": {
+        "vi": "Việt Nam đã được FTSE Russell nâng lên thị trường mới nổi thứ cấp, với dòng vốn ngoại ước tính có thể tới khoảng 6 tỷ USD. Tài sản các quỹ toàn ngành giữa 2026 khoảng 93.000 tỷ đồng, còn mục tiêu toàn ngành quỹ đến 2030 là quy mô bằng 5% GDP, khoảng 1 triệu tỷ đồng.",
+        "en": "FTSE Russell has upgraded Vietnam to secondary emerging status, with foreign inflows estimated at up to about USD 6 billion. Investment funds held about VND 93,000 billion in mid-2026, against an industry goal of assets worth 5% of GDP, about VND 1,000 trillion, by 2030.",
+        "cn": "越南已获FTSE Russell升级为次级新兴市场，外资流入估计最高约60亿美元。2026年年中投资基金资产约930000亿越南盾，而行业目标是2030年达到GDP的5%，约1000万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "Các công ty quản lý quỹ đang quản lý 32,5 tỷ USD",
+          "date": "2026-09-22",
+          "url": "https://vneconomy.vn/cac-cong-ty-quan-ly-quy-dang-quan-ly-325-ty-usd.htm"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Chi phí quản lý vượt 75% doanh thu hoạt động (6 tháng 2026: 70,2%) hoặc lãi 2026 dưới 302 tỷ đồng.",
+        "en": "Admin costs exceed 75% of operating revenue (1H 2026: 70.2%), or 2026 profit misses VND 302 billion.",
+        "cn": "管理费用超过营业收入的75%（2026年上半年为70.2%），或2026年利润不足3020亿越南盾。"
+      },
+      "title": {
+        "vi": "Tiết giảm chi phí giúp biên lãi nghiệp vụ tăng mạnh",
+        "en": "Lower costs sharply widen the operating margin",
+        "cn": "费用压降大幅提升营业利润率"
+      },
+      "text": {
+        "vi": "Chi phí quản lý doanh nghiệp 6 tháng 2026 giảm từ 417 tỷ xuống 388 tỷ đồng trong khi doanh thu tăng 15,2%, nâng biên lãi nghiệp vụ từ 13,2% lên 29,8%. Công ty đặt mục tiêu lãi sau thuế cả năm 302 tỷ đồng và đã đạt 57% sau nửa năm.",
+        "en": "Administrative expenses fell from VND 417 billion to 388 billion in 1H 2026 while revenue rose 15.2%, lifting the operating margin from 13.2% to 29.8%. The company targets VND 302 billion net profit for 2026 and had reached 57% at mid-year.",
+        "cn": "2026年上半年管理费用由4170亿降至3880亿越南盾，同时收入增长15.2%，营业利润率由13.2%升至29.8%。公司2026年税后利润目标3020亿越南盾，半年已完成57%。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dragon Capital Việt Nam (DCV) lãi gấp 3 lần cùng kỳ, mảng 'tư vấn đầu tư chứng khoán' gánh gần 60% doanh thu",
+          "date": "2026-07-21",
+          "url": "https://nguoiquansat.vn/dragon-capital-viet-nam-dcv-lai-gap-3-lan-cung-ky-mang-tu-van-dau-tu-chung-khoan-ganh-gan-60-doanh-thu-305497.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nguồn thu lớn nhất là phí tư vấn đang chững lại",
+        "en": "The largest income source, advisory fees, has stalled",
+        "cn": "最大收入来源投资咨询费增长停滞"
+      },
+      "text": {
+        "vi": "Tư vấn đầu tư chứng khoán chiếm 59,7% doanh thu 6 tháng 2026 nhưng chỉ tăng 2,1% lên 330 tỷ đồng, sau khi giảm hơn 7% năm 2025.",
+        "en": "Investment advisory was 59.7% of 1H 2026 revenue but grew only 2.1% to VND 330 billion, after falling more than 7% in 2025.",
+        "cn": "投资咨询占2026年上半年收入59.7%，但仅增长2.1%至3300亿越南盾，2025年则下降逾7%。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dragon Capital Việt Nam (DCV) lãi gấp 3 lần cùng kỳ, mảng 'tư vấn đầu tư chứng khoán' gánh gần 60% doanh thu",
+          "date": "2026-07-21",
+          "url": "https://nguoiquansat.vn/dragon-capital-viet-nam-dcv-lai-gap-3-lan-cung-ky-mang-tu-van-dau-tu-chung-khoan-ganh-gan-60-doanh-thu-305497.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Dragon Capital Vietnam profit halves in 2025 as costs stay elevated",
+          "date": "2026-01-28",
+          "url": "https://theinvestor.vn/dragon-capital-vietnam-profit-halves-in-2025-as-costs-stay-elevated-d18244.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhà đầu tư rút vốn khỏi quỹ làm giảm phí",
+        "en": "Fund redemptions would cut fee income",
+        "cn": "基金赎回将削减费用收入"
+      },
+      "text": {
+        "vi": "Các quỹ trong nước của công ty bị rút ròng khoảng 385 tỷ đồng nửa đầu 2026, và quỹ cổ phiếu mở toàn thị trường bị rút tháng thứ ba liên tiếp trong tháng 10.",
+        "en": "The company's domestic funds saw net outflows of about VND 385 billion in 1H 2026, and open-end equity funds market-wide had a third straight month of redemptions in October.",
+        "cn": "2026年上半年公司本土基金净赎回约3850亿越南盾，全市场开放式股票基金10月连续第三个月净赎回。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dragon Capital Việt Nam (DCV) lãi gấp 3 lần cùng kỳ, mảng 'tư vấn đầu tư chứng khoán' gánh gần 60% doanh thu",
+          "date": "2026-07-21",
+          "url": "https://nguoiquansat.vn/dragon-capital-viet-nam-dcv-lai-gap-3-lan-cung-ky-mang-tu-van-dau-tu-chung-khoan-ganh-gan-60-doanh-thu-305497.html"
+        },
+        {
+          "publisher": "Báo Pháp luật Việt Nam",
+          "title": "Các quỹ đầu tư bị rút ròng 3.700 tỷ đồng trong tháng 10, Dragon Capital và VinaCapital phân hóa chiến lược giữ tiền mặt",
+          "date": "2026-11-23",
+          "url": "https://doanhnhan.baophapluat.vn/cac-quy-dau-tu-bi-rut-rong-3-700-ty-dong-trong-thang-10-dragon-capital-va-vinacapital-phan-hoa-chien-luoc-giu-tien-mat.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi đầu tư tự có nhạy với thị trường",
+        "en": "Own investment gains are exposed to market swings",
+        "cn": "自有投资收益易受市场波动影响"
+      },
+      "text": {
+        "vi": "Đầu tư tài chính khoảng 767 tỷ đồng, gần 68% tổng tài sản (30/6/2026), trong khi lãi đầu tư tài chính đã góp gần 49 tỷ đồng vào lợi nhuận nửa đầu năm.",
+        "en": "Financial investments were about VND 767 billion, nearly 68% of assets (30 June 2026), and investment gains added almost VND 49 billion to first-half profit.",
+        "cn": "2026年6月30日金融投资约7670亿越南盾，占总资产近68%，上半年投资收益为利润贡献近490亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dragon Capital Việt Nam (DCV) lãi gấp 3 lần cùng kỳ, mảng 'tư vấn đầu tư chứng khoán' gánh gần 60% doanh thu",
+          "date": "2026-07-21",
+          "url": "https://nguoiquansat.vn/dragon-capital-viet-nam-dcv-lai-gap-3-lan-cung-ky-mang-tu-van-dau-tu-chung-khoan-ganh-gan-60-doanh-thu-305497.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "symbol": "VIB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi NIM quý trong 2027; xuống dưới 3,1% sẽ làm yếu đà phục hồi.",
+        "en": "Track quarterly NIM in 2027; a fall below 3.1% would weaken the recovery.",
+        "cn": "跟踪2027年季度净息差；跌破3.1%则复苏逻辑减弱。"
+      },
+      "title": {
+        "vi": "Lãi cho vay được định giá lại giúp biên lãi phục hồi",
+        "en": "Loan repricing is restoring the interest margin",
+        "cn": "贷款重定价推动净息差回升"
+      },
+      "text": {
+        "vi": "Lợi suất tài sản tăng nhanh hơn chi phí huy động nhờ lãi vay được định giá lại, đưa NIM quý 3/2026 lên 3,31%, quý tăng thứ hai liên tiếp. Nếu giữ được mức này trong 2027 khi tín dụng tăng tốc, thu nhập lãi thuần sẽ là nền cho lợi nhuận đi lên.",
+        "en": "As loans repriced, asset yields rose faster than funding costs, lifting Q3 2026 NIM to 3.31%, a second straight quarterly gain. Holding that level in 2027 while lending picks up would give net interest income room to drive earnings.",
+        "cn": "贷款利率重定价使资产收益率升幅超过资金成本，2026年第三季度净息差升至3.31%，连续第二个季度回升。若2027年在信贷提速的同时守住该水平，净利息收入将支撑盈利增长。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VIB: NIM phục hồi nhưng nợ xấu đang trở thành biến số quan trọng nhất",
+          "url": "https://24hmoney.vn/posts/-c55a2852032.html"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi tỷ lệ chi phí trên thu nhập 2027; vượt 35% nghĩa là lợi thế chi phí đã mất.",
+        "en": "Track the 2027 cost-to-income ratio; above 35% would mean the cost gain is lost.",
+        "cn": "跟踪2027年成本收入比；超过35%意味着成本优势消失。"
+      },
+      "title": {
+        "vi": "Chi phí giảm trong khi thu nhập tăng",
+        "en": "Costs are falling while income grows",
+        "cn": "收入增长的同时成本下降"
+      },
+      "text": {
+        "vi": "9 tháng 2026, tổng thu nhập hoạt động tăng 18% còn chi phí giảm 2%, đưa tỷ lệ chi phí trên thu nhập từ 37,1% xuống 30,9%. Lợi nhuận trước dự phòng tăng 29,3%; khi chi phí tín dụng hạ nhiệt, phần tăng này sẽ chuyển nhiều hơn vào lãi ròng.",
+        "en": "In 9M 2026 operating income rose 18% while expenses fell 2%, cutting the cost-to-income ratio from 37.1% to 30.9%. Pre-provision profit rose 29.3%; as credit costs ease, more of that gain should reach the bottom line.",
+        "cn": "2026年前9个月营业收入增长18%，费用下降2%，成本收入比从37.1%降至30.9%。拨备前利润增长29.3%；随着信用成本回落，这部分增量将更多转化为净利润。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VIB: NIM phục hồi nhưng nợ xấu đang trở thành biến số quan trọng nhất",
+          "url": "https://24hmoney.vn/posts/-c55a2852032.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "VIB đạt gần 7.600 tỷ đồng lợi nhuận 9 tháng, tiếp tục nâng cao hiệu quả hoạt động",
+          "url": "https://vnbusiness.vn/vib-dat-gan-7600-ty-dong-loi-nhuan-9-thang-tiep-tuc-nang-cao-hieu-qua-hoat-dong.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng tín dụng 2027; dưới 15% cho thấy vốn mới chưa được sử dụng.",
+        "en": "Track 2027 credit growth; below 15% would show the new funding is underused.",
+        "cn": "跟踪2027年信贷增速；低于15%说明新增资金未充分使用。"
+      },
+      "title": {
+        "vi": "Vốn quốc tế rẻ hơn bổ sung nguồn cho tăng trưởng",
+        "en": "Cheaper offshore funding supports growth",
+        "cn": "更低成本的境外资金支撑增长"
+      },
+      "text": {
+        "vi": "Ngày 5/10/2026, ngân hàng hoàn tất khoản vay hợp vốn 285 triệu USD kỳ hạn 3 năm, chi phí thấp hơn khoản trước khoảng 30 điểm cơ bản, trong kế hoạch huy động khoảng 1 tỷ USD. Vốn trung hạn này giúp mở rộng cho vay với tỷ lệ cho vay trên tiền gửi 77%.",
+        "en": "On 5 October 2026 VIB closed a USD 285 million three-year syndicated loan, about 30 basis points cheaper than the previous one, within a plan to raise about USD 1 billion. This term funding supports lending with the loan-to-deposit ratio at 77%.",
+        "cn": "2026年10月5日，该行完成2.85亿美元三年期银团贷款，成本较上一笔低约30个基点，属于约10亿美元融资计划的一部分。这笔中期资金支持放贷扩张，当前存贷比为77%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "VIB đạt gần 7.600 tỷ đồng lợi nhuận 9 tháng, tiếp tục nâng cao hiệu quả hoạt động",
+          "url": "https://vnbusiness.vn/vib-dat-gan-7600-ty-dong-loi-nhuan-9-thang-tiep-tuc-nang-cao-hieu-qua-hoat-dong.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu tăng và bộ đệm dự phòng mỏng",
+        "en": "Rising bad loans with a thin buffer",
+        "cn": "不良率上升且拨备缓冲薄弱"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026 nợ xấu lên 3,20% và bao phủ chỉ khoảng 42%; nợ xấu mới tiếp tục tăng sẽ buộc trích lập cao, ăn vào lợi nhuận.",
+        "en": "At end-Q3 2026 NPLs reached 3.20% with coverage of only about 42%; more new bad debt would force heavy provisioning and absorb earnings.",
+        "cn": "2026年第三季度末不良率升至3.20%，拨备覆盖率仅约42%；若新增不良继续上升，高额计提将吞噬利润。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VIB: NIM phục hồi nhưng nợ xấu đang trở thành biến số quan trọng nhất",
+          "url": "https://24hmoney.vn/posts/-c55a2852032.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "VIB lợi nhuận tăng nhưng áp lực nợ xấu đang lớn dần",
+          "url": "https://24hmoney.vn/posts/-c55a2851728.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bán lẻ, mảng cốt lõi, phục hồi chậm",
+        "en": "Core retail lending is slow to recover",
+        "cn": "核心零售业务复苏缓慢"
+      },
+      "text": {
+        "vi": "9 tháng 2026, tín dụng chỉ tăng 7,7%, cho vay bán lẻ gần như chưa hồi phục và tiền gửi không kỳ hạn còn 11,5%, khiến chi phí vốn khó giảm.",
+        "en": "Credit grew only 7.7% in 9M 2026, retail lending has barely recovered and the demand-deposit ratio was down to 11.5%, keeping funding costs high.",
+        "cn": "2026年前9个月信贷仅增7.7%，零售贷款几乎未复苏，活期存款占比降至11.5%，资金成本难以下降。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VIB: NIM phục hồi nhưng nợ xấu đang trở thành biến số quan trọng nhất",
+          "url": "https://24hmoney.vn/posts/-c55a2852032.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "VIB lợi nhuận tăng nhưng áp lực nợ xấu đang lớn dần",
+          "url": "https://24hmoney.vn/posts/-c55a2851728.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận quý dựa một phần vào thu hồi nợ",
+        "en": "Quarterly profit leans partly on debt recoveries",
+        "cn": "季度利润部分依赖不良回收"
+      },
+      "text": {
+        "vi": "Quý 3/2026 có khoảng 700 tỷ đồng thu hồi nợ ngoại bảng, hơn nửa thu nhập ngoài lãi; nguồn này giảm sẽ kéo lợi nhuận xuống.",
+        "en": "About VND 700 billion of off-balance-sheet recoveries made up over half of Q3 2026 non-interest income; a drop in this source would hit profit.",
+        "cn": "2026年第三季度表外不良回收约7000亿越南盾，占非息收入一半以上；该来源若减少将拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VIB lợi nhuận tăng nhưng áp lực nợ xấu đang lớn dần",
+          "url": "https://24hmoney.vn/posts/-c55a2851728.html"
+        }
+      ]
+    }
+  ]
+}

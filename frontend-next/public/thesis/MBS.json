@@ -1,0 +1,161 @@
+{
+  "symbol": "MBS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Vốn mới mở dư địa cho vay ký quỹ",
+        "en": "New equity expands margin lending headroom",
+        "cn": "新增资本扩大融资融券空间"
+      },
+      "text": {
+        "vi": "Cuối tháng 9/2026, MBS có vốn chủ 11.256 tỷ đồng và dư nợ ký quỹ khoảng 16.510 tỷ đồng. Tỷ lệ 1,47 lần còn thấp hơn trần 2 lần. Phần cho vay mới có thể tăng lãi sau chi phí vốn nếu nhu cầu và chất lượng tài sản bảo đảm duy trì.",
+        "en": "At end-September 2026, MBS had VND11.3 trillion of equity and about VND16.5 trillion of margin loans. The 1.47x ratio leaves room below the 2x cap. New loans can add profit after funding costs if demand and collateral quality hold.",
+        "cn": "2026年9月底MBS权益约11.3万亿越南盾，融资融券余额约16.5万亿，约为权益的1.47倍，距2倍上限仍有余量。需求与担保品质量稳定时，新增放款可贡献扣除融资成本后的利润。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "MBS lãi hơn 900 tỷ đồng sau 9 tháng, mảng môi giới chuyển sang thua lỗ",
+          "date": "2026-10-16",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/mbs-lai-hon-900-ty-dong-sau-9-thang-mang-moi-gioi-chuyen-sang-thua-lo-35288536"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "MBS tăng vốn lên 10.000 tỷ đồng sau đợt chào bán cổ phiếu",
+          "date": "2026-05-22",
+          "url": "https://cafef.vn/mbs-tang-von-len-10000-ty-dong-sau-dot-chao-ban-co-phieu-188260522125625535.chn"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Dư nợ ký quỹ không tăng so với tháng 9/2026 hoặc chi phí vốn tăng nhanh hơn lãi cho vay.",
+        "en": "Margin balances stall from September 2026 or funding costs rise faster than loan yields.",
+        "cn": "融资融券余额较2026年9月停滞，或资金成本升幅超出贷款收益率。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tệp khách hàng MB hỗ trợ phân phối",
+        "en": "MB customers widen brokerage distribution",
+        "cn": "MB客户群扩大经纪分销"
+      },
+      "text": {
+        "vi": "Tại ĐHĐCĐ 2026, tập đoàn MB nêu cơ sở khoảng 36 triệu khách hàng. Chuyển khách hàng sang giao dịch chứng khoán có thể tạo phí và dư nợ mới với ít chi phí tìm khách hơn nếu đủ tài khoản hoạt động.",
+        "en": "At the 2026 AGM, MB cited about 36 million group customers. Turning bank customers into active brokerage users can add fees and lending balances with lower acquisition cost.",
+        "cn": "2026年股东会上披露MB集团约有3,600万客户。若能将其中一部分转化为活跃证券账户，可用较低获客成本增加手续费和融资业务。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "MBS có Chủ tịch HĐQT, Tổng giám đốc mới, đặt kế hoạch 1.850 tỷ đồng lợi nhuận năm 2026",
+          "date": "2026-03-26",
+          "url": "https://baodauthau.vn/mbs-co-chu-tich-hdqt-tong-giam-doc-moi-dat-ke-hoach-1850-ty-dong-loi-nhuan-nam-2026-post196006.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Thị phần môi giới không phục hồi từ 4,84% trên HOSE dù tập đoàn giới thiệu thêm khách.",
+        "en": "HOSE brokerage share fails to recover from 4.84% despite more group referrals.",
+        "cn": "集团新增导流但HOSE经纪份额未从4.84%回升。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Danh mục lãi cố định đóng góp thu nhập",
+        "en": "Fixed-income holdings contribute interest income",
+        "cn": "固定收益资产贡献利息"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền gửi có kỳ hạn trong nhóm nắm giữ đến đáo hạn đạt 6.030 tỷ đồng. Lãi tiền gửi bổ sung thu nhập nếu mức sinh lời đủ bù chi phí tài trợ danh mục.",
+        "en": "At end-Q3 2026 the held-to-maturity portfolio comprised VND6.03 trillion in term deposits. Deposit interest adds to earnings if the yield covers the portfolio’s funding cost.",
+        "cn": "2026年三季度末，持有至到期组合为6.03万亿越南盾定存；存款利率高于资金成本时可增厚利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Đưa Tin",
+          "title": "MBS lãi hơn 900 tỷ đồng sau 9 tháng",
+          "url": "https://www.nguoiduatin.vn/mbs-lai-hon-900-ty-dong-sau-9-thang-mang-moi-gioi-chuyen-sang-thua-lo-204261016111630719.htm"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Lợi suất tiền gửi có kỳ hạn giảm xuống dưới chi phí vốn bình quân.",
+        "en": "The term-deposit yield falls below average funding costs.",
+        "cn": "定存收益率跌至平均融资成本以下。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Môi giới suy yếu và đã lỗ gộp",
+        "en": "Brokerage has weakened and posted a gross loss",
+        "cn": "经纪业务转为毛亏"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới quý 3/2026 giảm 65% còn 127 tỷ đồng, dưới chi phí 130 tỷ. Giảm phí để giành lại thị phần có thể kéo dài thời gian lỗ.",
+        "en": "Q3 2026 brokerage revenue fell 65% to VND127bn, below costs of VND130bn. Fee cuts to regain market share could prolong losses.",
+        "cn": "2026年三季度经纪收入降65%至1,270亿越南盾，低于1,300亿成本；降费抢份额可能延长亏损。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "MBS lãi hơn 900 tỷ đồng sau 9 tháng, mảng môi giới chuyển sang thua lỗ",
+          "date": "2026-10-16",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/mbs-lai-hon-900-ty-dong-sau-9-thang-mang-moi-gioi-chuyen-sang-thua-lo-35288536"
+        },
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Thị phần môi giới quý III: VPS giữ ngôi đầu, SSI và TCBS bám sát",
+          "date": "2026-10-05",
+          "url": "https://thoibaotaichinhvietnam.vn/thi-phan-moi-gioi-quy-iii-vps-giu-ngoi-dau-ssi-va-tcbs-bam-sat-204889.html"
+        },
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "MBS đặt mục tiêu lợi nhuận kỷ lục 2026, tăng tốc chuyển đổi số và mở rộng quy mô",
+          "date": "2026-03-26",
+          "url": "https://thoibaotaichinhvietnam.vn/mbs-dat-muc-tieu-loi-nhuan-ky-luc-2026-tang-toc-chuyen-doi-so-va-mo-rong-quy-mo-194504.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí trái phiếu ép chênh lệch lãi",
+        "en": "Bond costs squeeze lending spreads",
+        "cn": "债券融资成本挤压利差"
+      },
+      "text": {
+        "vi": "Các lô trái phiếu phát hành năm 2026 chịu lãi 7,4–9,3%. Lãi huy động cao hơn làm giảm lãi ròng từ ký quỹ nếu không thể nâng lãi cho vay.",
+        "en": "Bonds issued in 2026 carry coupons of 7.4–9.3%. Higher funding costs squeeze margin lending profit if customer rates cannot rise.",
+        "cn": "2026年发行债券票息为7.4%至9.3%。若客户利率无法上调，融资成本会挤压融资融券利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "Chứng khoán MBS quý III/2026",
+          "url": "https://daibieunhandan.vn/chung-khoan-mbs-thu-hon-1-450-ty-dong-trong-quy-iii-2026-nhung-loi-nhuan-van-di-lui-10434858.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tự doanh nhạy với định giá thị trường",
+        "en": "Trading income is sensitive to valuations",
+        "cn": "自营收入受估值波动影响"
+      },
+      "text": {
+        "vi": "Tự doanh chiếm khoảng 56,5% doanh thu hoạt động quý 3/2026. Lỗ định giá hoặc bán tài sản trong thị trường yếu có thể đảo chiều nhanh nguồn thu này.",
+        "en": "Trading represented about 56.5% of Q3 2026 operating revenue. Mark-to-market or disposal losses in a weak market could quickly reverse that contribution.",
+        "cn": "2026年三季度自营占营业收入约56.5%。市场走弱引发的估值和处置损失可能迅速削弱贡献。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "MBS - Cập nhật KQKD Q3.2026",
+          "url": "https://www.bsi.com.vn/public/file/mbs-cap-nhat-kqkd-q32026_1793100532.pdf"
+        }
+      ]
+    }
+  ]
+}

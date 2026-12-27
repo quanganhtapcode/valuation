@@ -1,0 +1,170 @@
+{
+  "symbol": "HDG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số căn bàn giao trong 2027; dưới 20 căn là tín hiệu suy yếu.",
+        "en": "Watch 2027 handovers; fewer than 20 homes would weaken this.",
+        "cn": "关注2027年交付套数；若不足20套，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Charm Villas 3 còn nhiều căn chờ ghi nhận",
+        "en": "Charm Villas 3 still has homes to book",
+        "cn": "Charm Villas三期仍有大量待结转房源"
+      },
+      "text": {
+        "vi": "Giai đoạn 3 có 108 sản phẩm thấp tầng, giá trên 180 triệu đồng/m2, mới bàn giao vài căn trong nửa đầu 2026. Mảng nhà ở được dự báo đóng góp khoảng 418 tỷ đồng lợi nhuận năm 2027 nếu việc bán và bàn giao tăng tốc.",
+        "en": "Phase 3 has 108 low-rise homes priced above VND 180 million per m2, with only a few handed over in H1 2026. Housing is forecast to add about VND 418 billion of profit in 2027 if sales and handovers pick up.",
+        "cn": "三期共108套低层住宅，单价超每平方米1.8亿越南盾，2026年上半年仅交付少量。若销售和交付加快，住宅业务预计2027年贡献利润约4180亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "HDG cập nhật KQKD: khó khăn ngắn hạn ảnh hưởng tới triển vọng",
+          "date": "2026-10-02",
+          "url": "https://finance.vietstock.vn/downloadedoc/22375"
+        },
+        {
+          "publisher": "VNDIRECT",
+          "title": "HDG Update report: Slow but steady recovery",
+          "date": "2026-05-29",
+          "url": "https://www.vndirect.com.vn/cmsupload/beta/HDG_Update_20260529.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi khởi công các dự án gió; đến giữa 2027 chưa khởi công là tín hiệu suy yếu.",
+        "en": "Watch wind project construction; none started by mid-2027 would weaken this.",
+        "cn": "关注风电开工；若到2027年年中仍未开工，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Thêm thủy điện và điện gió trong 2026–2028",
+        "en": "New hydro and wind capacity in 2026–2028",
+        "cn": "2026至2028年新增水电与风电"
+      },
+      "text": {
+        "vi": "Thủy điện La Trọng 22 MW phát điện thương mại từ tháng 9/2026. Các dự án gió Phước Hữu 50 MW, Bình Gia 80 MW và mở rộng 7A được lên kế hoạch vận hành 2027–2028, nâng nguồn thu điện, mảng chiếm 75% doanh thu.",
+        "en": "The 22 MW La Trong hydro plant began commercial operation in September 2026. The 50 MW Phuoc Huu and 80 MW Binh Gia wind projects and the 7A extension are slated for 2027–2028, growing power, which is 75% of revenue.",
+        "cn": "22兆瓦拉重水电站于2026年9月投入商业运行。50兆瓦福友、80兆瓦平嘉风电及7A扩建计划在2027至2028年投运，扩大占收入75%的电力业务。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Động lực mới cho HDG",
+          "date": "2026-12-13",
+          "url": "https://diendandoanhnghiep.vn/dong-luc-moi-cho-hdg-10188937.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi nợ vay cuối 2027; tăng lại trên 4.226 tỷ đồng mà chưa có công suất mới là tín hiệu yếu.",
+        "en": "Watch end-2027 debt; above VND 4,226 billion without new capacity would weaken this.",
+        "cn": "关注2027年末借款；若无新增装机而超过42260亿越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Nợ vay giảm, chi phí tài chính nhẹ dần",
+        "en": "Lower debt eases financing costs",
+        "cn": "债务下降减轻财务费用"
+      },
+      "text": {
+        "vi": "Nợ vay còn 4.226 tỷ đồng tại 30/9/2026, giảm 10,1% so với đầu năm, và chi phí tài chính quý 3 giảm 6,1%. Cả năm 2026, chi phí này được dự báo giảm 36%, để lại nhiều dòng tiền điện hơn cho dự án mới.",
+        "en": "Debt was VND 4,226 billion at 30 September 2026, down 10.1% year to date, and Q3 financial expenses fell 6.1%. For 2026 they are forecast to drop 36%, leaving more power cash flow for new projects.",
+        "cn": "截至2026年9月30日借款为42260亿越南盾，较年初下降10.1%，三季度财务费用下降6.1%。预计2026年全年财务费用下降36%，为新项目留出更多电力现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Hà Đô: lợi nhuận quý III giảm hơn 32%, dự phòng phải thu khó đòi gần 940 tỷ đồng",
+          "date": "2026-11-03",
+          "url": "https://doanhnhan.baophapluat.vn/ha-do-hdg-loi-nhuan-quy-iii-giam-hon-32-du-phong-phai-thu-kho-doi-tang-len-gan-940-ty-dong.html"
+        },
+        {
+          "publisher": "VDSC",
+          "title": "HDG cập nhật KQKD: khó khăn ngắn hạn ảnh hưởng tới triển vọng",
+          "date": "2026-10-02",
+          "url": "https://finance.vietstock.vn/downloadedoc/22375"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dự phòng điện mặt trời có thể còn tăng",
+        "en": "Solar provisions may keep rising",
+        "cn": "光伏项目拨备或继续增加"
+      },
+      "text": {
+        "vi": "Hồng Phong 4 đã trích khoảng 611 tỷ đồng đến quý 2/2026 và chưa rõ thời điểm nghiệm thu, có thể lùi sang 2027; dự phòng phải thu đã gần 940 tỷ đồng.",
+        "en": "Hong Phong 4 provisions were about VND 611 billion by Q2 2026, with acceptance possibly slipping to 2027; doubtful-debt provisions are near 940 billion.",
+        "cn": "截至2026年二季度洪峰4号项目已计提约6110亿越南盾，验收时间不明、或推迟至2027年；坏账准备已近9400亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "HDG cập nhật KQKD: khó khăn ngắn hạn ảnh hưởng tới triển vọng",
+          "date": "2026-10-02",
+          "url": "https://finance.vietstock.vn/downloadedoc/22375"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Hà Đô: lợi nhuận quý III giảm hơn 32%, dự phòng phải thu khó đòi gần 940 tỷ đồng",
+          "date": "2026-11-03",
+          "url": "https://doanhnhan.baophapluat.vn/ha-do-hdg-loi-nhuan-quy-iii-giam-hon-32-du-phong-phai-thu-kho-doi-tang-len-gan-940-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi suất cao làm chậm bán biệt thự",
+        "en": "High rates slow villa sales",
+        "cn": "高利率拖慢别墅销售"
+      },
+      "text": {
+        "vi": "Lãi vay trên 11% đang kìm sức mua nhà giá trị lớn, khiến mức bàn giao 2026 chỉ được dự báo 5 căn, tương đương 125 tỷ đồng doanh thu.",
+        "en": "Lending rates above 11% are curbing demand for high-priced homes, with 2026 handovers forecast at just five units, or VND 125 billion of revenue.",
+        "cn": "超过11%的贷款利率抑制高价住宅需求，预计2026年仅交付5套，对应收入约1250亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "HDG cập nhật KQKD: khó khăn ngắn hạn ảnh hưởng tới triển vọng",
+          "date": "2026-10-02",
+          "url": "https://finance.vietstock.vn/downloadedoc/22375"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "El Niño làm giảm sản lượng thủy điện",
+        "en": "El Niño cuts hydro output",
+        "cn": "厄尔尼诺削减水电"
+      },
+      "text": {
+        "vi": "Doanh thu năng lượng quý 3/2026 giảm khoảng 18% và lãi sau thuế giảm 32,3%; El Niño có thể kéo dài đến tháng 6/2027.",
+        "en": "Q3 2026 energy revenue fell about 18% and after-tax profit 32.3%; El Niño could last until June 2027.",
+        "cn": "2026年三季度电力收入下降约18%、税后利润下降32.3%；厄尔尼诺可能持续到2027年6月。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Hà Đô: lợi nhuận quý III giảm hơn 32%, dự phòng phải thu khó đòi gần 940 tỷ đồng",
+          "date": "2026-11-03",
+          "url": "https://doanhnhan.baophapluat.vn/ha-do-hdg-loi-nhuan-quy-iii-giam-hon-32-du-phong-phai-thu-kho-doi-tang-len-gan-940-ty-dong.html"
+        },
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        }
+      ]
+    }
+  ]
+}

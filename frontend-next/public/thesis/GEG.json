@@ -1,0 +1,158 @@
+{
+  "symbol": "GEG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng điện cả năm 2027 thấp hơn 1.522 triệu kWh.",
+        "en": "Full-year 2027 output is below 1,522 million kWh.",
+        "cn": "2027年全年发电量低于15.22亿千瓦时。"
+      },
+      "title": {
+        "vi": "Công suất điện mặt trời và gió mới đẩy sản lượng 2027",
+        "en": "New solar and wind capacity lifts 2027 output",
+        "cn": "新增光伏与风电推高2027年发电量"
+      },
+      "text": {
+        "vi": "Đức Huệ 2 (49 MWp) phát điện từ 2026 và điện gió VPL giai đoạn 2 (30 MW) dự kiến xong quý IV/2026, thêm khoảng 13% so với 619 MW hiện có. Sản lượng được dự báo tăng từ 1.344 lên 1.522 triệu kWh năm 2027.",
+        "en": "Duc Hue 2 (49 MWp) began generating in 2026 and VPL wind phase 2 (30 MW) is due in Q4 2026, adding about 13% to 619 MW. Output is forecast to rise from 1,344 to 1,522 million kWh in 2027.",
+        "cn": "德惠二期（49兆瓦峰值）已于2026年发电，VPL风电二期（30兆瓦）预计2026年四季度完工，较现有619兆瓦增加约13%。预计发电量由13.44亿增至2027年15.22亿千瓦时。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset Việt Nam",
+          "title": "GEG: Tăng trưởng mở rộng",
+          "date": "2026-12-08",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261208_ctcp_dien_gia_lai_geg_vn_mua_tp_vnd14_900_cap_nhat_tang_truong_mo_rong.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lãi trước thuế 2027 thấp hơn 732 tỷ đồng.",
+        "en": "2027 pre-tax profit is below VND 732bn.",
+        "cn": "2027年税前利润低于7320亿越南盾。"
+      },
+      "title": {
+        "vi": "Lợi nhuận cốt lõi phục hồi khi cơ cấu nghiêng về gió, mặt trời",
+        "en": "Core profit recovers as the mix shifts to wind and solar",
+        "cn": "风光占比提升带动核心利润回升"
+      },
+      "text": {
+        "vi": "Loại khoản bất thường năm 2025, lãi sau thuế cốt lõi 9 tháng 2026 tăng 22% và giá bán bình quân quý III tăng 13%. Lãi trước thuế được dự báo tăng từ 534 tỷ đồng năm 2026 lên 732 tỷ đồng năm 2027.",
+        "en": "Excluding 2025 one-offs, core after-tax profit rose 22% in 9M 2026 and the Q3 average selling price 13%. Pre-tax profit is forecast to rise from VND 534bn in 2026 to VND 732bn in 2027.",
+        "cn": "剔除2025年一次性收益后，2026年前九个月核心税后利润增长22%，三季度平均售价上涨13%。预计税前利润由2026年的5340亿增至2027年的7320亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật nhanh GEG",
+          "date": "2026-11-04",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261105_cap_nhat_nhanh_geg_mua.pdf"
+        },
+        {
+          "publisher": "Mirae Asset Việt Nam",
+          "title": "GEG: Tăng trưởng mở rộng",
+          "date": "2026-12-08",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261208_ctcp_dien_gia_lai_geg_vn_mua_tp_vnd14_900_cap_nhat_tang_truong_mo_rong.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "ROE năm 2027 thấp hơn 8,1%.",
+        "en": "2027 ROE is below 8.1%.",
+        "cn": "2027年ROE低于8.1%。"
+      },
+      "title": {
+        "vi": "Định giá dưới giá trị sổ sách khi ROE đi lên",
+        "en": "Priced below book value while ROE is set to rise",
+        "cn": "股价低于净资产而ROE有望提升"
+      },
+      "text": {
+        "vi": "Ở giá 10.850 đồng ngày 7/12/2026, cổ phiếu giao dịch ở P/B 0,86, thấp hơn 37% so với trung bình 5 năm. ROE được dự báo tăng từ 6,3% năm 2026 lên 8,1% năm 2027 và 9,9% năm 2028.",
+        "en": "At VND 10,850 on 7 December 2026 the shares traded at 0.86 times book, 37% below the five-year average. ROE is forecast to rise from 6.3% in 2026 to 8.1% in 2027 and 9.9% in 2028.",
+        "cn": "按2026年12月7日股价10,850越南盾计，市净率为0.86倍，较五年均值低37%。预计ROE由2026年的6.3%升至2027年的8.1%、2028年的9.9%。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset Việt Nam",
+          "title": "GEG: Tăng trưởng mở rộng",
+          "date": "2026-12-08",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261208_ctcp_dien_gia_lai_geg_vn_mua_tp_vnd14_900_cap_nhat_tang_truong_mo_rong.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đòn bẩy cao, chi phí lãi vay lớn",
+        "en": "High leverage and heavy interest costs",
+        "cn": "杠杆高，利息负担重"
+      },
+      "text": {
+        "vi": "Nợ chịu lãi 8.597 tỷ đồng cuối quý III/2026 và chi phí tài chính 9 tháng 545 tỷ đồng, trong khi dự án mới cần thêm vốn.",
+        "en": "Interest-bearing debt was VND 8,597bn at end-Q3 2026 and 9M finance costs VND 545bn, while new projects need more capital.",
+        "cn": "2026年三季度末有息债务85970亿越南盾，前九个月财务费用5450亿，新项目仍需资金。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset Việt Nam",
+          "title": "GEG: Tăng trưởng mở rộng",
+          "date": "2026-12-08",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261208_ctcp_dien_gia_lai_geg_vn_mua_tp_vnd14_900_cap_nhat_tang_truong_mo_rong.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "El Nino làm giảm sản lượng thủy điện",
+        "en": "El Nino cuts hydropower output",
+        "cn": "厄尔尼诺削减水电出力"
+      },
+      "text": {
+        "vi": "Thủy điện 9 tháng 2026 giảm khoảng 24% và cả năm được dự báo giảm 20% còn 300 triệu kWh.",
+        "en": "Hydro output fell about 24% in 9M 2026 and is forecast to drop 20% for the year to 300 million kWh.",
+        "cn": "2026年前九个月水电发电量下降约24%，预计全年下降20%至3亿千瓦时。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset Việt Nam",
+          "title": "GEG: Tăng trưởng mở rộng",
+          "date": "2026-12-08",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261208_ctcp_dien_gia_lai_geg_vn_mua_tp_vnd14_900_cap_nhat_tang_truong_mo_rong.pdf"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật nhanh GEG",
+          "date": "2026-11-04",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261105_cap_nhat_nhanh_geg_mua.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mua lại cổ phiếu ưu đãi tiêu tốn tiền mặt",
+        "en": "Preferred-share buyback draws on cash",
+        "cn": "回购优先股消耗现金"
+      },
+      "text": {
+        "vi": "Kế hoạch mua 14,7 triệu cổ phiếu ưu đãi từ 12/12/2026 ước tốn 161,7 tỷ đồng, khoảng 29% tiền và đầu tư ngắn hạn.",
+        "en": "A plan to buy back 14.7 million preferred shares from 12 December 2026 costs about VND 161.7bn, roughly 29% of liquid funds.",
+        "cn": "自2026年12月12日起回购1470万股优先股，约需1617亿越南盾，约占现金及短期投资的29%。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset Việt Nam",
+          "title": "GEG: Tăng trưởng mở rộng",
+          "date": "2026-12-08",
+          "url": "https://cdn.simplize.vn/simplizevn/report/GEG/20261208_ctcp_dien_gia_lai_geg_vn_mua_tp_vnd14_900_cap_nhat_tang_truong_mo_rong.pdf"
+        }
+      ]
+    }
+  ]
+}

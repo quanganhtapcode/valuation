@@ -1,0 +1,188 @@
+{
+  "symbol": "DPG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Giá trị hợp đồng mới trong 2027 không bù được phần đã thi công, backlog giảm dưới 7.000 tỷ đồng.",
+        "en": "New 2027 wins fail to replace work done and backlog drops below VND 7 trillion.",
+        "cn": "2027年新订单未能补足已完工量，在手订单降至7万亿越南盾以下。"
+      },
+      "title": {
+        "vi": "Nguồn việc xây lắp lớn bảo đảm doanh thu 2–3 năm",
+        "en": "Large construction backlog covers 2-3 years",
+        "cn": "充足施工订单覆盖两到三年收入"
+      },
+      "text": {
+        "vi": "Giá trị hợp đồng chờ thi công hơn 9.000 tỷ đồng đầu 2026, gần 2,5 lần doanh thu xây lắp 2025, có cầu Trần Hưng Đạo gần 2.900 tỷ đồng. Doanh thu xây lắp 9 tháng 2026 đã tăng 54% lên 3.704 tỷ đồng.",
+        "en": "Backlog topped VND 9 trillion in early 2026, nearly 2.5 times 2025 construction revenue, including the Tran Hung Dao bridge at almost VND 2,900bn. Construction revenue rose 54% to VND 3,704bn in 9M 2026.",
+        "cn": "2026年初在手订单超9万亿越南盾，约为2025年施工收入的2.5倍，其中陈兴道桥近29000亿越南盾。2026年前九个月施工收入增长54%至37040亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "PHS",
+          "title": "DPG - Báo cáo cập nhật: Những cơn gió ngược",
+          "date": "2026-04-07",
+          "url": "https://www.phs.vn/research-file/4634"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Đạt Phương tăng trưởng khả quan trong 9 tháng đầu năm",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dat-phuong-tang-truong-kha-quan-trong-9-thang-dau-nam-35289526"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Đạt Phương liên tục trúng thầu dự án xây dựng, đầu tư thêm nghìn tỷ",
+          "date": "2026-08-03",
+          "url": "https://nguoiquansat.vn/dat-phuong-dpg-lien-tuc-trung-thau-du-an-xay-dung-dau-tu-them-nghin-ty-vao-du-an-bat-dong-san-va-nha-may-308097.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Mảng kính vẫn lỗ trong nửa cuối 2027.",
+        "en": "The glass business is still loss-making in H2 2027.",
+        "cn": "2027年下半年玻璃业务仍亏损。"
+      },
+      "title": {
+        "vi": "Nhà máy kính siêu trắng mở mảng doanh thu mới",
+        "en": "Ultra-clear glass plant opens a new revenue line",
+        "cn": "超白玻璃工厂开辟新收入"
+      },
+      "text": {
+        "vi": "Nhà máy kính hoa siêu trắng phục vụ pin mặt trời tại Huế có công suất thiết kế 400 tấn/ngày và vốn đầu tư khoảng 2.000 tỷ đồng. Các hạng mục xây dựng đã được nghiệm thu tháng 12/2026. Khi sản phẩm qua kiểm định và có đơn hàng, nhà máy có thể tạo nguồn thu mới.",
+        "en": "The ultra-clear solar glass plant in Hue has a design capacity of 400 tonnes a day and investment of about VND 2 trillion. Construction passed acceptance in December 2026. Product certification and orders would open a new revenue stream.",
+        "cn": "顺化光伏超白压花玻璃厂设计产能为每天400吨，投资约2万亿越南盾。厂房工程于2026年12月完成验收；产品通过认证并获得订单后，可带来新的收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ Đạt Phương 2026: ký hợp đồng thi công đường sắt tốc độ cao",
+          "date": "2026-04-27",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-dat-phuong-dpg-2026-ky-hop-dong-thi-cong-20km-duong-sat-toc-do-cao-tu-tin-lay-thi-phan-kinh-tu-trung-quoc-tai-my.html"
+        },
+        {
+          "publisher": "Đạt Phương",
+          "title": "Nhà máy kính hoa siêu trắng Đạt Phương hoàn thiện các hạng mục, sẵn sàng đưa vào sản xuất",
+          "date": "2026-12-01",
+          "url": "https://datphuong.com.vn/tin-tuc/nha-may-kinh-hoa-sieu-trang-dat-phuong-hoan-thien-cac-hang-muc-san-sang-dua-vao-san-xuat"
+        },
+        {
+          "publisher": "Đạt Phương",
+          "title": "Dat Phuong commences construction of the first ultra-clear glass factory in Hue City",
+          "date": "2025-03-25",
+          "url": "https://www.datphuong.com.vn/tin-tuc/dat-phuong-commences-construction-of-the-first-ultra-clear-glass-factory-in-hue-city"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Doanh thu bất động sản lũy kế đến giữa 2027 vẫn dưới 650 tỷ đồng.",
+        "en": "Cumulative property revenue is still below VND 650bn by mid-2027.",
+        "cn": "到2027年中地产累计收入仍低于6500亿越南盾。"
+      },
+      "title": {
+        "vi": "Bàn giao Casamia Balanca mang lại dòng tiền bất động sản",
+        "en": "Casamia Balanca handovers bring property cash",
+        "cn": "Casamia Balanca交房带来地产现金流"
+      },
+      "text": {
+        "vi": "Dự án tại Hội An được đặt kế hoạch khoảng 1.300 tỷ đồng doanh thu, bàn giao khoảng 100 căn từ cuối 2026. Người mua trả tiền trước ngắn hạn 828 tỷ đồng cuối tháng 9/2026 là phần doanh thu chờ ghi nhận khi giao nhà.",
+        "en": "The Hoi An project is planned at about VND 1,300bn of revenue, with around 100 units handed over from late 2026. Short-term customer advances of VND 828bn at end-September 2026 await recognition on delivery.",
+        "cn": "会安项目计划收入约13000亿越南盾，2026年末起交付约100套。2026年9月底短期预收款8280亿越南盾，待交付时确认收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ Đạt Phương 2026: ký hợp đồng thi công đường sắt tốc độ cao",
+          "date": "2026-04-27",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-dat-phuong-dpg-2026-ky-hop-dong-thi-cong-20km-duong-sat-toc-do-cao-tu-tin-lay-thi-phan-kinh-tu-trung-quoc-tai-my.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Đạt Phương tăng trưởng khả quan trong 9 tháng đầu năm",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dat-phuong-tang-truong-kha-quan-trong-9-thang-dau-nam-35289526"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Bất động sản bàn giao chậm so với kế hoạch",
+        "en": "Property handovers are lagging the plan",
+        "cn": "地产交付落后于计划"
+      },
+      "text": {
+        "vi": "Doanh thu bất động sản 9 tháng 2026 mới đạt 78 tỷ đồng so với kế hoạch khoảng 1.300 tỷ đồng, nên lợi nhuận cả năm phụ thuộc việc giao nhà quý cuối.",
+        "en": "Property revenue was only VND 78bn in 9M 2026 against a plan of about VND 1,300bn, leaving the year dependent on fourth-quarter handovers.",
+        "cn": "2026年前九个月地产收入仅780亿越南盾，而计划约13000亿越南盾，全年高度依赖第四季度交房。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Đạt Phương tăng trưởng khả quan trong 9 tháng đầu năm",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dat-phuong-tang-truong-kha-quan-trong-9-thang-dau-nam-35289526"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ Đạt Phương 2026: ký hợp đồng thi công đường sắt tốc độ cao",
+          "date": "2026-04-27",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-dat-phuong-dpg-2026-ky-hop-dong-thi-cong-20km-duong-sat-toc-do-cao-tu-tin-lay-thi-phan-kinh-tu-trung-quoc-tai-my.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đầu tư lớn làm nợ tăng nhanh",
+        "en": "Heavy investment is pushing debt up fast",
+        "cn": "大规模投资推高负债"
+      },
+      "text": {
+        "vi": "Nợ phải trả tăng 41% trong 9 tháng lên 7.333 tỷ đồng khi chi đầu tư tài sản 2.161 tỷ đồng vượt xa dòng tiền kinh doanh 194 tỷ đồng.",
+        "en": "Liabilities rose 41% in nine months to VND 7,333bn as VND 2,161bn of asset spending far exceeded VND 194bn of operating cash flow.",
+        "cn": "九个月内负债增长41%至73330亿越南盾，资产投资支出21610亿越南盾远超经营现金流1940亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Đạt Phương tăng trưởng khả quan trong 9 tháng đầu năm",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dat-phuong-tang-truong-kha-quan-trong-9-thang-dau-nam-35289526"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhà máy kính lỗ giai đoạn đầu và phụ thuộc đơn hàng",
+        "en": "Glass plant faces early losses and order risk",
+        "cn": "玻璃厂初期亏损且依赖订单"
+      },
+      "text": {
+        "vi": "Công ty dự kiến lỗ khoảng 39 tỷ đồng trong 2026 và cần đối tác Mỹ kiểm định xong mới xuất khẩu hàng loạt; thay đổi thuế quan có thể cản đầu ra.",
+        "en": "The company expected a loss of about VND 39bn in 2026 and needs a US partner to finish testing before volume exports; tariff changes could block sales.",
+        "cn": "公司预计2026年亏损约390亿越南盾，须待美国伙伴完成认证才能批量出口；关税变化可能阻碍销售。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ Đạt Phương 2026: ký hợp đồng thi công đường sắt tốc độ cao",
+          "date": "2026-04-27",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-dat-phuong-dpg-2026-ky-hop-dong-thi-cong-20km-duong-sat-toc-do-cao-tu-tin-lay-thi-phan-kinh-tu-trung-quoc-tai-my.html"
+        },
+        {
+          "publisher": "PHS",
+          "title": "DPG - Báo cáo cập nhật: Những cơn gió ngược",
+          "date": "2026-04-07",
+          "url": "https://www.phs.vn/research-file/4634"
+        }
+      ]
+    }
+  ]
+}

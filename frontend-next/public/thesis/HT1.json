@@ -1,0 +1,162 @@
+{
+  "symbol": "HT1",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu năm 2027 không tăng so với 2026 làm yếu luận điểm.",
+        "en": "Revenue failing to grow in 2027 against 2026 would weaken the thesis.",
+        "cn": "2027年收入未较2026年增长则论点减弱。"
+      },
+      "title": {
+        "vi": "Xây dựng hạ tầng phía Nam nâng tiêu thụ xi măng",
+        "en": "Southern infrastructure work lifts cement sales",
+        "cn": "南部基建带动水泥销量"
+      },
+      "text": {
+        "vi": "Quý 3/2026, sản lượng xi măng tiêu thụ tăng hơn 14%; doanh thu thuần 9 tháng đạt 6.390 tỷ đồng, tăng 19%. Thị phần phía Nam khoảng 36%, có thể giúp công ty hưởng lợi khi sân bay Long Thành, Vành đai 3 và các cao tốc tiếp tục thi công.",
+        "en": "Cement volumes rose over 14% in Q3 2026 and 9M net revenue grew 19% to VND 6,390 bn. A share of about 36% in the south positions the company to benefit as Long Thanh airport, Ring Road 3 and expressway works continue.",
+        "cn": "2026年三季度水泥销量增长逾14%，前九个月净收入增长19%至63900亿越南盾。公司在南部市场份额约36%，有望受益于龙城机场、三环路及高速公路的持续施工。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Xi măng VICEM Hà Tiên lãi 9 tháng tăng 67%, xóa sạch nợ vay ngắn hạn",
+          "url": "https://doanhnhan.baophapluat.vn/xi-mang-vicem-ha-tien-ht1-lai-9-thang-tang-67-xoa-sach-no-vay-ngan-han.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "HT1: doanh thu quý 3/2026 tăng, biên lợi nhuận chịu sức ép giá than",
+          "url": "https://24hmoney.vn/posts/-c55a2861550.html",
+          "date": "2026-11-22"
+        },
+        {
+          "publisher": "VICEM Hà Tiên",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+          "date": "2026-04-07"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Hệ thống phát điện Bình Phước chưa vận hành vào cuối 2027 làm yếu luận điểm.",
+        "en": "The Binh Phuoc power system not operating by end-2027 would weaken the thesis.",
+        "cn": "到2027年底平福余热发电系统仍未投运则论点减弱。"
+      },
+      "title": {
+        "vi": "Phát điện nhiệt dư và nhiên liệu thay thế giúp giảm chi phí",
+        "en": "Waste-heat power and alternative fuels can cut costs",
+        "cn": "余热发电与替代燃料有望降本"
+      },
+      "text": {
+        "vi": "Dự án phát điện nhiệt khí thải 273,6 tỷ đồng tại Bình Phước được lên kế hoạch chạy thử từ tháng 6/2026, dự án tại Kiên Lương đã ký hợp đồng tổng thầu cuối 2025. Điện tự phát cùng nhiên liệu, phụ gia thay thế có thể giảm chi phí sản xuất từ 2027.",
+        "en": "The VND 273.6 bn waste-heat power project at Binh Phuoc was slated for trial runs from June 2026, and an EPC contract for Kien Luong was signed in late 2025. Own power plus alternative fuels and additives could lower unit costs from 2027.",
+        "cn": "平福2736亿越南盾余热发电项目原计划2026年6月起试运行，坚良项目已于2025年底签署总承包合同。自发电加上替代燃料和掺合料，有望自2027年起降低生产成本。"
+      },
+      "sources": [
+        {
+          "publisher": "VICEM Hà Tiên",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+          "date": "2026-04-07"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Nợ vay tăng trở lại trên 500 tỷ đồng trong 2027 làm yếu luận điểm.",
+        "en": "Borrowings returning above VND 500 bn in 2027 would weaken the thesis.",
+        "cn": "2027年借款回升至5000亿越南盾以上则论点减弱。"
+      },
+      "title": {
+        "vi": "Trả hết vay ngắn hạn, dòng tiền nhẹ gánh lãi vay",
+        "en": "Short-term debt cleared, freeing cash from interest",
+        "cn": "短期借款清零，现金流减负"
+      },
+      "text": {
+        "vi": "Đến ngày 30/9/2026, công ty đã tất toán gần 600 tỷ đồng vay ngắn hạn, nợ vay dài hạn chỉ còn khoảng 33 tỷ đồng và tiền khoảng 450 tỷ đồng. Chi phí lãi giảm tạo thêm dư địa cho đầu tư tiết kiệm năng lượng và cổ tức.",
+        "en": "By 30 September 2026 the company had repaid nearly VND 600 bn of short-term loans, leaving about VND 33 bn of long-term debt and VND 450 bn of cash. Lower interest leaves more room for efficiency investment and dividends.",
+        "cn": "截至2026年9月30日，公司已偿清近6000亿越南盾短期借款，长期债务仅约330亿越南盾，现金约4500亿越南盾。利息减少为节能投资和分红留出更多空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Xi măng VICEM Hà Tiên lãi 9 tháng tăng 67%, xóa sạch nợ vay ngắn hạn",
+          "url": "https://doanhnhan.baophapluat.vn/xi-mang-vicem-ha-tien-ht1-lai-9-thang-tang-67-xoa-sach-no-vay-ngan-han.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá than cao bào mòn biên lợi nhuận",
+        "en": "High coal prices erode margins",
+        "cn": "煤价高企侵蚀利润率"
+      },
+      "text": {
+        "vi": "Than chiếm khoảng 30–35% chi phí sản xuất; biên gộp quý 3/2026 giảm từ 12,9% xuống 11,6% dù giá bán xi măng tăng.",
+        "en": "Coal is about 30–35% of production cost; Q3 2026 gross margin slipped from 12.9% to 11.6% despite higher cement prices.",
+        "cn": "煤炭约占生产成本30%至35%；尽管水泥售价上涨，2026年三季度毛利率仍从12.9%降至11.6%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "HT1: doanh thu quý 3/2026 tăng, biên lợi nhuận chịu sức ép giá than",
+          "url": "https://24hmoney.vn/posts/-c55a2861550.html",
+          "date": "2026-11-22"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dư cung xi măng ép giá bán và thị phần",
+        "en": "Cement oversupply pressures prices and share",
+        "cn": "水泥产能过剩压价抢份额"
+      },
+      "text": {
+        "vi": "Công suất toàn ngành khoảng 120–125 triệu tấn so với nhu cầu nội địa 75,87 triệu tấn năm 2025, khiến cạnh tranh giá gay gắt.",
+        "en": "Industry capacity of about 120–125 million tonnes far exceeds 2025 domestic demand of 75.87 million, keeping price competition fierce.",
+        "cn": "行业产能约1.2至1.25亿吨，远超2025年国内需求7587万吨，价格竞争激烈。"
+      },
+      "sources": [
+        {
+          "publisher": "VICEM Hà Tiên",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+          "date": "2026-04-07"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đầu tư công và bất động sản chậm",
+        "en": "Slower public works and property",
+        "cn": "基建与房地产放缓"
+      },
+      "text": {
+        "vi": "Nếu giải ngân hạ tầng hoặc dự án nhà ở phía Nam chậm trong 2027, sản lượng sẽ hụt trong khi chi phí cố định vẫn cao.",
+        "en": "If southern infrastructure spending or housing projects slow in 2027, volumes would fall short while fixed costs stay high.",
+        "cn": "若2027年南部基建拨款或住房项目放缓，销量将不及预期，而固定成本仍高。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "HT1: doanh thu quý 3/2026 tăng, biên lợi nhuận chịu sức ép giá than",
+          "url": "https://24hmoney.vn/posts/-c55a2861550.html",
+          "date": "2026-11-22"
+        },
+        {
+          "publisher": "VICEM Hà Tiên",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+          "date": "2026-04-07"
+        }
+      ]
+    }
+  ]
+}

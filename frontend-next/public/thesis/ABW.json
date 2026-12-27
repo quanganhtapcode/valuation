@@ -1,0 +1,163 @@
+{
+  "symbol": "ABW",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ ký quỹ. Nếu trong 2027 không vượt 1.775 tỷ đồng, luận điểm yếu đi.",
+        "en": "Track the margin book. Failure to exceed VND 1,775 bn in 2027 would weaken the thesis.",
+        "cn": "跟踪融资余额。若2027年未超过1.775万亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Vốn góp gấp ba mở rộng cho vay ký quỹ",
+        "en": "Tripled paid-in capital can enlarge margin lending",
+        "cn": "实收资本增至三倍，融资可扩张"
+      },
+      "text": {
+        "vi": "Đợt phát hành riêng lẻ 2.000 tỷ đồng đưa vốn góp từ 1.011,5 lên 3.011,5 tỷ, trong đó khoảng 500 tỷ dành cho ký quỹ. Dư nợ ký quỹ 1.775 tỷ cuối quý 3/2026, tăng 33% từ đầu năm, còn thấp so với nền vốn nên có thể tiếp tục tăng trong 2027.",
+        "en": "A VND 2,000 bn private placement lifted paid-in capital from VND 1,011.5 bn to 3,011.5 bn, about 500 bn earmarked for margin. Margin loans of VND 1,775 bn at end-Q3 2026, up 33% this year, remain small against capital and can grow in 2027.",
+        "cn": "2万亿越南盾定向增发使实收资本从1.0115万亿增至3.0115万亿，其中约5000亿用于融资。2026年第三季度末融资余额1.775万亿，较年初增33%，相对资本仍小，2027年可继续增长。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán An Bình tăng vốn lên hơn 3.000 tỷ đồng, tiến gần kế hoạch chuyển sàn HoSE",
+          "date": "2026-06-19",
+          "url": "https://vietnamfinance.vn/chung-khoan-an-binh-tang-von-len-hon-3000-ty-dong-tien-gan-ke-hoach-chuyen-san-hose-d146464.html"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026: Chứng khoán An Bình lãi quý III gần gấp 7 lần",
+          "date": "2026-10-20",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-chung-khoan-an-binh-lai-quy-iii-gan-gap-7-lan-d152316.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi lãi trước thuế từng quý năm 2027. Cả năm thấp hơn 602,1 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track quarterly pre-tax profit in 2027. A full year below VND 602.1 bn would weaken the thesis.",
+        "cn": "跟踪2027年各季税前利润。全年低于6021亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Vốn đầu tư mới phát huy trọn năm 2027",
+        "en": "New investment capital works for a full year in 2027",
+        "cn": "新增投资资金2027年全年发挥作用"
+      },
+      "text": {
+        "vi": "Công ty dành khoảng 1.500 tỷ đồng vốn mới cho đầu tư và tự doanh. Lãi trước thuế 9 tháng 2026 đạt 602,1 tỷ, riêng quý 3 là 376,5 tỷ; vốn huy động giữa năm 2026 sẽ đóng góp đủ bốn quý trong 2027, tuy kết quả còn phụ thuộc thị trường.",
+        "en": "About VND 1,500 bn of the new money goes to investment and trading. Pre-tax profit was VND 602.1 bn in 9M 2026, including 376.5 bn in Q3; capital raised mid-2026 works for all four quarters of 2027, though results depend on markets.",
+        "cn": "约1.5万亿越南盾新资金用于投资与自营。2026年前9个月税前利润6021亿，其中第三季度3765亿；2026年年中募集的资金在2027年将贡献完整四个季度，但结果仍取决于市场。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán An Bình tăng vốn lên hơn 3.000 tỷ đồng, tiến gần kế hoạch chuyển sàn HoSE",
+          "date": "2026-06-19",
+          "url": "https://vietnamfinance.vn/chung-khoan-an-binh-tang-von-len-hon-3000-ty-dong-tien-gan-ke-hoach-chuyen-san-hose-d146464.html"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026: Chứng khoán An Bình lãi quý III gần gấp 7 lần",
+          "date": "2026-10-20",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-chung-khoan-an-binh-lai-quy-iii-gan-gap-7-lan-d152316.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày ABB giao dịch trên HOSE và giá trị khoản nắm giữ. Lùi sang 2028 hoặc xuống dưới giá gốc làm yếu luận điểm.",
+        "en": "Track ABB's HOSE start date and the stake's value. A slip to 2028 or a value below cost would weaken the thesis.",
+        "cn": "跟踪ABB在HOSE的挂牌日期和持股价值。推迟到2028年或跌破成本将削弱论点。"
+      },
+      "title": {
+        "vi": "Cổ phiếu ABBank có thêm chất xúc tác từ việc lên HOSE",
+        "en": "The ABBank stake has a catalyst in the HOSE listing",
+        "cn": "ABBank持股迎来HOSE上市催化"
+      },
+      "text": {
+        "vi": "Cổ phiếu ABBank do ABS nắm có giá trị hợp lý 951,3 tỷ đồng so với giá gốc 714,9 tỷ cuối quý 3/2026. ABBank đã duyệt chuyển gần 1,8 tỷ cổ phiếu lên HOSE, dự kiến giao dịch trong 2027, có thể cải thiện thanh khoản và định giá khoản này.",
+        "en": "ABS's ABBank shares had a fair value of VND 951.3 bn against a cost of VND 714.9 bn at end-Q3 2026. ABBank has approved moving nearly 1.8 billion shares to HOSE, expected to trade in 2027, which may improve liquidity and valuation.",
+        "cn": "2026年第三季度末ABS所持ABBank股票公允价值9513亿越南盾，成本7149亿。ABBank已批准将近18亿股转至HOSE，预计2027年交易，有望改善该持股的流动性与估值。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026: Chứng khoán An Bình lãi quý III gần gấp 7 lần",
+          "date": "2026-10-20",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-chung-khoan-an-binh-lai-quy-iii-gan-gap-7-lan-d152316.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Ông Vũ Văn Tiền và HĐQT phê duyệt triển khai đưa gần 1,8 tỷ cổ phiếu Ngân hàng An Bình lên HOSE",
+          "date": "2026-12-26",
+          "url": "https://cafef.vn/ong-vu-van-tien-va-hdqt-phe-duyet-trien-khai-dua-gan-18-ty-co-phieu-ngan-hang-an-binh-len-hose-188261226011605804.chn"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Trái phiếu chưa niêm yết tập trung vào ít đơn vị",
+        "en": "Unlisted bonds are concentrated in a few issuers",
+        "cn": "未上市债券集中于少数发行人"
+      },
+      "text": {
+        "vi": "Trái phiếu chưa niêm yết khoảng 2.229 tỷ đồng, chiếm 61% danh mục FVTPL, trong đó ba tổ chức phát hành chiếm khoảng 2.045 tỷ.",
+        "en": "Unlisted bonds were about VND 2,229 bn, 61% of the FVTPL book, with three issuers making up about VND 2,045 bn.",
+        "cn": "未上市债券约2.229万亿越南盾，占FVTPL组合61%，其中三家发行人约2.045万亿。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026: Chứng khoán An Bình lãi quý III gần gấp 7 lần",
+          "date": "2026-10-20",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-chung-khoan-an-binh-lai-quy-iii-gan-gap-7-lan-d152316.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc lớn vào giá cổ phiếu ABBank",
+        "en": "Profit depends heavily on the ABBank share price",
+        "cn": "利润高度依赖ABBank股价"
+      },
+      "text": {
+        "vi": "Cổ phiếu ABB chiếm khoảng 81% danh mục cổ phiếu, nên giá ABB giảm sẽ làm lỗ đánh giá lại và kéo ROE quanh 23% đi xuống.",
+        "en": "ABB makes up about 81% of the equity portfolio, so a price fall would bring revaluation losses and pull down an ROE of about 23%.",
+        "cn": "ABB约占股票组合81%，股价下跌将带来重估亏损，拉低约23%的ROE。"
+      },
+      "sources": [
+        {
+          "publisher": "NSI",
+          "title": "Báo cáo ngành chứng khoán quý 3/2026",
+          "url": "https://finance.vietstock.vn/downloadedoc/23379"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Môi giới yếu, thu nhập dựa vào đầu tư",
+        "en": "Brokerage is weak and income leans on investing",
+        "cn": "经纪业务薄弱，收入依赖投资"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới quý 3/2026 chỉ 15,4 tỷ đồng, giảm khoảng 59%; khi tự doanh đảo chiều, công ty ít nguồn thu ổn định để bù đắp.",
+        "en": "Q3 2026 brokerage revenue was only VND 15.4 bn, down about 59%; if trading reverses, few steady income sources can offset it.",
+        "cn": "2026年第三季度经纪收入仅154亿越南盾，降约59%；若自营逆转，缺少稳定收入来弥补。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026: Chứng khoán An Bình lãi quý III gần gấp 7 lần",
+          "date": "2026-10-20",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-chung-khoan-an-binh-lai-quy-iii-gan-gap-7-lan-d152316.html"
+        }
+      ]
+    }
+  ]
+}

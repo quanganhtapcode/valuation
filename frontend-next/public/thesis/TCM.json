@@ -1,0 +1,166 @@
+{
+  "symbol": "TCM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Dự án chưa khởi công hoặc chưa đủ điều kiện ký hợp đồng bán vào cuối 2027.",
+        "en": "The project has not broken ground or cannot sign sales contracts by end-2027.",
+        "cn": "到2027年底项目仍未开工或不具备签约销售条件。"
+      },
+      "title": {
+        "vi": "Dự án TC Tower mở thêm nguồn lãi và tiền mặt lớn",
+        "en": "TC Tower adds a large source of profit and cash",
+        "cn": "TC Tower项目带来可观利润与现金"
+      },
+      "text": {
+        "vi": "Dự án căn hộ TC Tower tại TP.HCM đã được gia hạn 24 tháng; công ty ước tính doanh thu 2.813 tỷ đồng và lợi nhuận 1.100 tỷ đồng. Kế hoạch là ký hợp đồng bán từ khoảng tháng 5/2027 và bàn giao từ tháng 8/2028.",
+        "en": "The TC Tower apartment project in Ho Chi Minh City has a 24-month extension; the company estimates VND 2,813 billion of revenue and VND 1,100 billion of profit. It plans sales contracts from about May 2027 and handover from August 2028.",
+        "cn": "胡志明市TC Tower公寓项目已获准延期24个月，公司估计收入2.813万亿越南盾、利润1.1万亿越南盾。计划2027年5月前后起签售房合同，2028年8月起交房。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ 2026 Dệt may Thành Công: Mục tiêu lợi nhuận kỷ lục 293 tỷ đồng, dự kiến thu lãi 1.100 tỷ từ dự án TC Tower",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-2026-det-may-thanh-cong-tcm-muc-tieu-loi-nhuan-ky-luc-293-ty-dong-du-kien-thu-lai-1-100-ty-tu-du-an-tc-tower.html"
+        },
+        {
+          "publisher": "VNDirect",
+          "title": "TCM: Báo cáo ĐHCĐ - Đặt mục tiêu lợi nhuận cao kỷ lục",
+          "date": "2026-04-20",
+          "url": "https://www.vndirect.com.vn/cmsupload/beta/TCM_-BCDHCD_20260420.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu từ Eland World theo quý giảm so với cùng kỳ trong 2027.",
+        "en": "Quarterly revenue from Eland World declines year on year in 2027.",
+        "cn": "2027年来自Eland World的单季收入同比下降。"
+      },
+      "title": {
+        "vi": "E-Land và khách hàng hiện hữu giữ dòng đơn hàng",
+        "en": "E-Land and existing clients support the order flow",
+        "cn": "衣恋与现有客户支撑订单"
+      },
+      "text": {
+        "vi": "E-Land, cổ đông nắm gần 47% vốn, là kênh đơn hàng ổn định: doanh thu từ Eland World quý 3/2026 đạt 258,7 tỷ đồng, tăng 33,3%, đóng góp phần lớn mức tăng 9,8% của doanh thu. Đây là đệm cho sản lượng năm 2027.",
+        "en": "E-Land, owner of nearly 47%, is a steady source of orders: revenue from Eland World rose 33.3% to VND 258.7 billion in Q3 2026, providing most of the 9.8% sales growth. That helps underpin 2027 volumes.",
+        "cn": "持股近47%的衣恋集团是稳定订单来源：2026年第三季度来自Eland World的收入增长33.3%至2587亿越南盾，贡献了总收入9.8%增幅的大部分，有助于支撑2027年产量。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "TCM (Q3/2026): Biên lợi nhuận thu hẹp, phục hồi còn chậm",
+          "date": "2026-12-10",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_TCM_Q3_2026_20261215_1311_84704f33fc.pdf"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Thu hơn 2.400 tỷ đồng từ xuất khẩu, Dệt may Thành Công vẫn hụt lãi tỷ giá",
+          "url": "https://kinhtechungkhoan.vn/thu-hon-2400-ty-dong-tu-xuat-khau-det-may-thanh-cong-tcm-van-hut-lai-ty-gia"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Doanh thu nội địa năm 2027 ngừng tăng, hoặc biên gộp nội địa xuống dưới 18%.",
+        "en": "Domestic revenue stops growing in 2027, or its gross margin falls below 18%.",
+        "cn": "2027年内销收入停止增长，或内销毛利率低于18%。"
+      },
+      "title": {
+        "vi": "Thị trường nội địa tăng nhanh với biên lãi cao hơn",
+        "en": "Fast-growing domestic sales carry a higher margin",
+        "cn": "内销快速增长且毛利更高"
+      },
+      "text": {
+        "vi": "Doanh thu trong nước 9 tháng 2026 đạt gần 522 tỷ đồng, tăng 36,6%. Biên gộp nội địa 20,32%, cao hơn mức 12,76% của xuất khẩu, nên tỷ trọng nội địa tăng trong 2027 sẽ đỡ lợi nhuận.",
+        "en": "Domestic revenue rose 36.6% to nearly VND 522 billion in 9M 2026. Its 20.32% gross margin compares with 12.76% on exports, so a larger domestic share in 2027 would support profit.",
+        "cn": "2026年前九个月内销收入增长36.6%至近5220亿越南盾。内销毛利率20.32%，高于出口的12.76%，2027年内销占比提高将支撑利润。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "TCM (Q3/2026): Biên lợi nhuận thu hẹp, phục hồi còn chậm",
+          "date": "2026-12-10",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_TCM_Q3_2026_20261215_1311_84704f33fc.pdf"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Thu hơn 2.400 tỷ đồng từ xuất khẩu, Dệt may Thành Công vẫn hụt lãi tỷ giá",
+          "url": "https://kinhtechungkhoan.vn/thu-hon-2400-ty-dong-tu-xuat-khau-det-may-thanh-cong-tcm-van-hut-lai-ty-gia"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá nguyên liệu và cạnh tranh ép biên gộp",
+        "en": "Input costs and competition squeeze gross margin",
+        "cn": "原料成本与竞争挤压毛利"
+      },
+      "text": {
+        "vi": "Biên gộp quý 3/2026 còn 13,7%, giảm 1 điểm phần trăm, và lợi nhuận cổ đông mẹ 9 tháng giảm 28,8%; giá bông tăng có thể kéo dài sức ép sang 2027.",
+        "en": "Gross margin fell 1 point to 13.7% in Q3 2026 and nine-month parent profit dropped 28.8%; dearer cotton could extend the squeeze into 2027.",
+        "cn": "2026年第三季度毛利率下降1个百分点至13.7%，前九个月归母利润下降28.8%；棉价上涨可能使压力延续至2027年。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "TCM (Q3/2026): Biên lợi nhuận thu hẹp, phục hồi còn chậm",
+          "date": "2026-12-10",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_TCM_Q3_2026_20261215_1311_84704f33fc.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thuế Mỹ khiến đơn hàng 2027 khó đoán",
+        "en": "US tariffs cloud 2027 orders",
+        "cn": "美国关税使2027年订单不明朗"
+      },
+      "text": {
+        "vi": "Phía Mỹ đề xuất xem xét thuế tới 35% với hàng Việt Nam, điều trần dự kiến từ 25/1/2027; khách có thể chia nhỏ đơn, ép giá.",
+        "en": "The US is considering tariffs of up to 35% on Vietnamese goods, with hearings due from 25 January 2027; buyers may split orders and push down prices.",
+        "cn": "美国提议研究对越南商品征收最高35%的关税，听证会预计2027年1月25日开始；客户可能拆分订单并压价。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "TCM (Q3/2026): Biên lợi nhuận thu hẹp, phục hồi còn chậm",
+          "date": "2026-12-10",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_TCM_Q3_2026_20261215_1311_84704f33fc.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "TC Tower chậm tiến độ sẽ lùi dòng tiền dự án",
+        "en": "TC Tower delays would push back project cash",
+        "cn": "TC Tower延期将推迟项目回款"
+      },
+      "text": {
+        "vi": "Dự án từng phải gia hạn sử dụng đất và còn chờ giấy phép xây dựng; với khoảng 3 năm thi công, doanh thu có thể chỉ ghi nhận từ 2028 hoặc muộn hơn.",
+        "en": "The project has already needed a land-use extension and was awaiting a building permit; with about three years of construction, revenue may not arrive before 2028 or later.",
+        "cn": "项目已办理过用地延期，并曾待发施工许可证；施工约需3年，收入可能要到2028年或更晚才能确认。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDirect",
+          "title": "TCM: Báo cáo ĐHCĐ - Đặt mục tiêu lợi nhuận cao kỷ lục",
+          "date": "2026-04-20",
+          "url": "https://www.vndirect.com.vn/cmsupload/beta/TCM_-BCDHCD_20260420.pdf"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ 2026 Dệt may Thành Công: Mục tiêu lợi nhuận kỷ lục 293 tỷ đồng, dự kiến thu lãi 1.100 tỷ từ dự án TC Tower",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-2026-det-may-thanh-cong-tcm-muc-tieu-loi-nhuan-ky-luc-293-ty-dong-du-kien-thu-lai-1-100-ty-tu-du-an-tc-tower.html"
+        }
+      ]
+    }
+  ]
+}

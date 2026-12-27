@@ -1,0 +1,174 @@
+{
+  "symbol": "KLB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng cho vay năm 2027; dưới 12% sẽ làm yếu luận điểm.",
+        "en": "Track 2027 loan growth; a pace below 12% would weaken the thesis.",
+        "cn": "跟踪2027年贷款增速；低于12%将削弱论点。"
+      },
+      "title": {
+        "vi": "Cho vay và huy động mở rộng, nâng nguồn thu lãi",
+        "en": "A larger loan and deposit base supports income",
+        "cn": "存贷款规模扩大支撑收入"
+      },
+      "text": {
+        "vi": "Sau 9 tháng 2026, cho vay khách hàng tăng 9,6% lên 78.465 tỷ đồng, tiền gửi tăng 13,6% và lợi nhuận trước thuế đạt 1.713 tỷ đồng, tăng 11%. Kế hoạch 2026 đặt tín dụng, huy động tăng 12-14%, tạo nền dư nợ lớn hơn để thu lãi trong 2027.",
+        "en": "In the first nine months of 2026, customer loans rose 9.6% to VND 78,465 bn, deposits grew 13.6% and pre-tax profit reached VND 1,713 bn, up 11%. The 2026 plan targets 12–14% credit and funding growth, a larger base to earn interest on in 2027.",
+        "cn": "2026年前9个月，客户贷款增长9.6%至78.465万亿越南盾，存款增长13.6%，税前利润1.713万亿越南盾，增长11%。2026年计划信贷与融资增长12%至14%，为2027年创收扩大基数。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Tín dụng của KienlongBank tăng 9,6%, cơ cấu cho vay dịch chuyển",
+          "url": "https://vnbusiness.vn/tin-dung-cua-kienlongbank-tang-96-co-cau-cho-vay-dich-chuyen.html"
+        },
+        {
+          "publisher": "VietTimes",
+          "title": "ĐHĐCĐ thường niên KienlongBank 2026: Thông qua kế hoạch tăng vốn điều lệ và chia cổ tức 29,5%",
+          "url": "https://viettimes.vn/dhdcd-thuong-nien-kienlongbank-2026-thong-qua-ke-hoach-tang-von-dieu-le-va-chia-co-tuc-295-post196994.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi việc hoàn tất vốn điều lệ 7.527 tỷ đồng và tổng tài sản có vượt 117.000 tỷ đồng.",
+        "en": "Watch for completion at VND 7,527 bn of capital and total assets above VND 117 trillion.",
+        "cn": "关注注册资本7.527万亿越南盾落实及总资产能否超过117万亿越南盾。"
+      },
+      "title": {
+        "vi": "Cổ tức cổ phiếu đưa vốn điều lệ lên 7.527 tỷ đồng",
+        "en": "A stock dividend takes charter capital to VND 7,527 bn",
+        "cn": "股票股利使注册资本增至7.527万亿越南盾"
+      },
+      "text": {
+        "vi": "Phương án cổ tức bằng cổ phiếu 29,5% được triển khai trong 2026 để nâng vốn điều lệ từ 5.822 lên 7.527 tỷ đồng. Lợi nhuận được giữ lại thay vì chia tiền mặt, bổ sung nguồn vốn cho tăng trưởng tín dụng và các tỷ lệ an toàn trong 2027.",
+        "en": "A 29.5% stock dividend carried out in 2026 is set to raise charter capital from VND 5,822 bn to VND 7,527 bn. Keeping profit in the bank instead of paying cash supports credit growth and capital ratios in 2027.",
+        "cn": "2026年实施的29.5%股票股利拟使注册资本由5.822万亿增至7.527万亿越南盾。利润留存而非现金分红，支持2027年信贷增长和资本充足指标。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "KienlongBank (KLB) báo lãi vượt nghìn tỷ, dọn đường tăng vốn điều lệ lên hơn 7.500 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/kienlongbank-klb-bao-lai-vuot-nghin-ty-don-duong-tang-von-dieu-le-len-hon-7-500-ty-dong.html"
+        },
+        {
+          "publisher": "VietTimes",
+          "title": "ĐHĐCĐ thường niên KienlongBank 2026: Thông qua kế hoạch tăng vốn điều lệ và chia cổ tức 29,5%",
+          "url": "https://viettimes.vn/dhdcd-thuong-nien-kienlongbank-2026-thong-qua-ke-hoach-tang-von-dieu-le-va-chia-co-tuc-295-post196994.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "KienlongBank lãi hơn 1.368 tỷ đồng sau 9 tháng, hoàn thành 66% kế hoạch năm",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/kienlongbank-lai-hon-1368-ty-dong-sau-9-thang-hoan-thanh-66-ke-hoach-nam-35289143",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi chi phí hoạt động; nếu tiếp tục tăng trên 30% như quý 3/2026, lợi thế không còn.",
+        "en": "Track operating costs; growth above 30%, as in Q3 2026, would cancel the benefit.",
+        "cn": "跟踪营业费用；若如2026年三季度般增长超30%，优势将消失。"
+      },
+      "title": {
+        "vi": "Bộ máy tinh gọn giảm quỹ lương",
+        "en": "A leaner workforce lowers the payroll",
+        "cn": "精简人员降低薪酬支出"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, nhân sự còn 2.596 người, giảm 19,5% so với đầu năm; chi lương và phụ cấp 9 tháng giảm 27% còn 532,7 tỷ đồng. Với 98% giao dịch qua kênh số, việc giữ bộ máy gọn giúp phần thu nhập tăng thêm trong 2027 chuyển nhiều hơn vào lợi nhuận.",
+        "en": "Headcount was 2,596 at end-September 2026, down 19.5% year to date, and nine-month salary costs fell 27% to VND 532.7 bn. With 98% of transactions digital, staying lean would let more of any 2027 income growth reach profit.",
+        "cn": "2026年9月末员工2,596人，较年初减少19.5%；前9个月薪酬支出下降27%至5327亿越南盾。98%的交易经数字渠道完成，保持精简有助于2027年收入增量更多转化为利润。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "KienlongBank lãi hơn 1.368 tỷ đồng sau 9 tháng, hoàn thành 66% kế hoạch năm",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/kienlongbank-lai-hon-1368-ty-dong-sau-9-thang-hoan-thanh-66-ke-hoach-nam-35289143",
+          "date": "2026-10-26"
+        },
+        {
+          "publisher": "VietTimes",
+          "title": "ĐHĐCĐ thường niên KienlongBank 2026: Thông qua kế hoạch tăng vốn điều lệ và chia cổ tức 29,5%",
+          "url": "https://viettimes.vn/dhdcd-thuong-nien-kienlongbank-2026-thong-qua-ke-hoach-tang-von-dieu-le-va-chia-co-tuc-295-post196994.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí vốn tăng nhanh, CASA rất thấp",
+        "en": "Funding costs are rising and CASA is very low",
+        "cn": "资金成本快速上升，活期占比很低"
+      },
+      "text": {
+        "vi": "Quý 3/2026, chi phí lãi tăng 42% khiến thu nhập lãi thuần giảm 10,7%, trong khi tỷ trọng tiền gửi không kỳ hạn chỉ còn 6% so với 8,1% đầu năm.",
+        "en": "In Q3 2026 interest expense rose 42% and net interest income fell 10.7%, while the CASA ratio slid to 6% from 8.1% at the start of the year.",
+        "cn": "2026年三季度利息支出增长42%，净利息收入下降10.7%，活期存款占比由年初8.1%降至6%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Tín dụng của KienlongBank tăng 9,6%, cơ cấu cho vay dịch chuyển",
+          "url": "https://vnbusiness.vn/tin-dung-cua-kienlongbank-tang-96-co-cau-cho-vay-dich-chuyen.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "KienlongBank lãi hơn 1.368 tỷ đồng sau 9 tháng, hoàn thành 66% kế hoạch năm",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/kienlongbank-lai-hon-1368-ty-dong-sau-9-thang-hoan-thanh-66-ke-hoach-nam-35289143",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ xấu và lãi phải thu cùng tăng",
+        "en": "Bad loans and accrued interest are rising",
+        "cn": "不良贷款与应收利息双升"
+      },
+      "text": {
+        "vi": "Nợ xấu 9 tháng 2026 tăng 16,7% lên 1.557 tỷ đồng, tỷ lệ bao phủ giảm từ khoảng 88% còn 80,9%, lãi phải thu tăng 28% lên 2.121 tỷ đồng.",
+        "en": "Bad loans rose 16.7% to VND 1,557 bn in nine months of 2026, coverage fell from about 88% to 80.9% and accrued interest rose 28% to VND 2,121 bn.",
+        "cn": "2026年前9个月不良贷款增长16.7%至1.557万亿越南盾，拨备覆盖率由约88%降至80.9%，应收利息增长28%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Tín dụng của KienlongBank tăng 9,6%, cơ cấu cho vay dịch chuyển",
+          "url": "https://vnbusiness.vn/tin-dung-cua-kienlongbank-tang-96-co-cau-cho-vay-dich-chuyen.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dư nợ dồn mạnh vào ngành xây dựng",
+        "en": "Lending is heavily concentrated in construction",
+        "cn": "贷款高度集中于建筑业"
+      },
+      "text": {
+        "vi": "Cho vay xây dựng tăng 24,9% lên 41.093 tỷ đồng, chiếm 52,4% dư nợ, nên khó khăn của ngành này có thể đẩy nợ xấu và dự phòng tăng mạnh.",
+        "en": "Construction loans rose 24.9% to VND 41,093 bn, or 52.4% of the book, so stress in that sector could push bad loans and provisions up sharply.",
+        "cn": "建筑业贷款增长24.9%至41.093万亿越南盾，占贷款52.4%，该行业承压可能推高不良与拨备。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "KienlongBank lãi hơn 1.368 tỷ đồng sau 9 tháng, hoàn thành 66% kế hoạch năm",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/kienlongbank-lai-hon-1368-ty-dong-sau-9-thang-hoan-thanh-66-ke-hoach-nam-35289143",
+          "date": "2026-10-26"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Tín dụng của KienlongBank tăng 9,6%, cơ cấu cho vay dịch chuyển",
+          "url": "https://vnbusiness.vn/tin-dung-cua-kienlongbank-tang-96-co-cau-cho-vay-dich-chuyen.html"
+        }
+      ]
+    }
+  ]
+}

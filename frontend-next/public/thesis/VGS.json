@@ -1,0 +1,166 @@
+{
+  "symbol": "VGS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng ống thép năm 2027 tăng chậm hơn toàn ngành.",
+        "en": "Pipe volume growth lags the industry in 2027.",
+        "cn": "2027年钢管销量增速落后于全行业。"
+      },
+      "title": {
+        "vi": "Sản lượng ống thép tăng nhanh hơn toàn ngành",
+        "en": "Steel pipe volume is growing faster than the industry",
+        "cn": "钢管销量增速快于全行业"
+      },
+      "text": {
+        "vi": "Sản lượng ống thép bán ra năm 2025 tăng 26% trong khi toàn ngành tăng 6%, giữ vị trí top 4 với 7,39% thị phần. Đầu tư công vào cao tốc, sân bay và sự phục hồi nhà ở trong 2026 có thể tiếp tục nâng sản lượng, tận dụng công suất ống và tôn 600.000 tấn/năm.",
+        "en": "Pipe sales volume rose 26% in 2025 against 6% for the industry, keeping a top-four position with a 7.39% share. Public spending on expressways and airports and a housing recovery in 2026 could lift volumes on 600,000 tonnes a year of pipe and sheet capacity.",
+        "cn": "2025年钢管销量增长26%，全行业仅增6%，以7.39%的份额稳居前四。2026年高速公路、机场等公共投资和住房复苏有望继续推高销量，公司管材与板材年产能为60万吨。"
+      },
+      "sources": [
+        {
+          "publisher": "VG PIPE",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-18",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/21/1_vgs_2026_4_21_1bffa61_vi_baocaothuongnien_2025_.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lợi nhuận sau thuế một quý giảm so với cùng kỳ trong nửa đầu 2027.",
+        "en": "Quarterly after-tax profit falls year on year in the first half of 2027.",
+        "cn": "2027年上半年单季税后利润同比下降。"
+      },
+      "title": {
+        "vi": "Lãi từ liên doanh và kiểm soát đầu vào đỡ lợi nhuận",
+        "en": "Joint-venture income and input control support profit",
+        "cn": "合资收益与采购控本支撑利润"
+      },
+      "text": {
+        "vi": "Lợi nhuận sau thuế 9 tháng 2026 đạt gần 200 tỷ đồng, tăng khoảng 43%, trong đó công ty liên doanh, liên kết đóng góp gần 88 tỷ đồng. Ban cung ứng lập từ 2025 giúp giảm chi phí đầu vào, tạo thêm nền cho lợi nhuận mảng ống và tôn trong 2027.",
+        "en": "Nine-month 2026 after-tax profit reached nearly VND200bn, up about 43%, with joint ventures and associates contributing nearly VND88bn. A procurement department set up in 2025 has lowered input costs, adding support for pipe and sheet profit in 2027.",
+        "cn": "2026年前九个月税后利润近2000亿越南盾，增长约43%，其中合资联营企业贡献近880亿越南盾。2025年设立的采购部门降低了投入成本，为2027年管材与板材利润增添支撑。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Thị trường hồi phục, doanh nghiệp thép vẫn nặng gánh chi phí",
+          "date": "2026-11-03",
+          "url": "https://cafef.vn/thi-truong-hoi-phuc-doanh-nghiep-thep-van-nang-ganh-chi-phi-188261103175044438.chn"
+        },
+        {
+          "publisher": "VG PIPE",
+          "title": "Đại hội đồng cổ đông thường niên VGS 2026",
+          "url": "https://www.vgpipe.com.vn/dai-hoi-dong-co-dong-thuong-nien-vgs-2026-dot-pha-loi-nhuan-va-tam-nhin-quan-tri-he-thong/"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa ghi nhận doanh thu bán nhà từ dự án.",
+        "en": "No home sales revenue from the project is booked by end-2027.",
+        "cn": "到2027年底项目仍未确认售房收入。"
+      },
+      "title": {
+        "vi": "Khu đô thị Việt Đức Legend City mở thêm nguồn thu",
+        "en": "Viet Duc Legend City adds a new income stream",
+        "cn": "越德Legend City项目开辟新收入来源"
+      },
+      "text": {
+        "vi": "Dự án 62 ha, tổng vốn 6.269 tỷ đồng đã cất nóc tòa nhà ở xã hội đầu tiên tháng 2/2026. Vinaconex có thể góp đến 50% vốn đầu tư, giảm gánh tài chính; bán và bàn giao nhà có thể bổ sung dòng tiền trong 1-3 năm tới.",
+        "en": "The 62-hectare, VND6,269bn project topped out its first social housing tower in February 2026. Vinaconex can fund up to 50% of the investment, easing the burden; home sales and handovers could add cash over the next one to three years.",
+        "cn": "占地62公顷、总投资62690亿越南盾的项目首栋保障房已于2026年2月封顶。Vinaconex最多可出资50%，减轻资金压力；未来一至三年的房屋销售与交付有望带来现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "VG PIPE",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-18",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/21/1_vgs_2026_4_21_1bffa61_vi_baocaothuongnien_2025_.pdf"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Thép Việt Đức VG PIPE lên kế hoạch lãi giảm 51% trong năm 2026, về 124,5 tỷ đồng",
+          "url": "https://baodautu.vn/thep-viet-duc-vg-pipe-len-ke-hoach-lai-giam-51-trong-nam-2026-ve-1245-ty-dong-d556718.html"
+        },
+        {
+          "publisher": "Doanh nhân Pháp luật",
+          "title": "Ống thép Việt Đức (VGS) bắt tay Vinaconex (VCG) đẩy nhanh dự án 6.269 tỷ",
+          "date": "2025-11-11",
+          "url": "https://doanhnhan.baophapluat.vn/ong-thep-viet--duc-vgs-bat-tay-vinaconex-vcg-day-nhanh-du-an-6269-ty-bo-nhiem-nhan-su-cu-tu-vinaconex-88602.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vướng giải phóng mặt bằng làm chậm dự án bất động sản",
+        "en": "Land clearance problems delay the property project",
+        "cn": "征地难题拖慢地产项目"
+      },
+      "text": {
+        "vi": "Đơn giá đền bù giai đoạn 1 chưa được thống nhất và giá đất cụ thể chưa xác định, khiến công ty phải xin giãn tiến độ dự án vốn 6.269 tỷ đồng.",
+        "en": "Phase 1 compensation rates are unagreed and land prices unset, so the company plans to seek a schedule extension for the VND6,269bn project.",
+        "cn": "一期补偿单价未达成一致、具体地价尚未核定，公司拟为这一投资62690亿越南盾的项目申请延期。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Thép Việt Đức VG PIPE lên kế hoạch lãi giảm 51% trong năm 2026, về 124,5 tỷ đồng",
+          "url": "https://baodautu.vn/thep-viet-duc-vg-pipe-len-ke-hoach-lai-giam-51-trong-nam-2026-ve-1245-ty-dong-d556718.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cạnh tranh và giá thép biến động làm lãi mỏng",
+        "en": "Competition and steel price swings squeeze thin margins",
+        "cn": "竞争与钢价波动挤压微薄利润"
+      },
+      "text": {
+        "vi": "Công ty đặt kế hoạch lãi trước thuế 2026 chỉ 124,5 tỷ đồng, giảm khoảng 51% so với 2025, phản ánh cạnh tranh gay gắt và biến động giá nguyên liệu.",
+        "en": "The company planned only VND124.5bn of 2026 pre-tax profit, about 51% below 2025, reflecting fierce competition and volatile input prices.",
+        "cn": "公司2026年税前利润计划仅1245亿越南盾，较2025年下降约51%，反映竞争激烈和原料价格波动。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Thép Việt Đức VG PIPE lên kế hoạch lãi giảm 51% trong năm 2026, về 124,5 tỷ đồng",
+          "url": "https://baodautu.vn/thep-viet-duc-vg-pipe-len-ke-hoach-lai-giam-51-trong-nam-2026-ve-1245-ty-dong-d556718.html"
+        },
+        {
+          "publisher": "VG PIPE",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-18",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/21/1_vgs_2026_4_21_1bffa61_vi_baocaothuongnien_2025_.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dòng tiền kinh doanh suy giảm mạnh",
+        "en": "Operating cash flow has dropped sharply",
+        "cn": "经营现金流大幅下滑"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 chỉ khoảng 40 tỷ đồng, so với 609 tỷ đồng cùng kỳ, trong khi dự án bất động sản cần thêm vốn.",
+        "en": "Operating cash flow was only about VND40bn in 9M 2026 against VND609bn a year earlier, while the property project needs more capital.",
+        "cn": "2026年前九个月经营现金流仅约400亿越南盾，上年同期为6090亿越南盾，而地产项目仍需追加资金。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Thị trường hồi phục, doanh nghiệp thép vẫn nặng gánh chi phí",
+          "date": "2026-11-03",
+          "url": "https://cafef.vn/thi-truong-hoi-phuc-doanh-nghiep-thep-van-nang-ganh-chi-phi-188261103175044438.chn"
+        }
+      ]
+    }
+  ]
+}

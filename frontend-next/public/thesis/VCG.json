@@ -1,0 +1,169 @@
+{
+  "symbol": "VCG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu xây lắp năm 2027 thấp hơn năm 2026 hoặc giá trị hợp đồng còn lại dưới 15.000 tỷ đồng.",
+        "en": "2027 construction revenue falls below 2026, or the contract book drops under VND 15 trillion.",
+        "cn": "2027年施工收入低于2026年，或剩余合同额低于15万亿越南盾。"
+      },
+      "title": {
+        "vi": "Nguồn việc đầu tư công và FDI giữ nhịp xây lắp",
+        "en": "Public and FDI contracts keep construction busy",
+        "cn": "公共投资与外资项目支撑施工业务"
+      },
+      "text": {
+        "vi": "Hợp đồng chưa thực hiện khoảng 16.753 tỷ đồng vào tháng 4/2026, trong đó đầu tư công khoảng 10.900 tỷ đồng, gồm các dự án như sân bay Long Thành và Vành đai 4 Hà Nội. Công ty đặt mục tiêu ký mới 6.000-9.000 tỷ đồng trong 2026, tạo doanh thu cho 2027.",
+        "en": "Unexecuted contracts were about VND 16,753bn in April 2026, some VND 10,900bn of them publicly funded, with work such as Long Thanh airport and Hanoi Ring Road 4. The company targets VND 6,000-9,000bn of new wins in 2026, feeding 2027 revenue.",
+        "cn": "2026年4月未执行合同约167530亿越南盾，其中公共投资项目约109000亿，包括龙城机场和河内四环。公司目标2026年新签6万亿至9万亿越南盾，支撑2027年收入。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "VCG: Cập nhật ĐHCĐ 2026",
+          "date": "2026-04-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/20010"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "Vinaconex (VCG) báo lãi 9 tháng vượt mốc 1.000 tỷ đồng",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/vinaconex-vcg-bao-lai-9-thang-vuot-moc-1-000-ty-dong-hoan-thanh-98-muc-tieu-loi-nhuan-nam.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lợi nhuận gộp mảng sản xuất công nghiệp xuống dưới 35% trong năm 2027.",
+        "en": "Industrial production gross margin falls below 35% in 2027.",
+        "cn": "2027年工业生产毛利率降至35%以下。"
+      },
+      "title": {
+        "vi": "Mảng sản xuất công nghiệp có biên cao đang tăng trưởng",
+        "en": "The high-margin industrial segment is growing",
+        "cn": "高毛利的工业生产板块持续增长"
+      },
+      "text": {
+        "vi": "Mảng sản xuất công nghiệp đạt 996 tỷ đồng doanh thu trong 9 tháng 2026, tăng 24%, với lợi nhuận gộp 391 tỷ đồng và biên gộp 39,3%. Biên cao của mảng này giúp đỡ lợi nhuận khi xây lắp còn lãi mỏng.",
+        "en": "Industrial production brought in VND 996bn in 9M 2026, up 24%, with VND 391bn of gross profit at a 39.3% margin. The high margin supports earnings while construction margins stay thin.",
+        "cn": "2026年前九个月工业生产收入9960亿越南盾，增长24%，毛利3910亿，毛利率39.3%，在施工利润微薄时支撑集团盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Dòng tiền kinh doanh âm hơn 1.800 tỷ đồng, Vinaconex đang dồn vốn vào đâu?",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dong-tien-kinh-doanh-am-hon-1800-ty-dong-vinaconex-dang-don-von-vao-dau-35289547"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "Vinaconex (VCG) báo lãi 9 tháng vượt mốc 1.000 tỷ đồng",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/vinaconex-vcg-bao-lai-9-thang-vuot-moc-1-000-ty-dong-hoan-thanh-98-muc-tieu-loi-nhuan-nam.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 KCN Đông Anh chưa xong giải phóng mặt bằng giai đoạn 1 hoặc dự án 62 ha chưa được điều chỉnh quy hoạch.",
+        "en": "By end-2027 Dong Anh phase 1 land is not cleared or the 62 ha project lacks its planning change.",
+        "cn": "到2027年底Dong Anh一期未完成征地，或62公顷项目规划变更未获批。"
+      },
+      "title": {
+        "vi": "Quỹ đất khu công nghiệp và nhà ở là nguồn thu kế tiếp",
+        "en": "Industrial and housing land offers the next revenue source",
+        "cn": "工业与住宅用地提供后续收入来源"
+      },
+      "text": {
+        "vi": "Khu công nghiệp Đông Anh quy mô 300 ha, tổng đầu tư 6.338 tỷ đồng, đã có chủ trương đầu tư và quy hoạch 1/2.000; liên doanh 62 ha đang xin chuyển sang khoảng 20 tòa chung cư. Khi được triển khai, hai dự án bổ sung doanh thu ngoài xây lắp sau 2026.",
+        "en": "The 300 ha Dong Anh industrial park, a VND 6,338bn investment, has investment approval and a 1/2,000 plan; a 62 ha venture is seeking to switch to about 20 apartment blocks. Once under way, both would add non-construction revenue after 2026.",
+        "cn": "300公顷的Dong Anh工业园总投资63380亿越南盾，已获投资许可和1/2000规划；62公顷合资项目正申请改建约20栋公寓。两项目推进后将在2026年后增加施工以外的收入。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "VCG: Cập nhật ĐHCĐ 2026",
+          "date": "2026-04-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/20010"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vụ án đấu thầu liên quan hai cựu lãnh đạo",
+        "en": "Bidding case involving two former executives",
+        "cn": "涉两名前高管的招投标案件"
+      },
+      "text": {
+        "vi": "Hai cựu lãnh đạo bị tạm giam để điều tra vi phạm đấu thầu, gồm cáo buộc đưa tiền cho chủ đầu tư; đến tháng 4/2026 vụ việc chưa có kết luận.",
+        "en": "Two former executives were detained over alleged bidding violations, including payments to a project owner; the case had no conclusion by April 2026.",
+        "cn": "两名前高管因涉嫌招投标违规（含向业主行贿）被羁押，截至2026年4月案件尚无结论。"
+      },
+      "sources": [
+        {
+          "publisher": "Tuổi Trẻ",
+          "title": "Đại hội đồng cổ đông Vinaconex nóng với câu hỏi vụ cựu Chủ tịch bị bắt",
+          "date": "2026-04-25",
+          "url": "https://tuoitre.vn/dai-hoi-dong-co-dong-vinaconex-nong-voi-cau-hoi-vu-cuu-chu-tich-bi-bat-20260425100442541.htm"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "Vinaconex công bố thông tin bắt tạm giam lãnh đạo cấp cao",
+          "url": "https://vneconomy.vn/vinaconex-cong-bo-thong-tin-bat-tam-giam-lanh-dao-cap-cao.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoản cho vay lớn và dòng tiền kinh doanh âm",
+        "en": "Large loans outstanding and negative operating cash flow",
+        "cn": "大额放款与经营现金流为负"
+      },
+      "text": {
+        "vi": "Khoản cho vay 6.272 tỷ đồng, khoảng 22% tổng tài sản, chưa công bố bên vay; dòng tiền kinh doanh 9 tháng 2026 âm 1.822 tỷ đồng.",
+        "en": "Loans of VND 6,272bn, about 22% of assets, have undisclosed borrowers, and 9M 2026 operating cash flow was minus VND 1,822bn.",
+        "cn": "62720亿越南盾放款（约占总资产22%）未披露借款方，2026年前九个月经营现金流为负18220亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Dòng tiền kinh doanh âm hơn 1.800 tỷ đồng, Vinaconex đang dồn vốn vào đâu?",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dong-tien-kinh-doanh-am-hon-1800-ty-dong-vinaconex-dang-don-von-vao-dau-35289547"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lợi nhuận xây lắp mỏng do giá đầu vào",
+        "en": "Construction margins are thin as input costs rise",
+        "cn": "投入成本上涨使施工利润微薄"
+      },
+      "text": {
+        "vi": "Công ty chỉ đặt mục tiêu hòa vốn mảng xây lắp năm 2026 vì vật liệu, nhân công tăng giá; biên gộp 9 tháng giảm từ 13,2% còn 11,6%.",
+        "en": "The company only aims to break even in construction for 2026 as material and labour costs rise; 9M gross margin slid from 13.2% to 11.6%.",
+        "cn": "因材料和人工涨价，公司2026年施工业务仅以盈亏平衡为目标；前九个月毛利率由13.2%降至11.6%。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "VCG: Cập nhật ĐHCĐ 2026",
+          "date": "2026-04-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/20010"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý III/2026 - VCG",
+          "date": "2026-11-05",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261105_VCG_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "symbol": "BCM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Cây Trường và Bàu Bàng bổ sung đất cho thuê",
+        "en": "Cay Truong and Bau Bang add leasable land",
+        "cn": "Cay Truong与Bau Bang补充可租土地"
+      },
+      "text": {
+        "vi": "Hai dự án 700 ha và 380 ha khởi công tháng 5/2025. Sau định giá đất và hoàn thành hạ tầng, bàn giao đất cho khách có thể tạo doanh thu và thu tiền để thu hồi vốn đầu tư.",
+        "en": "The 700- and 380-hectare projects broke ground in May 2025. Once land pricing and infrastructure are complete, handovers can generate revenue and recover invested cash.",
+        "cn": "两个项目分别为700及380公顷，于2025年5月开工。土地定价和配套完成后，交地可确认收入并回收投入。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BCM - Cập nhật KQKD Q2.2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BCM_Cap_nhat_KQKD_Q2_2026_f8825f2881.pdf"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Nhà phát triển khu công nghiệp số 1 Việt Nam gánh hơn 26.000 tỷ đồng nợ vay, lợi nhuận 9T/2026 lao dốc 60%",
+          "date": "2026-11-02",
+          "url": "https://nguoiquansat.vn/nha-phat-trien-khu-cong-nghiep-so-1-viet-nam-ganh-hon-26-000-ty-dong-no-vay-loi-nhuan-9t-2026-lao-doc-60-325616.html"
+        },
+        {
+          "publisher": "Becamex",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://becamex.com.vn/wp-content/uploads/2026/04/BAO-CAO-THUONG-NIEN-NAM-2025.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Chưa xác định giá đất hoặc diện tích thuê đã ký chưa thể bàn giao.",
+        "en": "Land pricing remains unresolved or signed plots cannot be handed over.",
+        "cn": "土地价格未定，或已签约地块无法交付。"
+      }
+    },
+    {
+      "title": {
+        "vi": "VSIP mang thêm lợi nhuận liên doanh",
+        "en": "VSIP contributes associate earnings",
+        "cn": "VSIP贡献合资收益"
+      },
+      "text": {
+        "vi": "Lãi từ liên doanh, liên kết đạt 744,2 tỷ đồng trong nửa đầu 2026. VSIP Đà Nẵng có hơn 249 ha và dự kiến đón khách thuê từ quý 3/2028; lãi BCM tăng khi các đối tác thu được tiền thuê đủ bù chi phí đất và hạ tầng.",
+        "en": "Joint ventures and associates contributed VND744.2bn in H1 2026. VSIP Da Nang has over 249 hectares and targets tenants from Q3 2028. BCM benefits as associate rents cover land and infrastructure costs.",
+        "cn": "2026年上半年合资及联营收益为7,442亿越南盾。VSIP岘港逾249公顷，计划2028年三季度开始招商，租金覆盖地价和配套成本后可贡献收益。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BCM - Cập nhật KQKD Q2.2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BCM_Cap_nhat_KQKD_Q2_2026_f8825f2881.pdf"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Sembcorp-backed VSIP expands industrial park network across central Vietnam",
+          "date": "2026-11-16",
+          "url": "https://theinvestor.vn/sembcorp-backed-vsip-expands-industrial-park-network-across-central-vietnam-d20453.html"
+        }
+      ],
+      "driver": "roe",
+      "watch": {
+        "vi": "Lợi nhuận liên doanh giảm theo năm hoặc VSIP Đà Nẵng chậm thu hút khách sau quý 3/2028.",
+        "en": "Associate earnings fall year on year or VSIP Da Nang leasing slips past Q3 2028.",
+        "cn": "联营利润同比下降，或VSIP岘港招商晚于2028年三季度。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Nhà xưởng xây sẵn đa dạng dòng tiền thuê",
+        "en": "Ready-built factories diversify rent streams",
+        "cn": "预建厂房拓宽租金来源"
+      },
+      "text": {
+        "vi": "Dự án nhà xưởng BWID khoảng 1 triệu m² tại Bàu Bàng mở rộng được động thổ năm 2025. Cho thuê diện tích xây sẵn có thể mang thêm tiền thuê định kỳ nếu lấp đầy đủ để bù vốn xây dựng.",
+        "en": "The BWID ready-built factory project at Bau Bang Expanded, about 1 million square metres, broke ground in 2025. Leasing completed space can add recurring rent if occupancy covers development costs.",
+        "cn": "Bau Bang扩展区BWID预建厂房项目约100万平方米，2025年开工。建成空间出租达到足够入住率后，可贡献经常性租金并覆盖建设投入。"
+      },
+      "sources": [
+        {
+          "publisher": "Becamex",
+          "title": "Becamex IDC kiến tạo mô hình khu công nghiệp sinh thái",
+          "url": "https://becamex.com.vn/becamex-idc-kien-tao-mo-hinh-khu-cong-nghiep-sinh-thai-thong-minh-the-he-moi/"
+        }
+      ],
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Diện tích nhà xưởng ký thuê tăng chậm hơn diện tích hoàn thành.",
+        "en": "Factory space leased grows more slowly than completed floor space.",
+        "cn": "厂房签约面积增速低于竣工面积。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay lớn và chi phí vốn cao",
+        "en": "Debt and funding costs pressure earnings",
+        "cn": "借款规模及融资成本偏高"
+      },
+      "text": {
+        "vi": "Nợ vay cuối quý 3/2026 khoảng 26.259 tỷ đồng. Trái phiếu 1.200 tỷ đồng tháng 10 trả lãi 12,5%/năm trong bốn kỳ đầu, làm tăng áp lực trả lãi.",
+        "en": "Debt was about VND26.26 trillion at end-Q3 2026. An October VND1.2 trillion bond pays 12.5% a year for its first four periods, increasing interest pressure.",
+        "cn": "2026年三季度末借款约26.26万亿越南盾。10月发行的1.2万亿债券前四期票息为12.5%，加大利息压力。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Nhà phát triển khu công nghiệp số 1 Việt Nam gánh hơn 26.000 tỷ đồng nợ vay, lợi nhuận 9T/2026 lao dốc 60%",
+          "date": "2026-11-02",
+          "url": "https://nguoiquansat.vn/nha-phat-trien-khu-cong-nghiep-so-1-viet-nam-ganh-hon-26-000-ty-dong-no-vay-loi-nhuan-9t-2026-lao-doc-60-325616.html"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Becamex IDC (BCM) huy động thành công 1.200 tỷ đồng trái phiếu \"3 không\" để cơ cấu nợ",
+          "date": "2026-11-10",
+          "url": "https://www.tinnhanhchungkhoan.vn/becamex-idc-bcm-huy-dong-thanh-cong-1200-ty-dong-trai-phieu-3-khong-de-co-cau-no-post401109.html"
+        },
+        {
+          "publisher": "Becamex Group",
+          "title": "Nghị quyết phê duyệt hồ sơ chào bán trái phiếu BCML12602",
+          "date": "2026-10-21",
+          "url": "https://becamex.com.vn/wp-content/uploads/2026/10/20261021-BCM-NQ-HDQT-PHE-DUYET-HO-SO-CHAO-BAN-TRAI-PHIEU-DOANH-NGHIEP-MA-BCML12602.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chậm định giá đất trì hoãn ghi nhận",
+        "en": "Land pricing delays defer recognition",
+        "cn": "土地定价延误推迟确认收入"
+      },
+      "text": {
+        "vi": "Cây Trường và Bàu Bàng cần xác định giá đất. Chậm giải quyết làm kéo dài thời gian từ khi chi xây hạ tầng đến khi thu tiền thuê.",
+        "en": "Cay Truong and Bau Bang still need land pricing. Delays lengthen the time between infrastructure spending and collection of rents.",
+        "cn": "Cay Truong与Bau Bang仍待核定地价。审批拖延将延长配套支出到租金回款的周期。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "BCM - Cập nhật KQKD Q2.2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/BCM_Cap_nhat_KQKD_Q2_2026_f8825f2881.pdf"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Nhà phát triển khu công nghiệp số 1 Việt Nam gánh hơn 26.000 tỷ đồng nợ vay, lợi nhuận 9T/2026 lao dốc 60%",
+          "date": "2026-11-02",
+          "url": "https://nguoiquansat.vn/nha-phat-trien-khu-cong-nghiep-so-1-viet-nam-ganh-hon-26-000-ty-dong-no-vay-loi-nhuan-9t-2026-lao-doc-60-325616.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tăng vốn còn chờ duyệt",
+        "en": "Equity funding remains subject to approval",
+        "cn": "股权融资仍待审批"
+      },
+      "text": {
+        "vi": "Phương án giảm tỷ lệ vốn nhà nước từ 95,44% xuống khoảng 65% còn chờ phê duyệt. Chậm tăng vốn có thể khiến BCM tiếp tục dùng nguồn vay cho dự án.",
+        "en": "The proposal to reduce state ownership from 95.44% to about 65% awaits approval. Delay may leave BCM reliant on debt to fund projects.",
+        "cn": "国有持股比例拟从95.44%降至约65%，仍待审批。延误可能使BCM继续依赖借款建设项目。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Nhà phát triển khu công nghiệp số 1 Việt Nam gánh hơn 26.000 tỷ đồng nợ vay, lợi nhuận 9T/2026 lao dốc 60%",
+          "date": "2026-11-02",
+          "url": "https://nguoiquansat.vn/nha-phat-trien-khu-cong-nghiep-so-1-viet-nam-ganh-hon-26-000-ty-dong-no-vay-loi-nhuan-9t-2026-lao-doc-60-325616.html"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Becamex IDC (BCM) huy động thành công 1.200 tỷ đồng trái phiếu \"3 không\" để cơ cấu nợ",
+          "date": "2026-11-10",
+          "url": "https://www.tinnhanhchungkhoan.vn/becamex-idc-bcm-huy-dong-thanh-cong-1200-ty-dong-trai-phieu-3-khong-de-co-cau-no-post401109.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Becamex-related stocks slide as parent struggles to raise capital",
+          "date": "2026-09-25",
+          "url": "https://theinvestor.vn/becamex-related-stocks-slide-as-parent-struggles-to-raise-capital-d20090.html"
+        }
+      ]
+    }
+  ]
+}

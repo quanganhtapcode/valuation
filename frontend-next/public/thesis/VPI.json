@@ -1,0 +1,175 @@
+{
+  "symbol": "VPI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Thủy Nguyên có sản phẩm đã bán để bàn giao",
+        "en": "Thuy Nguyen sold units support further handovers",
+        "cn": "水源项目已售房源支持后续交付"
+      },
+      "text": {
+        "vi": "Vlasta Thủy Nguyên đã bán 339 sản phẩm đến cuối tháng 9/2026 và ghi nhận khoảng 577 tỷ đồng doanh thu trong 9 tháng. Nếu phần sản phẩm đang hoàn thiện tiếp tục được bàn giao trong 2027, công ty có thể chuyển tiền đặt trước thành doanh thu và lãi gộp.",
+        "en": "Vlasta Thuy Nguyen had sold 339 units by end-September 2026 and recognized about VND577bn of 9M revenue. Handing over more of the units under completion in 2027 could convert customer advances into revenue and gross profit.",
+        "cn": "截至2026年9月底，Vlasta Thủy Nguyên已售339套，前九个月确认收入约5,770亿越南盾。若2027年交付更多在建房源，可将客户预付款转为收入和毛利。"
+      },
+      "watch": {
+        "vi": "Không ghi nhận thêm doanh thu bàn giao Vlasta Thủy Nguyên trong 2027.",
+        "en": "No further Vlasta Thuy Nguyen handover revenue is recognized in 2027.",
+        "cn": "2027年Vlasta Thủy Nguyên无新增交付收入。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "VBSE",
+          "title": "Báo cáo cập nhật cổ phiếu VPI",
+          "url": "https://www.vbse.vn/khach-hang-ca-nhan/bao-cao-cap-nhat-co-phieu-vpi/"
+        },
+        {
+          "publisher": "iShareInvest",
+          "title": "VPI: Which projects drive growth?",
+          "date": "2026-12-01",
+          "url": "https://ishareinvest.com/en/insights/stock-insights/2026/12/vpi-doanh-thu-9-thang-tang-56-du-an-nao-dang-tao-da-cho-van-phu/"
+        },
+        {
+          "publisher": "VietVance",
+          "title": "VPI nine-month results",
+          "date": "2026-11-13",
+          "url": "https://vietvance.com/en/posts/vpi-stock-record-nine-month-profit-falls-4312"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phú Thuận bổ sung lợi nhuận bàn giao tại TP.HCM",
+        "en": "Phu Thuan adds an HCMC handover pipeline",
+        "cn": "Phú Thuận增加胡志明市交付利润来源"
+      },
+      "text": {
+        "vi": "Vlasta Premier Phú Thuận đã đạt khoảng 1.263 tỷ đồng doanh số và dự kiến bàn giao trong 2027. Nếu tiến độ xây dựng và nghiệm thu giữ đúng kế hoạch, hợp đồng đã bán có thể tạo doanh thu và lãi gộp tại TP.HCM.",
+        "en": "Vlasta Premier Phu Thuan had about VND1.26tn in presales and expects handovers in 2027. If construction and acceptance remain on schedule, contracted units could generate HCMC revenue and gross profit.",
+        "cn": "Vlasta Premier Phú Thuận已取得约1.26万亿越南盾预售额，计划于2027年交付。若工程建设及验收按期完成，已签约房源可贡献胡志明市项目收入和毛利。"
+      },
+      "watch": {
+        "vi": "Dự án Phú Thuận chưa ghi nhận doanh thu bàn giao đến hết 2027.",
+        "en": "Phu Thuan has yet to recognize handover revenue by end-2027.",
+        "cn": "到2027年底Phú Thuận项目仍无交付收入。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "VBSE",
+          "title": "Báo cáo cập nhật cổ phiếu VPI",
+          "url": "https://www.vbse.vn/khach-hang-ca-nhan/bao-cao-cap-nhat-co-phieu-vpi/"
+        },
+        {
+          "publisher": "iShareInvest",
+          "title": "VPI: Which projects drive growth?",
+          "date": "2026-12-01",
+          "url": "https://ishareinvest.com/en/insights/stock-insights/2026/12/vpi-doanh-thu-9-thang-tang-56-du-an-nao-dang-tao-da-cho-van-phu/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tân Kiên mở rộng nguồn dự án tại phía tây TP.HCM",
+        "en": "Tan Kien adds a development pipeline in western HCMC",
+        "cn": "新坚项目拓宽胡志明市西部开发储备"
+      },
+      "text": {
+        "vi": "Dự án Tân Kiên 9,79 ha được chấp thuận chủ trương đầu tư ngày 10/11/2026 với quy mô khoảng 5.500 căn hộ. Tiến triển về đất và giấy phép trong 2027 có thể mở đường cho doanh số bán trước, sau đó là lợi nhuận khi bàn giao.",
+        "en": "The 9.79-hectare Tan Kien project received investment approval on 10 November 2026 for about 5,500 apartments. Progress on land and permits in 2027 could pave the way for presales and later profit on handover.",
+        "cn": "占地9.79公顷的新坚项目于2026年11月10日获投资批准，规划约5,500套公寓。若2027年土地及许可手续取得进展，有望启动预售，并在后续交付时贡献利润。"
+      },
+      "watch": {
+        "vi": "Tân Kiên không hoàn thành thêm thủ tục đất hoặc giấy phép trong 2027.",
+        "en": "Tan Kien obtains no further land or permitting milestone in 2027.",
+        "cn": "2027年新坚项目土地或许可手续无新增进展。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "Dự án khu đô thị Tân Kiên được chấp thuận chủ trương đầu tư",
+          "url": "https://viettimes.vn/du-an-kdt-tan-kien-tphcm-duoc-chap-thuan-chu-truong-dau-tu-mo-them-du-dia-tang-truong-cho-van-phu-post208399.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tồn kho cao có thể tiếp tục giam vốn",
+        "en": "High inventory can keep cash tied up",
+        "cn": "高库存可能继续占用现金"
+      },
+      "text": {
+        "vi": "Tồn kho cuối quý III/2026 lên khoảng 6.941 tỷ đồng, tăng hơn 32% so với đầu năm. Nếu tiền khách hàng ứng trước không tăng cùng tốc độ, dòng tiền xây dựng có thể thiếu hụt.",
+        "en": "Inventory reached about VND6.94tn at end-Q3 2026, up over 32% year to date. If customer advances fail to keep pace, funding for construction can tighten.",
+        "cn": "2026年三季度末存货约6.94万亿越南盾，较年初增长逾32%。若客户预付款增速跟不上，施工资金可能趋紧。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "VPI gánh áp lực dòng tiền khi tồn kho vượt 6.600 tỷ đồng",
+          "url": "https://stockbiz.vn/tin-tuc/vpi-van-phu-ganh-ap-luc-dong-tien-khi-ton-kho-vuot-6600-ty-dong/41245150"
+        },
+        {
+          "publisher": "AsemconnectVietnam",
+          "title": "Van Phu gross profit rises in 9M 2026",
+          "url": "https://asemconnectvietnam.gov.vn/default.aspx?ID1=2&ID8=152644&ZID1=6"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đòn bẩy tăng sức ép trả lãi",
+        "en": "Leverage increases interest burden",
+        "cn": "高杠杆加重利息负担"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026 nợ vay khoảng 7.617 tỷ đồng, gấp khoảng 1,3 lần vốn chủ sở hữu. Chậm bàn giao trong 2027 có thể kéo dài thời gian vay và tăng chi phí lãi.",
+        "en": "Borrowings were about VND7.62tn at end-Q3 2026, or about 1.3 times equity. Handover delays in 2027 could extend borrowing and lift interest expense.",
+        "cn": "2026年三季度末借款约7.62万亿越南盾，相当于股东权益约1.3倍。若2027年交付推迟，借款期限和利息支出可能增加。"
+      },
+      "sources": [
+        {
+          "publisher": "iShareInvest",
+          "title": "VPI: Which projects drive growth?",
+          "date": "2026-12-01",
+          "url": "https://ishareinvest.com/en/insights/stock-insights/2026/12/vpi-doanh-thu-9-thang-tang-56-du-an-nao-dang-tao-da-cho-van-phu/"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "VPI gánh áp lực dòng tiền khi tồn kho vượt 6.600 tỷ đồng",
+          "url": "https://stockbiz.vn/tin-tuc/vpi-van-phu-ganh-ap-luc-dong-tien-khi-ton-kho-vuot-6600-ty-dong/41245150"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nguồn thu từ Hà Nội giảm sau bàn giao",
+        "en": "Hanoi project revenue may fade after handovers",
+        "cn": "河内项目交付后收入或回落"
+      },
+      "text": {
+        "vi": "TT39–40 đóng góp khoảng 480 tỷ đồng doanh thu 9 tháng đầu 2026 và đã hết tồn kho ghi nhận cuối quý II. Nếu dự án mới bàn giao chậm, doanh thu này sẽ khó được thay thế.",
+        "en": "TT39–40 contributed about VND480bn in 9M 2026 and had no inventory recorded at end-Q2. If newer handovers slip, that revenue could be difficult to replace.",
+        "cn": "TT39–40项目于2026年前九个月贡献约4,800亿越南盾收入，二季度末已无账面存货。若新项目交付延迟，相关收入缺口可能难以弥补。"
+      },
+      "sources": [
+        {
+          "publisher": "iShareInvest",
+          "title": "VPI: Which projects drive growth?",
+          "date": "2026-12-01",
+          "url": "https://ishareinvest.com/en/insights/stock-insights/2026/12/vpi-doanh-thu-9-thang-tang-56-du-an-nao-dang-tao-da-cho-van-phu/"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "VPI gánh áp lực dòng tiền khi tồn kho vượt 6.600 tỷ đồng",
+          "url": "https://stockbiz.vn/tin-tuc/vpi-van-phu-ganh-ap-luc-dong-tien-khi-ton-kho-vuot-6600-ty-dong/41245150"
+        }
+      ]
+    }
+  ]
+}

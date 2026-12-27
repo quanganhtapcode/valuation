@@ -1,0 +1,182 @@
+{
+  "symbol": "CHP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lãi sau thuế cả năm 2026 thấp hơn 240,4 tỷ đồng.",
+        "en": "Full-year 2026 net profit comes in below VND 240.4bn.",
+        "cn": "2026年全年税后利润低于2404亿越南盾。"
+      },
+      "title": {
+        "vi": "Mùa lũ quý IV tạo dư địa vượt kế hoạch lãi 2026",
+        "en": "Flood-season Q4 leaves room to beat the 2026 plan",
+        "cn": "四季度汛期有望带动超额完成全年计划"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 đạt 184,6 tỷ đồng, bằng khoảng 77% kế hoạch cả năm 240,4 tỷ đồng. Quý IV là mùa mưa ở miền Trung, nên nước về hồ có thể giúp công ty hoàn thành hoặc vượt kế hoạch.",
+        "en": "Net profit reached VND 184.6bn in 9M 2026, about 77% of the VND 240.4bn full-year plan. Fourth-quarter rains in central Vietnam could help the company meet or beat the target.",
+        "cn": "2026年前九个月税后利润为1846亿越南盾，约完成全年2404亿越南盾目标的77%。越南中部第四季度进入雨季，来水增加或帮助公司完成或超额完成目标。"
+      },
+      "sources": [
+        {
+          "publisher": "Thủy điện Miền Trung",
+          "title": "Báo cáo tài chính quý III/2026",
+          "date": "2026-10-20",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CHP/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf"
+        },
+        {
+          "publisher": "Thủy điện Miền Trung",
+          "title": "Nghị quyết ĐHĐCĐ thường niên 2026",
+          "date": "2026-04-28",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CHP/Nghi_quyet_ai_hoi_ong_co_ong_thuong_nien_nam_2026_.pdf"
+        },
+        {
+          "publisher": "VWEALTH",
+          "title": "Thủy điện Miền Trung: kế hoạch ĐHĐCĐ năm 2026",
+          "url": "https://vwealth.vn/co-nen-mua-co-phieu-chp-thuy-dien-mien-trung-khong-phan-tich/"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Dư nợ vay cuối 2027 không thấp hơn 327 tỷ đồng.",
+        "en": "Borrowings at end-2027 are not below VND 327bn.",
+        "cn": "2027年末借款余额未低于3270亿越南盾。"
+      },
+      "title": {
+        "vi": "Trả dần nợ vay làm chi phí lãi giảm mạnh",
+        "en": "Debt repayment sharply lowers interest costs",
+        "cn": "持续还债大幅降低利息支出"
+      },
+      "text": {
+        "vi": "Dư nợ vay giảm từ 387 tỷ đồng đầu năm còn 327 tỷ đồng ngày 30/9/2026. Chi phí lãi vay 9 tháng giảm từ 29 tỷ đồng còn 19,6 tỷ đồng; tiếp tục trả nợ sẽ để lại nhiều lợi nhuận hơn từ 2027.",
+        "en": "Borrowings fell from VND 387bn at the start of the year to VND 327bn at 30 September 2026. Nine-month interest expense dropped from VND 29bn to VND 19.6bn, and further repayment should leave more profit from 2027.",
+        "cn": "借款余额从年初的3870亿越南盾降至2026年9月30日的3270亿。前九个月利息支出从290亿降至196亿越南盾，继续还款有望从2027年起留存更多利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Thủy điện Miền Trung",
+          "title": "Báo cáo tài chính quý III/2026",
+          "date": "2026-10-20",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CHP/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf"
+        },
+        {
+          "publisher": "Tâm An Chứng Khoán",
+          "title": "CHP quý III/2026: báo cáo tài chính",
+          "url": "https://tamanchungkhoan.vn/phan-tich/chp-quy-3-2026-loi-nhuan-sau-thue-giam-15-6-co-tuc-da-tra-434-6-ty-gap-2-4-lan-loi-nhuan-9-thang"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức cho năm 2026 thấp hơn 18% mệnh giá.",
+        "en": "The 2026 dividend is below 18% of par value.",
+        "cn": "2026年度分红低于面值的18%。"
+      },
+      "title": {
+        "vi": "Dòng tiền thủy điện nuôi cổ tức tiền mặt",
+        "en": "Hydro cash flow funds cash dividends",
+        "cn": "水电现金流支撑现金分红"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 đạt gần 350 tỷ đồng, trong khi tiền cổ tức đã chi trong kỳ lên tới 434,6 tỷ đồng. Kế hoạch cổ tức 2026 là 18% mệnh giá, phấn đấu 20%, sau mức 28% cho năm 2025.",
+        "en": "Nine-month operating cash flow was nearly VND 350bn, while dividend cash payments in the period reached VND 434.6bn. The 2026 dividend plan is 18% of par, with an ambition of 20%, after 28% for 2025.",
+        "cn": "2026年前九个月经营现金流近3500亿越南盾，同期现金股利支出达到4346亿越南盾。2026年度计划按面值分红18%，力争达到20%，2025年度为28%。"
+      },
+      "sources": [
+        {
+          "publisher": "Thủy điện Miền Trung",
+          "title": "Nghị quyết ĐHĐCĐ thường niên 2026",
+          "date": "2026-04-28",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CHP/Nghi_quyet_ai_hoi_ong_co_ong_thuong_nien_nam_2026_.pdf"
+        },
+        {
+          "publisher": "Tâm An Chứng Khoán",
+          "title": "CHP quý III/2026: báo cáo tài chính",
+          "url": "https://tamanchungkhoan.vn/phan-tich/chp-quy-3-2026-loi-nhuan-sau-thue-giam-15-6-co-tuc-da-tra-434-6-ty-gap-2-4-lan-loi-nhuan-9-thang"
+        },
+        {
+          "publisher": "VWEALTH",
+          "title": "Thủy điện Miền Trung: kế hoạch ĐHĐCĐ năm 2026",
+          "url": "https://vwealth.vn/co-nen-mua-co-phieu-chp-thuy-dien-mien-trung-khong-phan-tich/"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phụ thuộc thủy văn, El Nino làm giảm nước về",
+        "en": "Weather dependence as El Nino cuts inflows",
+        "cn": "依赖来水，厄尔尼诺减少径流"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 giảm 26% còn 494,5 tỷ đồng và lãi giảm 39%, mùa khô kéo dài có thể làm 2027 thấp hơn nữa.",
+        "en": "9M 2026 revenue fell 26% to VND 494.5bn and profit 39%; a prolonged dry spell could push 2027 lower still.",
+        "cn": "2026年前九个月收入下降26%至4945亿越南盾，利润下降39%，若持续干旱，2027年可能进一步走低。"
+      },
+      "sources": [
+        {
+          "publisher": "Thủy điện Miền Trung",
+          "title": "Báo cáo tài chính quý III/2026",
+          "date": "2026-10-20",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CHP/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf"
+        },
+        {
+          "publisher": "Tâm An Chứng Khoán",
+          "title": "CHP quý III/2026: báo cáo tài chính",
+          "url": "https://tamanchungkhoan.vn/phan-tich/chp-quy-3-2026-loi-nhuan-sau-thue-giam-15-6-co-tuc-da-tra-434-6-ty-gap-2-4-lan-loi-nhuan-9-thang"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Sản lượng điện tập trung ở nhà máy A Lưới",
+        "en": "Generation is concentrated at A Luoi",
+        "cn": "发电量集中在阿雷电站"
+      },
+      "text": {
+        "vi": "A Lưới đóng góp khoảng 90% sản lượng theo kế hoạch 2026 (645,8/719,7 triệu kWh), nên sự cố hay thiếu nước tại đây ảnh hưởng toàn bộ.",
+        "en": "A Luoi provides about 90% of planned 2026 output (645.8 of 719.7 million kWh), so an outage or low water there hits the whole company.",
+        "cn": "阿雷电站约占2026年计划发电量的90%（6.458亿/7.197亿千瓦时），一旦停运或缺水将影响全公司。"
+      },
+      "sources": [
+        {
+          "publisher": "Thủy điện Miền Trung",
+          "title": "Nghị quyết ĐHĐCĐ thường niên 2026",
+          "date": "2026-04-28",
+          "url": "https://cdn.simplize.vn/simplizevn/report/CHP/Nghi_quyet_ai_hoi_ong_co_ong_thuong_nien_nam_2026_.pdf"
+        },
+        {
+          "publisher": "VWEALTH",
+          "title": "Thủy điện Miền Trung: kế hoạch ĐHĐCĐ năm 2026",
+          "url": "https://vwealth.vn/co-nen-mua-co-phieu-chp-thuy-dien-mien-trung-khong-phan-tich/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Điện mặt trời Cư Jút bị cắt giảm công suất",
+        "en": "Curtailment at the Cu Jut solar plant",
+        "cn": "居杰光伏电站限电"
+      },
+      "text": {
+        "vi": "Quý IV/2025 nhà máy Cư Jút bị cắt giảm công suất và bức xạ thấp, khiến cả sản lượng lẫn doanh thu điện mặt trời giảm.",
+        "en": "Curtailment and weak sunlight at Cu Jut reduced both solar output and revenue in Q4 2025.",
+        "cn": "2025年四季度居杰电站遭限电且光照偏弱，光伏发电量和收入双双下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Lãi vượt 92% kế hoạch năm, Thủy điện Miền Trung chốt tạm ứng cổ tức",
+          "date": "2026-02-26",
+          "url": "https://doanhnhan.baophapluat.vn/lai-vuot-92-ke-hoach-nam-thuy-dien-mien-trung-chp-chot-chi-gan-160-ty-dong-tam-ung-co-tuc.html"
+        }
+      ]
+    }
+  ]
+}

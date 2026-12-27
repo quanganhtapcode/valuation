@@ -1,0 +1,178 @@
+{
+  "symbol": "SGP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Lãi từ liên doanh theo quý; giảm so với cùng kỳ trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Quarterly income from the ventures; a year-on-year fall in 2027 would weaken the thesis.",
+        "cn": "跟踪合资公司季度收益；2027年同比下降则削弱论点。"
+      },
+      "title": {
+        "vi": "Liên doanh nước sâu Cái Mép là động lực lãi chính",
+        "en": "Cai Mep deep-water ventures drive profit",
+        "cn": "盖梅深水合资码头驱动利润"
+      },
+      "text": {
+        "vi": "Lãi từ các khoản góp vốn 9 tháng 2026 tăng 39% lên 265 tỷ đồng. Năm 2025 các liên doanh đều vượt kế hoạch, riêng SSIT lãi 562,9 tỷ đồng và CMIT lãi 12,7 triệu USD; lỗ lũy kế của SSIT còn khoảng 362 tỷ, tạo dư địa cải thiện tiếp.",
+        "en": "Income from equity investments rose 39% to VND265bn in 9M 2026. In 2025 the ventures beat plan, with SSIT earning VND562.9bn and CMIT USD12.7m; SSIT’s accumulated loss was down to about VND362bn, leaving room to improve further.",
+        "cn": "2026年前9个月投资收益增39%至2650亿越南盾。2025年各合资码头均超额完成计划，SSIT盈利5629亿越南盾、CMIT盈利1270万美元；SSIT累计亏损降至约3620亿，仍有改善空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Bến nước sâu tiếp sức cho đà tăng lợi nhuận ngành cảng biển",
+          "url": "https://vietstock.vn/2026/11/ben-nuoc-sau-tiep-suc-cho-da-tang-loi-nhuan-nganh-cang-bien-737-1517986.htm"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "SGP tính đường dài với cảng quốc tế Cần Giờ",
+          "url": "https://24hmoney.vn/news/sgp-tinh-duong-dai-voi-cang-quoc-te-can-gio-c1a2735403.html"
+        },
+        {
+          "publisher": "Cảng Sài Gòn",
+          "title": "Báo cáo của HĐQT tại ĐHĐCĐ thường niên 2026",
+          "date": "2026-04-02",
+          "url": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Khởi công Cần Giờ; chưa khởi công đến cuối 2027 sẽ làm yếu luận điểm.",
+        "en": "Construction start at Can Gio; no start by end-2027 would weaken the thesis.",
+        "cn": "跟踪芹耶项目开工；到2027年底仍未开工则削弱论点。"
+      },
+      "title": {
+        "vi": "Góp 15% cảng trung chuyển Cần Giờ cùng MSC",
+        "en": "A 15% share of the Can Gio port with MSC",
+        "cn": "与MSC合作持股15%建芹耶港"
+      },
+      "text": {
+        "vi": "Liên danh VIMC, Cảng Sài Gòn và TIL thuộc MSC được chấp thuận tháng 4/2026 cho dự án 128.873 tỷ đồng. SGP dự kiến góp khoảng 2.899 tỷ đồng, gần 868 tỷ trong 2026-2030, gắn với nguồn hàng trung chuyển của hãng tàu lớn khi cảng hoạt động.",
+        "en": "VIMC, Saigon Port and MSC’s TIL won approval in April 2026 for the VND128.9 trillion project. SGP plans about VND2,899bn of equity, nearly VND868bn in 2026-2030, linking it to a major shipping line’s transshipment cargo once open.",
+        "cn": "VIMC、西贡港与MSC旗下TIL的联合体于2026年4月获批建设投资128.873万亿越南盾的项目。SGP拟出资约2.899万亿，其中近8680亿在2026至2030年投入，投产后可承接大型班轮公司的中转货量。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Bắt tay gã khổng lồ số 1 thế giới, Việt Nam bứt phá với siêu cảng gần 5 tỷ USD",
+          "date": "2026-10-26",
+          "url": "https://cafef.vn/bat-tay-ga-khong-lo-so-1-the-gioi-viet-nam-but-pha-voi-sieu-cang-gan-5-ty-usd-tam-voc-hiem-co-dna-188261026141139697.chn"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Cảng Sài Gòn trình cổ đông phương án góp vốn làm siêu cảng Cần Giờ",
+          "url": "https://mekongasean.vn/cang-sai-gon-tri-nh-co-dong-phuong-an-gop-von-lam-sieu-cang-can-gio-53938.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng hợp nhất 2026 so với 13,25 triệu tấn và lãi của cảng Hiệp Phước; quay lại lỗ sẽ làm yếu luận điểm.",
+        "en": "2026 throughput against 13.25 million tonnes and the gateway port’s result; a return to losses would weaken the thesis.",
+        "cn": "跟踪2026年吞吐量能否达1325万吨及门户港盈亏；重现亏损则削弱论点。"
+      },
+      "title": {
+        "vi": "Cảng cửa ngõ Hiệp Phước bù dần công suất phải di dời",
+        "en": "The Hiep Phuoc gateway port is filling the gap",
+        "cn": "协福门户港逐步填补产能缺口"
+      },
+      "text": {
+        "vi": "Công ty con Cảng cửa ngõ Sài Gòn năm 2025 đạt doanh thu vượt kế hoạch 60% và lãi 7,7 tỷ đồng thay vì lỗ 54,7 tỷ như kế hoạch. Năm 2026 công ty đầu tư thiết bị, mở rộng kho bãi tại đây, hướng tới sản lượng hợp nhất 13,25 triệu tấn.",
+        "en": "The Saigon Gateway Port subsidiary beat its 2025 revenue plan by 60% and earned VND7.7bn against a planned loss of VND54.7bn. In 2026 the company is adding equipment and yards there, aiming for 13.25 million tonnes of consolidated throughput.",
+        "cn": "子公司西贡门户港2025年营收超计划60%，盈利77亿越南盾，而原计划亏损547亿。2026年公司在该港添置设备、扩建堆场，目标合并吞吐量1325万吨。"
+      },
+      "sources": [
+        {
+          "publisher": "Cảng Sài Gòn",
+          "title": "Báo cáo của HĐQT tại ĐHĐCĐ thường niên 2026",
+          "date": "2026-04-02",
+          "url": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Di dời và thu hẹp bến làm mảng tự khai thác hụt thu",
+        "en": "Relocation and lost berths erode own operations",
+        "cn": "搬迁与泊位缩减削弱自营业务"
+      },
+      "text": {
+        "vi": "Cảng nội đô đã di dời, Tân Thuận bị thu hẹp vì cầu Thủ Thiêm 4, bến phao có thể mất 30-40% công suất; lãi gộp quý 3/2026 còn 73 tỷ đồng.",
+        "en": "Inner-city berths have moved, a new bridge is squeezing Tan Thuan and buoy capacity may fall 30-40%; Q3 2026 gross profit was VND73bn.",
+        "cn": "市区港区已搬迁，新桥建设压缩Tan Thuan港区，浮筒泊位产能或减30%至40%；2026年三季度毛利仅730亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Cảng Sài Gòn",
+          "title": "Báo cáo của HĐQT tại ĐHĐCĐ thường niên 2026",
+          "date": "2026-04-02",
+          "url": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Cảng Sài Gòn (SGP) cho phép 5 công ty con tham gia chào giá thuê kho bãi Nhà Rồng Khánh Hội",
+          "date": "2026-12-02",
+          "url": "https://www.tinnhanhchungkhoan.vn/cang-sai-gon-sgp-cho-phep-5-cong-ty-con-tham-gia-chao-gia-thue-kho-bai-nha-rong-khanh-hoi-post402479.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Có thể mất tư cách công ty đại chúng",
+        "en": "Public company status is at risk",
+        "cn": "公众公司资格面临取消"
+      },
+      "text": {
+        "vi": "Cổ đông nhỏ chỉ nắm 8,35%, dưới mức tối thiểu 10%; nếu không khắc phục trong một năm, SGP có thể bị hủy tư cách đại chúng và rời sàn.",
+        "en": "Minority holders own only 8.35%, under the 10% minimum; if not fixed within a year, SGP may lose public status and leave the exchange.",
+        "cn": "小股东仅持股8.35%，低于10%下限；若一年内未解决，SGP可能被取消公众公司资格并退市。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "Cảng Sài Gòn không đáp ứng điều kiện công ty đại chúng",
+          "url": "https://vneconomy.vn/cang-sai-gon-khong-dap-ung-dieu-kien-cong-ty-dai-chung.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn góp lớn cho Cần Giờ, tiến độ chưa chắc chắn",
+        "en": "Large Can Gio outlay with uncertain timing",
+        "cn": "芹耶出资大、进度不确定"
+      },
+      "text": {
+        "vi": "Phần góp khoảng 2.900 tỷ đồng là lớn so với vốn chủ 3.214 tỷ đồng cuối 2025; chậm khởi công hoặc thu xếp vốn khó sẽ đẩy lùi lợi ích.",
+        "en": "The planned VND2,900bn stake is large against VND3,214bn of equity at end-2025; a late start or funding strain would push back returns.",
+        "cn": "拟出资约2.900万亿越南盾，相对2025年末3.214万亿权益规模很大；开工延迟或筹资困难将推后回报。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Bắt tay gã khổng lồ số 1 thế giới, Việt Nam bứt phá với siêu cảng gần 5 tỷ USD",
+          "date": "2026-10-26",
+          "url": "https://cafef.vn/bat-tay-ga-khong-lo-so-1-the-gioi-viet-nam-but-pha-voi-sieu-cang-gan-5-ty-usd-tam-voc-hiem-co-dna-188261026141139697.chn"
+        },
+        {
+          "publisher": "Cảng Sài Gòn",
+          "title": "Báo cáo của HĐQT tại ĐHĐCĐ thường niên 2026",
+          "date": "2026-04-02",
+          "url": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf"
+        },
+        {
+          "publisher": "Cảng Sài Gòn",
+          "title": "Tờ trình góp vốn thành lập doanh nghiệp liên doanh đầu tư Cảng trung chuyển quốc tế Cần Giờ",
+          "url": "https://owa.hnx.vn/ftp/cims/2026/4_W1/000000016098065_VN_13_To_trinh_gop_von_TL_lien_doanh_SIGP.pdf",
+          "date": "2026-04-01"
+        }
+      ]
+    }
+  ]
+}

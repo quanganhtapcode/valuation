@@ -1,0 +1,159 @@
+{
+  "symbol": "AAA",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu sản phẩm bao bì năm 2027 không tăng so với 2026.",
+        "en": "Packaging revenue for 2027 fails to grow from 2026.",
+        "cn": "2027年包装产品收入较2026年没有增长。"
+      },
+      "title": {
+        "vi": "Nhà máy bao bì mới thêm sản lượng túi zip và màng bọc",
+        "en": "A new packaging plant adds zip bag and cling film volume",
+        "cn": "新包装工厂增加拉链袋与保鲜膜产量"
+      },
+      "text": {
+        "vi": "Dự án vốn 945,75 tỷ đồng có công suất 22.500 tấn bao bì nhựa và 3.500 tấn bao bì phân hủy sinh học, dự kiến vận hành từ quý 3/2026. Sản lượng bao bì được dự báo tăng 5,4% mỗi năm giai đoạn 2026–2030.",
+        "en": "The VND 945.75 billion project is sized at 22,500 tonnes of plastic and 3,500 tonnes of biodegradable packaging, scheduled to run from Q3 2026. Packaging volume is forecast to grow 5.4% a year over 2026–2030.",
+        "cn": "投资9457.5亿越南盾的项目年产能为塑料包装2.25万吨、可降解包装3500吨，计划2026年第三季度投产。2026至2030年包装销量预计年均增长5.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "AAA: Triển vọng dài hạn cải thiện nhờ hai nhà máy nhựa bao bì và nhựa kỹ thuật mới",
+          "date": "2026-04-20",
+          "url": "https://cdn.simplize.vn/simplizevn/report/AAA/mua_bao_cao_cap_nhat_dinh_gia_fpts_20_04_2026.pdf"
+        },
+        {
+          "publisher": "Nhựa An Phát Xanh",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-15",
+          "url": "https://new.bsc.com.vn/News/NewsAttachedFile/1308876"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 nhà máy mới chưa sản xuất hoặc doanh thu linh kiện điện – điện tử không tăng.",
+        "en": "By end-2027 the new plant is not producing, or electronics parts revenue has not grown.",
+        "cn": "到2027年底新厂仍未投产，或电子零部件收入未增长。"
+      },
+      "title": {
+        "vi": "Mở rộng An Trung đón nhu cầu linh kiện điện tử",
+        "en": "An Trung expansion targets demand for electronics parts",
+        "cn": "安忠扩产承接电子零部件需求"
+      },
+      "text": {
+        "vi": "Sau khi di dời về KCN An Phát 1, dự án An Trung có công suất 15.500 tấn/năm, khoảng 1,5 lần mảng nhựa kỹ thuật hiện tại, dự kiến chạy giai đoạn đầu từ quý 4/2026. Khách hàng hướng tới là các nhà sản xuất điện tử vốn nước ngoài.",
+        "en": "After moving to An Phat 1 park, the An Trung project is sized at 15,500 tonnes a year, about 1.5 times the current engineering plastics business, with a first phase due from Q4 2026 to serve foreign electronics makers.",
+        "cn": "迁至安发1号工业园后，安忠项目年产能1.55万吨，约为现有工程塑料业务的1.5倍，首期预计2026年第四季度投产，面向外资电子厂商。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "AAA: Triển vọng dài hạn cải thiện nhờ hai nhà máy nhựa bao bì và nhựa kỹ thuật mới",
+          "date": "2026-04-20",
+          "url": "https://cdn.simplize.vn/simplizevn/report/AAA/mua_bao_cao_cap_nhat_dinh_gia_fpts_20_04_2026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp cả năm 2027 xuống dưới 14%.",
+        "en": "Full-year 2027 gross margin drops below 14%.",
+        "cn": "2027年全年毛利率跌破14%。"
+      },
+      "title": {
+        "vi": "Cơ cấu nghiêng về sản xuất giúp biên gộp tăng",
+        "en": "A shift towards manufacturing lifts gross margin",
+        "cn": "业务向制造倾斜推升毛利率"
+      },
+      "text": {
+        "vi": "9 tháng 2026, doanh thu bán sản phẩm tăng 13,6% trong khi thương mại hạt nhựa giảm 54,2%, đưa biên gộp từ khoảng 13,7% lên 16,1%. Lợi nhuận sau thuế đạt 525 tỷ đồng, tăng 45,1%.",
+        "en": "In 9M 2026 product sales rose 13.6% while resin trading fell 54.2%, lifting gross margin from about 13.7% to 16.1%. Net profit rose 45.1% to VND 525 billion.",
+        "cn": "2026年前九个月产品销售收入增长13.6%，树脂贸易下降54.2%，毛利率由约13.7%升至16.1%。税后利润增长45.1%至5250亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Nhựa An Phát Xanh (AAA) bị truy thu, phạt thuế gần 2,8 tỷ đồng, nợ vay tăng 15%",
+          "url": "https://thuongtruong.com.vn/news/nhua-an-phat-xanh-aaa-bi-truy-thu-phat-thue-gan-28-ty-dong-no-vay-tang-15-173063.html"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "An Phát Bioplastics: Lãi tăng mạnh, dòng tiền đầu tư âm gần 1.450 tỷ đồng",
+          "url": "https://moneyf.vn/an-phat-bioplastics-lai-tang-manh-dong-tien-dau-tu-h1sqkd11"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay và vốn đầu tư lớn gây sức ép chi phí",
+        "en": "Debt and heavy capital spending add cost pressure",
+        "cn": "债务与大额资本开支增加成本压力"
+      },
+      "text": {
+        "vi": "Nợ vay khoảng 3.486 tỷ đồng ngày 30/9/2026, chi phí lãi vay 9 tháng tăng lên 135,05 tỷ đồng và dòng tiền đầu tư âm 1.448,8 tỷ đồng.",
+        "en": "Debt was about VND 3,486 billion on 30 September 2026, nine-month interest expense rose to VND 135.05 billion and investing cash flow was negative VND 1,448.8 billion.",
+        "cn": "2026年9月30日借款约3.486万亿越南盾，前九个月利息支出升至1350.5亿越南盾，投资现金流为-1.4488万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "An Phát Bioplastics: Lãi tăng mạnh, dòng tiền đầu tư âm gần 1.450 tỷ đồng",
+          "url": "https://moneyf.vn/an-phat-bioplastics-lai-tang-manh-dong-tien-dau-tu-h1sqkd11"
+        },
+        {
+          "publisher": "Thương Trường",
+          "title": "Nhựa An Phát Xanh (AAA) bị truy thu, phạt thuế gần 2,8 tỷ đồng, nợ vay tăng 15%",
+          "url": "https://thuongtruong.com.vn/news/nhua-an-phat-xanh-aaa-bi-truy-thu-phat-thue-gan-28-ty-dong-no-vay-tang-15-173063.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá hạt nhựa và rào cản thương mại Mỹ",
+        "en": "Resin prices and US trade barriers",
+        "cn": "树脂价格与美国贸易壁垒"
+      },
+      "text": {
+        "vi": "Hạt nhựa PE, PP, PVC biến động hoặc thiếu nguồn, cùng kết quả điều tra dư thừa công suất theo Mục 301 của Mỹ, có thể giảm sản lượng và biên lãi.",
+        "en": "Swings or shortages in PE, PP and PVC resin, plus the outcome of the US Section 301 excess-capacity investigation, could cut volume and margins.",
+        "cn": "PE、PP、PVC树脂价格波动或短缺，以及美国301条款产能过剩调查结果，可能压低销量与利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "AAA: Triển vọng dài hạn cải thiện nhờ hai nhà máy nhựa bao bì và nhựa kỹ thuật mới",
+          "date": "2026-04-20",
+          "url": "https://cdn.simplize.vn/simplizevn/report/AAA/mua_bao_cao_cap_nhat_dinh_gia_fpts_20_04_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn chảy sang bất động sản tại Mỹ ngoài ngành chính",
+        "en": "Capital heading into non-core US property",
+        "cn": "资金投向美国非主业房地产"
+      },
+      "text": {
+        "vi": "Công ty con dự kiến rót 20 triệu USD, hơn 510 tỷ đồng, mua cổ phần một công ty bất động sản Mỹ, tăng rủi ro phân tán vốn.",
+        "en": "A subsidiary plans to put USD 20 million, over VND 510 billion, into a US property company, raising the risk of capital being spread too thin.",
+        "cn": "子公司拟出资2000万美元（逾5100亿越南盾）入股一家美国房地产公司，增加资金分散风险。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Nhựa An Phát Xanh (AAA) muốn rót hơn 510 tỷ đồng thâu tóm một công ty bất động sản tại Mỹ",
+          "url": "https://nguoiquansat.vn/nhua-an-phat-xanh-aaa-muon-rot-hon-510-ty-dong-thau-tom-mot-cong-ty-bat-dong-san-tai-my-326692.html"
+        }
+      ]
+    }
+  ]
+}

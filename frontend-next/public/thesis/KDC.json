@@ -1,0 +1,176 @@
+{
+  "symbol": "KDC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp và doanh thu từng quý 2027. Biên gộp xuống dưới 19,4% thì luận điểm yếu đi.",
+        "en": "Track quarterly revenue and gross margin in 2027. A gross margin below 19.4% would weaken the thesis.",
+        "cn": "跟踪2027年各季收入和毛利率。若毛利率低于19.4%，论点减弱。"
+      },
+      "title": {
+        "vi": "Mảng thực phẩm cải thiện cả doanh thu và biên gộp",
+        "en": "Food operations improve in both sales and margin",
+        "cn": "食品主业收入与毛利率双升"
+      },
+      "text": {
+        "vi": "Doanh thu thuần 9 tháng 2026 đạt 6.916 tỷ đồng, tăng 5%. Riêng quý 3, biên gộp lên 20,3% từ 19,4% và lãi gộp tăng 10,6% lên 522,5 tỷ đồng; duy trì được sẽ giảm dần sự phụ thuộc vào lãi đầu tư từ 2027.",
+        "en": "Net revenue rose 5% to VND 6,916 bn in 9M 2026. In Q3 gross margin reached 20.3% from 19.4% and gross profit rose 10.6% to VND 522.5 bn; sustaining this would reduce reliance on investment gains from 2027.",
+        "cn": "2026年前九个月净收入69160亿越南盾，增5%。第三季度毛利率由19.4%升至20.3%，毛利增10.6%至5225亿；若能保持，自2027年起对投资收益的依赖将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Tập đoàn KIDO (KDC): Lợi nhuận quý III tăng gấp 4 lần nhờ thương vụ thoái vốn mảng kem",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-kido-kdc-loi-nhuan-quy-iii-tang-gap-4-lan-nho-thuong-vu-thoai-von-mang-kem.html",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi lãi từ đơn vị vận hành Vạn Hạnh Mall. Cả năm 2027 thấp hơn 80 tỷ đồng thì luận điểm yếu đi.",
+        "en": "Track profit from the Van Hanh Mall operator. Below VND 80 bn for full-year 2027 would weaken the thesis.",
+        "cn": "跟踪万行购物中心运营方的收益。若2027全年低于800亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Trung tâm thương mại bổ sung nguồn thu ngoài thực phẩm",
+        "en": "Shopping malls add income beyond food",
+        "cn": "购物中心带来食品之外的收益"
+      },
+      "text": {
+        "vi": "Sau khi nắm quyền chi phối Hùng Vương Plaza năm 2024, công ty mua 40,05% đơn vị vận hành Vạn Hạnh Mall năm 2025. Riêng khoản này mang về 40 tỷ đồng lãi liên kết nửa đầu 2026, bổ sung nguồn thu lặp lại cho các năm tới.",
+        "en": "After taking control of Hung Vuong Plaza in 2024, the group bought 40.05% of the Van Hanh Mall operator in 2025. That stake added VND 40 bn of associate profit in H1 2026, a recurring income source for coming years.",
+        "cn": "公司2024年取得雄王广场控股权，2025年收购万行购物中心运营方40.05%股权。该股权2026年上半年贡献联营收益400亿越南盾，为今后提供经常性收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "KIDO Group (KDC) announces three strategic pillars for future growth",
+          "url": "https://en.vietstock.vn/2026/05/kido-group-kdc-announces-three-strategic-pillars-for-future-growth-962-634329.htm",
+          "date": "2026-05-29"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "KIDO lấn sân giải trí, mở cơ hội tăng trưởng mới hậu thoái vốn mảng kem",
+          "url": "https://stockbiz.vn/tin-tuc/kido-lan-san-giai-tri-mo-co-hoi-tang-truong-moi-hau-thoai-von-mang-kem/42155950",
+          "date": "2026-10-07"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Lãi trước thuế bán niên của KIDO (KDC) tăng mạnh sau soát xét",
+          "url": "https://doanhnhan.baophapluat.vn/lai-truoc-thue-ban-nien-cua-kido-kdc-tang-manh-sau-soat-xet.html",
+          "date": "2026-09-03"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi việc chi trả cổ tức 1.000 đồng/cổ phiếu và phương án giảm vốn trong 2027. Hoãn chi trả sẽ làm yếu luận điểm.",
+        "en": "Track payment of the VND 1,000 dividend and the capital reduction in 2027. A postponement would weaken the thesis.",
+        "cn": "跟踪2027年每股1,000越南盾股利支付与减资进展。若推迟支付，论点减弱。"
+      },
+      "title": {
+        "vi": "Mua lại cổ phiếu và cổ tức tiền mặt tăng phần của cổ đông",
+        "en": "Buyback and cash dividends raise the per-share claim",
+        "cn": "回购与现金分红提升每股权益"
+      },
+      "text": {
+        "vi": "Công ty đã mua lại 13,46 triệu cổ phiếu trong tháng 6/2026, còn 276,3 triệu cổ phiếu lưu hành, nên cùng mức lợi nhuận thì lãi mỗi cổ phiếu cao hơn. Đại hội 2026 cũng thông qua cổ tức tiền mặt 1.000 đồng/cổ phiếu.",
+        "en": "The company bought back 13.46 million shares in June 2026, leaving 276.3 million outstanding, which lifts earnings per share for the same profit. The 2026 meeting also approved a VND 1,000 per share cash dividend.",
+        "cn": "公司2026年6月回购1346万股，流通股降至2.763亿股，同等利润下每股收益更高。2026年股东大会还通过每股1,000越南盾现金股利。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Tập đoàn Kido (KDC): Nhận án phạt từ UBCKNN, lợi nhuận 9 tháng vẫn bứt phá nhờ thoái vốn",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-kido-kdc-nhan-an-phat-tu-ubcknn-loi-nhuan-9-thang-van-but-pha-151-nho-thoai-von.html",
+          "date": "2026-11-07"
+        },
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "KIDO lấy sản xuất, liên doanh và M&A làm trụ cột tăng trưởng",
+          "url": "https://thitruongtaichinhtiente.vn/kido-lay-san-xuat-lien-doanh-va-m-a-lam-tru-cot-tang-truong-83227.html",
+          "date": "2026-05-29"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận còn dựa nhiều vào lãi thoái vốn",
+        "en": "Profit still relies heavily on disposal gains",
+        "cn": "利润仍高度依赖处置收益"
+      },
+      "text": {
+        "vi": "Lãi quý 3/2026 chủ yếu đến từ bán vốn mảng kem, nay không còn là công ty liên kết; năm 2025 lãi gộp chưa đủ bù chi phí bán hàng và quản lý.",
+        "en": "Q3 2026 profit came mainly from selling part of the ice cream unit, no longer an associate; in 2025 gross profit did not cover selling and admin costs.",
+        "cn": "2026年第三季度利润主要来自出售冰淇淋业务股权，该公司已不再是联营企业；2025年毛利不足以覆盖销售和管理费用。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Tập đoàn KIDO (KDC): Lợi nhuận quý III tăng gấp 4 lần nhờ thương vụ thoái vốn mảng kem",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-kido-kdc-loi-nhuan-quy-iii-tang-gap-4-lan-nho-thuong-vu-thoai-von-mang-kem.html",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "KIDO lấn sân giải trí, mở cơ hội tăng trưởng mới hậu thoái vốn mảng kem",
+          "url": "https://stockbiz.vn/tin-tuc/kido-lan-san-giai-tri-mo-co-hoi-tang-truong-moi-hau-thoai-von-mang-kem/42155950",
+          "date": "2026-10-07"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay cao trong khi tiền mặt giảm mạnh",
+        "en": "Debt is high while cash has fallen sharply",
+        "cn": "债务偏高而现金大幅减少"
+      },
+      "text": {
+        "vi": "Vay nợ 3.833 tỷ đồng tại 30/6/2026, lãi vay quý 2 tăng 31%, còn tiền và tương đương tiền giảm 71% so với đầu năm, còn 450 tỷ đồng.",
+        "en": "Debt was VND 3,833 bn at 30 June 2026 and Q2 interest rose 31%, while cash and equivalents fell 71% from the start of the year to VND 450 bn.",
+        "cn": "2026年6月30日借款38330亿越南盾，第二季度利息增31%，现金及等价物较年初降71%至4500亿。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "BCTC Quý 2/2026 KDC",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bctc-quy-22026-kdc-q1-bu-dap-q2-luy-ke-loi-nhuan-sau-thue-cong-ty-me-dat-712-ty-dong-35255337",
+          "date": "2026-07-31"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Lãi trước thuế bán niên của KIDO (KDC) tăng mạnh sau soát xét",
+          "url": "https://doanhnhan.baophapluat.vn/lai-truoc-thue-ban-nien-cua-kido-kdc-tang-manh-sau-soat-xet.html",
+          "date": "2026-09-03"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá nguyên liệu dầu ăn và tỷ giá bào mòn biên lãi",
+        "en": "Cooking oil input costs and the dollar threaten margins",
+        "cn": "食用油原料与汇率威胁利润率"
+      },
+      "text": {
+        "vi": "Dầu ăn chiếm hơn 80% doanh thu, nên giá nguyên liệu nhập khẩu, cước vận chuyển và tỷ giá USD/VND tăng có thể làm giảm biên lãi.",
+        "en": "Cooking oil is over 80% of revenue, so higher imported input prices, freight costs or a stronger dollar could cut margins.",
+        "cn": "食用油占收入80%以上，进口原料价格、运费或美元汇率上涨都可能压低利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "KIDO lấy sản xuất, liên doanh và M&A làm trụ cột tăng trưởng",
+          "url": "https://thitruongtaichinhtiente.vn/kido-lay-san-xuat-lien-doanh-va-m-a-lam-tru-cot-tang-truong-83227.html",
+          "date": "2026-05-29"
+        }
+      ]
+    }
+  ]
+}

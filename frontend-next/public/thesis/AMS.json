@@ -1,0 +1,164 @@
+{
+  "symbol": "AMS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu thuần nửa đầu 2027 thấp hơn cùng kỳ 2026.",
+        "en": "H1 2027 net revenue falls below H1 2026.",
+        "cn": "2027年上半年净收入低于2026年同期。"
+      },
+      "title": {
+        "vi": "Đơn hàng chế tạo xuất khẩu nâng doanh thu",
+        "en": "Export fabrication orders lift revenue",
+        "cn": "出口制造订单推升收入"
+      },
+      "text": {
+        "vi": "Doanh thu gia công, chế tạo quý III/2026 tăng 219%, đưa doanh thu thuần đạt 1.009 tỷ đồng, tăng 60%. Ngày 8/12/2026, công ty khởi công chế tạo 2.405 tấn kết cấu thép cho khách hàng Nooter/Eriksen, giao sang Mỹ, nối tiếp khối lượng việc.",
+        "en": "Fabrication revenue jumped 219% in Q3 2026, taking net revenue up 60% to VND 1,009 bn. On 8 December 2026 work began on 2,405 tonnes of steel structures for Nooter/Eriksen, bound for the US, extending the workload.",
+        "cn": "2026年三季度制造收入增长219%，净收入增长60%至1.009万亿越南盾。2026年12月8日开始为Nooter/Eriksen制造2405吨钢结构并运往美国，工作量得以延续。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Lợi nhuận gấp 8 lần cùng kỳ nhờ xuất khẩu",
+          "date": "2026-11-05",
+          "url": "https://cafef.vn/loi-nhuan-gap-8-lan-cung-ky-nho-xuat-khau-co-phieu-cua-cong-ty-chuyen-che-tao-nhung-ket-cau-thep-khong-lo-bat-ngo-co-bien-188261105083004338.chn"
+        },
+        {
+          "publisher": "AMECC",
+          "title": "AMECC khởi công chế tạo 2.405 tấn kết cấu Dự án Independence",
+          "date": "2026-12-08",
+          "url": "https://amecc.com.vn/gia-cong-che-tao/le-khoi-cong-du-an-independence-amecc-nooter-eriksen-n3452.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lãi gộp quý xuống dưới 10% trong 2027.",
+        "en": "Quarterly gross margin drops below 10% in 2027.",
+        "cn": "2027年单季毛利率跌破10%。"
+      },
+      "title": {
+        "vi": "Máy móc mới nâng biên lãi gộp",
+        "en": "New equipment lifts gross margin",
+        "cn": "新设备提升毛利率"
+      },
+      "text": {
+        "vi": "Biên lãi gộp quý III/2026 đạt 14% so với 7% cùng kỳ; tỷ lệ giá vốn mảng chế tạo giảm từ 88% xuống 79% nhờ đầu tư thêm máy móc và năng suất cao hơn. Lợi nhuận sau thuế 9 tháng đạt 117 tỷ đồng, gấp 3,5 lần cùng kỳ.",
+        "en": "Gross margin reached 14% in Q3 2026 against 7% a year earlier, as added machinery and higher productivity cut the fabrication cost ratio from 88% to 79%. Nine-month after-tax profit was VND 117 bn, 3.5 times a year earlier.",
+        "cn": "新增设备和效率提升使制造业务成本率从88%降至79%，2026年三季度毛利率达14%，上年同期为7%。前九个月税后利润1170亿越南盾，为上年同期3.5倍。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Lợi nhuận gấp 8 lần cùng kỳ nhờ xuất khẩu",
+          "date": "2026-11-05",
+          "url": "https://cafef.vn/loi-nhuan-gap-8-lan-cung-ky-nho-xuat-khau-co-phieu-cua-cong-ty-chuyen-che-tao-nhung-ket-cau-thep-khong-lo-bat-ngo-co-bien-188261105083004338.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 không công bố thêm dự án module mới nào.",
+        "en": "No new module project announced by end-2027.",
+        "cn": "到2027年底未公布任何新模块项目。"
+      },
+      "title": {
+        "vi": "Liên doanh module với Samsung E&A mở dự án quốc tế",
+        "en": "Module venture with Samsung E&A opens global work",
+        "cn": "与三星E&A的模块合资开拓国际项目"
+      },
+      "text": {
+        "vi": "Công ty lập liên doanh module GMC cùng Samsung E&A tại Hải Phòng; ngày 30/11/2026 đã xuất đợt module cuối từ đây cho dự án nhiên liệu sinh học tại Malaysia. Năng lực này giúp nhận các gói module lớn; khoản đầu tư vào GMC đã góp vào lãi quý II/2026.",
+        "en": "GMC is the company's Hai Phong module venture with Samsung E&A; the last modules for a Malaysian biofuel project left its yard on 30 November 2026. The capability helps win large module packages, and the GMC investment added to Q2 2026 profit.",
+        "cn": "公司与三星E&A在海防合资设立模块公司GMC，2026年11月30日马来西亚生物燃料项目末批模块从该基地发运。该能力有助于承接大型模块订单，对GMC的投资已增厚2026年二季度利润。"
+      },
+      "sources": [
+        {
+          "publisher": "AMECC",
+          "title": "Lễ Final Load-Out dự án Phoenix Biorefinery",
+          "date": "2026-12-01",
+          "url": "https://amecc.com.vn/gia-cong-che-tao/amecc-le-final-load-out-du-an-phoenix-biorefinery-n3443.html"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "AMECC JSC: Pioneering Integration into Global Value Chain",
+          "date": "2025-05-15",
+          "url": "https://vccinews.com/news/60312/amecc-jsc-pioneering-integration-into-global-value-chain.html"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Cơ khí Xây dựng AMECC sắp chi 18 tỷ trả cổ tức",
+          "date": "2026-09-07",
+          "url": "https://vietstock.vn/2026/09/co-khi-xay-dung-amecc-sap-chi-18-ty-tra-co-tuc-738-1489382.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dòng tiền âm và nợ vay cao",
+        "en": "Negative cash flow and heavy debt",
+        "cn": "现金流为负且负债高"
+      },
+      "text": {
+        "vi": "9 tháng 2026 dòng tiền kinh doanh âm hơn 736 tỷ đồng, tồn kho tăng 83% lên 2.065 tỷ đồng và nợ vay 2.429 tỷ đồng, gấp khoảng 2,5 lần vốn chủ.",
+        "en": "Operating cash flow was minus VND 736 bn in 9M 2026, inventory rose 83% to VND 2,065 bn and debt reached VND 2,429 bn, about 2.5 times equity.",
+        "cn": "2026年前九个月经营现金流净流出超7360亿越南盾，存货增83%至2.065万亿越南盾，借款2.429万亿越南盾，约为净资产2.5倍。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Lợi nhuận gấp 8 lần cùng kỳ nhờ xuất khẩu",
+          "date": "2026-11-05",
+          "url": "https://cafef.vn/loi-nhuan-gap-8-lan-cung-ky-nho-xuat-khau-co-phieu-cua-cong-ty-chuyen-che-tao-nhung-ket-cau-thep-khong-lo-bat-ngo-co-bien-188261105083004338.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu bị cảnh báo vì khoản đầu tư tại Myanmar",
+        "en": "Warning status over the Myanmar investment",
+        "cn": "缅甸投资致股票被警示"
+      },
+      "text": {
+        "vi": "Khoản khoảng 155 tỷ đồng tại liên doanh Myanmar tạm dừng khiến kiểm toán ngoại trừ 3 năm liền; nếu phải trích lập, lợi nhuận và vốn chủ sẽ giảm.",
+        "en": "About VND 155 bn in a suspended Myanmar venture drew qualified audits for three years running; a write-down would cut profit and equity.",
+        "cn": "停工的缅甸合资项目约1550亿越南盾投资使审计连续三年出具保留意见，若计提减值将减少利润和净资产。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Cơ khí Xây dựng AMECC sắp chi 18 tỷ trả cổ tức",
+          "date": "2026-09-07",
+          "url": "https://vietstock.vn/2026/09/co-khi-xay-dung-amecc-sap-chi-18-ty-tra-co-tuc-738-1489382.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí lãi vay tăng nhanh",
+        "en": "Interest costs rising fast",
+        "cn": "利息支出快速上升"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay quý III/2026 gần 43 tỷ đồng, gần gấp đôi cùng kỳ; nếu dự án chậm nghiệm thu hay lãi suất tăng, phần lãi còn lại sẽ bị bào mòn.",
+        "en": "Q3 2026 interest expense nearly doubled to about VND 43 bn; slow project acceptance or higher rates would eat into the remaining profit.",
+        "cn": "2026年三季度利息支出近430亿越南盾，同比几乎翻倍；若项目验收放缓或利率上升，利润将被进一步侵蚀。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Lợi nhuận gấp 8 lần cùng kỳ nhờ xuất khẩu",
+          "date": "2026-11-05",
+          "url": "https://cafef.vn/loi-nhuan-gap-8-lan-cung-ky-nho-xuat-khau-co-phieu-cua-cong-ty-chuyen-che-tao-nhung-ket-cau-thep-khong-lo-bat-ngo-co-bien-188261105083004338.chn"
+        }
+      ]
+    }
+  ]
+}

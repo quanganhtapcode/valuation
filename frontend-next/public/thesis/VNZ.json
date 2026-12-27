@@ -1,0 +1,172 @@
+{
+  "symbol": "VNZ",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Giá trị nạp game theo quý trong 2027 giảm so với cùng kỳ sẽ làm yếu luận điểm.",
+        "en": "A year-on-year fall in quarterly game bookings during 2027 would weaken the thesis.",
+        "cn": "若2027年单季游戏流水同比下降，论点将减弱。"
+      },
+      "title": {
+        "vi": "Trò chơi trực tuyến tăng trưởng, tạo doanh thu gối đầu",
+        "en": "Online games grow and build deferred revenue",
+        "cn": "网络游戏增长并积累递延收入"
+      },
+      "text": {
+        "vi": "Doanh thu game 9 tháng 2026 tăng 24% lên 6.075 tỷ đồng, riêng quý III giá trị nạp đạt 2.550 tỷ đồng, tăng 10%. Doanh thu chưa thực hiện gần 3.590 tỷ đồng, chủ yếu từ game, sẽ được ghi nhận dần trong các kỳ sau.",
+        "en": "Game revenue rose 24% to VND 6,075 bn in 9M 2026, and Q3 bookings grew 10% to VND 2,550 bn. Unearned revenue of nearly VND 3,590 bn, mostly from games, will be recognised in later periods.",
+        "cn": "2026年前九个月游戏收入增长24%至60750亿越南盾，三季度流水增长10%至25500亿越南盾。近35900亿越南盾递延收入主要来自游戏，将在后续期间确认。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Mỗi ngày thu hơn 22 tỷ đồng từ game, VNG (VNZ) bất ngờ báo lãi nghìn tỷ sau 5 năm thua lỗ",
+          "url": "https://moneyf.vn/moi-ngay-thu-hon-22-ty-dong-tu-game-vng-vnz-bat-ng-3u9qdv5l"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Tập đoàn đứng sau Zalo lãi hơn 1.000 tỷ đồng, hé lộ khoản lãi gần 320 tỷ từ một thương vụ, AI Cloud tăng trưởng 160%",
+          "url": "https://cafef.vn/tap-doan-dung-sau-zalo-lai-hon-1000-ty-dong-he-lo-khoan-lai-gan-320-ty-tu-mot-thuong-vu-ai-cloud-tang-truong-160-188261031155942886.chn",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tăng trưởng doanh thu Zalo và AI xuống dưới 20% trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Zalo and AI revenue growth falling below 20% in 2027 would weaken the thesis.",
+        "cn": "若2027年Zalo与AI收入增速降至20%以下，论点将减弱。"
+      },
+      "title": {
+        "vi": "Zalo, AI và thanh toán mở thêm nguồn thu lớn",
+        "en": "Zalo, AI and payments broaden revenue",
+        "cn": "Zalo、AI与支付拓宽收入来源"
+      },
+      "text": {
+        "vi": "Quý III/2026 doanh thu Zalo và AI tăng 59% lên 711 tỷ đồng, Zalopay tăng 89% lên 291 tỷ đồng. Với 82,6 triệu người dùng Zalo hàng tháng và AI Cloud tăng 160%, các mảng này có thể giảm dần sự phụ thuộc vào game trong 2027.",
+        "en": "In Q3 2026 Zalo and AI revenue rose 59% to VND 711 bn and Zalopay 89% to VND 291 bn. With 82.6 million monthly Zalo users and AI Cloud revenue up 160%, these units can reduce reliance on games through 2027.",
+        "cn": "2026年三季度Zalo与AI收入增长59%至7110亿越南盾，Zalopay增长89%至2910亿越南盾。Zalo月活8260万、AI云收入增长160%，有望在2027年降低对游戏的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Tập đoàn đứng sau Zalo lãi hơn 1.000 tỷ đồng, hé lộ khoản lãi gần 320 tỷ từ một thương vụ, AI Cloud tăng trưởng 160%",
+          "url": "https://cafef.vn/tap-doan-dung-sau-zalo-lai-hon-1000-ty-dong-he-lo-khoan-lai-gan-320-ty-tu-mot-thuong-vu-ai-cloud-tang-truong-160-188261031155942886.chn",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Mỗi ngày thu hơn 22 tỷ đồng từ game, VNG (VNZ) bất ngờ báo lãi nghìn tỷ sau 5 năm thua lỗ",
+          "url": "https://moneyf.vn/moi-ngay-thu-hon-22-ty-dong-tu-game-vng-vnz-bat-ng-3u9qdv5l"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp dưới 38% hoặc có quý lỗ trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Gross margin under 38% or any loss-making quarter in 2027 would weaken the thesis.",
+        "cn": "若2027年毛利率低于38%或任一季度亏损，论点将减弱。"
+      },
+      "title": {
+        "vi": "Kiểm soát chi phí đưa lợi nhuận trở lại",
+        "en": "Cost discipline has restored profitability",
+        "cn": "成本控制推动扭亏为盈"
+      },
+      "text": {
+        "vi": "Biên gộp 9 tháng 2026 tăng từ khoảng 38% lên hơn 42%, chi phí bán hàng quý III giảm 14% trong khi doanh thu tăng 22%. Lãi sau thuế 9 tháng đạt 1.013 tỷ đồng sau lỗ cùng kỳ, mở đường cho năm có lãi đầu tiên sau nhiều năm lỗ.",
+        "en": "9M 2026 gross margin rose from about 38% to over 42%, and Q3 selling costs fell 14% while revenue grew 22%. 9M net profit was VND 1,013 bn against a year-earlier loss, pointing to the first profitable year after several losses.",
+        "cn": "2026年前九个月毛利率从约38%升至42%以上，三季度销售费用下降14%而收入增长22%。前九个月税后利润10130亿越南盾，上年同期亏损，多年亏损后有望首次全年盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Mỗi ngày thu hơn 22 tỷ đồng từ game, VNG (VNZ) bất ngờ báo lãi nghìn tỷ sau 5 năm thua lỗ",
+          "url": "https://moneyf.vn/moi-ngay-thu-hon-22-ty-dong-tu-game-vng-vnz-bat-ng-3u9qdv5l"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Tập đoàn đứng sau Zalo lãi hơn 1.000 tỷ đồng, hé lộ khoản lãi gần 320 tỷ từ một thương vụ, AI Cloud tăng trưởng 160%",
+          "url": "https://cafef.vn/tap-doan-dung-sau-zalo-lai-hon-1000-ty-dong-he-lo-khoan-lai-gan-320-ty-tu-mot-thuong-vu-ai-cloud-tang-truong-160-188261031155942886.chn",
+          "date": "2026-10-31"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vốn chủ mỏng, đầu tư hạ tầng AI tốn kém",
+        "en": "Thin equity and costly AI infrastructure spending",
+        "cn": "净资产薄弱且AI基建投入大"
+      },
+      "text": {
+        "vi": "Nợ phải trả 11.694 tỷ đồng trên tổng tài sản 12.963 tỷ đồng cuối quý III/2026, trong khi chi đầu tư tài sản 9 tháng lên 1.391 tỷ đồng, gấp 7 lần.",
+        "en": "Liabilities were VND 11,694 bn of VND 12,963 bn in total assets at end-Q3 2026, while 9M capital spending jumped sevenfold to VND 1,391 bn.",
+        "cn": "2026年三季度末总资产129630亿越南盾中负债达116940亿越南盾，前九个月资本开支增至7倍，达13910亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Tập đoàn đứng sau Zalo lãi hơn 1.000 tỷ đồng, hé lộ khoản lãi gần 320 tỷ từ một thương vụ, AI Cloud tăng trưởng 160%",
+          "url": "https://cafef.vn/tap-doan-dung-sau-zalo-lai-hon-1000-ty-dong-he-lo-khoan-lai-gan-320-ty-tu-mot-thuong-vu-ai-cloud-tang-truong-160-188261031155942886.chn",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Một phần lãi 2026 đến từ đánh giá lại",
+        "en": "Part of 2026 profit is a revaluation gain",
+        "cn": "2026年部分利润来自重估收益"
+      },
+      "text": {
+        "vi": "Khoảng 319,5 tỷ đồng lãi kế toán từ việc mất quyền kiểm soát VNG Data Center không kèm tiền và khó lặp lại; công ty liên kết còn lỗ khoảng 91 tỷ đồng.",
+        "en": "About VND 319.5 bn of book gain from ceding control of VNG Data Center brought little matching cash and may not recur; associates also lost about VND 91 bn.",
+        "cn": "因失去VNG数据中心控制权确认的约3195亿越南盾账面收益并非等额现金且难以重复；联营公司另亏损约910亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Tập đoàn đứng sau Zalo lãi hơn 1.000 tỷ đồng, hé lộ khoản lãi gần 320 tỷ từ một thương vụ, AI Cloud tăng trưởng 160%",
+          "url": "https://cafef.vn/tap-doan-dung-sau-zalo-lai-hon-1000-ty-dong-he-lo-khoan-lai-gan-320-ty-tu-mot-thuong-vu-ai-cloud-tang-truong-160-188261031155942886.chn",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Mỗi ngày thu hơn 22 tỷ đồng từ game, VNG (VNZ) bất ngờ báo lãi nghìn tỷ sau 5 năm thua lỗ",
+          "url": "https://moneyf.vn/moi-ngay-thu-hon-22-ty-dong-tu-game-vng-vnz-bat-ng-3u9qdv5l"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Siết dữ liệu cá nhân và game nước ngoài suy giảm",
+        "en": "Data rules for Zalo and shrinking overseas games",
+        "cn": "Zalo数据监管与海外游戏下滑"
+      },
+      "text": {
+        "vi": "Cơ quan cạnh tranh đã yêu cầu sửa cách áp dụng điều khoản dữ liệu của Zalo, còn giá trị nạp game quốc tế quý III/2026 giảm 23%.",
+        "en": "The competition authority has required changes to how Zalo applies its data terms, and overseas game bookings fell 23% in Q3 2026.",
+        "cn": "竞争主管机构已要求调整Zalo数据条款的执行方式，2026年三季度海外游戏流水下降23%。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Vietnam's competition watchdog asks Zalo to revise user terms, allow opt-out",
+          "url": "https://theinvestor.vn/vietnams-competition-watchdog-asks-zalo-to-revise-user-terms-allow-opt-out-d18003.html",
+          "date": "2025-12-31"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Tập đoàn đứng sau Zalo lãi hơn 1.000 tỷ đồng, hé lộ khoản lãi gần 320 tỷ từ một thương vụ, AI Cloud tăng trưởng 160%",
+          "url": "https://cafef.vn/tap-doan-dung-sau-zalo-lai-hon-1000-ty-dong-he-lo-khoan-lai-gan-320-ty-tu-mot-thuong-vu-ai-cloud-tang-truong-160-188261031155942886.chn",
+          "date": "2026-10-31"
+        }
+      ]
+    }
+  ]
+}

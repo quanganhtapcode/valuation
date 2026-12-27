@@ -1,0 +1,173 @@
+{
+  "symbol": "VND",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Cho vay ký quỹ có dư địa phục hồi",
+        "en": "Margin lending has room to recover",
+        "cn": "融资融券余额有恢复空间"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026, dư nợ cho vay khoảng 12.232 tỷ đồng, thấp hơn mức 14.844 tỷ đồng cùng kỳ 2025. Nếu thanh khoản thị trường hồi phục trong 2027, công ty có thể mở rộng dư nợ trên vốn hiện có và tăng thu lãi khi chênh lệch lãi suất dương.",
+        "en": "The loan book stood at VND12.23tn at end-Q3 2026 versus VND14.84tn a year earlier. A trading recovery in 2027 could let the broker put existing capital back to work and lift lending earnings if spreads remain positive.",
+        "cn": "2026年三季度末贷款余额约12.23万亿越南盾，低于上年同期的14.84万亿。若2027年交易流动性回升，公司可利用现有资本扩大贷款，在利差保持为正时增加利息收入。"
+      },
+      "watch": {
+        "vi": "Dư nợ cho vay vẫn thấp hơn 12.232 tỷ đồng vào cuối 2027.",
+        "en": "The loan book remains below VND12.23tn at end-2027.",
+        "cn": "到2027年底贷款余额仍低于12.23万亿越南盾。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VND Q3/2026 Earnings Update",
+          "date": "2026-10-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VND_Q3_2026_Business_Results_Update.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "VND (Q3/2026) · Thị phần môi giới tiếp tục thu hẹp",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vnd-capnhat26q3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giảm phải thu khó đòi giúp bớt áp lực dự phòng",
+        "en": "A smaller troubled receivable lowers provision risk",
+        "cn": "问题应收款减少缓解拨备压力"
+      },
+      "text": {
+        "vi": "Phải thu khó đòi với Trung Nam Construction giảm từ 1.835 xuống 43 tỷ đồng trong nửa đầu 2026, đi kèm hoàn nhập khoảng 332 tỷ đồng. Dư nợ phải thu thấp hơn hạn chế khả năng phát sinh thêm chi phí dự phòng từ riêng khoản này trong 2027.",
+        "en": "The troubled Trung Nam Construction receivable fell from VND1.84tn to VND43bn in H1 2026, with about VND332bn in provisions reversed. The smaller balance limits further provisioning risk on this specific receivable in 2027.",
+        "cn": "2026年上半年，Trung Nam Construction问题应收款由1.84万亿降至430亿越南盾，并转回约3,320亿越南盾拨备。余额下降有助降低2027年该笔应收款的新增拨备风险。"
+      },
+      "watch": {
+        "vi": "Phải thu khó đòi với Trung Nam Construction tăng lại trên 43 tỷ đồng trong 2027.",
+        "en": "The troubled Trung Nam Construction receivable rises above VND43bn in 2027.",
+        "cn": "2027年该笔Trung Nam Construction问题应收款回升至430亿越南盾以上。"
+      },
+      "driver": "capital",
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Q3 2026 Financial Statements",
+          "date": "2026-10-20",
+          "url": "https://www.vndirect.com.vn/20261020-VND-Financial-Statements-Quarter-3.2026.upweb_.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "VND Q3/2026 Earnings Update",
+          "date": "2026-10-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VND_Q3_2026_Business_Results_Update.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Danh mục trái phiếu hỗ trợ thu nhập đầu tư",
+        "en": "Bond portfolio supports investment income",
+        "cn": "债券组合支撑投资收入"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026, trái phiếu chiếm 49,9% danh mục tài sản tài chính 29.608 tỷ đồng. Trái phiếu và công cụ tiền tệ đem lại 189 tỷ đồng lãi giao dịch đã thực hiện trong quý. Nếu tín dụng ổn định, danh mục có thể tạo thu lãi và lãi giao dịch trong 2027.",
+        "en": "Bonds represented 49.9% of the VND29.61tn financial portfolio at end-Q3 2026. Bonds and money-market instruments earned VND189bn in realized quarterly gains. If credit quality holds, the portfolio can generate interest and trading income in 2027.",
+        "cn": "2026年三季度末，债券占29.61万亿越南盾金融资产组合的49.9%。债券及货币市场工具单季实现交易净收益1,890亿越南盾。若信用质量稳定，2027年该组合可继续贡献利息和交易收入。"
+      },
+      "watch": {
+        "vi": "Lãi đã thực hiện từ trái phiếu và công cụ tiền tệ chuyển âm trong 2027.",
+        "en": "Realized gains on bonds and money-market instruments turn negative in 2027.",
+        "cn": "2027年债券及货币市场工具实现净收益转负。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Q3 2026 Financial Statements",
+          "date": "2026-10-20",
+          "url": "https://www.vndirect.com.vn/20261020-VND-Financial-Statements-Quarter-3.2026.upweb_.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "VND Q3/2026 Earnings Update",
+          "date": "2026-10-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VND_Q3_2026_Business_Results_Update.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Mất thị phần kéo giảm lãi môi giới",
+        "en": "Shrinking market share hurts brokerage profit",
+        "cn": "经纪市场份额下滑拖累利润"
+      },
+      "text": {
+        "vi": "Thị phần môi giới HOSE quý III/2026 giảm còn 3,90%, từ 5,42% cùng kỳ. Nếu thị phần giảm tiếp trong 2027, tăng thanh khoản toàn thị trường có thể không đủ bù doanh thu phí.",
+        "en": "HOSE brokerage market share fell from 5.42% to 3.90% year on year in Q3 2026. Further losses in 2027 could offset the fee benefit of higher market turnover.",
+        "cn": "2026年三季度HOSE经纪市场份额从上年同期5.42%降至3.90%。若2027年继续下滑，全市场成交回暖带来的手续费增量可能被抵消。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VND Q3/2026 Earnings Update",
+          "date": "2026-10-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VND_Q3_2026_Business_Results_Update.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "VND (Q3/2026) · Thị phần môi giới tiếp tục thu hẹp",
+          "url": "https://www.dsc.com.vn/bao-cao-phan-tich/vnd-capnhat26q3"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí vay tăng làm co chênh lệch lãi",
+        "en": "Higher funding costs squeeze lending spreads",
+        "cn": "融资成本上升压缩贷款利差"
+      },
+      "text": {
+        "vi": "Chi phí vay bình quân quý III/2026 lên 6,0%, từ 4,1% cùng kỳ. Nếu chi phí vốn tăng thêm mà lãi suất ký quỹ không tăng tương ứng, lợi nhuận cho vay có thể giảm.",
+        "en": "Average borrowing costs rose to 6.0% in Q3 2026 from 4.1% a year earlier. If funding costs rise without matching margin loan rates, lending earnings could decline.",
+        "cn": "2026年三季度平均借款成本从上年同期4.1%升至6.0%。若资金成本继续上升且融资利率未同步上调，贷款盈利可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VND Q3/2026 Earnings Update",
+          "date": "2026-10-27",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261027_VND_Q3_2026_Business_Results_Update.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Trái phiếu năng lượng Trung Nam vẫn có rủi ro",
+        "en": "Trung Nam energy bonds remain a credit risk",
+        "cn": "Trung Nam能源债券仍有信用风险"
+      },
+      "text": {
+        "vi": "Công ty còn nắm hơn 4.000 tỷ đồng trái phiếu Trung Nam Energy theo công bố tại ĐHĐCĐ 2026. Chậm trả lãi hoặc gốc trong 2027 có thể phát sinh dự phòng mới.",
+        "en": "The company disclosed over VND4tn in Trung Nam Energy bonds at its 2026 AGM. Missed interest or principal payments in 2027 could trigger new provisions.",
+        "cn": "据2026年股东大会披露，公司仍持有逾4万亿越南盾Trung Nam Energy债券。若2027年未按期偿付本息，可能需要新增拨备。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Q3 2026 Financial Statements",
+          "date": "2026-10-20",
+          "url": "https://www.vndirect.com.vn/20261020-VND-Financial-Statements-Quarter-3.2026.upweb_.pdf"
+        },
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "ĐHĐCĐ VNDIRECT 2026",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-vndirect-vnd-2026-nam-4-000-ty-trai-phieu-trung-nam-chu-dong-ghim-cuong-cho-vay-margin-de-siet-quan-tri-rui-ro.html"
+        }
+      ]
+    }
+  ]
+}

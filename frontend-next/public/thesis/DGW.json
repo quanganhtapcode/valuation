@@ -1,0 +1,157 @@
+{
+  "symbol": "DGW",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Máy chủ mở rộng doanh thu thiết bị văn phòng",
+        "en": "Server sales drive office equipment growth",
+        "cn": "服务器拉动办公设备业务增长"
+      },
+      "text": {
+        "vi": "Doanh thu máy chủ quý III/2026 tăng 156%, giúp doanh thu thiết bị văn phòng lên 2.857 tỷ đồng, tăng gần 90%. Quyền phân phối máy chủ dùng chip mới giúp DGW tiếp cận nhu cầu trung tâm dữ liệu năm 2027, tăng lãi gộp nếu dự án triển khai đúng tiến độ.",
+        "en": "Server sales grew 156% in Q3 2026, helping office equipment revenue rise nearly 90% to VND2.86tn. Distribution rights for new-chip servers give DGW access to data center demand in 2027 and can lift gross profit if projects progress on schedule.",
+        "cn": "2026年三季度服务器收入同比增长156%，推动办公设备收入增长近90%至2.86万亿越南盾。搭载新芯片服务器的分销权有助承接2027年数据中心需求，项目按期推进时可增加毛利。"
+      },
+      "watch": {
+        "vi": "Doanh thu thiết bị văn phòng quý năm 2027 không tăng so với cùng kỳ.",
+        "en": "Quarterly office equipment revenue fails to grow year on year in 2027.",
+        "cn": "2027年单季办公设备收入同比未增长。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Digiworld",
+          "title": "Bản tin nhà đầu tư quý III/2026",
+          "url": "https://digiworld.com.vn/site/DGW_Ban-tin-NDT-3Q2026.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "DGW Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/dgw-management-sees-20-yoy-revenue-and-npat-growth-in-2027g-as-achievable-analyst-meeting-note"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dầu nhờn mở rộng mảng vật tư công nghiệp",
+        "en": "Lubricants broaden industrial distribution",
+        "cn": "润滑油拓宽工业用品分销"
+      },
+      "text": {
+        "vi": "Doanh thu vật tư công nghiệp tháng 10/2026 gấp 4,6 lần cùng kỳ, nhờ dầu nhờn Shell mới phân phối và thiết bị bảo hộ tăng trưởng. Nếu các đại lý đặt hàng lặp lại trong 2027, doanh thu tăng trên mạng lưới sẵn có có thể cải thiện lợi nhuận hoạt động.",
+        "en": "Industrial supply revenue rose to 4.6 times its year-earlier level in October 2026, helped by newly distributed Shell lubricants and growth in protective equipment. Repeat dealer orders in 2027 could lift operating profit through the existing distribution network.",
+        "cn": "新分销的壳牌润滑油和防护用品增长推动2026年10月工业用品收入达到上年同期的4.6倍。若经销商在2027年持续补货，现有分销网络有望贡献更多营业利润。"
+      },
+      "watch": {
+        "vi": "Doanh thu vật tư công nghiệp quý năm 2027 không tăng so với cùng kỳ.",
+        "en": "Quarterly industrial supply revenue fails to grow year on year in 2027.",
+        "cn": "2027年单季工业用品收入同比未增长。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "DGW Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/dgw-management-sees-20-yoy-revenue-and-npat-growth-in-2027g-as-achievable-analyst-meeting-note"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Retail Sector Q4/2026 Earnings Preview",
+          "date": "2026-12-21",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/12/21122026_Retail_Sector_Q4_2026_Earnings_Preview-1.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chu kỳ điện thoại mới có thể phục hồi sản lượng",
+        "en": "New handset cycle could restore volume growth",
+        "cn": "新款手机周期有望恢复销量增长"
+      },
+      "text": {
+        "vi": "Doanh thu điện thoại quý III/2026 đạt 2.818 tỷ đồng, tăng 44% nhờ sản phẩm mới của Xiaomi và Apple. Sau khi việc mở bán iPhone bản tiêu chuẩn lùi sang quý I/2027, nguồn cung cải thiện có thể giúp khôi phục doanh số và tăng lãi gộp từ các kênh hiện hữu.",
+        "en": "Handset revenue grew 44% to VND2.82tn in Q3 2026 on Xiaomi and Apple launches. With Apple's standard model launch pushed to Q1 2027, improved availability could restore sales and lift gross profit through existing retail channels.",
+        "cn": "小米和苹果新品推动2026年三季度手机收入增长44%至2.82万亿越南盾。苹果标准版上市推迟至2027年一季度，供货改善后有望通过现有零售渠道恢复销售并增加毛利。"
+      },
+      "watch": {
+        "vi": "Doanh thu điện thoại nửa đầu 2027 vẫn giảm so với cùng kỳ.",
+        "en": "Handset revenue still falls year on year in H1 2027.",
+        "cn": "2027年上半年手机收入仍同比下降。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Digiworld",
+          "title": "Bản tin nhà đầu tư quý III/2026",
+          "url": "https://digiworld.com.vn/site/DGW_Ban-tin-NDT-3Q2026.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "DGW Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/dgw-management-sees-20-yoy-revenue-and-npat-growth-in-2027g-as-achievable-analyst-meeting-note"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thiếu hàng điện thoại làm mất doanh số",
+        "en": "Handset shortages can cost sales",
+        "cn": "手机供货不足可能导致销售流失"
+      },
+      "text": {
+        "vi": "Doanh thu điện thoại tháng 10/2026 giảm 29% so với cùng kỳ do thiếu hàng và lệch lịch ra mắt. Thiếu hàng kéo dài sang quý I/2027 có thể làm doanh thu tiếp tục giảm.",
+        "en": "Handset sales fell 29% year on year in October 2026 on shortages and launch timing. Continued shortages in Q1 2027 could extend the revenue decline.",
+        "cn": "受供货不足及上市时点影响，2026年10月手机收入同比下降29%。若缺货延续至2027年一季度，收入可能继续下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "DGW Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/dgw-management-sees-20-yoy-revenue-and-npat-growth-in-2027g-as-achievable-analyst-meeting-note"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hết tồn kho giá thấp có thể kéo giảm biên gộp",
+        "en": "Cheaper inventory running out may hurt margin",
+        "cn": "低价库存耗尽或拖累毛利率"
+      },
+      "text": {
+        "vi": "Biên gộp giảm từ 13,0% quý II xuống 8,4% quý III/2026 sau lợi thế mua hàng sớm. Nếu giá nhập tiếp tục tăng nhanh hơn giá bán, biên gộp có thể giảm thêm.",
+        "en": "Gross margin fell from 13.0% in Q2 to 8.4% in Q3 2026 as the early purchasing advantage faded. If purchase costs keep outpacing selling prices, margin could fall further.",
+        "cn": "提前采购优势消退后，毛利率从2026年二季度13.0%降至三季度8.4%。若采购成本继续快于售价上涨，毛利率可能进一步下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "Pinetree",
+          "title": "Market Commentary · DGW",
+          "date": "2026-12-07",
+          "url": "https://pinetree.vn/wp-content/uploads/2026/12/261207_VN-Index-is-unlikely-to-break-above-the-1700-resistance-zone-this-week_Daily-commentary-1.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chậm nghiệm thu máy chủ làm lùi doanh thu",
+        "en": "Server acceptance delays can defer revenue",
+        "cn": "服务器验收推迟可能延后收入"
+      },
+      "text": {
+        "vi": "Doanh thu thiết bị văn phòng tháng 10/2026 chỉ tăng 4% so với cùng kỳ. Nếu dự án máy chủ tiếp tục chậm nghiệm thu trong đầu 2027, doanh thu và lợi nhuận có thể dời sang quý sau.",
+        "en": "Office equipment revenue rose only 4% year on year in October 2026. If server project acceptance slips in early 2027, revenue and profit can move into later quarters.",
+        "cn": "2026年10月办公设备收入同比仅增长4%。若2027年初服务器项目验收推迟，收入和利润可能延至后续季度确认。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "DGW Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/dgw-management-sees-20-yoy-revenue-and-npat-growth-in-2027g-as-achievable-analyst-meeting-note"
+        }
+      ]
+    }
+  ]
+}

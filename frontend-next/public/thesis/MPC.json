@@ -1,0 +1,160 @@
+{
+  "symbol": "MPC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu 2027 không tăng hoặc mất quy chế loại trừ sẽ làm yếu luận điểm.",
+        "en": "Flat 2027 revenue or loss of the exclusion would weaken the thesis.",
+        "cn": "2027年收入未增长或失去排除待遇将削弱论点。"
+      },
+      "title": {
+        "vi": "Không chịu thuế chống bán phá giá tại Mỹ",
+        "en": "No US anti-dumping duty on its shrimp",
+        "cn": "输美虾类无需缴纳反倾销税"
+      },
+      "text": {
+        "vi": "Tôm của các đơn vị chính thuộc Minh Phú được loại khỏi lệnh chống bán phá giá, trong khi nhiều đối thủ Việt Nam chịu 7,59% hoặc 25,76% theo kết quả tháng 11/2026. Doanh thu tại Mỹ đã tăng 32,98% trong 2025.",
+        "en": "Shrimp from Minh Phu's main units is excluded from the anti-dumping order, while many Vietnamese rivals face 7.59% or 25.76% under November 2026 results. Its US sales rose 32.98% in 2025.",
+        "cn": "Minh Phu主要子公司的虾产品被排除在反倾销令之外，而按2026年11月终裁，许多越南同行税率为7.59%或25.76%。公司2025年对美销售额增长32.98%。"
+      },
+      "sources": [
+        {
+          "publisher": "Federal Register",
+          "title": "Certain Frozen Warmwater Shrimp from Vietnam: Final Results of Antidumping Duty Administrative Review 2024-2025",
+          "date": "2026-11-06",
+          "url": "https://public-inspection.federalregister.gov/2026-22660.pdf"
+        },
+        {
+          "publisher": "Minh Phú",
+          "title": "Annual Report 2025",
+          "date": "2026-04-20",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/20/1_mpc_2026_4_20_3d2e3b1_mpc_baocaothuongnien2025_en_signed.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Tỷ trọng hàng giá trị gia tăng 2026–2027 xuống dưới 50% sẽ làm yếu luận điểm.",
+        "en": "A value-added share below 50% in 2026–2027 would weaken the thesis.",
+        "cn": "2026至2027年深加工收入占比低于50%将削弱论点。"
+      },
+      "title": {
+        "vi": "Hàng chế biến sâu chiếm một nửa doanh thu",
+        "en": "Value-added products make up half of revenue",
+        "cn": "深加工产品占收入一半"
+      },
+      "text": {
+        "vi": "Sản phẩm giá trị gia tăng chiếm 50,27% doanh thu 2025. Công ty đang đầu tư nhà máy Minh Phát – Khánh An (dở dang 809 tỷ đồng cuối 2025) và đa dạng hàng chế biến, giúp tránh phải cạnh tranh thuần về giá tôm thô.",
+        "en": "Value-added products were 50.27% of 2025 revenue. The company is building the Minh Phat–Khanh An plant (VND 809 bn in progress at end-2025) and widening processed lines, limiting direct price competition in raw shrimp.",
+        "cn": "深加工产品占2025年收入50.27%。公司正建设Minh Phat–Khanh An工厂（2025年末在建8090亿越南盾）并丰富加工品类，减少在原料虾上的直接价格竞争。"
+      },
+      "sources": [
+        {
+          "publisher": "Minh Phú",
+          "title": "Annual Report 2025",
+          "date": "2026-04-20",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/20/1_mpc_2026_4_20_3d2e3b1_mpc_baocaothuongnien2025_en_signed.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý 2027 vẫn dưới mức 15,9% của quý 3/2025 sẽ làm yếu luận điểm.",
+        "en": "2027 quarterly gross margin staying below Q3 2025's 15.9% would weaken it.",
+        "cn": "2027年季度毛利率仍低于2025年三季度的15.9%将削弱论点。"
+      },
+      "title": {
+        "vi": "Mô hình nuôi MPBiO nhằm hạ giá thành tôm nguyên liệu",
+        "en": "MPBiO farming aims to cut raw shrimp costs",
+        "cn": "MPBiO养殖模式旨在降低原料虾成本"
+      },
+      "text": {
+        "vi": "Minh Phú có hơn 1.200 ha vùng nuôi, đặt mục tiêu chủ động 50% nguyên liệu chất lượng cao và nhân rộng mô hình MPBiO giai đoạn 2026–2030. Năng suất cao hơn trên mỗi đơn vị diện tích có thể hạ giá vốn và cải thiện biên gộp.",
+        "en": "Minh Phu has over 1,200 ha of farms, aims to secure 50% of high-quality inputs and is scaling its MPBiO model over 2026–2030. Higher output per hectare could lower cost of goods and lift gross margin.",
+        "cn": "公司拥有逾1200公顷养殖区，目标是掌握50%的优质原料，并在2026至2030年推广MPBiO模式。单位面积产量提高有望降低销售成本、改善毛利率。"
+      },
+      "sources": [
+        {
+          "publisher": "Minh Phú",
+          "title": "Annual Report 2025",
+          "date": "2026-04-20",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/20/1_mpc_2026_4_20_3d2e3b1_mpc_baocaothuongnien2025_en_signed.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí đầu vào tăng ép biên gộp",
+        "en": "Rising input costs squeeze gross margin",
+        "cn": "投入成本上升挤压毛利率"
+      },
+      "text": {
+        "vi": "Quý 3/2026 doanh thu tăng 25% nhưng giá vốn tăng 33%, biên gộp xuống 11% từ 15,9% và lãi cổ đông mẹ giảm 45% còn 123 tỷ đồng.",
+        "en": "Q3 2026 revenue rose 25% but cost of goods rose 33%, gross margin fell to 11% from 15.9% and parent profit dropped 45% to VND 123 bn.",
+        "cn": "2026年三季度收入增25%，但销售成本增33%，毛利率从15.9%降至11%，归母利润下降45%至1230亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Cổ đông Vua tôm Minh Phú nhận quà đúng dịp Giáng sinh",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/co-dong-vua-tom-minh-phu-nhan-qua-dung-dip-giang-sinh-35310597"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Lợi nhuận doanh nghiệp thủy sản giảm mạnh trong quý 3",
+          "url": "https://vietstock.vn/2026/11/loi-nhuan-doanh-nghiep-thuy-san-giam-manh-trong-quy-3-737-1517534.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay cao và dòng tiền âm",
+        "en": "High debt and negative cash flow",
+        "cn": "债务高企、现金流为负"
+      },
+      "text": {
+        "vi": "Ngày 30/6/2026, nợ vay 5.882 tỷ đồng, bằng 103,5% vốn chủ sở hữu; chi phí lãi vay quý 3 tăng lên 71,7 tỷ đồng và tồn kho chiếm 48% tài sản giữa năm.",
+        "en": "At 30 June 2026 debt was VND 5,882 bn, 103.5% of equity, with inventory 48% of assets; Q3 interest expense climbed to VND 71.7 bn.",
+        "cn": "2026年6月30日借款5.882万亿越南盾，相当于权益的103.5%，存货占资产48%；三季度利息支出升至717亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Thủy sản Minh Phú báo lãi sau thuế hơn 415 tỷ đồng nửa đầu năm 2026",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-san-minh-phu-mpc-bao-lai-sau-thue-hon-415-ty-dong-nua-dau-nam-2026.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Cổ đông Vua tôm Minh Phú nhận quà đúng dịp Giáng sinh",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/co-dong-vua-tom-minh-phu-nhan-qua-dung-dip-giang-sinh-35310597"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch bệnh và xâm nhập mặn ảnh hưởng nguyên liệu",
+        "en": "Disease and salinity threaten raw shrimp supply",
+        "cn": "病害与海水倒灌威胁原料供应"
+      },
+      "text": {
+        "vi": "Xâm nhập mặn mùa khô 2025–2026 được dự báo cao hơn trung bình, có thể vào sâu 40–70 km, làm tăng dịch bệnh tôm, giảm tỷ lệ sống và đẩy giá thành.",
+        "en": "Saltwater intrusion, forecast above average in the 2025–2026 dry season and up to 40–70 km inland, could spread shrimp disease, cut survival and raise costs.",
+        "cn": "2025至2026年旱季海水倒灌预计高于常年，可深入内陆40至70公里，加剧虾病、降低成活率并推高成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Minh Phú",
+          "title": "Annual Report 2025",
+          "date": "2026-04-20",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/20/1_mpc_2026_4_20_3d2e3b1_mpc_baocaothuongnien2025_en_signed.pdf"
+        }
+      ]
+    }
+  ]
+}

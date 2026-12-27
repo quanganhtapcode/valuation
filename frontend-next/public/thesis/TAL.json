@@ -1,0 +1,158 @@
+{
+  "symbol": "TAL",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi bàn giao Long Biên Central. Nếu phần lớn doanh thu chưa được ghi nhận trong 2027, luận điểm yếu đi.",
+        "en": "Track Long Bien Central handovers. The thesis weakens if most of its revenue is not booked in 2027.",
+        "cn": "跟踪Long Biên Central交付。若2027年仍未确认大部分收入，则论点削弱。"
+      },
+      "title": {
+        "vi": "Tiền khách trả trước mở đường cho đợt bàn giao 2026–2027",
+        "en": "Customer advances underpin the 2026–2027 handovers",
+        "cn": "预收房款支撑2026至2027年交付"
+      },
+      "text": {
+        "vi": "Khách trả trước đạt 5.026 tỷ đồng cuối quý 3/2026, gấp đôi đầu năm. Long Biên Central (422 căn, đã bán khoảng 96%) dự kiến bàn giao từ quý 4/2026 và ghi nhận phần lớn doanh thu trong 2027.",
+        "en": "Customer advances reached VND 5,026 bn at end-Q3 2026, double the level at the start of the year. Long Bien Central (422 flats, about 96% sold) is due for handover from Q4 2026, with most revenue booked in 2027.",
+        "cn": "2026年第三季度末预收房款达50,260亿越南盾，为年初的两倍。Long Biên Central项目（422套，已售约96%）预计2026年第四季度起交付，收入主要在2027年确认。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Taseco Land (TAL) bước vào mùa bàn giao lớn, nhưng áp lực nợ vay và dòng tiền vẫn là bài toán khó",
+          "date": "2026-12-25",
+          "url": "https://cafef.vn/taseco-land-tal-buoc-vao-mua-ban-giao-lon-nhung-ap-luc-no-vay-va-dong-tien-van-la-bai-toan-kho-188261225080840117.chn"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Taseco Land (TAL) trước chu kỳ lợi nhuận bùng nổ",
+          "date": "2026-03-04",
+          "url": "https://nguoiquansat.vn/taseco-land-tal-truoc-chu-ky-loi-nhuan-bung-no-vietcap-du-bao-doanh-thu-vuot-11-000-ty-277033.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi hợp đồng thuê đầu tiên tại KCN Thủy Nguyên. Chưa có doanh thu trong nửa đầu 2028 làm yếu luận điểm.",
+        "en": "Watch for the first Thuy Nguyen leases. No revenue by mid-2028 would weaken the thesis.",
+        "cn": "关注Thủy Nguyên首批租约。若2028年上半年仍无收入则论点削弱。"
+      },
+      "title": {
+        "vi": "Khu công nghiệp mở thêm nguồn doanh thu từ cuối 2027",
+        "en": "Industrial parks add a new revenue stream from late 2027",
+        "cn": "工业园自2027年底带来新收入来源"
+      },
+      "text": {
+        "vi": "KCN Thủy Nguyên tại Hải Phòng (gần 248 ha) được dự báo có doanh thu từ cuối 2027. KCN Đồng Văn III còn khoảng 20% đất chưa khai thác, giúp công ty có thêm nguồn thu ngoài bán nhà trong 2026–2028.",
+        "en": "The Thuy Nguyen park in Hai Phong (nearly 248 ha) is forecast to earn revenue from late 2027. Dong Van III still has about 20% of its land to lease, giving income beyond home sales over 2026–2028.",
+        "cn": "海防Thủy Nguyên工业园（近248公顷）预计2027年底起产生收入。Đồng Văn III工业园尚有约20%土地可出租，2026至2028年在售房之外提供收入。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Taseco Land (TAL) bước vào mùa bàn giao lớn, nhưng áp lực nợ vay và dòng tiền vẫn là bài toán khó",
+          "date": "2026-12-25",
+          "url": "https://cafef.vn/taseco-land-tal-buoc-vao-mua-ban-giao-lon-nhung-ap-luc-no-vay-va-dong-tien-van-la-bai-toan-kho-188261225080840117.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi bàn giao thấp tầng Trung Văn. Nếu đến cuối 2027 chưa ghi nhận doanh thu, luận điểm yếu đi.",
+        "en": "Track Trung Van low-rise handovers. No revenue booked by end-2027 would weaken the thesis.",
+        "cn": "跟踪Trung Văn低层住宅交付。若2027年底前未确认收入则论点削弱。"
+      },
+      "title": {
+        "vi": "Trung Văn và quỹ đất lớn nối tiếp chu kỳ bán hàng",
+        "en": "Trung Van and a large land bank extend the sales cycle",
+        "cn": "Trung Văn项目与土地储备接续销售周期"
+      },
+      "text": {
+        "vi": "Dự án Trung Văn (3,9 ha, Hà Nội) đã đầu tư khoảng 4.039 tỷ đồng, thấp tầng ghi doanh thu 2026–2027 và cao tầng từ 2029. Cuối 2025, công ty có gần 1.000 ha đất, khoảng 46% đã sạch.",
+        "en": "About VND 4,039 bn has gone into the 3.9 ha Trung Van project in Hanoi: low-rise revenue falls in 2026–2027 and high-rise from 2029. At end-2025 the land bank was nearly 1,000 ha, about 46% cleared.",
+        "cn": "河内Trung Văn项目（3.9公顷）已投入约40,390亿越南盾，低层住宅在2026至2027年确认收入，高层自2029年起。2025年末土地储备近1,000公顷，约46%已完成清场。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Taseco Land (TAL) bước vào mùa bàn giao lớn, nhưng áp lực nợ vay và dòng tiền vẫn là bài toán khó",
+          "date": "2026-12-25",
+          "url": "https://cafef.vn/taseco-land-tal-buoc-vao-mua-ban-giao-lon-nhung-ap-luc-no-vay-va-dong-tien-van-la-bai-toan-kho-188261225080840117.chn"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Taseco Land (TAL) trước chu kỳ lợi nhuận bùng nổ",
+          "date": "2026-03-04",
+          "url": "https://nguoiquansat.vn/taseco-land-tal-truoc-chu-ky-loi-nhuan-bung-no-vietcap-du-bao-doanh-thu-vuot-11-000-ty-277033.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay tăng nhanh, dòng tiền kinh doanh âm",
+        "en": "Debt is rising fast and operating cash flow is negative",
+        "cn": "债务快速上升，经营现金流为负"
+      },
+      "text": {
+        "vi": "Vay nợ tăng 77% lên 7.662 tỷ đồng sau 9 tháng 2026, nợ ròng/vốn chủ công ty mẹ 103%, dòng tiền kinh doanh âm 2.902 tỷ đồng.",
+        "en": "Borrowings rose 77% to VND 7,662 bn in 9M 2026, net debt is 103% of parent equity and operating cash flow was minus VND 2,902 bn.",
+        "cn": "2026年前九个月借款增长77%至76,620亿越南盾，净债务为归母权益的103%，经营现金流为负29,020亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Taseco Land (TAL) bước vào mùa bàn giao lớn, nhưng áp lực nợ vay và dòng tiền vẫn là bài toán khó",
+          "date": "2026-12-25",
+          "url": "https://cafef.vn/taseco-land-tal-buoc-vao-mua-ban-giao-lon-nhung-ap-luc-no-vay-va-dong-tien-van-la-bai-toan-kho-188261225080840117.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Có thể thiếu vốn và phải pha loãng cổ phần",
+        "en": "A funding gap could force dilution or asset sales",
+        "cn": "资金缺口可能导致股权稀释"
+      },
+      "text": {
+        "vi": "Nếu bán hàng, thu tiền chậm, khoảng thiếu hụt có thể lên tới 1.595 tỷ đồng đến hết 2027, buộc vay thêm, phát hành cổ phiếu hoặc bán bớt dự án.",
+        "en": "Slow sales and collections could leave a gap of about VND 1,595 bn through 2027, forcing more debt, a share issue or a project sale.",
+        "cn": "若销售回款放缓，至2027年底缺口或约15,950亿越南盾，届时需增加借款、增发股票或出售项目。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Taseco Land (TAL) bước vào mùa bàn giao lớn, nhưng áp lực nợ vay và dòng tiền vẫn là bài toán khó",
+          "date": "2026-12-25",
+          "url": "https://cafef.vn/taseco-land-tal-buoc-vao-mua-ban-giao-lon-nhung-ap-luc-no-vay-va-dong-tien-van-la-bai-toan-kho-188261225080840117.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch lợi nhuận đã bị hạ và phụ thuộc tiến độ",
+        "en": "The profit plan was cut and hinges on delivery timing",
+        "cn": "利润计划下调且取决于交付节奏"
+      },
+      "text": {
+        "vi": "Tháng 11/2026, công ty hạ kế hoạch lãi 2026 khoảng 28% còn 1.811 tỷ đồng trong khi 9 tháng mới lãi ròng công ty mẹ 490 tỷ đồng.",
+        "en": "In November 2026 the 2026 profit target was cut about 28% to VND 1,811 bn, while 9M profit to the parent was only VND 490 bn.",
+        "cn": "2026年11月公司将全年利润目标下调约28%至18,110亿越南盾，而前九个月归母利润仅4,900亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Taseco Land (TAL) bước vào mùa bàn giao lớn, nhưng áp lực nợ vay và dòng tiền vẫn là bài toán khó",
+          "date": "2026-12-25",
+          "url": "https://cafef.vn/taseco-land-tal-buoc-vao-mua-ban-giao-lon-nhung-ap-luc-no-vay-va-dong-tien-van-la-bai-toan-kho-188261225080840117.chn"
+        }
+      ]
+    }
+  ]
+}

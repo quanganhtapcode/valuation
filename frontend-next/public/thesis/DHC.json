@@ -1,0 +1,170 @@
+{
+  "symbol": "DHC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi mốc chạy thử tháng 7/2027; chưa vận hành thương mại đến hết 2027 sẽ làm yếu luận điểm.",
+        "en": "Watch the July 2027 trial date; no commercial output by end-2027 would weaken the thesis.",
+        "cn": "关注2027年7月试机节点；若到2027年底仍未商业运营，论点将减弱。"
+      },
+      "title": {
+        "vi": "Nhà máy Giao Long 3 hơn gấp đôi công suất giấy",
+        "en": "Giao Long 3 more than doubles paper capacity",
+        "cn": "交隆三厂使造纸产能增加一倍以上"
+      },
+      "text": {
+        "vi": "Giao Long 3 công suất 390.000 tấn/năm, nâng công suất giấy thêm khoảng 128%, dự kiến chạy thử tháng 7/2027 và bán thương mại từ tháng 9/2027. Hai dây chuyền hiện tại đã chạy tối đa nên sản lượng mới sẽ là nguồn tăng doanh thu chính từ 2028.",
+        "en": "The 390,000-tonne-a-year Giao Long 3 mill adds about 128% to paper capacity, with trials due in July 2027 and commercial output from September 2027. Existing lines already run flat out, so new tonnage should drive revenue growth from 2028.",
+        "cn": "交隆三厂年产能39万吨，使造纸产能增加约128%，计划2027年7月试机、9月起商业运营。现有产线已满负荷，新增产量预计成为2028年起收入增长的主要来源。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/dhc-capnhat26q3",
+          "date": "2026-11-27"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Q2/2026 – DHC",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260805_DHC_Bao_cao_cap_nhat_KQKD_Q2_2026.pdf",
+          "date": "2026-08-05"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý trong 2027 thấp hơn mức 1.093 tỷ đồng của quý III/2026 sẽ làm yếu luận điểm.",
+        "en": "Quarterly revenue in 2027 below Q3 2026's VND 1,093 bn would weaken the thesis.",
+        "cn": "若2027年单季收入低于2026年三季度的10930亿越南盾，论点将减弱。"
+      },
+      "title": {
+        "vi": "Giá giấy cao và nhu cầu bao bì nâng doanh thu",
+        "en": "Firm paper prices and packaging demand lift sales",
+        "cn": "纸价坚挺与包装需求推升收入"
+      },
+      "text": {
+        "vi": "Quý III/2026 doanh thu đạt kỷ lục 1.093 tỷ đồng, tăng 17%, khi giá bán giấy bình quân cao hơn cùng kỳ khoảng 15%. Tiêu thụ giấy bao bì nội địa 9 tháng tăng khoảng 12,7% và giá bán được nâng thêm khoảng 3% từ tháng 10, hỗ trợ lợi nhuận cuối 2026.",
+        "en": "Q3 2026 revenue hit a record VND 1,093 bn, up 17%, as average paper prices ran about 15% higher year on year. Domestic packaging paper consumption rose about 12.7% in 9M and prices were raised about 3% from October, supporting late-2026 earnings.",
+        "cn": "2026年三季度收入达10930亿越南盾的纪录，增长17%，纸品均价同比上涨约15%。前九个月国内包装纸消费增长约12.7%，10月起售价再上调约3%，支撑2026年末盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/dhc-capnhat26q3",
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Nợ vay vượt tiền và đầu tư ngắn hạn trong các quý 2027 sẽ làm yếu luận điểm.",
+        "en": "Debt exceeding cash and short-term investments in any 2027 quarter would weaken the thesis.",
+        "cn": "若2027年任一季度借款超过现金及短期投资，论点将减弱。"
+      },
+      "title": {
+        "vi": "Dòng tiền mạnh đỡ vốn dự án và cổ tức",
+        "en": "Strong cash flow supports the project and dividends",
+        "cn": "充沛现金流支撑项目投资与分红"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng đạt 578 tỷ đồng; tiền và đầu tư ngắn hạn 1.474 tỷ đồng cao hơn nợ vay 1.075 tỷ đồng. Nền này giúp tài trợ Giao Long 3 trong khi công ty nâng tỷ lệ cổ tức kế hoạch 2026 từ 20% lên 38%.",
+        "en": "Operating cash flow reached VND 578 bn in 9M 2026, and cash plus short-term investments of VND 1,474 bn exceeded debt of VND 1,075 bn. This helps fund Giao Long 3 while the planned 2026 dividend rate has been raised from 20% to 38%.",
+        "cn": "2026年前九个月经营现金流5780亿越南盾，现金及短期投资14740亿越南盾，高于10750亿越南盾借款。公司可据此支持交隆三厂建设，并将2026年计划分红率从20%提高到38%。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "date": "2026-12-01",
+          "url": "https://static1.vietstock.vn/edocs/23318/BC_DHC_Q3_2026_20261201_1033_9a44950cb0.pdf#page=2"
+        },
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Lãi 9 tháng tăng gần 80%, cổ đông của Đông Hải Bến Tre (DHC) sắp nhận cổ phiếu thưởng và cổ tức",
+          "url": "https://doanhnhan.baophapluat.vn/lai-9-thang-tang-gan-80-co-dong-cua-dong-hai-ben-tre-dhc-sap-nhan-co-phieu-thuong-va-co-tuc.html",
+          "date": "2026-12-19"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá giấy phế liệu tăng thu hẹp biên gộp",
+        "en": "Costlier recovered paper squeezes margin",
+        "cn": "废纸涨价挤压毛利率"
+      },
+      "text": {
+        "vi": "Biên gộp đã giảm từ 25,2% quý II xuống 20,8% quý III/2026 và có thể hẹp thêm từ 2027 khi hết giấy phế liệu tồn kho giá rẻ.",
+        "en": "Gross margin fell from 25.2% in Q2 to 20.8% in Q3 2026 and may narrow further from 2027 as cheap recovered-paper stocks run out.",
+        "cn": "毛利率已从2026年二季度的25.2%降至三季度的20.8%，低价废纸库存用尽后，2027年起可能进一步收窄。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/dhc-capnhat26q3",
+          "date": "2026-11-27"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Q2/2026 – DHC",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260805_DHC_Bao_cao_cap_nhat_KQKD_Q2_2026.pdf",
+          "date": "2026-08-05"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giao Long 3 chậm tiến độ hoặc khó tiêu thụ",
+        "en": "Giao Long 3 delay or slow sales ramp-up",
+        "cn": "交隆三厂延期或销量爬坡缓慢"
+      },
+      "text": {
+        "vi": "Công suất mới của nhiều doanh nghiệp giấy làm cạnh tranh tăng; nếu nhà máy trị giá khoảng 2.300 tỷ đồng chậm sau tháng 9/2027, chi phí vốn sẽ đến trước doanh thu.",
+        "en": "Industry capacity additions are raising competition; if the roughly VND 2,300 bn mill slips past September 2027, financing costs will arrive before revenue.",
+        "cn": "行业多家企业扩产加剧竞争；若投资约23000亿越南盾的工厂晚于2027年9月投产，资金成本将先于收入发生。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "DHC dự kiến đưa nhà máy giấy mới vào vận hành từ tháng 9/2027",
+          "url": "https://24hmoney.vn/news/dhc-du-kien-dua-nha-may-giay-moi-vao-van-hanh-tu-thang-9-2027-c1a2777736.html",
+          "date": "2026-04-29"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi vay và thuế suất tăng ăn vào lợi nhuận",
+        "en": "Higher interest and tax rate erode earnings",
+        "cn": "利息与税率上升侵蚀利润"
+      },
+      "text": {
+        "vi": "Lãi vay quý III/2026 tăng 113% lên 19 tỷ đồng, có thể tăng thêm khi giải ngân vốn cho Giao Long 3, trong lúc Giao Long 2 đã hết ưu đãi thuế.",
+        "en": "Q3 2026 interest expense rose 113% to VND 19 bn and could rise further as Giao Long 3 loans are drawn, while Giao Long 2's tax incentive has ended.",
+        "cn": "2026年三季度利息支出增长113%至190亿越南盾，随交隆三厂贷款发放可能进一步增加，同时交隆二厂税收优惠已到期。"
+      },
+      "sources": [
+        {
+          "publisher": "Đông Hải Bến Tre",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026 và giải trình biến động lợi nhuận",
+          "date": "2026-10-29",
+          "url": "https://dohacobentre.com.vn/upload/files/20261029%20-%20DHC%20-%20BCTC%20HOP%20NHAT%20QUY%203_2026%20VA%20GIAI%20TRINH.pdf#page=36"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Q2/2026 – DHC",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260805_DHC_Bao_cao_cap_nhat_KQKD_Q2_2026.pdf",
+          "date": "2026-08-05"
+        }
+      ]
+    }
+  ]
+}

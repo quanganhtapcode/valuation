@@ -1,0 +1,152 @@
+{
+  "symbol": "BVB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng tín dụng 2027; dưới 9% cho thấy vốn mới chưa phát huy.",
+        "en": "Track 2027 credit growth; below 9% would show the new capital is not working.",
+        "cn": "跟踪2027年信贷增速；低于9%说明新资本未见效。"
+      },
+      "title": {
+        "vi": "Vốn điều lệ tăng gần 50% tạo dư địa cho vay",
+        "en": "Charter capital up almost 50% adds lending room",
+        "cn": "注册资本增近50%拓宽放贷空间"
+      },
+      "text": {
+        "vi": "Đợt chào bán cho cổ đông kết thúc tháng 11/2026 thu hơn 3.200 tỷ đồng, nâng vốn điều lệ từ 6.408 lên 9.609 tỷ đồng. Kế hoạch còn 300 tỷ đồng phát hành cho người lao động. Vốn lớn hơn hỗ trợ tăng dư nợ và hệ số an toàn trong 2027.",
+        "en": "A rights issue closed in November 2026 raised over VND 3,200 bn, lifting charter capital from VND 6,408 bn to VND 9,609 bn, with a VND 300 bn staff issue also planned. The larger base supports loan growth and capital ratios in 2027.",
+        "cn": "2026年11月结束的配股募资逾3.2万亿越南盾，注册资本由6.408万亿增至9.609万亿，另计划3000亿员工持股发行。资本扩充支持2027年放贷增长与资本充足。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "BVBank phát hành thành công hơn 320 triệu cổ phiếu",
+          "url": "https://nguoiquansat.vn/bvbank-phat-hanh-thanh-cong-hon-320-trieu-co-phieu-326581.html",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu nhập lãi thuần 2027; tăng dưới 10% sẽ làm yếu luận điểm.",
+        "en": "Track 2027 net interest income; growth below 10% would weaken the thesis.",
+        "cn": "跟踪2027年净利息收入；增速低于10%将削弱论点。"
+      },
+      "title": {
+        "vi": "Huy động và cho vay bán lẻ kéo thu nhập lãi tăng 40%",
+        "en": "Retail banking lifted net interest income 40%",
+        "cn": "零售业务带动净利息收入增长40%"
+      },
+      "text": {
+        "vi": "Thu nhập lãi thuần 9 tháng 2026 đạt 2.614 tỷ đồng, tăng 40%; cho vay khách hàng tăng 9%, tiền gửi tăng 24% lên 88.465 tỷ đồng. Tập trung vào cá nhân, hộ kinh doanh và doanh nghiệp nhỏ tạo nền tăng thu nhập cho 2027.",
+        "en": "Net interest income rose 40% to VND 2,614 bn in the first nine months of 2026; loans grew 9% and customer deposits 24% to VND 88,465 bn. The focus on individuals, household businesses and small firms underpins 2027 income.",
+        "cn": "2026年前9个月净利息收入2.614万亿越南盾，增长40%；客户贷款增长9%，存款增长24%至88.465万亿。聚焦个人、个体户和小企业，为2027年收入打下基础。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "BVBank báo lãi trước thuế 9 tháng vượt 825 tỷ đồng, hoàn thành sớm kế hoạch kinh doanh năm 2026",
+          "url": "https://doanhnhan.baophapluat.vn/bvbank-bao-lai-truoc-thue-9-thang-vuot-825-ty-dong-hoan-thanh-som-ke-hoach-kinh-doanh-nam-2026.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "BVBank tăng gần 89% lợi nhuận 9 tháng, hoàn thành sớm mục tiêu năm",
+          "url": "https://mekongasean.vn/bvbank-tang-gan-89-loi-nhuan-9-thang-hoan-thanh-som-muc-tieu-nam-61179.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi chi phí so với thu nhập năm 2027; chi phí tăng nhanh hơn như quý 3/2026 làm yếu luận điểm.",
+        "en": "Track 2027 cost against income growth; costs outpacing income, as in Q3 2026, weakens it.",
+        "cn": "跟踪2027年费用与收入增速；若如2026年三季度费用增长更快则论点削弱。"
+      },
+      "title": {
+        "vi": "Thu nhập tăng nhanh hơn chi phí",
+        "en": "Income is growing faster than costs",
+        "cn": "收入增速快于费用"
+      },
+      "text": {
+        "vi": "9 tháng 2026, tổng thu nhập hoạt động tăng 36% trong khi chi phí tăng 23%, tỷ lệ chi phí trên thu nhập giảm 5,8 điểm phần trăm. Lợi nhuận trước thuế đạt 825 tỷ đồng, vượt 18% kế hoạch cả năm 700 tỷ đồng.",
+        "en": "In the first nine months of 2026 operating income rose 36% and costs 23%, cutting the cost-to-income ratio by 5.8 percentage points. Pre-tax profit reached VND 825 bn, 18% above the full-year plan of VND 700 bn.",
+        "cn": "2026年前9个月营业收入增长36%，费用增长23%，成本收入比下降5.8个百分点。税前利润8250亿越南盾，超出全年7000亿计划18%。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "BVBank báo lãi trước thuế 9 tháng vượt 825 tỷ đồng, hoàn thành sớm kế hoạch kinh doanh năm 2026",
+          "url": "https://doanhnhan.baophapluat.vn/bvbank-bao-lai-truoc-thue-9-thang-vuot-825-ty-dong-hoan-thanh-som-ke-hoach-kinh-doanh-nam-2026.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "BVBank tăng gần 89% lợi nhuận 9 tháng, hoàn thành sớm mục tiêu năm",
+          "url": "https://mekongasean.vn/bvbank-tang-gan-89-loi-nhuan-9-thang-hoan-thanh-som-muc-tieu-nam-61179.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận quý 3 giảm vì chi phí và dự phòng",
+        "en": "Q3 profit fell on costs and provisions",
+        "cn": "费用与拨备拖累三季度利润"
+      },
+      "text": {
+        "vi": "Quý 3/2026, chi phí hoạt động tăng 44% và dự phòng tăng 43%, khiến lợi nhuận trước thuế giảm 19% còn 278 tỷ đồng.",
+        "en": "In Q3 2026 operating costs rose 44% and provisions 43%, pushing pre-tax profit down 19% to VND 278 bn.",
+        "cn": "2026年三季度营业费用增长44%，拨备增长43%，税前利润下降19%至2780亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "BVBank tăng gần 89% lợi nhuận 9 tháng, hoàn thành sớm mục tiêu năm",
+          "url": "https://mekongasean.vn/bvbank-tang-gan-89-loi-nhuan-9-thang-hoan-thanh-som-muc-tieu-nam-61179.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ xấu còn cao, nhóm mới phát sinh tăng nhanh",
+        "en": "Bad loans stay high and newer ones are growing",
+        "cn": "不良偏高，新增不良上升较快"
+      },
+      "text": {
+        "vi": "Nợ xấu 2.452 tỷ đồng, khoảng 2,9% dư nợ; nợ nhóm 3 tăng từ 281 lên 584 tỷ đồng và nhóm 4 từ 395 lên 648 tỷ đồng trong 9 tháng 2026.",
+        "en": "Bad loans were VND 2,452 bn, about 2.9% of loans; substandard rose from VND 281 bn to VND 584 bn and doubtful from VND 395 bn to VND 648 bn.",
+        "cn": "不良贷款2.452万亿越南盾，约占2.9%；前9个月次级类由2810亿增至5840亿，可疑类由3950亿增至6480亿。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "BVBank tăng gần 89% lợi nhuận 9 tháng, hoàn thành sớm mục tiêu năm",
+          "url": "https://mekongasean.vn/bvbank-tang-gan-89-loi-nhuan-9-thang-hoan-thanh-som-muc-tieu-nam-61179.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng mạnh sau đợt phát hành",
+        "en": "Heavy dilution after the share issue",
+        "cn": "增发后摊薄明显"
+      },
+      "text": {
+        "vi": "Số cổ phiếu tăng gần 50% lên 960,9 triệu; nếu vốn mới sinh lời chậm, lãi trên mỗi cổ phiếu 2027 sẽ giảm.",
+        "en": "The share count rose almost 50% to 960.9 million; if the new capital earns slowly, 2027 earnings per share would fall.",
+        "cn": "股数增加近50%至9.609亿股；若新增资本回报缓慢，2027年每股收益将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "BVBank phát hành thành công hơn 320 triệu cổ phiếu",
+          "url": "https://nguoiquansat.vn/bvbank-phat-hanh-thanh-cong-hon-320-trieu-co-phieu-326581.html",
+          "date": "2026-11-05"
+        }
+      ]
+    }
+  ]
+}

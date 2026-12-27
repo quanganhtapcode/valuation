@@ -1,0 +1,158 @@
+{
+  "symbol": "PVS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu cơ khí - xây lắp năm 2027 không tăng rõ so với 2026 hoặc dự án Qatar chậm mốc thi công.",
+        "en": "M&C revenue in 2027 fails to rise clearly over 2026, or Qatar construction milestones slip.",
+        "cn": "2027年机械与建造收入未较2026年明显增长，或卡塔尔项目节点延后。"
+      },
+      "title": {
+        "vi": "Gói thầu Qatar trên 3 tỷ USD bảo đảm khối việc đến 2031",
+        "en": "A Qatar award above USD 3 billion secures work through 2031",
+        "cn": "超30亿美元卡塔尔订单锁定至2031年业务"
+      },
+      "text": {
+        "vi": "PTSC M&C nhận gói tổng thầu EPIC-1 mỏ Maydan Mahzam của QatarEnergy, dự kiến trên 3 tỷ USD, lớn nhất lịch sử công ty, thi công từ quý 4/2026 đến cuối 2031. Nhờ đó backlog cơ khí - xây lắp 2026-2030 được dự báo đạt 9,7 tỷ USD, nền cho doanh thu tăng mạnh từ 2027.",
+        "en": "PTSC M&C won QatarEnergy's Maydan Mahzam EPIC-1 package, expected to exceed USD 3 billion and its largest ever, running from Q4 2026 to end-2031. The M&C backlog for 2026-2030 is forecast at USD 9.7 billion, underpinning sharply higher revenue from 2027.",
+        "cn": "PTSC M&C中标QatarEnergy的Maydan Mahzam项目EPIC-1总承包标段，预计超30亿美元，为公司史上最大订单，工期自2026年四季度至2031年末。2026至2030年机械与建造在手订单预计达97亿美元，支撑2027年起收入大幅增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Market Times",
+          "title": "Đại gia dầu khí Việt Nam đứng trước 'núi việc' 10 tỷ USD, từ siêu dự án Lô B - Ô Môn đến mỏ dầu khổng lồ tại Qatar",
+          "date": "2026-12-17",
+          "url": "https://markettimes.vn/dai-gia-dau-khi-viet-nam-dung-truoc-nui-viec-10-ty-usd-tu-sieu-du-an-lo-b-o-mon-den-mo-dau-khong-lo-tai-qatar-doanh-thu-du-bao-vuot-70-000-ty-dong-136105.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Cá Voi Xanh chưa có quyết định đầu tư cuối cùng trước giữa 2028 hoặc Lô B lùi tiến độ dòng khí đầu tiên.",
+        "en": "Ca Voi Xanh has no final investment decision by mid-2028, or Block B first gas slips.",
+        "cn": "蓝鲸项目到2028年中仍无最终投资决定，或B区块首气时间推迟。"
+      },
+      "title": {
+        "vi": "Lô B và các mỏ mới tạo nền việc trong nước",
+        "en": "Block B and new fields provide a domestic work base",
+        "cn": "B区块及新油气田奠定国内业务基础"
+      },
+      "text": {
+        "vi": "Giữa 2026, PVS đã ký khoảng 675 triệu USD việc tại Lô B, 364 triệu USD tại Sư Tử Trắng 2B và 102 triệu USD tại Lạc Đà Vàng, thi công cao điểm trong 2027. Cá Voi Xanh, dự kiến quyết định đầu tư từ cuối 2027 đến đầu 2028, có thể bổ sung khoảng 641 triệu USD đến 2030.",
+        "en": "By mid-2026 PVS had signed about USD 675 million of Block B work, USD 364 million for Su Tu Trang 2B and USD 102 million for Lac Da Vang, with activity peaking in 2027. Ca Voi Xanh, with a final decision expected late 2027 to early 2028, could add about USD 641 million to 2030.",
+        "cn": "截至2026年中，PVS已签约B区块约6.75亿美元、白狮子2B期3.64亿美元、金骆驼1.02亿美元，2027年进入施工高峰。蓝鲸项目预计2027年末至2028年初作出最终投资决定，至2030年或再增约6.41亿美元。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "PVS: Lợi nhuận năm 2026 cao hơn; backlog dài hạn lớn hơn",
+          "date": "2026-08-10",
+          "url": "https://finance.vietstock.vn/downloadedoc/21679"
+        },
+        {
+          "publisher": "Market Times",
+          "title": "Đại gia dầu khí Việt Nam đứng trước 'núi việc' 10 tỷ USD, từ siêu dự án Lô B - Ô Môn đến mỏ dầu khổng lồ tại Qatar",
+          "date": "2026-12-17",
+          "url": "https://markettimes.vn/dai-gia-dau-khi-viet-nam-dung-truoc-nui-viec-10-ty-usd-tu-sieu-du-an-lo-b-o-mon-den-mo-dau-khong-lo-tai-qatar-doanh-thu-du-bao-vuot-70-000-ty-dong-136105.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Lãi từ liên doanh FSO/FPSO năm 2027 thấp hơn 2026 hoặc FSO Lô B chưa hoàn thành trong quý 4/2027.",
+        "en": "FSO/FPSO joint venture profit falls in 2027 versus 2026, or the Block B FSO is not completed in Q4 2027.",
+        "cn": "2027年FSO/FPSO合资收益低于2026年，或B区块FSO未能在2027年四季度建成。"
+      },
+      "title": {
+        "vi": "Kho nổi FSO/FPSO mang lại dòng tiền thuê dài hạn",
+        "en": "FSO/FPSO vessels bring long-term lease cash flow",
+        "cn": "浮式储油装置带来长期租金现金流"
+      },
+      "text": {
+        "vi": "PVS đang chiếm khoảng 60% thị phần kho nổi trong nước và có thêm FSO Lạc Đà Vàng, được dự báo đóng góp trọn năm từ 2027. FSO Lô B (PVS góp 51%) có hợp đồng trên 480 triệu USD cho 14 năm đầu, gia hạn được thêm 9 năm, dự kiến đóng xong quý 4/2027.",
+        "en": "PVS holds about 60% of the domestic floating storage market and is adding the Lac Da Vang FSO, forecast to contribute a full year from 2027. The Block B FSO (PVS 51%) has a contract above USD 480 million for the first 14 years, extendable by 9, with completion due in Q4 2027.",
+        "cn": "PVS约占国内浮式储油市场60%，新增的金骆驼FSO预计自2027年起贡献全年收益。B区块FSO（PVS持股51%）首个14年合同额超4.8亿美元，可续约9年，计划2027年四季度建成。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "PVS: Lợi nhuận năm 2026 cao hơn; backlog dài hạn lớn hơn",
+          "date": "2026-08-10",
+          "url": "https://finance.vietstock.vn/downloadedoc/21679"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Biên lợi nhuận cơ khí - xây lắp rất mỏng",
+        "en": "Very thin margins in construction work",
+        "cn": "机械与建造业务利润率很低"
+      },
+      "text": {
+        "vi": "Biên gộp toàn công ty chỉ 5,6% năm 2025, nên đội chi phí ở một dự án lớn cũng có thể xóa phần lớn lợi nhuận tăng thêm.",
+        "en": "The group gross margin was only 5.6% in 2025, so a cost overrun on one large project could erase much of the expected profit growth.",
+        "cn": "2025年公司整体毛利率仅5.6%，任一大型项目成本超支都可能抹去大部分预期利润增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Market Times",
+          "title": "Đại gia dầu khí Việt Nam đứng trước 'núi việc' 10 tỷ USD, từ siêu dự án Lô B - Ô Môn đến mỏ dầu khổng lồ tại Qatar",
+          "date": "2026-12-17",
+          "url": "https://markettimes.vn/dai-gia-dau-khi-viet-nam-dung-truoc-nui-viec-10-ty-usd-tu-sieu-du-an-lo-b-o-mon-den-mo-dau-khong-lo-tai-qatar-doanh-thu-du-bao-vuot-70-000-ty-dong-136105.html"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "PVS: Lợi nhuận năm 2026 cao hơn; backlog dài hạn lớn hơn",
+          "date": "2026-08-10",
+          "url": "https://finance.vietstock.vn/downloadedoc/21679"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 dựa nhiều vào khoản bất thường",
+        "en": "2026 profit leans heavily on one-off items",
+        "cn": "2026年利润较多依赖一次性收益"
+      },
+      "text": {
+        "vi": "Lãi cốt lõi 6 tháng 2026 giảm 32% do chi phí cao; lãi báo cáo được đỡ bởi 459 tỷ đồng bồi thường hủy một hợp đồng điện gió, khoản không lặp lại.",
+        "en": "Core profit fell 32% in the first half of 2026 on higher costs; reported profit was helped by VND 459 billion of compensation for a cancelled wind contract, which will not recur.",
+        "cn": "2026年上半年因费用上升核心利润下降32%；报表利润受益于风电合同取消带来的4590亿越南盾补偿款，该收益不可持续。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "PVS: Lợi nhuận năm 2026 cao hơn; backlog dài hạn lớn hơn",
+          "date": "2026-08-10",
+          "url": "https://finance.vietstock.vn/downloadedoc/21679"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dự án dầu khí lớn có thể chậm quyết định đầu tư",
+        "en": "Large oil and gas projects may be delayed",
+        "cn": "大型油气项目决策可能推迟"
+      },
+      "text": {
+        "vi": "Khối việc sau 2027 còn tùy quyết định đầu tư ở các dự án như Cá Voi Xanh (dự kiến cuối 2027 - đầu 2028); giá dầu giảm mạnh có thể đẩy lùi các mốc này.",
+        "en": "Work beyond 2027 depends on investment decisions such as Ca Voi Xanh (expected late 2027 to early 2028), and a sharp oil price fall could push them back.",
+        "cn": "2027年后的工作量取决于蓝鲸等项目的投资决定（预计2027年末至2028年初），油价大跌可能使其推迟。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "PVS: Lợi nhuận năm 2026 cao hơn; backlog dài hạn lớn hơn",
+          "date": "2026-08-10",
+          "url": "https://finance.vietstock.vn/downloadedoc/21679"
+        }
+      ]
+    }
+  ]
+}

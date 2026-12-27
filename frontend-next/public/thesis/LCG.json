@@ -1,0 +1,159 @@
+{
+  "symbol": "LCG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu xây lắp cả năm 2027 không tăng so với 2026.",
+        "en": "Full-year 2027 construction revenue fails to grow over 2026.",
+        "cn": "2027年全年施工收入未能超过2026年。"
+      },
+      "title": {
+        "vi": "Khối lượng hợp đồng hạ tầng lớn nâng doanh thu xây lắp",
+        "en": "A large infrastructure backlog lifts construction revenue",
+        "cn": "大额基建在手订单推高施工收入"
+      },
+      "text": {
+        "vi": "Giá trị hợp đồng chưa thực hiện đạt 10.159 tỷ đồng cuối quý II/2026, tăng 116% so với cùng kỳ. Doanh thu quý III tăng 54% lên 870 tỷ đồng; thi công đúng tiến độ sẽ giúp khối lượng này chuyển thành doanh thu và lợi nhuận trong 2027–2028.",
+        "en": "Unfinished contracts reached VND 10,159 bn at end-Q2 2026, up 116% year on year. Q3 revenue rose 54% to VND 870 bn, and on-schedule construction would turn this backlog into revenue and profit over 2027–2028.",
+        "cn": "2026年二季度末未完工合同额达101590亿越南盾，同比增长116%。三季度收入增长54%至8700亿越南盾；若按期施工，这批订单将在2027至2028年转化为收入和利润。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "LCG: điểm rơi lợi nhuận có thể nằm ở nửa cuối năm khi backlog xây lắp tăng mạnh",
+          "date": "2026-08-15",
+          "url": "https://24hmoney.vn/news/lcg-diem-roi-loi-nhuan-co-the-nam-o-nua-cuoi-nam-khi-backlog-xay-lap-tang-manh-c30a2820945.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Lizen tăng tốc thi công, áp lực dòng tiền và vay nợ vẫn chưa hạ nhiệt",
+          "date": "2026-10-31",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/lizen-tang-toc-thi-cong-ap-luc-dong-tien-va-vay-no-van-chua-ha-nhiet-35289504"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền người mua trả trước giảm dưới 2.000 tỷ đồng trong 2027.",
+        "en": "Customer advances drop below VND 2,000 bn during 2027.",
+        "cn": "2027年预收款降至20000亿越南盾以下。"
+      },
+      "title": {
+        "vi": "Tiền ứng trước của chủ đầu tư đỡ vốn cho các gói thầu",
+        "en": "Client advances help fund the construction workload",
+        "cn": "业主预付款支撑工程资金需求"
+      },
+      "text": {
+        "vi": "Người mua trả tiền trước tăng thêm 686 tỷ đồng, lên 2.671 tỷ đồng tại cuối quý III/2026, chủ yếu từ các ban quản lý dự án hạ tầng. Nguồn vốn này giúp triển khai khối lượng lớn hơn mà ít phải dựa thêm vào vay ngân hàng.",
+        "en": "Advances from customers rose by VND 686 bn to VND 2,671 bn at end-Q3 2026, mostly from infrastructure project boards. This money supports a larger workload with less need for additional bank borrowing.",
+        "cn": "2026年三季度末预收款增加6860亿至26710亿越南盾，主要来自基建项目管理方。这笔资金有助于承接更大工程量，减少新增银行借款需求。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu của Lizen tăng mạnh, nợ vay phình to, dòng tiền vẫn âm",
+          "url": "https://vnbusiness.vn/doanh-thu-cua-lizen-tang-manh-no-vay-phinh-to-dong-tien-van-am.html"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi từ công ty liên kết năm 2027 thấp hơn 28,5 tỷ đồng.",
+        "en": "Associate profit for 2027 comes in below VND 28.5 bn.",
+        "cn": "2027年联营收益低于285亿越南盾。"
+      },
+      "title": {
+        "vi": "BOT Bắc Giang – Lạng Sơn góp thêm lợi nhuận",
+        "en": "The Bac Giang–Lang Son toll road adds more profit",
+        "cn": "北江—谅山收费公路利润贡献增加"
+      },
+      "text": {
+        "vi": "Lãi từ công ty liên kết đạt 28,5 tỷ đồng trong 9 tháng 2026, gần gấp đôi cùng kỳ, đến từ dự án BOT Bắc Giang – Lạng Sơn. Khi cao tốc Hữu Nghị – Chi Lăng hoàn thành và kết nối, lưu lượng và lãi của tuyến này có thêm cơ sở tăng.",
+        "en": "Profit from associates reached VND 28.5 bn in 9M 2026, nearly double a year earlier, from the Bac Giang–Lang Son toll road. Linking the Huu Nghi–Chi Lang expressway should give traffic and earnings on the route room to rise.",
+        "cn": "2026年前九个月联营收益达285亿越南盾，接近上年同期两倍，来自北江—谅山收费公路项目。友谊—支棱高速建成接通后，该路线车流量和收益有望继续提升。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu của Lizen tăng mạnh, nợ vay phình to, dòng tiền vẫn âm",
+          "url": "https://vnbusiness.vn/doanh-thu-cua-lizen-tang-manh-no-vay-phinh-to-dong-tien-van-am.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "LCG: điểm rơi lợi nhuận có thể nằm ở nửa cuối năm khi backlog xây lắp tăng mạnh",
+          "date": "2026-08-15",
+          "url": "https://24hmoney.vn/news/lcg-diem-roi-loi-nhuan-co-the-nam-o-nua-cuoi-nam-khi-backlog-xay-lap-tang-manh-c30a2820945.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá vật liệu và biên gộp mỏng ép lợi nhuận",
+        "en": "Material costs and thin margins squeeze profit",
+        "cn": "材料涨价与低毛利挤压利润"
+      },
+      "text": {
+        "vi": "Biên lợi nhuận gộp 9 tháng 2026 giảm từ 11,4% còn 9,7% do giá cát, đá tăng, khiến doanh thu cao hơn chưa đem lại thêm lợi nhuận và kế hoạch lãi 250 tỷ đồng mới đạt 36%.",
+        "en": "Higher sand and stone costs cut 9M 2026 gross margin from 11.4% to 9.7%, so extra revenue added no profit and only 36% of the VND 250 bn profit plan was met.",
+        "cn": "砂石涨价使2026年前九个月毛利率由11.4%降至9.7%，增收未增利，2500亿越南盾利润计划仅完成36%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu của Lizen tăng mạnh, nợ vay phình to, dòng tiền vẫn âm",
+          "url": "https://vnbusiness.vn/doanh-thu-cua-lizen-tang-manh-no-vay-phinh-to-dong-tien-van-am.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "LCG: điểm rơi lợi nhuận có thể nằm ở nửa cuối năm khi backlog xây lắp tăng mạnh",
+          "date": "2026-08-15",
+          "url": "https://24hmoney.vn/news/lcg-diem-roi-loi-nhuan-co-the-nam-o-nua-cuoi-nam-khi-backlog-xay-lap-tang-manh-c30a2820945.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dòng tiền âm và nợ vay tăng",
+        "en": "Negative cash flow and rising debt",
+        "cn": "现金流为负且借款上升"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 âm 79 tỷ đồng, nợ vay và thuê tài chính tăng 27% lên gần 1.400 tỷ đồng, còn chi phí đi vay tương đương 80% lợi nhuận sau thuế.",
+        "en": "Operating cash flow was minus VND 79 bn in 9M 2026, borrowings and leases rose 27% to about VND 1,400 bn, and borrowing costs equalled 80% of net profit.",
+        "cn": "2026年前九个月经营现金流为负790亿越南盾，借款及融资租赁增长27%至约14000亿越南盾，借款成本相当于净利润的80%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu của Lizen tăng mạnh, nợ vay phình to, dòng tiền vẫn âm",
+          "url": "https://vnbusiness.vn/doanh-thu-cua-lizen-tang-manh-no-vay-phinh-to-dong-tien-van-am.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Góp vốn cao tốc TPHCM – Mộc Bài làm tăng nhu cầu vốn",
+        "en": "The HCMC–Moc Bai expressway stake adds capital needs",
+        "cn": "参投胡志明市—木牌高速增加资金需求"
+      },
+      "text": {
+        "vi": "Công ty dự kiến góp 45% vốn doanh nghiệp dự án cao tốc TPHCM – Mộc Bài (tổng đầu tư khoảng 10.400 tỷ đồng, hoàn thành 11/2028), có thể phải vay thêm hoặc phát hành cổ phiếu.",
+        "en": "A planned 45% stake in the HCMC–Moc Bai expressway company (about VND 10,400 bn total investment, due November 2028) may require more debt or new shares.",
+        "cn": "公司拟持有胡志明市—木牌高速项目公司45%股权（总投资约104000亿越南盾，2028年11月完工），或需增借款或发股。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Lizen (LCG) góp 45% vốn vào doanh nghiệp dự án cao tốc TPHCM - Mộc Bài",
+          "url": "https://doanhnhan.baophapluat.vn/lizen-lcg-gop-45-von-vao-doanh-nghiep-du-an-cao-toc-tphcm-moc-bai.html"
+        }
+      ]
+    }
+  ]
+}

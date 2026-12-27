@@ -1,0 +1,164 @@
+{
+  "symbol": "VEF",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số dư trả trước và doanh thu bàn giao. Nếu đến cuối 2027 chưa ghi nhận đáng kể, luận điểm yếu đi.",
+        "en": "Track advances and handover revenue. Little booked by end-2027 would weaken the thesis.",
+        "cn": "跟踪预收款余额与交付收入。若2027年底前确认很少则论点削弱。"
+      },
+      "title": {
+        "vi": "Khách trả trước tăng vọt, chờ ghi nhận doanh thu",
+        "en": "A surge in customer advances awaits revenue booking",
+        "cn": "预收款激增，收入有待确认"
+      },
+      "text": {
+        "vi": "Người mua trả tiền trước ngắn hạn tăng từ 411 tỷ lên hơn 8.373 tỷ đồng trong 9 tháng 2026, cùng 2.070 tỷ đồng đặt cọc. Khi bàn giao, khoản này có thể chuyển thành doanh thu và lợi nhuận.",
+        "en": "Short-term advances from buyers rose from VND 411 bn to over VND 8,373 bn in 9M 2026, plus VND 2,070 bn of deposits. On handover, these can turn into revenue and profit.",
+        "cn": "2026年前九个月短期预收房款从4,110亿越南盾增至逾83,730亿越南盾，另有20,700亿越南盾定金。交付后可转化为收入和利润。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh nghiệp liên quan đến tỷ phú Phạm Nhật Vượng báo tin vui lớn",
+          "date": "2026-10-23",
+          "url": "https://cafef.vn/doanh-nghiep-lien-quan-den-ty-phu-pham-nhat-vuong-bao-tin-vui-lon-188261023104157168.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi việc hoàn tất pháp lý dự án. Chưa xong vào cuối 2027 làm yếu luận điểm.",
+        "en": "Watch completion of the project's legal steps. Not done by end-2027 weakens the thesis.",
+        "cn": "关注项目法律手续进展。若2027年底仍未办结则论点削弱。"
+      },
+      "title": {
+        "vi": "148 Giảng Võ là dự án giá trị ở trung tâm Hà Nội",
+        "en": "148 Giang Vo is a valuable project in central Hanoi",
+        "cn": "148 Giảng Võ是河内核心区优质项目"
+      },
+      "text": {
+        "vi": "Tổ hợp thương mại, dịch vụ 148 Giảng Võ đã có quy hoạch và đang xây dựng, với 3.786 tỷ đồng chi phí dở dang tại 30/9/2026. Thủ tục pháp lý dự kiến hoàn tất trong 2027, mở đường khai thác dự án.",
+        "en": "The 148 Giang Vo commercial complex has planning approval and is under construction, with VND 3,786 bn of work in progress at 30 September 2026. Legal steps are due to finish in 2027.",
+        "cn": "148 Giảng Võ商业综合体规划已获批并在建设中，2026年9月30日在建成本37,860亿越南盾。法律手续预计2027年办结，为项目开发利用铺路。"
+      },
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "Công ty thuộc Vingroup lãi lớn trong quý III, thu 4 tỷ đồng mỗi ngày từ cho vay và đầu tư",
+          "date": "2026-10-22",
+          "url": "https://viettimes.vn/cong-ty-thuoc-vingroup-lai-lon-trong-quy-iii-thu-4-ty-dong-moi-ngay-tu-cho-vay-va-dau-tu-post207324.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Doanh nghiệp liên quan đến tỷ phú Phạm Nhật Vượng báo tin vui lớn",
+          "date": "2026-10-23",
+          "url": "https://cafef.vn/doanh-nghiep-lien-quan-den-ty-phu-pham-nhat-vuong-bao-tin-vui-lon-188261023104157168.chn"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi doanh thu tài chính hằng quý. Dưới 300 tỷ đồng mỗi quý trong 2027 làm yếu luận điểm.",
+        "en": "Track quarterly financial income. Below VND 300 bn a quarter in 2027 would weaken the thesis.",
+        "cn": "跟踪季度财务收入。若2027年单季低于3,000亿越南盾则论点削弱。"
+      },
+      "title": {
+        "vi": "Khoản cho vay lãi 12%/năm tạo thu nhập lớn",
+        "en": "Loans at 12% a year generate large income",
+        "cn": "年利率12%的贷款带来可观收益"
+      },
+      "text": {
+        "vi": "Đầu tư nắm giữ đến đáo hạn, gồm các khoản cho đối tác vay lãi 12%/năm, đạt 12.894 tỷ đồng cuối quý 3/2026. Doanh thu tài chính quý này hơn 388 tỷ đồng, bù được khoản lỗ gộp của mảng triển lãm.",
+        "en": "Held-to-maturity investments, including loans to partners at 12% a year, stood at VND 12,894 bn at end-Q3 2026. Financial income topped VND 388 bn in the quarter, covering the exhibition gross loss.",
+        "cn": "2026年第三季度末持有至到期投资（含向合作企业提供的年利率12%贷款）为128,940亿越南盾。当季财务收入逾3,880亿越南盾，覆盖了会展业务的毛亏。"
+      },
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "Công ty thuộc Vingroup lãi lớn trong quý III, thu 4 tỷ đồng mỗi ngày từ cho vay và đầu tư",
+          "date": "2026-10-22",
+          "url": "https://viettimes.vn/cong-ty-thuoc-vingroup-lai-lon-trong-quy-iii-thu-4-ty-dong-moi-ngay-tu-cho-vay-va-dau-tu-post207324.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Doanh nghiệp liên quan đến tỷ phú Phạm Nhật Vượng báo tin vui lớn",
+          "date": "2026-10-23",
+          "url": "https://cafef.vn/doanh-nghiep-lien-quan-den-ty-phu-pham-nhat-vuong-bao-tin-vui-lon-188261023104157168.chn"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vốn tập trung lớn vào khoản cho đối tác vay",
+        "en": "Money is heavily concentrated in loans to partners",
+        "cn": "资金高度集中于对合作方贷款"
+      },
+      "text": {
+        "vi": "Đầu tư và cho vay 12.894 tỷ đồng cao hơn vốn chủ sở hữu 7.541 tỷ đồng, còn tiền mặt chỉ khoảng 41 tỷ đồng; chậm thu hồi sẽ tác động lớn.",
+        "en": "Investments and loans of VND 12,894 bn exceed equity of VND 7,541 bn while cash is only about VND 41 bn, so slow recovery would hurt.",
+        "cn": "投资与贷款128,940亿越南盾高于75,410亿越南盾的所有者权益，现金仅约410亿越南盾；若回收迟缓影响重大。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh nghiệp liên quan đến tỷ phú Phạm Nhật Vượng báo tin vui lớn",
+          "date": "2026-10-23",
+          "url": "https://cafef.vn/doanh-nghiep-lien-quan-den-ty-phu-pham-nhat-vuong-bao-tin-vui-lon-188261023104157168.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mảng hội chợ, triển lãm vẫn lỗ gộp",
+        "en": "The fair and exhibition business still loses money",
+        "cn": "会展业务仍处毛亏"
+      },
+      "text": {
+        "vi": "Quý 3/2026, hội chợ, triển lãm thu khoảng 64 tỷ đồng nhưng chi phí khoảng 89 tỷ đồng; lỗ kéo dài sẽ bào mòn lợi nhuận từ tài chính.",
+        "en": "In Q3 2026, fairs and exhibitions earned about VND 64 bn against costs of about VND 89 bn; lasting losses would erode financial income.",
+        "cn": "2026年第三季度会展收入约640亿越南盾、成本约890亿越南盾；持续亏损将侵蚀财务收益。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh nghiệp liên quan đến tỷ phú Phạm Nhật Vượng báo tin vui lớn",
+          "date": "2026-10-23",
+          "url": "https://cafef.vn/doanh-nghiep-lien-quan-den-ty-phu-pham-nhat-vuong-bao-tin-vui-lon-188261023104157168.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận thất thường vì phụ thuộc chuyển nhượng và bàn giao",
+        "en": "Profit swings with project transfers and handovers",
+        "cn": "利润随项目转让和交付大幅波动"
+      },
+      "text": {
+        "vi": "Lãi 9 tháng 2026 gần 865 tỷ đồng, giảm khoảng 94% do năm trước có lãi lớn từ chuyển nhượng dự án; chậm bàn giao sẽ kéo dài giai đoạn trống.",
+        "en": "9M 2026 profit of nearly VND 865 bn was down about 94% after a large prior-year project sale; late handovers would prolong the gap.",
+        "cn": "2026年前九个月利润近8,650亿越南盾，因上年有大额项目转让收益而下降约94%；交付延后将延长空窗期。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Doanh nghiệp liên quan đến tỷ phú Phạm Nhật Vượng báo tin vui lớn",
+          "date": "2026-10-23",
+          "url": "https://cafef.vn/doanh-nghiep-lien-quan-den-ty-phu-pham-nhat-vuong-bao-tin-vui-lon-188261023104157168.chn"
+        },
+        {
+          "publisher": "VietTimes",
+          "title": "Công ty thuộc Vingroup lãi lớn trong quý III, thu 4 tỷ đồng mỗi ngày từ cho vay và đầu tư",
+          "date": "2026-10-22",
+          "url": "https://viettimes.vn/cong-ty-thuoc-vingroup-lai-lon-trong-quy-iii-thu-4-ty-dong-moi-ngay-tu-cho-vay-va-dau-tu-post207324.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "symbol": "DTK",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày vận hành thương mại; sau quý 2/2027 là tín hiệu suy yếu.",
+        "en": "Watch the commercial operation date; slipping past Q2 2027 would weaken this.",
+        "cn": "关注商业运行日期；若推迟到2027年二季度之后，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Na Dương II bổ sung 110 MW từ đầu 2027",
+        "en": "Na Duong II adds 110 MW from early 2027",
+        "cn": "那阳二期2027年初新增110兆瓦"
+      },
+      "text": {
+        "vi": "Nhà máy than 110 MW đã hòa lưới kỹ thuật lần đầu ngày 2/12/2026 và đặt mục tiêu vận hành thương mại đầu quý 1/2027. Sản lượng thiết kế khoảng 750 triệu kWh/năm, gần 9% so với 8.725 triệu kWh điện thương phẩm năm 2025.",
+        "en": "The 110 MW coal unit first synchronised to the grid on 2 December 2026 and targets commercial operation in early Q1 2027. Design output is about 750 million kWh a year, nearly 9% of the 8,725 million kWh sold in 2025.",
+        "cn": "110兆瓦燃煤机组于2026年12月2日首次并网，目标2027年一季度初商业运行。设计年发电量约7.5亿度，接近2025年商品电量87.25亿度的9%。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Dự án Nhà máy Nhiệt điện Na Dương II gần 4.100 tỷ đồng: tăng tốc hướng đích",
+          "date": "2026-12-08",
+          "url": "https://baodauthau.vn/du-an-nha-may-nhiet-dien-na-duong-ii-gan-4100-ty-dong-vuot-nhieu-trac-tro-tang-toc-huong-dich-post214875.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Lãi vượt 5% kế hoạch, Điện lực TKV dành 341 tỷ đồng chia cổ tức",
+          "date": "2026-04-10",
+          "url": "https://nguoiquansat.vn/lai-vuot-5-ke-hoach-dien-luc-tkv-dtk-danh-341-ty-dong-chia-co-tuc-285109.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng 2027; dưới 9.333 triệu kWh là tín hiệu suy yếu.",
+        "en": "Watch 2027 output; below 9,333 million kWh would weaken this.",
+        "cn": "关注2027年发电量；若低于93.33亿度，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Nhiệt điện than được huy động nhiều hơn 2027",
+        "en": "Coal plants should be dispatched more in 2027",
+        "cn": "2027年煤电调度有望增加"
+      },
+      "text": {
+        "vi": "El Niño được dự báo làm thủy điện giảm 6–10 tỷ kWh trong 2027 khi nhu cầu tăng, buộc hệ thống huy động thêm nhiệt điện than. Kế hoạch sản lượng 2026 đã là 9.333 triệu kWh, cao hơn 8.725 triệu kWh thực hiện 2025.",
+        "en": "El Niño is forecast to cut hydro output by 6–10 billion kWh in 2027 as demand rises, calling more on coal plants. The company's 2026 plan already set output at 9,333 million kWh, above the 8,725 million achieved in 2025.",
+        "cn": "厄尔尼诺预计使2027年水电减少60至100亿度，同时需求上升，系统需多调用煤电。公司2026年计划发电93.33亿度，高于2025年实际的87.25亿度。"
+      },
+      "sources": [
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "El Nino tiếp sức cho cổ phiếu điện than",
+          "date": "2026-10-05",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/el-nino-tiep-suc-cho-co-phieu-dien-than-35287838"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Lãi vượt 5% kế hoạch, Điện lực TKV dành 341 tỷ đồng chia cổ tức",
+          "date": "2026-04-10",
+          "url": "https://nguoiquansat.vn/lai-vuot-5-ke-hoach-dien-luc-tkv-dtk-danh-341-ty-dong-chia-co-tuc-285109.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi khấu hao 2027; không giảm so với 2026 (trừ Na Dương II) thì luận điểm yếu đi.",
+        "en": "Watch 2027 depreciation; no fall from 2026, excluding Na Duong II, would weaken this.",
+        "cn": "关注2027年折旧；剔除那阳二期后若未较2026年下降，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Khấu hao nhanh dọn đường cho chi phí thấp hơn",
+        "en": "Faster depreciation now lowers later costs",
+        "cn": "加速折旧为日后降本铺路"
+      },
+      "text": {
+        "vi": "Khấu hao 9 tháng 2026 tăng 47,8% lên 1.281,5 tỷ đồng, trong đó khoảng 520 tỷ đồng do áp hệ số 2. Giá trị còn lại của thiết bị phát điện giảm từ 3.051 tỷ xuống 2.078 tỷ đồng, nên khấu hao các năm sau có thể nhẹ đi.",
+        "en": "9M 2026 depreciation rose 47.8% to VND 1,281.5 billion, about 520 billion of it from a doubled rate. The remaining value of generation equipment fell from 3,051 billion to 2,078 billion, so charges in later years should ease.",
+        "cn": "2026年前九个月折旧增长47.8%至12815亿越南盾，其中约5200亿来自两倍折旧率。发电设备净值由30510亿降至20780亿越南盾，以后年度折旧负担有望减轻。"
+      },
+      "sources": [
+        {
+          "publisher": "Điện tử & Ứng dụng",
+          "title": "Lợi nhuận quý III của Điện lực TKV âm 162 tỷ dù doanh thu tăng 216 tỷ",
+          "date": "2026-11-16",
+          "url": "https://dientuungdung.vn/loi-nhuan-quy-iii-cua-dien-luc-tkv-am-162-ty-du-doanh-thu-tang-216-ty-19685.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận mỏng, quý 3/2026 lỗ",
+        "en": "Thin margins and a Q3 2026 loss",
+        "cn": "利润微薄且三季度亏损"
+      },
+      "text": {
+        "vi": "Quý 3/2026 lỗ sau thuế 162 tỷ đồng vì khấu hao nhanh, và kế hoạch lãi trước thuế 2027 chỉ 717 tỷ đồng, giảm 1,3%.",
+        "en": "Q3 2026 showed a VND 162 billion after-tax loss on accelerated depreciation, and the 2027 pre-tax plan is only 717 billion, down 1.3%.",
+        "cn": "因加速折旧，2026年三季度税后亏损1620亿越南盾；2027年税前利润计划仅7170亿越南盾，下降1.3%。"
+      },
+      "sources": [
+        {
+          "publisher": "Điện tử & Ứng dụng",
+          "title": "Lợi nhuận quý III của Điện lực TKV âm 162 tỷ dù doanh thu tăng 216 tỷ",
+          "date": "2026-11-16",
+          "url": "https://dientuungdung.vn/loi-nhuan-quy-iii-cua-dien-luc-tkv-am-162-ty-du-doanh-thu-tang-216-ty-19685.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Điện lực TKV chốt dành thêm 600 tỷ đồng trả cổ tức, sáp nhập Than - Điện Nông Sơn",
+          "date": "2026-11-29",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dien-luc-tkv-chot-danh-them-600-ty-dong-tra-co-tuc-sap-nhap-than-dien-nong-son-35306622"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn đầu tư và nợ dài hạn tăng",
+        "en": "Capex and long-term debt are rising",
+        "cn": "资本开支与长期债务上升"
+      },
+      "text": {
+        "vi": "Vay dài hạn tăng 44% lên 1.586 tỷ đồng, tiền và tương đương tiền giảm còn 301 tỷ đồng, và chia thêm cổ tức khoảng 603 tỷ đồng.",
+        "en": "Long-term borrowings rose 44% to VND 1,586 billion, cash fell to 301 billion, and an extra dividend of about 603 billion was approved.",
+        "cn": "长期借款增长44%至15860亿越南盾，现金降至3010亿越南盾，且公司另批准约6030亿越南盾的额外分红。"
+      },
+      "sources": [
+        {
+          "publisher": "Điện tử & Ứng dụng",
+          "title": "Lợi nhuận quý III của Điện lực TKV âm 162 tỷ dù doanh thu tăng 216 tỷ",
+          "date": "2026-11-16",
+          "url": "https://dientuungdung.vn/loi-nhuan-quy-iii-cua-dien-luc-tkv-am-162-ty-du-doanh-thu-tang-216-ty-19685.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Điện lực TKV chốt dành thêm 600 tỷ đồng trả cổ tức, sáp nhập Than - Điện Nông Sơn",
+          "date": "2026-11-29",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dien-luc-tkv-chot-danh-them-600-ty-dong-tra-co-tuc-sap-nhap-than-dien-nong-son-35306622"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "TKV nắm gần hết cổ phần",
+        "en": "TKV holds almost all the shares",
+        "cn": "TKV持股近乎全部"
+      },
+      "text": {
+        "vi": "TKV sở hữu 99,27% vốn nên cổ phiếu tự do rất ít, thanh khoản thấp và cổ đông nhỏ khó tác động đến chính sách cổ tức, đầu tư.",
+        "en": "TKV owns 99.27%, so the free float is tiny, trading thin and minority holders have little say over dividends or investment.",
+        "cn": "TKV持股99.27%，自由流通股极少、流动性低，小股东难以影响分红和投资决策。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Điện lực TKV chốt dành thêm 600 tỷ đồng trả cổ tức, sáp nhập Than - Điện Nông Sơn",
+          "date": "2026-11-29",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dien-luc-tkv-chot-danh-them-600-ty-dong-tra-co-tuc-sap-nhap-than-dien-nong-son-35306622"
+        }
+      ]
+    }
+  ]
+}

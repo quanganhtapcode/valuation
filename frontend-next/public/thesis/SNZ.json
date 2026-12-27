@@ -1,0 +1,174 @@
+{
+  "symbol": "SNZ",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa có khu công nghiệp mới nào được chấp thuận đầu tư.",
+        "en": "No new industrial park has investment approval by the end of 2027.",
+        "cn": "到2027年底仍无新工业园获得投资许可。"
+      },
+      "title": {
+        "vi": "Đất khu công nghiệp được thuê thêm và dự án mới nối tiếp",
+        "en": "More industrial land let, with new projects to follow",
+        "cn": "工业用地招租增长且新项目接续"
+      },
+      "text": {
+        "vi": "Năm 2025, các khu công nghiệp của hệ thống thu hút 28 dự án thuê 112 ha, diện tích tăng 45%. Giai đoạn 2026-2030, công ty đặt mục tiêu thêm ít nhất 2 khu công nghiệp và 2 khu dân cư với khoảng 36.000 tỷ đồng đầu tư, mở rộng quỹ đất để khai thác.",
+        "en": "In 2025 the group's parks drew 28 projects leasing 112 ha, up 45% in area. For 2026-2030 it targets at least two more industrial parks and two residential areas with about VND 36 trillion of investment, widening the land it can develop.",
+        "cn": "2025年旗下园区吸引28个项目租地112公顷，面积增长45%。公司目标在2026至2030年新增至少2个工业园和2个居住区，投资约36万亿越南盾，扩大可开发土地。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeLand",
+          "title": "Ông lớn khu công nghiệp Sonadezi đặt kế hoạch lợi nhuận 2026 giảm mạnh giữa loạt biến động mới",
+          "url": "https://cafeland.vn/tin-tuc/ong-lon-khu-cong-nghiep-sonadezi-dat-ke-hoach-loi-nhuan-2026-giam-manh-giua-loat-bien-dong-moi-150679.html"
+        },
+        {
+          "publisher": "Sonadezi",
+          "title": "Sonadezi (SNZ) đẩy mạnh đầu tư các dự án mới trong giai đoạn 2026 - 2030",
+          "url": "https://sonadezi.com.vn/vi/sonadezi-snz-day-manh-dau-tu-cac-du-an-moi-trong-giai-doan-2026-2030/"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tỷ lệ cổ tức tiền mặt cho năm 2027 thấp hơn 14% mệnh giá.",
+        "en": "The cash dividend for 2027 is set below 14% of par.",
+        "cn": "2027年现金股息低于面值的14%。"
+      },
+      "title": {
+        "vi": "Cổ tức từ công ty thành viên nuôi cổ tức tiền mặt đều",
+        "en": "Subsidiary dividends support a steady cash payout",
+        "cn": "子公司分红支撑稳定现金股息"
+      },
+      "text": {
+        "vi": "Sonadezi nhận cổ tức từ nhiều công ty con, riêng D2D, SZC và SZL mang về hơn 200 tỷ đồng tiền mặt trong đợt cổ tức 2025. Đại hội đã thông qua cổ tức tiền mặt 14,4% cho 2025 và 14,5% cho 2026, hơn 540 tỷ đồng mỗi năm.",
+        "en": "Sonadezi collects dividends from many subsidiaries, with D2D, SZC and SZL alone sending over VND 200bn in cash from the 2025 round. Shareholders approved cash dividends of 14.4% for 2025 and 14.5% for 2026, over VND 540bn a year.",
+        "cn": "公司从多家子公司获得分红，仅D2D、SZC和SZL在2025年度分红中就贡献超2000亿越南盾现金。股东会通过2025年14.4%和2026年14.5%的现金股息，每年超5400亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Dòng chảy cổ tức hàng trăm tỷ đồng trong đế chế khu công nghiệp Sonadezi",
+          "url": "https://kinhtechungkhoan.vn/dong-chay-co-tuc-hang-tram-ty-dong-trong-de-che-khu-cong-nghiep-sonadezi"
+        },
+        {
+          "publisher": "Sonadezi",
+          "title": "Sonadezi (SNZ) đẩy mạnh đầu tư các dự án mới trong giai đoạn 2026 - 2030",
+          "url": "https://sonadezi.com.vn/vi/sonadezi-snz-day-manh-dau-tu-cac-du-an-moi-trong-giai-doan-2026-2030/"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Nợ vay vượt 50% vốn chủ sở hữu hoặc dòng tiền kinh doanh cả năm 2027 dưới 1.500 tỷ đồng.",
+        "en": "Debt exceeds 50% of equity, or 2027 operating cash flow is under VND 1,500bn.",
+        "cn": "借款超过权益的50%，或2027年经营现金流低于15000亿越南盾。"
+      },
+      "title": {
+        "vi": "Dòng tiền lớn và nợ vay vừa phải đỡ chu kỳ đầu tư mới",
+        "en": "Strong cash flow and moderate debt fund new investment",
+        "cn": "强劲现金流与适度负债支撑新投资"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh đạt khoảng 2.200-2.900 tỷ đồng mỗi năm giai đoạn 2023-2025. Nợ vay cuối 2025 khoảng 4.098 tỷ đồng so với vốn chủ sở hữu 11.919 tỷ đồng, còn dư địa vay để triển khai các dự án giai đoạn 2026-2030.",
+        "en": "Operating cash flow ran at about VND 2,200-2,900bn a year in 2023-2025. Borrowings of about VND 4,098bn at end-2025 against equity of VND 11,919bn leave room to fund the 2026-2030 projects.",
+        "cn": "2023至2025年经营现金流每年约22000亿至29000亿越南盾。2025年末借款约40980亿越南盾，所有者权益119190亿，为2026至2030年项目留有融资空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Sonadezi",
+          "title": "Báo cáo thường niên 2025 – Báo cáo tài chính hợp nhất kiểm toán",
+          "date": "2026-04-15",
+          "url": "https://cafef1.mediacdn.vn/download/150426/snz-bao-cao-thuong-nien-2025-0-608796.pdf#page=89"
+        },
+        {
+          "publisher": "Sonadezi",
+          "title": "Báo cáo thường niên 2024 – Báo cáo tài chính hợp nhất kiểm toán",
+          "date": "2025-04-15",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2025/04/15/SNZ_2025-4-15_955bdfa_VN_Bao_Cao_Thuong_Nien_2024_SNZ-signed.pdf"
+        },
+        {
+          "publisher": "Sonadezi",
+          "title": "Sonadezi đẩy mạnh đầu tư các dự án mới trong giai đoạn 2026–2030",
+          "date": "2026-04-23",
+          "url": "https://sonadezi.com.vn/vi/sonadezi-snz-day-manh-dau-tu-cac-du-an-moi-trong-giai-doan-2026-2030/"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Không còn đủ điều kiện công ty đại chúng",
+        "en": "No longer qualifies as a public company",
+        "cn": "已不符合公众公司条件"
+      },
+      "text": {
+        "vi": "UBND Đồng Nai nắm 99,54%, 469 cổ đông còn lại chỉ giữ 0,46%, nên cổ phiếu rất kém thanh khoản và có thể bị hủy đăng ký giao dịch.",
+        "en": "Dong Nai authorities own 99.54% and 469 other holders just 0.46%, so the shares are very illiquid and could be removed from trading.",
+        "cn": "同奈当局持股99.54%，其余469名股东仅持0.46%，股票流动性极差，且可能被取消交易登记。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "Trưởng Ban Kiểm soát Sonadezi bị khởi tố vì thất thoát tài sản",
+          "url": "https://vneconomy.vn/truong-ban-kiem-soat-sonadezi-bi-khoi-to-vi-that-thoat-tai-san.htm"
+        },
+        {
+          "publisher": "CafeLand",
+          "title": "Ông lớn khu công nghiệp Sonadezi đặt kế hoạch lợi nhuận 2026 giảm mạnh giữa loạt biến động mới",
+          "url": "https://cafeland.vn/tin-tuc/ong-lon-khu-cong-nghiep-sonadezi-dat-ke-hoach-loi-nhuan-2026-giam-manh-giua-loat-bien-dong-moi-150679.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Quy định kế toán mới và Biên Hòa 1 kéo lợi nhuận giảm",
+        "en": "New accounting rules and Bien Hoa 1 are cutting profit",
+        "cn": "会计新规与边和一号园区拖累利润"
+      },
+      "text": {
+        "vi": "Doanh thu thuê đất phải phân bổ theo thời hạn thuê và KCN Biên Hòa 1 dừng dịch vụ; lãi sau thuế 9 tháng 2026 giảm 35% còn 1.091 tỷ đồng.",
+        "en": "Land rent must now be spread over lease terms and Bien Hoa 1 services have stopped; 9M 2026 net profit fell 35% to VND 1,091bn.",
+        "cn": "土地租金须按租期分摊，且边和一号园区停止服务；2026年前九个月净利润下降35%至10910亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeLand",
+          "title": "Ông lớn khu công nghiệp Sonadezi đặt kế hoạch lợi nhuận 2026 giảm mạnh giữa loạt biến động mới",
+          "url": "https://cafeland.vn/tin-tuc/ong-lon-khu-cong-nghiep-sonadezi-dat-ke-hoach-loi-nhuan-2026-giam-manh-giua-loat-bien-dong-moi-150679.html"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Sonadezi đặt mục tiêu lãi sau thuế hơn 1,500 tỷ năm 2027",
+          "date": "2026-12-25",
+          "url": "https://vietstock.vn/2026/12/sonadezi-dat-muc-tieu-lai-sau-thue-hon-1500-ty-nam-2027-737-1528095.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vụ án liên quan Trưởng Ban Kiểm soát",
+        "en": "Criminal case involving the supervisory board head",
+        "cn": "监事会主席涉刑事案件"
+      },
+      "text": {
+        "vi": "Tháng 5/2026, Trưởng Ban Kiểm soát bị khởi tố, tạm giam để điều tra vi phạm trong quản lý, sử dụng tài sản Nhà nước gây thất thoát.",
+        "en": "In May 2026 the head of the supervisory board was charged and detained over alleged misuse of State assets causing losses.",
+        "cn": "2026年5月，监事会主席因涉嫌违规管理使用国有资产造成损失被起诉羁押。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "Trưởng Ban Kiểm soát Sonadezi bị khởi tố vì thất thoát tài sản",
+          "url": "https://vneconomy.vn/truong-ban-kiem-soat-sonadezi-bi-khoi-to-vi-that-thoat-tai-san.htm"
+        }
+      ]
+    }
+  ]
+}

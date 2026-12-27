@@ -1,0 +1,177 @@
+{
+  "symbol": "MML",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Thịt chế biến tăng dưới 10% trong một quý so với cùng kỳ năm 2027.",
+        "en": "Processed meat grows less than 10% year on year in any 2027 quarter.",
+        "cn": "2027年任一季度深加工肉同比增长低于10%。"
+      },
+      "title": {
+        "vi": "Thịt chế biến tăng nhanh, nâng biên lợi nhuận chung",
+        "en": "Fast-growing processed meat lifts the overall margin",
+        "cn": "深加工肉快速增长提升整体利润率"
+      },
+      "text": {
+        "vi": "Doanh thu thịt chế biến tăng khoảng 34% trong quý III/2026, chiếm gần 40% tổng doanh thu, với biên gộp cao gấp khoảng hai lần thịt tươi. Công ty đặt mục tiêu biên gộp danh mục này đạt 42%, nên tỷ trọng tăng tiếp sẽ nâng lợi nhuận 2027–2028.",
+        "en": "Processed meat revenue rose about 34% in Q3 2026 to nearly 40% of the total, earning roughly twice the gross margin of fresh meat. The company targets a 42% margin there, so a rising share should lift 2027–2028 profit.",
+        "cn": "2026年三季度深加工肉收入增长约34%，占总收入近40%，毛利率约为鲜肉的两倍。公司目标该品类毛利率达42%，占比继续提高将增厚2027至2028年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "Masan MEATLife vượt kế hoạch lợi nhuận năm 2026, thịt chế biến tăng trưởng 34%",
+          "url": "https://vietbao.vn/index%2ephp/print-613296.html"
+        },
+        {
+          "publisher": "Masan MEATLife",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-06",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu cả năm 2027 tăng dưới 8% so với 2026.",
+        "en": "2027 revenue grows less than 8% over 2026.",
+        "cn": "2027年收入增幅低于8%。"
+      },
+      "title": {
+        "vi": "Chuỗi WinMart mở rộng kéo theo doanh số thịt có thương hiệu",
+        "en": "WinMart expansion carries branded meat sales",
+        "cn": "WinMart扩张带动品牌肉类销售"
+      },
+      "text": {
+        "vi": "WinCommerce mở ròng 345 cửa hàng trong quý III/2026, lên 5.486 điểm bán, còn doanh thu của MML qua chuỗi này đã tăng 30,2% trong quý I. Thêm cửa hàng giúp doanh thu chung tiếp tục tăng sau mức 14,9% của 9 tháng 2026.",
+        "en": "WinCommerce added a net 345 stores in Q3 2026 to reach 5,486, and MML sales through the chain rose 30.2% in Q1. More outlets should extend the 14.9% revenue growth MML posted in 9M 2026.",
+        "cn": "WinCommerce在2026年三季度净增345家门店至5486家，一季度MML经该渠道销售增长30.2%。门店增加有望延续MML前九个月14.9%的收入增速。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Masan báo lãi quý cao nhất trong 5 năm",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/masan-bao-lai-quy-cao-nhat-trong-5-nam-35288947"
+        },
+        {
+          "publisher": "ABS",
+          "title": "MSN – Báo cáo nhanh",
+          "date": "2026-05-22",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/05/MSN_260522_Note.pdf"
+        },
+        {
+          "publisher": "VietBao",
+          "title": "Masan MEATLife vượt kế hoạch lợi nhuận năm 2026, thịt chế biến tăng trưởng 34%",
+          "url": "https://vietbao.vn/index%2ephp/print-613296.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Nợ vay ròng trên EBITDA tăng trở lại trên 3 lần.",
+        "en": "Net debt to EBITDA climbs back above 3 times.",
+        "cn": "净债务与EBITDA之比回升至3倍以上。"
+      },
+      "title": {
+        "vi": "Đòn bẩy giảm mạnh giải phóng dòng tiền",
+        "en": "Sharply lower leverage frees up cash flow",
+        "cn": "杠杆大幅下降释放现金流"
+      },
+      "text": {
+        "vi": "Nợ vay ròng trên EBITDA giảm từ 20 lần năm 2023 xuống 2,6 lần trong 9 tháng 2026; tổng nợ vay và trái phiếu cuối 2025 còn 4.088 tỷ đồng, giảm 12%. Gánh lãi nhẹ hơn để lại nhiều tiền hơn cho phát triển sản phẩm và trả nợ.",
+        "en": "Net debt to EBITDA fell from 20 times in 2023 to 2.6 times in 9M 2026, with borrowings and bonds down 12% to VND 4,088 bn at end-2025. A lighter interest load leaves more cash for product growth and repayment.",
+        "cn": "净债务与EBITDA之比从2023年的20倍降至2026年前九个月的2.6倍；2025年末借款及债券降12%至40880亿越南盾。利息负担减轻，可将更多现金用于产品拓展和还债。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Từ giảm nợ đến cổ tức: Ba ưu tiên sử dụng vốn của Masan",
+          "date": "2026-11-03",
+          "url": "https://cafef.vn/tu-giam-no-den-co-tuc-ba-uu-tien-su-dung-von-cua-masan-188261103192225926.chn"
+        },
+        {
+          "publisher": "Masan MEATLife",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-06",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí bán hàng tăng và mất khoản thu một lần",
+        "en": "Higher selling costs and fading fee income",
+        "cn": "销售费用上升且一次性收入减少"
+      },
+      "text": {
+        "vi": "Chi phí bán hàng quý III/2026 tăng 29% lên 537 tỷ đồng và phí ký kết hợp đồng mua hàng giảm, khiến lợi nhuận sau thuế 9 tháng giảm 6% còn 435 tỷ đồng.",
+        "en": "Q3 2026 selling costs rose 29% to VND 537 bn and supply-contract signing fees shrank, leaving 9M net profit down 6% at VND 435 bn.",
+        "cn": "2026年三季度销售费用增29%至5370亿越南盾，采购合同签约费收入减少，前九个月税后利润降6%至4350亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "Chủ thương hiệu thịt MEAT Deli: Lợi nhuận bị bào mòn, rót hàng trăm tỷ đồng vào chứng khoán",
+          "url": "https://vietbao.vn/index%2ephp/print-613101.html"
+        },
+        {
+          "publisher": "ABS",
+          "title": "MSN – Báo cáo nhanh",
+          "date": "2026-05-22",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/05/MSN_260522_Note.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch tả heo và giá heo hơi biến động",
+        "en": "Swine fever and volatile hog prices",
+        "cn": "生猪疫病与价格波动"
+      },
+      "text": {
+        "vi": "Dịch tả heo châu Phi hoặc giá heo giảm như mức 11% xuống khoảng 58.000 đồng/kg hồi quý IV/2025 sẽ làm mảng trang trại giảm mạnh lợi nhuận.",
+        "en": "An African swine fever outbreak, or a price drop like the 11% fall to about VND 58,000 a kg in Q4 2025, would cut farm profits sharply.",
+        "cn": "非洲猪瘟疫情，或类似2025年四季度猪价下跌11%至每公斤约5.8万越南盾，将大幅压低养殖利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan MEATLife",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-06",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+        },
+        {
+          "publisher": "ABS",
+          "title": "MSN – Báo cáo nhanh",
+          "date": "2026-05-22",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/05/MSN_260522_Note.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Còn lỗ lũy kế nên khó trả cổ tức sớm",
+        "en": "Accumulated losses limit near-term dividends",
+        "cn": "累计亏损限制近期分红"
+      },
+      "text": {
+        "vi": "Lỗ lũy kế còn 118 tỷ đồng tại 30/9/2026, nên cổ đông khó nhận cổ tức cho tới khi lợi nhuận bù đắp hết khoản này.",
+        "en": "Accumulated losses of VND 118 bn remained at 30 September 2026, so dividends are unlikely until profits have cleared them.",
+        "cn": "截至2026年9月30日累计亏损仍有1180亿越南盾，弥补完之前难以分红。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "Chủ thương hiệu thịt MEAT Deli: Lợi nhuận bị bào mòn, rót hàng trăm tỷ đồng vào chứng khoán",
+          "url": "https://vietbao.vn/index%2ephp/print-613101.html"
+        }
+      ]
+    }
+  ]
+}

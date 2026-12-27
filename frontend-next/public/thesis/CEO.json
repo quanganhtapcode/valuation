@@ -1,0 +1,149 @@
+{
+  "symbol": "CEO",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi gộp dịch vụ hằng quý. Giảm so với cùng kỳ trong 2027 làm yếu luận điểm.",
+        "en": "Track quarterly service gross profit. A year-on-year fall in 2027 would weaken the thesis.",
+        "cn": "跟踪服务业务季度毛利。若2027年同比下降则削弱论点。"
+      },
+      "title": {
+        "vi": "Mảng dịch vụ nghỉ dưỡng đang là động lực tăng trưởng",
+        "en": "Resort services have become the growth engine",
+        "cn": "度假服务业务成为增长动力"
+      },
+      "text": {
+        "vi": "Quý 1/2026, doanh thu dịch vụ đạt 389 tỷ đồng, tăng 41%, lãi gộp đạt 120 tỷ, tăng 114%, nhờ du lịch phục hồi và khu Wyndham Garden Sonasea Vân Đồn đi vào vận hành. Nguồn thu lặp lại này giúp bù cho giai đoạn ít dự án bất động sản để bàn giao.",
+        "en": "Service revenue rose 41% to VND 389 bn in Q1 2026 and its gross profit 114% to VND 120 bn, as tourism recovered and Wyndham Garden Sonasea Van Don started operating. This recurring income helps cover a period with few property handovers.",
+        "cn": "2026年第一季度服务收入增长41%至3890亿越南盾，毛利增长114%至1200亿越南盾，受益于旅游复苏及Wyndham Garden Sonasea Van Don投入运营。这一经常性收入有助于弥补房产交付偏少的阶段。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "CEO Q1/2026: BĐS trầm lắng, dịch vụ dẫn dắt KQKD",
+          "url": "https://24hmoney.vn/news/ceo-q1-2026-bds-tram-lang-dich-vu-dan-dat-kqkd-c30a2782322.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số căn Hana Garden bán được và doanh thu bất động sản. Không tăng trong 2027 là tín hiệu yếu.",
+        "en": "Track Hana Garden units sold and property revenue. No increase in 2027 would be a weak signal.",
+        "cn": "跟踪Hana Garden销售套数与房产收入。若2027年无增长则为走弱信号。"
+      },
+      "title": {
+        "vi": "Mở bán 511 căn thấp tầng Hana Garden tạo nguồn thu mới",
+        "en": "511 low-rise homes at Hana Garden open a new sales stream",
+        "cn": "Hana Garden 511套低层住宅带来新销售来源"
+      },
+      "text": {
+        "vi": "Dự án CEOHomes Hana Garden 20,3 ha tại Quang Minh (Hà Nội) có 511 sản phẩm thấp tầng, đã mở bán đợt đầu từ tháng 12/2026 qua đại lý phân phối độc quyền. Bán và bàn giao được trong 2027 sẽ chuyển vốn đã đầu tư thành doanh thu và tiền về.",
+        "en": "CEOHomes Hana Garden, a 20.3 ha project in Quang Minh, Hanoi, has 511 low-rise units; the first sales round opened in December 2026 through an exclusive distributor. Sales and handovers in 2027 would turn invested capital into revenue and cash.",
+        "cn": "位于河内Quang Minh的CEOHomes Hana Garden项目占地20.3公顷，含511套低层住宅，首批已于2026年12月通过独家代理开售。2027年若实现销售与交付，已投入资金将转为收入和现金。"
+      },
+      "sources": [
+        {
+          "publisher": "CEO Group",
+          "title": "DOHA Land là đại lý độc quyền phân phối sản phẩm thấp tầng CEOHomes Hana Garden",
+          "date": "2026-12-11",
+          "url": "https://ceogroup.com.vn/doha-land-la-dai-ly-doc-quyen-phan-phoi-san-pham-thap-tang-ceohomes-hana-garden/"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi hợp đồng thuê đất tại Tiên Lãng. Chưa có hợp đồng nào đến cuối 2027 làm yếu luận điểm.",
+        "en": "Track leases at Tien Lang. No signed lease by end-2027 would weaken the thesis.",
+        "cn": "跟踪先朗园区租地合同。若2027年底仍无签约则削弱论点。"
+      },
+      "title": {
+        "vi": "KCN Tiên Lãng mở mảng cho thuê đất công nghiệp",
+        "en": "Tien Lang park adds industrial land leasing",
+        "cn": "先朗工业园开辟工业用地租赁业务"
+      },
+      "text": {
+        "vi": "KCN Sân bay Tiên Lãng khu B (Hải Phòng), rộng 186,49 ha với vốn gần 2.800 tỷ đồng, khởi công tháng 1/2026 trong Khu thương mại tự do Hải Phòng. Khi có đất cho thuê, đây là nguồn thu mới ngoài nhà ở và nghỉ dưỡng.",
+        "en": "The 186.49 ha Tien Lang Airport Industrial Park Zone B in Hai Phong, with nearly VND 2.8 trillion of investment, broke ground in January 2026 inside the city's free trade zone. Once land is ready to lease, it adds income beyond homes and resorts.",
+        "cn": "海防先朗机场工业园B区占地186.49公顷，总投资近2.8万亿越南盾，2026年1月在海防自由贸易区内开工。土地可出租后，将带来住宅和度假业务之外的新收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Việt Nam News",
+          "title": "CEO Group breaks ground on first industrial park in Hải Phòng Free Trade Zone",
+          "url": "https://bizhub.vietnamnews.vn/ceo-group-breaks-ground-on-first-industrial-park-in-hai-phong-free-trade-zone-post395748.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dòng tiền âm sâu và nợ vay tăng nhanh",
+        "en": "Deep negative cash flow and fast-rising debt",
+        "cn": "现金流大幅为负且借款激增"
+      },
+      "text": {
+        "vi": "9 tháng 2026, dòng tiền kinh doanh âm khoảng 2.963 tỷ đồng, vay nợ tăng lên khoảng 2.859 tỷ đồng và tiền mặt giảm còn khoảng 165 tỷ đồng.",
+        "en": "In the first nine months of 2026 operating cash flow was about minus VND 2,963 bn, borrowings rose to about VND 2,859 bn and cash fell to about VND 165 bn.",
+        "cn": "2026年前9个月经营现金流约为负2.963万亿越南盾，借款升至约2.859万亿越南盾，现金降至约1650亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "CEO Group: 'Gieo' hàng nghìn tỷ đồng vào các dự án, bao giờ đến mùa thu hoạch?",
+          "date": "2026-11-05",
+          "url": "https://daibieunhandan.vn/ceo-group-gieo-hang-nghin-ty-dong-vao-cac-du-an-bao-gio-den-mua-thu-hoach-10441922.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoảng cách lớn so với kế hoạch doanh thu 2026",
+        "en": "Large gap to the 2026 revenue target",
+        "cn": "距2026年收入目标差距大"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng khoảng 993 tỷ đồng, chỉ bằng một phần ba kế hoạch 3.000 tỷ đồng cả năm; bán hàng chậm sẽ để vốn nằm lâu trong tồn kho.",
+        "en": "Nine-month revenue of about VND 993 bn was only a third of the VND 3,000 bn full-year target; slow sales would leave capital tied up in inventory.",
+        "cn": "前9个月收入约9930亿越南盾，仅为全年3万亿越南盾目标的三分之一；销售缓慢将使资金长期滞留于存货。"
+      },
+      "sources": [
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "CEO Group: 'Gieo' hàng nghìn tỷ đồng vào các dự án, bao giờ đến mùa thu hoạch?",
+          "date": "2026-11-05",
+          "url": "https://daibieunhandan.vn/ceo-group-gieo-hang-nghin-ty-dong-vao-cac-du-an-bao-gio-den-mua-thu-hoach-10441922.html"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "CEO Group đặt mục tiêu lợi nhuận năm 2026 tăng 50%",
+          "url": "https://doanhnhan.baophapluat.vn/ceo-group-ceo-dat-muc-tieu-loi-nhuan-nam-2026-tang-50-du-kien-tra-co-tuc-bang-co-phieu.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành thêm cổ phiếu có thể pha loãng lợi nhuận",
+        "en": "New share issuance may dilute earnings",
+        "cn": "增发新股可能摊薄收益"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 gồm phát hành 113 triệu cổ phiếu, bằng 20% số đang lưu hành, để huy động khoảng 1.134 tỷ đồng cho các dự án.",
+        "en": "The 2026 plan includes issuing 113 million shares, 20% of those outstanding, to raise about VND 1,134 bn for projects.",
+        "cn": "2026年计划增发1.13亿股，相当于现有股本的20%，募资约1.134万亿越南盾用于项目。"
+      },
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "CEO Group đặt mục tiêu doanh thu 3.000 tỷ đồng",
+          "date": "2026-04-24",
+          "url": "https://viettimes.vn/ceo-group-dat-muc-tieu-doanh-thu-3000-ty-dong-truoc-co-hoi-nghin-nam-co-mot-post197045.html"
+        }
+      ]
+    }
+  ]
+}

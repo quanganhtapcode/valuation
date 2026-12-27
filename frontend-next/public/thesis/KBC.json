@@ -1,0 +1,169 @@
+{
+  "symbol": "KBC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Diện tích đất công nghiệp bàn giao trong năm 2027 thấp hơn 100 ha.",
+        "en": "Industrial land handed over in 2027 is below 100 ha.",
+        "cn": "2027年工业用地交付低于100公顷。"
+      },
+      "title": {
+        "vi": "Đất đã ký cho thuê đang được bàn giao nhanh hơn",
+        "en": "Signed land leases are being delivered faster",
+        "cn": "已签约土地交付提速"
+      },
+      "text": {
+        "vi": "Quý 3/2026, KBC bàn giao khoảng 55 ha, hơn gấp đôi nửa đầu năm, doanh thu tăng 137% lên 3.187 tỷ đồng. Cuối quý 2 còn hơn 170 ha đã ký chờ giải phóng mặt bằng; doanh thu được ghi nhận khi giao đất, tạo nguồn cho cuối 2026 và 2027.",
+        "en": "KBC handed over about 55 ha in Q3 2026, more than double the first half, and revenue rose 137% to VND 3,187 bn. Over 170 ha of signed leases awaited clearance at end-Q2; revenue is booked on handover, feeding late 2026 and 2027.",
+        "cn": "2026年三季度交付约55公顷，超过上半年两倍，收入增长137%至31870亿越南盾。二季度末仍有逾170公顷已签约土地待清场，交付时确认收入，支撑2026年底和2027年业绩。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Kinh Bắc (KBC): lợi nhuận quý 3 tăng gấp 3 lần nhờ bứt tốc bàn giao đất",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-phat-trien-do-thi-kinh-bac-kbc-loi-nhuan-quy-iii-tang-gap-3-lan-nho-but-toc-ban-giao-dat.html"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Q2/2026 Business Results Update - KBC",
+          "date": "2026-08-26",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260826_KBC_Q2_2026_Business_Results_Update.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tràng Duệ 3 chưa bàn giao đất đáng kể trước giữa năm 2027.",
+        "en": "Trang Due 3 has no material handover by mid-2027.",
+        "cn": "到2027年年中长睿三期仍无实质交付。"
+      },
+      "title": {
+        "vi": "Khu công nghiệp miền Bắc đón khách thuê điện tử",
+        "en": "Northern parks draw electronics tenants",
+        "cn": "北部工业园吸引电子企业"
+      },
+      "text": {
+        "vi": "Tràng Duệ 3 rộng 687 ha đã có đăng ký khoảng 40 ha, riêng LG 30 ha; Quế Võ 2 mở rộng có biên bản với Luxshare khoảng 96 ha. Quỹ đất hơn 5.000 ha khu công nghiệp cho phép tiếp tục ký thuê khi hạ tầng và mặt bằng sẵn sàng trong 2027.",
+        "en": "Trang Due 3, at 687 ha, had about 40 ha registered, 30 ha of it by LG, and the Que Vo 2 extension had a memorandum with Luxshare for about 96 ha. Over 5,000 ha of industrial land supports further leasing as sites are readied in 2027.",
+        "cn": "687公顷的长睿三期已登记约40公顷，其中LG占30公顷；桂武二扩建区与立讯签署约96公顷备忘录。逾5000公顷工业用地储备支持2027年场地就绪后继续招商。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "Cơ hội và rủi ro cho KBC trong bối cảnh tái cấu trúc chuỗi cung ứng toàn cầu năm 2026",
+          "date": "2026-03-16",
+          "url": "https://elibook.vn/2026/03/16/co-hoi-va-rui-ro-cho-kbc-trong-boi-canh-xung-dot-my-iran-va-tai-cau-truc-chuoi-cung-ung-toan-cau-nam-2026/"
+        },
+        {
+          "publisher": "CafeLand",
+          "title": "Nhà ở xã hội trở thành nguồn thu chủ lực của Đô thị Kinh Bắc trong năm 2026",
+          "url": "https://cafeland.vn/tin-tuc/nha-o-xa-hoi-tro-thanh-nguon-thu-chu-luc-cua-do-thi-kinh-bac-trong-nam-2026-151400.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tràng Cát chưa ghi nhận doanh thu nào trong năm 2027.",
+        "en": "Trang Cat books no revenue during 2027.",
+        "cn": "2027年长葛项目仍未确认任何收入。"
+      },
+      "title": {
+        "vi": "Đô thị Tràng Cát có thể đóng góp từ 2027",
+        "en": "Trang Cat township can contribute from 2027",
+        "cn": "长葛城区项目有望自2027年贡献"
+      },
+      "text": {
+        "vi": "Dự án tại Hải Phòng có khoảng 249 ha đất thương phẩm, đã hoàn thành tiền sử dụng đất và đang hoàn thiện kết nối giao thông. Theo kế hoạch, doanh thu bắt đầu từ 2027; tồn kho tại đây khoảng 18.354 tỷ đồng cuối quý 3/2026 sẽ dần được thu hồi.",
+        "en": "The Hai Phong project has about 249 ha of saleable land, has settled land-use fees and is completing road links. Revenue is planned from 2027, starting to recover the roughly VND 18,354 bn of inventory held there at end-Q3 2026.",
+        "cn": "海防该项目约有249公顷可售土地，土地使用费已缴清，交通连接正在完善。计划自2027年产生收入，逐步回收2026年三季度末约183540亿越南盾的项目存货。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Q2/2026 Business Results Update - KBC",
+          "date": "2026-08-26",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260826_KBC_Q2_2026_Business_Results_Update.pdf"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "KBC trước bài toán gần 34.000 tỷ đồng nợ vay",
+          "url": "https://24hmoney.vn/news/kbc-truoc-bai-toan-gan-34-000-ty-dong-no-vay-c30a2845049.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay cao và dòng tiền kinh doanh âm",
+        "en": "High debt and negative operating cash flow",
+        "cn": "债务高企、经营现金流为负"
+      },
+      "text": {
+        "vi": "Nợ vay khoảng 33.824 tỷ đồng, gấp 1,21 lần vốn chủ, và dòng tiền kinh doanh 9 tháng 2026 âm khoảng 7.266 tỷ đồng, làm tăng áp lực lãi và đảo nợ.",
+        "en": "Debt of about VND 33,824 bn, 1.21 times equity, and 9M 2026 operating cash flow of minus VND 7,266 bn raise interest and refinancing pressure.",
+        "cn": "借款约338240亿越南盾，为净资产1.21倍，2026年前九个月经营现金流约负72660亿，利息与再融资压力上升。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "KBC trước bài toán gần 34.000 tỷ đồng nợ vay",
+          "url": "https://24hmoney.vn/news/kbc-truoc-bai-toan-gan-34-000-ty-dong-no-vay-c30a2845049.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giải phóng mặt bằng chậm làm lỡ kế hoạch",
+        "en": "Slow site clearance can derail targets",
+        "cn": "征地清场缓慢或拖累目标"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 1.197 tỷ đồng mới đạt khoảng 40% kế hoạch 3.000 tỷ đồng, vì đất đã ký chỉ được ghi nhận khi đủ điều kiện bàn giao.",
+        "en": "Nine-month net profit of VND 1,197 bn was only about 40% of the VND 3,000 bn target, as signed land counts only once it can be handed over.",
+        "cn": "前九个月税后利润11970亿越南盾，仅为3万亿目标约40%，已签约土地须具备交付条件才能确认。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Kinh Bắc (KBC): lợi nhuận quý 3 tăng gấp 3 lần nhờ bứt tốc bàn giao đất",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-phat-trien-do-thi-kinh-bac-kbc-loi-nhuan-quy-iii-tang-gap-3-lan-nho-but-toc-ban-giao-dat.html"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Q2/2026 Business Results Update - KBC",
+          "date": "2026-08-26",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260826_KBC_Q2_2026_Business_Results_Update.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tràng Cát có thể chậm, chôn vốn lâu hơn",
+        "en": "Trang Cat could slip and tie up capital longer",
+        "cn": "长葛项目或延期、占款更久"
+      },
+      "text": {
+        "vi": "Đến tháng 5/2026 dự án mới ở giai đoạn san lấp, chưa thi công hạ tầng; lùi mở bán sẽ kéo dài chi phí lãi cho khối tồn kho hơn 18.000 tỷ đồng.",
+        "en": "As of May 2026 the site was still being filled with no infrastructure work; later sales would prolong interest costs on over VND 18 trillion.",
+        "cn": "截至2026年5月项目仍在填土、基建未开工；开售推迟将延长逾18万亿越南盾存货的利息负担。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeLand",
+          "title": "Nhà ở xã hội trở thành nguồn thu chủ lực của Đô thị Kinh Bắc trong năm 2026",
+          "url": "https://cafeland.vn/tin-tuc/nha-o-xa-hoi-tro-thanh-nguon-thu-chu-luc-cua-do-thi-kinh-bac-trong-nam-2026-151400.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "KBC trước bài toán gần 34.000 tỷ đồng nợ vay",
+          "url": "https://24hmoney.vn/news/kbc-truoc-bai-toan-gan-34-000-ty-dong-no-vay-c30a2845049.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "symbol": "VDS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lãi cho vay theo quý; xuống dưới mức 124 tỷ đồng của quý 3/2026 trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Quarterly lending income; falling below Q3 2026’s VND124bn in 2027 would weaken the thesis.",
+        "cn": "跟踪季度贷款收入；2027年低于2026年三季度的1240亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Cho vay ký quỹ tăng đều, thành trụ cột doanh thu",
+        "en": "Margin lending has become the revenue anchor",
+        "cn": "融资业务成为收入支柱"
+      },
+      "text": {
+        "vi": "Lãi cho vay và phải thu quý 3/2026 đạt 124 tỷ đồng, tăng 14,8%, nay là nguồn thu lớn nhất. Dư nợ khoảng 3.816 tỷ đồng, cao hơn đầu năm 2025 hơn 1.000 tỷ đồng, tạo nguồn lãi ít phụ thuộc biến động giá cổ phiếu cho 2027.",
+        "en": "Lending and receivables income rose 14.8% to VND124bn in Q3 2026, now the largest revenue source. The loan book of about VND3,816bn is over VND1,000bn above early 2025, giving 2027 an income stream less exposed to share price swings.",
+        "cn": "2026年第三季度贷款及应收款收入增长14.8%至1240亿越南盾，已是最大收入来源。贷款余额约3.816万亿越南盾，比2025年初多逾1万亿，为2027年提供受股价波动影响较小的收入。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán Rồng Việt: Lỗ hơn 83 tỷ đồng, danh mục cổ phiếu thấp hơn giá vốn 442 tỷ",
+          "date": "2026-10-17",
+          "url": "https://vietnamfinance.vn/chung-khoan-rong-viet-lo-hon-83-ty-dong-danh-muc-co-phieu-thap-hon-gia-von-442-ty-d152174.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Những cổ phiếu khiến danh mục tự doanh của VDSC tạm lỗ hơn 440 tỷ đồng",
+          "url": "https://mekongasean.vn/nhung-co-phieu-khien-danh-muc-tu-doanh-cua-vdsc-tam-lo-hon-440-ty-dong-60741.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu ngân hàng đầu tư 2026-2027 và tỷ lệ sở hữu của nhóm Nutifood; giảm dưới 24% sẽ làm yếu luận điểm.",
+        "en": "Investment banking revenue in 2026-2027 and the Nutifood stake; a drop below 24% would weaken the thesis.",
+        "cn": "跟踪2026至2027年投行收入及Nutifood系持股；降至24%以下则削弱论点。"
+      },
+      "title": {
+        "vi": "Cổ đông Nutifood mang thêm khách hàng và thương vụ",
+        "en": "Nutifood backing brings clients and deals",
+        "cn": "Nutifood股东带来客户与项目"
+      },
+      "text": {
+        "vi": "Nhóm Nutifood nắm hơn 24% vốn, là cổ đông lớn nhất, hỗ trợ bằng việc dùng dịch vụ, giới thiệu khách hàng và gửi vốn nhàn rỗi qua cho vay hoặc mua trái phiếu. Doanh thu ngân hàng đầu tư 2025 đã hưởng lợi từ thương vụ tư vấn Nutifood mua 49% Kido.",
+        "en": "The Nutifood group holds over 24%, the largest stake, and supports VDS by using its services, bringing in clients and placing idle cash in loans or bonds. Investment banking revenue in 2025 already gained from advising Nutifood on buying 49% of Kido.",
+        "cn": "Nutifood系持股逾24%，为第一大股东，通过使用公司服务、引荐客户、以贷款或债券投放闲置资金提供支持。2025年投行收入已受益于为Nutifood收购Kido 49%股权提供顾问服务。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ 2026 Chứng khoán Rồng Việt (VDS): chốt mục tiêu lãi 510 tỷ đồng, Nutifood lộ diện là cổ đông lớn nhất",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-2026-chung-khoan-rong-viet-vds-chot-muc-tieu-lai-510-ty-dong-nutifood-lo-dien-la-co-dong-lon-nhat.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Dư nợ trên vốn chủ sở hữu; dư nợ không tăng trong nửa đầu 2027 sẽ làm yếu luận điểm.",
+        "en": "The loan-to-equity ratio; a loan book that fails to grow in H1 2027 would weaken the thesis.",
+        "cn": "跟踪贷款与权益之比；2027年上半年贷款未增长则削弱论点。"
+      },
+      "title": {
+        "vi": "Còn dư địa tăng dư nợ trên nền vốn hiện có",
+        "en": "Room to grow lending on the current capital",
+        "cn": "现有资本下仍有放贷空间"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, dư nợ cho vay khoảng 3.816 tỷ đồng trên vốn chủ 2.805,8 tỷ đồng, tức khoảng 1,4 lần so với trần 2 lần. Tỷ lệ an toàn tài chính giữa năm đạt 690%, nên có thể cho vay thêm trong 2027 khi nhu cầu hồi phục và huy động được vốn.",
+        "en": "At end-Q3 2026 loans of about VND3,816bn on equity of VND2,805.8bn were roughly 1.4 times, against a 2 times cap. With a 690% financial safety ratio at mid-year, VDS can lend more in 2027 if demand recovers and funding is secured.",
+        "cn": "2026年三季度末贷款约3.816万亿越南盾，权益2.8058万亿，比率约1.4倍，低于2倍上限。年中财务安全比率达690%，若需求回升且资金到位，2027年可扩大放贷。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán Rồng Việt: Lỗ hơn 83 tỷ đồng, danh mục cổ phiếu thấp hơn giá vốn 442 tỷ",
+          "date": "2026-10-17",
+          "url": "https://vietnamfinance.vn/chung-khoan-rong-viet-lo-hon-83-ty-dong-danh-muc-co-phieu-thap-hon-gia-von-442-ty-d152174.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Chứng khoán BIDV tăng doanh thu, chi phí lãi vay bào mòn lợi nhuận",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/chung-khoan-bidv-tang-doanh-thu-chi-phi-lai-vay-bao-mon-loi-nhuan-35288877"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Cú nhảy tỷ lệ an toàn lên 690% của Rồng Việt và sự trở lại của thương vụ Tân An Phước",
+          "url": "https://vietnamfinance.vn/cu-nhay-ty-le-an-toan-len-690-cua-rong-viet-va-su-tro-lai-cua--thuong-vu-tan-an-phuoc-d149217.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Danh mục tự doanh đang lỗ lớn so với giá vốn",
+        "en": "Proprietary portfolio is deep below cost",
+        "cn": "自营组合大幅浮亏"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, cổ phiếu tự doanh thấp hơn giá vốn hơn 442 tỷ đồng, lớn nhất ở KDH và KBC; quý 3 lỗ sau thuế 83,3 tỷ, 9 tháng lỗ 62,5 tỷ đồng.",
+        "en": "At end-Q3 2026 equity holdings were over VND442bn below cost, mostly KDH and KBC; losses were VND83.3bn in Q3 and VND62.5bn over nine months.",
+        "cn": "2026年三季度末自营股票浮亏超4420亿越南盾，以KDH和KBC为主；三季度亏损833亿，前9个月亏损625亿。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán Rồng Việt: Lỗ hơn 83 tỷ đồng, danh mục cổ phiếu thấp hơn giá vốn 442 tỷ",
+          "date": "2026-10-17",
+          "url": "https://vietnamfinance.vn/chung-khoan-rong-viet-lo-hon-83-ty-dong-danh-muc-co-phieu-thap-hon-gia-von-442-ty-d152174.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch tăng vốn lên 4.500 tỷ đồng bị thu hẹp",
+        "en": "The VND4,500bn capital plan has been cut back",
+        "cn": "4.5万亿越南盾增资计划缩水"
+      },
+      "text": {
+        "vi": "Ngày 1/10/2026 VDS dừng ESOP 6,4 triệu và quyền mua 54,4 triệu cổ phiếu, chỉ giữ cổ tức cổ phiếu 27 triệu, hạn chế vốn mới cho cho vay.",
+        "en": "On 1 October 2026 VDS halted a 6.4-million-share ESOP and a 54.4-million-share rights issue, keeping only a 27-million stock dividend.",
+        "cn": "2026年10月1日VDS暂停640万股员工持股和5440万股配股，仅保留2700万股股票股利，放贷新资本受限。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "VDS tạm dừng phương án chào bán cổ phiếu",
+          "date": "2026-10-01",
+          "url": "https://24hmoney.vn/news/vds-tam-dung-phuong-an-chao-ban-co-phieu-c1a2839119.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Chứng khoán Rồng Việt trình kế hoạch tăng vốn lên 4.500 tỷ đồng",
+          "date": "2026-03-19",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/chung-khoan-rong-viet-trinh-ke-hoach-tang-von-len-4500-ty-dong-35204494"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Môi giới sụt mạnh và chi phí vốn cao",
+        "en": "Broking has slumped and funding is dear",
+        "cn": "经纪业务大跌且资金成本高"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới quý 3/2026 giảm 52,6% còn 38,6 tỷ đồng; không có ngân hàng mẹ, VDS chịu chi phí vốn cao hơn đối thủ.",
+        "en": "Q3 2026 brokerage revenue fell 52.6% to VND38.6bn, and without a parent bank VDS pays more for funding than rivals.",
+        "cn": "2026年三季度经纪收入下降52.6%至386亿越南盾；无母行支持，资金成本高于同业。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán Rồng Việt: Lỗ hơn 83 tỷ đồng, danh mục cổ phiếu thấp hơn giá vốn 442 tỷ",
+          "date": "2026-10-17",
+          "url": "https://vietnamfinance.vn/chung-khoan-rong-viet-lo-hon-83-ty-dong-danh-muc-co-phieu-thap-hon-gia-von-442-ty-d152174.html"
+        },
+        {
+          "publisher": "Doanh Nhân (Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ 2026 Chứng khoán Rồng Việt (VDS): chốt mục tiêu lãi 510 tỷ đồng, Nutifood lộ diện là cổ đông lớn nhất",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-2026-chung-khoan-rong-viet-vds-chot-muc-tieu-lai-510-ty-dong-nutifood-lo-dien-la-co-dong-lon-nhat.html"
+        }
+      ]
+    }
+  ]
+}

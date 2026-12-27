@@ -1,0 +1,166 @@
+{
+  "symbol": "MST",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến giữa 2027 chưa ghi nhận doanh thu bàn giao đáng kể từ The Sailing.",
+        "en": "No material handover revenue from The Sailing by mid-2027.",
+        "cn": "到2027年中The Sailing仍无明显交房收入。"
+      },
+      "title": {
+        "vi": "Bàn giao căn hộ The Sailing Quy Nhơn đem lại doanh thu",
+        "en": "The Sailing Quy Nhon handovers bring revenue",
+        "cn": "归仁The Sailing公寓交付带来收入"
+      },
+      "text": {
+        "vi": "Dự án The Sailing (I-Tower) Quy Nhơn đặt mục tiêu bàn giao căn hộ từ quý IV/2026. Công ty cho biết việc hoàn thiện và bàn giao đã góp phần đưa lợi nhuận sau thuế nửa đầu 2026 tăng 53% lên 16,2 tỷ đồng; phần còn lại có thể được ghi nhận trong 2027.",
+        "en": "The Sailing (I-Tower) project in Quy Nhon targets apartment handovers from Q4 2026. The company credits its completion for part of a 53% rise in H1 2026 net profit to VND 16.2 bn; remaining units could be booked in 2027.",
+        "cn": "归仁The Sailing（I-Tower）项目目标自2026年四季度交房。公司称项目完工交付推动2026年上半年税后利润增长53%至162亿越南盾，其余房源有望在2027年确认。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "The Sailing Quy Nhơn tăng tốc hoàn thiện, sẵn sàng bàn giao vào quý IV/2026",
+          "date": "2026-07-28",
+          "url": "https://diendandoanhnghiep.vn/the-sailing-quy-nhon-tang-toc-hoan-thien-san-sang-ban-giao-vao-quy-iv-2026-10182527.html"
+        },
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Đầu tư MST (MST) trúng đấu giá dự án nghìn tỷ, chốt lịch họp đại hội cổ đông bất thường",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-mst-mst-trung-dau-gia-du-an-nghin-ty-chot-lich-hop-dai-hoi-co-dong-bat-thuong.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Hai dự án chưa công bố doanh số bán hàng đáng kể đến cuối 2027.",
+        "en": "Neither project reports meaningful sales by end-2027.",
+        "cn": "到2027年底两个项目仍未披露可观销售额。"
+      },
+      "title": {
+        "vi": "Mở bán dự án Greenhill Village và Him Lam",
+        "en": "Greenhill Village and Him Lam sales open up",
+        "cn": "Greenhill Village与Him Lam项目开售"
+      },
+      "text": {
+        "vi": "Khu nghỉ dưỡng Greenhill Village Quy Nhơn (16,6 ha, vốn 2.596 tỷ đồng) và khu dân cư Him Lam ở Điện Biên (khoảng 980 tỷ đồng, MST góp 85%) được đưa vào bán từ 2026. Thu tiền bán hàng sẽ chuyển phần vốn đã đổ vào dự án thành doanh thu trong 2027–2028.",
+        "en": "Greenhill Village resort in Quy Nhon (16.6 ha, VND 2,596 bn) and the Him Lam residential project in Dien Bien (about VND 980 bn, 85% MST) enter sales from 2026. Collections would turn money already sunk into revenue over 2027–2028.",
+        "cn": "归仁Greenhill Village度假区（16.6公顷，投资25960亿越南盾）和奠边Him Lam住宅项目（约9800亿越南盾，MST占85%）自2026年起销售，回款将使已投入资金在2027至2028年转化为收入。"
+      },
+      "sources": [
+        {
+          "publisher": "MST Group",
+          "title": "MST’s 2026 Cash Flow Catalyst: Unlocking Cash Returns from Key Projects",
+          "url": "https://mstgroup.vn/?p=7362"
+        },
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Nợ vay tăng vọt, Đầu tư MST tiếp tục mở hạn mức tín dụng",
+          "url": "https://doanhnhan.baophapluat.vn/no-vay-tang-vot-dau-tu-mst-tiep-tuc-mo-han-muc-tin-dung-va-muon-phat-hanh-1-100-ty-dong-trai-phieu.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Dự án An Khánh chưa đủ điều kiện bán vào cuối 2027.",
+        "en": "An Khanh is not eligible for sale by end-2027.",
+        "cn": "到2027年底安庆项目仍未具备销售条件。"
+      },
+      "title": {
+        "vi": "Khu đất An Khánh tại Hà Nội tạo nguồn hàng mới",
+        "en": "The An Khanh site in Hanoi adds a new sales pipeline",
+        "cn": "河内安庆地块增加可售货源"
+      },
+      "text": {
+        "vi": "Tháng 8/2026, công ty được công nhận trúng đấu giá gần 5,4 ha đất tại xã An Khánh với giá gần 1.161 tỷ đồng để xây nhà ở thấp tầng, tổng đầu tư 1.443 tỷ đồng. Nếu hạ tầng và nhà xong đúng hạn 2027, dự án mở thêm doanh thu ở thị trường Hà Nội.",
+        "en": "In August 2026 the company was confirmed as winner of nearly 5.4 ha in An Khanh at about VND 1,161 bn for low-rise housing, with VND 1,443 bn total investment. Delivery on the 2027 schedule would open Hanoi sales revenue.",
+        "cn": "2026年8月，公司确认以近11610亿越南盾拍得河内安庆乡近5.4公顷土地，用于开发低层住宅，总投资14430亿越南盾。若按2027年进度推进，将新增河内市场销售收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Đầu tư MST (MST) trúng đấu giá dự án nghìn tỷ, chốt lịch họp đại hội cổ đông bất thường",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-mst-mst-trung-dau-gia-du-an-nghin-ty-chot-lich-hop-dai-hoi-co-dong-bat-thuong.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phát hành thêm 88% cổ phiếu gây pha loãng mạnh",
+        "en": "An 88% rights issue dilutes heavily",
+        "cn": "增发88%股份造成严重摊薄"
+      },
+      "text": {
+        "vi": "Công ty sẽ chào bán 100 triệu cổ phiếu giá 10.000 đồng, tỷ lệ 100:88, nâng vốn từ 1.136 lên 2.136 tỷ đồng, chủ yếu để trả nợ; lợi nhuận trên mỗi cổ phiếu dễ giảm sâu.",
+        "en": "A 100-million-share rights issue at VND 10,000 (88 per 100 held) will lift capital from VND 1,136 bn to 2,136 bn, mostly to repay debt, and could cut EPS sharply.",
+        "cn": "公司拟按每100股配88股、每股1万越南盾发行1亿股，资本由11360亿增至21360亿越南盾，主要用于还债，每股收益或大幅下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Đầu tư MST hủy phát hành ngàn tỷ đồng trái phiếu chuyển hướng gọi vốn từ cổ đông",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-mst-huy-phat-hanh-ngan-ty-dong-trai-phieu-chuyen-huong-goi-von-tu-co-dong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay tăng trong khi dự án cần vốn lớn",
+        "en": "Debt is rising while projects need heavy funding",
+        "cn": "借款上升而项目资金需求大"
+      },
+      "text": {
+        "vi": "Dư nợ vay tăng 36% lên 664 tỷ đồng trong quý I/2026, chủ yếu ngắn hạn, trong khi nhiều dự án bất động sản chưa tạo doanh thu; chậm bán hàng sẽ gây căng dòng tiền.",
+        "en": "Borrowings rose 36% to VND 664 bn in Q1 2026, mostly short-term, while several property projects earn no revenue yet; slow sales would strain cash.",
+        "cn": "2026年一季度借款增长36%至6640亿越南盾，以短期为主，而多个地产项目尚无收入；销售放缓将使现金流紧张。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Nợ vay tăng vọt, Đầu tư MST tiếp tục mở hạn mức tín dụng",
+          "url": "https://doanhnhan.baophapluat.vn/no-vay-tang-vot-dau-tu-mst-tiep-tuc-mo-han-muc-tin-dung-va-muon-phat-hanh-1-100-ty-dong-trai-phieu.html"
+        },
+        {
+          "publisher": "CafeLand",
+          "title": "MST đối mặt áp lực vốn giai đoạn 2026-2028 với loạt dự án bất động sản",
+          "url": "https://cafeland.vn/tin-tuc/mst-doi-mat-ap-luc-von-giai-doan-2026-2028-voi-loat-du-an-bat-dong-san-154156.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lợi nhuận rất mỏng",
+        "en": "Profit margins are very thin",
+        "cn": "利润率极薄"
+      },
+      "text": {
+        "vi": "Nửa đầu 2026, doanh thu 895 tỷ đồng chỉ đem lại 16,2 tỷ đồng lợi nhuận sau thuế, biên dưới 2%; chi phí tăng nhẹ hoặc một khoản phải thu khó đòi có thể xóa hết lãi.",
+        "en": "H1 2026 revenue of VND 895 bn left only VND 16.2 bn of net profit, a margin under 2%; a small cost rise or one bad receivable could wipe it out.",
+        "cn": "2026年上半年收入8950亿越南盾，税后利润仅162亿越南盾，利润率不足2%；成本小幅上升或一笔坏账即可抹去利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "MST: Chi gần 1.200 tỷ đồng trúng đấu giá dự án 5,4ha tại Hà Nội",
+          "url": "https://stockbiz.vn/tin-tuc/mst-chi-gan-1200-ty-dong-trung-dau-gia-du-an-54ha-tai-ha-noi/41447146"
+        },
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Đầu tư MST (MST) trúng đấu giá dự án nghìn tỷ, chốt lịch họp đại hội cổ đông bất thường",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-mst-mst-trung-dau-gia-du-an-nghin-ty-chot-lich-hop-dai-hoi-co-dong-bat-thuong.html"
+        },
+        {
+          "publisher": "CafeLand",
+          "title": "MST đối mặt áp lực vốn giai đoạn 2026-2028 với loạt dự án bất động sản",
+          "url": "https://cafeland.vn/tin-tuc/mst-doi-mat-ap-luc-von-giai-doan-2026-2028-voi-loat-du-an-bat-dong-san-154156.html"
+        }
+      ]
+    }
+  ]
+}

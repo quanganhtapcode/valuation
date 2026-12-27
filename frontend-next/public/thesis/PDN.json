@@ -1,0 +1,160 @@
+{
+  "symbol": "PDN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu 2027; không vượt kế hoạch 2026 là 1.670 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track 2027 revenue; failing to exceed the 2026 plan of VND 1,670 bn would weaken the thesis.",
+        "cn": "跟踪2027年收入；未超过2026年计划的16,700亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Mở thêm kho bãi để đón thêm container và hàng rời",
+        "en": "More yard space to handle more containers and cargo",
+        "cn": "扩建堆场承接更多货量"
+      },
+      "text": {
+        "vi": "Năm 2025 cảng đạt 1,53 triệu TEU container và 7,65 triệu tấn hàng tổng hợp. Công ty dự kiến thuê thêm 3 ha tại Long Bình Tân và mở rộng kho bãi, hướng tới doanh thu 2.000 tỷ đồng và lãi trước thuế 720 tỷ đồng vào năm 2030.",
+        "en": "The port handled 1.53 million TEU and 7.65 million tonnes of general cargo in 2025. It plans 3 more hectares at Long Binh Tan and wider yards, targeting revenue of VND 2,000 bn and pre-tax profit of VND 720 bn in 2030.",
+        "cn": "2025年公司完成153万标箱集装箱和765万吨件杂货。公司计划在隆平新增租用3公顷并扩建堆场，目标2030年收入2万亿越南盾、税前利润7200亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Cảng Đồng Nai đặt mục tiêu doanh thu 2.000 tỷ đồng",
+          "url": "https://diendandoanhnghiep.vn/cang-dong-nai-dat-muc-tieu-doanh-thu-2-000-ty-dong-10177607.html",
+          "date": "2026-04-20"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tiến độ kho và bến B6; chưa xây dựng trong 2027 sẽ đẩy lùi đóng góp.",
+        "en": "Track the depot and berth B6; no construction progress in 2027 would push back the contribution.",
+        "cn": "跟踪油库和B6泊位进度；2027年若仍未施工，贡献将推迟。"
+      },
+      "title": {
+        "vi": "Kho nhiên liệu sân bay Long Thành tạo nguồn hàng mới",
+        "en": "Long Thanh airport fuel depot brings new cargo",
+        "cn": "隆城机场油库带来新货源"
+      },
+      "text": {
+        "vi": "Cảng sẽ tiếp nhận tàu, cho thuê hạ tầng làm bồn chứa tại Gò Dầu và xây bến B6 cho tàu xăng dầu. Kho có tổng công suất hai giai đoạn khoảng 1 triệu tấn mỗi năm, giúp tăng sản lượng hàng lỏng khi đi vào hoạt động.",
+        "en": "The port will receive tankers, lease land for storage tanks at Go Dau and build berth B6 for fuel ships. The two-phase depot has capacity of about 1 million tonnes a year, adding liquid cargo once operating.",
+        "cn": "公司将接卸油轮、在鹅油港出租储罐用地，并建设B6油品泊位。油库两期总能力约每年100万吨，投运后将增加液体货量。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Cảng Đồng Nai đặt mục tiêu doanh thu 2.000 tỷ đồng",
+          "url": "https://diendandoanhnghiep.vn/cang-dong-nai-dat-muc-tieu-doanh-thu-2-000-ty-dong-10177607.html",
+          "date": "2026-04-20"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Cảng Đồng Nai (PDN): Lãi quý 1 tăng hơn 11%, mở rộng sang mảng nhiên liệu, kho bãi, logistics",
+          "url": "https://tapchicongthuong.vn/cang-dong-nai--pdn-lai-quy-1-tang-hon-11-mo-rong-sang-mang-nhien-lieu--kho-bai--logistics-tong-hop-511567.htm"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi số dư tiền và cổ tức 2027; cổ tức dưới 40% mệnh giá sẽ làm yếu luận điểm.",
+        "en": "Track cash and the 2027 dividend; a payout below 40% of par would weaken the thesis.",
+        "cn": "跟踪现金余额和2027年股利；低于面值40%将削弱论点。"
+      },
+      "title": {
+        "vi": "Lượng tiền lớn đủ cho đầu tư và cổ tức",
+        "en": "Ample cash covers investment and dividends",
+        "cn": "充裕现金支撑投资与分红"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền và tiền gửi đạt hơn 1.040 tỷ đồng, tăng 14% so với đầu năm. Đại hội đã thông qua cổ tức tiền mặt 40% mệnh giá cho năm 2026, trong khi lãi 9 tháng đạt 369 tỷ đồng, tăng gần 11%.",
+        "en": "Cash and deposits topped VND 1,040 bn at end-Q3 2026, up 14% from the start of the year. Shareholders approved a 40%-of-par cash dividend for 2026, while nine-month profit rose nearly 11% to VND 369 bn.",
+        "cn": "2026年第三季度末现金及存款超过10,400亿越南盾，较年初增长14%。股东会通过2026年按面值40%派发现金股利，前九个月利润增长近11%至3690亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Cảng Đồng Nai (PDN) báo lãi ròng tăng 10% trong quý 3, lượng tiền mặt vượt mốc nghìn tỷ",
+          "url": "https://doanhnhan.baophapluat.vn/cang-dong-nai-pdn-bao-lai-rong-tang-10-trong-quy-3-luong-tien-mat-vuot-moc-nghin-ty.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Cảng Đồng Nai chốt ngày chia cổ tức tiền mặt sau khi báo lãi 9 tháng tăng 11%",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/cang-dong-nai-chot-ngay-chia-co-tuc-tien-mat-sau-khi-bao-lai-9-thang-tang-11-35293096",
+          "date": "2026-11-11"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Mảng container giảm do biến động vận tải quốc tế",
+        "en": "Container business hit by shipping disruption",
+        "cn": "国际航运动荡拖累集装箱业务"
+      },
+      "text": {
+        "vi": "Mảng container giảm trong quý 3/2026, doanh thu chỉ tăng khoảng 3%; căng thẳng Trung Đông kéo dài có thể làm sản lượng giảm thêm.",
+        "en": "Containers declined in Q3 2026 and revenue rose only about 3%; prolonged Middle East tension could cut volumes further.",
+        "cn": "2026年第三季度集装箱业务下滑，收入仅增约3%；中东紧张局势若持续，货量可能进一步减少。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Cảng Đồng Nai (PDN) báo lãi ròng tăng 10% trong quý 3, lượng tiền mặt vượt mốc nghìn tỷ",
+          "url": "https://doanhnhan.baophapluat.vn/cang-dong-nai-pdn-bao-lai-rong-tang-10-trong-quy-3-luong-tien-mat-vuot-moc-nghin-ty.html"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Cảng Đồng Nai (PDN): Lãi quý 1 tăng hơn 11%, mở rộng sang mảng nhiên liệu, kho bãi, logistics",
+          "url": "https://tapchicongthuong.vn/cang-dong-nai--pdn-lai-quy-1-tang-hon-11-mo-rong-sang-mang-nhien-lieu--kho-bai--logistics-tong-hop-511567.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dự án mở rộng có thể chậm tiến độ",
+        "en": "Expansion projects could slip",
+        "cn": "扩张项目可能延期"
+      },
+      "text": {
+        "vi": "Kho nhiên liệu phụ thuộc vào đơn vị đầu tư, dự kiến khởi công từ tháng 5/2026; vị trí cảng mới cho giai đoạn 2026–2031 vẫn đang được tìm kiếm.",
+        "en": "The fuel depot depends on its investor, with work expected from May 2026; a new port site for 2026–2031 is still being sought.",
+        "cn": "油库依赖项目投资方，原定2026年5月开工；2026至2031年的新港址仍在寻找中。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "Cảng Đồng Nai đặt mục tiêu doanh thu 2.000 tỷ đồng",
+          "url": "https://diendandoanhnghiep.vn/cang-dong-nai-dat-muc-tieu-doanh-thu-2-000-ty-dong-10177607.html",
+          "date": "2026-04-20"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ đông cô đặc, thanh khoản hạn chế",
+        "en": "Concentrated ownership limits liquidity",
+        "cn": "股权集中限制流动性"
+      },
+      "text": {
+        "vi": "Ba cổ đông lớn nắm khoảng 81% vốn (SNZ 51%, SWC 20,25%, Transimex 9,63%), nên lượng cổ phiếu tự do thấp và khó giao dịch khối lượng lớn.",
+        "en": "Three holders own about 81% (SNZ 51%, SWC 20.25%, Transimex 9.63%), leaving a small free float that makes large trades difficult.",
+        "cn": "三大股东合计持股约81%（SNZ 51%、SWC 20.25%、Transimex 9.63%），自由流通股少，大额交易困难。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Cảng Đồng Nai chốt ngày chia cổ tức tiền mặt sau khi báo lãi 9 tháng tăng 11%",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/cang-dong-nai-chot-ngay-chia-co-tuc-tien-mat-sau-khi-bao-lai-9-thang-tang-11-35293096",
+          "date": "2026-11-11"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "symbol": "DHG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu năm 2027 không tăng so với 2026.",
+        "en": "2027 revenue fails to grow over 2026.",
+        "cn": "2027年收入未超过2026年。"
+      },
+      "title": {
+        "vi": "Dây chuyền kháng sinh đạt EU-GMP mở cửa nhóm thầu cao hơn",
+        "en": "EU-GMP antibiotic lines open higher hospital tender tiers",
+        "cn": "欧盟GMP抗生素产线打开高等级招标"
+      },
+      "text": {
+        "vi": "Dây chuyền kháng sinh penicillin và cephalosporin đạt EU-GMP từ cuối 2025, cho phép dự thầu bệnh viện ở nhóm 1 và 2. Quý II/2026 doanh thu tăng 15% lên 1.363 tỷ đồng và biên gộp 52%; thêm thị phần thầu sẽ hỗ trợ doanh thu 2027.",
+        "en": "Penicillin and cephalosporin lines gained EU-GMP in late 2025, qualifying DHG for hospital tender groups 1 and 2. Q2 2026 revenue rose 15% to VND 1,363 bn at a 52% gross margin; more tender share would support 2027 sales.",
+        "cn": "青霉素和头孢产线于2025年下半年通过欧盟GMP认证，可参与医院第1、2组招标。2026年二季度收入增长15%至13630亿越南盾，毛利率52%；中标份额扩大将支撑2027年收入。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHG – Cập nhật Q2/2026",
+          "date": "2026-07-31",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/DHG_Q2_2026_83ccd27801.pdf"
+        },
+        {
+          "publisher": "DHG Pharma",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://dhgpharma.com.vn/sites/default/files/2026-04/VN-Annual-Report-2025.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu xuất khẩu và gia công giảm so với cùng kỳ trong 2027.",
+        "en": "Export and contract-manufacturing revenue falls year on year in 2027.",
+        "cn": "2027年出口及代工收入同比下降。"
+      },
+      "title": {
+        "vi": "Mạng lưới của Taisho đưa thuốc DHG ra Đông Nam Á",
+        "en": "Taisho’s network takes DHG products into Southeast Asia",
+        "cn": "借大正网络进入东南亚市场"
+      },
+      "text": {
+        "vi": "Taisho nắm 51% và dùng DHG làm cơ sở sản xuất; Taisho tại Philippines và Thái Lan phân phối. Nhà máy non-betalactam đạt chứng nhận GMP của cơ quan dược Philippines cuối 2025, giúp bán hàng và gia công cho đối tác tăng mạnh trong quý II/2026.",
+        "en": "Taisho owns 51% and uses DHG as a production base, with its Philippine and Thai units distributing. The non-betalactam plant passed Philippine FDA GMP in late 2025, and sales and contract manufacturing for partners rose strongly in Q2 2026.",
+        "cn": "大正制药持股51%，以DHG作为生产基地，由其菲律宾和泰国公司分销。非β-内酰胺工厂于2025年底通过菲律宾药监GMP认证，2026年二季度对伙伴的销售与代工大幅增长。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHG – Cập nhật Q2/2026",
+          "date": "2026-07-31",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/DHG_Q2_2026_83ccd27801.pdf"
+        },
+        {
+          "publisher": "DHG Pharma",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://dhgpharma.com.vn/sites/default/files/2026-04/VN-Annual-Report-2025.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt cho 2026 thấp hơn 50% mệnh giá.",
+        "en": "The 2026 cash dividend drops below 50% of par.",
+        "cn": "2026年度现金股利低于面值的50%。"
+      },
+      "title": {
+        "vi": "Không còn gánh nợ lớn, dòng tiền phục vụ cổ tức tiền mặt",
+        "en": "With bank loans cleared, cash supports large dividends",
+        "cn": "偿清借款后现金支持高额分红"
+      },
+      "text": {
+        "vi": "Sau khi nâng chuẩn nhà máy tháng 10/2025, công ty đã trả gần 650 tỷ đồng vay ngắn hạn, chi phí tài chính quý III/2026 giảm 57%. Đầu tư tài chính ngắn hạn vẫn còn 1.064 tỷ đồng tại 30/9/2026, sau khi đã chi hơn 1.300 tỷ đồng trả cổ tức tiền mặt trong năm.",
+        "en": "After the plant upgrade ended in October 2025, DHG repaid nearly VND 650 bn of short-term loans and Q3 2026 finance costs fell 57%. Short-term investments were still VND 1,064 bn at 30 September after more than VND 1,300 bn of cash dividends in the year.",
+        "cn": "工厂升级于2025年10月完成后，公司偿还近6500亿越南盾短期借款，2026年三季度财务费用降57%。年内支付超13000亿越南盾现金股利后，9月末短期投资仍有10640亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHG – Cập nhật Q2/2026",
+          "date": "2026-07-31",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/DHG_Q2_2026_83ccd27801.pdf"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược Hậu Giang báo lãi thấp kỷ lục, tiền mặt giảm gần một nửa, cổ phiếu dò đáy",
+          "url": "https://vnbusiness.vn/duoc-hau-giang-bao-lai-thap-ky-luc-tien-mat-giam-gan-mot-nua-co-phieu-do-day.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Dược Hậu Giang: Chi phí bán hàng hơn 300 tỷ đồng, lợi nhuận quý III/2026 sụt giảm mạnh",
+          "date": "2026-10-23",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/duoc-hau-giang-chi-phi-ban-hang-hon-300-ty-dong-loi-nhuan-quy-iii2026-sut-giam-manh-35289038"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Không còn đáp ứng điều kiện công ty đại chúng",
+        "en": "No longer meets public-company conditions",
+        "cn": "已不符合公众公司条件"
+      },
+      "text": {
+        "vi": "Cổ đông nhỏ nắm dưới 10% cổ phiếu nên công ty có thể phải hủy tư cách đại chúng và rời sàn, nếu không tìm được phương án cùng hai cổ đông lớn.",
+        "en": "Small shareholders hold under 10% of shares, so DHG may have to give up public-company status and leave the exchange unless its two major holders find a fix.",
+        "cn": "中小股东持股不足10%，若两大股东未能拿出方案，公司可能须注销公众公司资格并退市。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược Hậu Giang: Nguy cơ rớt chuẩn công ty đại chúng",
+          "url": "https://vnbusiness.vn/ong-lon-duoc-tren-san-co-nguy-co-rot-chuan-dai-chung.html"
+        },
+        {
+          "publisher": "DHG Pharma",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://dhgpharma.com.vn/sites/default/files/2026-04/VN-Annual-Report-2025.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí bán hàng tăng làm lợi nhuận giảm sâu",
+        "en": "Higher selling costs cut deep into profit",
+        "cn": "销售费用上升大幅压低利润"
+      },
+      "text": {
+        "vi": "Quý III/2026 doanh thu giảm 11% còn chi phí bán hàng tăng 23% lên 314 tỷ đồng, khiến lợi nhuận sau thuế giảm 53% còn 98 tỷ đồng, thấp nhất hơn 15 năm.",
+        "en": "Q3 2026 revenue fell 11% while selling costs rose 23% to VND 314 bn, cutting net profit 53% to VND 98 bn, the lowest quarter in over 15 years.",
+        "cn": "2026年三季度收入降11%而销售费用增23%至3140亿越南盾，税后利润降53%至980亿越南盾，为15年多来最低。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược Hậu Giang báo lãi thấp kỷ lục, tiền mặt giảm gần một nửa, cổ phiếu dò đáy",
+          "url": "https://vnbusiness.vn/duoc-hau-giang-bao-lai-thap-ky-luc-tien-mat-giam-gan-mot-nua-co-phieu-do-day.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhiều nhà máy EU-GMP làm cạnh tranh đấu thầu gay gắt",
+        "en": "More EU-GMP plants intensify tender competition",
+        "cn": "欧盟GMP工厂增多加剧招标竞争"
+      },
+      "text": {
+        "vi": "Khoảng 7 nhà máy đạt EU-GMP từ tháng 9/2025 đang giành thị phần thầu bệnh viện; giá nguyên liệu dược tăng cũng có thể bào mòn biên gộp 52%.",
+        "en": "About seven plants have won EU-GMP since September 2025 and are competing for hospital tenders; dearer active ingredients could also erode the 52% margin.",
+        "cn": "2025年9月以来约7家工厂通过欧盟GMP并争夺医院招标；原料药涨价也可能侵蚀52%的毛利率。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHG – Cập nhật Q2/2026",
+          "date": "2026-07-31",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/DHG_Q2_2026_83ccd27801.pdf"
+        }
+      ]
+    }
+  ]
+}

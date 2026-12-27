@@ -1,0 +1,160 @@
+{
+  "symbol": "KAI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi cho vay hằng quý; dưới 315 tỷ đồng trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track quarterly lending interest; below VND 315 bn in 2027 would weaken the thesis.",
+        "cn": "跟踪季度贷款利息收入；2027年低于3150亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Cho vay ký quỹ mở rộng, lãi cho vay lập đỉnh",
+        "en": "Margin lending expands and interest income peaks",
+        "cn": "融资业务扩张，利息收入创新高"
+      },
+      "text": {
+        "vi": "Lãi từ cho vay quý 3/2026 đạt 315 tỷ đồng, tăng 52% và cao nhất lịch sử; dư nợ margin khoảng 12.284 tỷ đồng. Nếu dư nợ tiếp tục tăng trong 2027 và chênh lệch lãi suất được giữ, đây là nguồn lợi nhuận chính.",
+        "en": "Lending interest rose 52% to a record VND 315 bn in Q3 2026, with a margin book of about VND 12,284 bn. If the book keeps growing in 2027 and the spread holds, this will be the main profit source.",
+        "cn": "2026年第三季度贷款利息收入增长52%至创纪录的3150亿越南盾，融资余额约122,840亿越南盾。若2027年余额继续增长且利差稳定，这将是主要利润来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "Chứng khoán KAFI có lãi từ margin lớn nhất lịch sử",
+          "url": "https://thitruongtaichinhtiente.vn/chung-khoan-kafi-co-lai-tu-margin-lon-nhat-lich-su-86373.html"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026 của Chứng khoán KAFI: Chi phí tăng mạnh, lợi nhuận đi lùi",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-cua-chung-khoan-kafi-chi-phi-tang-manh-loi-nhuan-di-lui-d152243.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi số tiền thu từ đợt chào bán; không hoàn tất trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track offering proceeds; failure to complete the offer in 2027 would weaken the thesis.",
+        "cn": "跟踪募资金额；2027年未能完成发行将削弱论点。"
+      },
+      "title": {
+        "vi": "Vốn mới nới dư địa cho vay",
+        "en": "New equity would widen lending room",
+        "cn": "新增资本扩大放贷空间"
+      },
+      "text": {
+        "vi": "Công ty dự kiến chào bán 125 triệu cổ phiếu, thu ít nhất 1.875 tỷ đồng cho vay ký quỹ và tự doanh. Dư nợ margin đang bằng khoảng 1,47 lần vốn chủ 8.374 tỷ đồng, nên vốn mới giúp tăng quy mô cho vay trong 2027.",
+        "en": "A planned offer of 125 million shares would raise at least VND 1,875 bn for margin lending and trading. The margin book is about 1.47 times equity of VND 8,374 bn, so new capital would let lending grow in 2027.",
+        "cn": "公司拟公开发行1.25亿股，至少募资18,750亿越南盾用于融资和自营业务。融资余额约为83,740亿越南盾权益的1.47倍，新增资本将支撑2027年放贷增长。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "Chứng khoán KAFI lãi hơn 431 tỷ đồng sau 9 tháng, áp lực chi phí vốn gia tăng",
+          "url": "https://vietbao.vn/chung-khoan-kafi-lai-hon-431-ty-dong-sau-9-thang-ap-luc-chi-phi-von-gia-tang-612031.html"
+        },
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Chứng khoán Kafi (KAI) hụt hơi mảng tự doanh quý 3, cổ phiếu lao dốc 24% sau một tháng lên sàn",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-kafi-kai-hut-hoi-mang-tu-doanh-quy-3-co-phieu-lao-doc-24-sau-mot-thang-len-san.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi cổ tức và lãi từ danh mục; dưới 182 tỷ đồng mỗi quý trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track portfolio dividends and interest; below VND 182 bn a quarter in 2027 would weaken it.",
+        "cn": "跟踪组合股利和利息；2027年单季低于1820亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Danh mục tiền gửi và trái phiếu tạo thu nhập đều",
+        "en": "Deposits and bonds provide recurring income",
+        "cn": "存款与债券组合带来经常性收益"
+      },
+      "text": {
+        "vi": "Danh mục tài sản ghi nhận qua lãi/lỗ đạt 9.595 tỷ đồng, chủ yếu là tiền gửi, giấy tờ có giá và trái phiếu. Cổ tức và tiền lãi từ danh mục này quý 3/2026 tăng 53% lên 182 tỷ đồng, bổ sung nguồn thu cho 2027.",
+        "en": "Assets at fair value through profit or loss were VND 9,595 bn, mostly deposits, money-market papers and bonds. Their dividends and interest rose 53% to VND 182 bn in Q3 2026, an added income source for 2027.",
+        "cn": "以公允价值计量的资产达95,950亿越南盾，主要为存款、票据和债券。2026年第三季度其股利和利息收入增长53%至1820亿越南盾，为2027年增添收入来源。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026 của Chứng khoán KAFI: Chi phí tăng mạnh, lợi nhuận đi lùi",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-cua-chung-khoan-kafi-chi-phi-tang-manh-loi-nhuan-di-lui-d152243.html"
+        },
+        {
+          "publisher": "VietBao",
+          "title": "Chứng khoán KAFI lãi hơn 431 tỷ đồng sau 9 tháng, áp lực chi phí vốn gia tăng",
+          "url": "https://vietbao.vn/chung-khoan-kafi-lai-hon-431-ty-dong-sau-9-thang-ap-luc-chi-phi-von-gia-tang-612031.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí vốn cao ăn mòn chênh lệch cho vay",
+        "en": "High funding costs erode the lending spread",
+        "cn": "高资金成本侵蚀利差"
+      },
+      "text": {
+        "vi": "Lãi vay quý 3/2026 là 319 tỷ đồng, cao hơn lãi cho vay 315 tỷ đồng; vay ngắn hạn 17.521 tỷ đồng, bằng khoảng 2,09 lần vốn chủ.",
+        "en": "Q3 2026 interest expense of VND 319 bn exceeded lending income of VND 315 bn; short-term debt was VND 17,521 bn, about 2.09 times equity.",
+        "cn": "2026年第三季度利息支出3190亿越南盾，高于贷款利息收入3150亿；短期借款175,210亿越南盾，约为权益的2.09倍。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "Chứng khoán KAFI lãi hơn 431 tỷ đồng sau 9 tháng, áp lực chi phí vốn gia tăng",
+          "url": "https://vietbao.vn/chung-khoan-kafi-lai-hon-431-ty-dong-sau-9-thang-ap-luc-chi-phi-von-gia-tang-612031.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đợt chào bán có thể không đạt kế hoạch",
+        "en": "The share offering may fall short",
+        "cn": "增发可能无法达标"
+      },
+      "text": {
+        "vi": "Giá chào bán tối thiểu 15.000 đồng cao hơn nhiều giá 11.400 đồng ngày 16/10/2026; nếu thành công, 125 triệu cổ phiếu mới sẽ gây pha loãng.",
+        "en": "The minimum offer price of VND 15,000 was well above the VND 11,400 market price on 16 October 2026; success would add 125 million shares and dilute.",
+        "cn": "最低发行价15,000越南盾远高于2026年10月16日的市价11,400越南盾；若发行成功，新增1.25亿股将造成摊薄。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Chứng khoán Kafi (KAI) hụt hơi mảng tự doanh quý 3, cổ phiếu lao dốc 24% sau một tháng lên sàn",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-kafi-kai-hut-hoi-mang-tu-doanh-quy-3-co-phieu-lao-doc-24-sau-mot-thang-len-san.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tự doanh lỗ và môi giới suy giảm",
+        "en": "Trading losses and shrinking brokerage",
+        "cn": "自营亏损与经纪业务萎缩"
+      },
+      "text": {
+        "vi": "Quý 3/2026 bán tài sản lỗ ròng khoảng 11 tỷ đồng, doanh thu môi giới giảm 54%; lãi 9 tháng mới đạt khoảng 51% kế hoạch năm.",
+        "en": "Q3 2026 saw a net VND 11 bn loss on asset sales and a 54% fall in brokerage revenue; nine-month profit was only about 51% of the annual plan.",
+        "cn": "2026年第三季度出售资产净亏约110亿越南盾，经纪收入下降54%；前九个月利润仅完成全年计划约51%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Chứng khoán Kafi (KAI) hụt hơi mảng tự doanh quý 3, cổ phiếu lao dốc 24% sau một tháng lên sàn",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-kafi-kai-hut-hoi-mang-tu-doanh-quy-3-co-phieu-lao-doc-24-sau-mot-thang-len-san.html"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Quý III/2026 của Chứng khoán KAFI: Chi phí tăng mạnh, lợi nhuận đi lùi",
+          "url": "https://vietnamfinance.vn/quy-iii-2026-cua-chung-khoan-kafi-chi-phi-tang-manh-loi-nhuan-di-lui-d152243.html"
+        }
+      ]
+    }
+  ]
+}

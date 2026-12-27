@@ -1,0 +1,157 @@
+{
+  "symbol": "CC1",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu cả năm 2027 thấp hơn năm 2026 hoặc giá trị hợp đồng còn lại giảm dưới 30.000 tỷ đồng.",
+        "en": "2027 revenue falls below 2026, or the remaining contract book drops under VND 30 trillion.",
+        "cn": "2027年收入低于2026年，或剩余合同额降至30万亿越南盾以下。"
+      },
+      "title": {
+        "vi": "Hợp đồng chưa thực hiện bảo đảm việc làm cho hơn hai năm",
+        "en": "Unfinished contracts cover more than two years of work",
+        "cn": "在手合同可支撑两年以上工作量"
+      },
+      "text": {
+        "vi": "Giá trị hợp đồng chưa thực hiện khoảng 42.500 tỷ đồng, so với doanh thu 2025 là 11.816 tỷ đồng, gồm Vành đai 4 Hà Nội và các công trình hạ tầng lớn. Doanh thu 9 tháng 2026 đã tăng 51% lên 11.227 tỷ đồng khi các dự án được đẩy nhanh.",
+        "en": "The unexecuted contract book is about VND 42.5 trillion against 2025 revenue of VND 11,816bn, including Hanoi Ring Road 4 and other major works. Revenue for 9M 2026 already rose 51% to VND 11,227bn as projects accelerated.",
+        "cn": "未执行合同额约42.5万亿越南盾，2025年收入为118160亿越南盾，项目包括河内四环等重大基建。随着施工提速，2026年前九个月收入已增长51%至112270亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VietNamNet",
+          "title": "Bị nêu tên tại kết luận thanh tra sân bay Long Thành, đại gia tham vọng tỷ USD, rủi ro vẫn lớn",
+          "url": "https://vietnamnet.vn/cc1-bi-neu-ten-tai-san-bay-long-thanh-tham-vong-ty-usd-rui-ro-van-lon-2541639.html"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "Xây dựng Số 1 (CC1): Doanh thu 9 tháng vượt 11.200 tỷ đồng, dòng tiền kinh doanh chuyển dương kỷ lục",
+          "date": "2026-11-01",
+          "url": "https://doanhnhan.baophapluat.vn/xay-dung-so-1-cc1-doanh-thu-9-thang-vuot-11-200-ty-dong-dong-tien-kinh-doanh-chuyen-duong-ky-luc.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Nợ vay ròng tăng lại trên 3.000 tỷ đồng trong năm 2027.",
+        "en": "Net debt climbs back above VND 3,000bn during 2027.",
+        "cn": "2027年净负债回升至3万亿越南盾以上。"
+      },
+      "title": {
+        "vi": "Tiền chủ đầu tư ứng trước giúp giảm mạnh nợ vay ròng",
+        "en": "Client advances have sharply cut net debt",
+        "cn": "业主预付款大幅降低净负债"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 dương 4.102 tỷ đồng nhờ tiền ứng trước ngắn hạn tăng lên 8.191 tỷ đồng. Nợ vay ròng giảm từ khoảng 4.319 tỷ đồng đầu năm xuống 394 tỷ đồng, tạo nguồn vốn thi công với ít vốn vay hơn.",
+        "en": "Operating cash flow was plus VND 4,102bn in 9M 2026 as short-term client advances rose to VND 8,191bn. Net debt fell from about VND 4,319bn at the start of the year to VND 394bn, funding construction with less borrowing.",
+        "cn": "短期预收款增至81910亿越南盾，使2026年前九个月经营现金流达正41020亿越南盾。净负债由年初约43190亿降至3940亿越南盾，施工对借款的依赖减少。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "CC1 càng xây càng lỗ, không có chuyển nhượng cổ phần đã âm gần 148 tỷ đồng trước thuế",
+          "url": "https://vnbusiness.vn/cc1-doanh-thu-tang-hon-50-trong-boi-canh-chi-phi-xay-dung-gia-tang.html"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "Xây dựng Số 1 (CC1): Doanh thu 9 tháng vượt 11.200 tỷ đồng, dòng tiền kinh doanh chuyển dương kỷ lục",
+          "date": "2026-11-01",
+          "url": "https://doanhnhan.baophapluat.vn/xay-dung-so-1-cc1-doanh-thu-9-thang-vuot-11-200-ty-dong-dong-tien-kinh-doanh-chuyen-duong-ky-luc.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Lợi nhuận cổ đông công ty mẹ năm 2027 không tăng dù số cổ phiếu đã nhiều hơn.",
+        "en": "Parent net profit fails to grow in 2027 despite the larger share count.",
+        "cn": "股本扩大后，2027年归母净利润仍未增长。"
+      },
+      "title": {
+        "vi": "Vốn mới giúp nhận thầu và đầu tư các dự án lớn hơn",
+        "en": "New capital supports bids and investment in larger projects",
+        "cn": "新增资本支持承接和投资更大项目"
+      },
+      "text": {
+        "vi": "Đợt chào bán riêng lẻ 76,75 triệu cổ phiếu thu về 852 tỷ đồng, nâng vốn điều lệ lên gần 4.747 tỷ đồng đầu 2026. Công ty đặt mục tiêu doanh thu khoảng 26.000 tỷ đồng trong nhiệm kỳ 2026-2031, mở rộng sang đầu tư hạ tầng, logistics và năng lượng.",
+        "en": "A private placement of 76.75 million shares raised VND 852bn and lifted charter capital to nearly VND 4,747bn in early 2026. The company targets revenue of about VND 26 trillion in its 2026-2031 term, adding infrastructure, logistics and energy investment.",
+        "cn": "定向增发7675万股募资8520亿越南盾，2026年初注册资本增至近47470亿越南盾。公司目标在2026至2031年任期内收入达约26万亿越南盾，并拓展基建、物流和能源投资。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "CC1 càng xây càng lỗ, không có chuyển nhượng cổ phần đã âm gần 148 tỷ đồng trước thuế",
+          "url": "https://vnbusiness.vn/cc1-doanh-thu-tang-hon-50-trong-boi-canh-chi-phi-xay-dung-gia-tang.html"
+        },
+        {
+          "publisher": "VietNamNet",
+          "title": "Bị nêu tên tại kết luận thanh tra sân bay Long Thành, đại gia tham vọng tỷ USD, rủi ro vẫn lớn",
+          "url": "https://vietnamnet.vn/cc1-bi-neu-ten-tai-san-bay-long-thanh-tham-vong-ty-usd-rui-ro-van-lon-2541639.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Mảng xây lắp đang lỗ gộp",
+        "en": "Construction is making a gross loss",
+        "cn": "施工主业出现毛亏"
+      },
+      "text": {
+        "vi": "9 tháng 2026, xây lắp lỗ gộp 57 tỷ đồng; nếu không có lãi chuyển nhượng cổ phần 324 tỷ đồng, công ty sẽ lỗ trước thuế khoảng 148 tỷ đồng.",
+        "en": "Construction lost VND 57bn at gross level in 9M 2026; without a VND 324bn share-sale gain, the group would have had a pre-tax loss of about VND 148bn.",
+        "cn": "2026年前九个月施工业务毛亏570亿越南盾；若无3240亿股权转让收益，税前将亏损约1480亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "CC1 càng xây càng lỗ, không có chuyển nhượng cổ phần đã âm gần 148 tỷ đồng trước thuế",
+          "url": "https://vnbusiness.vn/cc1-doanh-thu-tang-hon-50-trong-boi-canh-chi-phi-xay-dung-gia-tang.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vụ việc tại sân bay Long Thành được chuyển cơ quan điều tra",
+        "en": "Long Thanh airport matter referred to investigators",
+        "cn": "龙城机场事项已移送调查机关"
+      },
+      "text": {
+        "vi": "Thanh tra xác định 7 nhà thầu chính, gồm CC1, giao 1.596 tỷ đồng công việc khi thầu phụ chưa được chấp thuận; hồ sơ đã chuyển cơ quan điều tra.",
+        "en": "Inspectors found seven main contractors, including CC1, passed on VND 1,596bn of work to unapproved subcontractors; the file went to investigators.",
+        "cn": "监察机关认定包括CC1在内的7家总包商将15960亿越南盾工程交给未经批准的分包商，案卷已移送调查机关。"
+      },
+      "sources": [
+        {
+          "publisher": "VietNamNet",
+          "title": "Bị nêu tên tại kết luận thanh tra sân bay Long Thành, đại gia tham vọng tỷ USD, rủi ro vẫn lớn",
+          "url": "https://vietnamnet.vn/cc1-bi-neu-ten-tai-san-bay-long-thanh-tham-vong-ty-usd-rui-ro-van-lon-2541639.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí lãi vay lớn so với lợi nhuận",
+        "en": "Interest costs are heavy relative to profit",
+        "cn": "利息负担相对利润过重"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay 9 tháng 2026 tăng 54% lên 375 tỷ đồng, gấp hơn sáu lần lợi nhuận gộp, với tổng dư nợ vay 6.424 tỷ đồng cuối tháng 9.",
+        "en": "Interest expense rose 54% to VND 375bn in 9M 2026, over six times gross profit, with borrowings of VND 6,424bn at end-September.",
+        "cn": "2026年前九个月利息支出增长54%至3750亿越南盾，超过毛利的六倍，9月末借款总额64240亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "CC1 càng xây càng lỗ, không có chuyển nhượng cổ phần đã âm gần 148 tỷ đồng trước thuế",
+          "url": "https://vnbusiness.vn/cc1-doanh-thu-tang-hon-50-trong-boi-canh-chi-phi-xay-dung-gia-tang.html"
+        }
+      ]
+    }
+  ]
+}

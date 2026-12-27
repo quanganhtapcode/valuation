@@ -1,0 +1,157 @@
+{
+  "symbol": "PVD",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "PVD X chưa khai thác thương mại trước cuối quý 2/2027.",
+        "en": "PVD X is not in commercial service by the end of Q2 2027.",
+        "cn": "PVD X到2027年二季度末仍未商业运营。"
+      },
+      "title": {
+        "vi": "Thêm giàn tự nâng mở rộng doanh thu khoan từ 2027",
+        "en": "More jack-up rigs lift drilling revenue from 2027",
+        "cn": "新增自升式钻井平台推高2027年起钻井收入"
+      },
+      "text": {
+        "vi": "PVD IX chạy từ tháng 4/2026 và PVD X dự kiến vận hành từ quý 2/2027, nâng đội giàn tự nâng sở hữu lên 7 chiếc. Doanh thu khoan từ đội giàn sở hữu được dự báo tăng 23,3% năm 2027 và 9,5% năm 2028, trong đó ba giàn mới nhất góp khoảng 31-35%.",
+        "en": "PVD IX started in April 2026 and PVD X is due from Q2 2027, taking the owned jack-up fleet to seven. Drilling revenue from owned rigs is forecast to grow 23.3% in 2027 and 9.5% in 2028, with the three newest rigs providing about 31-35%.",
+        "cn": "PVD IX于2026年4月投运，PVD X计划2027年二季度启用，自有自升式平台增至7座。自有平台钻井收入预计2027年增长23.3%、2028年增长9.5%，其中最新三座平台贡献约31%至35%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "PV Drilling (PVD) sắp đón thêm giàn khoan mới, lợi nhuận dự báo tăng tốc trong hai năm tới",
+          "date": "2026-12-10",
+          "url": "https://cafef.vn/pv-drilling-pvd-sap-don-them-gian-khoan-moi-loi-nhuan-du-bao-tang-toc-trong-hai-nam-toi-188261209213309784.chn"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Giá thuê giàn tự nâng Đông Nam Á năm 2027 không tăng so với 2026 hoặc công suất đội giàn dưới 90%.",
+        "en": "Southeast Asian jack-up rates do not rise in 2027, or PVD's fleet utilisation falls below 90%.",
+        "cn": "2027年东南亚日费率未较2026年上涨，或公司平台利用率低于90%。"
+      },
+      "title": {
+        "vi": "Công suất cao và giá thuê phục hồi từ 2027",
+        "en": "High utilisation and a day-rate recovery from 2027",
+        "cn": "高利用率叠加2027年起日费率回升"
+      },
+      "text": {
+        "vi": "Các giàn PVD II, III, VI, VIII được kỳ vọng khoan dài hạn tại Indonesia và Malaysia đến 2028; công suất sử dụng được dự báo 91,4% năm 2027 và 96,6% năm 2028. Giá thuê giàn tự nâng tại Đông Nam Á được dự báo tăng 6-7% mỗi năm giai đoạn 2027-2030.",
+        "en": "PVD II, III, VI and VIII are expected to drill long campaigns in Indonesia and Malaysia to 2028, with utilisation forecast at 91.4% in 2027 and 96.6% in 2028. Southeast Asian jack-up day rates are forecast to rise 6-7% a year over 2027-2030.",
+        "cn": "PVD II、III、VI、VIII预计在印尼和马来西亚执行长期钻井作业至2028年，利用率预计2027年91.4%、2028年96.6%。东南亚自升式平台日费率预计2027至2030年每年上涨6%至7%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "PV Drilling (PVD) sắp đón thêm giàn khoan mới, lợi nhuận dự báo tăng tốc trong hai năm tới",
+          "date": "2026-12-10",
+          "url": "https://cafef.vn/pv-drilling-pvd-sap-don-them-gian-khoan-moi-loi-nhuan-du-bao-tang-toc-trong-hai-nam-toi-188261209213309784.chn"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Giá thuê giàn khoan chịu áp lực ngắn hạn, 'ông lớn' dầu khí vẫn được dự báo tăng trưởng mạnh",
+          "date": "2026-09-01",
+          "url": "https://stockbiz.vn/tin-tuc/gia-thue-gian-khoan-chiu-ap-luc-ngan-han-ong-lon-dau-khi-van-duoc-du-bao-tang-truong-manh/41638998"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lãi gộp dịch vụ giếng khoan năm 2027 tăng dưới 10%.",
+        "en": "Well-services gross profit grows by less than 10% in 2027.",
+        "cn": "2027年钻井技术服务毛利增幅低于10%。"
+      },
+      "title": {
+        "vi": "Dịch vụ giếng khoan và liên doanh thêm nguồn lãi",
+        "en": "Well services and joint ventures add profit",
+        "cn": "钻井技术服务与合资公司增添利润"
+      },
+      "text": {
+        "vi": "PVD mở rộng dịch vụ kỹ thuật giếng khoan, gồm hợp đồng dài hạn với Petronas tại Malaysia. Lãi gộp mảng này được dự báo tăng 35% năm 2026 và 34% năm 2027, còn lãi từ công ty liên kết tăng tương ứng 22% và 25%.",
+        "en": "PVD is expanding well services, including long-term contracts with Petronas in Malaysia. Gross profit from the segment is forecast to rise 35% in 2026 and 34% in 2027, with profit from associates up 22% and 25% respectively.",
+        "cn": "PVD正拓展钻井技术服务，包括与马来西亚Petronas的长期合同。该业务毛利预计2026年增长35%、2027年增长34%，联营公司收益预计分别增长22%和25%。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "Giá thuê giàn khoan chịu áp lực ngắn hạn, 'ông lớn' dầu khí vẫn được dự báo tăng trưởng mạnh",
+          "date": "2026-09-01",
+          "url": "https://stockbiz.vn/tin-tuc/gia-thue-gian-khoan-chiu-ap-luc-ngan-han-ong-lon-dau-khi-van-duoc-du-bao-tang-truong-manh/41638998"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Doanh nghiệp dầu khí Việt Nam đưa giàn khoan từ châu Phi về nước, vận hành ngay trong năm 2027",
+          "url": "https://nguoiquansat.vn/doanh-nghiep-dau-khi-viet-nam-dua-gian-khoan-tu-chau-phi-ve-nuoc-van-hanh-ngay-trong-nam-2027-306996.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí phát sinh làm lợi nhuận giảm sâu",
+        "en": "Unplanned costs can cut profit sharply",
+        "cn": "计划外成本可能大幅侵蚀利润"
+      },
+      "text": {
+        "vi": "Lãi ròng quý 3/2026 giảm 74,5% còn 71 tỷ đồng do chi phí ngoài dự kiến tại Sông Đốc, một số giàn chạy kém kế hoạch và chi phí tài chính tăng.",
+        "en": "Q3 2026 net profit fell 74.5% to VND 71 billion on unplanned costs at the Song Doc project, some rigs running below plan and higher finance costs.",
+        "cn": "2026年三季度净利润下降74.5%至710亿越南盾，原因是Song Doc项目计划外成本、部分平台未达计划及财务费用上升。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "PV Drilling (PVD) sắp đón thêm giàn khoan mới, lợi nhuận dự báo tăng tốc trong hai năm tới",
+          "date": "2026-12-10",
+          "url": "https://cafef.vn/pv-drilling-pvd-sap-don-them-gian-khoan-moi-loi-nhuan-du-bao-tang-toc-trong-hai-nam-toi-188261209213309784.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá thuê giàn khu vực đang chịu sức ép",
+        "en": "Regional day rates are under pressure",
+        "cn": "区域平台日费率承压"
+      },
+      "text": {
+        "vi": "Giá thuê giàn tự nâng Đông Nam Á quý 2/2026 giảm 9% so với cùng kỳ còn 95.100 USD/ngày do giàn dư từ Trung Đông dịch chuyển sang.",
+        "en": "Southeast Asian jack-up rates fell 9% year on year to USD 95,100 a day in Q2 2026 as surplus Middle East rigs moved into the region.",
+        "cn": "受中东过剩平台转入影响，2026年二季度东南亚自升式平台日费率同比下降9%至每天95,100美元。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "Giá thuê giàn khoan chịu áp lực ngắn hạn, 'ông lớn' dầu khí vẫn được dự báo tăng trưởng mạnh",
+          "date": "2026-09-01",
+          "url": "https://stockbiz.vn/tin-tuc/gia-thue-gian-khoan-chiu-ap-luc-ngan-han-ong-lon-dau-khi-van-duoc-du-bao-tang-truong-manh/41638998"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đầu tư giàn mới làm tăng vốn và chi phí lãi vay",
+        "en": "New rigs raise capital needs and interest costs",
+        "cn": "新平台投资推高资金需求与利息"
+      },
+      "text": {
+        "vi": "Mỗi giàn mới cần khoảng 75-80 triệu USD và công ty tính mua thêm hai giàn đến 2030, trong khi chi phí lãi vay năm 2026 được dự báo tăng 90%.",
+        "en": "Each new rig needs about USD 75-80 million and two more are planned by 2030, while 2026 interest expense is forecast to rise 90%.",
+        "cn": "每座新平台约需7500万至8000万美元，公司计划到2030年再购两座，而2026年利息支出预计增加90%。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "Giá thuê giàn khoan chịu áp lực ngắn hạn, 'ông lớn' dầu khí vẫn được dự báo tăng trưởng mạnh",
+          "date": "2026-09-01",
+          "url": "https://stockbiz.vn/tin-tuc/gia-thue-gian-khoan-chiu-ap-luc-ngan-han-ong-lon-dau-khi-van-duoc-du-bao-tang-truong-manh/41638998"
+        }
+      ]
+    }
+  ]
+}

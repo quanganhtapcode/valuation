@@ -1,0 +1,158 @@
+{
+  "symbol": "MVN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng bến 3–4 năm 2027; dưới 1 triệu TEU sẽ làm yếu luận điểm.",
+        "en": "Track 2027 volume at berths 3–4; under 1 million TEU would weaken the thesis.",
+        "cn": "跟踪3至4号泊位2027年吞吐量；低于100万标箱将削弱论点。"
+      },
+      "title": {
+        "vi": "Bến nước sâu Lạch Huyện tăng tải",
+        "en": "Lach Huyen deep-water berths ramp up",
+        "cn": "莱县深水泊位持续放量"
+      },
+      "text": {
+        "vi": "Sản lượng của liên doanh khai thác bến 3–4 được dự báo tăng từ 700.000 TEU năm 2026 lên 1 triệu TEU năm 2027. VIMC nắm 92% Cảng Hải Phòng, đơn vị sở hữu 51% liên doanh với đối tác thuộc MSC, nên lãi từ cảng này tăng theo sản lượng.",
+        "en": "Volume at the berth 3–4 joint venture is forecast to rise from 700,000 TEU in 2026 to 1 million in 2027. VIMC owns 92% of Hai Phong Port, which holds 51% of the venture with an MSC affiliate, so port profit should grow with throughput.",
+        "cn": "3至4号泊位合资公司吞吐量预计从2026年的70万标箱增至2027年的100万标箱。VIMC持有海防港92%股份，后者持有与地中海航运旗下企业合资公司的51%，港口利润将随吞吐量增长。"
+      },
+      "sources": [
+        {
+          "publisher": "MarketTimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        },
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "ĐHĐCĐ VIMC (MVN) 2026: Vận tải biển đối diện nguy cơ thua lỗ, dồn lực phát triển Cảng Lạch Huyện và Cần Giờ",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-vimc-mvn-2026-van-tai-bien-doi-dien-nguy-co-thua-lo-don-luc-phat-trien-cang-lach-huyen-va-sieu-du-an-can-gio.html",
+          "date": "2026-04-15"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi lãi liên doanh cảng trong 2027; đi ngang dù sản lượng tăng cho thấy giá thực thu không cải thiện.",
+        "en": "Track 2027 port joint-venture profit; flat results despite volume growth would show realised fees are not rising.",
+        "cn": "跟踪2027年合资港口利润；若吞吐量增长而利润持平，说明实际费率未改善。"
+      },
+      "title": {
+        "vi": "Cảng nước sâu được tăng phí xếp dỡ",
+        "en": "Deep-water ports gain higher handling fees",
+        "cn": "深水港装卸费上调"
+      },
+      "text": {
+        "vi": "Khung giá xếp dỡ container tại Lạch Huyện và Cái Mép - Thị Vải tăng khoảng 10% từ tháng 2/2026. VIMC có các liên doanh tại hai khu này, riêng cảng SSIT lãi 562,9 tỷ đồng năm 2025, nên phí cao hơn hỗ trợ lợi nhuận 2026–2027.",
+        "en": "The container handling price band at Lach Huyen and Cai Mep–Thi Vai rose about 10% from February 2026. VIMC has ventures in both areas, with SSIT alone earning VND 562.9 bn in 2025, so higher fees support 2026–2027 profit.",
+        "cn": "莱县和盖梅—施威港区集装箱装卸价格区间自2026年2月起上调约10%。VIMC在两地均有合资港口，仅SSIT在2025年就盈利5629亿越南盾，费率上调支撑2026至2027年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Gemadept",
+          "title": "Terminal Handling Charge at deep-sea ports to rise starting February 1, 2026",
+          "url": "https://www.gemadept.com.vn/en/terminal-handling-charge-at-deep-sea-ports-to-rise-starting-february-1-2026/"
+        },
+        {
+          "publisher": "Cảng Sài Gòn",
+          "title": "Báo cáo của HĐQT tại ĐHĐCĐ thường niên 2026",
+          "url": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng và lãi mảng cảng 2027; không tăng so với 2026 sẽ làm yếu luận điểm.",
+        "en": "Track 2027 port throughput and profit; no growth over 2026 would weaken the thesis.",
+        "cn": "跟踪2027年港口吞吐量和利润；较2026年无增长将削弱论点。"
+      },
+      "title": {
+        "vi": "Mạng lưới cảng ba miền hưởng lợi từ xuất nhập khẩu",
+        "en": "A nationwide port network benefits from trade growth",
+        "cn": "全国港口网络受益于贸易增长"
+      },
+      "text": {
+        "vi": "VIMC đặt mục tiêu 180,1 triệu tấn hàng qua cảng trong 2026. Lợi nhuận sau thuế 9 tháng đạt gần 2.980 tỷ đồng, tăng 55%; tại Đà Nẵng, cảng thành viên tăng lãi quý 3 hơn 24%. Lượng hàng tiếp tục tăng sẽ nâng lãi mảng cảng trong 2027.",
+        "en": "VIMC targets 180.1 million tonnes of port throughput in 2026. Nine-month after-tax profit was about VND 2,980 bn, up 55%, and its Da Nang port lifted Q3 profit over 24%. Further cargo growth would raise port earnings in 2027.",
+        "cn": "VIMC的2026年港口吞吐量目标为1.801亿吨。前九个月税后利润约29,800亿越南盾，增长55%；旗下岘港港第三季度利润增长超过24%。货量继续增长将提高2027年港口利润。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Seaport operators face mixed prospects in final quarter",
+          "url": "https://theinvestor.vn/seaport-operators-face-mixed-prospects-in-final-quarter-d20397.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "MVN: 'Ông lớn' hàng hải đặt mục tiêu tăng trưởng, bứt phá doanh thu, lợi nhuận",
+          "url": "https://stockbiz.vn/tin-tuc/mvn-ong-lon-hang-hai-dat-muc-tieu-tang-truong-but-pha-doanh-thu-loi-nhuan/38053961",
+          "date": "2026-01-26"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vận tải biển chịu chi phí nhiên liệu và dư cung",
+        "en": "Shipping faces fuel costs and oversupply",
+        "cn": "航运业务受燃油成本和运力过剩挤压"
+      },
+      "text": {
+        "vi": "Vận tải biển chiếm khoảng 1/3 doanh thu và có nguy cơ lỗ nếu giá nhiên liệu cao kéo dài; Biển Đỏ mở lại có thể làm cung tàu tăng khoảng 20%.",
+        "en": "Shipping is about a third of revenue and could lose money if fuel stays expensive; a Red Sea reopening may add about 20% to vessel supply.",
+        "cn": "航运约占收入三分之一，若燃油长期高价可能亏损；红海复航或使船舶运力增加约20%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "ĐHĐCĐ VIMC (MVN) 2026: Vận tải biển đối diện nguy cơ thua lỗ, dồn lực phát triển Cảng Lạch Huyện và Cần Giờ",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-vimc-mvn-2026-van-tai-bien-doi-dien-nguy-co-thua-lo-don-luc-phat-trien-cang-lach-huyen-va-sieu-du-an-can-gio.html",
+          "date": "2026-04-15"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Siêu cảng Cần Giờ đòi vốn lớn và gây pha loãng",
+        "en": "Can Gio port needs heavy capital and brings dilution",
+        "cn": "芹耶超级港耗资大且带来摊薄"
+      },
+      "text": {
+        "vi": "VIMC dự kiến góp 13.839 tỷ đồng vào Cần Giờ và tăng vốn điều lệ từ 13.188 lên 30.000 tỷ đồng đến 2030, trong khi hiệu quả đến muộn.",
+        "en": "VIMC plans VND 13,839 bn for Can Gio and to raise charter capital from VND 13,188 bn to VND 30,000 bn by 2030, with returns arriving late.",
+        "cn": "VIMC拟向芹耶项目投入138,390亿越南盾，并在2030年前将注册资本从131,880亿增至300,000亿越南盾，回报较晚。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "VIMC (MVN) trình kế hoạch lãi gần 2.600 tỷ đồng, rót vốn vào siêu cảng Cần Giờ và tăng vốn lên 30.000 tỷ",
+          "url": "https://doanhnhan.baophapluat.vn/vimc-mvn-trinh-ke-hoach-lai-gan-2-600-ty-dong-rot-von-vao-sieu-cang-can-gio-va-tang-von-len-30-000-ty.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bến mới tại Lạch Huyện làm tăng cạnh tranh",
+        "en": "New Lach Huyen berths raise competition",
+        "cn": "莱县新泊位加剧竞争"
+      },
+      "text": {
+        "vi": "Công suất Lạch Huyện có thể tăng từ khoảng 4,8 lên 9 triệu TEU/năm vào 2031, gây sức ép lên sản lượng và giá, nhất là ở các bến sông cũ.",
+        "en": "Lach Huyen capacity may rise from about 4.8 to 9 million TEU a year by 2031, pressuring volume and fees, especially at older river terminals.",
+        "cn": "到2031年莱县年吞吐能力或从约480万增至900万标箱，对货量和费率构成压力，老旧内河码头尤甚。"
+      },
+      "sources": [
+        {
+          "publisher": "MarketTimes",
+          "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+          "url": "https://markettimes.vn/gan-40-000-ty-dong-do-vao-cang-bien-hai-phong-lach-huyen-chuan-bi-co-buoc-ngoat-lon-134729.html"
+        }
+      ]
+    }
+  ]
+}

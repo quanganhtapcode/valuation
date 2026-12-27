@@ -1,0 +1,170 @@
+{
+  "symbol": "IDP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp từng quý 2027. Giảm xuống dưới 36% trong hai quý liên tiếp thì luận điểm yếu đi.",
+        "en": "Track quarterly gross margin in 2027. Two consecutive quarters below 36% would weaken the thesis.",
+        "cn": "跟踪2027年各季毛利率。若连续两季低于36%，论点减弱。"
+      },
+      "title": {
+        "vi": "Biên gộp về quanh 40% nâng sức sinh lời",
+        "en": "Gross margin back near 40% restores earning power",
+        "cn": "毛利率回到40%左右，盈利能力恢复"
+      },
+      "text": {
+        "vi": "Biên gộp đạt 40% trong quý 3/2026, so với 29,1% cùng kỳ, sau mức gần 39,6% ở quý 2. Lãi sau thuế 9 tháng là 697,5 tỷ đồng, so với khoản lỗ 62,7 tỷ đồng một năm trước; giữ được biên này sẽ nâng nền lợi nhuận 2027.",
+        "en": "Gross margin was 40% in Q3 2026, against 29.1% a year earlier, after nearly 39.6% in Q2. Nine-month net profit was VND 697.5 bn, against a VND 62.7 bn loss; holding this margin would lift the 2027 earnings base.",
+        "cn": "2026年第三季度毛利率40%，上年同期29.1%，第二季度近39.6%。前九个月税后利润6975亿越南盾，上年同期亏损627亿；若毛利率保持，2027年利润基数将抬升。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Sữa Quốc tế Lof lãi ròng hơn 224 tỷ đồng quý III/2026",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/sua-quoc-te-lof-lai-rong-hon-224-ty-dong-quy-iii2026-dao-chieu-sau-quy-lo-cung-ky-35289027",
+          "date": "2026-10-23"
+        },
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "Chủ hãng sữa Kun lãi lớn quý II, nhưng bài toán tăng trưởng doanh thu vẫn chưa có lời giải",
+          "url": "https://daibieunhandan.vn/chu-hang-sua-kun-lai-lon-quy-ii-nhung-bai-toan-tang-truong-doanh-thu-van-chua-co-loi-giai-10425009.html",
+          "date": "2026-07-27"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu từng quý 2027. Không tăng so với cùng kỳ thì luận điểm yếu đi.",
+        "en": "Track quarterly revenue in 2027. No year-on-year growth would weaken the thesis.",
+        "cn": "跟踪2027年各季收入。若同比不增长，论点减弱。"
+      },
+      "title": {
+        "vi": "Doanh thu bật tăng trở lại từ quý 3/2026",
+        "en": "Revenue rebounded in Q3 2026",
+        "cn": "2026年第三季度收入回升"
+      },
+      "text": {
+        "vi": "Doanh thu thuần quý 3/2026 đạt 2.149 tỷ đồng, tăng 32,8%, đưa 9 tháng lên 6.127 tỷ đồng, tăng 10,2%. Công ty đặt mục tiêu cả năm 8.300 tỷ đồng; giữ được đà này sang 2027 sẽ giúp phân bổ tốt hơn chi phí bán hàng.",
+        "en": "Q3 2026 net revenue rose 32.8% to VND 2,149 bn, taking nine months to VND 6,127 bn, up 10.2%. The company targets VND 8,300 bn for the year; sustaining momentum into 2027 would spread selling costs further.",
+        "cn": "2026年第三季度净收入21490亿越南盾，增32.8%；前九个月61270亿，增10.2%。公司全年目标83000亿；若增势延续至2027年，销售费用可进一步摊薄。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Sữa Quốc tế Lof lãi ròng hơn 224 tỷ đồng quý III/2026",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/sua-quoc-te-lof-lai-rong-hon-224-ty-dong-quy-iii2026-dao-chieu-sau-quy-lo-cung-ky-35289027",
+          "date": "2026-10-23"
+        },
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Sữa Quốc tế Lof lên kế hoạch tăng doanh thu hơn 11% trong năm 2026",
+          "url": "https://thoibaotaichinhvietnam.vn/sua-quoc-te-lof-len-ke-hoach-tang-doanh-thu-hon-11-trong-nam-2026-193451.html",
+          "date": "2026-03-10"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi dòng tiền kinh doanh cả năm 2027. Không đủ bù chi đầu tư tài sản và cổ tức thì luận điểm yếu đi.",
+        "en": "Track full-year 2027 operating cash flow. Failing to cover capital spending and dividends would weaken the thesis.",
+        "cn": "跟踪2027年全年经营现金流。若不足以覆盖资本开支与股利，论点减弱。"
+      },
+      "title": {
+        "vi": "Dòng tiền dồi dào đỡ đầu tư và cổ tức tiền mặt",
+        "en": "Strong cash flow funds investment and cash dividends",
+        "cn": "现金流充裕支撑投资与现金分红"
+      },
+      "text": {
+        "vi": "9 tháng 2026, dòng tiền kinh doanh đạt 1.109 tỷ đồng, so với âm 256 tỷ đồng cùng kỳ; sau chi mua sắm tài sản còn khoảng 707 tỷ đồng. Công ty đã công bố hai đợt tạm ứng cổ tức 2026, tổng 5.200 đồng/cổ phiếu.",
+        "en": "Operating cash flow was VND 1,109 bn in 9M 2026, against negative VND 256 bn, leaving about VND 707 bn after capital spending. Two interim 2026 cash dividends totalling VND 5,200 per share have been declared.",
+        "cn": "2026年前九个月经营现金流11090亿越南盾，上年同期为负2560亿；扣除资本开支后约余7070亿。公司已公布两次2026年中期现金股利，合计每股5,200越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Sữa Quốc tế Lof lãi ròng hơn 224 tỷ đồng quý III/2026",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/sua-quoc-te-lof-lai-rong-hon-224-ty-dong-quy-iii2026-dao-chieu-sau-quy-lo-cung-ky-35289027",
+          "date": "2026-10-23"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Sữa Quốc tế Lof (IDP) sắp chi gần 198 tỷ đồng tạm ứng cổ tức",
+          "url": "https://doanhnhan.baophapluat.vn/sua-quoc-te-lof-idp-sap-chi-gan-198-ty-dong-tam-ung-co-tuc.html",
+          "date": "2026-11-18"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Cắt chi phí bán hàng có thể làm hụt tăng trưởng",
+        "en": "Lower selling spend may cost future growth",
+        "cn": "压缩销售费用或拖累增长"
+      },
+      "text": {
+        "vi": "Chi phí bán hàng quý 2/2026 giảm hơn 37% và doanh thu giảm 2,1%; cạnh tranh ngành sữa có thể buộc chi mạnh trở lại, bào mòn lợi nhuận.",
+        "en": "Selling expenses fell over 37% in Q2 2026 while revenue slipped 2.1%; dairy competition could force spending back up and erode profit.",
+        "cn": "2026年第二季度销售费用降逾37%，收入降2.1%；乳业竞争可能迫使公司重新加大投放，侵蚀利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "Chủ hãng sữa Kun lãi lớn quý II, nhưng bài toán tăng trưởng doanh thu vẫn chưa có lời giải",
+          "url": "https://daibieunhandan.vn/chu-hang-sua-kun-lai-lon-quy-ii-nhung-bai-toan-tang-truong-doanh-thu-van-chua-co-loi-giai-10425009.html",
+          "date": "2026-07-27"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay tăng kéo chi phí lãi lên",
+        "en": "Rising borrowings push up interest costs",
+        "cn": "借款增加推高利息支出"
+      },
+      "text": {
+        "vi": "Vay nợ đạt 3.585 tỷ đồng tại 30/9/2026, so với hơn 2.850 tỷ đồng đầu năm; lãi vay quý 3 gần 62 tỷ đồng và sẽ tăng nếu lãi suất cao kéo dài.",
+        "en": "Borrowings reached VND 3,585 bn at 30 September 2026, from over VND 2,850 bn at the start of the year; Q3 interest was nearly VND 62 bn.",
+        "cn": "2026年9月30日借款35850亿越南盾，年初逾28500亿；第三季度利息近620亿，若利率高企将继续上升。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Sữa Quốc tế Lof lãi ròng hơn 224 tỷ đồng quý III/2026",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/sua-quoc-te-lof-lai-rong-hon-224-ty-dong-quy-iii2026-dao-chieu-sau-quy-lo-cung-ky-35289027",
+          "date": "2026-10-23"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Sữa Quốc tế Lof (IDP): Lập công ty tại Singapore, lãi quý IV/2025 tăng bằng lần",
+          "url": "https://doanhnhan.baophapluat.vn/sua-quoc-te-lof-idp-lap-cong-ty-tai-singapore-voi-von-dau-tu-29-trieu-usd-lai-quy-iv-2025-tang-bang-lan.html",
+          "date": "2026-02-02"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn góp lớn ra ngoài chưa được thuyết minh rõ",
+        "en": "Large outside investments are not clearly disclosed",
+        "cn": "大额对外出资披露不清"
+      },
+      "text": {
+        "vi": "Công ty chi 982 tỷ đồng đầu tư, góp vốn vào đơn vị khác trong 9 tháng 2026 mà báo cáo quý 3 chưa nêu rõ đơn vị nhận, nên khó đánh giá hiệu quả.",
+        "en": "The company paid VND 982 bn into other entities in 9M 2026 without naming them in the Q3 accounts, making returns hard to judge.",
+        "cn": "2026年前九个月公司对其他单位投资出资9820亿越南盾，三季报未说明对象，回报难以评估。"
+      },
+      "sources": [
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "Sữa Quốc tế Lof chi gần 1.000 tỷ đồng đầu tư, góp vốn vào đơn vị khác",
+          "url": "https://daibieunhandan.vn/sua-quoc-te-lof-chi-gan-1-000-ty-dong-dau-tu-gop-von-vao-don-vi-khac-10439712.html",
+          "date": "2026-10-23"
+        }
+      ]
+    }
+  ]
+}

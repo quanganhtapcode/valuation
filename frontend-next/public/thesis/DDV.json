@@ -1,0 +1,168 @@
+{
+  "symbol": "DDV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng tiêu thụ MAP năm 2027 thấp hơn 27.000 tấn, tức dưới 45% công suất.",
+        "en": "MAP sales in 2027 stay below 27,000 tonnes, or under 45% of capacity.",
+        "cn": "2027年MAP销量低于2.7万吨，即不足产能的45%。"
+      },
+      "title": {
+        "vi": "Dây chuyền MAP mới bổ sung doanh thu từ 2027",
+        "en": "The new MAP line adds revenue from 2027",
+        "cn": "新MAP生产线自2027年增加收入"
+      },
+      "text": {
+        "vi": "Dây chuyền MAP công suất 60.000 tấn/năm đã sản xuất quy mô công nghiệp từ ngày 13/11/2026. Chạy khoảng 45% công suất thiết kế, mảng mới được ước tính đem về hơn 450 tỷ đồng doanh thu mỗi năm, biên gộp khoảng 14%.",
+        "en": "The 60,000-tonne-a-year MAP line began industrial output on 13 November 2026. At about 45% of design capacity it is estimated to bring over VND 450 billion of annual revenue at a gross margin of roughly 14%.",
+        "cn": "年产能6万吨的MAP生产线于2026年11月13日实现工业化生产。按设计产能约45%运行，预计年收入超过4500亿越南盾，毛利率约14%。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "DAP - Vinachem công bố 3 sản phẩm mới",
+          "url": "https://tapchicongthuong.vn/dap-vinachem-cong-bo-3-san-pham-moi-566749.htm"
+        },
+        {
+          "publisher": "SHS",
+          "title": "DDV: Bứt phá từ chu kỳ thuận lợi của ngành, động lực tăng trưởng từ dự án MAP",
+          "date": "2026-01-26",
+          "url": "https://s3-storage.shs.com.vn/shs-website/DDV_01_26_Initial_35c3c3e07e.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý trong nửa đầu 2027 vẫn dưới 10%.",
+        "en": "Quarterly gross margin stays below 10% in H1 2027.",
+        "cn": "2027年上半年单季毛利率仍低于10%。"
+      },
+      "title": {
+        "vi": "Giá lưu huỳnh hạ từ đỉnh mở đường phục hồi biên",
+        "en": "Sulphur off its peak opens room for margin recovery",
+        "cn": "硫磺价格回落为利润率修复打开空间"
+      },
+      "text": {
+        "vi": "Giá lưu huỳnh cao khiến biên gộp quý 3/2026 chỉ còn 3,69%, so với 21,88% cùng kỳ. Đến đầu tháng 11/2026 giá đã giảm khoảng 50% so với đỉnh; nếu duy trì sang 2027 và giá DAP giữ được, lợi nhuận có thể phục hồi từ nền thấp.",
+        "en": "Costly sulphur cut gross margin to 3.69% in Q3 2026 from 21.88% a year earlier. By early November 2026 the price was about 50% off its peak; if that holds into 2027 and DAP prices stay firm, profit can recover from a low base.",
+        "cn": "高价硫磺使2026年第三季度毛利率从上年同期的21.88%降至3.69%。截至2026年11月初硫磺价格已较高点回落约50%；若2027年保持且DAP价格稳定，利润可从低基数修复。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Giá lưu huỳnh tăng cao, DAP-Vinachem (DDV) báo lãi quý III giảm gần 96%",
+          "url": "https://moneyf.vn/gia-luu-huynh-tang-cao-dap-vinachem-ddv-bao-lai-qu-d398sb8c"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Hóa Chất Đức Giang giữ nhịp xuất khẩu, lợi nhuận dần hồi phục",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/hoa-chat-duc-giang-giu-nhip-xuat-khau-loi-nhuan-dan-hoi-phuc-35289509"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền và tiền gửi trừ nợ vay xuống dưới 600 tỷ đồng trong 2027.",
+        "en": "Cash and deposits net of debt fall below VND 600 billion in 2027.",
+        "cn": "2027年现金及存款扣除借款后低于6000亿越南盾。"
+      },
+      "title": {
+        "vi": "Lượng tiền lớn đỡ cổ tức và vốn lưu động",
+        "en": "A large cash pile supports dividends and working capital",
+        "cn": "充裕现金支撑股利与营运资金"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền và tiền gửi đạt khoảng 1.322 tỷ đồng, so với nợ vay khoảng 214 tỷ đồng. Lãi tiền gửi đóng góp 24,17 tỷ đồng doanh thu tài chính trong quý, và cổ tức tiền mặt 2025 được thông qua là 1.700 đồng/cổ phiếu.",
+        "en": "At end-Q3 2026, cash and deposits were about VND 1,322 billion against VND 214 billion of debt. Deposit interest helped produce VND 24.17 billion of financial income in the quarter, and the approved 2025 cash dividend is VND 1,700 a share.",
+        "cn": "2026年第三季度末现金及存款约1.322万亿越南盾，借款约2140亿越南盾。当季财务收入241.7亿越南盾主要来自存款利息，股东会通过的2025年度现金股利为每股1700越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Giá lưu huỳnh tăng cao, DAP-Vinachem (DDV) báo lãi quý III giảm gần 96%",
+          "url": "https://moneyf.vn/gia-luu-huynh-tang-cao-dap-vinachem-ddv-bao-lai-qu-d398sb8c"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "DDV: Báo cáo cập nhật ĐHCĐ 2026",
+          "url": "https://24hmoney.vn/bao-cao-phan-tich/ddv-bao-cao-cap-nhat-dhcd-2026-rpid5208.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lưu huỳnh và NH3 đắt có thể kéo dài",
+        "en": "Sulphur and ammonia could stay expensive",
+        "cn": "硫磺与氨价可能持续高企"
+      },
+      "text": {
+        "vi": "Giá lưu huỳnh vẫn cao hơn cùng kỳ tới 69%; lợi nhuận sau thuế 9 tháng 2026 đã giảm 48,4% còn 255,7 tỷ đồng.",
+        "en": "Sulphur is still up to 69% dearer than a year earlier, and nine-month 2026 net profit already fell 48.4% to VND 255.7 billion.",
+        "cn": "硫磺价格仍比上年同期高出多达69%，2026年前九个月税后利润已下降48.4%至2557亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Hóa Chất Đức Giang giữ nhịp xuất khẩu, lợi nhuận dần hồi phục",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/hoa-chat-duc-giang-giu-nhip-xuat-khau-loi-nhuan-dan-hoi-phuc-35289509"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Giá lưu huỳnh tăng cao, DAP-Vinachem (DDV) báo lãi quý III giảm gần 96%",
+          "url": "https://moneyf.vn/gia-luu-huynh-tang-cao-dap-vinachem-ddv-bao-lai-qu-d398sb8c"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Trung Quốc nới xuất khẩu phân bón làm giá DAP giảm",
+        "en": "Looser Chinese exports could push DAP prices down",
+        "cn": "中国放宽出口可能压低DAP价格"
+      },
+      "text": {
+        "vi": "Nếu Trung Quốc nới hạn chế xuất khẩu phân bón, giá DAP có thể giảm trong khi tồn kho giá cao chưa tiêu thụ hết.",
+        "en": "If China eases fertiliser export limits, DAP prices could fall while high-cost inventory is still unsold.",
+        "cn": "若中国放宽化肥出口限制，DAP价格可能在高成本库存尚未消化时下跌。"
+      },
+      "sources": [
+        {
+          "publisher": "ASEANSC",
+          "title": "DDV: Giá DAP neo cao, MAP mở dư địa tăng trưởng trung hạn",
+          "date": "2026-05-04",
+          "url": "https://www.aseansc.com.vn/wp-content/uploads/2026/05/BCPT-DDV-03052026_WEB.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "MAP chậm đạt công suất và khó tiêu thụ",
+        "en": "MAP could ramp slowly and struggle to sell",
+        "cn": "MAP爬产与销售可能偏慢"
+      },
+      "text": {
+        "vi": "Dây chuyền đầu tư khoảng 458 tỷ đồng mới chạy từ tháng 11/2026; nếu công nghệ chưa ổn định hoặc thị trường hấp thụ chậm, khấu hao sẽ ép lợi nhuận.",
+        "en": "The roughly VND 458 billion line only started in November 2026; unstable operation or slow take-up would let depreciation weigh on profit.",
+        "cn": "投资约4580亿越南盾的生产线2026年11月才投产；若运行不稳或市场消化缓慢，折旧将拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "DAP - Vinachem công bố 3 sản phẩm mới",
+          "url": "https://tapchicongthuong.vn/dap-vinachem-cong-bo-3-san-pham-moi-566749.htm"
+        },
+        {
+          "publisher": "SHS",
+          "title": "DDV: Bứt phá từ chu kỳ thuận lợi của ngành, động lực tăng trưởng từ dự án MAP",
+          "date": "2026-01-26",
+          "url": "https://s3-storage.shs.com.vn/shs-website/DDV_01_26_Initial_35c3c3e07e.pdf"
+        }
+      ]
+    }
+  ]
+}

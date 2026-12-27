@@ -1,0 +1,172 @@
+{
+  "symbol": "IDC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Chưa có bàn giao đất tại Tân Phước 1 hoặc Vinh Quang đến hết quý 2/2027.",
+        "en": "No handover at Tan Phuoc 1 or Vinh Quang by the end of Q2 2027.",
+        "cn": "到2027年二季度末两园区仍无土地交付。"
+      },
+      "title": {
+        "vi": "Hai khu công nghiệp mới thêm đất cho thuê từ 2027",
+        "en": "Two new parks add leasable land from 2027",
+        "cn": "两个新工业园2027年起供地"
+      },
+      "text": {
+        "vi": "Tân Phước 1 rộng 470 ha, giá thuê mục tiêu 130–135 USD/m2, và giai đoạn 1 Vinh Quang rộng 226 ha đã giải phóng mặt bằng, đặt mục tiêu bàn giao đợt đầu từ quý 1/2027. Đây là quỹ đất mới giúp doanh thu khu công nghiệp tăng trở lại.",
+        "en": "Tan Phuoc 1, 470 ha with a target rent of USD 130–135 per sq m, and the 226-ha first phase of Vinh Quang have cleared land and target first handovers from Q1 2027, giving industrial park revenue new supply to grow again.",
+        "cn": "470公顷的新福一工业园（目标租金每平方米130–135美元）和226公顷的荣光一期已完成征地，目标2027年一季度起首批交付，为工业园收入恢复增长提供新增土地。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Một doanh nghiệp KCN sắp đưa 2 dự án mới vào khai thác, lợi nhuận ròng cả năm có thể đạt 2.000 tỷ đồng",
+          "date": "2026-09-03",
+          "url": "https://cafef.vn/mot-doanh-nghiep-kcn-sap-dua-2-du-an-moi-vao-khai-thac-loi-nhuan-rong-ca-nam-co-the-dat-2000-ty-dong-188260902222641382.chn"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "IDICO dự kiến khai thác hai khu công nghiệp mới từ cuối năm nay",
+          "date": "2026-09-03",
+          "url": "https://vietnambiz.vn/idico-du-kien-khai-thac-hai-khu-cong-nghiep-moi-tu-cuoi-nam-nay-20269375831914.htm"
+        },
+        {
+          "publisher": "VietnamPlus",
+          "title": "Khu công nghiệp Tân Phước 1 dự kiến đón nhà đầu tư thứ cấp từ quý 1/2027",
+          "date": "2026-08-10",
+          "url": "https://www.vietnamplus.vn/khu-cong-nghiep-tan-phuoc-1-du-kien-don-nha-dau-tu-thu-cap-tu-quy-12027-post1129313.amp"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Doanh thu điện năm 2027 giảm so với 2026.",
+        "en": "Power revenue in 2027 falls below 2026.",
+        "cn": "2027年电力收入低于2026年。"
+      },
+      "title": {
+        "vi": "Điện và tiền khách trả trước giữ dòng tiền ổn định",
+        "en": "Power sales and prepayments steady cash flow",
+        "cn": "电力业务与预收款稳定现金流"
+      },
+      "text": {
+        "vi": "Doanh thu điện 9 tháng 2026 hơn 2.896 tỷ đồng, tăng 3% và chiếm khoảng một nửa tổng doanh thu. Khoảng 5.700 tỷ đồng khách trả trước và doanh thu chưa thực hiện cuối quý 3 bổ sung nguồn thu, hỗ trợ cổ tức tiền mặt trong lúc đầu tư dự án mới.",
+        "en": "Power revenue topped VND 2,896 bn in 9M 2026, up 3% and about half of the total. Some VND 5,700 bn of customer prepayments and unearned revenue at end-Q3 adds visibility and supports cash dividends while new parks are built.",
+        "cn": "2026年前九个月电力收入超28960亿越南盾，增长3%，约占总收入一半。三季度末约57000亿预收款及未实现收入提高能见度，在建设新园区期间支撑现金分红。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Lợi nhuận quý 3 IDC đạt gần 500 tỷ đồng",
+          "url": "https://24hmoney.vn/news/loi-nhuan-quy-3-idc-dat-gan-500-ty-dong-c2a2851699.html"
+        },
+        {
+          "publisher": "Agriseco",
+          "title": "Cập nhật Tổng công ty IDICO (IDC): kỳ vọng cho thuê khởi sắc năm 2026",
+          "date": "2026-01-29",
+          "url": "https://static1.vietstock.vn/edocs/18728/2000350.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Bắc Châu Giang và Hựu Thạnh chưa mở bán trong năm 2027.",
+        "en": "Neither Bac Chau Giang nor Huu Thanh opens sales in 2027.",
+        "cn": "2027年两个住宅项目均未开售。"
+      },
+      "title": {
+        "vi": "Dự án nhà ở mở thêm nguồn thu từ 2027",
+        "en": "Housing projects add income from 2027",
+        "cn": "住宅项目2027年起增添收入"
+      },
+      "text": {
+        "vi": "Dự án Bắc Châu Giang tại Ninh Bình dự kiến mở bán quý 1/2027. Khu đô thị Hựu Thạnh 47 ha được kỳ vọng mở bán trong 2027 và bàn giao từ cuối năm, sau khi hoàn tất điều chỉnh chủ trương đầu tư, giúp giảm phụ thuộc vào cho thuê đất.",
+        "en": "The Bac Chau Giang project in Ninh Binh is due to open sales in Q1 2027. The 47-ha Huu Thanh township is expected to sell in 2027 and hand over from late that year, pending an approval change, reducing reliance on land leasing.",
+        "cn": "宁平省北洲江项目计划2027年一季度开售。47公顷的有盛城区项目在完成投资主张调整后，预计2027年开售、年底起交付，降低对土地出租的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Một doanh nghiệp KCN sắp đưa 2 dự án mới vào khai thác, lợi nhuận ròng cả năm có thể đạt 2.000 tỷ đồng",
+          "date": "2026-09-03",
+          "url": "https://cafef.vn/mot-doanh-nghiep-kcn-sap-dua-2-du-an-moi-vao-khai-thac-loi-nhuan-rong-ca-nam-co-the-dat-2000-ty-dong-188260902222641382.chn"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "IDICO dự kiến khai thác hai khu công nghiệp mới từ cuối năm nay",
+          "date": "2026-09-03",
+          "url": "https://vietnambiz.vn/idico-du-kien-khai-thac-hai-khu-cong-nghiep-moi-tu-cuoi-nam-nay-20269375831914.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc tiến độ bàn giao đất",
+        "en": "Earnings hinge on the timing of land handovers",
+        "cn": "利润取决于土地交付节奏"
+      },
+      "text": {
+        "vi": "Quý 3/2026 lãi ròng giảm 41% còn khoảng 493 tỷ đồng và doanh thu cho thuê khu công nghiệp 9 tháng giảm 16%; chậm hạ tầng ở dự án mới sẽ kéo dài đà này.",
+        "en": "Q3 2026 net profit fell 41% to about VND 493 bn and 9M park leasing revenue fell 16%; infrastructure delays at new parks would prolong this.",
+        "cn": "2026年三季度净利润下降41%至约4930亿越南盾，前九个月园区租赁收入降16%；新园区基建延误将延续颓势。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Lợi nhuận quý 3 IDC đạt gần 500 tỷ đồng",
+          "url": "https://24hmoney.vn/news/loi-nhuan-quy-3-idc-dat-gan-500-ty-dong-c2a2851699.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhu cầu thuê của doanh nghiệp FDI có thể yếu",
+        "en": "Demand from foreign tenants may soften",
+        "cn": "外资租户需求可能走弱"
+      },
+      "text": {
+        "vi": "Mới ký ghi nhớ khoảng 54 ha trong 8 tháng 2026 so với mức dự báo cả năm khoảng 100 ha; rào cản thuế quan hay FDI chậm lại sẽ ảnh hưởng doanh số.",
+        "en": "Only about 54 ha of memorandums were signed in the first eight months of 2026 against about 100 ha forecast for the year; tariffs or slower FDI would hurt.",
+        "cn": "2026年前八个月仅签备忘录约54公顷，全年预计约100公顷；关税壁垒或外资放缓将影响签约。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Lợi nhuận quý 3 IDC đạt gần 500 tỷ đồng",
+          "url": "https://24hmoney.vn/news/loi-nhuan-quy-3-idc-dat-gan-500-ty-dong-c2a2851699.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Một doanh nghiệp KCN sắp đưa 2 dự án mới vào khai thác, lợi nhuận ròng cả năm có thể đạt 2.000 tỷ đồng",
+          "date": "2026-09-03",
+          "url": "https://cafef.vn/mot-doanh-nghiep-kcn-sap-dua-2-du-an-moi-vao-khai-thac-loi-nhuan-rong-ca-nam-co-the-dat-2000-ty-dong-188260902222641382.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tồn kho kỷ lục và tài sản đã thế chấp",
+        "en": "Record inventory and pledged assets",
+        "cn": "存货创新高且资产已抵押"
+      },
+      "text": {
+        "vi": "Tồn kho khoảng 8.200 tỷ đồng, chiếm 35% tổng tài sản, cùng quyền sử dụng đất tương lai đã thế chấp cho khoản vay ngân hàng khoảng 5.500 tỷ đồng.",
+        "en": "Inventory of about VND 8,200 bn is 35% of assets, and future land-use rights are pledged against bank loans of about VND 5,500 bn.",
+        "cn": "存货约82000亿越南盾，占总资产35%；未来土地使用权已为约55000亿银行贷款作抵押。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Lợi nhuận quý 3 IDC đạt gần 500 tỷ đồng",
+          "url": "https://24hmoney.vn/news/loi-nhuan-quy-3-idc-dat-gan-500-ty-dong-c2a2851699.html"
+        }
+      ]
+    }
+  ]
+}

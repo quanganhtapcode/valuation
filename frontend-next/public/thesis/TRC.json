@@ -1,0 +1,176 @@
+{
+  "symbol": "TRC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Đến hết 2027 ghi nhận đền bù lũy kế dưới 645 tỷ đồng.",
+        "en": "Cumulative compensation booked by end-2027 is below VND 645 bn.",
+        "cn": "到2027年底累计确认补偿低于6450亿越南盾。"
+      },
+      "title": {
+        "vi": "Đền bù đất Hiệp Thạnh tạo lãi đột biến 2026-2027",
+        "en": "Hiep Thanh land payments boost 2026-2027 profit",
+        "cn": "协盛园区补偿推高2026至2027年利润"
+      },
+      "text": {
+        "vi": "Đất nông trường Gò Dầu bàn giao cho khu công nghiệp Hiệp Thạnh được dự báo mang về khoảng 645 tỷ đồng: 354 tỷ đồng trong quý IV/2026 và 291 tỷ đồng năm 2027. Đây là khoản một lần, tăng mạnh lợi nhuận và tiền mặt.",
+        "en": "Go Dau estate land handed to Hiep Thanh Industrial Park is forecast to yield about VND 645 bn: VND 354 bn in Q4 2026 and VND 291 bn in 2027. The one-off sharply raises profit and cash.",
+        "cn": "移交给协盛工业园的鹅油农场土地预计带来约6450亿越南盾补偿：2026年四季度3540亿，2027年2910亿。这笔一次性收入大幅增厚利润和现金。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Cao su Tây Ninh chờ khoản thu bất thường trong quý cuối năm",
+          "date": "2026-10-16",
+          "url": "https://kinhtechungkhoan.vn/cao-su-tay-ninh-trc-cho-khoan-thu-bat-thuong-trong-quy-cuoi-nam"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Cao su Tây Ninh tăng lãi quý 2, sắp chia cổ tức tiền mặt 30%",
+          "date": "2026-07-21",
+          "url": "https://vietstock.vn/2026/07/cao-su-tay-ninh-tang-lai-quy-2-sap-chia-co-tuc-tien-mat-30-737-1468901.htm"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lãi gộp quý xuống dưới 35% trong 2027.",
+        "en": "Quarterly gross margin drops below 35% in 2027.",
+        "cn": "2027年单季毛利率跌破35%。"
+      },
+      "title": {
+        "vi": "Giá mủ cao nâng mạnh biên lãi cao su",
+        "en": "High latex prices widen rubber margins",
+        "cn": "高胶价大幅扩张橡胶利润率"
+      },
+      "text": {
+        "vi": "Giá bán bình quân quý III/2026 khoảng 64 triệu đồng/tấn, tăng 31%, đưa biên lãi gộp lên 50,7% dù sản lượng giảm khoảng 3%. Công ty đặt mục tiêu duy trì 13.000-14.000 ha vùng nguyên liệu, kể cả mở rộng ngoài tỉnh và nước ngoài.",
+        "en": "The average selling price was about VND 64 million a tonne in Q3 2026, up 31%, taking gross margin to 50.7% despite about 3% lower volume. The company targets keeping 13,000-14,000 hectares, including expansion outside the province and abroad.",
+        "cn": "2026年三季度均价约每吨6400万越南盾，上涨31%，在销量减约3%的情况下毛利率达50.7%。公司计划维持13000至14000公顷原料胶园，包括向省外和海外扩张。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Cao su Tây Ninh chờ khoản thu bất thường trong quý cuối năm",
+          "date": "2026-10-16",
+          "url": "https://kinhtechungkhoan.vn/cao-su-tay-ninh-trc-cho-khoan-thu-bat-thuong-trong-quy-cuoi-nam"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Cao su Tây Ninh tăng lãi quý 2, sắp chia cổ tức tiền mặt 30%",
+          "date": "2026-07-21",
+          "url": "https://vietstock.vn/2026/07/cao-su-tay-ninh-tang-lai-quy-2-sap-chia-co-tuc-tien-mat-30-737-1468901.htm"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 khu công nghiệp Cầu Khởi chưa được chấp thuận đầu tư.",
+        "en": "The Cau Khoi park lacks investment approval by end-2027.",
+        "cn": "到2027年底梂启工业园仍未获投资批准。"
+      },
+      "title": {
+        "vi": "Quỹ đất lớn mở đường sang khu công nghiệp",
+        "en": "Large land bank opens industrial park business",
+        "cn": "大量土地开启工业园业务"
+      },
+      "text": {
+        "vi": "Theo quy hoạch tỉnh, công ty dự kiến chuyển đổi khoảng 3.000 ha trong 2026-2030 và thêm 1.665 ha đến 2050. Khu công nghiệp khoảng 500 ha tại Cầu Khởi và vốn góp vào KCN Thạnh Đức có thể tạo nguồn thu cho thuê lâu dài.",
+        "en": "Under the provincial plan, about 3,000 hectares may be converted in 2026-2030 and another 1,665 by 2050. A roughly 500-hectare park at Cau Khoi and a stake in Thanh Duc Industrial Park could create long-term rental income.",
+        "cn": "按省级规划，公司2026至2030年拟转换约3000公顷土地，到2050年再转换1665公顷。梂启约500公顷工业园及对盛德工业园的投资，有望带来长期租金收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Cao su Tây Ninh tăng lãi quý 2, sắp chia cổ tức tiền mặt 30%",
+          "date": "2026-07-21",
+          "url": "https://vietstock.vn/2026/07/cao-su-tay-ninh-tang-lai-quy-2-sap-chia-co-tuc-tien-mat-30-737-1468901.htm"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "TRC lãi bán niên tăng mạnh, chờ đợi nguồn thu lớn từ đền bù đất khu công nghiệp",
+          "date": "2026-07-21",
+          "url": "https://doanhnhan.baophapluat.vn/cao-su-tay-ninh-trc-lai-ban-nien-tang-manh-cho-doi-nguon-thu-lon-tu-den-bu-dat-khu-cong-nghiep.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đền bù phụ thuộc thủ tục bàn giao đất",
+        "en": "Compensation hinges on land handover",
+        "cn": "补偿取决于土地移交手续"
+      },
+      "text": {
+        "vi": "Mức giá và thời điểm của khoản khoảng 645 tỷ đồng còn phụ thuộc thủ tục với chính quyền; chậm bàn giao sẽ đẩy lợi nhuận 2026-2027 sang năm sau.",
+        "en": "The price and timing of about VND 645 bn depend on procedures with local authorities; a delayed handover would push 2026-2027 profit later.",
+        "cn": "约6450亿越南盾补偿的价格和时间取决于与政府的手续，移交延迟将使2026至2027年利润后移。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Cao su Tây Ninh chờ khoản thu bất thường trong quý cuối năm",
+          "date": "2026-10-16",
+          "url": "https://kinhtechungkhoan.vn/cao-su-tay-ninh-trc-cho-khoan-thu-bat-thuong-trong-quy-cuoi-nam"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Cao su Tây Ninh tăng lãi quý 2, sắp chia cổ tức tiền mặt 30%",
+          "date": "2026-07-21",
+          "url": "https://vietstock.vn/2026/07/cao-su-tay-ninh-tang-lai-quy-2-sap-chia-co-tuc-tien-mat-30-737-1468901.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá mủ giảm sẽ thu hẹp lợi nhuận cốt lõi",
+        "en": "A latex price fall would shrink core profit",
+        "cn": "胶价下跌将压缩主业利润"
+      },
+      "text": {
+        "vi": "Lãi cao su đang dựa vào giá tăng 31% trong khi sản lượng giảm khoảng 3%; giá đảo chiều sẽ kéo biên gộp xuống từ mức 50,7% của quý III/2026.",
+        "en": "Rubber profit rests on a 31% price rise while volume fell about 3%; a price reversal would pull margin down from Q3 2026's 50.7%.",
+        "cn": "橡胶利润靠价格上涨31%支撑，而销量下降约3%；价格反转将使毛利率从2026年三季度的50.7%回落。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Cao su Tây Ninh chờ khoản thu bất thường trong quý cuối năm",
+          "date": "2026-10-16",
+          "url": "https://kinhtechungkhoan.vn/cao-su-tay-ninh-trc-cho-khoan-thu-bat-thuong-trong-quy-cuoi-nam"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khu công nghiệp chưa có mốc khai thác",
+        "en": "Industrial parks have no start date",
+        "cn": "工业园尚无运营时间表"
+      },
+      "text": {
+        "vi": "Các dự án khu công nghiệp chưa có mốc cho thuê cụ thể, trong khi việc chuyển đổi khoảng 3.000 ha đến 2030 sẽ làm giảm diện tích cao su.",
+        "en": "The parks have no set leasing date, while converting about 3,000 hectares by 2030 will reduce the rubber area.",
+        "cn": "工业园项目尚无明确招租时间，而到2030年转换约3000公顷土地将减少橡胶种植面积。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Cao su Tây Ninh tăng lãi quý 2, sắp chia cổ tức tiền mặt 30%",
+          "date": "2026-07-21",
+          "url": "https://vietstock.vn/2026/07/cao-su-tay-ninh-tang-lai-quy-2-sap-chia-co-tuc-tien-mat-30-737-1468901.htm"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "TRC lãi bán niên tăng mạnh, chờ đợi nguồn thu lớn từ đền bù đất khu công nghiệp",
+          "date": "2026-07-21",
+          "url": "https://doanhnhan.baophapluat.vn/cao-su-tay-ninh-trc-lai-ban-nien-tang-manh-cho-doi-nguon-thu-lon-tu-den-bu-dat-khu-cong-nghiep.html"
+        }
+      ]
+    }
+  ]
+}

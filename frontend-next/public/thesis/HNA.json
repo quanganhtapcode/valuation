@@ -1,0 +1,188 @@
+{
+  "symbol": "HNA",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi giá thị trường bình quân 2027; dưới 1.444 đồng/kWh thì động lực này suy yếu.",
+        "en": "Watch the 2027 average market price; below VND 1,444/kWh the driver weakens.",
+        "cn": "关注2027年市场平均电价；若低于每度1444越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Giá điện thị trường cao đỡ lợi nhuận",
+        "en": "High power prices support earnings",
+        "cn": "高市场电价支撑利润"
+      },
+      "text": {
+        "vi": "Lãi 9 tháng 2026 đạt 408,9 tỷ đồng, tăng 7,9% và gần gấp đôi kế hoạch cả năm, dù quý 3 ít nước. Giá thị trường được dự báo đạt 1.532 đồng/kWh năm 2027, so với 1.444 đồng trong 9 tháng 2026, có lợi cho phần điện bán theo giá thị trường.",
+        "en": "Net profit for 9M 2026 was VND 408.9 billion, up 7.9% and nearly twice the full-year plan, despite a dry Q3. The market price is forecast at VND 1,532/kWh in 2027, against 1,444 in 9M 2026, which favours power sold at market rates.",
+        "cn": "2026年前九个月利润4089亿越南盾，增长7.9%，接近全年计划的两倍，尽管三季度来水偏少。2027年市场电价预计为每度1532越南盾，高于今年前九个月的1444越南盾，有利于按市场价售电部分。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Thủy điện Hủa Na lãi hơn 408 tỷ đồng sau 9 tháng, gần gấp đôi kế hoạch cả năm",
+          "date": "2026-10-23",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-hua-na-hna-lai-hon-408-ty-dong-sau-9-thang-gan-gap-doi-ke-hoach-ca-nam.html"
+        },
+        {
+          "publisher": "Kinh tế Môi trường",
+          "title": "Ngành điện lãi hơn 4.600 tỷ đồng trong quý III/2026",
+          "date": "2026-12-02",
+          "url": "https://kinhtemoitruong.vn/nganh-dien-lai-hon-4600-ty-dong-trong-quy-iii2026-nhiet-dien-huong-loi-tu-el-nino-120351.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "El Nino tiếp sức cho cổ phiếu điện than",
+          "date": "2026-10-05",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/el-nino-tiep-suc-cho-co-phieu-dien-than-35287838"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi tiền và đầu tư ngắn hạn cuối 2027; thấp hơn nợ vay thì động lực này không còn.",
+        "en": "Watch cash and short-term investments at end-2027; falling below debt would end this driver.",
+        "cn": "关注2027年末现金及短期投资；若低于借款，该逻辑不再成立。"
+      },
+      "title": {
+        "vi": "Tiền nhiều hơn nợ vay, thu nhập tài chính tăng",
+        "en": "Cash well above debt lifts financial income",
+        "cn": "现金远超借款，财务收益增加"
+      },
+      "text": {
+        "vi": "Tại 30/9/2026, công ty có khoảng 303 tỷ đồng tiền và 804,8 tỷ đồng đầu tư ngắn hạn, so với 348 tỷ đồng nợ vay (giảm 13%). Thu nhập tài chính quý 3 gấp 3,9 lần cùng kỳ, góp thêm vào lợi nhuận và khả năng chi cổ tức.",
+        "en": "At 30 September 2026 the company held about VND 303 billion of cash and 804.8 billion of short-term investments against 348 billion of debt, down 13%. Q3 financial income was 3.9 times a year earlier, adding to profit and dividend capacity.",
+        "cn": "截至2026年9月30日，公司持有约3030亿越南盾现金和8048亿越南盾短期投资，借款为3480亿越南盾，下降13%。三季度财务收入为上年同期的3.9倍，增厚利润和分红能力。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Thủy điện Hủa Na lãi hơn 408 tỷ đồng sau 9 tháng, gần gấp đôi kế hoạch cả năm",
+          "date": "2026-10-23",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-hua-na-hna-lai-hon-408-ty-dong-sau-9-thang-gan-gap-doi-ke-hoach-ca-nam.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi việc chấp thuận dự án Sơn Quang; đến cuối 2027 chưa được duyệt thì luận điểm yếu đi.",
+        "en": "Watch approval for Son Quang; none by end-2027 would weaken this.",
+        "cn": "关注山光项目审批；若到2027年底仍未获批，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Thêm Nậm Nơn và các dự án nguồn mới",
+        "en": "Nam Non plant and new projects add scale",
+        "cn": "南嫩电站与新项目扩大规模"
+      },
+      "text": {
+        "vi": "Nhà máy Nậm Nơn 20 MW, tiếp nhận cuối 2024, bổ sung vào nhà máy Hủa Na 180 MW. Công ty đặt kế hoạch khoảng 500 tỷ đồng cho dự án mới trong 2026 và đầu tháng 8/2026 đề xuất làm lại dự án điện mặt trời Sơn Quang khoảng 29 MWp.",
+        "en": "The 20 MW Nam Non plant, taken over in late 2024, adds to the 180 MW Hua Na plant. The company budgeted about VND 500 billion for new projects in 2026 and in August 2026 proposed reviving the roughly 29 MWp Son Quang solar project.",
+        "cn": "2024年末接手的20兆瓦南嫩电站补充了180兆瓦的华纳电站。公司计划2026年投入约5000亿越南盾用于新项目，并于2026年8月提议重启约29兆瓦峰的山光光伏项目。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "Nhà đầu tư ngoại rút lui, Thủy điện Hủa Na muốn làm dự án điện mặt trời Sơn Quang",
+          "date": "2026-08-26",
+          "url": "https://stockbiz.vn/tin-tuc/nha-dau-tu-ngoai-rut-lui-thuy-dien-hua-na-muon-lam-du-an-dien-mat-troi-son-quang/41598900"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "HNA: Thủy điện Hủa Na giữa tham vọng mở rộng và áp lực nguồn vốn",
+          "date": "2026-01-31",
+          "url": "https://stockbiz.vn/tin-tuc/hna-thuy-dien-hua-na-giua-tham-vong-mo-rong-va-ap-luc-nguon-von/38181310"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Thủy điện Hủa Na mở rộng quy mô qua M&A",
+          "date": "2026-01-12",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-hua-na-hna-mo-rong-quy-mo-qua-m-a-loi-nhuan-tang-bang-lan-ap-luc-chi-phi-tai-chinh-hien-huu.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Ít nước làm giảm sản lượng",
+        "en": "Low inflows cut output",
+        "cn": "来水偏少导致减产"
+      },
+      "text": {
+        "vi": "Sản lượng quý 3/2026 còn 295 triệu kWh so với 392 triệu kWh cùng kỳ, lãi giảm 18,6%; El Niño có thể kéo dài đến tháng 6/2027.",
+        "en": "Q3 2026 output was 295 million kWh against 392 million a year earlier and profit fell 18.6%; El Niño could last until June 2027.",
+        "cn": "2026年三季度发电量为2.95亿度，上年同期为3.92亿度，利润下降18.6%；厄尔尼诺可能持续到2027年6月。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Thủy điện Hủa Na lãi hơn 408 tỷ đồng sau 9 tháng, gần gấp đôi kế hoạch cả năm",
+          "date": "2026-10-23",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-hua-na-hna-lai-hon-408-ty-dong-sau-9-thang-gan-gap-doi-ke-hoach-ca-nam.html"
+        },
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đầu tư mới có thể cần vay và chờ phê duyệt",
+        "en": "New projects may need debt and approvals",
+        "cn": "新项目或需举债并待审批"
+      },
+      "text": {
+        "vi": "Kế hoạch khoảng 500 tỷ đồng cho dự án mới có thể cần vay thêm, còn dự án Sơn Quang đã bị chấm dứt ngày 23/7/2026 và phải được chấp thuận lại.",
+        "en": "The roughly VND 500 billion for new projects may require borrowing, and Son Quang was terminated on 23 July 2026 so it needs fresh approval.",
+        "cn": "约5000亿越南盾的新项目投资可能需要举债，且山光项目已于2026年7月23日被终止，须重新审批。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "HNA: Thủy điện Hủa Na giữa tham vọng mở rộng và áp lực nguồn vốn",
+          "date": "2026-01-31",
+          "url": "https://stockbiz.vn/tin-tuc/hna-thuy-dien-hua-na-giua-tham-vong-mo-rong-va-ap-luc-nguon-von/38181310"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Nhà đầu tư ngoại rút lui, Thủy điện Hủa Na muốn làm dự án điện mặt trời Sơn Quang",
+          "date": "2026-08-26",
+          "url": "https://stockbiz.vn/tin-tuc/nha-dau-tu-ngoai-rut-lui-thuy-dien-hua-na-muon-lam-du-an-dien-mat-troi-son-quang/41598900"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thanh khoản thấp do PV Power nắm chi phối",
+        "en": "Thin liquidity under PV Power control",
+        "cn": "PV Power控股导致流动性低"
+      },
+      "text": {
+        "vi": "PV Power nắm hơn 80% vốn, khối lượng giao dịch rất nhỏ (khoảng 27.800 cổ phiếu một tuần hồi đầu 2026), nên khó mua bán khối lượng lớn.",
+        "en": "PV Power owns over 80% and trading is thin, about 27,800 shares in one early-2026 week, making larger positions hard to trade.",
+        "cn": "PV Power持股超80%，成交清淡（2026年初某周约2.78万股），大额买卖较困难。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "HNA: Thủy điện Hủa Na giữa tham vọng mở rộng và áp lực nguồn vốn",
+          "date": "2026-01-31",
+          "url": "https://stockbiz.vn/tin-tuc/hna-thuy-dien-hua-na-giua-tham-vong-mo-rong-va-ap-luc-nguon-von/38181310"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Nhà đầu tư ngoại rút lui, Thủy điện Hủa Na muốn làm dự án điện mặt trời Sơn Quang",
+          "date": "2026-08-26",
+          "url": "https://stockbiz.vn/tin-tuc/nha-dau-tu-ngoai-rut-lui-thuy-dien-hua-na-muon-lam-du-an-dien-mat-troi-son-quang/41598900"
+        }
+      ]
+    }
+  ]
+}

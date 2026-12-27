@@ -1,0 +1,162 @@
+{
+  "symbol": "VCP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Lãi cả năm 2027 thấp hơn 481,1 tỷ đồng của 2025.",
+        "en": "Full-year 2027 profit falls below 2025's VND 481.1bn.",
+        "cn": "2027年全年利润低于2025年的4811亿越南盾。"
+      },
+      "title": {
+        "vi": "Lãi 9 tháng 2026 đã vượt cả năm 2025",
+        "en": "Nine-month 2026 profit already tops all of 2025",
+        "cn": "2026年前九个月利润已超2025年全年"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 đạt 2.264,5 tỷ đồng, tăng 41%, lãi sau thuế cổ đông công ty mẹ 563,3 tỷ đồng, tăng 85% và cao hơn mức lãi ròng 481,1 tỷ đồng của cả năm 2025. Nguồn lãi này bổ sung vốn cho các dự án thủy điện mới.",
+        "en": "Revenue rose 41% to VND 2,264.5bn in 9M 2026 and parent net profit 85% to VND 563.3bn, above the VND 481.1bn earned in all of 2025. These earnings add funding for new hydropower projects.",
+        "cn": "2026年前九个月收入增长41%至22645亿越南盾，归母利润增长85%至5633亿越南盾，超过2025年全年净利润4811亿。这些利润为新水电项目补充资金。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "BCTC quý 3/2026 VCP",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bctc-quy-32026-vcp-loi-nhuan-sau-thue-cong-ty-me-q32026-tang-9571-so-voi-cung-ky-dat-24538-ty-dong-35300762"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "VCP Holding và bài toán vốn cho tham vọng M&A",
+          "date": "2026-05-12",
+          "url": "https://vcci.com.vn/news/vcp-holding-va-bai-toan-von-cho-tham-vong-ma"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đăk Lô 1 và 3 chưa phát điện vào cuối 2028.",
+        "en": "Dak Lo 1 and 3 are not generating by end-2028.",
+        "cn": "到2028年底得乐1号和3号仍未发电。"
+      },
+      "title": {
+        "vi": "Cụm Đăk Lô nâng công suất thủy điện từ 2028",
+        "en": "Dak Lo plants expand hydro capacity from 2028",
+        "cn": "得乐水电群2028年起扩大装机"
+      },
+      "text": {
+        "vi": "Thủy điện Đăk Lô 1 và 3, tổng 34 MW, đang xây dựng, so với công suất khoảng 196 MW cuối 2025. Cụm dự án dự kiến bắt đầu có sản lượng từ 2028, mở thêm một nguồn doanh thu điện dài hạn.",
+        "en": "The Dak Lo 1 and 3 hydro plants, 34 MW in total, are under construction against about 196 MW of capacity at end-2025. The cluster is expected to start generating from 2028, adding long-term power revenue.",
+        "cn": "得乐1号和3号水电站合计34兆瓦正在建设，2025年末公司装机约196兆瓦。项目群预计2028年起发电，增加长期售电收入。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "VCP: Báo cáo cập nhật định giá",
+          "date": "2025-12-19",
+          "url": "https://cdn.simplize.vn/simplizevn/report/VCP/mua_bao_cao_cap_nhat_dinh_gia_fpts_19_12_2025.pdf"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "VCP Holding và bài toán vốn cho tham vọng M&A",
+          "date": "2026-05-12",
+          "url": "https://vcci.com.vn/news/vcp-holding-va-bai-toan-von-cho-tham-vong-ma"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lãi gộp mảng rác năm 2027 thấp hơn 182 tỷ đồng.",
+        "en": "Waste gross profit in 2027 is below VND 182bn.",
+        "cn": "2027年垃圾业务毛利低于1820亿越南盾。"
+      },
+      "title": {
+        "vi": "Xử lý rác tại Bắc Ninh đa dạng hóa nguồn thu",
+        "en": "Bac Ninh waste treatment diversifies revenue",
+        "cn": "北宁垃圾处理业务分散收入来源"
+      },
+      "text": {
+        "vi": "Mảng rác chiếm khoảng 58% doanh thu và 22% lãi gộp, phục vụ chủ yếu khu công nghiệp Bắc Ninh. Lãi gộp mảng này được dự báo tăng khoảng 11% mỗi năm giai đoạn 2026–2029 khi nhà máy điện rác còn dư công suất.",
+        "en": "Waste handling makes up about 58% of revenue and 22% of gross profit, mainly serving Bac Ninh industry. Its gross profit is forecast to grow about 11% a year in 2026–2029, with spare capacity at the waste-to-energy plant.",
+        "cn": "垃圾处理业务约占收入58%、毛利22%，主要服务北宁工业企业。垃圾发电厂仍有富余产能，预计该业务毛利在2026至2029年年均增长约11%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "VCP: Báo cáo cập nhật định giá",
+          "date": "2025-12-19",
+          "url": "https://cdn.simplize.vn/simplizevn/report/VCP/mua_bao_cao_cap_nhat_dinh_gia_fpts_19_12_2025.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay lớn trong khi dự án mới chưa sinh tiền",
+        "en": "Heavy debt before new projects earn cash",
+        "cn": "新项目产生现金前债务沉重"
+      },
+      "text": {
+        "vi": "Nợ vay gần 3.486 tỷ đồng cuối 2025, lãi suất 7,5–10,2%, và lãi vay quý III/2026 tăng 46% trong khi Đăk Lô phải chờ đến 2028.",
+        "en": "Debt was about VND 3,486bn at end-2025 at 7.5–10.2% rates, and Q3 2026 interest rose 46% while Dak Lo waits until 2028.",
+        "cn": "2025年末借款约34860亿越南盾，利率7.5%至10.2%，2026年三季度利息增长46%，而得乐项目要到2028年才投产。"
+      },
+      "sources": [
+        {
+          "publisher": "VCCI",
+          "title": "VCP Holding và bài toán vốn cho tham vọng M&A",
+          "date": "2026-05-12",
+          "url": "https://vcci.com.vn/news/vcp-holding-va-bai-toan-von-cho-tham-vong-ma"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "BCTC quý 3/2026 VCP",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bctc-quy-32026-vcp-loi-nhuan-sau-thue-cong-ty-me-q32026-tang-9571-so-voi-cung-ky-dat-24538-ty-dong-35300762"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoản phải thu và hợp tác đầu tư giá trị lớn",
+        "en": "Large receivables and investment advances",
+        "cn": "大额应收款和合作投资款"
+      },
+      "text": {
+        "vi": "Gồm 523 tỷ đồng hợp tác dự án rác với doanh nghiệp do cựu cổ đông lớn làm giám đốc và 267 tỷ đồng giao một cá nhân đầu tư cổ phiếu.",
+        "en": "They include VND 523bn in a waste-project venture run by a former major shareholder and VND 267bn given to an individual to invest.",
+        "cn": "其中5230亿越南盾投向由前大股东任经理的公司的垃圾项目合作，2670亿越南盾交给个人投资股票。"
+      },
+      "sources": [
+        {
+          "publisher": "VCCI",
+          "title": "VCP Holding và bài toán vốn cho tham vọng M&A",
+          "date": "2026-05-12",
+          "url": "https://vcci.com.vn/news/vcp-holding-va-bai-toan-von-cho-tham-vong-ma"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "El Nino làm giảm nước về các hồ thủy điện",
+        "en": "El Nino reducing reservoir inflows",
+        "cn": "厄尔尼诺减少水库来水"
+      },
+      "text": {
+        "vi": "Sản lượng điện được dự báo chạm đáy 687 triệu kWh năm 2027, giảm khoảng 14%, nếu El Nino kéo dài.",
+        "en": "Power output is forecast to bottom at 687 million kWh in 2027, down about 14%, if El Nino persists.",
+        "cn": "若厄尔尼诺持续，预计2027年发电量降至6.87亿千瓦时的低点，降幅约14%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "VCP: Báo cáo cập nhật định giá",
+          "date": "2025-12-19",
+          "url": "https://cdn.simplize.vn/simplizevn/report/VCP/mua_bao_cao_cap_nhat_dinh_gia_fpts_19_12_2025.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "symbol": "SZC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi diện tích ký thuê mới. Dưới 30 ha trong năm 2027 làm yếu luận điểm.",
+        "en": "Track newly signed leases. Under 30 ha in 2027 would weaken the thesis.",
+        "cn": "跟踪新签出租面积。若2027年不足30公顷则削弱论点。"
+      },
+      "title": {
+        "vi": "Quỹ đất công nghiệp lớn, khách thuê vẫn ký mới",
+        "en": "A large industrial land bank with leases still being signed",
+        "cn": "工业用地储备大且持续签约"
+      },
+      "text": {
+        "vi": "SZC có hơn 400 ha sẵn sàng khai thác, trong đó 150 ha đã giải phóng mặt bằng xong, và ký cho thuê hơn 40 ha trong 9 tháng 2026. Vốn FDI chuyển vào Đông Nam Bộ và cao tốc Biên Hòa - Vũng Tàu hỗ trợ nhu cầu thuê trong các năm tới.",
+        "en": "SZC has over 400 ha ready for development, 150 ha of it fully cleared, and leased more than 40 ha in the first nine months of 2026. FDI moving into the southeast and the Bien Hoa–Vung Tau expressway support leasing demand in coming years.",
+        "cn": "SZC拥有逾400公顷可开发土地，其中150公顷已完成清场，2026年前9个月签约出租超40公顷。外资流入东南部及边和至头顿高速公路支撑未来数年的租赁需求。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "SZC: báo cáo cập nhật quý 2/2026",
+          "date": "2026-08-07",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_SZC_Q2_2026_20260807_1457_7c84f96c2f.pdf"
+        },
+        {
+          "publisher": "Moneyf",
+          "title": "Sonadezi Châu Đức: Lợi nhuận quý IV/2026 đối mặt nguy cơ sụt giảm mạnh",
+          "date": "2026-12-24",
+          "url": "https://moneyf.vn/sonadezi-chau-duc-szc-loi-nhuan-quy-iv2026-doi-mat-sg56xz4n"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên lãi gộp mảng KCN. Xuống dưới 50% trong 2027 làm yếu luận điểm.",
+        "en": "Track industrial park gross margin. Falling below 50% in 2027 would weaken the thesis.",
+        "cn": "跟踪工业园业务毛利率。若2027年低于50%则削弱论点。"
+      },
+      "title": {
+        "vi": "Giá thuê còn thấp hơn khu lân cận, biên mảng KCN cao",
+        "en": "Rents below nearby parks leave room, with high leasing margins",
+        "cn": "租金低于周边园区，仍有上调空间"
+      },
+      "text": {
+        "vi": "Giá thuê của SZC thấp hơn 10-18% so với các khu công nghiệp khác tại Bà Rịa - Vũng Tàu. Biên lãi gộp mảng KCN đạt 60,2% trong nửa đầu 2026, tăng 10 điểm phần trăm nhờ giá bán cao hơn, nên tăng giá thuê sẽ nâng lợi nhuận.",
+        "en": "SZC's rents are 10–18% below other parks in Ba Ria–Vung Tau. Its industrial park gross margin reached 60.2% in the first half of 2026, up 10 points on higher prices, so further rent increases would raise profit.",
+        "cn": "SZC租金较巴地头顿其他工业园低10至18%。2026年上半年工业园业务毛利率达60.2%，因售价提高上升10个百分点，租金进一步上调将增厚利润。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "SZC: báo cáo cập nhật quý 2/2026",
+          "date": "2026-08-07",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_SZC_Q2_2026_20260807_1457_7c84f96c2f.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi dòng tiền kinh doanh cả năm. Âm trong 2027 làm yếu luận điểm.",
+        "en": "Track full-year operating cash flow. A negative figure in 2027 would weaken the thesis.",
+        "cn": "跟踪全年经营现金流。若2027年为负则削弱论点。"
+      },
+      "title": {
+        "vi": "Tiền thuê thu trước vẫn về, doanh thu chờ phân bổ tăng mạnh",
+        "en": "Lease cash keeps arriving and deferred revenue has surged",
+        "cn": "预收租金持续到账，递延收入大增"
+      },
+      "text": {
+        "vi": "Doanh thu chờ phân bổ dài hạn tăng từ 291 lên 1.011 tỷ đồng và dòng tiền kinh doanh quý 2/2026 đạt 248,8 tỷ. Lợi nhuận giảm chủ yếu do cách ghi nhận mới; khoản đã thu sẽ thành doanh thu dần trong các năm sau.",
+        "en": "Long-term deferred revenue rose from VND 291 bn to VND 1,011 bn and Q2 2026 operating cash flow was VND 248.8 bn. Lower profit mainly reflects new accounting; cash already collected will become revenue over later years.",
+        "cn": "长期递延收入从2910亿增至1.011万亿越南盾，2026年第二季度经营现金流为2488亿越南盾。利润下降主要源于新会计处理，已收款项将在以后年度逐步确认为收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Đọc BCTC mẫu mới (Kỳ 2): Lợi nhuận khu công nghiệp nhảy múa",
+          "date": "2026-12-05",
+          "url": "https://vietstock.vn/2026/12/doc-bctc-mau-moi-ky-2-loi-nhuan-khu-cong-nghiep-nhay-mua-737-1521095.htm"
+        },
+        {
+          "publisher": "DSC",
+          "title": "SZC: báo cáo cập nhật quý 2/2026",
+          "date": "2026-08-07",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_SZC_Q2_2026_20260807_1457_7c84f96c2f.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vốn đầu tư KCN Châu Đức đội lên gần 12.800 tỷ đồng",
+        "en": "Chau Duc park investment jumps to nearly VND 12.8 trillion",
+        "cn": "Chau Duc工业园投资升至近12.8万亿"
+      },
+      "text": {
+        "vi": "SZC xin nâng vốn KCN từ 8.002 lên 12.769 tỷ đồng và kéo dài thi công đến 2030, riêng đền bù còn khoảng 2.846 tỷ đồng.",
+        "en": "SZC seeks to raise the park's investment from VND 8,002 bn to VND 12,769 bn and extend works to 2030; compensation alone still needs about VND 2,846 bn.",
+        "cn": "SZC拟将园区投资从8.002万亿增至12.769万亿越南盾并延长建设至2030年，仅征地补偿尚需约2.846万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Sonadezi Châu Đức muốn tăng vốn KCN Châu Đức lên gần 12.800 tỷ đồng",
+          "date": "2026-12-02",
+          "url": "https://doanhnhan.baophapluat.vn/sonadezi-chau-duc-szc-muon-tang-von-kcn-chau-duc-len-gan-12-800-ty-dong-tach-khu-do-thi-va-san-golf.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận ghi sổ giảm mạnh theo chuẩn mực mới",
+        "en": "Reported profit drops sharply under the new accounting rules",
+        "cn": "新会计准则下账面利润大降"
+      },
+      "text": {
+        "vi": "Do Thông tư 99/2025 phân bổ doanh thu theo thời hạn thuê, công ty đặt kế hoạch lãi 2026 chỉ 56 tỷ đồng, giảm 84%.",
+        "en": "With Circular 99/2025 spreading revenue over lease terms, the company planned only VND 56 bn of 2026 profit, down 84%.",
+        "cn": "由于第99/2025号通告按租期分摊收入，公司2026年计划利润仅560亿越南盾，下降84%。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "SZC: báo cáo cập nhật quý 2/2026",
+          "date": "2026-08-07",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_SZC_Q2_2026_20260807_1457_7c84f96c2f.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay và chi phí lãi tăng",
+        "en": "Debt and interest costs are rising",
+        "cn": "借款与利息支出上升"
+      },
+      "text": {
+        "vi": "Nợ vay khoảng 2.578 tỷ đồng, bằng 0,8 lần vốn chủ; lãi suất tăng và tiến độ cho thuê chậm sẽ gây áp lực lên cân đối vốn.",
+        "en": "Borrowings of about VND 2,578 bn equal 0.8 times equity; higher rates or slower leasing would strain funding.",
+        "cn": "借款约2.578万亿越南盾，为股东权益的0.8倍；利率上升或出租放缓将加大资金压力。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "SZC: báo cáo cập nhật quý 2/2026",
+          "date": "2026-08-07",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_SZC_Q2_2026_20260807_1457_7c84f96c2f.pdf"
+        }
+      ]
+    }
+  ]
+}

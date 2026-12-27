@@ -1,0 +1,158 @@
+{
+  "symbol": "KSV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi giá đồng, vàng và biên gộp quý: biên gộp dưới 30% trong 2027 làm yếu luận điểm.",
+        "en": "Track copper, gold and quarterly gross margin: a margin below 30% in 2027 weakens the thesis.",
+        "cn": "跟踪铜价、金价及季度毛利率：2027年毛利率低于30%则论点减弱。"
+      },
+      "title": {
+        "vi": "Giá đồng, vàng, bạc cao nâng biên lợi nhuận",
+        "en": "Higher copper, gold and silver prices lift margins",
+        "cn": "铜、金、银价格上涨提升利润率"
+      },
+      "text": {
+        "vi": "Giá bán đồng tấm bình quân 9 tháng 2026 đạt 355,8 triệu đồng/tấn, cao hơn 104,5 triệu đồng; vàng đạt gần 3,7 tỷ đồng/kg. Biên gộp lên 34,4% và lãi sau thuế đạt 3.462 tỷ đồng, tăng 153%. Nếu giá giữ cao trong 2027, lợi nhuận tiếp tục được hưởng lợi.",
+        "en": "Average copper cathode prices rose VND 104.5 million to VND 355.8 million a tonne in 9M 2026, and gold reached about VND 3.7 billion a kg. Gross margin hit 34.4% and after-tax profit rose 153% to VND 3,462 bn. Firm prices in 2027 would keep supporting earnings.",
+        "cn": "2026年前九个月阴极铜均价上涨1.045亿越南盾至每吨3.558亿越南盾，黄金约每公斤37亿越南盾。毛利率升至34.4%，税后利润增长153%至34620亿越南盾。若2027年价格维持高位，盈利将继续受益。"
+      },
+      "sources": [
+        {
+          "publisher": "Tuổi Trẻ",
+          "title": "Nhờ đâu lợi nhuận 9 tháng 2026 của Tổng công ty Khoáng sản TKV gấp 2,5 lần cùng kỳ?",
+          "url": "https://tuoitre.vn/nho-dau-loi-nhuan-9-thang-2026-cua-tong-cong-ty-khoang-san-tkv-gap-25-lan-cung-ky-100261031154500883.htm",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Khoáng sản TKV báo lãi hơn 3.460 tỷ đồng giữa biến động nhân sự cấp cao",
+          "url": "https://vietnamfinance.vn/khoang-san-tkv-bao-lai-hon-3460-ty-dong-giua-bien-dong-nhan-su-cap-cao-d153225.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng tinh quặng đồng Sin Quyền năm 2027 thấp hơn mức 75.000 tấn làm yếu luận điểm.",
+        "en": "Sin Quyen copper concentrate output below 75,000 tonnes in 2027 weakens the thesis.",
+        "cn": "2027年生权铜精矿产量低于7.5万吨则论点减弱。"
+      },
+      "title": {
+        "vi": "Mỏ Sin Quyền tăng sản lượng quặng và tinh quặng",
+        "en": "Sin Quyen mine raises ore and concentrate output",
+        "cn": "生权铜矿矿石与精矿产量提升"
+      },
+      "text": {
+        "vi": "Năm 2026, mỏ Sin Quyền ước khai thác khoảng 2,24 triệu tấn quặng, tăng 14,35%, và sản xuất hơn 75.000 tấn tinh quặng đồng, tăng 16,4%. Khối lượng bóc đất đá 23,5 triệu m³, gấp hơn 2,5 lần năm trước, tạo thêm điều kiện lấy quặng cho giai đoạn tiếp theo.",
+        "en": "Sin Quyen mined an estimated 2.24 million tonnes of ore in 2026, up 14.35%, and made over 75,000 tonnes of copper concentrate, up 16.4%. Waste stripping of 23.5 million m³, over 2.5 times the prior year, helps open up ore for the following period.",
+        "cn": "2026年生权矿预计开采矿石约224万吨，增长14.35%；生产铜精矿超7.5万吨，增长16.4%。剥离量2350万立方米，超过上年的2.5倍，为后续采矿创造条件。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Lào Cai",
+          "title": "Mỏ đồng Sin Quyền sản xuất hơn 75.000 tấn tinh quặng đồng",
+          "url": "https://baolaocai.vn/mo-dong-sin-quyen-san-xuat-hon-75000-tan-tinh-quang-dong-post917357.html",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Nợ vay tăng trở lại trên 2.000 tỷ đồng vào cuối 2027 làm yếu luận điểm.",
+        "en": "Borrowings climbing back above VND 2,000 bn by end-2027 would weaken the thesis.",
+        "cn": "到2027年底借款回升至20000亿越南盾以上则论点减弱。"
+      },
+      "title": {
+        "vi": "Giảm nợ và tích lũy tiền gửi củng cố dòng tiền",
+        "en": "Lower debt and larger deposits strengthen cash flow",
+        "cn": "降负债、增存款，现金流更稳健"
+      },
+      "text": {
+        "vi": "Tổng nợ vay cuối quý 3/2026 còn 1.447 tỷ đồng, giảm 30% so với đầu năm, trong khi đầu tư ngắn hạn giữ đến đáo hạn tăng từ 129 lên 2.205 tỷ đồng. Chi phí vay nhẹ hơn và nguồn tiền dồi dào giúp công ty có thêm vốn cho đầu tư mỏ và cổ tức.",
+        "en": "Borrowings fell 30% year to date to VND 1,447 bn at end-Q3 2026, while short-term held-to-maturity investments jumped from VND 129 bn to VND 2,205 bn. A lighter debt load and ample cash leave more room to fund mine investment and dividends.",
+        "cn": "2026年三季度末借款较年初下降30%至14470亿越南盾，短期持有至到期投资由1290亿增至22050亿越南盾。债务负担减轻、资金充裕，为矿山投资和分红留出更大空间。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Khoáng sản TKV báo lãi hơn 3.460 tỷ đồng giữa biến động nhân sự cấp cao",
+          "url": "https://vietnamfinance.vn/khoang-san-tkv-bao-lai-hon-3460-ty-dong-giua-bien-dong-nhan-su-cap-cao-d153225.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá kim loại đảo chiều",
+        "en": "Metal price reversal",
+        "cn": "金属价格回落风险"
+      },
+      "text": {
+        "vi": "Lợi nhuận tăng chủ yếu nhờ giá bán; nếu giá đồng, vàng, bạc giảm mạnh trong 2027, biên gộp có thể lùi từ 34,4% về gần mức khoảng 25% của 9 tháng 2025.",
+        "en": "Profit growth rests mainly on prices: a sharp fall in copper, gold and silver in 2027 could push gross margin from 34.4% back toward about 25% in 9M 2025.",
+        "cn": "利润增长主要靠价格；若2027年铜、金、银大跌，毛利率可能从34.4%退回2025年前九个月约25%的水平。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Khoáng sản TKV báo lãi hơn 3.460 tỷ đồng giữa biến động nhân sự cấp cao",
+          "url": "https://vietnamfinance.vn/khoang-san-tkv-bao-lai-hon-3460-ty-dong-giua-bien-dong-nhan-su-cap-cao-d153225.html"
+        },
+        {
+          "publisher": "Tuổi Trẻ",
+          "title": "Nhờ đâu lợi nhuận 9 tháng 2026 của Tổng công ty Khoáng sản TKV gấp 2,5 lần cùng kỳ?",
+          "url": "https://tuoitre.vn/nho-dau-loi-nhuan-9-thang-2026-cua-tong-cong-ty-khoang-san-tkv-gap-25-lan-cung-ky-100261031154500883.htm",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cựu tổng giám đốc bị khởi tố",
+        "en": "Former chief executive indicted",
+        "cn": "前总经理被起诉"
+      },
+      "text": {
+        "vi": "Tổng giám đốc bị khởi tố vì cáo buộc nhận hối lộ, công bố ngày 30/10/2026; vụ án có thể gây gián đoạn điều hành và làm chậm quyết định đầu tư.",
+        "en": "The chief executive was indicted on alleged bribery, disclosed on 30 October 2026; the case could disrupt management and slow investment decisions.",
+        "cn": "公司于2026年10月30日公告总经理因涉嫌受贿被起诉，案件可能干扰经营管理并拖慢投资决策。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Khoáng sản TKV báo lãi hơn 3.460 tỷ đồng giữa biến động nhân sự cấp cao",
+          "url": "https://vietnamfinance.vn/khoang-san-tkv-bao-lai-hon-3460-ty-dong-giua-bien-dong-nhan-su-cap-cao-d153225.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu tự do quá ít, rủi ro mất tư cách đại chúng",
+        "en": "Tiny free float puts public-company status at risk",
+        "cn": "流通股过少，公众公司资格存风险"
+      },
+      "text": {
+        "vi": "Với TKV nắm 98,06%, công ty chưa đạt yêu cầu tối thiểu 10% cổ phần thuộc ít nhất 100 nhà đầu tư nhỏ, có thể bị hủy tư cách đại chúng và thanh khoản rất thấp.",
+        "en": "With TKV holding 98.06%, the firm misses the rule of 10% held by at least 100 minority investors; it could lose public-company status and trading is thin.",
+        "cn": "TKV持股98.06%，公司未达到至少100名中小投资者持股10%的要求，可能丧失公众公司资格，且股票流动性很低。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietnam Daily",
+          "title": "Vimico đối mặt nguy cơ bị hủy tư cách công ty đại chúng",
+          "url": "https://vietnamdaily.kienthuc.net.vn/cong-ty-dao-vang-lon-nhat-viet-nam-nguy-co-bi-huy-tu-cach-dai-chung-post4296556178.html"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Khoáng sản TKV báo lãi hơn 3.460 tỷ đồng giữa biến động nhân sự cấp cao",
+          "url": "https://vietnamfinance.vn/khoang-san-tkv-bao-lai-hon-3460-ty-dong-giua-bien-dong-nhan-su-cap-cao-d153225.html"
+        }
+      ]
+    }
+  ]
+}

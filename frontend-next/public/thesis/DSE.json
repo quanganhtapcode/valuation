@@ -1,0 +1,160 @@
+{
+  "symbol": "DSE",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu môi giới năm 2027. Nếu không vượt tốc độ 324,3 tỷ đồng mỗi 9 tháng, luận điểm yếu đi.",
+        "en": "Track 2027 brokerage revenue. Failing to beat the VND 324.3 bn nine-month pace would weaken the thesis.",
+        "cn": "跟踪2027年经纪收入。若未超过每9个月3243亿越南盾的水平，论点减弱。"
+      },
+      "title": {
+        "vi": "2 triệu tài khoản là nền tăng phí môi giới",
+        "en": "Two million accounts give brokerage fees a wide base",
+        "cn": "200万账户为经纪收入打下基础"
+      },
+      "text": {
+        "vi": "Số tài khoản đạt khoảng 2 triệu vào tháng 9/2026, gấp đôi tháng 1/2025, tương đương khoảng 1/7 toàn thị trường. Doanh thu môi giới 9 tháng tăng 16,2% lên 324,3 tỷ đồng; tệp khách này có thể tạo thêm phí khi thanh khoản phục hồi trong 2027.",
+        "en": "Accounts reached about 2 million in September 2026, double January 2025 and roughly one-seventh of the market. Nine-month brokerage revenue rose 16.2% to VND 324.3 bn; the client base can add fees when liquidity recovers in 2027.",
+        "cn": "2026年9月账户数约200万，是2025年1月的两倍，约占全市场七分之一。前9个月经纪收入增16.2%至3243亿越南盾；2027年成交回暖时，客户基础可带来更多费用。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "DNSE tăng 27% doanh thu 9 tháng, chạm mốc 2 triệu tài khoản khách hàng",
+          "url": "https://mekongasean.vn/dnse-tang-27-doanh-thu-9-thang-cham-moc-2-trieu-tai-khoan-khach-hang-60886.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ cuối quý trong 2027. Không tăng so với 6.445 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track quarter-end loans in 2027. No growth from VND 6,445 bn would weaken the thesis.",
+        "cn": "跟踪2027年季末融资余额。若相对6.445万亿越南盾没有增长，论点减弱。"
+      },
+      "title": {
+        "vi": "Vốn trái phiếu mới mở rộng cho vay ký quỹ",
+        "en": "New bond funding can enlarge margin lending",
+        "cn": "新增债券资金支持融资业务扩张"
+      },
+      "text": {
+        "vi": "Dư nợ ký quỹ và ứng trước đạt 6.445 tỷ đồng cuối quý 3/2026; thu nhập lãi cho vay 9 tháng tăng gần 33% lên 531 tỷ. Đại hội 2026 đã duyệt 3.500 tỷ đồng trái phiếu, gồm 1.000 tỷ chuyển đổi, để tăng vốn cho vay và đầu tư công nghệ.",
+        "en": "Margin loans and advances were VND 6,445 bn at end-Q3 2026, and nine-month lending income rose nearly 33% to VND 531 bn. The 2026 AGM approved VND 3,500 bn of bonds, VND 1,000 bn convertible, to fund lending and technology.",
+        "cn": "2026年第三季度末融资及预付款余额6.445万亿越南盾，前9个月融资利息收入增近33%至5310亿。2026年股东大会批准发行3.5万亿债券（含1万亿可转债），用于融资和技术投入。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "DNSE tăng 27% doanh thu 9 tháng, chạm mốc 2 triệu tài khoản khách hàng",
+          "url": "https://mekongasean.vn/dnse-tang-27-doanh-thu-9-thang-cham-moc-2-trieu-tai-khoan-khach-hang-60886.html"
+        },
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "ĐHĐCĐ DNSE đặt mục tiêu lợi nhuận tăng trưởng 62%, chủ trương thành lập công ty chứng khoán tại IFC",
+          "date": "2026-03-26",
+          "url": "https://thitruongtaichinhtiente.vn/dhdcd-dnse-dat-muc-tieu-loi-nhuan-tang-truong-62-chu-truong-thanh-lap-cong-ty-chung-khoan-tai-ifc-80635.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thị phần phái sinh do HNX công bố hằng quý. Hai quý giảm liên tiếp, xuống dưới 25%, sẽ làm yếu luận điểm.",
+        "en": "Track HNX quarterly derivatives share. Two falls in a row to below 25% would weaken the thesis.",
+        "cn": "跟踪HNX季度衍生品份额。连续两季下滑并低于25%将削弱论点。"
+      },
+      "title": {
+        "vi": "Thị phần phái sinh số 2 tiếp tục tăng",
+        "en": "The number-two derivatives position keeps strengthening",
+        "cn": "衍生品第二的地位持续巩固"
+      },
+      "text": {
+        "vi": "Thị phần môi giới phái sinh đạt 26,62% trong quý 3/2026, tăng 1,24 điểm phần trăm so với quý trước và là quý tăng thứ 8 liên tiếp. Phái sinh mang lại phí và giữ chân khách giao dịch thường xuyên, kể cả khi thị trường cơ sở trầm lắng.",
+        "en": "Derivatives brokerage share reached 26.62% in Q3 2026, up 1.24 points on the quarter and an eighth straight gain. The segment brings fees and keeps frequent traders active even when the cash market is quiet.",
+        "cn": "2026年第三季度衍生品经纪份额达26.62%，环比升1.24个百分点，连续第8个季度上升。该业务带来手续费，即使现货市场清淡也能留住活跃交易者。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu Tư",
+          "title": "DNSE báo lãi hơn 42 tỷ đồng trong quý III",
+          "date": "2026-10-21",
+          "url": "https://baodautu.vn/dnse-bao-lai-hon-42-ty-dong-trong-quy-iii-d728194.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "DNSE tăng 27% doanh thu 9 tháng, chạm mốc 2 triệu tài khoản khách hàng",
+          "url": "https://mekongasean.vn/dnse-tang-27-doanh-thu-9-thang-cham-moc-2-trieu-tai-khoan-khach-hang-60886.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí tăng nhanh hơn nhiều so với doanh thu",
+        "en": "Costs are growing far faster than revenue",
+        "cn": "成本增速远超收入"
+      },
+      "text": {
+        "vi": "Tổng chi phí 9 tháng 2026 tăng 62% trong khi doanh thu tăng 27%; lãi trước thuế 171,3 tỷ đồng mới đạt khoảng 31% kế hoạch 550 tỷ.",
+        "en": "Total costs rose 62% in the first nine months of 2026 against 27% revenue growth; pre-tax profit of VND 171.3 bn was about 31% of the VND 550 bn plan.",
+        "cn": "2026年前9个月总成本增62%，收入仅增27%；税前利润1713亿越南盾，仅完成5500亿目标的约31%。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu Tư",
+          "title": "DNSE báo lãi hơn 42 tỷ đồng trong quý III",
+          "date": "2026-10-21",
+          "url": "https://baodautu.vn/dnse-bao-lai-hon-42-ty-dong-trong-quy-iii-d728194.html"
+        },
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "ĐHĐCĐ DNSE đặt mục tiêu lợi nhuận tăng trưởng 62%, chủ trương thành lập công ty chứng khoán tại IFC",
+          "date": "2026-03-26",
+          "url": "https://thitruongtaichinhtiente.vn/dhdcd-dnse-dat-muc-tieu-loi-nhuan-tang-truong-62-chu-truong-thanh-lap-cong-ty-chung-khoan-tai-ifc-80635.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tỷ lệ chi phí trên thu nhập cao nhất nhóm",
+        "en": "Cost-to-income ratio is the highest among large peers",
+        "cn": "成本收入比在主要同业中最高"
+      },
+      "text": {
+        "vi": "Chi phí bán hàng và quản lý bằng 38,6% thu nhập hoạt động thuần quý 3/2026, so với 16,8% toàn ngành, khiến lợi nhuận nhạy cảm khi thị trường trầm lắng.",
+        "en": "Selling and admin costs equalled 38.6% of net operating income in Q3 2026, against 16.8% for the industry, leaving profit exposed to quiet markets.",
+        "cn": "2026年第三季度销售和管理费用占净营业收入38.6%，行业为16.8%，市场清淡时利润更脆弱。"
+      },
+      "sources": [
+        {
+          "publisher": "Kafi Research",
+          "title": "Báo cáo kết quả kinh doanh Q3-2026 ngành chứng khoán",
+          "url": "https://finance.vietstock.vn/downloadedoc/23209"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Trái phiếu chuyển đổi và ESOP có thể pha loãng",
+        "en": "Convertible bonds and ESOP shares can dilute holders",
+        "cn": "可转债和员工持股将摊薄股本"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 gồm 1.000 tỷ đồng trái phiếu chuyển đổi và tối đa 4,28 triệu cổ phiếu ESOP, làm tăng số cổ phiếu chia lợi nhuận.",
+        "en": "The 2026 plan includes VND 1,000 bn of convertible bonds and up to 4.28 million ESOP shares, spreading profit over more shares.",
+        "cn": "2026年方案含1万亿越南盾可转债和最多428万股员工持股，利润将由更多股份分享。"
+      },
+      "sources": [
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "ĐHĐCĐ DNSE đặt mục tiêu lợi nhuận tăng trưởng 62%, chủ trương thành lập công ty chứng khoán tại IFC",
+          "date": "2026-03-26",
+          "url": "https://thitruongtaichinhtiente.vn/dhdcd-dnse-dat-muc-tieu-loi-nhuan-tang-truong-62-chu-truong-thanh-lap-cong-ty-chung-khoan-tai-ifc-80635.html"
+        }
+      ]
+    }
+  ]
+}

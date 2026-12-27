@@ -1,0 +1,176 @@
+{
+  "symbol": "TAH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lãi trước thuế quý 2027 thấp hơn đáng kể mức 330 tỷ đồng của quý III/2026 sẽ làm yếu luận điểm.",
+        "en": "Quarterly pre-tax profit in 2027 well below Q3 2026's VND 330 bn would weaken the thesis.",
+        "cn": "若2027年单季税前利润明显低于2026年三季度的3300亿越南盾，论点将减弱。"
+      },
+      "title": {
+        "vi": "Vận hành công suất mới nâng mạnh lợi nhuận",
+        "en": "Running the expanded mill sharply lifts profit",
+        "cn": "扩产产能运转大幅提升利润"
+      },
+      "text": {
+        "vi": "Giai đoạn 2 đưa công suất lên hơn 620.000 tấn/năm, giúp phân bổ chi phí cố định tốt hơn. Cùng giá bán quý II tăng khoảng 12%, lãi trước thuế 9 tháng 2026 đạt 907 tỷ đồng, tăng 167%, tạo nền lợi nhuận cao cho 2027.",
+        "en": "Phase 2 took capacity above 620,000 tonnes a year, spreading fixed costs further. With Q2 selling prices up about 12%, 9M 2026 pre-tax profit rose 167% to VND 907 bn, setting a higher earnings base for 2027.",
+        "cn": "二期投产使年产能超过62万吨，固定成本摊薄。加之二季度售价上涨约12%，2026年前九个月税前利润增长167%至9070亿越南盾，为2027年奠定更高盈利基础。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Công ty của gia đình người Hoa sắp lên sàn chứng khoán: Định giá gần 4.500 tỷ",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/cong-ty-cua-gia-dinh-nguoi-hoa-sap-len-san-chung-khoan-dinh-gia-gan-4500-ty-nam-vi-tri-lon-nhat-viet-nam-trong-1-linh-vuc-lai-nam-2025-tang-770-35246709"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "TAH: Giấy Thuận An báo lãi quý 2 tăng 181%, hoàn thành 68% kế hoạch sau nửa năm",
+          "url": "https://stockbiz.vn/tin-tuc/tah-giay-thuan-an-bao-lai-quy-2-tang-181-hoan-thanh-68-ke-hoach-sau-nua-nam/41228952"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Cập nhật BCTC quý 3/2026 ngày 1/11: HDBank lãi gần 5.200 tỷ đồng, ACV báo lãi giảm 36%, VNG lãi tăng hơn 2.400%",
+          "url": "https://cafef.vn/cap-nhat-bctc-quy-3-2026-ngay-1-11-hdbank-lai-gan-5200-ty-dong-acv-bao-lai-giam-36-vng-lai-tang-hon-2400-188261101005247522.chn",
+          "date": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa khởi công công suất bổ sung sẽ làm yếu luận điểm.",
+        "en": "No construction start on the added capacity by end-2027 would weaken the thesis.",
+        "cn": "若到2027年底新增产能仍未开工，论点将减弱。"
+      },
+      "title": {
+        "vi": "Lộ trình nâng công suất lên 1,5 triệu tấn",
+        "en": "A roadmap to 1.5 million tonnes of capacity",
+        "cn": "产能扩至150万吨的路线图"
+      },
+      "text": {
+        "vi": "Công ty đặt mục tiêu nâng năng lực từ hơn 620.000 tấn lên 1,5 triệu tấn/năm vào 2028, tức hơn gấp đôi. Nếu dự án triển khai đúng tiến độ, sản lượng bán sẽ là nguồn tăng doanh thu lớn từ nền 5.984 tỷ đồng của 2025.",
+        "en": "The company aims to raise capacity from over 620,000 tonnes to 1.5 million tonnes a year by 2028, more than doubling it. Timely delivery would make volume a major source of growth from 2025 revenue of VND 5,984 bn.",
+        "cn": "公司计划到2028年将年产能从62万吨以上提高到150万吨，增加一倍多。若按期实施，销量将成为在2025年收入59840亿越南盾基础上增长的重要来源。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Giấy Thuận An đưa 270 triệu cổ phiếu lên UPCoM, mở ra giai đoạn tăng trưởng mới",
+          "url": "https://24hmoney.vn/news/giay-thuan-an-dua-270-trieu-co-phieu-len-upcom-mo-ra-giai-doan-tang-truong-moi-c1a2810089.html"
+        },
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Giấy Thuận An (TAH) chào sàn UPCoM với định giá gần 4.500 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/giay-thuan-an-tah-chao-san-upcom-voi-dinh-gia-gan-4-500-ty-dong-dau-an-the-he-lanh-dao-tre.html",
+          "date": "2026-07-21"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu nửa đầu 2027 không tăng so với mức 3.172 tỷ đồng của nửa đầu 2026 sẽ làm yếu luận điểm.",
+        "en": "H1 2027 revenue not above H1 2026's VND 3,172 bn would weaken the thesis.",
+        "cn": "若2027年上半年收入未超过2026年上半年的31720亿越南盾，论点将减弱。"
+      },
+      "title": {
+        "vi": "Nội địa và xuất khẩu cùng đỡ đầu ra",
+        "en": "Domestic and export channels support sales",
+        "cn": "内销与出口共同支撑销售"
+      },
+      "text": {
+        "vi": "Công ty xuất khẩu ổn định 15.000–20.000 tấn giấy mỗi tháng sang Trung Quốc, Trung Đông, châu Phi và Đông Nam Á; tiêu thụ giấy bao bì trong nước 9 tháng 2026 tăng khoảng 12,7%. Hai kênh giúp duy trì tải cho công suất lớn trong 2027.",
+        "en": "The company exports a steady 15,000–20,000 tonnes a month to China, the Middle East, Africa and Southeast Asia, while domestic packaging paper consumption rose about 12.7% in 9M 2026. Both channels help keep its large mills loaded in 2027.",
+        "cn": "公司每月稳定出口1.5万至2万吨纸，销往中国、中东、非洲和东南亚；2026年前九个月国内包装纸消费增长约12.7%。两条渠道有助于2027年维持大产能负荷。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Công ty của gia đình người Hoa sắp lên sàn chứng khoán: Định giá gần 4.500 tỷ",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/cong-ty-cua-gia-dinh-nguoi-hoa-sap-len-san-chung-khoan-dinh-gia-gan-4500-ty-nam-vi-tri-lon-nhat-viet-nam-trong-1-linh-vuc-lai-nam-2025-tang-770-35246709"
+        },
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/dhc-capnhat26q3",
+          "date": "2026-11-27"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "TAH: Giấy Thuận An báo lãi quý 2 tăng 181%, hoàn thành 68% kế hoạch sau nửa năm",
+          "url": "https://stockbiz.vn/tin-tuc/tah-giay-thuan-an-bao-lai-quy-2-tang-181-hoan-thanh-68-ke-hoach-sau-nua-nam/41228952"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá giấy phế liệu và giá bán đảo chiều",
+        "en": "Recovered-paper costs and selling prices may turn",
+        "cn": "废纸成本与售价或逆转"
+      },
+      "text": {
+        "vi": "Nguyên liệu giá rẻ trong ngành đang cạn dần; nếu giá giấy phế liệu tăng nhanh hơn giá bán, biên lợi nhuận cao của 2026 sẽ thu hẹp.",
+        "en": "Cheap raw material stocks across the industry are running down; if recovered paper rises faster than selling prices, 2026's high margin will shrink.",
+        "cn": "行业低价原料库存正在减少；若废纸涨价快于成品纸售价，2026年的高利润率将收窄。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/dhc-capnhat26q3",
+          "date": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mở rộng lớn đòi hỏi thêm vốn vay",
+        "en": "Large expansion will need more funding",
+        "cn": "大规模扩产需追加融资"
+      },
+      "text": {
+        "vi": "Nâng công suất lên 1,5 triệu tấn có thể cần vay hoặc phát hành thêm, trong khi nợ vay cuối quý I/2026 đã là 1.314 tỷ đồng, phần lớn ngắn hạn.",
+        "en": "Reaching 1.5 million tonnes may require new debt or shares, with borrowings already VND 1,314 bn, mostly short term, at end-Q1 2026.",
+        "cn": "产能扩至150万吨可能需要新增借款或增发，而2026年一季度末借款已达13140亿越南盾，多为短期。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Giấy Thuận An (TAH) chào sàn UPCoM với định giá gần 4.500 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/giay-thuan-an-tah-chao-san-upcom-voi-dinh-gia-gan-4-500-ty-dong-dau-an-the-he-lanh-dao-tre.html",
+          "date": "2026-07-21"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Sở hữu cô đặc trong một gia đình",
+        "en": "Ownership is concentrated in one family",
+        "cn": "股权集中于单一家族"
+      },
+      "text": {
+        "vi": "Gia đình sáng lập nắm gần 75,5% vốn, làm cổ phiếu trôi nổi ít và cổ đông nhỏ khó có tiếng nói; chủ tịch đã bán 36,4 triệu cổ phiếu trước khi lên sàn.",
+        "en": "The founding family holds nearly 75.5%, limiting the free float and minority influence, and the chairman sold 36.4 million shares before listing.",
+        "cn": "创始家族持股近75.5%，流通股少、小股东话语权有限；董事长在挂牌前出售了3640万股。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Công ty của gia đình người Hoa sắp lên sàn chứng khoán: Định giá gần 4.500 tỷ",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/cong-ty-cua-gia-dinh-nguoi-hoa-sap-len-san-chung-khoan-dinh-gia-gan-4500-ty-nam-vi-tri-lon-nhat-viet-nam-trong-1-linh-vuc-lai-nam-2025-tang-770-35246709"
+        },
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Giấy Thuận An (TAH) chào sàn UPCoM với định giá gần 4.500 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/giay-thuan-an-tah-chao-san-upcom-voi-dinh-gia-gan-4-500-ty-dong-dau-an-the-he-lanh-dao-tre.html",
+          "date": "2026-07-21"
+        }
+      ]
+    }
+  ]
+}

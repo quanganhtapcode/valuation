@@ -1,0 +1,170 @@
+{
+  "symbol": "NLG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi ròng 2027. Không vượt mức 2025 (701 tỷ đồng) làm yếu luận điểm.",
+        "en": "Track 2027 net profit. Failing to beat 2025's VND 701 bn would weaken the thesis.",
+        "cn": "跟踪2027年净利润。若未超过2025年的7,010亿越南盾则论点削弱。"
+      },
+      "title": {
+        "vi": "Lượng hàng đã bán chờ bàn giao nâng lợi nhuận 2027",
+        "en": "The sold backlog should lift 2027 profit",
+        "cn": "已售未交付房源推升2027年利润"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, khoảng 13.000 tỷ đồng doanh số đã bán chưa ghi nhận, riêng Southgate chiếm khoảng 60%. Bàn giao tại Southgate, Izumi, Central Lake giúp doanh thu và lãi 2027 được dự báo tăng mạnh.",
+        "en": "About VND 13 trillion of sales had yet to be booked at end-Q3 2026, roughly 60% from Southgate. Handovers at Southgate, Izumi and Central Lake are forecast to lift 2027 revenue and profit sharply.",
+        "cn": "2026年第三季度末约13万亿越南盾已售金额尚未确认，其中Southgate约占60%。Southgate、Izumi和Central Lake交付预计使2027年收入和利润大幅增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Sở hữu gần 680ha đất sạch, Nam Long (NLG) được dự báo lãi tăng gần 4 lần trong năm 2027",
+          "date": "2026-11-15",
+          "url": "https://nguoiquansat.vn/so-huu-gan-680ha-dat-sach-nam-long-nlg-duoc-du-bao-lai-tang-gan-4-lan-trong-nam-2027-328320.html"
+        },
+        {
+          "publisher": "BSC",
+          "title": "NLG: Báo cáo cập nhật",
+          "date": "2026-09-08",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15874"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh số bán hàng 2027. Dưới 7.800 tỷ đồng làm yếu luận điểm.",
+        "en": "Track 2027 presales. Less than VND 7,800 bn would weaken the thesis.",
+        "cn": "跟踪2027年销售额。低于78,000亿越南盾则论点削弱。"
+      },
+      "title": {
+        "vi": "Nhiều phân khu mới giữ nhịp bán hàng trong 2027",
+        "en": "New phases across projects sustain 2027 sales",
+        "cn": "多项目新分区维持2027年销售"
+      },
+      "text": {
+        "vi": "Doanh số 2027 được dự báo khoảng 9.000 tỷ đồng, tăng 15%, nhờ Akari City giai đoạn 3, khu Trellia Cove (841 căn) của Mizuki Park và Waterpoint giai đoạn 1. Quỹ đất sạch khoảng 680 ha.",
+        "en": "2027 presales are forecast near VND 9,000 bn, up 15%, led by Akari City phase 3, the 841-unit Trellia Cove at Mizuki Park and Waterpoint phase 1. Cleared land totals about 680 ha.",
+        "cn": "2027年销售额预计约90,000亿越南盾，增长15%，主要来自Akari City三期、Mizuki Park的Trellia Cove（841套）和Waterpoint一期。熟地储备约680公顷。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nam Long (NLG) được dự báo đạt doanh số bán hàng 9.000 tỷ đồng năm 2027",
+          "date": "2026-12-23",
+          "url": "https://cafef.vn/nam-long-nlg-duoc-du-bao-dat-doanh-so-ban-hang-9000-ty-dong-nam-2027-du-an-nao-se-mang-tien-ve-188261223105719991.chn"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Sở hữu gần 680ha đất sạch, Nam Long (NLG) được dự báo lãi tăng gần 4 lần trong năm 2027",
+          "date": "2026-11-15",
+          "url": "https://nguoiquansat.vn/so-huu-gan-680ha-dat-sach-nam-long-nlg-duoc-du-bao-lai-tang-gan-4-lan-trong-nam-2027-328320.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi nợ vay ròng. Nợ vay vượt tiền và đầu tư ngắn hạn trong 2027 làm yếu luận điểm.",
+        "en": "Track net debt. Debt exceeding cash and short-term investments in 2027 would weaken the thesis.",
+        "cn": "跟踪净债务。若2027年借款超过现金及短期投资则论点削弱。"
+      },
+      "title": {
+        "vi": "Tiền nhiều hơn nợ, có sức mở rộng khi ngành khó",
+        "en": "Cash exceeds debt, leaving room to expand",
+        "cn": "现金多于债务，逆周期扩张有余力"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền và đầu tư ngắn hạn đạt 6.131 tỷ đồng, cao hơn nợ vay 5.052 tỷ đồng; nợ vay thấp nhất từ 2022. Nghĩa vụ tiền đất gần như đã hoàn thành, giúp giảm áp lực vốn.",
+        "en": "At end-Q3 2026, cash and short-term investments of VND 6,131 bn exceeded debt of VND 5,052 bn, the lowest debt since 2022. Land-fee obligations are largely paid, easing funding pressure.",
+        "cn": "2026年第三季度末现金及短期投资61,310亿越南盾，高于50,520亿越南盾借款，借款为2022年以来最低。土地费用义务基本缴清，资金压力减轻。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nam Long (NLG) được dự báo đạt doanh số bán hàng 9.000 tỷ đồng năm 2027",
+          "date": "2026-12-23",
+          "url": "https://cafef.vn/nam-long-nlg-duoc-du-bao-dat-doanh-so-ban-hang-9000-ty-dong-nam-2027-du-an-nao-se-mang-tien-ve-188261223105719991.chn"
+        },
+        {
+          "publisher": "BSC",
+          "title": "NLG: Báo cáo cập nhật",
+          "date": "2026-09-08",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15874"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Bán hàng 2026 hụt xa kế hoạch",
+        "en": "2026 sales are far behind plan",
+        "cn": "2026年销售远低于计划"
+      },
+      "text": {
+        "vi": "9 tháng 2026, doanh số đạt 5.726 tỷ đồng, chỉ bằng 24% kế hoạch năm; lãi vay mua nhà cao kéo dài sẽ ảnh hưởng doanh thu, lợi nhuận 2027.",
+        "en": "9M 2026 presales of VND 5,726 bn were only 24% of the annual plan; lasting high mortgage rates would hit 2027 revenue and profit.",
+        "cn": "2026年前九个月销售额57,260亿越南盾，仅完成全年计划24%；房贷利率长期高企将影响2027年收入和利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Sở hữu gần 680ha đất sạch, Nam Long (NLG) được dự báo lãi tăng gần 4 lần trong năm 2027",
+          "date": "2026-11-15",
+          "url": "https://nguoiquansat.vn/so-huu-gan-680ha-dat-sach-nam-long-nlg-duoc-du-bao-lai-tang-gan-4-lan-trong-nam-2027-328320.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc đúng tiến độ bàn giao",
+        "en": "Profit depends on handovers arriving on time",
+        "cn": "利润取决于按期交付"
+      },
+      "text": {
+        "vi": "9 tháng 2026 doanh thu giảm 49%, lãi giảm 59% trong giai đoạn trống bàn giao; lùi lịch tại Southgate, Izumi sẽ đẩy lợi nhuận sang năm sau.",
+        "en": "9M 2026 revenue fell 49% and profit 59% in a handover gap; delays at Southgate or Izumi would push profit into the following year.",
+        "cn": "2026年前九个月因交付空窗收入下降49%、利润下降59%；Southgate或Izumi延期将使利润后移。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Sở hữu gần 680ha đất sạch, Nam Long (NLG) được dự báo lãi tăng gần 4 lần trong năm 2027",
+          "date": "2026-11-15",
+          "url": "https://nguoiquansat.vn/so-huu-gan-680ha-dat-sach-nam-long-nlg-duoc-du-bao-lai-tang-gan-4-lan-trong-nam-2027-328320.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pháp lý Akari 3 và tiền đất Waterpoint còn chờ",
+        "en": "Akari 3 approval and Waterpoint land fees are pending",
+        "cn": "Akari三期审批与Waterpoint地价待定"
+      },
+      "text": {
+        "vi": "Akari City giai đoạn 3 còn chờ chấp thuận, còn Waterpoint giai đoạn 2 có thể phải nộp thêm 400–500 tỷ đồng tiền sử dụng đất.",
+        "en": "Akari City phase 3 still awaits approval, and Waterpoint phase 2 may owe an extra VND 400–500 bn in land-use fees.",
+        "cn": "Akari City三期仍待审批，Waterpoint二期可能需补缴4000亿至5000亿越南盾土地使用费。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nam Long (NLG) được dự báo đạt doanh số bán hàng 9.000 tỷ đồng năm 2027",
+          "date": "2026-12-23",
+          "url": "https://cafef.vn/nam-long-nlg-duoc-du-bao-dat-doanh-so-ban-hang-9000-ty-dong-nam-2027-du-an-nao-se-mang-tien-ve-188261223105719991.chn"
+        },
+        {
+          "publisher": "BSC",
+          "title": "NLG: Báo cáo cập nhật",
+          "date": "2026-09-08",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15874"
+        }
+      ]
+    }
+  ]
+}

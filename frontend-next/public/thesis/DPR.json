@@ -1,0 +1,169 @@
+{
+  "symbol": "DPR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền đền bù đất ghi nhận trong 2027 dưới 95 tỷ đồng.",
+        "en": "Land compensation booked in 2027 is below VND 95 bn.",
+        "cn": "2027年确认的土地补偿低于950亿越南盾。"
+      },
+      "title": {
+        "vi": "Chuyển đổi đất cao su mang tiền đền bù nhiều năm",
+        "en": "Land conversion brings years of compensation",
+        "cn": "胶园改用带来多年补偿款"
+      },
+      "text": {
+        "vi": "Công ty được dự báo chuyển khoảng 3.500 ha đất cao su sang khu công nghiệp trong 2026-2030, thu đền bù trên 3.000 tỷ đồng. Dòng tiền này bổ sung lợi nhuận và nguồn vốn cho dự án hạ tầng, ghi nhận theo tiến độ pháp lý.",
+        "en": "About 3,500 hectares of rubber land is forecast to move to industrial use in 2026-2030, yielding over VND 3,000 bn of compensation. The cash adds to profit and funds infrastructure projects, booked as legal steps are completed.",
+        "cn": "公司预计2026至2030年将约3500公顷胶园转为工业用地，获补偿超3万亿越南盾。这笔现金将增厚利润并为基建项目提供资金，按法律手续进度确认。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "DPR: cỗ máy in tiền thầm lặng giữa mùa cao su rực rỡ",
+          "date": "2026-08-17",
+          "url": "https://elibook.vn/2026/08/17/dpr-co-may-in-tien-tham-lang-giua-mua-cao-su-ruc-ro/"
+        },
+        {
+          "publisher": "Tin nhanh Chứng khoán",
+          "title": "Cổ phiếu cần quan tâm ngày 3/12",
+          "date": "2026-12-02",
+          "url": "https://www.tinnhanhchungkhoan.vn/co-phieu-can-quan-tam-ngay-312-post402510.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 Bắc Đồng Phú 2 chưa có hợp đồng cho thuê đất.",
+        "en": "No land lease signed at Bac Dong Phu 2 by end-2027.",
+        "cn": "到2027年底北同富二期仍无土地租约。"
+      },
+      "title": {
+        "vi": "Khu công nghiệp Bắc Đồng Phú mở rộng đã khởi công",
+        "en": "Bac Dong Phu expansion park has broken ground",
+        "cn": "北同富扩建工业园已开工"
+      },
+      "text": {
+        "vi": "Dự án Bắc Đồng Phú 2 rộng 317 ha, DPR góp 51% vốn chủ đầu tư, khởi công ngày 22/10/2026. Cho thuê hạ tầng hai khu công nghiệp mở rộng được ước tính có giá trị khoảng 611 tỷ đồng, thêm nguồn thu ngoài cao su.",
+        "en": "Bac Dong Phu 2, a 317-hectare park whose developer is 51% owned by DPR, broke ground on 22 October 2026. Leasing at the two expansion parks is valued at about VND 611 bn, adding income beyond rubber.",
+        "cn": "占地317公顷的北同富二期于2026年10月22日开工，DPR持有开发商51%股份。两个扩建园区基础设施租赁价值估计约6110亿越南盾，带来橡胶以外收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh Chứng khoán",
+          "title": "Cổ phiếu cần quan tâm ngày 3/12",
+          "date": "2026-12-02",
+          "url": "https://www.tinnhanhchungkhoan.vn/co-phieu-can-quan-tam-ngay-312-post402510.html"
+        },
+        {
+          "publisher": "Uptrend",
+          "title": "Cổ phiếu DPR",
+          "url": "https://uptrend.vn/co-phieu/dpr/"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Giá bán mủ bình quân 2027 xuống dưới 52 triệu đồng/tấn.",
+        "en": "The 2027 average latex price drops below VND 52 million a tonne.",
+        "cn": "2027年胶乳均价跌破每吨5200万越南盾。"
+      },
+      "title": {
+        "vi": "Giá mủ cao giữ lợi nhuận cao su trong 2027",
+        "en": "High latex prices sustain 2027 rubber profit",
+        "cn": "高胶价支撑2027年橡胶利润"
+      },
+      "text": {
+        "vi": "Tiêu thụ 2026 được dự báo đạt khoảng 14.802 tấn, tăng 28%, với giá bình quân 58,5 triệu đồng/tấn, tăng 16%. Giá 2027 được dự báo gần đi ngang ở 58,1 triệu đồng/tấn, giữ nền lãi cho mảng cốt lõi.",
+        "en": "Sales volume for 2026 is forecast at about 14,802 tonnes, up 28%, at an average VND 58.5 million a tonne, up 16%. The 2027 price is forecast to be nearly flat at VND 58.1 million, keeping core earnings high.",
+        "cn": "2026年销量预计约14802吨，增长28%，均价每吨5850万越南盾，上涨16%。2027年价格预计基本持平于5810万越南盾，使主业利润维持高位。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh Chứng khoán",
+          "title": "Cổ phiếu cần quan tâm ngày 3/12",
+          "date": "2026-12-02",
+          "url": "https://www.tinnhanhchungkhoan.vn/co-phieu-can-quan-tam-ngay-312-post402510.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Pháp lý khu công nghiệp chậm",
+        "en": "Slow industrial park approvals",
+        "cn": "工业园审批缓慢"
+      },
+      "text": {
+        "vi": "Phần mở rộng Nam Đồng Phú còn có thể chậm pháp lý, lùi thời điểm có doanh thu cho thuê trong giai đoạn 2027-2028.",
+        "en": "The Nam Dong Phu expansion may still face legal delays, pushing back lease revenue expected in 2027-2028.",
+        "cn": "南同富扩建部分仍可能遇到法律手续延误，使2027至2028年的租赁收入推迟。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh Chứng khoán",
+          "title": "Cổ phiếu cần quan tâm ngày 3/12",
+          "date": "2026-12-02",
+          "url": "https://www.tinnhanhchungkhoan.vn/co-phieu-can-quan-tam-ngay-312-post402510.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đền bù đất ghi nhận chậm",
+        "en": "Compensation booked slowly",
+        "cn": "补偿确认缓慢"
+      },
+      "text": {
+        "vi": "Năm 2027 chỉ được kỳ vọng ghi nhận khoảng 95 tỷ đồng đền bù đất, rất nhỏ so với hơn 3.000 tỷ đồng của cả giai đoạn 2026-2030.",
+        "en": "Only about VND 95 bn of land compensation is expected in 2027, small against over VND 3,000 bn for 2026-2030 as a whole.",
+        "cn": "2027年预计仅确认约950亿越南盾土地补偿，相对2026至2030年超3万亿越南盾的总额很小。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh Chứng khoán",
+          "title": "Cổ phiếu cần quan tâm ngày 3/12",
+          "date": "2026-12-02",
+          "url": "https://www.tinnhanhchungkhoan.vn/co-phieu-can-quan-tam-ngay-312-post402510.html"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "DPR: cỗ máy in tiền thầm lặng giữa mùa cao su rực rỡ",
+          "date": "2026-08-17",
+          "url": "https://elibook.vn/2026/08/17/dpr-co-may-in-tien-tham-lang-giua-mua-cao-su-ruc-ro/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá cao su quay đầu và diện tích thu hẹp",
+        "en": "Rubber price reversal and shrinking area",
+        "cn": "胶价回落与种植面积缩减"
+      },
+      "text": {
+        "vi": "Giá cao su thế giới đảo chiều, cùng việc chuyển khoảng 3.500 ha sang công nghiệp, sẽ làm giảm doanh thu và lãi của mảng mủ sau 2026.",
+        "en": "A turn in world rubber prices, plus the conversion of about 3,500 hectares, would cut latex revenue and profit after 2026.",
+        "cn": "国际胶价反转，加上约3500公顷胶园转用，将削减2026年后的胶乳收入和利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh Chứng khoán",
+          "title": "Cổ phiếu cần quan tâm ngày 3/12",
+          "date": "2026-12-02",
+          "url": "https://www.tinnhanhchungkhoan.vn/co-phieu-can-quan-tam-ngay-312-post402510.html"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "DPR: cỗ máy in tiền thầm lặng giữa mùa cao su rực rỡ",
+          "date": "2026-08-17",
+          "url": "https://elibook.vn/2026/08/17/dpr-co-may-in-tien-tham-lang-giua-mua-cao-su-ruc-ro/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "symbol": "TCH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi niên độ 2026 (đến 3/2027). Dưới kế hoạch 2.000 tỷ đồng làm yếu luận điểm.",
+        "en": "Track FY2026 profit (to March 2027). Falling short of the VND 2,000 bn plan weakens the thesis.",
+        "cn": "跟踪2026财年（至2027年3月）利润。低于20,000亿越南盾计划则论点削弱。"
+      },
+      "title": {
+        "vi": "Chu kỳ bàn giao mới tại Thủy Nguyên đẩy lợi nhuận tăng",
+        "en": "A new handover cycle in Thuy Nguyen is lifting profit",
+        "cn": "Thủy Nguyên新交付周期推升利润"
+      },
+      "text": {
+        "vi": "Bàn giao New City II giúp lãi sau thuế 6 tháng đến 30/9/2026 đạt 914 tỷ đồng, gấp 8 lần cùng kỳ; còn khoảng 5.600 tỷ đồng khách trả trước. Lãi công ty mẹ niên độ 2027 được dự báo khoảng 2.224 tỷ đồng.",
+        "en": "New City II handovers lifted net profit for the six months to 30 September 2026 to VND 914 bn, up eightfold, with about VND 5,600 bn of advances left. FY2027 parent profit is forecast near VND 2,224 bn.",
+        "cn": "New City II交付使截至2026年9月30日的半年税后利润达9,140亿越南盾，为上年同期8倍；预收款尚余约56,000亿越南盾。2027财年归母利润预计约22,240亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Hoàng Huy báo lãi tăng 13 lần, rót 3.000 tỷ đồng vào hai dự án mới",
+          "date": "2026-10-30",
+          "url": "https://mekongasean.vn/hoang-huy-bao-lai-tang-13-lan-rot-3000-ty-dong-vao-hai-du-an-moi-61282.html"
+        },
+        {
+          "publisher": "SHS Research",
+          "title": "CTCP Đầu tư Dịch vụ Tài chính Hoàng Huy (TCH): Báo cáo cập nhật",
+          "date": "2026-05-21",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_Cap_nhat_TCH_T5_2026_31fe03518e.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi mở bán HH1–HH4 và 150 Tô Hiệu. Chưa mở bán vào cuối 2027 làm yếu luận điểm.",
+        "en": "Watch sales launches at HH1–HH4 and 150 To Hieu. No launch by end-2027 weakens the thesis.",
+        "cn": "关注HH1至HH4及150 Tô Hiệu开盘。若2027年底仍未开盘则论点削弱。"
+      },
+      "title": {
+        "vi": "Dự án cao tầng mới bổ sung lớp tăng trưởng tiếp theo",
+        "en": "New high-rise projects add the next growth layer",
+        "cn": "新高层项目提供下一轮增长"
+      },
+      "text": {
+        "vi": "Cụm HH1–HH4 New City II có 2.494 căn hộ, kế hoạch mở bán từ quý 3/2026. Dự án 150 Tô Hiệu (khoảng 998 căn, vốn hơn 3.179 tỷ đồng) đã được giao đất tháng 8/2026 tại lõi đô thị Hải Phòng.",
+        "en": "The HH1–HH4 towers at New City II have 2,494 flats, with sales planned from Q3 2026. The 150 To Hieu project (about 998 flats, over VND 3,179 bn) received its land in August 2026 in central Hai Phong.",
+        "cn": "New City II的HH1至HH4楼栋共2,494套，计划2026年第三季度起开售。150 Tô Hiệu项目（约998套，投资逾31,790亿越南盾）位于海防市中心，2026年8月获交地。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS Research",
+          "title": "CTCP Đầu tư Dịch vụ Tài chính Hoàng Huy (TCH): Báo cáo cập nhật",
+          "date": "2026-05-21",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_Cap_nhat_TCH_T5_2026_31fe03518e.pdf"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Hoàng Huy báo lãi tăng 13 lần, rót 3.000 tỷ đồng vào hai dự án mới",
+          "date": "2026-10-30",
+          "url": "https://mekongasean.vn/hoang-huy-bao-lai-tang-13-lan-rot-3000-ty-dong-vao-hai-du-an-moi-61282.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi vay nợ và tiền mặt. Phát sinh vay lớn khi tiền dưới 2.000 tỷ đồng làm yếu luận điểm.",
+        "en": "Track debt and cash. Large new borrowing with cash below VND 2,000 bn would weaken the thesis.",
+        "cn": "跟踪借款与现金。若现金低于20,000亿越南盾且大额举债则论点削弱。"
+      },
+      "title": {
+        "vi": "Không vay tài chính, đủ lực đầu tư dự án mới",
+        "en": "No financial debt leaves room to fund new projects",
+        "cn": "无金融借款，有能力投资新项目"
+      },
+      "text": {
+        "vi": "Công ty không có vay tài chính tại 30/9/2026 và còn hơn 3.200 tỷ đồng tiền, đầu tư ngắn hạn. Trong 6 tháng, đã rót hơn 3.000 tỷ đồng vào hai dự án mới ở Hải Phòng mà không chịu áp lực lãi vay.",
+        "en": "The company had no financial borrowings at 30 September 2026 and over VND 3,200 bn in cash and short-term investments. It put more than VND 3,000 bn into two new Hai Phong projects in six months.",
+        "cn": "截至2026年9月30日公司无金融借款，现金及短期投资逾32,000亿越南盾；半年内向海防两个新项目投入逾30,000亿越南盾，且没有利息压力。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Hoàng Huy báo lãi tăng 13 lần, rót 3.000 tỷ đồng vào hai dự án mới",
+          "date": "2026-10-30",
+          "url": "https://mekongasean.vn/hoang-huy-bao-lai-tang-13-lan-rot-3000-ty-dong-vao-hai-du-an-moi-61282.html"
+        },
+        {
+          "publisher": "SHS Research",
+          "title": "CTCP Đầu tư Dịch vụ Tài chính Hoàng Huy (TCH): Báo cáo cập nhật",
+          "date": "2026-05-21",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_Cap_nhat_TCH_T5_2026_31fe03518e.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phụ thuộc vào một thị trường Hải Phòng",
+        "en": "Reliance on the single market of Hai Phong",
+        "cn": "依赖海防单一市场"
+      },
+      "text": {
+        "vi": "Công ty dồn nguồn lực vào Hải Phòng và cho biết lãi suất tăng đang ảnh hưởng tâm lý người mua; hấp thụ căn hộ cao tầng chậm sẽ đẩy lùi doanh thu.",
+        "en": "Resources are concentrated in Hai Phong and management says higher rates are hurting buyer sentiment; slow high-rise sales would defer revenue.",
+        "cn": "公司资源集中于海防，并称利率上升影响购房情绪；高层公寓去化缓慢将推迟收入。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamMoi",
+          "title": "ĐHĐCĐ Hoàng Huy: mục tiêu lãi 2.000 tỷ nhờ bàn giao hai dự án",
+          "date": "2026-07-24",
+          "url": "https://vietnammoi.vn/dhdcd-hoang-huy-muc-tieu-lai-2000-ty-nho-ban-giao-hai-du-an-lanh-dao-noi-ve-kha-nang-mo-rong-quy-dat-ngoai-hai-phong-202672485726611.htm"
+        },
+        {
+          "publisher": "SHS Research",
+          "title": "CTCP Đầu tư Dịch vụ Tài chính Hoàng Huy (TCH): Báo cáo cập nhật",
+          "date": "2026-05-21",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_Cap_nhat_TCH_T5_2026_31fe03518e.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn bị giữ nhiều trong tồn kho, tiền giảm nhanh",
+        "en": "Capital is tied up in inventory and cash is falling",
+        "cn": "资金大量沉淀于存货，现金下降"
+      },
+      "text": {
+        "vi": "Tồn kho lên 15.258 tỷ đồng, gần 69% tổng tài sản; tiền và đầu tư ngắn hạn giảm gần 2.700 tỷ đồng chỉ trong 6 tháng.",
+        "en": "Inventory reached VND 15,258 bn, nearly 69% of assets, while cash and short-term investments fell by almost VND 2,700 bn in six months.",
+        "cn": "存货达152,580亿越南盾，占总资产近69%；现金及短期投资半年内减少近27,000亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Hoàng Huy báo lãi tăng 13 lần, rót 3.000 tỷ đồng vào hai dự án mới",
+          "date": "2026-10-30",
+          "url": "https://mekongasean.vn/hoang-huy-bao-lai-tang-13-lan-rot-3000-ty-dong-vao-hai-du-an-moi-61282.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chậm bàn giao hoặc tăng nghĩa vụ tiền đất",
+        "en": "Handover delays or higher land charges",
+        "cn": "交付延误或土地费用上升"
+      },
+      "text": {
+        "vi": "Lợi nhuận đi theo tiến độ bàn giao; chậm thi công ở Green River, H2 Commerce hoặc tiền đất phải nộp cao hơn sẽ làm lãi 2027 thấp hơn dự báo.",
+        "en": "Profit follows handovers; delays at Green River or H2 Commerce, or higher land charges, would leave 2027 profit below forecasts.",
+        "cn": "利润取决于交付进度；若Green River、H2 Commerce延误或土地费用增加，2027年利润将低于预期。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS Research",
+          "title": "CTCP Đầu tư Dịch vụ Tài chính Hoàng Huy (TCH): Báo cáo cập nhật",
+          "date": "2026-05-21",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_Cap_nhat_TCH_T5_2026_31fe03518e.pdf"
+        }
+      ]
+    }
+  ]
+}

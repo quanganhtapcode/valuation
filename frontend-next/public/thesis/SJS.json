@@ -1,0 +1,188 @@
+{
+  "symbol": "SJS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu Nam An Khánh 2027. Dưới 1.000 tỷ đồng cả năm làm yếu luận điểm.",
+        "en": "Track 2027 Nam An Khanh revenue. Less than VND 1,000bn for the year would weaken the thesis.",
+        "cn": "跟踪2027年Nam An Khanh收入。若全年低于10000亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Bán và bàn giao Nam An Khánh là nguồn lãi chính",
+        "en": "Nam An Khanh sales and handovers drive profit",
+        "cn": "Nam An Khanh销售交付是主要利润来源"
+      },
+      "text": {
+        "vi": "Chuyển nhượng bất động sản mang về hơn 1.760 tỷ đồng doanh thu quý 3/2026, với Nam An Khánh là nguồn đóng góp chính. Lãi sau thuế 9 tháng đạt 1.432 tỷ đồng. Khoảng 4.000 tỷ đồng chi phí dở dang tại Nam An Khánh cho thấy dự án còn khối lượng phát triển.",
+        "en": "Property transfers brought in more than VND 1,760bn in Q3 2026, with Nam An Khanh the main contributor. Nine-month net profit was VND 1,432bn. Around VND 4,000bn in work in progress at Nam An Khanh indicates more development remains.",
+        "cn": "2026年第三季度房地产转让收入超过17600亿越南盾，Nam An Khanh是主要贡献项目。前九个月税后利润为14320亿越南盾。Nam An Khanh约40000亿越南盾的在建成本显示项目仍有开发空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "SJ Group báo lãi quý 3 kỷ lục, khoản thu nghìn tỷ từ dự án Nam An Khánh",
+          "date": "2026-10-16",
+          "url": "https://doanhnhan.baophapluat.vn/sj-group-sjs-bao-lai-quy-3-ky-luc-khoan-thu-nghin-ty-tu-du-an-nam-an-khanh-giup-vuot-chi-tieu-nam.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "SJ Group đặt mục tiêu lãi nghìn tỷ đồng, tăng vốn và dồn lực cho loạt đại dự án",
+          "date": "2026-04-24",
+          "url": "https://cafef.vn/sj-group-sjs-dat-muc-tieu-lai-nghin-ty-dong-tang-von-va-don-luc-cho-loat-dai-du-an-188260424090034663.chn"
+        },
+        {
+          "publisher": "SJ Group",
+          "title": "Bản cáo bạch chào bán thêm cổ phiếu",
+          "url": "https://sjgroups.com.vn/wp-content/uploads/2026/11/20261116-SJS-Ban-cao-bach.pdf",
+          "date": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày mở bán Văn La. Chưa mở bán trong 2027 làm yếu luận điểm.",
+        "en": "Watch for the Van La sales launch. No launch during 2027 would weaken the thesis.",
+        "cn": "关注Van La开盘时间。若2027年内仍未开售则削弱论点。"
+      },
+      "title": {
+        "vi": "Dự án Văn La thêm nguồn bán hàng thứ hai",
+        "en": "Van La adds a second source of sales",
+        "cn": "Van La项目增添第二个销售来源"
+      },
+      "text": {
+        "vi": "Dự án 12,26 ha tại Hà Nội gồm 832 căn hộ và 215 nhà thấp tầng, vốn đầu tư 2.795 tỷ đồng, được tài trợ chủ yếu bởi đợt quyền mua 2.000 tỷ đồng. Hai tháp V1, V2 dự kiến cất nóc tháng 10/2027.",
+        "en": "The 12.26 ha Hanoi project has 832 apartments and 215 low-rise homes, with VND 2,795bn of investment funded mainly by the VND 2,000bn rights issue. Towers V1 and V2 are due to top out in October 2027.",
+        "cn": "河内12.26公顷项目含832套公寓和215套低层住宅，投资27950亿越南盾，主要由20000亿配股筹资。V1、V2两栋塔楼计划2027年10月封顶。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "SJ Group được cấp phép huy động 2.000 tỷ đồng từ cổ đông",
+          "date": "2026-11-10",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/sj-group-duoc-cap-phep-huy-dong-2000-ty-dong-tu-co-dong-35292894"
+        },
+        {
+          "publisher": "Nhịp sống kinh doanh",
+          "title": "ĐHĐCĐ SJ Group: Lý giải điểm nghẽn dự án Nam An Khánh",
+          "date": "2026-04-23",
+          "url": "https://nhipsongkinhdoanh.vn/dhdcd-sj-group--ly-giai--diem-nghen--du-an-nam-an-khanh--len-ke-hoach-tang-von-lon-de-trien-khai-khu-nha-o-van-la-27970.htm"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi phê duyệt tại Hòa Hải và Thịnh Lang. Chưa dự án nào khởi công đến cuối 2027 làm yếu luận điểm.",
+        "en": "Track approvals at Hoa Hai and Thinh Lang. No construction start at either by end-2027 would weaken the thesis.",
+        "cn": "跟踪Hoa Hai与Thinh Lang审批。若到2027年底两项目均未开工则削弱论点。"
+      },
+      "title": {
+        "vi": "Quỹ đất còn lại mở dư địa dài hơn",
+        "en": "Remaining land reserves widen the runway",
+        "cn": "剩余土地储备拓展长期空间"
+      },
+      "text": {
+        "vi": "Công ty còn khu Tiến Xuân hơn 1.200 ha, khu đô thị Hòa Hải tại Đà Nẵng ghi nhận khoảng 1.245 tỷ đồng chi phí dở dang dài hạn cuối quý 3/2026 và dự án Thịnh Lang đã giải phóng 100% mặt bằng. Tiến độ quy hoạch trong 2027 quyết định khi nào quỹ đất này tạo doanh thu.",
+        "en": "The company also holds the 1,200 ha-plus Tien Xuan site, Hoa Hai in Da Nang with about VND 1,245bn in long-term work in progress at end-Q3 2026, and Thinh Lang with site clearance 100% done. Planning progress in 2027 decides when this land earns revenue.",
+        "cn": "公司还拥有逾1,200公顷的Tien Xuan地块、2026年第三季度末长期在建成本约12450亿越南盾的岘港Hoa Hai项目，以及征地完成100%的Thinh Lang项目。2027年规划进展决定这些土地何时创收。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "SJ Group đặt mục tiêu lãi nghìn tỷ đồng, tăng vốn và dồn lực cho loạt đại dự án",
+          "date": "2026-04-24",
+          "url": "https://cafef.vn/sj-group-sjs-dat-muc-tieu-lai-nghin-ty-dong-tang-von-va-don-luc-cho-loat-dai-du-an-188260424090034663.chn"
+        },
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "SJ Group báo lãi quý 3 kỷ lục, khoản thu nghìn tỷ từ dự án Nam An Khánh",
+          "date": "2026-10-16",
+          "url": "https://doanhnhan.baophapluat.vn/sj-group-sjs-bao-lai-quy-3-ky-luc-khoan-thu-nghin-ty-tu-du-an-nam-an-khanh-giup-vuot-chi-tieu-nam.html"
+        },
+        {
+          "publisher": "SJ Group",
+          "title": "Bản cáo bạch chào bán thêm cổ phiếu",
+          "url": "https://sjgroups.com.vn/wp-content/uploads/2026/11/20261116-SJS-Ban-cao-bach.pdf",
+          "date": "2026-11-16"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vốn cổ phiếu tăng mạnh gây pha loãng",
+        "en": "A sharp share-count increase dilutes holders",
+        "cn": "股本大增摊薄每股收益"
+      },
+      "text": {
+        "vi": "Quyền mua 200 triệu cổ phiếu giá 10.000 đồng cùng cổ tức cổ phiếu 10% đưa vốn điều lệ từ khoảng 2.975 lên 5.272 tỷ đồng, tăng 77%.",
+        "en": "A 200 million-share rights issue at VND 10,000 plus a 10% stock dividend lifts charter capital from about VND 2,975bn to 5,272bn, up 77%.",
+        "cn": "以每股10,000越南盾配股2亿股并派10%股票股利，注册资本将从约29750亿增至52720亿越南盾，增加77%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "SJ Group đặt mục tiêu lãi nghìn tỷ đồng, tăng vốn và dồn lực cho loạt đại dự án",
+          "date": "2026-04-24",
+          "url": "https://cafef.vn/sj-group-sjs-dat-muc-tieu-lai-nghin-ty-dong-tang-von-va-don-luc-cho-loat-dai-du-an-188260424090034663.chn"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "SJ Group được cấp phép huy động 2.000 tỷ đồng từ cổ đông",
+          "date": "2026-11-10",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/sj-group-duoc-cap-phep-huy-dong-2000-ty-dong-tu-co-dong-35292894"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pháp lý và tiền sử dụng đất có thể làm chậm bán hàng",
+        "en": "Legal steps and land fees can delay sales",
+        "cn": "法律手续与土地使用费或拖慢销售"
+      },
+      "text": {
+        "vi": "Văn La chỉ được mở bán sau khi nộp đủ tiền sử dụng đất bổ sung; Nam An Khánh còn 15,9 ha chưa giải phóng và các tòa cao tầng chờ phê duyệt.",
+        "en": "Van La cannot launch until extra land-use fees are settled; Nam An Khanh still has 15.9 ha to clear and its towers await approval.",
+        "cn": "Van La须缴清补充土地使用费后方可开售；Nam An Khanh仍有15.9公顷未完成征地，高层楼栋待批。"
+      },
+      "sources": [
+        {
+          "publisher": "Nhịp sống kinh doanh",
+          "title": "ĐHĐCĐ SJ Group: Lý giải điểm nghẽn dự án Nam An Khánh",
+          "date": "2026-04-23",
+          "url": "https://nhipsongkinhdoanh.vn/dhdcd-sj-group--ly-giai--diem-nghen--du-an-nam-an-khanh--len-ke-hoach-tang-von-lon-de-trien-khai-khu-nha-o-van-la-27970.htm"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "SJ Group đặt mục tiêu lãi nghìn tỷ đồng, tăng vốn và dồn lực cho loạt đại dự án",
+          "date": "2026-04-24",
+          "url": "https://cafef.vn/sj-group-sjs-dat-muc-tieu-lai-nghin-ty-dong-tang-von-va-don-luc-cho-loat-dai-du-an-188260424090034663.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoản phải thu quá hạn làm yếu dòng tiền",
+        "en": "Overdue receivables weaken cash flow",
+        "cn": "逾期应收款削弱现金流"
+      },
+      "text": {
+        "vi": "Giữa năm 2026 nợ phải thu quá hạn hơn 202 tỷ đồng, dự phòng phải thu khó đòi 157 tỷ đồng và dòng tiền kinh doanh nửa đầu năm âm 497 tỷ đồng.",
+        "en": "At mid-2026, overdue receivables exceeded VND 202bn, doubtful-debt provisions were VND 157bn and H1 operating cash flow was negative VND 497bn.",
+        "cn": "2026年年中逾期应收款超2020亿越南盾，坏账准备1570亿，上半年经营现金流为负4970亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "SJ Group: còng lưng trả lãi vay vẫn tạm ứng cho nhân viên hàng trăm tỷ",
+          "date": "2026-09-04",
+          "url": "https://vietnamfinance.vn/chuyen-la-nha-sj-group-cong-lung-tra-lai-vay-van-tam-ung-cho-nhan-vien-hang-tram-ty-d150096.html"
+        }
+      ]
+    }
+  ]
+}

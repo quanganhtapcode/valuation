@@ -1,0 +1,163 @@
+{
+  "symbol": "AIG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày vận hành nhà máy. Chưa chạy thương mại trước ngày 30/6/2027 thì luận điểm yếu đi.",
+        "en": "Track the plant start-up. No commercial operation by 30 June 2027 would weaken the thesis.",
+        "cn": "跟踪工厂投产时间。若2027年6月30日前仍未商业运营，论点减弱。"
+      },
+      "title": {
+        "vi": "Nhà máy dừa thứ hai mở công suất mới từ 2027",
+        "en": "A second coconut plant adds capacity from 2027",
+        "cn": "第二座椰子工厂自2027年扩充产能"
+      },
+      "text": {
+        "vi": "Nhà máy gần 630 tỷ đồng ở Vĩnh Long dự kiến vận hành từ quý 1/2027, gồm dây chuyền tiệt trùng 48.000 tấn/năm, nước cốt dừa đông lạnh 16.000 tấn/năm và cơm dừa sấy 2.400 tấn/năm, mở đường tăng doanh thu chế biến sâu.",
+        "en": "A plant of nearly VND 630 bn in Vinh Long is due to start in Q1 2027, with lines for 48,000 tonnes a year of UHT products, 16,000 tonnes of frozen coconut milk and 2,400 tonnes of desiccated coconut, widening processed-food sales.",
+        "cn": "永隆近6300亿越南盾的工厂预计2027年第一季度投产，年产能包括超高温灭菌产品4.8万吨、冷冻椰浆1.6万吨和椰蓉2,400吨，拓展深加工收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "AIG động thổ nhà máy chế biến dừa công nghệ hiện đại hàng đầu thế giới",
+          "url": "https://diendandoanhnghiep.vn/aig-dong-tho-nha-may-che-bien-dua-cong-nghe-hien-dai-hang-dau-the-gioi-10178654.html",
+          "date": "2026-05-12"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp từng quý 2027. Thấp hơn mức 16,2% của quý 3/2025 thì luận điểm yếu đi.",
+        "en": "Track quarterly gross margin in 2027. A reading below the 16.2% of Q3 2025 would weaken the thesis.",
+        "cn": "跟踪2027年各季毛利率。若低于2025年第三季度的16.2%，论点减弱。"
+      },
+      "title": {
+        "vi": "Chuyển sang chế biến sâu giúp nở biên lãi",
+        "en": "A shift to deeper processing widens margins",
+        "cn": "转向深加工扩大利润率"
+      },
+      "text": {
+        "vi": "Tỷ trọng sản phẩm giá trị gia tăng cao, nhất là từ dừa, đang tăng. 9 tháng 2026, lãi sau thuế đạt 1.200 tỷ đồng, tăng 50,7% trên doanh thu tăng 13,3%; biên gộp quý 3 đạt 17,6% so với 16,2% cùng kỳ.",
+        "en": "Higher-value products, especially coconut, are taking a bigger share. In 9M 2026 net profit rose 50.7% to VND 1,200 bn on 13.3% revenue growth, and Q3 gross margin was 17.6% against 16.2% a year earlier.",
+        "cn": "椰子等高附加值产品占比提升。2026年前九个月税后利润12000亿越南盾，增50.7%，收入增13.3%；第三季度毛利率17.6%，上年同期16.2%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Asia Group (AIG) dự kiến phát hành ESOP thấp hơn 75% thị giá",
+          "url": "https://doanhnhan.baophapluat.vn/asia-group-aig-du-kien-phat-hanh-esop-thap-hon-75-thi-gia.html",
+          "date": "2026-11-25"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "AIG báo lãi sau thuế tăng 72% trong nửa đầu năm 2026",
+          "url": "https://vneconomy.vn/aig-bao-lai-sau-thue-tang-72-trong-nua-dau-nam-2026-doanh-thu-vuot-8200-ty-dong.htm",
+          "date": "2026-07-30"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu xuất khẩu nửa đầu 2027. Không cao hơn mức 1.724 tỷ đồng cùng kỳ thì luận điểm yếu đi.",
+        "en": "Track H1 2027 export revenue. Failing to exceed the VND 1,724 bn of H1 2026 would weaken the thesis.",
+        "cn": "跟踪2027年上半年出口收入。若未超过2026年同期的17240亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Xuất khẩu tăng nhanh mở rộng đầu ra",
+        "en": "Fast export growth widens the market",
+        "cn": "出口快速增长拓宽销路"
+      },
+      "text": {
+        "vi": "Doanh thu xuất khẩu nửa đầu 2026 đạt 1.724 tỷ đồng, tăng 49%, chiếm khoảng 21% tổng doanh thu; sản phẩm đã đến hơn 50 quốc gia. Công suất mới từ 2027 có thể phục vụ thêm các thị trường này.",
+        "en": "Export revenue rose 49% to VND 1,724 bn in H1 2026, about 21% of the total, with products reaching more than 50 countries. New capacity from 2027 can serve more of these markets.",
+        "cn": "2026年上半年出口收入17240亿越南盾，增49%，约占总收入21%，产品销往50多国。2027年起的新产能可进一步供应这些市场。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "AIG báo lãi sau thuế tăng 72% trong nửa đầu năm 2026",
+          "url": "https://vneconomy.vn/aig-bao-lai-sau-thue-tang-72-trong-nua-dau-nam-2026-doanh-thu-vuot-8200-ty-dong.htm",
+          "date": "2026-07-30"
+        },
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "AIG động thổ nhà máy chế biến dừa công nghệ hiện đại hàng đầu thế giới",
+          "url": "https://diendandoanhnghiep.vn/aig-dong-tho-nha-may-che-bien-dua-cong-nghe-hien-dai-hang-dau-the-gioi-10178654.html",
+          "date": "2026-05-12"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đà tăng lợi nhuận đang chậm lại rõ rệt",
+        "en": "Profit growth is slowing markedly",
+        "cn": "利润增速明显放缓"
+      },
+      "text": {
+        "vi": "Lãi sau thuế quý 3/2026 chỉ tăng 22,4%, còn 375 tỷ đồng, sau mức tăng 72% của nửa đầu năm; doanh thu quý chỉ tăng 5,6%.",
+        "en": "Q3 2026 net profit grew only 22.4% to VND 375 bn after a 72% rise in H1, and quarterly revenue was up just 5.6%.",
+        "cn": "2026年第三季度税后利润仅增22.4%至3750亿越南盾，此前上半年增72%；当季收入仅增5.6%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Asia Group (AIG) dự kiến phát hành ESOP thấp hơn 75% thị giá",
+          "url": "https://doanhnhan.baophapluat.vn/asia-group-aig-du-kien-phat-hanh-esop-thap-hon-75-thi-gia.html",
+          "date": "2026-11-25"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "AIG báo lãi sau thuế tăng 72% trong nửa đầu năm 2026",
+          "url": "https://vneconomy.vn/aig-bao-lai-sau-thue-tang-72-trong-nua-dau-nam-2026-doanh-thu-vuot-8200-ty-dong.htm",
+          "date": "2026-07-30"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành ESOP giá thấp gây pha loãng",
+        "en": "A cheap employee share issue dilutes holders",
+        "cn": "低价员工持股摊薄股东权益"
+      },
+      "text": {
+        "vi": "Công ty dự kiến phát hành tối đa 9,8 triệu cổ phiếu, khoảng 5% số lưu hành, giá 10.000 đồng, thấp hơn khoảng 75% thị giá ngày 23/11/2026.",
+        "en": "Up to 9.8 million shares, about 5% of those outstanding, are planned at VND 10,000, roughly 75% below the market price on 23 November 2026.",
+        "cn": "公司拟发行最多980万股（约占流通股5%），价格10,000越南盾，较2026年11月23日市价低约75%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Asia Group (AIG) dự kiến phát hành ESOP thấp hơn 75% thị giá",
+          "url": "https://doanhnhan.baophapluat.vn/asia-group-aig-du-kien-phat-hanh-esop-thap-hon-75-thi-gia.html",
+          "date": "2026-11-25"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tỷ giá và nguyên liệu nhập khẩu tác động chi phí",
+        "en": "Exchange rates and imported inputs can raise costs",
+        "cn": "汇率与进口原料影响成本"
+      },
+      "text": {
+        "vi": "Công ty vừa nhập nguyên liệu vừa xuất khẩu, nên tỷ giá biến động mạnh có thể làm tăng giá vốn và bào mòn biên lãi.",
+        "en": "The company both imports ingredients and exports products, so sharp currency moves could raise costs and erode margins.",
+        "cn": "公司既进口原料又出口产品，汇率剧烈波动可能推高成本、压缩利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "AIG",
+          "title": "Báo cáo thường niên 2025",
+          "url": "https://asiagroup-vn.com/wp-content/uploads/2026/08/Bao-cao-thuong-nien-2025.pdf"
+        }
+      ]
+    }
+  ]
+}

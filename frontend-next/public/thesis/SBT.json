@@ -1,0 +1,170 @@
+{
+  "symbol": "SBT",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi giá bán đường và biên gộp đến 30/6/2027. Biên gộp niên độ không vượt mức 10% của 2025-2026 thì luận điểm yếu đi.",
+        "en": "Track sugar prices and gross margin to 30 June 2027. A full-year margin no higher than the 10% of FY2025-2026 would weaken the thesis.",
+        "cn": "跟踪至2027年6月30日的糖价与毛利率。若全财年毛利率未高于2025-2026财年的10%，论点减弱。"
+      },
+      "title": {
+        "vi": "Giá đường phục hồi mở rộng biên lãi mảng cốt lõi",
+        "en": "A sugar price rebound widens the core margin",
+        "cn": "糖价回升扩大主业利润率"
+      },
+      "text": {
+        "vi": "Nguồn đường trong nước mới đáp ứng chưa đến một nửa nhu cầu, công ty chiếm 46% thị phần tiêu thụ. Giá bán bình quân được dự báo tăng khoảng 6% trong niên độ 2026-2027, đưa biên gộp từ 10% lên 10,7%.",
+        "en": "Local output covers less than half of sugar demand and the company has a 46% share of domestic sales. Its average selling price is forecast to rise about 6% in FY2026-2027, lifting gross margin from 10% to 10.7%.",
+        "cn": "国内糖产量不足需求的一半，公司占国内食糖消费市场46%。预计2026-2027财年平均售价上涨约6%，毛利率由10%升至10.7%。"
+      },
+      "sources": [
+        {
+          "publisher": "Yuanta Việt Nam",
+          "title": "SBT: Từ vị ngọt đến những chân trời mới (báo cáo lần đầu)",
+          "url": "https://finance.vietstock.vn/downloadedoc/23084",
+          "date": "2026-10-15"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu ngoài đường niên độ kết thúc 30/6/2027. Thấp hơn nhiều mức 7.200 tỷ đồng thì luận điểm yếu đi.",
+        "en": "Track non-sugar revenue for the year to 30 June 2027. A result well below VND 7,200 bn would weaken the thesis.",
+        "cn": "跟踪截至2027年6月30日财年的糖外收入。若明显低于72000亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Gạo và thực phẩm mở thêm nguồn doanh thu ngoài đường",
+        "en": "Rice and food lines add revenue beyond sugar",
+        "cn": "大米与食品业务拓展糖外收入"
+      },
+      "text": {
+        "vi": "Niên độ 2025-2026, gạo mang về hơn 2.600 tỷ đồng, khoảng 10% doanh thu, với sản lượng hơn 210.000 tấn. Nhờ gạo và đồ uống, doanh thu ngoài đường được dự báo tăng 47% lên 7.200 tỷ đồng trong 2026-2027.",
+        "en": "In FY2025-2026 rice brought in over VND 2,600 bn, about 10% of revenue, on more than 210,000 tonnes. Rice and beverages are forecast to lift non-sugar revenue 47% to VND 7,200 bn in FY2026-2027.",
+        "cn": "2025-2026财年大米收入超26000亿越南盾，约占总收入10%，销量逾21万吨。在大米和饮品带动下，预计2026-2027财年糖外收入增47%至72000亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Yuanta Việt Nam",
+          "title": "SBT: Từ vị ngọt đến những chân trời mới (báo cáo lần đầu)",
+          "url": "https://finance.vietstock.vn/downloadedoc/23084",
+          "date": "2026-10-15"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Doanh thu AgriS (SBT) vượt kế hoạch, mảng gạo đóng góp hơn 2.600 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/doanh-thu-agris-sbt-vuot-ke-hoach-mang-gao-dong-gop-hon-2-600-ty-dong.html",
+          "date": "2026-07-31"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi công ty liên kết và tỷ lệ sở hữu đến 30/6/2027. Lãi thấp hơn nhiều mức 300 tỷ đồng thì luận điểm yếu đi.",
+        "en": "Track associate profit and the stake to 30 June 2027. Profit well below VND 300 bn would weaken the thesis.",
+        "cn": "跟踪至2027年6月30日的联营收益与持股比例。若收益明显低于3000亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Tăng sở hữu chuỗi dừa để thêm lợi nhuận liên kết",
+        "en": "A bigger coconut stake could add associate profit",
+        "cn": "增持椰子产业链有望增厚投资收益"
+      },
+      "text": {
+        "vi": "Công ty sở hữu 30,2% Betrimex, đơn vị giữ khoảng 27% thị phần nước dừa và bán sản phẩm tại hơn 80 quốc gia, và dự định nâng lên khoảng 40%. Tổng lãi công ty liên kết niên độ 2025-2026 đạt khoảng 300 tỷ đồng, gấp gần 9 lần.",
+        "en": "The company owns 30.2% of Betrimex, which has about 27% of the coconut water market and sells in over 80 countries, and plans to raise this to about 40%. Total associate profit was about VND 300 bn in FY2025-2026, up nearly ninefold.",
+        "cn": "公司持有Betrimex 30.2%股权并拟增至约40%；该企业椰子水市占率约27%，产品销往80多国。2025-2026财年联营投资收益合计约3000亿越南盾，增至近9倍。"
+      },
+      "sources": [
+        {
+          "publisher": "Yuanta Việt Nam",
+          "title": "SBT: Từ vị ngọt đến những chân trời mới (báo cáo lần đầu)",
+          "url": "https://finance.vietstock.vn/downloadedoc/23084",
+          "date": "2026-10-15"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Doanh thu AgriS (SBT) vượt kế hoạch, mảng gạo đóng góp hơn 2.600 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/doanh-thu-agris-sbt-vuot-ke-hoach-mang-gao-dong-gop-hon-2-600-ty-dong.html",
+          "date": "2026-07-31"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay lớn, lãi vay vượt lãi từ bán hàng",
+        "en": "Heavy debt costs more than operations earn",
+        "cn": "债务沉重，利息超过经营利润"
+      },
+      "text": {
+        "vi": "Vay nợ 17.851 tỷ đồng tại 30/6/2026; lãi vay 1.553 tỷ đồng, trong khi lãi gộp trừ chi phí bán hàng, quản lý chỉ 988 tỷ đồng, và trái phiếu mới dự kiến trả 11,8%/năm.",
+        "en": "Debt was VND 17,851 bn at 30 June 2026; interest of VND 1,553 bn exceeded the VND 988 bn left after selling and admin costs, and planned new bonds pay 11.8%.",
+        "cn": "2026年6月30日借款178510亿越南盾；利息15530亿，高于扣除销售和管理费用后的9880亿经营毛利，拟发新债利率达11.8%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Lợi nhuận 846 tỷ đồng của AgriS đến từ đâu khi bán hàng không đủ trả lãi vay",
+          "url": "https://vnbusiness.vn/loi-nhuan-846-ty-dong-cua-agris-den-tu-dau-khi-ban-hang-khong-du-tra-lai-vay.html",
+          "date": "2026-11-05"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "AgriS lên kế hoạch phát hành 1.000 tỷ đồng trái phiếu, lãi suất 11,8%/năm",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/agris-len-ke-hoach-phat-hanh-1000-ty-dong-trai-phieu-lai-suat-118nam-35302352",
+          "date": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi dựa vào thu nhập tài chính, dòng tiền kinh doanh âm",
+        "en": "Profit leans on one-off and financial gains; cash flow is negative",
+        "cn": "利润依赖财务收益，经营现金流为负"
+      },
+      "text": {
+        "vi": "Lãi thoái vốn, cổ tức và liên kết đạt 783,5 tỷ đồng niên độ 2025-2026; loại ra, lãi trước thuế chỉ khoảng 128 tỷ đồng, và dòng tiền kinh doanh âm hai năm liền.",
+        "en": "Disposals, dividends and associates gave VND 783.5 bn in FY2025-2026; without them pre-tax profit was about VND 128 bn, and operating cash flow was negative two years running.",
+        "cn": "2025-2026财年处置、股息及联营收益达7835亿越南盾；剔除后税前利润仅约1280亿，经营现金流连续两年为负。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Lợi nhuận 846 tỷ đồng của AgriS đến từ đâu khi bán hàng không đủ trả lãi vay",
+          "url": "https://vnbusiness.vn/loi-nhuan-846-ty-dong-cua-agris-den-tu-dau-khi-ban-hang-khong-du-tra-lai-vay.html",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Số cổ phiếu tăng nhanh làm loãng lợi nhuận",
+        "en": "A fast-growing share count dilutes earnings",
+        "cn": "股本快速扩张摊薄收益"
+      },
+      "text": {
+        "vi": "Cổ phiếu thưởng cho nhân viên và cổ tức cổ phiếu làm số cổ phiếu tăng 11% trong niên độ 2025-2026, và trái phiếu chuyển đổi có thể làm tăng tiếp.",
+        "en": "Employee shares and stock dividends raised the share count 11% in FY2025-2026, and convertible bonds could increase it further.",
+        "cn": "员工持股与股票股利使2025-2026财年股数增加11%，可转债可能进一步扩大股本。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Lợi nhuận 846 tỷ đồng của AgriS đến từ đâu khi bán hàng không đủ trả lãi vay",
+          "url": "https://vnbusiness.vn/loi-nhuan-846-ty-dong-cua-agris-den-tu-dau-khi-ban-hang-khong-du-tra-lai-vay.html",
+          "date": "2026-11-05"
+        },
+        {
+          "publisher": "Yuanta Việt Nam",
+          "title": "SBT: Từ vị ngọt đến những chân trời mới (báo cáo lần đầu)",
+          "url": "https://finance.vietstock.vn/downloadedoc/23084",
+          "date": "2026-10-15"
+        }
+      ]
+    }
+  ]
+}

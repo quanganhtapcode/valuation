@@ -1,0 +1,150 @@
+{
+  "symbol": "PGB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi số cổ phiếu bán được mỗi đợt; vốn dưới 10.000 tỷ đồng sau 2027 làm yếu luận điểm.",
+        "en": "Track take-up in each round; capital still under VND 10,000 bn after 2027 weakens it.",
+        "cn": "跟踪各期认购量；2027年后资本仍不足10万亿越南盾则论点削弱。"
+      },
+      "title": {
+        "vi": "Lộ trình vốn 10.000 tỷ đồng mở dư địa cho vay",
+        "en": "A path to VND 10 trillion capital for more lending",
+        "cn": "迈向10万亿越南盾资本，扩大放贷"
+      },
+      "text": {
+        "vi": "Vốn điều lệ đã đạt 7.327 tỷ đồng và ngân hàng được chấp thuận chào bán thêm 267 triệu cổ phiếu giá 10.000 đồng trong hai đợt, đợt đầu 150 triệu cổ phiếu. Nếu bán hết, vốn đạt khoảng 10.000 tỷ đồng, đỡ cho tăng trưởng tín dụng 2027.",
+        "en": "Charter capital has reached VND 7,327 bn and the bank is cleared to sell another 267 million shares at VND 10,000 in two rounds, the first of 150 million. A full take-up would bring it to about VND 10,000 bn and support 2027 lending.",
+        "cn": "注册资本已达7.327万亿越南盾，获准按每股10,000越南盾分两期再发行2.67亿股，首期1.5亿股。若全部售出，资本约达10万亿越南盾，支持2027年信贷增长。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamPlus",
+          "title": "PGBank sắp chào bán hơn 267 triệu cổ phiếu ra công chúng",
+          "url": "https://www.vietnamplus.vn/pgbank-sap-chao-ban-hon-267-trieu-co-phieu-ra-cong-chung-post1138722.amp"
+        },
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Ngân hàng PGBank (PGB): Gia hạn thời gian phát hành thêm, 3 tổ chức từ chối mua 40,7 triệu cổ phiếu mới",
+          "url": "https://doanhnhan.baophapluat.vn/ngan-hang-pgbank-pgb-gia-han-thoi-gian-phat-hanh-them-3-to-chuc-tu-choi-mua-40-7-trieu-co-phieu-moi.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu dịch vụ và ngoại hối 2027; giảm so với 2026 sẽ làm yếu luận điểm.",
+        "en": "Track 2027 service and FX income; a fall from 2026 would weaken the thesis.",
+        "cn": "跟踪2027年手续费与外汇收入；低于2026年将削弱论点。"
+      },
+      "title": {
+        "vi": "Thu dịch vụ và ngoại hối tăng hơn gấp đôi",
+        "en": "Fee and FX income more than doubled",
+        "cn": "手续费与外汇收入翻倍以上"
+      },
+      "text": {
+        "vi": "9 tháng 2026, thu nhập từ dịch vụ và ngoại hối tăng hơn gấp đôi so với cùng kỳ, giúp lợi nhuận trước thuế đạt 630 tỷ đồng, tăng 27%. Nguồn thu này bớt phụ thuộc vào biên lãi và là dư địa tăng trưởng cho 2027.",
+        "en": "Income from services and FX more than doubled year on year in the first nine months of 2026, helping pre-tax profit rise 27% to VND 630 bn. It reduces reliance on the lending margin and gives room to grow in 2027.",
+        "cn": "2026年前9个月手续费与外汇收入同比增长逾一倍，带动税前利润增长27%至6300亿越南盾，降低对息差的依赖，并为2027年提供增长空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "PGBank (PGB) báo lãi 9 tháng đạt 630 tỷ đồng, thu nhập ngoài lãi tăng gấp đôi",
+          "url": "https://doanhnhan.baophapluat.vn/pgbank-pgb-bao-lai-9-thang-dat-630-ty-dong-thu-nhap-ngoai-lai-tang-gap-doi.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi tỷ trọng tiền gửi không kỳ hạn; dưới 20% trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track the CASA ratio; a level below 20% in 2027 would weaken the thesis.",
+        "cn": "跟踪活期存款占比；2027年低于20%将削弱论点。"
+      },
+      "title": {
+        "vi": "Tiền gửi không kỳ hạn tăng nhanh, hỗ trợ chi phí vốn",
+        "en": "Fast current-account growth helps funding costs",
+        "cn": "活期存款快增，利好资金成本"
+      },
+      "text": {
+        "vi": "Huy động không kỳ hạn tăng 32% trong 9 tháng 2026, nhanh hơn nhiều mức tăng 5,8% của tiền gửi khách hàng; tỷ trọng đạt 20,8% giữa năm. Nguồn vốn rẻ lớn hơn giúp giữ biên lãi khi dư nợ mở rộng trong 2027.",
+        "en": "Current-account funding rose 32% in the first nine months of 2026, far faster than the 5.8% growth in customer deposits, and its share was 20.8% at mid-year. More cheap funding helps hold margins as lending grows in 2027.",
+        "cn": "2026年前9个月活期资金增长32%，远快于客户存款5.8%的增速，年中占比20.8%。低成本资金增加有助于2027年放贷扩张时稳住息差。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "PGBank (PGB) báo lãi 9 tháng đạt 630 tỷ đồng, thu nhập ngoài lãi tăng gấp đôi",
+          "url": "https://doanhnhan.baophapluat.vn/pgbank-pgb-bao-lai-9-thang-dat-630-ty-dong-thu-nhap-ngoai-lai-tang-gap-doi.html"
+        },
+        {
+          "publisher": "VietnamPlus",
+          "title": "PGBank sắp chào bán hơn 267 triệu cổ phiếu ra công chúng",
+          "url": "https://www.vietnamplus.vn/pgbank-sap-chao-ban-hon-267-trieu-co-phieu-ra-cong-chung-post1138722.amp"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu tăng rất nhanh",
+        "en": "Bad loans have surged",
+        "cn": "不良贷款急升"
+      },
+      "text": {
+        "vi": "Nợ xấu nội bảng tăng 78% lên 1.948 tỷ đồng sau 9 tháng 2026, tỷ lệ lên 3,93% từ khoảng 2,36%, có thể buộc trích lập thêm trong 2027.",
+        "en": "On-balance bad loans rose 78% to VND 1,948 bn in nine months of 2026, lifting the ratio to 3.93% from about 2.36% and risking higher 2027 provisions.",
+        "cn": "2026年前9个月表内不良增长78%至1.948万亿越南盾，不良率由约2.36%升至3.93%，2027年或需增提。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Hai ngân hàng báo lãi quý III đi lùi, trong đó một đơn vị giảm hơn 76%",
+          "url": "https://vnbusiness.vn/hai-ngan-hang-bao-lai-quy-iii-di-lui-trong-do-mot-don-vi-giam-hon-76.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận quý 3 giảm do chi phí và dự phòng",
+        "en": "Q3 profit fell on costs and provisions",
+        "cn": "费用与拨备致三季度利润下滑"
+      },
+      "text": {
+        "vi": "Quý 3/2026, lợi nhuận trước thuế giảm 10,4% còn 152 tỷ đồng khi chi phí hoạt động tăng 15% và chi phí dự phòng tăng 13%.",
+        "en": "Q3 2026 pre-tax profit fell 10.4% to VND 152 bn as operating costs rose 15% and provision expense 13%.",
+        "cn": "2026年三季度营业费用增长15%、拨备增长13%，税前利润下降10.4%至1520亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Hai ngân hàng báo lãi quý III đi lùi, trong đó một đơn vị giảm hơn 76%",
+          "url": "https://vnbusiness.vn/hai-ngan-hang-bao-lai-quy-iii-di-lui-trong-do-mot-don-vi-giam-hon-76.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ đông lớn không mua, đợt chào bán có rủi ro",
+        "en": "Major holders are not subscribing to the issue",
+        "cn": "大股东不认购，发行存变数"
+      },
+      "text": {
+        "vi": "Ba cổ đông tổ chức nắm khoảng 27% vốn đã chuyển nhượng hết quyền mua 40,7 triệu cổ phiếu; bán không hết hoặc vốn mới sinh lời chậm sẽ ảnh hưởng lợi ích cổ đông.",
+        "en": "Three institutions holding about 27% transferred all their rights to 40.7 million shares; a shortfall or slow returns on new capital would hurt holders.",
+        "cn": "合计持股约27%的三家机构转让全部认购权（4070万股）；认购不足或新资本回报慢将损害股东利益。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Ngân hàng PGBank (PGB): Gia hạn thời gian phát hành thêm, 3 tổ chức từ chối mua 40,7 triệu cổ phiếu mới",
+          "url": "https://doanhnhan.baophapluat.vn/ngan-hang-pgbank-pgb-gia-han-thoi-gian-phat-hanh-them-3-to-chuc-tu-choi-mua-40-7-trieu-co-phieu-moi.html"
+        }
+      ]
+    }
+  ]
+}

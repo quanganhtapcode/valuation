@@ -1,0 +1,158 @@
+{
+  "symbol": "SIP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi diện tích cho thuê mới cả năm 2027. Dưới 50 ha làm yếu luận điểm.",
+        "en": "Track full-year 2027 new leases. Less than 50 ha would weaken the thesis.",
+        "cn": "跟踪2027年全年新签面积。低于50公顷则论点削弱。"
+      },
+      "title": {
+        "vi": "Đất sạch giá vốn thấp đón đà cho thuê phục hồi",
+        "en": "Low-cost cleared land meets a leasing recovery",
+        "cn": "低成本熟地迎来招租复苏"
+      },
+      "text": {
+        "vi": "Còn hơn 1.100 ha đất khu công nghiệp chờ cho thuê, phần lớn chuyển từ đất cao su nên giá vốn thấp. Diện tích ký mới đến quý 2/2026 đạt 51 ha, hơn cả năm 2025 tới 76%; bàn giao 2027 được dự báo 75 ha.",
+        "en": "Over 1,100 ha of industrial land awaits leasing, mostly former rubber land with low costs. New leases reached 51 ha by Q2 2026, 76% above all of 2025; handovers are forecast at 75 ha in 2027.",
+        "cn": "可出租工业用地逾1,100公顷，多由橡胶地转化，成本低。截至2026年第二季度新签51公顷，比2025年全年多76%；2027年交付预计达75公顷。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Đầu tư Sài Gòn VRG (SIP): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-22",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-SIP-22092026-jmpf.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo cập nhật SIP quý 2/2026",
+          "date": "2026-08-07",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_SIP_Q2_2026_20260810_0843_1a9bd38953.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu điện 2027. Tăng dưới 5% so với 2026 làm yếu luận điểm.",
+        "en": "Track 2027 power revenue. Growth below 5% over 2026 would weaken the thesis.",
+        "cn": "跟踪2027年电力收入。若较2026年增长不足5%则论点削弱。"
+      },
+      "title": {
+        "vi": "Bán điện cho khách thuê tạo doanh thu đều, thêm công suất",
+        "en": "Power sales to tenants grow as capacity is added",
+        "cn": "向租户售电稳步增长并扩容"
+      },
+      "text": {
+        "vi": "Điện đóng góp khoảng 80% doanh thu, đạt 3.678 tỷ đồng trong 6 tháng 2026, tăng 8,5%. Trạm biến áp số 5 tại Phước Đông (khoảng 990 triệu kWh/năm) chạy từ tháng 6/2026, mở thêm dư địa bán điện.",
+        "en": "Power is about 80% of revenue and reached VND 3,678 bn in H1 2026, up 8.5%. Phuoc Dong substation No. 5 (about 990 million kWh a year) started in June 2026, adding room to sell more.",
+        "cn": "电力约占收入80%，2026年上半年达36,780亿越南盾，增长8.5%。Phước Đông第5号变电站（年约9.9亿千瓦时）2026年6月投运，扩大售电空间。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Đầu tư Sài Gòn VRG (SIP): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-22",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-SIP-22092026-jmpf.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo cập nhật SIP quý 2/2026",
+          "date": "2026-08-07",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_SIP_Q2_2026_20260810_0843_1a9bd38953.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi tiền gửi so với dư nợ. Tiền thấp hơn nợ vay trong 2027 làm yếu luận điểm.",
+        "en": "Track cash against debt. Cash falling below borrowings in 2027 would weaken the thesis.",
+        "cn": "跟踪现金与借款。若2027年现金低于借款则论点削弱。"
+      },
+      "title": {
+        "vi": "Tiền gửi lớn và tiền thuê trả trước hỗ trợ cổ tức",
+        "en": "Large deposits and prepaid rent support dividends",
+        "cn": "大额存款与预收租金支撑分红"
+      },
+      "text": {
+        "vi": "Tiền và tài sản giữ đến đáo hạn đạt 12.362 tỷ đồng cuối quý 2/2026, tăng 81%, cao hơn dư nợ 5.507 tỷ đồng. Doanh thu chưa thực hiện 14.023 tỷ đồng giúp tài trợ đầu tư và duy trì cổ tức tiền mặt.",
+        "en": "Cash and held-to-maturity assets rose 81% to VND 12,362 bn at end-Q2 2026, above VND 5,507 bn of debt. Unearned revenue of VND 14,023 bn helps fund investment and sustain cash dividends.",
+        "cn": "2026年第二季度末现金及持有至到期资产增长81%至123,620亿越南盾，高于55,070亿越南盾借款。140,230亿越南盾递延收入有助于支持投资并维持现金分红。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Đầu tư Sài Gòn VRG (SIP): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-22",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-SIP-22092026-jmpf.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Khách thuê tập trung ở ngành nhạy với biến động thương mại",
+        "en": "Tenants are concentrated in trade-sensitive industries",
+        "cn": "租户集中于对贸易敏感的行业"
+      },
+      "text": {
+        "vi": "Khách thuê chủ yếu thuộc ngành sản xuất truyền thống như dệt may, cao su; biến động địa chính trị, thuế quan có thể làm chậm thuê mới và tiêu thụ điện.",
+        "en": "Tenants are mainly traditional manufacturers such as textiles and rubber; geopolitical or tariff shocks could slow new leases and power use.",
+        "cn": "租户以纺织、橡胶等传统制造业为主；地缘政治或关税冲击可能拖慢新签租约和用电量。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Đầu tư Sài Gòn VRG (SIP): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-22",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-SIP-22092026-jmpf.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vay ngắn hạn và lãi suất vay tăng",
+        "en": "Short-term debt and borrowing costs are rising",
+        "cn": "短期借款和融资成本上升"
+      },
+      "text": {
+        "vi": "Nợ ngắn hạn chiếm 82,6% dư nợ 5.507 tỷ đồng, lãi suất bình quân tăng từ 4,7% lên 5,3% và chi phí lãi vay 6 tháng tăng 72%.",
+        "en": "Short-term loans are 82.6% of VND 5,507 bn debt, the average rate rose from 4.7% to 5.3% and H1 interest expense was up 72%.",
+        "cn": "短期借款占55,070亿越南盾债务的82.6%，平均利率从4.7%升至5.3%，上半年利息支出增长72%。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Đầu tư Sài Gòn VRG (SIP): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-22",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-SIP-22092026-jmpf.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Doanh thu lớn từ điện nhưng biên rất mỏng",
+        "en": "Power brings most revenue but only thin margins",
+        "cn": "电力收入占比大但利润率很薄"
+      },
+      "text": {
+        "vi": "Mảng điện chỉ đạt biên gộp 8–10%, nên giá mua điện hoặc chính sách giá thay đổi bất lợi có thể làm giảm đáng kể lợi nhuận mảng này.",
+        "en": "Power earns only an 8–10% gross margin, so an adverse change in purchase costs or tariff rules could cut its profit sharply.",
+        "cn": "电力业务毛利率仅8–10%，购电成本或电价政策的不利变化可能明显压缩该业务利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Đầu tư Sài Gòn VRG (SIP): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-22",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-SIP-22092026-jmpf.pdf"
+        }
+      ]
+    }
+  ]
+}

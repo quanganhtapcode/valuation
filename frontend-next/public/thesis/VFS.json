@@ -1,0 +1,153 @@
+{
+  "symbol": "VFS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Tỷ lệ cổ phiếu được mua và dư nợ cho vay quý 1/2027; thu được thấp xa 1.399 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Subscription take-up and the Q1 2027 loan book; proceeds well short of VND1,399bn would weaken the thesis.",
+        "cn": "跟踪认购结果与2027年一季度贷款余额；募资远低于1.399万亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Quyền mua gần gấp đôi vốn, mở thêm dư địa ký quỹ",
+        "en": "Rights issue nearly doubles capital and adds lending room",
+        "cn": "配股使资本接近翻倍，扩大融资空间"
+      },
+      "text": {
+        "vi": "VFS chào bán 139,9 triệu cổ phiếu giá 10.000 đồng, hạn nộp tiền 5/1/2027. Nếu bán hết, vốn điều lệ tăng từ 1.539,6 lên 2.938,6 tỷ đồng; khoảng 699,5 tỷ đồng dành cho vay ký quỹ và 699,5 tỷ cho tự doanh, mở rộng nguồn thu từ năm 2027.",
+        "en": "VFS is offering 139.9 million shares at VND10,000, payable by 5 January 2027. If fully sold, charter capital rises from VND1,539.6bn to VND2,938.6bn, with about VND699.5bn each for margin lending and proprietary trading, widening the income base from 2027.",
+        "cn": "VFS按每股10,000越南盾配售1.399亿股，缴款截至2027年1月5日。若足额认购，注册资本由1.5396万亿增至2.9386万亿越南盾，融资业务与自营各投约6995亿，2027年起扩大收入来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp luật Việt Nam)",
+          "title": "Chứng khoán Nhất Việt (VFS) chốt quyền chào bán 139,9 triệu cổ phiếu, tăng vốn vượt 2.938 tỷ đồng, lãi quý III giảm hơn 37%",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-nhat-viet-vfs-chot-quyen-chao-ban-139-9-trieu-co-phieu-tang-von-vuot-2-938-ty-dong-lai-quy-iii-giam-hon-37.html"
+        },
+        {
+          "publisher": "Báo Đầu Tư",
+          "title": "ĐHĐCĐ Chứng khoán Nhất Việt: Tiếp tục kế hoạch tăng vốn, chuẩn bị bước vào mảng phái sinh",
+          "date": "2026-04-15",
+          "url": "https://baodautu.vn/dhdcd-chung-khoan-nhat-viet-tiep-tuc-ke-hoach-tang-von-chuan-bi-buoc-vao-mang-phai-sinh-d570669.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lãi cho vay theo quý trong 2027; không còn tăng so với cùng kỳ sẽ làm yếu luận điểm.",
+        "en": "Quarterly lending income in 2027; no year-on-year growth would weaken the thesis.",
+        "cn": "跟踪2027年各季贷款收入；同比不再增长则削弱论点。"
+      },
+      "title": {
+        "vi": "Thu lãi cho vay đang kéo doanh thu đi lên",
+        "en": "Lending income is driving revenue growth",
+        "cn": "融资利息收入拉动营收增长"
+      },
+      "text": {
+        "vi": "Lãi từ cho vay và phải thu quý 3/2026 tăng thêm 23,68 tỷ đồng so với cùng kỳ, là động lực chính giúp doanh thu 9 tháng tăng 32% lên 458 tỷ đồng. Vốn mới dành cho ký quỹ có thể kéo dài đà tăng này trong 2027.",
+        "en": "Income from loans and receivables rose VND23.68bn year on year in Q3 2026, the main reason nine-month revenue grew 32% to VND458bn. New capital earmarked for margin lending could extend this momentum into 2027.",
+        "cn": "2026年第三季度贷款及应收款收入同比增加236.8亿越南盾，是前9个月营收增长32%至4580亿的主要动力。投向融资业务的新资本有望使增势延续到2027年。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp luật Việt Nam)",
+          "title": "Chứng khoán Nhất Việt (VFS) chốt quyền chào bán 139,9 triệu cổ phiếu, tăng vốn vượt 2.938 tỷ đồng, lãi quý III giảm hơn 37%",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-nhat-viet-vfs-chot-quyen-chao-ban-139-9-trieu-co-phieu-tang-von-vuot-2-938-ty-dong-lai-quy-iii-giam-hon-37.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Giấy phép phái sinh từ Ủy ban Chứng khoán; chưa được cấp đến cuối 2027 sẽ làm mất luận điểm.",
+        "en": "The derivatives licence; none by end-2027 would undo the thesis.",
+        "cn": "跟踪衍生品牌照；到2027年底仍未获批则论点不成立。"
+      },
+      "title": {
+        "vi": "Phái sinh thêm một nguồn thu mới",
+        "en": "Derivatives would add a new income line",
+        "cn": "衍生品业务开辟新收入来源"
+      },
+      "text": {
+        "vi": "Cổ đông đã thông qua việc triển khai sản phẩm phái sinh trong năm 2026, thực hiện sau khi Ủy ban Chứng khoán chấp thuận. Khi được cấp phép, mảng này thêm phí giao dịch và công cụ phòng hộ cho khách hàng, hỗ trợ mục tiêu doanh thu 609 tỷ đồng của 2026, tăng 19%.",
+        "en": "Shareholders approved launching derivatives in 2026, subject to State Securities Commission approval. Once licensed, the business adds trading fees and hedging tools for clients, alongside a 2026 company revenue target of VND609bn, up 19%.",
+        "cn": "股东大会已通过2026年开展衍生品业务，须经国家证券委员会批准。获批后将增加交易费收入并为客户提供对冲工具；公司2026年营收目标为6090亿越南盾，增长19%。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu Tư",
+          "title": "ĐHĐCĐ Chứng khoán Nhất Việt: Tiếp tục kế hoạch tăng vốn, chuẩn bị bước vào mảng phái sinh",
+          "date": "2026-04-15",
+          "url": "https://baodautu.vn/dhdcd-chung-khoan-nhat-viet-tiep-tuc-ke-hoach-tang-von-chuan-bi-buoc-vao-mang-phai-sinh-d570669.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận đang giảm",
+        "en": "Profit is falling",
+        "cn": "利润下滑"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 giảm 23,8% còn 80,7 tỷ đồng, quý 3 giảm 37%, mới khoảng một nửa kế hoạch năm 163,8 tỷ đồng khi lỗ từ tự doanh tăng.",
+        "en": "Nine-month 2026 net profit fell 23.8% to VND80.7bn (Q3 down 37%), about half the VND163.8bn annual plan, as trading losses rose.",
+        "cn": "2026年前9个月净利润下降23.8%至807亿越南盾（三季度降37%），因自营亏损增加，仅约为全年1638亿目标的一半。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp luật Việt Nam)",
+          "title": "Chứng khoán Nhất Việt (VFS) chốt quyền chào bán 139,9 triệu cổ phiếu, tăng vốn vượt 2.938 tỷ đồng, lãi quý III giảm hơn 37%",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-nhat-viet-vfs-chot-quyen-chao-ban-139-9-trieu-co-phieu-tang-von-vuot-2-938-ty-dong-lai-quy-iii-giam-hon-37.html"
+        },
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Chứng khoán Nhất Việt thông qua kế hoạch tăng vốn, hướng tới triển khai phái sinh",
+          "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-nhat-viet-thong-qua-ke-hoach-tang-von-huong-toi-trien-khai-phai-sinh-195705.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng lớn từ đợt quyền mua",
+        "en": "Heavy dilution from the rights issue",
+        "cn": "配股摊薄幅度大"
+      },
+      "text": {
+        "vi": "Số cổ phiếu tăng gần 91% nếu bán hết; vốn mới không sinh lời kịp sẽ kéo lợi nhuận trên mỗi cổ phiếu và ROE xuống từ 2027.",
+        "en": "The share count rises nearly 91% if fully sold; if the new money earns too slowly, earnings per share and ROE will fall from 2027.",
+        "cn": "若足额认购，股本增加近91%；新资本若回报过慢，2027年起每股收益和净资产收益率将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp luật Việt Nam)",
+          "title": "Chứng khoán Nhất Việt (VFS) chốt quyền chào bán 139,9 triệu cổ phiếu, tăng vốn vượt 2.938 tỷ đồng, lãi quý III giảm hơn 37%",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-nhat-viet-vfs-chot-quyen-chao-ban-139-9-trieu-co-phieu-tang-von-vuot-2-938-ty-dong-lai-quy-iii-giam-hon-37.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn rót vào tái bảo hiểm chưa chứng minh được hiệu quả",
+        "en": "Unproven bet on a new reinsurer",
+        "cn": "投资新设再保险公司回报未经验证"
+      },
+      "text": {
+        "vi": "VFS đăng ký chi gần 152 tỷ đồng để nắm 13,5% AlphaRe, công ty mới được cấp phép tháng 11/2025 nên chưa có lịch sử lợi nhuận.",
+        "en": "VFS registered to pay nearly VND152bn for 13.5% of AlphaRe, licensed only in November 2025 and with no earnings record.",
+        "cn": "VFS登记出资近1520亿越南盾持有AlphaRe 13.5%股份，该公司2025年11月才获牌照，尚无盈利记录。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp luật Việt Nam)",
+          "title": "Chứng khoán Nhất Việt (VFS) rót thêm hàng trăm tỷ đồng vào AlphaRe, chốt kế hoạch tăng vốn",
+          "date": "2026-09-09",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-nhat-viet-vfs-rot-them-hang-tram-ty-dong-vao-alphare-chot-ke-hoach-tang-von.html"
+        }
+      ]
+    }
+  ]
+}

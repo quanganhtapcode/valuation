@@ -120,15 +120,21 @@
         "cn": "VinFast可能需要更多资金"
       },
       "text": {
-        "vi": "Nguồn vốn khả dụng của VinFast còn 679 triệu USD cuối quý 3/2026. Nếu tiếp tục giảm khi lỗ gộp chưa thu hẹp, tập đoàn có thể phải cấp thêm vốn.",
-        "en": "VinFast had USD 679 million of available funding at end-Q3 2026. If funding falls while gross losses persist, the group may need to inject more capital.",
-        "cn": "截至2026年第三季度末，VinFast可用资金为6.79亿美元。若资金继续下降且毛亏未收窄，集团可能需要追加投入。"
+        "vi": "VinFast công bố thanh khoản 679 triệu USD cuối quý 3/2026, tính cả phần góp vốn của nhà sáng lập trong tháng 10. Nếu lỗ gộp kéo dài, tập đoàn có thể phải cấp thêm vốn.",
+        "en": "VinFast reported USD 679 million of Q3 2026 liquidity including an October founder contribution. If gross losses persist, Vingroup may need to provide more funding.",
+        "cn": "VinFast披露2026年三季度末流动资金为6.79亿美元，其中包括创始人10月的出资。若毛亏持续，Vingroup可能需要追加资金。"
       },
       "sources": [
         {
           "publisher": "VinFast",
           "title": "Q3 2026 earnings release filed with the SEC",
           "url": "https://www.sec.gov/Archives/edgar/data/1913510/000118518526005719/vfsex99-1.htm"
+        },
+        {
+          "publisher": "VinFast",
+          "title": "Q3 2026 earnings presentation",
+          "date": "2026-12-02",
+          "url": "https://docs.publicnow.com/viewDoc?filename=231284%5CEXT%5CCEB08C877D28927BCFBDA9C91205ACD8A0B76677_34D21DE3E35566C06A3C0154CA26BEBF2500D4F5.PDF"
         }
       ]
     },

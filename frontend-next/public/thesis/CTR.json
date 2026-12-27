@@ -1,0 +1,158 @@
+{
+  "symbol": "CTR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Số trạm thuê chung không vượt 667 đáng kể vào cuối 2027.",
+        "en": "Shared towers are not materially above 667 by end-2027.",
+        "cn": "到2027年底共享基站数未明显超过667座。"
+      },
+      "title": {
+        "vi": "Thêm nhà mạng thuê chung trạm làm dày lợi nhuận cho thuê",
+        "en": "More tower sharing raises leasing returns",
+        "cn": "铁塔共享提升租赁收益"
+      },
+      "text": {
+        "vi": "Trong 12.080 trạm BTS cuối tháng 11/2026, mới có 667 trạm (khoảng 5,5%) được nhiều nhà mạng thuê chung. Doanh thu cho thuê 11 tháng đạt 883 tỷ đồng, tăng 13%; thêm khách trên trạm có sẵn làm doanh thu tăng nhanh hơn chi phí.",
+        "en": "Only 667 of 12,080 towers (about 5.5%) were shared by several operators at end-November 2026. Leasing revenue rose 13% to VND 883bn in 11 months; extra tenants on existing sites add revenue faster than cost.",
+        "cn": "截至2026年11月底，12,080座基站中仅667座（约5.5%）由多家运营商共用。前11个月租赁收入8830亿越南盾，增长13%；现有站点增加租户时，收入增速快于成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Viettel Construction hoàn thành kế hoạch lợi nhuận năm 2026 chỉ sau 11 tháng",
+          "date": "2026-12-17",
+          "url": "https://doanhnhan.baophapluat.vn/viettel-construction-ctr-hoan-thanh-ke-hoach-loi-nhuan-nam-2026-chi-sau-11-thang.html"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "CTR: Hạ tầng viễn thông có thể trở thành nguồn dòng tiền ổn định dài hạn?",
+          "date": "2026-12-24",
+          "url": "https://24hmoney.vn/news/ctr-ha-tang-vien-thong-co-the-tro-thanh-nguon-dong-tien-on-dinh-dai-han-c30a2874085.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Giá trị hợp đồng xây dựng ký mới 6 tháng 2027 giảm so với cùng kỳ.",
+        "en": "New construction contracts decline year on year in H1 2027.",
+        "cn": "2027年上半年建筑新签合同同比下降。"
+      },
+      "title": {
+        "vi": "Xây dựng ngoài viễn thông tăng nhanh",
+        "en": "Construction work is growing fast",
+        "cn": "建筑业务快速增长"
+      },
+      "text": {
+        "vi": "Doanh thu xây dựng 11 tháng 2026 đạt hơn 5.620 tỷ đồng, tăng 33%, chiếm 37% tổng doanh thu. Hợp đồng ký mới 5.625 tỷ đồng, tăng 14,3%, tạo nguồn việc cho 2027.",
+        "en": "Construction revenue rose 33% to more than VND 5,620bn in 11 months of 2026, or 37% of the total. New contracts of VND 5,625bn, up 14.3%, feed 2027 work.",
+        "cn": "2026年前11个月建筑收入超过56200亿越南盾，增长33%，占总收入37%。新签合同56250亿越南盾，增长14.3%，为2027年提供工作量。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Viettel Construction hoàn thành kế hoạch lợi nhuận năm 2026 chỉ sau 11 tháng",
+          "date": "2026-12-17",
+          "url": "https://doanhnhan.baophapluat.vn/viettel-construction-ctr-hoan-thanh-ke-hoach-loi-nhuan-nam-2026-chi-sau-11-thang.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu giải pháp và dịch vụ kỹ thuật ngừng tăng trong nửa đầu 2027.",
+        "en": "Solutions and technical services revenue stops growing in H1 2027.",
+        "cn": "2027年上半年解决方案与技术服务收入停止增长。"
+      },
+      "title": {
+        "vi": "Điện mặt trời và dịch vụ kỹ thuật thành động lực mới",
+        "en": "Solar and technical services add a new engine",
+        "cn": "光伏与技术服务成为新增长点"
+      },
+      "text": {
+        "vi": "Doanh thu giải pháp và dịch vụ kỹ thuật tăng 53% lên hơn 2.617 tỷ đồng trong 11 tháng 2026. Hợp đồng điện mặt trời ký mới gần 2.012 tỷ đồng, tăng 76%, giúp bù mảng vận hành khai thác chỉ tăng 1%.",
+        "en": "Solutions and technical services revenue rose 53% to more than VND 2,617bn in 11 months of 2026. New solar contracts of nearly VND 2,012bn, up 76%, help offset operations work that grew only 1%.",
+        "cn": "2026年前11个月解决方案与技术服务收入增长53%，超过26170亿越南盾。光伏新签合同近20120亿越南盾，增长76%，弥补运维业务仅1%的增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Viettel Construction hoàn thành kế hoạch lợi nhuận năm 2026 chỉ sau 11 tháng",
+          "date": "2026-12-17",
+          "url": "https://doanhnhan.baophapluat.vn/viettel-construction-ctr-hoan-thanh-ke-hoach-loi-nhuan-nam-2026-chi-sau-11-thang.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phát triển trạm mới chậm lại rõ rệt",
+        "en": "New tower roll-out has slowed sharply",
+        "cn": "新建基站明显放缓"
+      },
+      "text": {
+        "vi": "Số trạm BTS chỉ tăng từ khoảng 12.000 cuối 2025 lên 12.080 cuối tháng 11/2026, sau khi thêm 2.000 trạm trong 2025.",
+        "en": "The tower count rose only from about 12,000 at end-2025 to 12,080 by end-November 2026, after 2,000 additions in 2025.",
+        "cn": "基站数量仅从2025年底约12,000座增至2026年11月底的12,080座，而2025年曾新增2,000座。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Viettel Construction hoàn thành kế hoạch lợi nhuận năm 2026 chỉ sau 11 tháng",
+          "date": "2026-12-17",
+          "url": "https://doanhnhan.baophapluat.vn/viettel-construction-ctr-hoan-thanh-ke-hoach-loi-nhuan-nam-2026-chi-sau-11-thang.html"
+        },
+        {
+          "publisher": "SSI",
+          "title": "CTR - Cập nhật quý",
+          "date": "2026-02-04",
+          "url": "https://new.bsc.com.vn/Report/ReportFile/12767115"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lợi nhuận xây lắp mỏng và đang giảm",
+        "en": "Construction margins are thin and shrinking",
+        "cn": "建筑毛利率偏低且下滑"
+      },
+      "text": {
+        "vi": "Biên gộp xây dựng quý 3/2026 giảm từ 4,8% còn 3,56%, nên doanh thu xây lắp tăng nhanh đóng góp rất ít lợi nhuận.",
+        "en": "Construction gross margin fell from 4.8% to 3.56% in Q3 2026, so fast revenue growth there adds little profit.",
+        "cn": "2026年第三季度建筑毛利率从4.8%降至3.56%，收入快速增长对利润贡献有限。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Viettel Construction nắm hơn 4.200 tỷ đồng tiền và tiền gửi, công nợ tăng mạnh",
+          "date": "2026-10-27",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/viettel-construction-nam-hon-4200-ty-dong-tien-va-tien-gui-cong-no-tang-manh-35289182"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phải thu và tồn kho tăng làm giảm dòng tiền",
+        "en": "Rising receivables and stock drain cash flow",
+        "cn": "应收和存货上升拖累现金流"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 giảm khoảng 42% còn 660 tỷ đồng, còn dự phòng phải thu khó đòi lên 192,3 tỷ đồng.",
+        "en": "Operating cash flow fell about 42% to VND 660bn in 9M 2026, and doubtful-debt provisions reached VND 192.3bn.",
+        "cn": "2026年前九个月经营现金流下降约42%至6600亿越南盾，坏账准备增至1923亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Viettel Construction nắm hơn 4.200 tỷ đồng tiền và tiền gửi, công nợ tăng mạnh",
+          "date": "2026-10-27",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/viettel-construction-nam-hon-4200-ty-dong-tien-va-tien-gui-cong-no-tang-manh-35289182"
+        }
+      ]
+    }
+  ]
+}

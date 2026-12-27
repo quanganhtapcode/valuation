@@ -1,0 +1,191 @@
+{
+  "symbol": "GVR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Giá bán cao su nâng biên gộp",
+        "en": "Rubber selling prices raise margins",
+        "cn": "橡胶售价支撑毛利率"
+      },
+      "text": {
+        "vi": "Giá cao su bình quân 9 tháng 2026 khoảng 54 triệu đồng/tấn, so với gần 48 triệu năm 2025. Nếu giá bán duy trì và chi phí khai thác tăng chậm hơn, GVR giữ được thêm lãi mỗi tấn.",
+        "en": "Rubber averaged about VND54m per tonne in the first nine months of 2026 versus nearly VND48m in 2025. Holding that price while tapping costs rise more slowly would increase profit per tonne.",
+        "cn": "2026年前九个月橡胶均价约每吨5,400万越南盾，2025年约4,800万。若售价维持而采割成本增幅较低，吨利润可增加。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Ôm 34 ngàn tỷ đồng nhàn rỗi, GVR thu gần 4 tỷ lãi tiền gửi và cho vay mỗi ngày",
+          "date": "2026-11-04",
+          "url": "https://vietstock.vn/2026/11/om-34-ngan-ty-dong-nhan-roi-gvr-thu-gan-4-ty-lai-tien-gui-va-cho-vay-moi-ngay-737-1511187.htm"
+        },
+        {
+          "publisher": "Bnews",
+          "title": "Công ty chứng khoán khuyến nghị tích cực với DGW, GVR, TRC, PHR, GAS và DCM",
+          "date": "2026-09-14",
+          "url": "https://bnews.vn/cong-ty-chung-khoan-khuyen-nghi-tich-cuc-voi-dgw-gvr-trc-phr-gas-va-dcm/436647.html"
+        },
+        {
+          "publisher": "VISC",
+          "title": "Báo cáo cập nhật kết quả kinh doanh GVR quý 3/2026",
+          "url": "https://visc.com.vn/vi/news/bao-cao-phan-tich-3155/bao-cao-cap-nhat-ket-qua-kinh-doanh-gvr-quy-3-2026-1593.spp"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Giá bán bình quân trở lại gần 48 triệu đồng/tấn hoặc biên mủ cao su giảm.",
+        "en": "Average rubber pricing returns to about VND48m per tonne or rubber margins fall.",
+        "cn": "均价回落至每吨约4,800万越南盾，或橡胶毛利率下降。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Đất cao su chuyển sang cho thuê công nghiệp",
+        "en": "Converted rubber land opens industrial leasing",
+        "cn": "橡胶园转为工业用地出租"
+      },
+      "text": {
+        "vi": "GVR đặt mục tiêu cho thuê mới 253 ha trong năm 2027. Bàn giao sau khi hoàn thành thủ tục và làm hạ tầng có thể tạo doanh thu đất và thêm dòng tiền nếu tiền thuê đủ bù vốn đã bỏ ra.",
+        "en": "GVR targets 253 hectares of new leases in 2027. Handover after approvals and site works can bring in land revenue and cash if rents cover development outlays.",
+        "cn": "GVR目标2027年新增出租253公顷。完成审批和配套后交地可带来收入，租金覆盖开发投入时可增加现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "KQKD 2026: GVR báo lãi gần 13.400 tỷ, quản lý quỹ đất 400.000ha",
+          "date": "2026-12-17",
+          "url": "https://nguoiquansat.vn/kqkd-2026-gvr-bao-lai-gan-13-400-ty-quan-ly-quy-dat-400-000ha-333888.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Giá cao su sát đỉnh 13 năm, một 'ông lớn' Việt Nam lại chuyển đất trồng thành khu công nghiệp",
+          "date": "2026-10-11",
+          "url": "https://cafef.vn/gia-cao-su-sat-dinh-13-nam-mot-ong-lon-viet-nam-lai-chuyen-dat-trong-thanh-khu-cong-nghiep-188261011195806206.chn"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Diện tích giao khách thuê năm 2027 thấp hơn 253 ha.",
+        "en": "Leased hectares handed over in 2027 fall short of 253.",
+        "cn": "2027年向租户交付面积低于253公顷。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Tiền gửi lớn hỗ trợ thu nhập tài chính",
+        "en": "Cash deposits support finance income",
+        "cn": "大额存款支撑财务收益"
+      },
+      "text": {
+        "vi": "Tiền và các khoản đầu tư nhàn rỗi khoảng 34.000 tỷ đồng trong quý 3/2026 giúp tạo thu nhập lãi khi chưa giải ngân dự án. Dòng tiền lãi góp vào lợi nhuận tùy kỳ hạn và mức lãi tái tục.",
+        "en": "Cash and idle investments of about VND34 trillion in Q3 2026 generate interest ahead of project disbursements. Earnings benefit while deposit balances and renewal rates hold.",
+        "cn": "2026年三季度约34万亿越南盾的现金及闲置投资在项目拨款前可赚取利息，收益取决于存款余额及续存利率。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Ôm 34 ngàn tỷ đồng nhàn rỗi, GVR thu gần 4 tỷ lãi tiền gửi và cho vay mỗi ngày",
+          "date": "2026-11-04",
+          "url": "https://vietstock.vn/2026/11/om-34-ngan-ty-dong-nhan-roi-gvr-thu-gan-4-ty-lai-tien-gui-va-cho-vay-moi-ngay-737-1511187.htm"
+        },
+        {
+          "publisher": "Bnews",
+          "title": "Công ty chứng khoán khuyến nghị tích cực với DGW, GVR, TRC, PHR, GAS và DCM",
+          "date": "2026-09-14",
+          "url": "https://bnews.vn/cong-ty-chung-khoan-khuyen-nghi-tich-cuc-voi-dgw-gvr-trc-phr-gas-va-dcm/436647.html"
+        },
+        {
+          "publisher": "VISC",
+          "title": "Báo cáo cập nhật kết quả kinh doanh GVR quý 3/2026",
+          "url": "https://visc.com.vn/vi/news/bao-cao-phan-tich-3155/bao-cao-cap-nhat-ket-qua-kinh-doanh-gvr-quy-3-2026-1593.spp"
+        }
+      ],
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Thu nhập lãi tiền gửi giảm so với cùng kỳ khi tiền được rút hoặc tái tục ở lãi suất thấp hơn.",
+        "en": "Deposit interest falls year on year as balances are drawn down or rolled over at lower yields.",
+        "cn": "资金提取或续存利率下降，使存款利息同比减少。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đền bù đất làm lợi nhuận biến động",
+        "en": "Land compensation makes earnings uneven",
+        "cn": "土地补偿使盈利波动"
+      },
+      "text": {
+        "vi": "GVR ghi nhận gần 1.800 tỷ đồng tiền bồi thường và hỗ trợ trong quý III/2026. Khoản thu này phụ thuộc tiến độ bàn giao đất và có thể biến động mạnh giữa các kỳ.",
+        "en": "GVR recognized nearly VND 1,800 bn in compensation and support payments in Q3 2026. This income depends on the timing of land handovers and can fluctuate sharply between quarters.",
+        "cn": "2026年第三季度，GVR确认近1.8万亿越南盾的补偿及补助收入。该收入取决于土地移交进度，季度间可能大幅波动。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Ôm 34 ngàn tỷ đồng nhàn rỗi, GVR thu gần 4 tỷ lãi tiền gửi và cho vay mỗi ngày",
+          "date": "2026-11-04",
+          "url": "https://vietstock.vn/2026/11/om-34-ngan-ty-dong-nhan-roi-gvr-thu-gan-4-ty-lai-tien-gui-va-cho-vay-moi-ngay-737-1511187.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pháp lý có thể làm lùi bàn giao đất",
+        "en": "Approvals may delay serviced land handovers",
+        "cn": "审批可能推迟工业用地交付"
+      },
+      "text": {
+        "vi": "Dự án Rạch Bắp mở rộng ký ghi nhớ 63 ha dự kiến giao trong 2027. Chậm phê duyệt hoặc hạ tầng có thể lùi thu tiền và ghi nhận doanh thu.",
+        "en": "The Rach Bap expansion has memoranda for 63 hectares slated for 2027 handover. Approval or infrastructure delays would defer revenue and cash receipts.",
+        "cn": "Rach Bap扩建签有63公顷意向协议，计划2027年交付。审批或配套延误会推迟收入确认与回款。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "KQKD 2026: GVR báo lãi gần 13.400 tỷ, quản lý quỹ đất 400.000ha",
+          "date": "2026-12-17",
+          "url": "https://nguoiquansat.vn/kqkd-2026-gvr-bao-lai-gan-13-400-ty-quan-ly-quy-dat-400-000ha-333888.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Giá cao su sát đỉnh 13 năm, một 'ông lớn' Việt Nam lại chuyển đất trồng thành khu công nghiệp",
+          "date": "2026-10-11",
+          "url": "https://cafef.vn/gia-cao-su-sat-dinh-13-nam-mot-ong-lon-viet-nam-lai-chuyen-dat-trong-thanh-khu-cong-nghiep-188261011195806206.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên cao su nhạy với giá hàng hóa",
+        "en": "Rubber margins are exposed to commodity prices",
+        "cn": "橡胶毛利率受商品价格影响"
+      },
+      "text": {
+        "vi": "Biên gộp cao su quý 3/2026 đạt 30,7%. Nếu giá cao su giảm trong khi chi phí thu hoạch cố định, phần biên tăng có thể thu hẹp.",
+        "en": "Q3 2026 rubber gross margin reached 30.7%. A drop in rubber prices with harvesting costs unchanged could erode that margin.",
+        "cn": "2026年三季度橡胶毛利率达30.7%。若胶价回落而采收成本维持，利润率可能下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Ôm 34 ngàn tỷ đồng nhàn rỗi, GVR thu gần 4 tỷ lãi tiền gửi và cho vay mỗi ngày",
+          "date": "2026-11-04",
+          "url": "https://vietstock.vn/2026/11/om-34-ngan-ty-dong-nhan-roi-gvr-thu-gan-4-ty-lai-tien-gui-va-cho-vay-moi-ngay-737-1511187.htm"
+        },
+        {
+          "publisher": "Bnews",
+          "title": "Công ty chứng khoán khuyến nghị tích cực với DGW, GVR, TRC, PHR, GAS và DCM",
+          "date": "2026-09-14",
+          "url": "https://bnews.vn/cong-ty-chung-khoan-khuyen-nghi-tich-cuc-voi-dgw-gvr-trc-phr-gas-va-dcm/436647.html"
+        },
+        {
+          "publisher": "VISC",
+          "title": "Báo cáo cập nhật kết quả kinh doanh GVR quý 3/2026",
+          "url": "https://visc.com.vn/vi/news/bao-cao-phan-tich-3155/bao-cao-cap-nhat-ket-qua-kinh-doanh-gvr-quy-3-2026-1593.spp"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "symbol": "TDM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi sau thuế cả năm 2027 của Biwase thấp hơn 957 tỷ đồng.",
+        "en": "Biwase's full-year 2027 after-tax profit is below VND 957bn.",
+        "cn": "Biwase 2027年全年税后利润低于9570亿越南盾。"
+      },
+      "title": {
+        "vi": "Sở hữu lớn tại Biwase đem về lãi và cổ tức",
+        "en": "Large Biwase stake brings profit and dividends",
+        "cn": "持股Biwase带来利润与分红"
+      },
+      "text": {
+        "vi": "Công ty sở hữu 37,42% Biwase (tại cuối 2025), doanh nghiệp lãi sau thuế 957 tỷ đồng trong 9 tháng 2026, tăng 28%. Đợt phát hành 483 tỷ đồng năm 2026 chủ yếu để mua thêm cổ phiếu Biwase, giữ tỷ lệ sở hữu.",
+        "en": "The company owned 37.42% of Biwase at end-2025, and Biwase earned VND 957bn after tax in 9M 2026, up 28%. Most of the VND 483bn raised in 2026 was earmarked to buy new Biwase shares and keep the stake.",
+        "cn": "2025年末公司持有Biwase 37.42%股份，Biwase 2026年前九个月税后利润9570亿越南盾，增长28%。2026年募集的4830亿主要用于认购其新股以维持持股比例。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nước - Môi trường Bình Dương lãi 957 tỷ đồng sau 9 tháng",
+          "date": "2026-10-29",
+          "url": "https://doanhnhan.baophapluat.vn/nuoc-moi-truong-binh-duong-bwe-lai-957-ty-dong-sau-9-thang-rot-gan-3-796-ty-dong-dau-tu-tai-chinh-dai-han.html"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nước Thủ Dầu Một vừa hút thành công hơn 483 tỷ đồng",
+          "date": "2026-08-26",
+          "url": "https://doanhnhan.baophapluat.vn/nuoc-thu-dau-mot-tdm-vua-hut-thanh-cong-hon-483-ty-dong.html"
+        },
+        {
+          "publisher": "iShareInvest",
+          "title": "TDM quý III/2026: sản lượng, giá bán và lợi nhuận",
+          "url": "https://ishareinvest.com/vi/insights/stock-insights/2026/11/tdm-quy-iii2026-san-luong-nuoc-tang-18-va-bien-gop-len-447-nhung-gia-ban-buon-giam-15-cong-suat-gan-kin-va-loi-nhuan/"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng nước cả năm 2027 thấp hơn kế hoạch 75,8 triệu m3 của 2026.",
+        "en": "2027 water output is below the 75.8 million m3 planned for 2026.",
+        "cn": "2027年产水量低于2026年计划的7580万立方米。"
+      },
+      "title": {
+        "vi": "Mở rộng nhà máy Bàu Bàng để tăng sản lượng nước",
+        "en": "Bau Bang expansion raises water volume",
+        "cn": "保邦水厂扩建提升供水量"
+      },
+      "text": {
+        "vi": "Doanh thu thuần quý III/2026 đạt 94 tỷ đồng, tăng 47% so với cùng kỳ. Giai đoạn đầu của dự án cấp nước Bàu Bàng có công suất thiết kế 100.000 m³/ngày đêm, tạo dư địa tăng sản lượng khi đi vào vận hành.",
+        "en": "Net revenue rose 47% year on year to VND 94bn in Q3 2026. The first stage of the Bau Bang water project has a design capacity of 100,000 m³ per day, creating room for higher volumes once operational.",
+        "cn": "2026年三季度净收入同比增长47%至940亿越南盾。Bau Bang供水项目一期设计产能为每日10万立方米，投运后有望增加供水量。"
+      },
+      "sources": [
+        {
+          "publisher": "Nước Thủ Dầu Một",
+          "title": "Báo cáo tài chính quý III/2026",
+          "date": "2026-10-16",
+          "url": "https://cdn.simplize.vn/simplizevn/report/TDM/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf"
+        },
+        {
+          "publisher": "KIS",
+          "title": "Top cổ phiếu ngành nước sạch tiềm năng năm 2026",
+          "url": "https://www.kisvn.vn/hoc-dau-tu/co-phieu-nganh-nuoc-sach"
+        },
+        {
+          "publisher": "Nước Thủ Dầu Một",
+          "title": "Báo cáo tài chính quý II/2026",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2480341/20260717%20-%20TDM%20-%20BCTC%20QUY%20II%20%202026.pdf",
+          "date": "2026-07-17"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt cho năm 2026 thấp hơn 13% mệnh giá.",
+        "en": "The cash dividend for 2026 is below 13% of par value.",
+        "cn": "2026年度现金分红低于面值13%。"
+      },
+      "title": {
+        "vi": "Cổ tức từ các công ty nước nuôi cổ tức tiền mặt",
+        "en": "Water-company dividends support the cash payout",
+        "cn": "水务投资分红支撑现金股利"
+      },
+      "text": {
+        "vi": "Cuối 2025, danh mục đầu tư ngành nước gồm 11 đơn vị. Cổ tức từ các khoản đầu tư này bổ sung dòng tiền, hỗ trợ kế hoạch chia cổ tức 2026 tối thiểu 13% mệnh giá, bằng mức năm 2025.",
+        "en": "The water-sector portfolio comprised 11 investees at end-2025. Dividends from those investments add cash flow and support the company’s 2026 payout plan of at least 13% of par, matching 2025.",
+        "cn": "截至2025年底，公司水务投资组合包括11家企业。投资分红补充现金流，支持公司2026年度至少按面值分红13%的计划，与2025年度持平。"
+      },
+      "sources": [
+        {
+          "publisher": "Nước Thủ Dầu Một",
+          "title": "Tài liệu ĐHĐCĐ thường niên 2026",
+          "date": "2026-03-24",
+          "url": "https://cdn.simplize.vn/simplizevn/report/TDM/Nghi_quyet_ai_hoi_ong_co_ong_thuong_nien_nam_2026_.pdf"
+        },
+        {
+          "publisher": "VWEALTH",
+          "title": "Nước Thủ Dầu Một: danh mục đầu tư và kế hoạch cổ tức",
+          "url": "https://vwealth.vn/co-nen-mua-co-phieu-tdm-nuoc-thu-dau-mot-khong-phan-tich/"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá bán buôn nước giảm, chưa được điều chỉnh tăng",
+        "en": "Lower wholesale water price, no approved increase",
+        "cn": "批发水价下调且未获上调"
+      },
+      "text": {
+        "vi": "Giá bán buôn nước bình quân trong 9 tháng 2026 giảm 15,4% so với cùng kỳ. Nếu giá bán cho Biwase tiếp tục thấp, tăng sản lượng có thể khó chuyển thành tăng doanh thu.",
+        "en": "The average wholesale water price fell 15.4% year on year in 9M 2026. If prices charged to Biwase stay low, higher volumes may fail to translate into revenue growth.",
+        "cn": "2026年前九个月批发水价均价同比下降15.4%。若对Biwase的批发价持续偏低，供水量增长可能难以带动收入增长。"
+      },
+      "sources": [
+        {
+          "publisher": "Nước Thủ Dầu Một",
+          "title": "Tài liệu ĐHĐCĐ thường niên 2026",
+          "date": "2026-03-24",
+          "url": "https://cdn.simplize.vn/simplizevn/report/TDM/Nghi_quyet_ai_hoi_ong_co_ong_thuong_nien_nam_2026_.pdf"
+        },
+        {
+          "publisher": "Nước Thủ Dầu Một",
+          "title": "Báo cáo tài chính quý III/2026",
+          "date": "2026-10-16",
+          "url": "https://cdn.simplize.vn/simplizevn/report/TDM/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf"
+        },
+        {
+          "publisher": "iShareInvest",
+          "title": "TDM quý III/2026: sản lượng, giá bán và lợi nhuận",
+          "url": "https://ishareinvest.com/vi/insights/stock-insights/2026/11/tdm-quy-iii2026-san-luong-nuoc-tang-18-va-bien-gop-len-447-nhung-gia-ban-buon-giam-15-cong-suat-gan-kin-va-loi-nhuan/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay và chi phí lãi tăng nhanh",
+        "en": "Debt and interest costs rising fast",
+        "cn": "债务与利息支出快速增加"
+      },
+      "text": {
+        "vi": "Nợ vay lên 853 tỷ đồng ngày 30/9/2026 từ 676 tỷ đầu năm, và chi phí lãi vay 9 tháng tăng từ 19 lên 36 tỷ đồng.",
+        "en": "Borrowings reached VND 853bn at 30 September 2026 from VND 676bn, and 9M interest rose from VND 19bn to VND 36bn.",
+        "cn": "借款从年初6760亿增至2026年9月30日的8530亿越南盾，前九个月利息由190亿增至360亿。"
+      },
+      "sources": [
+        {
+          "publisher": "Nước Thủ Dầu Một",
+          "title": "Báo cáo tài chính quý III/2026",
+          "date": "2026-10-16",
+          "url": "https://cdn.simplize.vn/simplizevn/report/TDM/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf"
+        },
+        {
+          "publisher": "iShareInvest",
+          "title": "TDM quý III/2026: sản lượng, giá bán và lợi nhuận",
+          "url": "https://ishareinvest.com/vi/insights/stock-insights/2026/11/tdm-quy-iii2026-san-luong-nuoc-tang-18-va-bien-gop-len-447-nhung-gia-ban-buon-giam-15-cong-suat-gan-kin-va-loi-nhuan/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận nhạy với cổ tức từ các khoản đầu tư",
+        "en": "Profit is sensitive to investee dividends",
+        "cn": "利润对被投资企业的股利较为敏感"
+      },
+      "text": {
+        "vi": "Cổ tức từ các khoản đầu tư ngành nước thường tập trung vào một số quý. Nếu doanh nghiệp góp vốn giảm hoặc hoãn chia cổ tức, lợi nhuận và dòng tiền có thể hụt kế hoạch.",
+        "en": "Dividends from water-sector investments are concentrated in a few quarters. If investees cut or defer payouts, profit and cash flow could fall short of plan.",
+        "cn": "水务投资股利通常集中在少数季度。若被投资企业减少或推迟分红，公司利润和现金流可能低于计划。"
+      },
+      "sources": [
+        {
+          "publisher": "Nước Thủ Dầu Một",
+          "title": "Báo cáo tài chính quý III/2026",
+          "date": "2026-10-16",
+          "url": "https://cdn.simplize.vn/simplizevn/report/TDM/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf"
+        },
+        {
+          "publisher": "iShareInvest",
+          "title": "TDM quý III/2026: sản lượng, giá bán và lợi nhuận",
+          "url": "https://ishareinvest.com/vi/insights/stock-insights/2026/11/tdm-quy-iii2026-san-luong-nuoc-tang-18-va-bien-gop-len-447-nhung-gia-ban-buon-giam-15-cong-suat-gan-kin-va-loi-nhuan/"
+        }
+      ]
+    }
+  ]
+}

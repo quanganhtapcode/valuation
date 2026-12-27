@@ -1,0 +1,175 @@
+{
+  "symbol": "HND",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu nửa đầu 2027 giảm so với hơn 6.080 tỷ đồng của nửa đầu 2026.",
+        "en": "H1 2027 revenue falls below the VND 6,080bn of H1 2026.",
+        "cn": "2027年上半年收入低于2026年上半年的60800亿越南盾。"
+      },
+      "title": {
+        "vi": "Huy động nhiệt điện tăng kéo doanh thu và lãi",
+        "en": "Higher dispatch lifts revenue and profit",
+        "cn": "发电调度增加带动收入和利润"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 đạt hơn 8.862 tỷ đồng, tăng 15%, lãi sau thuế 544 tỷ đồng, tăng 38%. Riêng quý III, sản lượng điện bán ra tăng thêm 268 triệu kWh và giá hợp đồng được điều chỉnh theo giá than.",
+        "en": "Revenue rose 15% to over VND 8,862bn in 9M 2026 and net profit 38% to VND 544bn. In Q3 alone, electricity sold increased by 268 million kWh and contract prices adjusted with coal costs.",
+        "cn": "2026年前九个月收入增长15%至逾88620亿越南盾，税后利润增长38%至5440亿越南盾。仅三季度售电量就增加2.68亿千瓦时，合同电价随煤价调整。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nhiệt điện Hải Phòng (HND) báo lãi quý 3 dù phải gánh hơn 114 tỷ đồng tiền bồi thường",
+          "date": "2026-10-22",
+          "url": "https://doanhnhan.baophapluat.vn/nhiet-dien-hai-phong-hnd-bao-lai-quy-3-du-phai-ganh-hon-114-ty-dong-tien-boi-thuong.html"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nhiệt điện Hải Phòng (HND) chốt quyền trả cổ tức tiền mặt",
+          "date": "2026-09-30",
+          "url": "https://doanhnhan.baophapluat.vn/nhiet-dien-hai-phong-hnd-chot-quyen-tra-co-tuc-tien-mat-loi-nhuan-ban-nien-vuot-ke-hoach-nam.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lợi nhuận gộp cả năm 2027 thấp hơn mức 5,6% của 2025.",
+        "en": "Full-year 2027 gross margin falls below 2025's 5.6%.",
+        "cn": "2027年全年毛利率低于2025年的5.6%。"
+      },
+      "title": {
+        "vi": "Máy móc dần hết khấu hao làm nhẹ giá thành",
+        "en": "Falling depreciation eases generation costs",
+        "cn": "折旧递减减轻发电成本"
+      },
+      "text": {
+        "vi": "Khấu hao máy móc giảm từ 447 tỷ đồng năm 2023 còn 140 tỷ đồng năm 2025 và được dự báo khoảng 130–135 tỷ đồng năm 2026. Máy móc của nhà máy Hải Phòng 2 tiến tới hết khấu hao, giúp chi phí còn giảm từ 2029.",
+        "en": "Machinery depreciation fell from VND 447bn in 2023 to VND 140bn in 2025 and is forecast at VND 130–135bn in 2026. Hai Phong 2 equipment is nearing full depreciation, which should lower costs further from 2029.",
+        "cn": "机器设备折旧从2023年的4470亿越南盾降至2025年的1400亿，预计2026年约1300至1350亿越南盾。海防二期设备接近提足折旧，有望从2029年起进一步降低成本。"
+      },
+      "sources": [
+        {
+          "publisher": "ABS",
+          "title": "HND: Triển vọng cải thiện nhờ nhu cầu điện tăng và chi phí tài chính thấp",
+          "date": "2026-03-13",
+          "url": "https://cdn.simplize.vn/simplizevn/report/HND/Trien_vong_cai_thien_nho_nhu_cau_ien_tang_va_chi_phi_tai_chinh_thap.pdf"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "Báo cáo cập nhật nhanh HND",
+          "date": "2025-12-25",
+          "url": "https://cdn.simplize.vn/simplizevn/report/HND/theo_doi_bao_cao_cap_nhat_nhanh_fpts_25_12_2025.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt cho năm 2026 thấp hơn 300 đồng/cổ phiếu.",
+        "en": "The cash dividend for 2026 is below VND 300 a share.",
+        "cn": "2026年度现金分红低于每股300越南盾。"
+      },
+      "title": {
+        "vi": "Không nợ vay, tiền mặt dồi dào để trả cổ tức",
+        "en": "No borrowings and ample cash for dividends",
+        "cn": "无借款，现金充裕可供分红"
+      },
+      "text": {
+        "vi": "Tại ngày 30/9/2026, công ty không còn dư nợ vay và có hơn 1.560 tỷ đồng tiền, tiền gửi, trên 20% tổng tài sản. Cổ tức năm 2025 bằng tiền 300 đồng/cổ phiếu, tổng cộng 150 tỷ đồng, được chi trả từ tháng 10/2026.",
+        "en": "At 30 September 2026 the company had no bank debt and over VND 1,560bn of cash and deposits, more than 20% of assets. The 2025 cash dividend of VND 300 a share, VND 150bn in total, was payable from October 2026.",
+        "cn": "截至2026年9月30日公司无银行借款，现金及存款逾15600亿越南盾，占总资产20%以上。2025年度现金分红每股300越南盾、共1500亿越南盾，自2026年10月起发放。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nhiệt điện Hải Phòng (HND) báo lãi quý 3 dù phải gánh hơn 114 tỷ đồng tiền bồi thường",
+          "date": "2026-10-22",
+          "url": "https://doanhnhan.baophapluat.vn/nhiet-dien-hai-phong-hnd-bao-lai-quy-3-du-phai-ganh-hon-114-ty-dong-tien-boi-thuong.html"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nhiệt điện Hải Phòng (HND) chốt quyền trả cổ tức tiền mặt",
+          "date": "2026-09-30",
+          "url": "https://doanhnhan.baophapluat.vn/nhiet-dien-hai-phong-hnd-chot-quyen-tra-co-tuc-tien-mat-loi-nhuan-ban-nien-vuot-ke-hoach-nam.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Điện khí cạnh tranh từ 2027",
+        "en": "Gas power competition from 2027",
+        "cn": "2027年起燃气电力竞争加剧"
+      },
+      "text": {
+        "vi": "Nguồn điện khí mới được dự báo làm sản lượng giảm khoảng 7,4% mỗi năm trong 2027–2028.",
+        "en": "New gas-fired supply is forecast to cut output by about 7.4% a year in 2027–2028.",
+        "cn": "新增气电供应预计令公司2027至2028年发电量每年下降约7.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "Báo cáo cập nhật nhanh HND",
+          "date": "2025-12-25",
+          "url": "https://cdn.simplize.vn/simplizevn/report/HND/theo_doi_bao_cao_cap_nhat_nhanh_fpts_25_12_2025.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bồi thường hợp đồng than, hết ưu đãi thuế và rủi ro giá than",
+        "en": "Coal-contract award, higher tax and coal prices",
+        "cn": "煤炭合同赔付、税率上升与煤价风险"
+      },
+      "text": {
+        "vi": "Tòa buộc bù giá than và lãi chậm trả hơn 114 tỷ đồng, thuế suất tăng từ 10% lên 20%, khiến lãi quý III/2026 chỉ còn 35 tỷ đồng.",
+        "en": "A court award of over VND 114bn on a coal contract and a tax rate up from 10% to 20% left Q3 2026 profit at only VND 35bn.",
+        "cn": "法院判令支付逾1140亿越南盾煤款差价及利息，且税率由10%升至20%，致2026年三季度利润仅350亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nhiệt điện Hải Phòng (HND) báo lãi quý 3 dù phải gánh hơn 114 tỷ đồng tiền bồi thường",
+          "date": "2026-10-22",
+          "url": "https://doanhnhan.baophapluat.vn/nhiet-dien-hai-phong-hnd-bao-lai-quy-3-du-phai-ganh-hon-114-ty-dong-tien-boi-thuong.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "Báo cáo cập nhật nhanh HND",
+          "date": "2025-12-25",
+          "url": "https://cdn.simplize.vn/simplizevn/report/HND/theo_doi_bao_cao_cap_nhat_nhanh_fpts_25_12_2025.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biến động lãnh đạo sau khi Tổng giám đốc bị khởi tố",
+        "en": "Leadership turmoil after the CEO was charged",
+        "cn": "总经理被起诉后管理层动荡"
+      },
+      "text": {
+        "vi": "Tổng giám đốc bị khởi tố, tạm giam ngày 21/5/2026 về hành vi làm giả tài liệu, sau đó công ty còn tiếp tục thay đổi nhân sự cấp cao.",
+        "en": "The CEO was charged and detained on 21 May 2026 for document forgery, and further senior leadership changes followed.",
+        "cn": "总经理于2026年5月21日因伪造文件被起诉羁押，此后公司高层继续调整。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Tổng giám đốc Nhiệt điện Hải Phòng bị khởi tố",
+          "url": "https://baodautu.vn/tong-giam-doc-nhiet-dien-hai-phong-bi-khoi-to-d604357.html"
+        },
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nhiệt điện Hải Phòng tiếp tục thay đổi nhân sự cấp cao",
+          "date": "2026-11-16",
+          "url": "https://doanhnhan.baophapluat.vn/nhiet-dien-hai-phong-hnd-tiep-tuc-thay-doi-nhan-su-cap-cao-du-kien-bau-moi-chu-tich-va-tong-giam-doc.html"
+        }
+      ]
+    }
+  ]
+}

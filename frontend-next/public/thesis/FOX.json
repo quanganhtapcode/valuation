@@ -1,0 +1,161 @@
+{
+  "symbol": "FOX",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý tăng dưới 10% so với cùng kỳ trong 2027 làm yếu luận điểm.",
+        "en": "Quarterly revenue growth below 10% year on year in 2027 weakens the thesis.",
+        "cn": "2027年单季收入同比增速低于10%则论点减弱。"
+      },
+      "title": {
+        "vi": "Băng rộng cố định tăng thuê bao và doanh thu mỗi thuê bao",
+        "en": "Fixed broadband grows subscribers and revenue per user",
+        "cn": "固网宽带用户与单用户收入双增"
+      },
+      "text": {
+        "vi": "Doanh thu thuần 9 tháng 2026 đạt 16.691 tỷ đồng, tăng 17%. Thị trường thuê bao cố định được dự báo tăng khoảng 4%/năm và doanh thu bình quân mỗi thuê bao khoảng 5%/năm trong 2026–2027 nhờ nâng tốc độ, bán kèm truyền hình, nhà thông minh và đám mây.",
+        "en": "Net revenue rose 17% to VND 16,691 bn in 9M 2026. In 2026–2027 the fixed broadband market is forecast to grow about 4% a year and revenue per user about 5%, helped by faster plans and bundled TV, smart-home and cloud services.",
+        "cn": "2026年前九个月净收入增长17%至166910亿越南盾。预计2026至2027年固网宽带用户市场年增约4%，单用户收入年增约5%，动力来自提速套餐及电视、智能家居、云服务捆绑销售。"
+      },
+      "sources": [
+        {
+          "publisher": "MBS Research",
+          "title": "Báo cáo cổ phiếu FOX: Triển vọng tăng trưởng bền vững",
+          "url": "https://image.tinnhanhchungkhoan.vn/Uploaded/2026/cqjwqcqdh/2026_03_23/baocaocapnhatfox-6415.pdf",
+          "date": "2026-03-23"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "FPT Telecom lãi hơn 11 tỷ đồng mỗi ngày",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/fpt-telecom-lai-hon-11-ty-dong-moi-ngay-35289189",
+          "date": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Giai đoạn 2 Trung tâm dữ liệu Quận 9 chưa vận hành vào cuối 2027 làm yếu luận điểm.",
+        "en": "District 9 data-centre phase 2 not operating by end-2027 would weaken the thesis.",
+        "cn": "到2027年底第九郡数据中心二期仍未运营则论点减弱。"
+      },
+      "title": {
+        "vi": "Mở rộng trung tâm dữ liệu đón nhu cầu đám mây và AI",
+        "en": "Data-centre expansion serves cloud and AI demand",
+        "cn": "扩建数据中心承接云与AI需求"
+      },
+      "text": {
+        "vi": "Công ty vận hành hơn 7.000 tủ rack và dành phần lớn 2.600 tỷ đồng vốn dự án trọng điểm năm 2026 cho trung tâm dữ liệu và hạ tầng viễn thông, gồm giai đoạn 2 tại Quận 9. Doanh thu mảng này được dự báo tăng khoảng 30%/năm trong 2026–2027.",
+        "en": "The company runs more than 7,000 racks and is putting most of VND 2,600 bn in 2026 key-project capex into data centres and telecom infrastructure, including District 9 phase 2. Data-centre revenue is forecast to grow about 30% a year in 2026–2027.",
+        "cn": "公司运营逾7000个机柜，2026年26000亿越南盾重点项目资本开支主要投向数据中心和通信基础设施，包括第九郡二期。预计2026至2027年数据中心收入年增约30%。"
+      },
+      "sources": [
+        {
+          "publisher": "MBS Research",
+          "title": "Báo cáo cổ phiếu FOX: Triển vọng tăng trưởng bền vững",
+          "url": "https://image.tinnhanhchungkhoan.vn/Uploaded/2026/cqjwqcqdh/2026_03_23/baocaocapnhatfox-6415.pdf",
+          "date": "2026-03-23"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ FPT Telecom: Mục tiêu lãi 5.100 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-fpt-telecom-fox-muc-tieu-lai-5-100-ty-dau-tu-san-xuat-chip-ai-va-hop-tac-chien-luoc-cung-starlink.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt dưới 20% mệnh giá trong năm tài chính 2026 làm yếu luận điểm.",
+        "en": "A cash dividend below 20% of par for financial year 2026 would weaken the thesis.",
+        "cn": "2026财年现金股利低于面值20%则论点减弱。"
+      },
+      "title": {
+        "vi": "Tiền gửi lớn tạo thu nhập và nguồn trả cổ tức",
+        "en": "Large deposits add income and support dividends",
+        "cn": "大额存款增收并支撑分红"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, đầu tư ngắn hạn giữ đến đáo hạn đạt 15.570 tỷ đồng, gần một nửa tổng tài sản; lãi tiền gửi và cho vay 9 tháng đạt 872 tỷ đồng, tăng 61%. Phương án 2025 gồm cổ tức 20% tiền mặt và 15% cổ phiếu.",
+        "en": "Short-term held-to-maturity investments reached VND 15,570 bn at end-Q3 2026, nearly half of assets, and 9M deposit and loan interest rose 61% to VND 872 bn. The 2025 payout plan was a 20% cash dividend plus a 15% stock dividend.",
+        "cn": "2026年三季度末短期持有至到期投资达155700亿越南盾，接近总资产一半；前九个月存贷利息收入增长61%至8720亿越南盾。2025年分配方案为20%现金股利加15%股票股利。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "FPT Telecom lãi hơn 11 tỷ đồng mỗi ngày",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/fpt-telecom-lai-hon-11-ty-dong-moi-ngay-35289189",
+          "date": "2026-10-27"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ FPT Telecom: Mục tiêu lãi 5.100 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-fpt-telecom-fox-muc-tieu-lai-5-100-ty-dau-tu-san-xuat-chip-ai-va-hop-tac-chien-luoc-cung-starlink.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá vốn tăng nhanh làm thu hẹp biên gộp",
+        "en": "Fast-rising costs squeeze gross margin",
+        "cn": "成本快速上升压缩毛利率"
+      },
+      "text": {
+        "vi": "Quý 3/2026, giá vốn tăng khoảng 39% trong khi doanh thu tăng 20%, khiến lợi nhuận gộp chỉ tăng 2%; xu hướng kéo dài sẽ làm chậm tăng trưởng lợi nhuận.",
+        "en": "In Q3 2026 cost of sales rose about 39% against 20% revenue growth, leaving gross profit up only 2%; if this persists, earnings growth will slow.",
+        "cn": "2026年三季度营业成本增长约39%，收入仅增20%，毛利只增2%；若持续，利润增长将放缓。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "FPT Telecom lãi hơn 11 tỷ đồng mỗi ngày",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/fpt-telecom-lai-hon-11-ty-dong-moi-ngay-35289189",
+          "date": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cạnh tranh từ Viettel, VNPT và mạng 5G",
+        "en": "Competition from Viettel, VNPT and 5G",
+        "cn": "Viettel、VNPT及5G的竞争"
+      },
+      "text": {
+        "vi": "Viettel, VNPT cạnh tranh mạnh và 5G ngày càng phổ biến có thể kìm tăng trưởng thuê bao cố định và giá cước khi thị trường dần bão hòa từ 2027.",
+        "en": "Strong rivalry from Viettel and VNPT and wider 5G use could cap fixed-line subscriber and price growth as the market matures from 2027.",
+        "cn": "Viettel和VNPT竞争激烈、5G日益普及，2027年起市场趋于饱和时，固网用户与资费增长可能受限。"
+      },
+      "sources": [
+        {
+          "publisher": "MBS Research",
+          "title": "Báo cáo cổ phiếu FOX: Triển vọng tăng trưởng bền vững",
+          "url": "https://image.tinnhanhchungkhoan.vn/Uploaded/2026/cqjwqcqdh/2026_03_23/baocaocapnhatfox-6415.pdf",
+          "date": "2026-03-23"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu tự do thấp, chưa đạt chuẩn công ty đại chúng",
+        "en": "Low free float falls short of public-company rules",
+        "cn": "自由流通股不足，未达公众公司标准"
+      },
+      "text": {
+        "vi": "Cổ đông nhỏ chỉ giữ khoảng 4,1% so với yêu cầu 10%; thanh khoản thấp và việc khắc phục có thể cần phát hành thêm hoặc cổ đông lớn thoái vốn.",
+        "en": "Minority holders own only about 4.1% against a 10% minimum; liquidity is thin and a fix may require new shares or sell-downs by major holders.",
+        "cn": "中小股东仅持股约4.1%，低于10%要求；流动性偏低，整改可能需要增发或大股东减持。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "FOX lãi nghìn tỷ nhưng FPT Telecom vẫn chưa đủ điều kiện duy trì công ty đại chúng",
+          "url": "https://stockbiz.vn/tin-tuc/fox-lai-nghin-ty-nhung-fpt-telecom-van-chua-du-dieu-kien-duy-tri-cong-ty-dai-chung/39905610"
+        }
+      ]
+    }
+  ]
+}

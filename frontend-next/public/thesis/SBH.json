@@ -1,0 +1,160 @@
+{
+  "symbol": "SBH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi lãi trước thuế 2027; thấp hơn 349 tỷ đồng của kế hoạch 2026 là tín hiệu suy yếu.",
+        "en": "Watch 2027 pre-tax profit; below the VND 349 billion 2026 plan would weaken this.",
+        "cn": "关注2027年税前利润；若低于2026年计划的3490亿越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Giá bán tốt giữ lợi nhuận khi doanh thu giảm",
+        "en": "Profit holds up while revenue dips",
+        "cn": "收入下降而利润保持增长"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 đạt 280 tỷ đồng, tăng 3,3% dù doanh thu giảm 7,3%; lãi trước thuế 351 tỷ đồng đã vượt kế hoạch năm. Giá thị trường được dự báo đạt 1.532 đồng/kWh năm 2027, hỗ trợ thu nhập trên mỗi kWh.",
+        "en": "After-tax profit for 9M 2026 was VND 280 billion, up 3.3% despite 7.3% lower revenue, and pre-tax profit of 351 billion already beat the full-year plan. The market price is forecast at VND 1,532/kWh in 2027, supporting earnings per kWh.",
+        "cn": "2026年前九个月税后利润2800亿越南盾，收入下降7.3%的情况下仍增长3.3%；税前利润3510亿越南盾已超全年计划。2027年市场电价预计为每度1532越南盾，有利于单位发电收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Thủy điện Sông Ba Hạ chốt tạm ứng cổ tức hơn 124 tỷ ngay dịp đầu năm mới",
+          "url": "https://vietstock.vn/2026/12/thuy-dien-song-ba-ha-chot-tam-ung-co-tuc-hon-124-ty-ngay-dip-dau-nam-moi-738-1521197.htm"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "El Nino tiếp sức cho cổ phiếu điện than",
+          "date": "2026-10-05",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/el-nino-tiep-suc-cho-co-phieu-dien-than-35287838"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi tiền gửi cuối 2027; giảm dưới 500 tỷ đồng mà không có dự án mới là tín hiệu yếu.",
+        "en": "Watch deposits at end-2027; below VND 500 billion without new projects would weaken this.",
+        "cn": "关注2027年末存款；若降至5000亿越南盾以下且无新项目，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Không vay nợ, tiền gửi lớn sinh lãi",
+        "en": "No bank debt and large interest-earning deposits",
+        "cn": "无银行借款且大额存款生息"
+      },
+      "text": {
+        "vi": "Cuối 2025 công ty không có vay tài chính và giữ khoảng 873 tỷ đồng chủ yếu là tiền gửi, trên tổng tài sản 2.215 tỷ đồng. Khoản này tạo thu nhập lãi trong 2026–2027 và là đệm cho năm ít nước.",
+        "en": "At end-2025 the company had no financial borrowings and held about VND 873 billion, mostly deposits, out of 2,215 billion total assets. This earns interest through 2026–2027 and cushions dry years.",
+        "cn": "2025年末公司无金融借款，持有约8730亿越南盾以存款为主的投资，总资产为22150亿越南盾。该资金在2026至2027年带来利息收入，并缓冲枯水年份。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Lợi nhuận Thủy điện Sông Ba Hạ tăng gấp đôi, đem 870 tỷ đi gửi ngân hàng",
+          "date": "2026-01-21",
+          "url": "https://nguoiquansat.vn/loi-nhuan-thuy-dien-song-ba-ha-tang-gap-doi-dem-870-ty-di-gui-ngan-hang-269959.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi cổ tức năm 2027; dưới 15% mệnh giá là tín hiệu suy yếu.",
+        "en": "Watch the 2027 dividend; below 15% of par would weaken this.",
+        "cn": "关注2027年度分红；若低于面值15%，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Cổ tức tiền mặt từ dòng tiền phát điện",
+        "en": "Cash dividends backed by generation cash",
+        "cn": "发电现金流支撑现金分红"
+      },
+      "text": {
+        "vi": "Công ty tạm ứng cổ tức 2026 tỷ lệ 10%, khoảng 124 tỷ đồng, chốt quyền cuối tháng 12/2026, trong kế hoạch cả năm 15%. Đợt còn lại của năm 2025 tỷ lệ 15% có ngày chốt quyền trong tháng 10/2026.",
+        "en": "A 10% interim dividend for 2026, about VND 124 billion, goes ex-rights at end-December 2026 against a 15% full-year plan. The final 15% tranche for 2025 had its record date in October 2026.",
+        "cn": "公司派发2026年度10%中期股息，约1240亿越南盾，2026年12月底除权，全年计划为15%。2025年度剩余的15%股息登记日在2026年10月。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Thủy điện Sông Ba Hạ chốt tạm ứng cổ tức hơn 124 tỷ ngay dịp đầu năm mới",
+          "url": "https://vietstock.vn/2026/12/thuy-dien-song-ba-ha-chot-tam-ung-co-tuc-hon-124-ty-ngay-dip-dau-nam-moi-738-1521197.htm"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Thủy điện Sông Ba Hạ chi hơn 186 tỷ đồng trả cổ tức",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-song-ba-ha-sbh-chi-hon-186-ty-dong-tra-co-tuc-dai-co-dong-evngenco2-huong-loi-lon.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Điều tra việc xả lũ tháng 11/2025",
+        "en": "Probe into the November 2025 flood release",
+        "cn": "2025年11月泄洪调查"
+      },
+      "text": {
+        "vi": "Bộ Công an đã vào cuộc điều tra việc xả lũ giữa trận lũ tháng 11/2025 làm 113 người chết; kết luận bất lợi có thể kéo theo trách nhiệm pháp lý và bồi thường.",
+        "en": "Police opened a probe into the plant's water release during the November 2025 floods that killed 113 people; an adverse finding could bring liability and compensation.",
+        "cn": "公安部已介入调查2025年11月造成113人死亡的洪灾期间该电站的泄洪行为；若结论不利，或带来法律责任与赔偿。"
+      },
+      "sources": [
+        {
+          "publisher": "Tuổi Trẻ",
+          "title": "Mưa lũ tại Đắk Lắk làm 113 người chết, Bộ Công an đang điều tra xả lũ của thủy điện Sông Ba Hạ",
+          "date": "2025-12-19",
+          "url": "https://tuoitre.vn/mua-lu-tai-dak-lak-lam-113-nguoi-chet-bo-cong-an-dang-dieu-tra-xa-lu-cua-thuy-dien-song-ba-ha-20251219191239907.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Sản lượng phụ thuộc thủy văn",
+        "en": "Output hinges on rainfall",
+        "cn": "发电量取决于来水"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 đặt sản lượng 619 triệu kWh, giảm 23,9%, và lãi trước thuế giảm 48%; El Niño có thể kéo dài đến tháng 6/2027.",
+        "en": "The 2026 plan set output at 619 million kWh, down 23.9%, with pre-tax profit down 48%; El Niño could last until June 2027.",
+        "cn": "2026年计划发电6.19亿度，下降23.9%，税前利润计划下降48%；厄尔尼诺可能持续到2027年6月。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Thủy điện Sông Ba Hạ chốt tạm ứng cổ tức hơn 124 tỷ ngay dịp đầu năm mới",
+          "url": "https://vietstock.vn/2026/12/thuy-dien-song-ba-ha-chot-tam-ung-co-tuc-hon-124-ty-ngay-dip-dau-nam-moi-738-1521197.htm"
+        },
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Công suất chưa tăng trong vài năm tới",
+        "en": "No capacity growth for several years",
+        "cn": "未来数年装机难有增长"
+      },
+      "text": {
+        "vi": "Dự án mở rộng 30 MW chỉ đặt mục tiêu vận hành giai đoạn 2031–2035, còn điện mặt trời nổi 220 MWp mới ở bước hoàn thiện đề xuất đầu tư.",
+        "en": "The 30 MW expansion targets operation only in 2031–2035, and the 220 MWp floating solar plan is still at the investment-proposal stage.",
+        "cn": "30兆瓦扩建项目目标投运期为2031至2035年，220兆瓦峰水面光伏仍在完善投资建议阶段。"
+      },
+      "sources": [
+        {
+          "publisher": "VIR",
+          "title": "Hydropower sector cautious as La Nina impact fades",
+          "date": "2026-03-13",
+          "url": "https://vir.com.vn/hydropower-sector-cautious-as-la-nina-impact-fades-148490.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "symbol": "PLX",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Nghị định mới chưa có hiệu lực trong nửa đầu 2027, hoặc lãi gộp mỗi lít cả năm không tăng.",
+        "en": "The decree is not in force by mid-2027, or 2027 gross profit per litre fails to rise.",
+        "cn": "到2027年年中新法令仍未生效，或全年每升毛利未提升。"
+      },
+      "title": {
+        "vi": "Nghị định mới và xăng E10 nâng lãi gộp mỗi lít",
+        "en": "New fuel decree and E10 lift gross profit per litre",
+        "cn": "新燃油法令与E10汽油提升每升毛利"
+      },
+      "text": {
+        "vi": "Chi phí và lợi nhuận định mức của xăng E10 là 1.550 đồng/lít, cao hơn RON95 7,6%. Cùng cơ chế giá mới, lãi gộp mỗi lít được dự báo tăng 7% trong 2027 và lãi ròng cốt lõi tăng khoảng 48% dù sản lượng đi ngang.",
+        "en": "The regulated cost-and-profit allowance for E10 is VND1,550 a litre, 7.6% above RON95. With new pricing rules, gross profit per litre is forecast to rise 7% in 2027 and core net profit about 48% on flat volumes.",
+        "cn": "E10汽油的定额成本与利润为每升1,550越南盾，比RON95高7.6%。叠加新定价机制，预计2027年每升毛利增长7%，在销量持平下核心净利润增长约48%。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Nghị định xăng dầu mới và xăng E10 dự kiến thúc đẩy lợi nhuận (PLX)",
+          "date": "2026-10-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/22453"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Ban hành Nghị định kinh doanh xăng dầu mới trong tháng 12/2026",
+          "url": "https://mekongasean.vn/ban-hanh-nghi-dinh-kinh-doanh-xang-dau-moi-trong-thang-122026-62955.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng bán trong nước năm 2027 giảm so với 2026.",
+        "en": "Domestic sales volume in 2027 falls below 2026.",
+        "cn": "2027年国内销量低于2026年。"
+      },
+      "title": {
+        "vi": "Thị phần tăng trên nền sản lượng cao",
+        "en": "Market share gains on a higher volume base",
+        "cn": "销量基数抬升，市场份额扩大"
+      },
+      "text": {
+        "vi": "Sản lượng trong nước năm 2026 được dự báo tăng 15% lên 13,1 triệu m³, đưa thị phần lên 44,6%, thêm 1,5 điểm phần trăm. Mạng lưới khoảng 2.950 trạm sở hữu, dự kiến mở thêm khoảng 55 trạm mỗi năm, giúp giữ sản lượng này.",
+        "en": "Domestic volume is forecast to rise 15% to 13.1 million m³ in 2026, lifting market share 1.5 points to 44.6%. About 2,950 company-owned stations, with around 55 more expected each year, help defend that base.",
+        "cn": "预计2026年国内销量增长15%至1,310万立方米，市场份额提高1.5个百分点至44.6%。约2,950座自营加油站，预计每年再增约55座，有助于守住销量。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Nghị định xăng dầu mới và xăng E10 dự kiến thúc đẩy lợi nhuận (PLX)",
+          "date": "2026-10-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/22453"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt của năm 2027 vẫn ở mức 1.200 đồng/cổ phiếu hoặc thấp hơn.",
+        "en": "The 2027 cash dividend stays at VND1,200 a share or lower.",
+        "cn": "2027年度现金股息仍为每股1,200越南盾或更低。"
+      },
+      "title": {
+        "vi": "Tiền mặt ròng tạo dư địa tăng cổ tức",
+        "en": "Net cash leaves room for higher dividends",
+        "cn": "净现金状况为提高分红留出空间"
+      },
+      "text": {
+        "vi": "Doanh nghiệp ở trạng thái tiền mặt ròng, bằng khoảng 30% vốn chủ sở hữu trong 2026, và đã bán xong 23,3 triệu cổ phiếu quỹ. Cổ tức tiền mặt được dự báo tăng từ 1.200 đồng lên 2.000 đồng/cổ phiếu trong 2027.",
+        "en": "The group holds net cash, about 30% of equity in 2026, and has sold all 23.3 million treasury shares. The cash dividend is forecast to rise from VND1,200 to VND2,000 a share in 2027.",
+        "cn": "公司处于净现金状态，2026年约为股东权益的30%，并已售完2,330万股库存股。预计2027年每股现金股息由1,200越南盾升至2,000越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Nghị định xăng dầu mới và xăng E10 dự kiến thúc đẩy lợi nhuận (PLX)",
+          "date": "2026-10-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/22453"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá dầu biến động gây lỗ tồn kho",
+        "en": "Oil price swings can cause inventory losses",
+        "cn": "油价波动可能造成库存亏损"
+      },
+      "text": {
+        "vi": "Giá dầu đảo chiều mạnh buộc trích lập tồn kho và ép biên lãi, như quý I/2026 công ty lỗ ròng 662 tỷ đồng.",
+        "en": "Sharp oil price moves force inventory provisions and squeeze margins, as in Q1 2026 when the group lost VND662 bn.",
+        "cn": "油价剧烈波动会迫使计提存货跌价并挤压利润，2026年一季度公司即净亏6,620亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý 2/2026 – OIL",
+          "date": "2026-08-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/21436"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "Nghị định xăng dầu mới và xăng E10 dự kiến thúc đẩy lợi nhuận (PLX)",
+          "date": "2026-10-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/22453"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nghị định mới chậm hoặc kém thuận lợi",
+        "en": "The new decree could slip or disappoint",
+        "cn": "新法令可能推迟或不及预期"
+      },
+      "text": {
+        "vi": "Đến cuối tháng 12/2026 nghị định vẫn là dự thảo; nếu chậm hoặc công thức giá kém hơn, lãi năm 2027 khó tăng như dự báo.",
+        "en": "The decree was still a draft in late December 2026; a delay or a tighter price formula would undercut the 2027 profit rebound.",
+        "cn": "截至2026年12月下旬法令仍为草案；若推迟或定价公式更严，2027年盈利回升将受影响。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Ban hành Nghị định kinh doanh xăng dầu mới trong tháng 12/2026",
+          "url": "https://mekongasean.vn/ban-hanh-nghi-dinh-kinh-doanh-xang-dau-moi-trong-thang-122026-62955.html"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "Nghị định xăng dầu mới và xăng E10 dự kiến thúc đẩy lợi nhuận (PLX)",
+          "date": "2026-10-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/22453"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đối thủ mới và xe điện gây sức ép lên sản lượng",
+        "en": "A new rival and electric vehicles may erode volumes",
+        "cn": "新竞争者与电动车或侵蚀销量"
+      },
+      "text": {
+        "vi": "Vingroup đã tham gia lập công ty xăng dầu với vốn dự kiến 1.000 tỷ đồng, và xe điện có thể làm nhu cầu xăng đi ngang từ 2028-2030.",
+        "en": "Vingroup has co-founded a fuel company with planned capital of VND1 trillion, and electric vehicles may flatten fuel demand by 2028-2030.",
+        "cn": "Vingroup已参与设立拟注册资本1万亿越南盾的油气公司，电动车可能使燃油需求在2028至2030年停滞。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Nghị định xăng dầu mới và xăng E10 dự kiến thúc đẩy lợi nhuận (PLX)",
+          "date": "2026-10-06",
+          "url": "https://finance.vietstock.vn/downloadedoc/22453"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Petrolimex expects record revenue, profit drop in 2026 amid energy transition pressures",
+          "date": "2026-04-06",
+          "url": "https://theinvestor.vn/petrolimex-expects-record-revenue-profit-drop-in-2026-amid-energy-transition-pressures-d18784.html"
+        }
+      ]
+    }
+  ]
+}

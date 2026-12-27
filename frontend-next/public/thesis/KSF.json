@@ -1,0 +1,170 @@
+{
+  "symbol": "KSF",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Số dư người mua trả trước giảm mà doanh thu bàn giao không tăng tương ứng.",
+        "en": "Advances shrink without a matching rise in handover revenue.",
+        "cn": "预收款下降而交付收入未相应增长。"
+      },
+      "title": {
+        "vi": "Hơn 32.000 tỷ đồng khách trả trước chờ bàn giao",
+        "en": "Over VND 32 trillion of advances await handover",
+        "cn": "逾32万亿越南盾预收款待交房"
+      },
+      "text": {
+        "vi": "Người mua trả trước hơn 32.000 tỷ đồng tại 30/9/2026, tăng hơn 7.500 tỷ đồng từ đầu năm. Khi các căn đã bán được bàn giao trong 2026–2027, khoản này chuyển thành doanh thu và giảm nhu cầu vốn vay để hoàn thiện dự án.",
+        "en": "Buyer advances topped VND 32 trillion at 30 September 2026, up more than VND 7.5 trillion this year. As sold units are handed over in 2026–2027, they turn into revenue and reduce the need to borrow to finish projects.",
+        "cn": "截至2026年9月30日购房预收款超32万亿越南盾，较年初增逾7.5万亿。已售房屋在2026至2027年交付时转为收入，也降低项目收尾的借款需求。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Tập đoàn Sunshine (KSF): lợi nhuận 9 tháng vượt 5.900 tỷ đồng, nhận trước 32.000 tỷ từ khách hàng",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-sunshine-ksf-loi-nhuan-9-thang-vuot-5-900-ty-dong-nhan-truoc-32-000-ty-tu-khach-hang.html"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Sunshine Group (KSF) báo lãi trước thuế 9 tháng hơn 5.900 tỷ đồng, tăng tốc bàn giao các dự án trọng điểm",
+          "url": "https://www.tinnhanhchungkhoan.vn/sunshine-group-ksf-bao-lai-truoc-thue-9-thang-hon-5900-ty-dong-tang-toc-ban-giao-cac-du-an-trong-diem-post400522.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Noble Crystal Tây Hồ chưa bắt đầu bàn giao trong năm 2027.",
+        "en": "Noble Crystal Tay Ho handovers do not start during 2027.",
+        "cn": "2027年内Noble Crystal仍未开始交付。"
+      },
+      "title": {
+        "vi": "Các dự án Noble bước vào giai đoạn bàn giao",
+        "en": "Noble projects move into handover",
+        "cn": "Noble系列项目进入交付期"
+      },
+      "text": {
+        "vi": "Doanh thu nửa đầu 2026 đạt gần 11.700 tỷ đồng, gấp khoảng 18 lần cùng kỳ. Ba dự án Noble Palace được kỳ vọng mang về gần 140.000 tỷ đồng; thêm Noble Crystal Tây Hồ, bàn giao từ quý 2/2027, tổng quy mô lên gần 185.000 tỷ đồng.",
+        "en": "H1 2026 revenue was nearly VND 11,700 bn, about 18 times a year earlier. Three Noble Palace projects are expected to bring nearly VND 140 trillion; adding Noble Crystal Tay Ho, due from Q2 2027, takes the total near VND 185 trillion.",
+        "cn": "2026年上半年收入近117000亿越南盾，约为上年同期18倍。三个Noble Palace项目预计带来近140万亿越南盾；加上2027年二季度起交付的Noble Crystal，总额近185万亿。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Sunshine Group (KSF) tăng tốc bàn giao 3 dự án tại Hà Nội",
+          "date": "2026-07-29",
+          "url": "https://nguoiquansat.vn/sunshine-group-ksf-tang-toc-ban-giao-3-du-an-tai-ha-noi-du-kien-thu-gan-140-000-ty-dong-307021.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Bắc Thăng Long chưa khởi công hoặc mở bán trước cuối 2027.",
+        "en": "Bac Thang Long has not started construction or sales by end-2027.",
+        "cn": "到2027年底北升龙项目仍未开工或开售。"
+      },
+      "title": {
+        "vi": "Quỹ dự án mới nối tiếp chu kỳ bàn giao",
+        "en": "New projects extend the pipeline",
+        "cn": "新项目接续开发周期"
+      },
+      "text": {
+        "vi": "Liên danh có Sunshine được duyệt quy hoạch 1/500 và chủ trương đầu tư đô thị Bắc Thăng Long ngày 30/10/2026. Kế hoạch 2026 còn nắm thêm dự án ở Hà Nội, TP.HCM và Đồng Nai, hướng tới khoảng 20.000 căn hộ cho người mua ở thực.",
+        "en": "A consortium including Sunshine won planning and investment approval for the Bac Thang Long township on 30 October 2026. The 2026 plan also adds projects in Hanoi, Ho Chi Minh City and Dong Nai, targeting about 20,000 homes for end users.",
+        "cn": "Sunshine参与的联合体于2026年10月30日获得北升龙城区1/500规划及投资主张批准。2026年计划还收购河内、胡志明市和同奈项目，面向自住需求开发约2万套住房。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Sunshine Group (KSF) báo lãi trước thuế 9 tháng hơn 5.900 tỷ đồng, tăng tốc bàn giao các dự án trọng điểm",
+          "url": "https://www.tinnhanhchungkhoan.vn/sunshine-group-ksf-bao-lai-truoc-thue-9-thang-hon-5900-ty-dong-tang-toc-ban-giao-cac-du-an-trong-diem-post400522.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Vietnam's major developer Sunshine targets 34% profit hike in 2026",
+          "url": "https://theinvestor.vn/vietnams-major-developer-sunshine-targets-34-profit-hike-in-2026-as-expansion-drive-accelerates-d18690.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Sunshine lên kế hoạch lãi 15.000 tỷ, thâu tóm loạt dự án và rục rịch chuyển sàn HoSE",
+          "date": "2026-03-25",
+          "url": "https://cafef.vn/ong-lon-bat-dong-san-sunshine-len-ke-hoach-lai-15000-ty-don-dap-thau-tom-loat-du-an-tu-bac-vao-nam-va-ruc-rich-chuyen-san-hose-188260325071725186.chn"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Cho vay không tài sản bảo đảm quy mô lớn",
+        "en": "Large unsecured lending",
+        "cn": "大额无担保放款"
+      },
+      "text": {
+        "vi": "Tại 30/9/2026, công ty cho vay hơn 23.100 tỷ đồng không tài sản bảo đảm, kỳ hạn 12 tháng; chậm thu hồi sẽ gây tổn thất và thiếu vốn cho dự án.",
+        "en": "At 30 September 2026 it had over VND 23.1 trillion of unsecured 12-month loans out; slow recovery would mean losses and less cash for projects.",
+        "cn": "截至2026年9月30日无担保放款超23.1万亿越南盾，期限12个月；回收迟缓将造成损失并挤占项目资金。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "Sunshine Group lãi ròng hơn 4.800 tỷ trong 9 tháng, cho vay hơn 23.000 tỷ",
+          "date": "2026-11-03",
+          "url": "https://vietnambiz.vn/sunshine-group-lai-rong-hon-4800-ty-trong-9-thang-cho-vay-hon-23000-ty-2026113165413388.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dư nợ vay cao so với tiền mặt",
+        "en": "Debt is high relative to cash",
+        "cn": "债务相对现金偏高"
+      },
+      "text": {
+        "vi": "Nợ vay khoảng 36.100 tỷ đồng trong khi tiền chỉ 1.348 tỷ đồng tại cuối quý 3/2026, nên phụ thuộc vào tiến độ thu tiền và đảo nợ.",
+        "en": "Borrowings were about VND 36.1 trillion against only VND 1,348 bn of cash at end-Q3 2026, leaving it reliant on collections and refinancing.",
+        "cn": "2026年三季度末借款约36.1万亿越南盾，而现金仅13480亿，依赖回款与再融资。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "Sunshine Group lãi ròng hơn 4.800 tỷ trong 9 tháng, cho vay hơn 23.000 tỷ",
+          "date": "2026-11-03",
+          "url": "https://vietnambiz.vn/sunshine-group-lai-rong-hon-4800-ty-trong-9-thang-cho-vay-hon-23000-ty-2026113165413388.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận 9 tháng còn xa kế hoạch năm",
+        "en": "Nine-month profit is far from the annual plan",
+        "cn": "前九个月利润远低于全年目标"
+      },
+      "text": {
+        "vi": "Lãi trước thuế 9 tháng 5.903 tỷ đồng, chưa bằng 40% kế hoạch 15.000 tỷ đồng, và gần như không tăng thêm trong quý 3 so với nửa đầu năm.",
+        "en": "Nine-month pre-tax profit of VND 5,903 bn was under 40% of the VND 15,000 bn plan, with almost nothing added in Q3 after the first half.",
+        "cn": "前九个月税前利润59030亿越南盾，不足15万亿目标的40%，三季度几乎没有新增。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Sunshine Group (KSF) báo lãi trước thuế 9 tháng hơn 5.900 tỷ đồng, tăng tốc bàn giao các dự án trọng điểm",
+          "url": "https://www.tinnhanhchungkhoan.vn/sunshine-group-ksf-bao-lai-truoc-thue-9-thang-hon-5900-ty-dong-tang-toc-ban-giao-cac-du-an-trong-diem-post400522.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Tập đoàn Sunshine (KSF): lợi nhuận 9 tháng vượt 5.900 tỷ đồng, nhận trước 32.000 tỷ từ khách hàng",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-sunshine-ksf-loi-nhuan-9-thang-vuot-5-900-ty-dong-nhan-truoc-32-000-ty-tu-khach-hang.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Sunshine lên kế hoạch lãi 15.000 tỷ, thâu tóm loạt dự án và rục rịch chuyển sàn HoSE",
+          "date": "2026-03-25",
+          "url": "https://cafef.vn/ong-lon-bat-dong-san-sunshine-len-ke-hoach-lai-15000-ty-don-dap-thau-tom-loat-du-an-tu-bac-vao-nam-va-ruc-rich-chuyen-san-hose-188260325071725186.chn"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "symbol": "HDB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Hạn mức tín dụng rộng giúp tăng tài sản sinh lãi",
+        "en": "Credit quota gives HDB room to expand earning assets",
+        "cn": "信贷额度支持生息资产扩张"
+      },
+      "text": {
+        "vi": "Sau nhận chuyển giao bắt buộc Đông Á, HDB có dư địa cấp tín dụng cao. Dư nợ ngân hàng mẹ tăng 26% trong 9 tháng 2026, hơn gấp đôi mức 11,6% toàn hệ thống. Nếu ngân hàng huy động đủ vốn cho giải ngân trong 2027, tài sản sinh lãi tăng có thể hỗ trợ lợi nhuận.",
+        "en": "After taking over DongA Bank, HDB has room for faster lending. Parent-bank loans rose 26% in 9M 2026, more than double system growth of 11.6%. If funding keeps pace with disbursements in 2027, more earning assets would support profit.",
+        "cn": "承接DongA Bank后，HDB获得较大的信贷空间。2026年前九个月母行贷款增长26%，超过全行业11.6%的两倍。若2027年资金可支持放贷，生息资产增加有望支撑盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "HDB Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/hdb-q3-earnings-trail-on-nim-compression-provision-spike-despite-strong-loans-growth-earnings-flash"
+        },
+        {
+          "publisher": "Pinetree Research",
+          "title": "Triển vọng ngành ngân hàng 2027",
+          "url": "https://pinetree.vn/wp-content/uploads/2026/12/261223_Loi-nhuan-du-bao-di-ngang-do-NIM-giam-va-chi-phi-du-phong-tang_Bao-cao-nganh.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng dư nợ ngân hàng mẹ so với toàn hệ thống. Nếu không còn vượt hệ thống trong 2027, lợi thế hạn mức suy yếu.",
+        "en": "Track 2027 parent-bank loan growth against the system. Growth at or below system pace would weaken the quota advantage.",
+        "cn": "跟踪2027年母行贷款增速。若未超过全行业，额度优势减弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "HD Securities bổ sung nguồn lợi nhuận ngoài ngân hàng",
+        "en": "HD Securities broadens group earnings",
+        "cn": "HD Securities拓宽集团盈利来源"
+      },
+      "text": {
+        "vi": "HD Securities, HDB sở hữu 90%, đạt 2.200 tỷ đồng lợi nhuận trước thuế 9 tháng 2026, tăng 265,1%. Cho vay ký quỹ tăng từ 1.800 lên 11.000 tỷ đồng cuối quý 3. Thu nhập cho vay và bảo lãnh phát hành có thể duy trì đóng góp ngoài ngân hàng trong 2027.",
+        "en": "HDB’s 90%-owned HD Securities posted VND 2.2 trillion of pre-tax profit in 9M 2026, up 265.1%. Its margin book rose from VND 1.8 trillion at end-2025 to VND 11 trillion at end-Q3. Lending and underwriting can sustain non-bank earnings in 2027.",
+        "cn": "HDB持股90%的HD Securities在2026年前九个月实现税前利润2.2万亿越南盾，同比增长265.1%。融资余额由2025年底的1.8万亿升至第三季度末的11万亿越南盾。融资和承销业务有望支撑2027年非银行盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "HDB Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/hdb-q3-earnings-trail-on-nim-compression-provision-spike-despite-strong-loans-growth-earnings-flash"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lợi nhuận trước thuế HD Securities trong 9 tháng 2027. Thấp hơn 2.200 tỷ đồng cho thấy đóng góp suy yếu.",
+        "en": "Track HD Securities’ 9M 2027 pre-tax profit. A result below VND 2.2 trillion would signal a weaker contribution.",
+        "cn": "跟踪HD Securities在2027年前九个月的税前利润。若低于2.2万亿越南盾则贡献减弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Chuyển đổi trái phiếu tăng dư địa vốn cấp 1",
+        "en": "Bond conversion can replenish equity capital",
+        "cn": "债券转股有望补充核心资本"
+      },
+      "text": {
+        "vi": "Tỷ lệ an toàn vốn giảm từ 16,7% cuối 2025 xuống 13,9% cuối quý 3/2026. Việc chuyển đổi 165 triệu USD trái phiếu, với thời hạn gia hạn tới tháng 5/2027, có thể tăng vốn chủ sở hữu và hỗ trợ đầu tư vào tài sản sinh lãi.",
+        "en": "Capital adequacy fell from 16.7% at end-2025 to 13.9% at end-Q3 2026. Converting USD 165 million of bonds, with the deadline extended to May 2027, could replenish equity and support growth in earning assets.",
+        "cn": "资本充足率由2025年底的16.7%降至2026年第三季度末的13.9%。1.65亿美元债券转股期限延至2027年5月，若完成转股可补充权益资本并支持生息资产增长。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "HDB Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261119_HDB_Earnings_Update_Q3_2026.pdf"
+        },
+        {
+          "publisher": "HDB Securities",
+          "title": "Bản tin thị trường ngày 23/12/2026",
+          "url": "https://hdbs.vn/wp-content/uploads/2026/12/HDS_Ban-tin-thi-truong-sang-23.12.2026.pdf"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi hoàn tất chuyển đổi. Nếu chưa chuyển đổi cuối tháng 5/2027, vốn chủ bổ sung sẽ đến chậm hơn dự kiến.",
+        "en": "Track the bond conversion. No completion by end-May 2027 would delay the anticipated equity increase.",
+        "cn": "跟踪转股进度。若2027年5月底仍未完成，预期的股本补充将推迟。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu tăng cùng dư nợ",
+        "en": "Bad loans could rise with rapid lending",
+        "cn": "贷款快速扩张可能推高不良率"
+      },
+      "text": {
+        "vi": "Nợ xấu theo thuyết minh đạt 3,42% cuối quý 3/2026, với tỷ lệ bao phủ 46%. Nếu nợ xấu vượt mốc này trong 2027, chi phí dự phòng có thể tăng tiếp.",
+        "en": "The financial-statement NPL ratio reached 3.42% at end-Q3 2026 with 46% coverage. If NPLs exceed that level in 2027, provision costs could rise further.",
+        "cn": "财报附注口径的不良率于2026年第三季度末达3.42%，拨备覆盖率为46%。若2027年不良率超过该水平，拨备成本可能继续增加。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "HDB Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/hdb-q3-earnings-trail-on-nim-compression-provision-spike-despite-strong-loans-growth-earnings-flash"
+        },
+        {
+          "publisher": "Mirae Asset",
+          "title": "HDB Q3 2026 earnings update",
+          "url": "https://masvn.com/api/attachment/file/1793702032363-HDB_EarningsUpdate_EN_3Q26.pdf"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "HDB Q3 2026 earnings update",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/11/20261119_HDB_Earnings_Update_Q3_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Huy động giá cao làm hẹp biên lãi",
+        "en": "Costly funding can further compress margins",
+        "cn": "高成本融资可能继续挤压息差"
+      },
+      "text": {
+        "vi": "Chi phí vốn quý 3/2026 tăng lên 6,8%, kéo NIM quý xuống 3,81%. Nếu chi phí vốn tăng tiếp trong 2027, thu nhập lãi có thể tăng chậm hơn dư nợ.",
+        "en": "Funding costs rose to 6.8% in Q3 2026 as quarterly NIM fell to 3.81%. Further funding cost increases in 2027 could cause net interest income to lag loan growth.",
+        "cn": "2026年第三季度资金成本升至6.8%，季度净息差降至3.81%。若2027年资金成本继续攀升，净利息收入增速可能低于贷款增速。"
+      },
+      "sources": [
+        {
+          "publisher": "Mirae Asset",
+          "title": "HDB Q3 2026 earnings update",
+          "url": "https://masvn.com/api/attachment/file/1793702032363-HDB_EarningsUpdate_EN_3Q26.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành cổ phiếu có thể pha loãng EPS",
+        "en": "Share issuance can dilute EPS",
+        "cn": "新增股份可能摊薄每股收益"
+      },
+      "text": {
+        "vi": "Ngoài chuyển đổi trái phiếu, HDB dự kiến phát hành riêng lẻ tối đa 600 triệu cổ phiếu. Nếu lợi nhuận tăng chậm hơn số cổ phiếu bình quân sau phát hành, EPS sẽ giảm.",
+        "en": "HDB plans to place up to 600 million shares alongside the bond conversion. If profit grows more slowly than weighted-average shares after issuance, EPS will fall.",
+        "cn": "除债券转股外，HDB计划定向发行最多6亿股。若发行后利润增速低于加权平均股数增速，每股收益将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Pinetree Research",
+          "title": "Triển vọng ngành ngân hàng 2027",
+          "url": "https://pinetree.vn/wp-content/uploads/2026/12/261223_Loi-nhuan-du-bao-di-ngang-do-NIM-giam-va-chi-phi-du-phong-tang_Bao-cao-nganh.pdf"
+        },
+        {
+          "publisher": "HDB Securities",
+          "title": "Bản tin thị trường ngày 23/12/2026",
+          "url": "https://hdbs.vn/wp-content/uploads/2026/12/HDS_Ban-tin-thi-truong-sang-23.12.2026.pdf"
+        }
+      ]
+    }
+  ]
+}

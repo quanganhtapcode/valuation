@@ -1,0 +1,170 @@
+{
+  "symbol": "LPS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ ký quỹ từng quý. Dưới 12.400 tỷ đồng kéo dài đến giữa 2027 sẽ làm yếu luận điểm.",
+        "en": "Track the quarterly margin book. Staying below VND 12,400 bn to mid-2027 would weaken the thesis.",
+        "cn": "跟踪各季融资余额。若到2027年中仍低于12.4万亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Vốn mới nâng quy mô cho vay và còn nhiều dư địa",
+        "en": "New capital has scaled up lending, with room left",
+        "cn": "新资本扩大放贷规模且仍有余量"
+      },
+      "text": {
+        "vi": "Sau các đợt tăng vốn, vốn chủ tăng gấp 4,1 lần so với cùng kỳ, đưa lãi cho vay quý 3/2026 lên 409 tỷ đồng từ 81 tỷ. Dư nợ ký quỹ khoảng 12.400 tỷ ngày 30/9 mới bằng 69% vốn chủ, so với trần 200%, nên còn dư địa mở rộng trong 2027.",
+        "en": "Capital raises lifted equity 4.1 times year on year, taking Q3 2026 lending income to VND 409 bn from VND 81 bn. The margin book of about VND 12,400 bn on 30 September was 69% of equity against a 200% cap, leaving room in 2027.",
+        "cn": "多轮增资使净资产同比增至4.1倍，2026年第三季度融资收入由810亿越南盾增至4090亿。9月30日融资余额约12.4万亿，仅为净资产的69%（上限200%），2027年仍有空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Cập nhật Ngành Chứng khoán – Q3/2026",
+          "url": "https://finance.vietstock.vn/downloadedoc/22910"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "LPS chịu áp lực chi phí vốn, lãi vay quý III tăng hơn 144%",
+          "date": "2026-10-22",
+          "url": "https://nhipsongkinhdoanh.vn/lps-chiu-ap-luc-chi-phi-von--lai-vay-quy-iii-tang-hon-144-34335.htm"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp Luật)",
+          "title": "Chứng khoán LPS báo lãi 9 tháng tăng gấp đôi, quy mô tài sản áp sát 40.000 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-lps-bao-lai-9-thang-tang-gap-doi-quy-mo-tai-san-ap-sat-40-000-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi lợi suất cho vay so với chi phí vốn. Lợi suất dưới bình quân 11,5% trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track lending yield against funding cost. A yield below the 11.5% average in 2027 would weaken the thesis.",
+        "cn": "跟踪融资收益率与资金成本。2027年收益率低于11.5%的均值将削弱论点。"
+      },
+      "title": {
+        "vi": "Lợi suất cho vay thuộc nhóm cao nhất",
+        "en": "Lending yield ranks among the highest",
+        "cn": "融资收益率位居前列"
+      },
+      "text": {
+        "vi": "Lợi suất cho vay thực thu quý 3/2026 đạt khoảng 12,5%/năm, đứng thứ 2 trong nhóm công ty lớn, so với bình quân 11,5%, và tăng 1,9 điểm phần trăm so với cùng kỳ. Lợi suất này giúp bù một phần chi phí vốn tăng khi dư nợ mở rộng.",
+        "en": "Its realised lending yield was about 12.5% in Q3 2026, second among large brokers against an 11.5% average, and 1.9 points higher than a year earlier. This offsets part of the rise in funding costs as the book grows.",
+        "cn": "2026年第三季度实际融资收益率约12.5%，在大型券商中排第二，高于11.5%的均值，同比升1.9个百分点。随着余额扩大，可部分抵消资金成本上升。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Cập nhật Ngành Chứng khoán – Q3/2026",
+          "url": "https://finance.vietstock.vn/downloadedoc/22910"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu tư vấn và bảo lãnh năm 2027. Thấp hơn mức 252 tỷ đồng của 9 tháng 2026 sẽ làm yếu luận điểm.",
+        "en": "Track 2027 advisory and underwriting revenue. Below the VND 252 bn of 9M 2026 would weaken the thesis.",
+        "cn": "跟踪2027年顾问及承销收入。低于2026年前9个月的2520亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Ngân hàng đầu tư mở thêm nguồn phí mới",
+        "en": "Investment banking adds a new source of fees",
+        "cn": "投行业务带来新的费用来源"
+      },
+      "text": {
+        "vi": "Doanh thu ngân hàng đầu tư 9 tháng 2026 đạt 252 tỷ đồng, trong khi cùng kỳ gần như chưa có. Quý 3, công ty chiếm 4,8% giá trị trái phiếu doanh nghiệp phi ngân hàng do công ty chứng khoán tư vấn, thứ 4 thị trường, tạo nền cho 2027.",
+        "en": "Investment banking revenue was VND 252 bn in the first nine months of 2026, from virtually nothing a year earlier. In Q3 it arranged 4.8% of non-bank corporate bonds advised by securities firms, ranking fourth, a base for 2027.",
+        "cn": "2026年前9个月投行收入2520亿越南盾，上年同期几乎为零。第三季度公司承做的非银行企业债占券商顾问金额4.8%，排名第四，为2027年打下基础。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS Research",
+          "title": "KQKD ngành chứng khoán Q3 & 9T/2026 & triển vọng 2027",
+          "url": "https://finance.vietstock.vn/downloadedoc/22722"
+        },
+        {
+          "publisher": "Techcom Securities",
+          "title": "Cập nhật Ngành Chứng khoán – Q3/2026",
+          "url": "https://finance.vietstock.vn/downloadedoc/22910"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí vốn cao khiến lợi nhuận rất nhạy với lãi suất",
+        "en": "High funding costs make profit very rate-sensitive",
+        "cn": "高资金成本使利润对利率极敏感"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay quý 3/2026 lên khoảng 400 tỷ đồng; nếu lãi vay tăng thêm 1 điểm phần trăm, lãi trước thuế quý ước giảm khoảng 28%.",
+        "en": "Q3 2026 interest expense was about VND 400 bn; a further 1-point rise in borrowing cost would cut quarterly pre-tax profit by an estimated 28%.",
+        "cn": "2026年第三季度利息支出约4000亿越南盾；借款成本再升1个百分点，季度税前利润估计减少约28%。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Cập nhật Ngành Chứng khoán – Q3/2026",
+          "url": "https://finance.vietstock.vn/downloadedoc/22910"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "LPS chịu áp lực chi phí vốn, lãi vay quý III tăng hơn 144%",
+          "date": "2026-10-22",
+          "url": "https://nhipsongkinhdoanh.vn/lps-chiu-ap-luc-chi-phi-von--lai-vay-quy-iii-tang-hon-144-34335.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận tự doanh biến động mạnh giữa các quý",
+        "en": "Trading gains swing sharply between quarters",
+        "cn": "自营收益季度波动剧烈"
+      },
+      "text": {
+        "vi": "Lãi gộp tự doanh giảm từ 455 tỷ đồng quý 2 xuống 152 tỷ quý 3/2026, kéo lãi sau thuế quý giảm 71,9% so với quý trước.",
+        "en": "Trading gross profit fell from VND 455 bn in Q2 to VND 152 bn in Q3 2026, pulling quarterly net profit down 71.9% from the prior quarter.",
+        "cn": "自营毛利由2026年第二季度的4550亿越南盾降至第三季度的1520亿，季度净利润环比下降71.9%。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "Cập nhật Ngành Chứng khoán – Q3/2026",
+          "url": "https://finance.vietstock.vn/downloadedoc/22910"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "1.500 tỷ đồng vào sàn tài sản mã hóa chưa được cấp phép",
+        "en": "VND 1,500 bn is tied up in an unlicensed crypto venue",
+        "cn": "1.5万亿越南盾投向未获牌加密交易所"
+      },
+      "text": {
+        "vi": "LPS đã góp 1.500 tỷ đồng, nắm 15% SCEX; đến tháng 10/2026 sàn mới được đánh giá hồ sơ hợp lệ, chưa có giấy phép nên khoản đầu tư chưa sinh lời.",
+        "en": "LPS has put VND 1,500 bn into 15% of SCEX; as of October 2026 the application was only deemed valid, with no licence and no return yet.",
+        "cn": "LPS已投入1.5万亿越南盾持有SCEX 15%股份；截至2026年10月仅申请材料被认定有效，尚未获牌，投资暂无回报。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp Luật)",
+          "title": "Chứng khoán LPS báo lãi 9 tháng tăng gấp đôi, quy mô tài sản áp sát 40.000 tỷ đồng",
+          "date": "2026-10-21",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-lps-bao-lai-9-thang-tang-gap-doi-quy-mo-tai-san-ap-sat-40-000-ty-dong.html"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "SCEX tăng vốn điều lệ lên 10.000 tỷ đồng",
+          "date": "2026-10-14",
+          "url": "https://theleader.vn/scex-tang-von-dieu-le-len-10000-ty-dong-d48080.html"
+        }
+      ]
+    }
+  ]
+}

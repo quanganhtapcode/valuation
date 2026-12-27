@@ -1,0 +1,185 @@
+{
+  "symbol": "NTP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng tiêu thụ năm 2027 dưới 150.000 tấn làm yếu luận điểm.",
+        "en": "Sales volume below 150,000 tonnes in 2027 would weaken the thesis.",
+        "cn": "2027年销量低于15万吨则论点减弱。"
+      },
+      "title": {
+        "vi": "Đầu tư hạ tầng miền Bắc đẩy sản lượng ống nhựa",
+        "en": "Northern infrastructure build-out lifts pipe volumes",
+        "cn": "北部基建拉动管材销量"
+      },
+      "text": {
+        "vi": "NTP giữ khoảng 31% thị phần ống nhựa cả nước và 60% tại miền Bắc; doanh thu cung cấp cho dự án tăng 25% trong 9 tháng 2026. Sản lượng tiêu thụ được dự báo đạt khoảng 150.000 tấn năm 2026, tăng 12%, và 153.000 tấn năm 2027.",
+        "en": "NTP holds about 31% of the national plastic-pipe market and 60% in the north, and project supply revenue rose 25% in 9M 2026. Sales volume is forecast at about 150,000 tonnes in 2026, up 12%, and 153,000 tonnes in 2027.",
+        "cn": "NTP约占全国塑料管材市场31%、北部市场60%，2026年前九个月工程项目供货收入增长25%。预计2026年销量约15万吨，增长12%，2027年约15.3万吨。"
+      },
+      "sources": [
+        {
+          "publisher": "KB Securities Vietnam",
+          "title": "NTP: Tăng tốc trong chu kỳ thuận lợi",
+          "url": "https://finance.vietstock.vn/downloadedoc/22138",
+          "date": "2026-09-15"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Nhựa Tiền Phong lập kỷ lục lợi nhuận giữa áp lực nguồn cung",
+          "url": "https://theleader.vn/nhua-tien-phong-lap-ky-luc-loi-nhuan-giua-ap-luc-nguon-cung-d48228.html",
+          "date": "2026-10-25"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý dưới 28% trong 2027 làm yếu luận điểm.",
+        "en": "A quarterly gross margin below 28% in 2027 would weaken the thesis.",
+        "cn": "2027年单季毛利率低于28%则论点减弱。"
+      },
+      "title": {
+        "vi": "Giá hạt nhựa hạ nhiệt có thể mở rộng biên lợi nhuận",
+        "en": "Easing resin prices could widen margins",
+        "cn": "树脂价格回落有望扩大利润率"
+      },
+      "text": {
+        "vi": "Hạt nhựa chiếm khoảng một nửa chi phí. Nếu giá hạ theo giá dầu và nguồn cung dư từ Trung Quốc trong khi giá ống được giữ, lợi nhuận 2027–2030 được dự báo cao hơn đỉnh 2025 khoảng 31%. Biên gộp 9 tháng 2026 đạt khoảng 33%.",
+        "en": "Resin is about half of costs. If it eases with oil and ample Chinese supply while pipe prices hold, profit in 2027–2030 is forecast to run about 31% above the 2025 peak. Gross margin was about 33% in 9M 2026.",
+        "cn": "树脂约占成本一半。若树脂随油价和中国过剩供应回落而管价保持，预计2027至2030年利润较2025年高点高约31%。2026年前九个月毛利率约33%。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "Báo cáo định giá lần đầu NTP",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/07/13/NTPValuationReportJun2026_8481c8b0.pdf",
+          "date": "2026-06-30"
+        },
+        {
+          "publisher": "KB Securities Vietnam",
+          "title": "NTP: Tăng tốc trong chu kỳ thuận lợi",
+          "url": "https://finance.vietstock.vn/downloadedoc/22138",
+          "date": "2026-09-15"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Nhựa Tiền Phong lãi hơn 1.000 tỷ đồng sau 9 tháng",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/nhua-tien-phong-lai-hon-1000-ty-dong-sau-9-thang-vuot-muc-ky-luc-cua-ca-2025-35288970"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền trừ nợ vay ngắn hạn xuống dưới 1.000 tỷ đồng trong 2027 làm yếu luận điểm.",
+        "en": "Cash less short-term borrowings falling below VND 1,000 bn in 2027 weakens the thesis.",
+        "cn": "2027年现金扣除短期借款后低于10000亿越南盾则论点减弱。"
+      },
+      "title": {
+        "vi": "Tiền gửi lớn đem lại lãi và nguồn vốn mở rộng",
+        "en": "Large deposits bring income and funds for expansion",
+        "cn": "大额存款带来收益与扩张资金"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền và tiền gửi đạt khoảng 4.103 tỷ đồng, gần 48% tổng tài sản. Lãi tiền gửi 9 tháng đạt 168 tỷ đồng, gần gấp đôi chi phí lãi vay 88 tỷ đồng, tạo dư địa cho đầu tư mở rộng và chi trả cổ tức.",
+        "en": "Cash and deposits were about VND 4,103 bn at end-Q3 2026, nearly 48% of assets. Deposit income of VND 168 bn in 9M was about double the VND 88 bn interest cost, leaving room for expansion and dividends.",
+        "cn": "2026年三季度末现金及存款约41030亿越南盾，占总资产近48%。前九个月存款利息1680亿越南盾，约为利息支出880亿越南盾的两倍，为扩张和分红留出空间。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "Nhựa Tiền Phong lập kỷ lục lợi nhuận giữa áp lực nguồn cung",
+          "url": "https://theleader.vn/nhua-tien-phong-lap-ky-luc-loi-nhuan-giua-ap-luc-nguon-cung-d48228.html",
+          "date": "2026-10-25"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Nhựa Tiền Phong lãi hơn 1.000 tỷ đồng sau 9 tháng",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/nhua-tien-phong-lai-hon-1000-ty-dong-sau-9-thang-vuot-muc-ky-luc-cua-ca-2025-35288970"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá hạt nhựa nhập khẩu tăng trở lại",
+        "en": "Imported resin prices rise again",
+        "cn": "进口树脂价格再度上涨"
+      },
+      "text": {
+        "vi": "Toàn bộ hạt nhựa được nhập khẩu; xung đột Trung Đông kéo dài đẩy giá dầu và hạt nhựa lên sẽ thu hẹp biên gộp từ mức khoảng 33%.",
+        "en": "All resin is imported; a prolonged Middle East conflict that lifts oil and resin prices would squeeze gross margin from about 33%.",
+        "cn": "树脂全部进口；中东冲突持续推高油价和树脂价格，将使约33%的毛利率收窄。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "Báo cáo định giá lần đầu NTP",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/07/13/NTPValuationReportJun2026_8481c8b0.pdf",
+          "date": "2026-06-30"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Nhựa Tiền Phong lập kỷ lục lợi nhuận giữa áp lực nguồn cung",
+          "url": "https://theleader.vn/nhua-tien-phong-lap-ky-luc-loi-nhuan-giua-ap-luc-nguon-cung-d48228.html",
+          "date": "2026-10-25"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vay ngắn hạn tăng nhanh",
+        "en": "Short-term borrowing has surged",
+        "cn": "短期借款快速增加"
+      },
+      "text": {
+        "vi": "Vay ngắn hạn lên khoảng 2.700 tỷ đồng cuối quý 3/2026, hơn gấp đôi đầu năm; chi phí lãi vay 9 tháng tăng 47% và sẽ nặng hơn nếu lãi suất tăng.",
+        "en": "Short-term borrowings reached about VND 2,700 bn at end-Q3 2026, over double the start of the year; 9M interest cost rose 47% and higher rates would add to it.",
+        "cn": "2026年三季度末短期借款约27000亿越南盾，较年初增加一倍以上；前九个月利息支出增47%，若利率上升负担更重。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "Nhựa Tiền Phong lập kỷ lục lợi nhuận giữa áp lực nguồn cung",
+          "url": "https://theleader.vn/nhua-tien-phong-lap-ky-luc-loi-nhuan-giua-ap-luc-nguon-cung-d48228.html",
+          "date": "2026-10-25"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Nhựa Tiền Phong lãi hơn 1.000 tỷ đồng sau 9 tháng",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/nhua-tien-phong-lai-hon-1000-ty-dong-sau-9-thang-vuot-muc-ky-luc-cua-ca-2025-35288970"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá bán cao có thể làm đơn hàng chậm lại",
+        "en": "High selling prices could slow orders",
+        "cn": "高售价或使订单放缓"
+      },
+      "text": {
+        "vi": "Sau đợt tăng giá khoảng 20–25% đầu năm 2026, nhà phân phối có thể giảm đặt hàng, hoặc công ty phải hạ giá khi đầu vào rẻ đi, làm mỏng lợi nhuận.",
+        "en": "After price rises of roughly 20–25% in early 2026, distributors may order less, or NTP may have to cut prices as costs fall, thinning profit.",
+        "cn": "2026年初提价约20%至25%后，经销商可能减少订货，或公司须在成本下降时降价，从而压薄利润。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "Báo cáo định giá lần đầu NTP",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/07/13/NTPValuationReportJun2026_8481c8b0.pdf",
+          "date": "2026-06-30"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Nhựa Tiền Phong lập kỷ lục lợi nhuận giữa áp lực nguồn cung",
+          "url": "https://theleader.vn/nhua-tien-phong-lap-ky-luc-loi-nhuan-giua-ap-luc-nguon-cung-d48228.html",
+          "date": "2026-10-25"
+        }
+      ]
+    }
+  ]
+}

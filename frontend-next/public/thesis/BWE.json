@@ -1,0 +1,164 @@
+{
+  "symbol": "BWE",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu cấp nước 2027 tại Bình Dương, Bình Phước thấp hơn 3.192 tỷ đồng.",
+        "en": "2027 water revenue in Binh Duong and Binh Phuoc is below VND 3,192bn.",
+        "cn": "2027年平阳、平福供水收入低于31920亿越南盾。"
+      },
+      "title": {
+        "vi": "Sản lượng nước tăng nhờ Long An và nhu cầu dân cư",
+        "en": "Long An and household demand lift water volume",
+        "cn": "隆安水厂与居民需求拉动售水量"
+      },
+      "text": {
+        "vi": "Nhà máy nước Long An vận hành từ quý III/2025 giúp sản lượng quý II/2026 tăng 28% lên 69 triệu m3. Tiêu thụ dân cư tại Bình Dương, Bình Phước được dự báo tăng 7,5% năm 2026 và 6,5% năm 2027.",
+        "en": "The Long An plant, operating since Q3 2025, helped Q2 2026 volume rise 28% to 69 million cubic metres. Household use in Binh Duong and Binh Phuoc is forecast to grow 7.5% in 2026 and 6.5% in 2027.",
+        "cn": "隆安水厂2025年三季度投运，带动2026年二季度售水量增长28%至6900万立方米。预计平阳、平福居民用水2026年增长7.5%，2027年增长6.5%。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "BWE: Đơn giá xử lý chất thải được phê duyệt",
+          "date": "2026-09-22",
+          "url": "https://cdn.simplize.vn/simplizevn/report/BWE/20260923_ctcp_tct_nuoc_moi_truong_binh_duong_bao_cao_cap_nhat_2q2026.pdf"
+        },
+        {
+          "publisher": "Mirae Asset Việt Nam",
+          "title": "BWE: Cập nhật KQKD 2Q26",
+          "date": "2026-08-10",
+          "url": "https://cdn.simplize.vn/simplizevn/report/BWE/ctcp_tct_nuoc_moi_truong_binh_duong_bwe_vn_tang_ty_trong_cap_nhat_kqkd_2q26_loi_nhuan_tiep_tuc_duy_tri_di_len.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu xử lý rác 2027 thấp hơn 1.234 tỷ đồng.",
+        "en": "2027 waste revenue is below VND 1,234bn.",
+        "cn": "2027年垃圾处理收入低于12340亿越南盾。"
+      },
+      "title": {
+        "vi": "Đơn giá xử lý rác mới nâng doanh thu môi trường",
+        "en": "New waste tariffs lift environmental revenue",
+        "cn": "垃圾处理新价抬升环保收入"
+      },
+      "text": {
+        "vi": "TP.HCM phê duyệt khung giá thu gom, xử lý rác mới, mức khoán cho hộ nhỏ lẻ cao hơn đáng kể so với khung 2016. Doanh thu xử lý rác được dự báo tăng 34% lên khoảng 1.070 tỷ đồng năm 2026 và 1.234 tỷ đồng năm 2027.",
+        "en": "Ho Chi Minh City approved new waste collection and treatment tariffs, with household flat rates far above the 2016 schedule. Waste revenue is forecast to rise 34% to about VND 1,070bn in 2026 and VND 1,234bn in 2027.",
+        "cn": "胡志明市批准新的垃圾收运处理价格，居民定额收费远高于2016年标准。预计垃圾处理收入2026年增长34%至约10700亿越南盾，2027年达12340亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "BWE: Đơn giá xử lý chất thải được phê duyệt",
+          "date": "2026-09-22",
+          "url": "https://cdn.simplize.vn/simplizevn/report/BWE/20260923_ctcp_tct_nuoc_moi_truong_binh_duong_bao_cao_cap_nhat_2q2026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi từ công ty liên kết 2027 thấp hơn 245 tỷ đồng.",
+        "en": "2027 associate profit is below VND 245bn.",
+        "cn": "2027年联营企业收益低于2450亿越南盾。"
+      },
+      "title": {
+        "vi": "Công ty liên kết và thương vụ cấp nước mở rộng địa bàn",
+        "en": "Water acquisitions and associates widen the footprint",
+        "cn": "并购与联营水企扩大业务版图"
+      },
+      "text": {
+        "vi": "Công ty đã hợp nhất Nước Biwase Tây Ninh và mua 37,2% Cấp nước Ninh Thuận trong 2026. Lãi từ liên doanh, liên kết quý III đạt 89 tỷ đồng, và được dự báo khoảng 238 tỷ đồng cả năm, tăng 40%.",
+        "en": "In 2026 the company consolidated Biwase Tay Ninh and bought 37.2% of Ninh Thuan Water Supply. Associate profit was VND 89bn in Q3 and is forecast at about VND 238bn for the year, up 40%.",
+        "cn": "2026年公司将Biwase西宁水务并表，并收购宁顺供水37.2%股份。三季度联营合营收益890亿越南盾，预计全年约2380亿，增长40%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "BWE báo lãi quý 3 tăng 45%, sớm vượt kế hoạch lợi nhuận năm",
+          "date": "2026-10-28",
+          "url": "https://24hmoney.vn/news/bwe-bao-lai-quy-3-tang-45-som-vuot-ke-hoach-loi-nhuan-nam-c2a2851031.html"
+        },
+        {
+          "publisher": "KBSV",
+          "title": "BWE: Đơn giá xử lý chất thải được phê duyệt",
+          "date": "2026-09-22",
+          "url": "https://cdn.simplize.vn/simplizevn/report/BWE/20260923_ctcp_tct_nuoc_moi_truong_binh_duong_bao_cao_cap_nhat_2q2026.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tăng giá nước bị lùi, giá mua buôn có thể tăng",
+        "en": "Delayed water tariff rise, costlier bulk water",
+        "cn": "水价上调推迟，批发水成本或上升"
+      },
+      "text": {
+        "vi": "Việc tăng giá nước có thể lùi sang 2027–2028 do lạm phát, trong khi giá mua nước từ TDM được giả định tăng 27% năm 2027.",
+        "en": "Inflation may push the tariff rise to 2027–2028, while the price of water bought from TDM is assumed to jump 27% in 2027.",
+        "cn": "通胀或使水价上调推迟至2027至2028年，而向TDM购水价格预计2027年上涨27%。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "BWE: Đơn giá xử lý chất thải được phê duyệt",
+          "date": "2026-09-22",
+          "url": "https://cdn.simplize.vn/simplizevn/report/BWE/20260923_ctcp_tct_nuoc_moi_truong_binh_duong_bao_cao_cap_nhat_2q2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay lớn cho chu kỳ đầu tư",
+        "en": "Heavy borrowing for the investment cycle",
+        "cn": "投资周期中债务规模较大"
+      },
+      "text": {
+        "vi": "Vay ngắn và dài hạn khoảng 7.356 tỷ đồng ngày 30/9/2026 trong khi còn hơn 2.160 tỷ đồng xây dựng dở dang, nên nhạy với lãi suất.",
+        "en": "Borrowings were about VND 7,356bn at 30 September 2026, with over VND 2,160bn still under construction, leaving rate exposure.",
+        "cn": "2026年9月30日借款约73560亿越南盾，另有逾21600亿在建工程，对利率较为敏感。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Pháp luật Việt Nam)",
+          "title": "Nước - Môi trường Bình Dương lãi 957 tỷ đồng sau 9 tháng",
+          "date": "2026-10-29",
+          "url": "https://doanhnhan.baophapluat.vn/nuoc-moi-truong-binh-duong-bwe-lai-957-ty-dong-sau-9-thang-rot-gan-3-796-ty-dong-dau-tu-tai-chinh-dai-han.html"
+        },
+        {
+          "publisher": "BIWASE",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2508505/20261027%20-%20BWE%20-%20Bao%20cao%20tai%20chinh%20Hop%20nhat%20Quy%203%20nam%202026%20%28kem%20cv%20giai%20trinh%29_signed.pdf",
+          "date": "2026-10-27"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu mới làm loãng lãi trên mỗi cổ phần",
+        "en": "New shares dilute earnings per share",
+        "cn": "增发新股摊薄每股收益"
+      },
+      "text": {
+        "vi": "Đợt chào bán giá 37.000 đồng nâng vốn điều lệ lên khoảng 2.513 tỷ đồng, và EPS 2027 được dự báo giảm 11,8%.",
+        "en": "A rights offer at VND 37,000 lifts charter capital to about VND 2,513bn, and 2027 EPS is forecast to fall 11.8%.",
+        "cn": "以每股37,000越南盾配股使注册资本增至约25130亿越南盾，预计2027年每股收益下降11.8%。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "BWE: Đơn giá xử lý chất thải được phê duyệt",
+          "date": "2026-09-22",
+          "url": "https://cdn.simplize.vn/simplizevn/report/BWE/20260923_ctcp_tct_nuoc_moi_truong_binh_duong_bao_cao_cap_nhat_2q2026.pdf"
+        }
+      ]
+    }
+  ]
+}

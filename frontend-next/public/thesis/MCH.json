@@ -1,0 +1,159 @@
+{
+  "symbol": "MCH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu kênh truyền thống quý của năm 2027 tăng dưới 10% so với cùng kỳ.",
+        "en": "Quarterly traditional-trade sales grow less than 10% year on year in 2027.",
+        "cn": "2027年传统渠道单季销售同比增速低于10%。"
+      },
+      "title": {
+        "vi": "Phân phối trực tiếp giúp bán sâu hơn ở mỗi điểm bán",
+        "en": "Direct distribution lifts sales per outlet",
+        "cn": "直营分销提升单店产出"
+      },
+      "text": {
+        "vi": "Kênh truyền thống tăng 17,3% trong quý 3/2026, doanh thu chung tăng 16,3%. Cuối quý 2 có khoảng 550.000 điểm bán, mỗi điểm 5,7–5,8 sản phẩm so với mục tiêu khoảng 7, còn dư địa tăng doanh thu trong 2027 mà không chỉ dựa vào mở thêm điểm.",
+        "en": "Traditional-trade sales rose 17.3% and total revenue 16.3% in Q3 2026. About 550,000 outlets at end-Q2 carried 5.7–5.8 products each against a target of about 7, leaving room to grow 2027 revenue without relying only on new outlets.",
+        "cn": "2026年三季度传统渠道销售增长17.3%，总收入增长16.3%。二季度末约55万个销售点，单点平均5.7–5.8个产品，目标约7个，2027年不单靠扩点仍有增收空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Báo Pháp Luật)",
+          "title": "Masan Consumer (MCH) đạt tăng trưởng doanh thu quý 3 cao nhất 3 năm, lợi nhuận 9 tháng vượt 5.200 tỷ đồng",
+          "date": "2026-10-22",
+          "url": "https://doanhnhan.baophapluat.vn/masan-consumer-mch-dat-tang-truong-doanh-thu-quy-3-cao-nhat-3-nam-loi-nhuan-9-thang-vuot-5-200-ty-dong.html"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Sau độ phủ 98% hộ gia đình, Masan Consumer khai thác lợi thế thương hiệu ra sao?",
+          "date": "2026-10-21",
+          "url": "https://theleader.vn/sau-do-phu-98-ho-gia-dinh-masan-consumer-khai-thac-loi-the-thuong-hieu-ra-sao-d48181.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Thực phẩm tiện lợi hoặc chăm sóc gia đình tăng dưới 10% trong năm 2027.",
+        "en": "Convenience food or home and personal care grows less than 10% in 2027.",
+        "cn": "2027年方便食品或个护家清增速低于10%。"
+      },
+      "title": {
+        "vi": "Sản phẩm cao cấp và chăm sóc gia đình mở thêm nguồn tăng",
+        "en": "Premium food and home care add growth",
+        "cn": "高端食品与个护家清带来增量"
+      },
+      "text": {
+        "vi": "Doanh thu thực phẩm tiện lợi tăng 19,3% so với cùng kỳ trong quý III/2026, riêng dòng cao cấp tăng gần 30%. Mảng chăm sóc cá nhân và gia đình tăng 33,4% trong nửa đầu năm nhưng gần như đi ngang trong quý III, nên khả năng đóng góp thêm phụ thuộc vào đà phục hồi của mảng này.",
+        "en": "Convenience food sales rose 19.3% year on year in Q3 2026, with the premium range up nearly 30%. Home and personal care grew 33.4% in the first half but was broadly flat in Q3. Its contribution depends on whether growth picks up again.",
+        "cn": "2026年第三季度，方便食品销售额同比增长19.3%，其中高端系列增长近30%。家居与个人护理业务上半年增长33.4%，第三季度基本持平，后续贡献取决于增速能否回升。"
+      },
+      "sources": [
+        {
+          "publisher": "Masan Consumer",
+          "title": "Thông cáo kết quả kinh doanh quý III/2026",
+          "date": "2026-10-22",
+          "url": "https://masanconsumer.com/wp-content/uploads/2026/10/MCH_3Q2026_Earnings_Release_VN_sealed.pdf#page=2"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "MCH - Báo cáo phân tích lần đầu",
+          "url": "https://finance.vietstock.vn/downloadedoc/22192"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tổng cổ tức tiền mặt cho năm 2026 thấp hơn 4.000 đồng/cổ phiếu.",
+        "en": "Total cash dividends for 2026 fall below VND 4,000 a share.",
+        "cn": "2026年度现金分红合计低于每股4000越南盾。"
+      },
+      "title": {
+        "vi": "Mô hình ít vốn tạo dòng tiền cho cổ tức cao",
+        "en": "Asset-light model funds high cash dividends",
+        "cn": "轻资产模式支撑高现金分红"
+      },
+      "text": {
+        "vi": "Lợi nhuận hoạt động sau thuế năm 2025 ước đạt 6.289 tỷ đồng trên vốn đầu tư vận hành 3.555 tỷ đồng. Trong quý III/2026, MCH đã chi cổ tức tạm ứng đợt đầu năm 2026 bằng tiền mặt ở mức 2.000 đồng/cổ phiếu.",
+        "en": "Estimated 2025 net operating profit after tax was VND 6,289 bn on VND 3,555 bn of invested operating capital. In Q3 2026, MCH paid its first 2026 interim cash dividend of VND 2,000 per share.",
+        "cn": "MCH在2025年以3.555万亿越南盾的经营投入资本实现6.289万亿越南盾的税后经营利润。公司于2026年第三季度支付当年首期中期现金股息，每股2,000越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "MCH - Báo cáo phân tích lần đầu",
+          "url": "https://finance.vietstock.vn/downloadedoc/22192"
+        },
+        {
+          "publisher": "Masan Consumer",
+          "title": "Thông cáo kết quả kinh doanh quý III/2026",
+          "date": "2026-10-22",
+          "url": "https://masanconsumer.com/wp-content/uploads/2026/10/MCH_3Q2026_Earnings_Release_VN_sealed.pdf#page=1"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thuế đường đánh vào mảng đồ uống từ 2027",
+        "en": "Sugar tax hits beverages from 2027",
+        "cn": "2027年起糖税冲击饮料业务"
+      },
+      "text": {
+        "vi": "Đồ uống chiếm khoảng 17% doanh thu chịu thuế tiêu thụ đặc biệt 8% từ 2027 với loại trên 5g đường/100ml, có thể làm giảm sản lượng hoặc biên lợi nhuận.",
+        "en": "Beverages, about 17% of revenue, face an 8% excise from 2027 on drinks above 5g of sugar per 100ml, which could cut volumes or margin.",
+        "cn": "约占收入17%的饮料业务中，每100毫升含糖超5克的产品2027年起征8%消费税，可能压低销量或利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "MCH - Báo cáo phân tích lần đầu",
+          "url": "https://finance.vietstock.vn/downloadedoc/22192"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí phân phối và bán hàng tăng nhanh",
+        "en": "Distribution and selling costs are rising fast",
+        "cn": "分销与销售费用上升较快"
+      },
+      "text": {
+        "vi": "Chi phí kho vận tăng 55,1% nửa đầu 2026, đưa chi phí bán hàng và quản lý lên 23,5% doanh thu; biên có thể giảm nếu doanh số mỗi điểm bán không tăng kịp.",
+        "en": "Logistics costs rose 55.1% in H1 2026, taking selling and admin costs to 23.5% of revenue; margin could shrink if sales per outlet lag.",
+        "cn": "2026年上半年仓储物流费用增长55.1%，销售及管理费用率升至23.5%；若单店销售跟不上，利润率可能下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "MCH - Báo cáo phân tích lần đầu",
+          "url": "https://finance.vietstock.vn/downloadedoc/22192"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kênh truyền thống và sức mua có thể lại suy yếu",
+        "en": "Traditional trade and demand could weaken again",
+        "cn": "传统渠道与消费需求可能再度走弱"
+      },
+      "text": {
+        "vi": "Đợt giảm tồn kho từng khiến kênh truyền thống giảm 19,3% trong quý 2/2025; sức mua yếu hoặc cạnh tranh gay gắt có thể lặp lại áp lực lên doanh thu.",
+        "en": "A destocking wave cut traditional-trade sales 19.3% in Q2 2025; weak demand or fierce competition could again put pressure on revenue.",
+        "cn": "2025年二季度渠道去库存曾使传统渠道销售下降19.3%；需求疲软或竞争加剧可能再次压制收入。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "MCH - Báo cáo phân tích lần đầu",
+          "url": "https://finance.vietstock.vn/downloadedoc/22192"
+        }
+      ]
+    }
+  ]
+}

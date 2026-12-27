@@ -1,0 +1,163 @@
+{
+  "symbol": "VEA",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt chi trong 2027; thấp hơn nhiều mức 5.676 đồng/cổ phiếu sẽ làm yếu luận điểm.",
+        "en": "The cash dividend paid in 2027; well below VND5,676 a share would weaken the thesis.",
+        "cn": "跟踪2027年现金股息；远低于每股5,676越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Tiền mặt dồi dào và cổ tức Honda nuôi cổ tức cao",
+        "en": "Cash and Honda payouts fund high dividends",
+        "cn": "充裕现金与本田分红支撑高股息"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, VEAM có 22.600 tỷ đồng tiền và đầu tư ngắn hạn sau khi nhận cổ tức Honda Việt Nam. Cổ tức tiền mặt chi trong 2027 được dự báo khoảng 5.676 đồng/cổ phiếu và khoảng 6.100 đồng mỗi năm giai đoạn 2028-2031.",
+        "en": "At end-Q3 2026 VEAM held VND22.6 trillion of cash and short-term investments after Honda Vietnam’s dividend. Cash dividends paid in 2027 are forecast at about VND5,676 a share, and about VND6,100 a year in 2028-2031.",
+        "cn": "收到本田越南分红后，VEAM在2026年三季度末持有现金及短期投资22.6万亿越南盾。2027年现金股息预计约每股5,676越南盾，2028至2031年每年约6,100越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nắm \"núi\" tiền gửi hơn 22.000 tỷ, lợi suất cổ tức lên tới 18%, một doanh nghiệp được dự báo lãi lớn trong 5 năm tới",
+          "date": "2026-11-20",
+          "url": "https://cafef.vn/nam-nui-tien-gui-hon-22000-ty-loi-suat-co-tuc-len-toi-18-mot-doanh-nghiep-duoc-du-bao-lai-lon-trong-5-nam-toi-188261119163934757.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lợi nhuận từ Toyota năm 2026 và doanh số hybrid; thấp xa 611 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "2026 Toyota profit and hybrid sales; falling far short of VND611bn would weaken the thesis.",
+        "cn": "跟踪2026年丰田利润与混动销量；远低于6110亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Toyota hybrid và thị trường ô tô tăng thêm lợi nhuận",
+        "en": "Toyota hybrids and car demand add profit",
+        "cn": "丰田混动与汽车需求增添利润"
+      },
+      "text": {
+        "vi": "Lợi nhuận từ liên doanh Toyota được dự báo tăng 96% lên 611 tỷ đồng năm 2026 nhờ xe hybrid. Doanh số xe du lịch Việt Nam được dự báo tăng khoảng 9,7%/năm giai đoạn 2026-2031, riêng xe hybrid 20,1%/năm.",
+        "en": "Profit from the Toyota venture is forecast to rise 96% to VND611bn in 2026 on hybrid sales. Vietnam’s passenger car market is forecast to grow about 9.7% a year in 2026-2031, with hybrids growing 20.1% a year.",
+        "cn": "受混动车带动，丰田合资公司带来的利润预计2026年增长96%至6110亿越南盾。2026至2031年越南乘用车销量预计年均增长约9.7%，其中混动车年均增长20.1%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nắm \"núi\" tiền gửi hơn 22.000 tỷ, lợi suất cổ tức lên tới 18%, một doanh nghiệp được dự báo lãi lớn trong 5 năm tới",
+          "date": "2026-11-20",
+          "url": "https://cafef.vn/nam-nui-tien-gui-hon-22000-ty-loi-suat-co-tuc-len-toi-18-mot-doanh-nghiep-duoc-du-bao-lai-lon-trong-5-nam-toi-188261119163934757.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lãi tiền gửi 2027; thấp hơn mức dự báo 1.266 tỷ đồng hoặc lãi suất giảm mạnh sẽ làm yếu luận điểm.",
+        "en": "2027 interest income; missing VND1,266bn or a sharp fall in deposit rates would weaken the thesis.",
+        "cn": "跟踪2027年利息收益；低于1.266万亿越南盾或存款利率大降则削弱论点。"
+      },
+      "title": {
+        "vi": "Lãi tiền gửi tăng theo lượng tiền lớn",
+        "en": "Interest income grows with the cash pile",
+        "cn": "利息收入随现金增长"
+      },
+      "text": {
+        "vi": "Tiền và đầu tư ngắn hạn tăng khoảng 54% so với đầu năm, giúp thu nhập hoạt động khác, chủ yếu là lãi tiền gửi, được dự báo đạt 1.171 tỷ đồng năm 2026, tăng 30%, và 1.266 tỷ đồng năm 2027, bù một phần cho đà chậm của xe máy.",
+        "en": "Cash and short-term investments rose about 54% from the start of the year, so other operating income, mainly deposit interest, is forecast at VND1,171bn in 2026, up 30%, and VND1,266bn in 2027, partly offsetting slow motorbike growth.",
+        "cn": "现金及短期投资较年初增长约54%，以存款利息为主的其他经营收益预计2026年为1.171万亿越南盾（增30%），2027年为1.266万亿，部分抵消摩托车增长放缓。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nắm \"núi\" tiền gửi hơn 22.000 tỷ, lợi suất cổ tức lên tới 18%, một doanh nghiệp được dự báo lãi lớn trong 5 năm tới",
+          "date": "2026-11-20",
+          "url": "https://cafef.vn/nam-nui-tien-gui-hon-22000-ty-loi-suat-co-tuc-len-toi-18-mot-doanh-nghiep-duoc-du-bao-lai-lon-trong-5-nam-toi-188261119163934757.chn"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Xe máy Honda, nguồn lãi chính, khó còn tăng",
+        "en": "Honda motorbikes, the main earner, barely grow",
+        "cn": "主要利润来源本田摩托几无增长"
+      },
+      "text": {
+        "vi": "Sản lượng xe máy Honda được dự báo chỉ tăng khoảng 1%/năm giai đoạn 2026-2031; 10 tháng 2026 Honda tăng khoảng 8% so với toàn ngành 24,8%.",
+        "en": "Honda motorbike volume is forecast to grow only about 1% a year in 2026-2031; in 10M 2026 Honda rose about 8% against 24.8% for the market.",
+        "cn": "本田摩托车销量预计2026至2031年年均仅增约1%；2026年前10个月本田增约8%，行业增24.8%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nắm \"núi\" tiền gửi hơn 22.000 tỷ, lợi suất cổ tức lên tới 18%, một doanh nghiệp được dự báo lãi lớn trong 5 năm tới",
+          "date": "2026-11-20",
+          "url": "https://cafef.vn/nam-nui-tien-gui-hon-22000-ty-loi-suat-co-tuc-len-toi-18-mot-doanh-nghiep-duoc-du-bao-lai-lon-trong-5-nam-toi-188261119163934757.chn"
+        },
+        {
+          "publisher": "Thương Gia",
+          "title": "Doanh số ô tô Honda tháng 11/2026 giảm hơn 62%, thị phần xe máy cũng đứng trước sức ép lớn",
+          "date": "2026-12-10",
+          "url": "https://thuonggiaonline.vn/doanh-so-o-to-honda-thang-112026-giam-hon-62-thi-phan-xe-may-cung-dung-truoc-suc-ep-lon-post574983.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xe điện và xe Trung Quốc lấn thị phần",
+        "en": "Electric and Chinese rivals are taking share",
+        "cn": "电动车与中国品牌抢占份额"
+      },
+      "text": {
+        "vi": "VinFast và các hãng Trung Quốc gây sức ép lên xe xăng khi Honda chậm điện hóa; doanh số ô tô Honda tháng 11/2026 giảm 62,4%.",
+        "en": "VinFast and Chinese brands are pressing petrol models while Honda electrifies slowly; Honda car sales fell 62.4% in November 2026.",
+        "cn": "本田电动化缓慢，VinFast及中国品牌挤压燃油车型；2026年11月本田汽车销量下降62.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nắm \"núi\" tiền gửi hơn 22.000 tỷ, lợi suất cổ tức lên tới 18%, một doanh nghiệp được dự báo lãi lớn trong 5 năm tới",
+          "date": "2026-11-20",
+          "url": "https://cafef.vn/nam-nui-tien-gui-hon-22000-ty-loi-suat-co-tuc-len-toi-18-mot-doanh-nghiep-duoc-du-bao-lai-lon-trong-5-nam-toi-188261119163934757.chn"
+        },
+        {
+          "publisher": "Thương Gia",
+          "title": "Doanh số ô tô Honda tháng 11/2026 giảm hơn 62%, thị phần xe máy cũng đứng trước sức ép lớn",
+          "date": "2026-12-10",
+          "url": "https://thuonggiaonline.vn/doanh-so-o-to-honda-thang-112026-giam-hon-62-thi-phan-xe-may-cung-dung-truoc-suc-ep-lon-post574983.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận đi ngang và phụ thuộc liên doanh",
+        "en": "Profit is set to stall and relies on ventures",
+        "cn": "利润料停滞且依赖合资公司"
+      },
+      "text": {
+        "vi": "Lợi nhuận được dự báo quanh 8.100 tỷ đồng mỗi năm từ 2027 đến 2031; lãi gộp tự sản xuất 2025 không đủ trang trải chi phí bán hàng và quản lý.",
+        "en": "Profit is forecast to hold near VND8,100bn a year in 2027-2031, and own-operation gross profit in 2025 did not cover selling and admin costs.",
+        "cn": "2027至2031年利润预计每年约8.1万亿越南盾、停滞不前；2025年自营业务毛利不足以覆盖销售和管理费用。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nắm \"núi\" tiền gửi hơn 22.000 tỷ, lợi suất cổ tức lên tới 18%, một doanh nghiệp được dự báo lãi lớn trong 5 năm tới",
+          "date": "2026-11-20",
+          "url": "https://cafef.vn/nam-nui-tien-gui-hon-22000-ty-loi-suat-co-tuc-len-toi-18-mot-doanh-nghiep-duoc-du-bao-lai-lon-trong-5-nam-toi-188261119163934757.chn"
+        },
+        {
+          "publisher": "Doanh nghiệp và Hội nhập",
+          "title": "Doanh nghiệp ngồi không cũng nhận đều đặn hàng nghìn tỷ đồng cổ tức từ Honda, Toyota vừa bị truy thu thuế",
+          "url": "https://doanhnghiephoinhap.vn/doanh-nghiep-ngoi-khong-cung-nhan-deu-dan-hang-nghin-ty-dong-co-tuc-tu-honda-toyota-vua-bi-truy-thu-thue-139739.html"
+        }
+      ]
+    }
+  ]
+}

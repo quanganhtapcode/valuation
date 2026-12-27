@@ -1,0 +1,194 @@
+{
+  "symbol": "DBC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Trại Quảng Ninh chưa vận hành vào giữa 2027, hoặc đàn nái cuối 2027 vẫn quanh 60.000 con.",
+        "en": "Quang Ninh is not running by mid-2027, or the sow herd is still near 60,000 at end-2027.",
+        "cn": "广宁项目到2027年中仍未投产，或2027年末母猪仍约6万头。"
+      },
+      "title": {
+        "vi": "Mở rộng đàn heo qua loạt trại công nghệ cao",
+        "en": "A string of high-tech farms will enlarge the pig herd",
+        "cn": "一批高科技猪场扩大生猪规模"
+      },
+      "text": {
+        "vi": "Công ty đặt mục tiêu nâng đàn nái từ khoảng 60.000 lên 80.000 con và khoảng 2 triệu heo thịt vào 2028. Tổ hợp Quảng Ninh 800 tỷ đồng, công suất 90.000 heo thịt mỗi năm, dự kiến vận hành quý 1/2027.",
+        "en": "The company targets raising its sow herd from about 60,000 to 80,000, with about 2 million market pigs, by 2028. The VND800bn Quang Ninh complex, with capacity for 90,000 market pigs a year, is due to operate in Q1 2027.",
+        "cn": "公司目标到2028年将能繁母猪从约6万头增至8万头，肥猪出栏约200万头。投资8000亿越南盾、年出栏9万头的广宁项目预计2027年一季度投产。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "ĐHĐCĐ Dabaco: Lợi nhuận quý I giảm sâu vì chi phí sản xuất tăng cao, giá heo hơi lao dốc",
+          "date": "2026-04-25",
+          "url": "https://vietnambiz.vn/live-dhdcd-dabaco-loi-nhuan-quy-i-giam-sau-vi-chi-phi-san-xuat-tang-cao-gia-heo-hoi-lao-doc-202642510283203.htm"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dabaco (DBC) mở rộng năng lực sản xuất, kỳ vọng cán mốc doanh thu hơn 20.000 tỷ đồng",
+          "date": "2026-12-17",
+          "url": "https://nguoiquansat.vn/dabaco-dbc-mo-rong-nang-luc-san-xuat-ky-vong-can-moc-doanh-thu-hon-20-000-ty-dong-333818.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý trong năm 2027 không tăng so với cùng kỳ.",
+        "en": "Quarterly revenue fails to grow year on year during 2027.",
+        "cn": "2027年单季收入同比未增长。"
+      },
+      "title": {
+        "vi": "Ép dầu giai đoạn 2 thêm động lực ngoài giá heo",
+        "en": "Oilseed phase 2 adds a driver beyond pig prices",
+        "cn": "压榨二期带来猪价之外的增长点"
+      },
+      "text": {
+        "vi": "Giai đoạn 2 khánh thành tháng 3/2026, nâng công suất ép lên 1.500 tấn hạt mỗi ngày, gấp ba trước đó. Dầu thực vật và thức ăn chăn nuôi góp phần đưa doanh thu quý 3 tăng 37% so với cùng kỳ. Công suất mới có thể hỗ trợ lợi nhuận 2027 nếu sản lượng tăng.",
+        "en": "Phase 2 opened in March 2026, tripling crushing capacity to 1,500 tonnes of seed a day. Vegetable oil and animal feed helped lift Q3 revenue 37% year on year. New capacity could support 2027 profit if volumes rise.",
+        "cn": "二期于2026年3月落成，油籽日压榨能力增至1500吨，为此前三倍。植物油和饲料助推三季度收入同比增长37%。若销量上升，新产能有望支撑2027年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dabaco (DBC) mở rộng năng lực sản xuất, kỳ vọng cán mốc doanh thu hơn 20.000 tỷ đồng",
+          "date": "2026-12-17",
+          "url": "https://nguoiquansat.vn/dabaco-dbc-mo-rong-nang-luc-san-xuat-ky-vong-can-moc-doanh-thu-hon-20-000-ty-dong-333818.html"
+        },
+        {
+          "publisher": "Dabaco",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/DBC_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+          "date": "2026-10-29"
+        },
+        {
+          "publisher": "DSC",
+          "title": "DBC (Q3/2026): Công suất mới mở đường phục hồi",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/DBC-Capnhat26Q3",
+          "date": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Đến cuối 2027 công ty vẫn chưa công bố doanh thu vaccine đáng kể.",
+        "en": "No meaningful vaccine revenue has been disclosed by end-2027.",
+        "cn": "到2027年底公司仍未披露可观的疫苗收入。"
+      },
+      "title": {
+        "vi": "Vaccine thú y mở thêm mảng giá trị cao",
+        "en": "Veterinary vaccines open a higher-value business",
+        "cn": "兽用疫苗开辟高附加值业务"
+      },
+      "text": {
+        "vi": "Nhà máy vaccine công suất 200 triệu liều mỗi năm đã bán thương mại vaccine dịch tả heo châu Phi từ cuối tháng 3/2025. Công ty đang phát triển thêm vaccine tai xanh và lở mồm long móng, vừa dùng cho đàn heo nhà vừa bán ra ngoài.",
+        "en": "The vaccine plant, with capacity of 200 million doses a year, has sold an African swine fever vaccine commercially since late March 2025. Vaccines for blue-ear and foot-and-mouth disease are planned, for its own herd and for sale.",
+        "cn": "年产能2亿剂的疫苗厂自2025年3月下旬起商业销售非洲猪瘟疫苗。公司还在开发蓝耳病和口蹄疫疫苗，既供自有猪群，也对外销售。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Tập đoàn Dabaco (DBC) hé lộ thông tin mới về mảng vaccine thú y, dự báo giá heo hơi neo cao",
+          "date": "2025-08-05",
+          "url": "https://tapchicongthuong.vn/tap-doan-dabaco--dbc--he-lo-thong-tin-moi-ve-mang-vaccine-thu-y--du-bao-gia-heo-hoi-neo-cao-168914.htm"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "ĐHĐCĐ Dabaco: Lợi nhuận quý I giảm sâu vì chi phí sản xuất tăng cao, giá heo hơi lao dốc",
+          "date": "2026-04-25",
+          "url": "https://vietnambiz.vn/live-dhdcd-dabaco-loi-nhuan-quy-i-giam-sau-vi-chi-phi-san-xuat-tang-cao-gia-heo-hoi-lao-doc-202642510283203.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá heo sát giá thành bào mỏng lợi nhuận",
+        "en": "Pig prices near cost are thinning margins",
+        "cn": "猪价贴近成本，利润空间收窄"
+      },
+      "text": {
+        "vi": "Giá heo hơi ngày 25/12/2026 chỉ 48.000-52.000 đồng/kg so với giá thành 47.000-48.000 đồng; biên gộp quý 3 đã giảm từ 17,4% xuống 11,4%.",
+        "en": "Live pig prices were VND48,000-52,000/kg on 25 December 2026 against VND47,000-48,000 of cost; Q3 gross margin already fell from 17.4% to 11.4%.",
+        "cn": "2026年12月25日生猪价为每公斤4.8万至5.2万越南盾，成本4.7万至4.8万；三季度毛利率已从17.4%降至11.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "Một Thế Giới",
+          "title": "Dự Báo Giá Heo Hơi 26/12: Đà Giảm Cục Bộ Rình Rập Cuối Tuần",
+          "date": "2026-12-26",
+          "url": "https://motthegioi.vn/du-bao-gia-heo-hoi-giam-cuc-bo/"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "ĐHĐCĐ Dabaco: Lợi nhuận quý I giảm sâu vì chi phí sản xuất tăng cao, giá heo hơi lao dốc",
+          "date": "2026-04-25",
+          "url": "https://vietnambiz.vn/live-dhdcd-dabaco-loi-nhuan-quy-i-giam-sau-vi-chi-phi-san-xuat-tang-cao-gia-heo-hoi-lao-doc-202642510283203.htm"
+        },
+        {
+          "publisher": "Dabaco",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/DBC_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+          "date": "2026-10-29"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dịch bệnh có thể làm hao hụt đàn heo",
+        "en": "Disease outbreaks could cut into the herd",
+        "cn": "疫病可能造成猪群损失"
+      },
+      "text": {
+        "vi": "Công ty đặt mục tiêu tỷ lệ chết dưới 5% nhưng một số đơn vị được ghi nhận vượt 10%, trong bối cảnh dịch tả heo châu Phi còn lưu hành.",
+        "en": "Mortality is targeted below 5%, yet some units reportedly exceed 10% while African swine fever is still circulating.",
+        "cn": "公司目标死亡率低于5%，但据报部分单位超过10%，非洲猪瘟仍在流行。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "ĐHĐCĐ Dabaco: Lợi nhuận quý I giảm sâu vì chi phí sản xuất tăng cao, giá heo hơi lao dốc",
+          "date": "2026-04-25",
+          "url": "https://vietnambiz.vn/live-dhdcd-dabaco-loi-nhuan-quy-i-giam-sau-vi-chi-phi-san-xuat-tang-cao-gia-heo-hoi-lao-doc-202642510283203.htm"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Tập đoàn Dabaco (DBC) hé lộ thông tin mới về mảng vaccine thú y, dự báo giá heo hơi neo cao",
+          "date": "2025-08-05",
+          "url": "https://tapchicongthuong.vn/tap-doan-dabaco--dbc--he-lo-thong-tin-moi-ve-mang-vaccine-thu-y--du-bao-gia-heo-hoi-neo-cao-168914.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vay nợ tăng để tài trợ đợt mở rộng lớn",
+        "en": "Borrowing is rising to fund a large expansion",
+        "cn": "大规模扩张推高借款"
+      },
+      "text": {
+        "vi": "Nợ vay hơn 7.600 tỷ đồng tại 30/9/2026, chi phí tài chính quý 3 tăng 63%; dự án chậm hoặc giá heo thấp sẽ tăng áp lực trả nợ.",
+        "en": "Borrowings topped VND7,600bn on 30 September 2026 and Q3 financial expenses rose 63%; delays or weak pig prices would strain repayment.",
+        "cn": "2026年9月末借款超76000亿越南盾，三季度财务费用增63%；项目延期或猪价低迷将加大偿债压力。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Dabaco (DBC) mở rộng năng lực sản xuất, kỳ vọng cán mốc doanh thu hơn 20.000 tỷ đồng",
+          "date": "2026-12-17",
+          "url": "https://nguoiquansat.vn/dabaco-dbc-mo-rong-nang-luc-san-xuat-ky-vong-can-moc-doanh-thu-hon-20-000-ty-dong-333818.html"
+        },
+        {
+          "publisher": "Dabaco",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/DBC_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+          "date": "2026-10-29"
+        }
+      ]
+    }
+  ]
+}

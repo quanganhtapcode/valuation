@@ -1,0 +1,166 @@
+{
+  "symbol": "ELC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Người mua trả tiền trước giảm xuống dưới 108 tỷ đồng mà không có hợp đồng lớn mới trong 2027.",
+        "en": "Customer advances fall below VND108 bn with no large new contract in 2027.",
+        "cn": "预付款降至1,080亿越南盾以下且2027年无大额新合同。"
+      },
+      "title": {
+        "vi": "Hợp đồng giao thông thông minh chờ ghi nhận",
+        "en": "Signed transport-tech contracts await booking",
+        "cn": "已签智能交通合同待确认收入"
+      },
+      "text": {
+        "vi": "Giá trị hợp đồng ký mới 8 tháng đầu 2026 tăng 126% và khách hàng trả trước 396,6 tỷ đồng cuối quý III, so với 108,2 tỷ đầu năm. Phần lớn khối lượng này sẽ thành doanh thu trong các quý tới; công ty đặt mục tiêu doanh thu 1.745 tỷ đồng cho 2026.",
+        "en": "New contracts rose 126% in the first eight months of 2026, and customer advances reached VND396.6 bn at end-Q3 from VND108.2 bn at the start of the year. Much of this turns into revenue in coming quarters; the 2026 target is VND1,745 bn.",
+        "cn": "2026年前8个月新签合同增长126%，三季度末客户预付款达3,966亿越南盾（年初1,082亿）。其中大部分将在未来几个季度转为收入；公司2026年收入目标为1.745万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "ELCOM",
+          "title": "ELCOM và những hợp đồng nghìn tỷ",
+          "url": "https://v2.elcom.com.vn/elcom-va-nhung-hop-dong-nghin-ty"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "ELCOM (ELC): Doanh thu bán hàng hóa tăng 70%, mảng phần mềm giảm gần 90% trong quý III",
+          "url": "https://moneyf.vn/elcom-elc-doanh-thu-ban-hang-hoa-tang-70-mang-phan-f9ulwx6r"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ ELCOM: Mục tiêu doanh thu và lợi nhuận cao kỷ lục",
+          "date": "2026-04-23",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-elcom-muc-tieu-doanh-thu-va-loi-nhuan-cao-ky-luc-bo-sung-nganh-nghe-san-xuat-may-bay-tau-vu-tru-35219831"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Không trúng thêm gói hệ thống giao thông thông minh đáng kể nào đến hết 2027.",
+        "en": "No material new smart-traffic package is won by end-2027.",
+        "cn": "到2027年底未再中标重要的智能交通项目。"
+      },
+      "title": {
+        "vi": "Mạng cao tốc còn nhiều đoạn cần hệ thống thông minh",
+        "en": "Many expressways still need smart-traffic systems",
+        "cn": "大量高速公路仍需安装智能交通系统"
+      },
+      "text": {
+        "vi": "Cao tốc đã vượt 3.300 km cuối 2025, mục tiêu 5.000 km năm 2030, trong khi mới khoảng 35-40% tuyến hiện hữu có hệ thống hoàn chỉnh. Với thị phần khoảng 60-70%, Elcom có nguồn việc lắp đặt và nâng cấp trong nhiều năm.",
+        "en": "Expressways passed 3,300 km at end-2025 and target 5,000 km by 2030, while only about 35-40% of existing routes have integrated systems. With roughly 60-70% share, Elcom has years of installation and upgrade work ahead.",
+        "cn": "2025年末高速公路已超3,300公里，2030年目标5,000公里，而现有线路仅约35-40%配备完整系统。Elcom市场份额约60-70%，未来多年有安装与升级订单。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Elcom (ELC): Gia nhập đường đua tăng trưởng hạ tầng số nhờ vị thế dẫn đầu thị trường giao thông thông minh",
+          "date": "2026-07-13",
+          "url": "https://24hmoney.vn/news/elcom-elc-gia-nhap-duong-dua-tang-truong-ha-tang-so-nho-vi-the-dan-dau-thi-truong-giao-thong-thong-minh-c30a2806588.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lãi gộp cả năm 2027 vẫn dưới 18%.",
+        "en": "Full-year 2027 gross margin stays below 18%.",
+        "cn": "2027年全年毛利率仍低于18%。"
+      },
+      "title": {
+        "vi": "Viễn thông và an ninh quốc phòng nâng chất lượng lãi",
+        "en": "Telecom and defence improve earnings quality",
+        "cn": "电信与安防业务改善盈利质量"
+      },
+      "text": {
+        "vi": "Mảng viễn thông đóng góp khoảng 20-30% doanh thu nhờ hợp đồng tái ký định kỳ với Viettel, VNPT, MobiFone. An ninh quốc phòng còn nhỏ nhưng có biên gộp cao nhất nhờ tự phát triển phần mềm; tỷ trọng tăng trong 2026-2027 sẽ giúp nâng biên lãi.",
+        "en": "Telecom brings about 20-30% of revenue through recurring contracts with Viettel, VNPT and MobiFone. Security and defence is still small but earns the highest gross margin on in-house software; a larger share in 2026-2027 would lift margins.",
+        "cn": "电信业务凭借与Viettel、VNPT、MobiFone的续签合同贡献约20-30%收入。安防业务规模尚小，但依托自研软件毛利率最高；2026至2027年占比提升将改善利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Elcom (ELC): Gia nhập đường đua tăng trưởng hạ tầng số nhờ vị thế dẫn đầu thị trường giao thông thông minh",
+          "date": "2026-07-13",
+          "url": "https://24hmoney.vn/news/elcom-elc-gia-nhap-duong-dua-tang-truong-ha-tang-so-nho-vi-the-dan-dau-thi-truong-giao-thong-thong-minh-c30a2806588.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ ELCOM: Mục tiêu doanh thu và lợi nhuận cao kỷ lục",
+          "date": "2026-04-23",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-elcom-muc-tieu-doanh-thu-va-loi-nhuan-cao-ky-luc-bo-sung-nganh-nghe-san-xuat-may-bay-tau-vu-tru-35219831"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Biên lãi mỏng khi tỷ trọng bán thiết bị cao",
+        "en": "Margins are thin when equipment sales dominate",
+        "cn": "设备销售占比高时利润率偏薄"
+      },
+      "text": {
+        "vi": "Quý III/2026 biên gộp chỉ 11,9% so với 18,2% cùng kỳ, khi bán hàng chiếm 95% doanh thu và giá linh kiện biến động.",
+        "en": "Q3 2026 gross margin was 11.9% against 18.2% a year earlier, with goods at 95% of sales and component prices volatile.",
+        "cn": "2026年三季度毛利率11.9%（上年同期18.2%），商品销售占收入95%，且元器件价格波动。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "ELCOM (ELC): Doanh thu bán hàng hóa tăng 70%, mảng phần mềm giảm gần 90% trong quý III",
+          "url": "https://moneyf.vn/elcom-elc-doanh-thu-ban-hang-hoa-tang-70-mang-phan-f9ulwx6r"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ ELCOM: Mục tiêu doanh thu và lợi nhuận cao kỷ lục",
+          "date": "2026-04-23",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-elcom-muc-tieu-doanh-thu-va-loi-nhuan-cao-ky-luc-bo-sung-nganh-nghe-san-xuat-may-bay-tau-vu-tru-35219831"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phụ thuộc lớn vào tiến độ đầu tư cao tốc",
+        "en": "Heavy reliance on expressway spending",
+        "cn": "高度依赖高速公路投资进度"
+      },
+      "text": {
+        "vi": "Giao thông thông minh chiếm khoảng 80% doanh thu quý II/2026, nên chậm đấu thầu hoặc nghiệm thu sẽ làm doanh thu giảm.",
+        "en": "Smart transport was about 80% of Q2 2026 revenue, so slower tendering or acceptance would hit sales.",
+        "cn": "智能交通约占2026年二季度收入的80%，招标或验收放缓将冲击收入。"
+      },
+      "sources": [
+        {
+          "publisher": "ELCOM",
+          "title": "ELCOM và những hợp đồng nghìn tỷ",
+          "url": "https://v2.elcom.com.vn/elcom-va-nhung-hop-dong-nghin-ty"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lấn sang bất động sản làm phân tán vốn",
+        "en": "Property expansion could stretch capital",
+        "cn": "涉足房地产可能分散资金"
+      },
+      "text": {
+        "vi": "Dự án khu đô thị Đại Thịnh vốn dự kiến 2.615 tỷ đồng chưa công bố tiến độ và nguồn vốn, có thể làm tăng vay nợ.",
+        "en": "The planned VND2,615 bn Dai Thinh urban project has no published schedule or funding and could raise debt.",
+        "cn": "计划投资2.615万亿越南盾的Đại Thịnh新城区项目进度与资金未公布，或推高负债。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Pháp luật",
+          "title": "ELCOM (ELC) báo lãi quý II tăng vọt, sẵn sàng bất động sản với dự án 2.600 tỷ đồng",
+          "date": "2026-07-24",
+          "url": "https://doanhnhan.baophapluat.vn/elcom-elc-bao-lai-quy-ii-tang-vot-111-lan-san-sang-bat-dong-san-voi-du-an-2-600-ty-dong.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "symbol": "DRI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi giá bán bình quân; luận điểm yếu đi nếu 2027 dưới 1.857 USD/tấn của 2025.",
+        "en": "Track the average price; the case weakens if 2027 falls below 2025's USD 1,857 a tonne.",
+        "cn": "跟踪平均售价；若2027年低于2025年的每吨1,857美元，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Thiếu cung cao su giữ nền giá bán thuận lợi",
+        "en": "A rubber supply deficit supports selling prices",
+        "cn": "天然橡胶供应缺口支撑售价"
+      },
+      "text": {
+        "vi": "Thị trường được ước tính thiếu khoảng 317.000 tấn trong 2026, năm thứ sáu liên tiếp. Giá bán của DRI được dự báo đạt 2.200 USD/tấn (+18%); 6 tháng 2026 doanh thu đã tăng 61% và lãi sau thuế tăng 83%.",
+        "en": "The market is estimated to be short about 317,000 tonnes in 2026, a sixth straight year. DRI's selling price is forecast at USD 2,200 a tonne (+18%); first-half 2026 revenue already rose 61% and net profit 83%.",
+        "cn": "2026年市场估计缺口约31.7万吨，为连续第六年短缺。DRI售价预计达每吨2,200美元（+18%）；2026年上半年收入已增61%，净利润增83%。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Hưởng lợi từ loại cây chảy ra “vàng trắng”, một cổ phiếu âm thầm vượt đỉnh lịch sử, tăng gần 60% sau một năm",
+          "date": "2026-10-08",
+          "url": "https://markettimes.vn/huong-loi-tu-loai-cay-chay-ra-vang-trang-mot-co-phieu-am-tham-vuot-dinh-lich-su-tang-gan-60-sau-mot-nam-132556.html"
+        },
+        {
+          "publisher": "DRI",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-14",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/14/2_dri_2026_4_14_362ad8a_vi_baocaothuongnien_2025_ks.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi lượng bán chuẩn EUDR/FSC; luận điểm yếu đi nếu 2026 dưới 784 tấn.",
+        "en": "Track EUDR/FSC volume; the case weakens if 2026 sales are below 784 tonnes.",
+        "cn": "跟踪EUDR/FSC销量；若2026年低于784吨，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Mủ đạt chuẩn EUDR/FSC bán được giá cao hơn",
+        "en": "EUDR/FSC-grade latex earns a price premium",
+        "cn": "符合EUDR/FSC标准的胶乳享有溢价"
+      },
+      "text": {
+        "vi": "Năm 2025, 784 tấn mủ chuẩn EUDR/FSC bán cao hơn hàng thường 130 USD/tấn, mới chiếm khoảng 5,6% lượng xuất bán. Với 6.148 ha đã có chứng chỉ FSC, tăng tỷ trọng hàng chuẩn sẽ nâng giá bán và biên lãi.",
+        "en": "In 2025, 784 tonnes of EUDR/FSC latex sold at USD 130 a tonne above standard grades, only about 5.6% of sales. With 6,148 ha already FSC-certified, a larger share would lift prices and margin.",
+        "cn": "2025年有784吨符合EUDR/FSC标准的胶乳以每吨高出130美元售出，仅占销量约5.6%。已有6,148公顷获FSC认证，提高合规产品占比可提升售价与利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "DRI",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-14",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/14/2_dri_2026_4_14_362ad8a_vi_baocaothuongnien_2025_ks.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng sầu riêng; luận điểm yếu đi nếu 2027 thu dưới 575 tấn.",
+        "en": "Track durian output; the case weakens if the 2027 harvest is under 575 tonnes.",
+        "cn": "跟踪榴莲产量；若2027年低于575吨，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Sầu riêng tại Lào tạo nguồn thu thứ hai",
+        "en": "Durian in Laos builds a second income stream",
+        "cn": "老挝榴莲打造第二收入来源"
+      },
+      "text": {
+        "vi": "Công ty đặt mục tiêu trồng 238 ha sầu riêng tại Lào trong 2025-2030, đã trồng 30 ha trong 2025; vườn hiện có đã thu 575 tấn năm 2025. Sầu riêng tươi Lào được phép xuất sang Trung Quốc từ 19/12/2025.",
+        "en": "The company targets 238 ha of durian in Laos over 2025-2030 and planted 30 ha in 2025; existing orchards harvested 575 tonnes that year. Fresh Lao durian has had access to China since 19 December 2025.",
+        "cn": "公司计划2025至2030年在老挝种植238公顷榴莲，2025年已种30公顷；现有果园当年收获575吨。老挝鲜榴莲自2025年12月19日起获准出口中国。"
+      },
+      "sources": [
+        {
+          "publisher": "DRI",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-14",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/14/2_dri_2026_4_14_362ad8a_vi_baocaothuongnien_2025_ks.pdf"
+        },
+        {
+          "publisher": "Tuổi Trẻ",
+          "title": "Lào được Trung Quốc cấp phép xuất khẩu sầu riêng tươi, cạnh tranh với Thái Lan",
+          "date": "2025-12-22",
+          "url": "https://tuoitre.vn/lao-duoc-trung-quoc-cap-phep-xuat-khau-sau-rieng-tuoi-canh-tranh-voi-thai-lan-20251222153048012.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tái canh làm giảm sản lượng mủ từ 2027",
+        "en": "Replanting cuts latex output from 2027",
+        "cn": "翻种使2027年起胶乳减产"
+      },
+      "text": {
+        "vi": "Khoảng 1.975 ha dự kiến thanh lý, tái canh trong 2027-2030, khiến sản lượng giảm dần; tiền gỗ và sầu riêng chỉ bù được một phần, chu kỳ cây mới từ 2034.",
+        "en": "About 1,975 ha is due for felling and replanting in 2027-2030, so output will fall; timber and durian offset only part, with the new cycle from 2034.",
+        "cn": "约1,975公顷计划于2027至2030年砍伐翻种，产量将逐步下降；木材和榴莲仅能部分弥补，新周期自2034年开始。"
+      },
+      "sources": [
+        {
+          "publisher": "Markettimes",
+          "title": "Hưởng lợi từ loại cây chảy ra “vàng trắng”, một cổ phiếu âm thầm vượt đỉnh lịch sử, tăng gần 60% sau một năm",
+          "date": "2026-10-08",
+          "url": "https://markettimes.vn/huong-loi-tu-loai-cay-chay-ra-vang-trang-mot-co-phieu-am-tham-vuot-dinh-lich-su-tang-gan-60-sau-mot-nam-132556.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá cao su giảm nếu cầu toàn cầu yếu",
+        "en": "Rubber prices could fall if demand weakens",
+        "cn": "全球需求转弱将压低胶价"
+      },
+      "text": {
+        "vi": "Kinh tế Trung Quốc, Mỹ, châu Âu chậm lại hoặc vật liệu thay thế tăng có thể làm giảm nhu cầu và giá, vốn là nguồn tăng lãi chính năm 2025-2026.",
+        "en": "A slowdown in China, the US or Europe, or more substitute materials, could cut demand and price, the main source of 2025-2026 profit growth.",
+        "cn": "若中美欧经济放缓或替代材料增多，需求与价格可能下降，而价格正是2025至2026年利润增长的主要来源。"
+      },
+      "sources": [
+        {
+          "publisher": "DRI",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-14",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/14/2_dri_2026_4_14_362ad8a_vi_baocaothuongnien_2025_ks.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc hoạt động và tỷ giá tại Lào",
+        "en": "Profit depends on Laos operations and currency",
+        "cn": "利润依赖老挝业务与汇率"
+      },
+      "text": {
+        "vi": "Công ty con 100% vốn tại Lào nắm khoảng 8.600 ha cao su nên biến động tỷ giá tác động trực tiếp đến lợi nhuận chuyển về và khả năng chia cổ tức.",
+        "en": "A wholly owned Lao subsidiary holds about 8,600 ha of rubber, so currency swings directly affect repatriated profit and dividend capacity.",
+        "cn": "全资老挝子公司持有约8,600公顷橡胶园，汇率波动直接影响汇回利润和分红能力。"
+      },
+      "sources": [
+        {
+          "publisher": "DRI",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-14",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/14/2_dri_2026_4_14_362ad8a_vi_baocaothuongnien_2025_ks.pdf"
+        }
+      ]
+    }
+  ]
+}

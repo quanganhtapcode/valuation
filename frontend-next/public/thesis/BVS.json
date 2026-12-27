@@ -1,0 +1,152 @@
+{
+  "symbol": "BVS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Phương án tăng vốn được công bố; chưa có quy mô và thời điểm đến cuối 2027 sẽ làm yếu luận điểm.",
+        "en": "A published capital plan; no size or timing by end-2027 would weaken the thesis.",
+        "cn": "跟踪增资方案公布；到2027年底仍无规模和时间表则削弱论点。"
+      },
+      "title": {
+        "vi": "Bảo Việt rót thêm vốn có thể gỡ nút thắt cho vay",
+        "en": "Bao Viet capital injection could unlock lending",
+        "cn": "保越注资有望打开放贷空间"
+      },
+      "text": {
+        "vi": "Vốn điều lệ giữ ở 722 tỷ đồng từ cuối 2009. Trong tái cơ cấu 2026-2030, Bảo Việt dự định rót thêm vốn và giảm sở hữu từ khoảng 59,9% xuống dưới 50%; vốn mới sẽ nâng trần cho vay ký quỹ và có thể mở đường cho nhà đầu tư mới.",
+        "en": "Charter capital has been stuck at VND722bn since late 2009. Under its 2026-2030 restructuring, Bao Viet plans to inject capital and cut its stake from about 59.9% to below 50%; new money would lift the margin lending ceiling and could bring in new investors.",
+        "cn": "注册资本自2009年底起一直为7220亿越南盾。在2026至2030年重组中，保越集团计划注资并将持股从约59.9%降至50%以下；新资本将提高融资业务上限，并可能引入新投资者。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "BVS: Từ đỉnh cao thị phần, BVSC lùi sâu vì \"chiếc áo\" vốn 722 tỷ đồng chật chội suốt gần 2 thập kỷ?",
+          "date": "2026-11-10",
+          "url": "https://fireant.vn/bai-viet/bvs-tu-dinh-cao-thi-phan-bvsc-lui-sau-vi-chiec-ao-von-722-ty-dong-chat-choi-suot-gan-2-thap-ky/42707277"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "BVS ước lãi 6 tháng gần 108 tỷ đồng",
+          "date": "2026-06-26",
+          "url": "https://24hmoney.vn/news/bvs-uoc-lai-6-thang-gan-108-ty-dong-c1a2799440.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tổng lãi cho vay và lãi tiền gửi theo quý; giảm so với cùng kỳ trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Combined quarterly lending and deposit income; a year-on-year fall in 2027 would weaken the thesis.",
+        "cn": "跟踪季度贷款与存款利息收入合计；2027年同比下降则削弱论点。"
+      },
+      "title": {
+        "vi": "Thu lãi từ cho vay và tiền gửi đỡ doanh thu",
+        "en": "Loan and deposit interest supports revenue",
+        "cn": "贷款与存款利息支撑收入"
+      },
+      "text": {
+        "vi": "Doanh thu cho vay 9 tháng 2026 tăng 19,5% lên 369,8 tỷ đồng. Các khoản nắm giữ đến đáo hạn tăng 66,6% lên 1.815 tỷ đồng, chủ yếu là tiền gửi, giúp lãi quý 3 từ mảng này tăng gần 40% và tạo nguồn thu đều cho 2027.",
+        "en": "Lending income rose 19.5% to VND369.8bn in 9M 2026. Held-to-maturity assets, mostly deposits, grew 66.6% to VND1,815bn, lifting Q3 income from them by nearly 40% and giving 2027 a steadier revenue base.",
+        "cn": "2026年前9个月贷款收入增长19.5%至3698亿越南盾。持有至到期资产（以存款为主）增长66.6%至1.815万亿，三季度相关收益增近40%，为2027年提供较稳定收入。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "BVSC: Hoạt động môi giới giảm sâu, tự doanh từ lãi thành lỗ",
+          "date": "2026-10-21",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bvsc-hoat-dong-moi-gioi-giam-sau-tu-doanh-tu-lai-thanh-lo-35288820"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Việc được chấp thuận làm thành viên bù trừ và CCP vận hành; lùi sang sau 2027 sẽ làm yếu luận điểm.",
+        "en": "Clearing membership approval and the CCP launch; a slip beyond 2027 would weaken the thesis.",
+        "cn": "跟踪清算会员资格与中央对手方上线；推迟到2027年以后则削弱论点。"
+      },
+      "title": {
+        "vi": "Cơ chế CCP từ 2027 mở thêm mảng bù trừ, thanh toán",
+        "en": "CCP from 2027 opens a clearing business line",
+        "cn": "2027年中央对手方机制带来清算新业务"
+      },
+      "text": {
+        "vi": "BVSC lấy ý kiến cổ đông đến ngày 4/1/2027 để cung cấp dịch vụ bù trừ, thanh toán giao dịch chứng khoán. Cơ chế đối tác bù trừ trung tâm cho thị trường cơ sở dự kiến vận hành trong năm 2027, thêm một nguồn phí gắn với giao dịch.",
+        "en": "BVSC is polling shareholders until 4 January 2027 on offering securities clearing and settlement. A central counterparty for the cash equity market is expected to start in 2027, adding a fee line tied to trading activity.",
+        "cn": "BVSC正征求股东意见（截至2027年1月4日），拟提供证券交易清算与结算服务。现货股票市场的中央对手方机制预计2027年上线，带来与交易活跃度挂钩的新收费来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "Chứng khoán Bảo Việt (BVS) trình cổ đông kế hoạch tham gia cơ chế CCP",
+          "date": "2026-12-20",
+          "url": "https://www.tinnhanhchungkhoan.vn/chung-khoan-bao-viet-bvs-trinh-co-dong-ke-hoach-tham-gia-co-che-ccp-post403478.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Môi giới và tự doanh suy yếu kéo lợi nhuận giảm sâu",
+        "en": "Weak broking and trading have cut profit sharply",
+        "cn": "经纪与自营疲弱令利润大减"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 giảm 58,6% còn 80 tỷ đồng, mới đạt 35,8% kế hoạch; doanh thu môi giới quý 3 giảm 58,7% và tự doanh lỗ.",
+        "en": "9M 2026 net profit fell 58.6% to VND80bn, only 35.8% of plan; Q3 brokerage revenue dropped 58.7% and proprietary trading lost money.",
+        "cn": "2026年前9个月净利润下降58.6%至800亿越南盾，仅完成计划35.8%；三季度经纪收入降58.7%，自营亏损。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "BVSC: Hoạt động môi giới giảm sâu, tự doanh từ lãi thành lỗ",
+          "date": "2026-10-21",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bvsc-hoat-dong-moi-gioi-giam-sau-tu-doanh-tu-lai-thanh-lo-35288820"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi vay tăng nhanh hơn thu lãi cho vay",
+        "en": "Interest costs outpace lending income",
+        "cn": "利息支出增速超过放贷收入"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay cho vay 9 tháng tăng 49% lên 173,8 tỷ đồng trong khi doanh thu cho vay chỉ tăng 19,5%; lãi suất còn cao sẽ tiếp tục ép chênh lệch.",
+        "en": "Nine-month lending interest expense rose 49% to VND173.8bn against 19.5% income growth; high rates would keep squeezing the spread.",
+        "cn": "前9个月放贷利息支出增49%至1738亿越南盾，收入仅增19.5%；利率若维持高位，利差将继续收窄。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "BVSC: Hoạt động môi giới giảm sâu, tự doanh từ lãi thành lỗ",
+          "date": "2026-10-21",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bvsc-hoat-dong-moi-gioi-giam-sau-tu-doanh-tu-lai-thanh-lo-35288820"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn nhỏ làm mất sức cạnh tranh nếu chậm tăng vốn",
+        "en": "Small capital leaves BVSC exposed if the raise stalls",
+        "cn": "增资拖延将削弱竞争力"
+      },
+      "text": {
+        "vi": "Vốn chủ cuối 2025 khoảng 2.657 tỷ đồng, thấp xa nhiều đối thủ, trong khi quy mô, phương thức và thời điểm tăng vốn chưa được công bố.",
+        "en": "Equity of about VND2,657bn at end-2025 trails many rivals, and the size, method and timing of the capital raise remain undisclosed.",
+        "cn": "2025年末权益约2.657万亿越南盾，远低于多家同业，且增资规模、方式和时间尚未公布。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "BVS: Từ đỉnh cao thị phần, BVSC lùi sâu vì \"chiếc áo\" vốn 722 tỷ đồng chật chội suốt gần 2 thập kỷ?",
+          "date": "2026-11-10",
+          "url": "https://fireant.vn/bai-viet/bvs-tu-dinh-cao-thi-phan-bvsc-lui-sau-vi-chiec-ao-von-722-ty-dong-chat-choi-suot-gan-2-thap-ky/42707277"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "symbol": "VPL",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Công suất phòng cao giúp hấp thụ chi phí cố định",
+        "en": "Higher occupancy helps absorb fixed hotel costs",
+        "cn": "入住率提高有助于摊薄酒店固定成本"
+      },
+      "text": {
+        "vi": "Công suất phòng 9 tháng 2026 đạt 64%, tăng 9 điểm phần trăm, và doanh thu mỗi phòng khả dụng tăng 29%. Nếu giữ đà bán phòng năm 2027, khách sạn có thể phân bổ chi phí cố định trên nhiều đêm phòng hơn và tăng lợi nhuận vận hành.",
+        "en": "Occupancy reached 64% in 9M 2026, up 9 percentage points, and RevPAR increased by 29%. Maintaining room demand in 2027 could spread fixed costs over more room nights and improve hotel operating profit.",
+        "cn": "2026年前九个月入住率达64%，同比提高9个百分点，每间可售客房收入增长29%。若2027年需求维持，可通过更多已售间夜摊薄固定成本并改善酒店经营利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinpearl",
+          "title": "Q3 2026 earnings presentation",
+          "url": "https://statics.vinpearl.com/3Q2026%20Earnings%20Call%20Presentation%20S.pdf"
+        },
+        {
+          "publisher": "VNDIRECT",
+          "title": "Vinpearl initiation report",
+          "url": "https://www.vndirect.com.vn/VPL_BClandau_20260828.1.pdf"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi công suất phòng 9 tháng 2027. Nếu dưới 64% và doanh thu mỗi phòng giảm, đòn bẩy vận hành yếu đi.",
+        "en": "Track 9M 2027 occupancy. A drop below 64% alongside lower RevPAR would weaken operating leverage.",
+        "cn": "跟踪2027年前九个月入住率。若低于64%且每间可售客房收入下降，则削弱经营杠杆。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Pearl Bay có thể ghi nhận phần đã bán còn lại",
+        "en": "Pearl Bay handovers can unlock contracted revenue",
+        "cn": "Pearl Bay交付有望确认已签约收入"
+      },
+      "text": {
+        "vi": "Pearl Bay đã bán hết, với 88 căn bàn giao đến cuối 2025. Phần còn lại dự kiến ghi nhận trong 2026–2027 khi hoàn thành bàn giao. Lợi nhuận dự án sẽ bổ sung cho hoạt động khách sạn trong kỳ ghi nhận.",
+        "en": "Pearl Bay was sold out, with 88 units handed over by end-2025. The remainder is expected to be recognized across 2026–2027 as deliveries are completed. Development profit could supplement hotel earnings in the recognition period.",
+        "cn": "Pearl Bay已售罄，截至2025年底已交付88套。余下房源预计于2026至2027年完成交付并确认收入。项目利润有望补充确认当期的酒店盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Vinpearl initiation report",
+          "url": "https://www.vndirect.com.vn/VPL_BClandau_20260828.1.pdf"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số căn Pearl Bay bàn giao trong 2027. Nếu còn căn đã bán chưa bàn giao cuối năm, doanh thu bị dời kỳ.",
+        "en": "Track 2027 Pearl Bay handovers. Sold units still awaiting delivery at year-end would defer revenue.",
+        "cn": "跟踪2027年Pearl Bay交付量。若年底仍有已售房源未交付，收入确认将推迟。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Công viên mới mở rộng nguồn phí quản lý",
+        "en": "New parks extend the management-fee base",
+        "cn": "新主题公园拓宽管理费来源"
+      },
+      "text": {
+        "vi": "VinWonders Cần Giờ 122 ha và Hạ Long Xanh 81 ha dự kiến mở từ cuối 2027 đến đầu 2028. Trong khoảng ba năm đầu vận hành, VPL có thể thu phí quản lý khoảng 20% doanh thu theo phương án hoãn thanh toán vốn đầu tư, tạo nguồn thu sớm khi dự án đón khách.",
+        "en": "VinWonders Can Gio (122 ha) and Ha Long Xanh (81 ha) are expected to open in late 2027 to early 2028. VPL could earn a management fee of about 20% of revenue for roughly three years under a deferred investment payment arrangement, creating an early revenue stream as parks open.",
+        "cn": "占地122公顷的VinWonders Can Gio和81公顷的下龙项目预计在2027年底至2028年初开业。按拟议的投资款延期支付安排，VPL有望在最初约三年收取约占收入20%的管理费，从而较早获得收入。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Vinpearl initiation report",
+          "url": "https://www.vndirect.com.vn/VPL_BClandau_20260828.1.pdf"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Vinpearl enters major theme park expansion cycle with 208 ha of new projects",
+          "url": "https://theinvestor.vn/vingroups-hospitity-arm-vinpearl-enters-major-theme-park-expansion-cycle-with-208-ha-of-new-projects-d19921.html",
+          "date": "2026-09-02"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày mở cửa hai công viên. Nếu cả hai lùi sau quý 1/2028, phí quản lý sẽ ghi nhận chậm hơn dự kiến.",
+        "en": "Track both park openings. If both slip beyond Q1 2028, fee income would start later than expected.",
+        "cn": "跟踪两座公园开业日期。若均推迟至2028年第一季度以后，管理费收入将延后。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc vào bàn giao và thu nhập khác",
+        "en": "Earnings depend on handovers and other income",
+        "cn": "盈利依赖交付及其他收入"
+      },
+      "text": {
+        "vi": "Khoảng 52% lợi nhuận trước thuế 9 tháng 2026 đến từ thu nhập khác. Nếu Pearl Bay chậm bàn giao và thu nhập khác giảm, lợi nhuận 2027 có thể hụt.",
+        "en": "Other income accounted for about 52% of 9M 2026 pre-tax profit. A Pearl Bay delay and lower other income would leave a gap in 2027 earnings.",
+        "cn": "其他收入约占2026年前九个月税前利润的52%。若Pearl Bay交付推迟且其他收入下降，2027年利润可能低于预期。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát (VNDirect)",
+          "title": "Vinpearl chuẩn bị thêm 5.500 phòng khách sạn và 3 VinWonders, được dự báo lãi 13.400 tỷ đồng năm 2027",
+          "date": "2026-09-01",
+          "url": "https://nguoiquansat.vn/don-song-du-lich-vinpearl-vpl-chuan-bi-them-5-500-phong-khach-san-va-3-vinwonders-duoc-du-bao-lai-13-400-ty-dong-nam-2027-313651.html"
+        },
+        {
+          "publisher": "Algolab",
+          "title": "VPL — Lợi nhuận cốt lõi quý 3 xác nhận đà cải thiện",
+          "date": "2026-11-12",
+          "url": "https://algolab.vn/report/ticker/VPL/VPL-20261112-AlgolabX-phan-tich"
+        },
+        {
+          "publisher": "VNDIRECT",
+          "title": "Vinpearl initiation report",
+          "url": "https://www.vndirect.com.vn/VPL_BClandau_20260828.1.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phòng mới tăng nhanh hơn nhu cầu",
+        "en": "Room additions could outpace demand",
+        "cn": "客房扩张可能快于需求"
+      },
+      "text": {
+        "vi": "Kế hoạch thêm 5.000–6.000 phòng đến 2030 cần sức cầu mới. Công suất phòng dưới 64% trong 2027 sẽ là dấu hiệu chi phí vận hành khó được hấp thụ.",
+        "en": "The plan to add 5,000–6,000 rooms by 2030 requires more demand. Occupancy below 64% in 2027 would signal difficulty absorbing operating costs.",
+        "cn": "到2030年新增5,000至6,000间客房需要需求增长。若2027年入住率不足64%，新增运营成本可能难以摊薄。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinpearl",
+          "title": "Q3 2026 earnings presentation",
+          "url": "https://statics.vinpearl.com/3Q2026%20Earnings%20Call%20Presentation%20S.pdf"
+        },
+        {
+          "publisher": "VNDIRECT",
+          "title": "Vinpearl initiation report",
+          "url": "https://www.vndirect.com.vn/VPL_BClandau_20260828.1.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí đầu tư công viên dồn về sau",
+        "en": "Park investment payments are deferred",
+        "cn": "公园投资付款延后"
+      },
+      "text": {
+        "vi": "Nếu khách đến công viên thấp hơn kế hoạch trong ba năm đầu, phí quản lý tích lũy sẽ nhỏ hơn và áp lực dòng tiền tăng khi tới hạn thanh toán đầu tư.",
+        "en": "If park attendance falls short in the first three years, management fees will accumulate more slowly and cash flows may come under pressure when investment payments fall due.",
+        "cn": "若公园前三年的游客量低于计划，累计管理费将减少，投资款到期时现金流可能承压。"
+      },
+      "sources": [
+        {
+          "publisher": "VNDIRECT",
+          "title": "Vinpearl initiation report",
+          "url": "https://www.vndirect.com.vn/VPL_BClandau_20260828.1.pdf"
+        }
+      ]
+    }
+  ]
+}

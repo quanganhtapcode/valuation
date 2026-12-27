@@ -1,0 +1,182 @@
+{
+  "symbol": "TV2",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu cả năm 2027 không tăng rõ so với 2026.",
+        "en": "2027 revenue fails to rise clearly above 2026.",
+        "cn": "2027年全年收入较2026年未明显增长。"
+      },
+      "title": {
+        "vi": "Hợp đồng EPC tồn đọng lớn chuyển thành doanh thu 2027-2029",
+        "en": "Large EPC backlog turns into 2027-2029 revenue",
+        "cn": "大额EPC在手订单转化为2027至2029年收入"
+      },
+      "text": {
+        "vi": "Hợp đồng đã ký chưa thực hiện khoảng 10.000 tỷ đồng, riêng phần TV2 tại nhiệt điện Ô Môn IV khoảng 4.400 tỷ đồng, dự án phát điện cuối 2028. Hai nhà máy sinh khối Yên Bái 1 và Tuyên Quang đã khởi công, dự kiến vận hành đầu 2028.",
+        "en": "Signed backlog is about VND 10,000 bn, including TV2's share of about VND 4,400 bn in the O Mon IV gas plant, due to generate power in late 2028. The Yen Bai 1 and Tuyen Quang biomass plants have broken ground, with operation due in early 2028.",
+        "cn": "已签未执行合同约10万亿越南盾，其中TV2在乌门四期燃气电站的份额约4.4万亿越南盾，该电站预计2028年底发电。安沛一号和宣光生物质电厂已开工，预计2028年初投运。"
+      },
+      "sources": [
+        {
+          "publisher": "Smart Stock",
+          "title": "TV2 – Backlog bùng nổ trong chu kỳ đầu tư hạ tầng điện",
+          "date": "2026-10-26",
+          "url": "https://smartstock.vn/tv2-backlog-bung-no-trong-chu-ky-dau-tu-ha-tang-dien/"
+        },
+        {
+          "publisher": "FireAnt",
+          "title": "TV2: Backlog lớn, sẵn sàng bước vào chu kỳ tăng trưởng",
+          "date": "2026-12-14",
+          "url": "https://fireant.vn/bai-viet/tv2-tv2-backlog-lon-san-sang-buoc-vao-chu-ky-tang-truong/43145325"
+        },
+        {
+          "publisher": "BSC",
+          "title": "TV2 – Báo cáo cập nhật kết quả kinh doanh Q4/2025",
+          "date": "2026-02-05",
+          "url": "https://finance.vietstock.vn/downloadedoc/18922"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu vận hành, bảo trì năm 2027 dưới 800 tỷ đồng.",
+        "en": "Operation and maintenance revenue below VND 800 bn in 2027.",
+        "cn": "2027年运维收入低于8000亿越南盾。"
+      },
+      "title": {
+        "vi": "Vận hành, bảo trì nhà máy điện mang lại doanh thu lặp lại",
+        "en": "Plant operation and maintenance adds recurring revenue",
+        "cn": "电厂运维带来经常性收入"
+      },
+      "text": {
+        "vi": "Doanh thu vận hành và bảo trì đạt khoảng 678 tỷ đồng năm 2025, tăng 75%, từ nhiệt điện Duyên Hải 2 và các nhà máy tại Lào. Công ty đặt mục tiêu 1.000-1.200 tỷ đồng mỗi năm trong những năm tới, giảm phụ thuộc vào tiến độ EPC.",
+        "en": "Operation and maintenance revenue rose 75% to about VND 678 bn in 2025, from the Duyen Hai 2 thermal plant and plants in Laos. The company targets VND 1,000-1,200 bn a year in coming years, reducing reliance on EPC timing.",
+        "cn": "2025年运维收入增长75%，约6780亿越南盾，来自沿海二期火电厂及老挝电厂。公司目标未来数年达到每年1万亿至1.2万亿越南盾，降低对EPC进度的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "Smart Stock",
+          "title": "TV2 – Backlog bùng nổ trong chu kỳ đầu tư hạ tầng điện",
+          "date": "2026-10-26",
+          "url": "https://smartstock.vn/tv2-backlog-bung-no-trong-chu-ky-dau-tu-ha-tang-dien/"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tiền và tiền gửi giảm dưới 1.000 tỷ đồng trong 2027 mà doanh thu EPC không tăng.",
+        "en": "Cash and deposits fall below VND 1,000 bn in 2027 without higher EPC revenue.",
+        "cn": "2027年现金及存款降至1万亿越南盾以下，而EPC收入未增。"
+      },
+      "title": {
+        "vi": "Tiền ứng trước dồi dào tạo vốn lưu động và lãi tiền gửi",
+        "en": "Customer advances fund work and earn interest",
+        "cn": "客户预收款支撑营运并产生利息"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026, tiền và tiền gửi hơn 2.100 tỷ đồng, bằng khoảng 44% tổng tài sản, đối ứng với 2.416 tỷ đồng khách hàng trả trước. Nguồn này tài trợ mua sắm cho các dự án EPC và đem lại thu nhập lãi trong khi chờ giải ngân.",
+        "en": "At end-Q3 2026, cash and deposits topped VND 2,100 bn, about 44% of assets, backed by VND 2,416 bn of customer advances. The money funds EPC procurement and earns interest until it is spent.",
+        "cn": "2026年三季度末现金及存款超2.1万亿越南盾，约占总资产44%，对应2.416万亿越南盾客户预收款。该资金用于EPC项目采购，支出前可赚取利息。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "TV2: Backlog lớn, sẵn sàng bước vào chu kỳ tăng trưởng",
+          "date": "2026-12-14",
+          "url": "https://fireant.vn/bai-viet/tv2-tv2-backlog-lon-san-sang-buoc-vao-chu-ky-tang-truong/43145325"
+        },
+        {
+          "publisher": "Smart Stock",
+          "title": "TV2 – Backlog bùng nổ trong chu kỳ đầu tư hạ tầng điện",
+          "date": "2026-10-26",
+          "url": "https://smartstock.vn/tv2-backlog-bung-no-trong-chu-ky-dau-tu-ha-tang-dien/"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vụ án liên quan cựu Chủ tịch",
+        "en": "Criminal case involving the former chairman",
+        "cn": "前董事长涉刑事案件"
+      },
+      "text": {
+        "vi": "Cựu Chủ tịch và Kế toán trưởng bị khởi tố, công bố ngày 21/5/2026; vụ việc chưa kết luận, có thể ảnh hưởng quản trị, đấu thầu và đã được kiểm toán lưu ý.",
+        "en": "The prosecution of the former chairman and chief accountant, disclosed 21 May 2026, is unresolved; it could affect governance and bidding, and auditors flagged it.",
+        "cn": "公司2026年5月21日披露前董事长和总会计师被起诉，案件尚无结论，可能影响治理和投标，审计师已作提示。"
+      },
+      "sources": [
+        {
+          "publisher": "Smart Stock",
+          "title": "TV2 – Backlog bùng nổ trong chu kỳ đầu tư hạ tầng điện",
+          "date": "2026-10-26",
+          "url": "https://smartstock.vn/tv2-backlog-bung-no-trong-chu-ky-dau-tu-ha-tang-dien/"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Cổ phiếu doanh nghiệp vừa có lãnh đạo bị khởi tố bất ngờ cháy hàng",
+          "date": "2026-10-28",
+          "url": "https://cafef.vn/co-phieu-doanh-nghiep-vua-co-lanh-dao-bi-khoi-to-bat-ngo-chay-hang-chuyen-gi-day-188261028145512599.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lãi mảng EPC mỏng và khó dự báo",
+        "en": "Thin and uncertain EPC margins",
+        "cn": "EPC利润率薄且难预测"
+      },
+      "text": {
+        "vi": "Biên gộp quý II/2026 giảm từ 16,4% xuống khoảng 14%; hợp đồng Ô Môn IV chỉ có 35% doanh thu bằng đồng Việt Nam trong khi thiết bị phải nhập khẩu, tạo rủi ro tỷ giá.",
+        "en": "Gross margin slid from 16.4% to about 14% in Q2 2026; only 35% of the O Mon IV package is in dong while key equipment is imported, adding currency risk.",
+        "cn": "2026年二季度毛利率从16.4%降至约14%；乌门四期合同仅35%以越南盾计价，而关键设备需进口，存在汇率风险。"
+      },
+      "sources": [
+        {
+          "publisher": "Smart Stock",
+          "title": "TV2 – Backlog bùng nổ trong chu kỳ đầu tư hạ tầng điện",
+          "date": "2026-10-26",
+          "url": "https://smartstock.vn/tv2-backlog-bung-no-trong-chu-ky-dau-tu-ha-tang-dien/"
+        },
+        {
+          "publisher": "BSC",
+          "title": "TV2 – Báo cáo cập nhật kết quả kinh doanh Q4/2025",
+          "date": "2026-02-05",
+          "url": "https://finance.vietstock.vn/downloadedoc/18922"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn bị chiếm dụng tại dự án điện gió",
+        "en": "Receivables tied up in a wind project",
+        "cn": "风电项目应收款占压资金"
+      },
+      "text": {
+        "vi": "Phải thu chủ đầu tư điện gió Tân Thuận 3 đã tăng lên khoảng 399 tỷ đồng giữa 2026; dự án chậm vận hành hoặc chủ đầu tư chậm trả sẽ ảnh hưởng dòng tiền.",
+        "en": "Receivables from the Tan Thuan 3 wind investor rose to about VND 399 bn by mid-2026; a delayed start-up or slow payment would hurt cash flow.",
+        "cn": "至2026年中，对新顺三期风电业主的应收款升至约3990亿越南盾，投运延迟或回款缓慢将拖累现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Smart Stock",
+          "title": "TV2 – Backlog bùng nổ trong chu kỳ đầu tư hạ tầng điện",
+          "date": "2026-10-26",
+          "url": "https://smartstock.vn/tv2-backlog-bung-no-trong-chu-ky-dau-tu-ha-tang-dien/"
+        },
+        {
+          "publisher": "FireAnt",
+          "title": "TV2: Backlog lớn, sẵn sàng bước vào chu kỳ tăng trưởng",
+          "date": "2026-12-14",
+          "url": "https://fireant.vn/bai-viet/tv2-tv2-backlog-lon-san-sang-buoc-vao-chu-ky-tang-truong/43145325"
+        }
+      ]
+    }
+  ]
+}

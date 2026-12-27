@@ -1,0 +1,164 @@
+{
+  "symbol": "HUT",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số xe giao 2027; không vượt mức 3.643 xe của 7 tháng 2026 làm yếu luận điểm.",
+        "en": "Track 2027 deliveries; a full year no higher than 3,643 cars weakens the thesis.",
+        "cn": "跟踪2027年交付量；若全年不超过3,643辆则削弱论点。"
+      },
+      "title": {
+        "vi": "Xe Geely và Lynk & Co tăng nhanh số lượng bàn giao",
+        "en": "Geely and Lynk & Co deliveries are rising fast",
+        "cn": "吉利与领克交付量快速增长"
+      },
+      "text": {
+        "vi": "7 tháng 2026 hai thương hiệu giao 3.643 xe, vượt cả năm 2025 (2.473 xe); doanh thu tăng 381,6%. Số xe đã đặt cọc chưa giao là 2.624 cuối tháng 8/2026, cùng gần 100 phòng trưng bày, hỗ trợ doanh thu các quý tới.",
+        "en": "The two brands delivered 3,643 cars in 7M 2026, above the 2,473 of all 2025, and revenue rose 381.6%. Deposited but undelivered orders stood at 2,624 at end-August 2026, with nearly 100 showrooms supporting coming sales.",
+        "cn": "两品牌2026年前7个月交付3,643辆，超过2025年全年的2,473辆，收入增长381.6%。8月末已付订金未交付订单2,624辆，近100家展厅支撑后续销售。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "Định vị mũi nhọn tăng trưởng mới của Tasco Auto",
+          "date": "2026-09-07",
+          "url": "https://theleader.vn/dinh-vi-mui-nhon-tang-truong-moi-cua-tasco-auto-d47564.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số khách VETC và tuyến mới; khách hàng không vượt 3,2 triệu trong 2027 làm yếu luận điểm.",
+        "en": "Track VETC customers and new routes; no growth beyond 3.2 million in 2027 weakens the thesis.",
+        "cn": "跟踪VETC客户数及新路段；若2027年客户未超320万则削弱论点。"
+      },
+      "title": {
+        "vi": "VETC hưởng lợi khi mạng cao tốc mở rộng",
+        "en": "VETC gains as the expressway network grows",
+        "cn": "高速路网扩张利好VETC"
+      },
+      "text": {
+        "vi": "VETC đang vận hành khoảng 2/3 số tuyến thu phí không dừng hiện có và phục vụ 3,2 triệu khách hàng. Khoảng 27 tuyến cao tốc mới dự kiến có đến 2027 và đăng ký xe mới tăng trên 14% mỗi năm, tăng lượt giao dịch và dịch vụ kèm theo.",
+        "en": "VETC runs about two-thirds of existing non-stop toll routes and serves 3.2 million customers. About 27 new expressways are expected by 2027 and new registrations grow over 14% a year, adding transactions and related services.",
+        "cn": "VETC运营现有约三分之二的不停车收费路段，服务320万客户。预计到2027年新增约27条高速公路，新车登记年增超14%，带动交易量及增值服务。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "ĐHĐCĐ Tasco (HUT) 2026",
+          "date": "2026-04-20",
+          "url": "https://nguoiquansat.vn/dhdcd-tasco-hut-doanh-thu-quy-i-2026-dat-gan-10-000-ty-dong-don-dat-hang-o-to-cao-hon-ky-vong-287196.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu bảo hiểm quý 3/2027; không vượt 601 tỷ đồng làm yếu luận điểm.",
+        "en": "Track Q3 2027 insurance revenue; no increase over VND 601 bn weakens the thesis.",
+        "cn": "跟踪2027年三季度保险收入；若不超过6010亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Bảo hiểm tăng trưởng mạnh trong hệ sinh thái xe",
+        "en": "Insurance is growing fast within the car ecosystem",
+        "cn": "保险业务在汽车生态内高速增长"
+      },
+      "text": {
+        "vi": "Doanh thu bảo hiểm quý 3/2026 đạt hơn 601 tỷ đồng, tăng 130,7%. Mạng lưới hơn 150 phòng trưng bày và khách hàng VETC tạo kênh bán chéo, giúp tập đoàn có thêm nguồn thu ngoài bán xe trong các năm tới.",
+        "en": "Q3 2026 insurance revenue topped VND 601 bn, up 130.7%. More than 150 showrooms and the VETC customer base give cross-selling channels, adding income beyond car sales in coming years.",
+        "cn": "2026年三季度保险收入超6010亿越南盾，增长130.7%。150多家展厅和VETC客户群提供交叉销售渠道，未来几年可带来卖车以外的收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "Tasco (HUT) ghi nhận doanh thu vượt mốc 32 ngàn tỷ đồng",
+          "date": "2026-11-11",
+          "url": "https://doanhnhan.baophapluat.vn/tasco-hut-ghi-nhan-doanh-thu-vuot-moc-32-ngan-ty-dong-cung-co-nen-tang-kinh-doanh-dai-han.html"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Định vị mũi nhọn tăng trưởng mới của Tasco Auto",
+          "date": "2026-09-07",
+          "url": "https://theleader.vn/dinh-vi-mui-nhon-tang-truong-moi-cua-tasco-auto-d47564.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "ĐHĐCĐ Tasco (HUT) 2026",
+          "date": "2026-04-20",
+          "url": "https://nguoiquansat.vn/dhdcd-tasco-hut-doanh-thu-quy-i-2026-dat-gan-10-000-ty-dong-don-dat-hang-o-to-cao-hon-ky-vong-287196.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận mỏng so với quy mô",
+        "en": "Profit is thin relative to size",
+        "cn": "利润相对规模偏薄"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 giảm 25,4% còn 448 tỷ đồng trên doanh thu 32.621 tỷ đồng. Riêng 6 tháng, phần lỗ thuộc cổ đông công ty mẹ là 66,5 tỷ đồng, chủ yếu do phân bổ lợi thế thương mại.",
+        "en": "Nine-month 2026 net profit fell 25.4% to VND 448 bn on revenue of VND 32,621 bn. The first-half loss attributable to the parent’s shareholders was VND 66.5 bn, mainly due to goodwill amortization.",
+        "cn": "2026年前九个月收入32.621万亿越南盾，税后利润下降25.4%至4480亿越南盾。上半年归母亏损665亿越南盾，主要由商誉摊销导致。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "Tasco (HUT) ghi nhận doanh thu vượt mốc 32 ngàn tỷ đồng",
+          "date": "2026-11-11",
+          "url": "https://doanhnhan.baophapluat.vn/tasco-hut-ghi-nhan-doanh-thu-vuot-moc-32-ngan-ty-dong-cung-co-nen-tang-kinh-doanh-dai-han.html"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Định vị mũi nhọn tăng trưởng mới của Tasco Auto",
+          "date": "2026-09-07",
+          "url": "https://theleader.vn/dinh-vi-mui-nhon-tang-truong-moi-cua-tasco-auto-d47564.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay lớn",
+        "en": "Large debt load",
+        "cn": "债务负担较重"
+      },
+      "text": {
+        "vi": "Vay và thuê tài chính khoảng 23.560 tỷ đồng tại 30/9/2026, tăng 7,5% từ đầu năm, khiến lợi nhuận nhạy cảm với lãi suất.",
+        "en": "Borrowings and finance leases were about VND 23,560 bn on 30/9/2026, up 7.5% year to date, leaving profit sensitive to interest rates.",
+        "cn": "2026年9月30日借款及融资租赁约23.56万亿越南盾，较年初增7.5%，利润对利率敏感。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "Tasco (HUT) ghi nhận doanh thu vượt mốc 32 ngàn tỷ đồng",
+          "date": "2026-11-11",
+          "url": "https://doanhnhan.baophapluat.vn/tasco-hut-ghi-nhan-doanh-thu-vuot-moc-32-ngan-ty-dong-cung-co-nen-tang-kinh-doanh-dai-han.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nguy cơ pha loãng từ trái phiếu chuyển đổi",
+        "en": "Dilution risk from convertible bonds",
+        "cn": "可转债带来摊薄风险"
+      },
+      "text": {
+        "vi": "Kế hoạch chào bán trái phiếu chuyển đổi tối đa 3.560 tỷ đồng cho dự án bất động sản và đầu tư có thể làm tăng số cổ phiếu khi chuyển đổi.",
+        "en": "A proposed convertible bond of up to VND 3,560 bn, for property and investment uses, could enlarge the share count on conversion.",
+        "cn": "拟发行最高3.56万亿越南盾可转债用于地产及投资项目，转股后股本将扩大。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "ĐHĐCĐ Tasco (HUT) 2026",
+          "date": "2026-04-20",
+          "url": "https://nguoiquansat.vn/dhdcd-tasco-hut-doanh-thu-quy-i-2026-dat-gan-10-000-ty-dong-don-dat-hang-o-to-cao-hon-ky-vong-287196.html"
+        }
+      ]
+    }
+  ]
+}

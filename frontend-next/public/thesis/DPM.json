@@ -1,0 +1,164 @@
+{
+  "symbol": "DPM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi quyết định đầu tư H2O2; luận điểm yếu đi nếu chưa khởi công trước cuối 2027.",
+        "en": "Watch the H2O2 investment; the case weakens if construction has not begun by end-2027.",
+        "cn": "关注双氧水项目；若2027年底前仍未开工，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Chuỗi dự án hóa chất mới mở nguồn thu ngoài phân bón",
+        "en": "New chemical projects open revenue beyond fertiliser",
+        "cn": "新化工项目开辟化肥以外的收入"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026-2030 dành 11.700 tỷ đồng vốn đầu tư, chủ yếu cho H2O2, DEF, melamine và axit sulfuric. Công ty đặt mục tiêu sản lượng hóa chất khác đạt 1,2 triệu tấn sau 5 năm, giảm dần sự phụ thuộc vào urê.",
+        "en": "The 2026-2030 plan sets VND 11.7 trillion of capital spending, mainly for H2O2, DEF, melamine and sulfuric acid. The company targets 1.2 million tonnes of other chemicals within five years, reducing reliance on urea.",
+        "cn": "2026至2030年规划资本开支11.7万亿越南盾，主要投向双氧水、车用尿素、三聚氰胺和硫酸。公司计划五年内其他化工品产量达120万吨，降低对尿素的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi cổ tức tiền mặt; luận điểm yếu đi nếu mức chia dưới 1.500 đồng/cổ phiếu cho 2027.",
+        "en": "Track the cash dividend; the case weakens if 2027 pays less than VND 1,500 a share.",
+        "cn": "跟踪现金分红；若2027年度低于每股1,500越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Lượng tiền lớn đỡ cổ tức và vốn đầu tư",
+        "en": "A large cash pile backs dividends and investment",
+        "cn": "充裕现金支撑分红与投资"
+      },
+      "text": {
+        "vi": "Cuối quý 2/2026, công ty có khoảng 10.200 tỷ đồng tiền, tiền mặt ròng bằng 61% vốn chủ sở hữu. Nguồn lực này đỡ mức cổ tức được dự báo ổn định 1.500 đồng/cổ phiếu dù bước vào chu kỳ đầu tư lớn đến 2030.",
+        "en": "At the end of Q2 2026 the company held about VND 10.2 trillion of cash, with net cash at 61% of equity. This supports a dividend forecast to hold at VND 1,500 a share through a heavy investment cycle to 2030.",
+        "cn": "2026年二季度末公司现金约10.2万亿越南盾，净现金相当于权益的61%。在延续至2030年的大投资周期中，预计仍能支撑每股1,500越南盾的稳定分红。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng urê 2027; luận điểm yếu đi nếu bán dưới 820.000 tấn.",
+        "en": "Track 2027 urea sales; the case weakens below 820,000 tonnes.",
+        "cn": "跟踪2027年尿素销量；若低于82万吨，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Nhu cầu urê phục hồi và thuế xuất khẩu 0% từ 2027",
+        "en": "Urea demand recovery and zero export duty from 2027",
+        "cn": "2027年起尿素需求复苏且出口免税"
+      },
+      "text": {
+        "vi": "Nhu cầu urê trong nước được kỳ vọng phục hồi trong 2027 sau hai năm thấp, khi giá hạ giúp nông dân bón lại bình thường. Thuế xuất khẩu urê giảm từ 5% về 0% ngày 1/2/2027, ước tiết kiệm khoảng 93 tỷ đồng mỗi năm.",
+        "en": "Domestic urea demand is expected to recover in 2027 after two weak years as lower prices let farmers return to normal application. The urea export duty falls from 5% to 0% on 1 February, saving about VND 93 bn a year.",
+        "cn": "经历两年低迷后，随着价格回落、农户恢复正常施肥，国内尿素需求预计在2027年复苏。尿素出口税自2027年2月1日起由5%降至零，预计每年节省约930亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        },
+        {
+          "publisher": "Chính phủ",
+          "title": "Nghị định số 448/2026/NĐ-CP",
+          "date": "2026-12-18",
+          "url": "https://chinhphu.vn/?docid=220805&pageid=27160&typegroupid=4"
+        },
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Đề xuất giảm thuế xuất khẩu về 0%: Đạm Cà Mau (DCM) và Đạm Phú Mỹ (DPM) rộng cửa tiết kiệm hàng trăm tỷ đồng",
+          "date": "2026-10-20",
+          "url": "https://doanhnhan.baophapluat.vn/de-xuat-giam-thue-xuat-khau-ve-0-dam-ca-mau-dcm-va-dam-phu-my-dpm-rong-cua-tiet-kiem-hang-tram-ty-dong.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2027 giảm khi giá urê hạ",
+        "en": "2027 profit drops as urea prices fall",
+        "cn": "尿素降价使2027年利润下滑"
+      },
+      "text": {
+        "vi": "Lãi ròng 2027 được dự báo giảm từ khoảng 19% đến 50%, do giá urê trong nước hạ 11-13% trong khi chi phí khí giảm ít hơn.",
+        "en": "Net profit in 2027 is forecast to fall by roughly 19% to 50%, as domestic urea prices drop 11-13% while gas costs fall less.",
+        "cn": "预计2027年净利润下降约19%至50%，因国内尿素价格下跌11%至13%，而天然气成本降幅较小。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Dự báo lợi nhuận DPM 2027",
+          "date": "2026-12-16",
+          "url": "https://24hmoney.vn/posts/-c55a2870969.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch đầu tư lớn, hiệu quả chưa rõ",
+        "en": "A large capex plan with unproven returns",
+        "cn": "大规模投资回报尚不明朗"
+      },
+      "text": {
+        "vi": "Vốn đầu tư 11.700 tỷ đồng giai đoạn 2026-2030 cao hơn nhiều dự tính trước đó trong khi chi tiết dự án còn thiếu; chậm tiến độ hay đội vốn sẽ ảnh hưởng tiền mặt và cổ tức.",
+        "en": "The VND 11.7 trillion 2026-2030 capex plan far exceeds earlier estimates while project details are scarce; delays or overruns would weigh on cash and dividends.",
+        "cn": "2026至2030年11.7万亿越南盾的资本开支远超此前预期，项目细节仍不足；延期或超支将影响现金与分红。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí khí đầu vào bám theo giá dầu",
+        "en": "Gas costs track oil prices",
+        "cn": "原料气成本随油价波动"
+      },
+      "text": {
+        "vi": "Giá khí đầu vào gắn khoảng 50% với dầu FO và đã được dự báo tăng 13% trong 2026; dầu tăng trong khi urê giảm sẽ ép biên lãi.",
+        "en": "Feed gas is about 50% linked to fuel oil and was forecast up 13% in 2026; dearer oil with cheaper urea would squeeze margins.",
+        "cn": "原料气价格约50%与燃料油挂钩，2026年预计上涨13%；若油价上涨而尿素下跌，利润率将受挤压。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Báo cáo ngành: Giá urê giảm do nguồn cung từ Trung Quốc tăng",
+          "date": "2026-09-04",
+          "url": "https://finance.vietstock.vn/downloadedoc/22011"
+        }
+      ]
+    }
+  ]
+}

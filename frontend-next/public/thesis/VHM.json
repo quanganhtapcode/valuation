@@ -46,9 +46,9 @@
         "cn": "新项目开售补充后续年度收入"
       },
       "text": {
-        "vi": "Doanh số ký hợp đồng 9 tháng 2026 đạt 219.600 tỷ đồng, tăng 35%. Global Centre, Phước Vĩnh Tây và Tuyên Quang có thể bổ sung doanh số 2027. Các dự báo 2027 trải từ 198.000 đến 341.000 tỷ đồng, cho thấy quy mô cơ hội và độ nhạy của lợi nhuận tương lai với tiến độ mở bán.",
-        "en": "Contracted sales rose 35% to VND 219.6 trillion in 9M 2026. Global Centre, Phuoc Vinh Tay and Tuyen Quang could add to 2027 presales. Forecasts span VND 198–341 trillion, showing the scale of the pipeline and how future profit depends on launch execution.",
-        "cn": "2026年前九个月，签约销售额同比增长35%至219.6万亿越南盾。环球中心、Phuoc Vinh Tay和宣光项目有望贡献2027年预售。全年预售预测为198至341万亿越南盾，未来利润取决于开盘进度。"
+        "vi": "Doanh số ký hợp đồng 9 tháng 2026 đạt 219.600 tỷ đồng, tăng 35%. Global Centre và các dự án khác có thể bổ sung doanh số 2027. Doanh số 2027 được dự báo khoảng 198.000 tỷ đồng, phụ thuộc vào tiến độ mở bán và sức mua.",
+        "en": "Contracted sales rose 35% to VND 219.6 trillion in 9M 2026. Global Centre and other projects could add to 2027 presales. Presales are forecast at about VND 198 trillion in 2027, depending on launch timing and demand.",
+        "cn": "2026年前九个月签约销售额同比增长35%至219.6万亿越南盾。Global Centre和其他项目有望贡献2027年预售。2027年预测预售约198万亿越南盾，取决于开盘进度和需求。"
       },
       "driver": "revenue",
       "watch": {
@@ -68,12 +68,6 @@
           "title": "VIC, VHM, VRE – Property-driven earnings and continued capital investment",
           "url": "https://www.vietcap.com.vn/en/research-center/vic-vhm-vre-property-driven-earnings-industrial-segment-progressing-toward-breakeven-continued-capital-investment-update-vhm",
           "date": "2026-12-02"
-        },
-        {
-          "publisher": "SSI Research",
-          "title": "VHM – Scaling Up Through Accelerated Mega-Project Development",
-          "url": "https://www.ssi.com.vn/en/organization-customer/company-report",
-          "date": "2026-12-02"
         }
       ]
     },
@@ -84,8 +78,8 @@
         "cn": "房地产业务占比支撑毛利率"
       },
       "text": {
-        "vi": "Tỷ trọng doanh thu bất động sản tăng đã giúp cải thiện biên gộp quý 3/2026. Biên gộp dự phóng 2027 là 47%, thấp hơn mức 55% dự phóng năm 2026 nhưng cao hơn mức 30% năm 2025. Cơ cấu doanh thu này có thể giữ lợi nhuận gộp trên mỗi đồng doanh thu cao hơn năm 2025.",
-        "en": "A larger contribution from property sales lifted Q3 2026 gross margin. The 2027 forecast is 47%, down from 55% projected for 2026 but above 30% in 2025. The sales mix could preserve higher gross profit per dong of revenue than in 2025.",
+        "vi": "Tỷ trọng doanh thu bất động sản tăng đã giúp cải thiện biên gộp quý 3/2026. Biên gộp 2027 được dự phóng đạt 47%, thấp hơn mức 55% dự phóng năm 2026 nhưng cao hơn mức 30% năm 2025. Cơ cấu doanh thu này có thể giữ lợi nhuận gộp trên mỗi đồng doanh thu cao hơn năm 2025.",
+        "en": "A larger contribution from property sales lifted Q3 2026 gross margin. The gross margin forecast for 2027 is 47%, down from 55% projected for 2026 but above 30% in 2025. The sales mix could preserve higher gross profit per dong of revenue than in 2025.",
         "cn": "房地产业务收入占比上升，推动2026年第三季度毛利率改善。2027年预测毛利率为47%，低于2026年预测的55%，仍高于2025年的30%。这一收入结构有望维持高于2025年的单位收入毛利。"
       },
       "driver": "margin",
@@ -112,9 +106,9 @@
         "cn": "交付延迟可能推迟利润确认"
       },
       "text": {
-        "vi": "Nếu bàn giao Hạ Long hoặc Green Paradise chậm và doanh thu 2027 từ hàng đã bán cuối quý 3/2026 dưới khoảng 122.000 tỷ đồng, một phần lợi nhuận có thể dời sang 2028.",
-        "en": "If Ha Long or Green Paradise handovers slip and the end-Q3 2026 backlog yields less than VND 122 trillion in 2027 revenue, some profit could move into 2028.",
-        "cn": "若下龙或Green Paradise交付延迟，且2026年第三季度末订单在2027年确认的收入不足约122万亿越南盾，部分利润可能推迟至2028年。"
+        "vi": "Nếu Global Gate Hạ Long hoặc Green Paradise bàn giao chậm trong năm 2027, một phần doanh thu và lợi nhuận từ hàng đã bán có thể dời sang 2028.",
+        "en": "If Global Gate Ha Long or Green Paradise handovers slip in 2027, some revenue and profit from contracted sales may move into 2028.",
+        "cn": "若Global Gate Hạ Long或Green Paradise在2027年延迟交付，部分已签约销售的收入和利润可能推迟至2028年。"
       },
       "sources": [
         {

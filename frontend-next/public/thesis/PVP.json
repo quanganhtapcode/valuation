@@ -1,0 +1,162 @@
+{
+  "symbol": "PVP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Cước thuê Aframax 1 năm xuống dưới 50.000 USD/ngày trước khi Apollo hết hợp đồng trong 2027.",
+        "en": "One-year Aframax rates fall below USD 50,000 a day before Apollo's charter ends in 2027.",
+        "cn": "Apollo于2027年租约到期前，阿芙拉一年期租金跌破每天5万美元。"
+      },
+      "title": {
+        "vi": "Hợp đồng thuê tàu ở mặt bằng cước cao kéo sang 2027",
+        "en": "Charters at high rates carry into 2027",
+        "cn": "高位租约延续至2027年"
+      },
+      "text": {
+        "vi": "Tàu Aframax Apollo dự kiến vào hợp đồng thuê khoảng 9 tháng từ đầu tháng 12/2026 và một tàu MR đã ký giá tốt. Cước thuê Aframax kỳ hạn 1 năm khoảng 80.000-90.000 USD/ngày, gấp 2,4-2,7 lần trung bình 2025, hỗ trợ lợi nhuận 2027.",
+        "en": "The Aframax Apollo was due to start a charter of about 9 months in early December 2026, and one MR tanker is fixed at a good rate. One-year Aframax charters run at about USD 80,000-90,000 a day, 2.4-2.7 times the 2025 average, supporting 2027 profit.",
+        "cn": "阿芙拉型油轮Apollo预计2026年12月初开始约9个月的期租，一艘MR型船已按较好价格签约。阿芙拉型一年期租金约每天8万至9万美元，为2025年均值的2.4至2.7倍，支撑2027年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Chủ tịch PVP dự báo giá cước tàu dầu hạ nhiệt trong năm 2027",
+          "date": "2026-12-01",
+          "url": "https://vietstock.vn/2026/12/chu-tich-pvp-du-bao-gia-cuoc-tau-dau-ha-nhiet-trong-nam-2027-737-1519178.htm"
+        },
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "ĐHĐCĐ bất thường: PVTrans Pacific (PVP) dự kiến lợi nhuận trước thuế trên 400 tỷ đồng năm 2026",
+          "url": "https://www.tinnhanhchungkhoan.vn/dhdcd-bat-thuong-pvtrans-pacific-pvp-du-kien-loi-nhuan-truoc-thue-tren-400-ty-dong-nam-2026-post402346.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Đến cuối 2027 công ty vẫn chưa nhận thêm tàu mới nào.",
+        "en": "No additional vessel delivered by end-2027.",
+        "cn": "到2027年底仍未接收任何新增船舶。"
+      },
+      "title": {
+        "vi": "Ngân sách 116 triệu USD để bổ sung tàu",
+        "en": "USD 116 million budget to add tankers",
+        "cn": "1.16亿美元预算增购油轮"
+      },
+      "text": {
+        "vi": "Kế hoạch đầu tư 116 triệu USD cho phép mua 1-3 tàu, trong đó một tàu dầu thô tối đa 80 triệu USD trong 2026-2027. Công ty có hơn 1.700 tỷ đồng tiền và tiền gửi cuối quý III/2026, giúp mở rộng đội tàu và tăng nguồn thu khi mua được tàu phù hợp.",
+        "en": "A USD 116 million plan covers 1-3 vessels, including a crude tanker of up to USD 80 million in 2026-2027. With over VND 1,700 bn of cash and deposits at end-Q3 2026, the company can enlarge its fleet and revenue base once a suitable ship is found.",
+        "cn": "1.16亿美元投资计划可购1至3艘船，其中一艘原油轮2026至2027年最高投资8000万美元。2026年三季度末现金及存款超1.7万亿越南盾，购到合适船舶后可扩大船队和收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "ĐHĐCĐ bất thường: PVTrans Pacific (PVP) dự kiến lợi nhuận trước thuế trên 400 tỷ đồng năm 2026",
+          "url": "https://www.tinnhanhchungkhoan.vn/dhdcd-bat-thuong-pvtrans-pacific-pvp-du-kien-loi-nhuan-truoc-thue-tren-400-ty-dong-nam-2026-post402346.html"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Chủ tịch PVP dự báo giá cước tàu dầu hạ nhiệt trong năm 2027",
+          "date": "2026-12-01",
+          "url": "https://vietstock.vn/2026/12/chu-tich-pvp-du-bao-gia-cuoc-tau-dau-ha-nhiet-trong-nam-2027-737-1519178.htm"
+        },
+        {
+          "publisher": "PVTrans Pacific",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-07",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___pvp___bao_cao_thuong_nien_nam_2025_signed.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Số chuyến chở dầu thô cho Dung Quất trong 2027 xuống dưới 60.",
+        "en": "Crude voyages for Dung Quat fall below 60 in 2027.",
+        "cn": "2027年榕桔原油运输航次低于60次。"
+      },
+      "title": {
+        "vi": "Vận tải dầu thô cho Dung Quất tạo việc ổn định",
+        "en": "Dung Quat crude shipping gives steady work",
+        "cn": "榕桔炼厂原油运输带来稳定业务"
+      },
+      "text": {
+        "vi": "Công ty quản lý đội tàu dầu thô phục vụ nhà máy Dung Quất, năm 2025 thực hiện 67 chuyến với hơn 5,2 triệu tấn, khoảng 69% nhu cầu nhà máy; 2026 dự kiến 68-70 chuyến. Cùng tàu kho nổi tại mỏ Đại Hùng, đây là nguồn thu ít phụ thuộc cước quốc tế.",
+        "en": "The company manages the crude fleet serving Dung Quat refinery: 67 voyages and over 5.2 million tonnes in 2025, about 69% of its needs, with 68-70 voyages expected in 2026. With the Dai Hung storage vessel, this income relies less on global rates.",
+        "cn": "公司管理服务榕桔炼厂的原油船队，2025年完成67航次、超520万吨，约占炼厂需求69%，2026年预计68至70航次。连同大熊油田浮式储油船，这部分收入较少受国际运价影响。"
+      },
+      "sources": [
+        {
+          "publisher": "PVTrans Pacific",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-07",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___pvp___bao_cao_thuong_nien_nam_2025_signed.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Cước tàu dầu hạ nhiệt trong 2027",
+        "en": "Tanker rates cool in 2027",
+        "cn": "2027年油轮运价降温"
+      },
+      "text": {
+        "vi": "Đội tàu đóng mới được giao nhiều hơn hoặc gián đoạn tại eo biển Hormuz được giải tỏa có thể kéo cước xuống từ mức kỷ lục và làm giảm lợi nhuận từ 2027.",
+        "en": "More newbuild deliveries or an end to Hormuz disruption could pull rates down from record levels and cut profit from 2027.",
+        "cn": "新船集中交付或霍尔木兹海峡扰动缓解，可能使运价从纪录高位回落，削减2027年起的利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Chủ tịch PVP dự báo giá cước tàu dầu hạ nhiệt trong năm 2027",
+          "date": "2026-12-01",
+          "url": "https://vietstock.vn/2026/12/chu-tich-pvp-du-bao-gia-cuoc-tau-dau-ha-nhiet-trong-nam-2027-737-1519178.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mua tàu khi giá tài sản đang cao",
+        "en": "Buying ships at elevated asset prices",
+        "cn": "在船价高位购船"
+      },
+      "text": {
+        "vi": "Giá tàu dầu thô 10 tuổi đã tăng 45% lên 80 triệu USD trong tháng 4-10/2026, nên mua ở đỉnh giá có thể cho hiệu quả thấp nếu cước về khoảng 30.000 USD/ngày.",
+        "en": "A 10-year-old crude tanker rose 45% to USD 80 million between April and October 2026, so returns could be weak if rates drop to about USD 30,000 a day.",
+        "cn": "10年船龄原油轮价格在2026年4至10月上涨45%至8000万美元，若租金回落至约每天3万美元，高价购船回报将偏低。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "Chủ tịch PVP dự báo giá cước tàu dầu hạ nhiệt trong năm 2027",
+          "date": "2026-12-01",
+          "url": "https://vietstock.vn/2026/12/chu-tich-pvp-du-bao-gia-cuoc-tau-dau-ha-nhiet-trong-nam-2027-737-1519178.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nguồn cung tàu dầu sản phẩm tăng nhanh",
+        "en": "Fast growth in product tanker supply",
+        "cn": "成品油轮运力快速增长"
+      },
+      "text": {
+        "vi": "Đội tàu dầu sản phẩm được dự báo tăng khoảng 5,9% trong giai đoạn 2025-2026, có thể ép cước tàu MR khi các hợp đồng hiện tại hết hạn.",
+        "en": "Product tanker supply was forecast to grow about 5.9% in 2025-2026, which could squeeze MR rates when current charters expire.",
+        "cn": "2025至2026年成品油轮运力预计增长约5.9%，现有租约到期后MR型船租金可能承压。"
+      },
+      "sources": [
+        {
+          "publisher": "PVTrans Pacific",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-07",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___pvp___bao_cao_thuong_nien_nam_2025_signed.pdf"
+        }
+      ]
+    }
+  ]
+}

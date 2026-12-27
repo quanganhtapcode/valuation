@@ -43,8 +43,11 @@ date as `asOf`, and two arrays of exactly three items each.
   `margin`, `capital`, `roe` or `cashflow`. Include a `watch` object in all three languages
   identifying a measurable condition that weakens the thesis (150 characters for
   Vietnamese and English, 75 for Chinese).
-- `risks` describes three downside triggers and their effects. The first page shows
-  their titles. The risks section adds their full text alongside model and news risks.
+- `risks` describes three downside triggers and their effects.
+
+The first page follows the recommendation. Buy and hold reports lead with the three points
+and list the risk titles; the risks section gives their full text. Sell reports lead with
+the three risks under "Reasons for caution" and list the points as supporting factors.
 
 Each item has a `title` and `text` in `vi`, `en` and `cn`, plus one to three `sources`
 with publisher, title, URL and optional date. These references are public in JSON and

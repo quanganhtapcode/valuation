@@ -1,0 +1,163 @@
+{
+  "symbol": "HHS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu bàn giao đến giữa 2027; hai quý liền dưới 500 tỷ đồng làm yếu luận điểm.",
+        "en": "Track handover revenue to mid-2027; two straight quarters below VND 500 bn weaken it.",
+        "cn": "跟踪至2027年年中的交房收入；若连续两季低于5000亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Bàn giao Hoàng Huy New City II đưa tiền đã thu thành doanh thu",
+        "en": "New City II handovers turn prepayments into revenue",
+        "cn": "New City II交房使预收款转为收入"
+      },
+      "text": {
+        "vi": "Nhờ bắt đầu bàn giao, doanh thu quý 3/2026 đạt hơn 1.901 tỷ đồng, gấp gần 6 lần cùng kỳ. Công ty con CRV còn gần 4.000 tỷ đồng khách trả trước tại 31/3/2026; công ty đặt mục tiêu 2026 lãi trước thuế 750 tỷ đồng.",
+        "en": "With handovers under way, Q3 2026 revenue exceeded VND 1,901 bn, nearly six times a year earlier. Subsidiary CRV held almost VND 4,000 bn of customer prepayments on 31/3/2026, and the 2026 pre-tax profit target is VND 750 bn.",
+        "cn": "随着交房启动，2026年三季度收入超1.901万亿越南盾，近上年同期6倍。子公司CRV于3月31日持有近4万亿越南盾预收款；公司2026年税前利润目标7500亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Hoàng Huy HHS báo lãi quý III/2026 tăng 1.780%",
+          "date": "2026-10-30",
+          "url": "https://nguoiquansat.vn/hoang-huy-hhs-bao-lai-quy-iii-2026-tang-1-780-325074.html"
+        },
+        {
+          "publisher": "Fili",
+          "title": "Chủ dự án Hoàng Huy New City II lên kế hoạch lãi sau thuế gấp 22 lần",
+          "date": "2026-07-07",
+          "url": "https://fili.vn/2026/07/chu-du-an-hoang-huy-new-city-ii-len-ke-hoach-lai-sau-thue-gap-22-lan-737-1463229.htm"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "HHS đặt mục tiêu doanh thu 3.000 tỷ, chia cổ tức 7%",
+          "date": "2026-04-24",
+          "url": "https://stockbiz.vn/tin-tuc/hhs--dat-muc-tieu-doanh-thu-3000-ty-chia-co-tuc-7/39674873"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày mở bán HH1–HH2; chưa mở bán trước cuối 2027 làm yếu luận điểm.",
+        "en": "Track the HH1–HH2 sales launch; none by end-2027 weakens the thesis.",
+        "cn": "跟踪HH1至HH2开售时间；若2027年底前仍未开售则削弱论点。"
+      },
+      "title": {
+        "vi": "Bốn tòa căn hộ trong New City II là nguồn bán kế tiếp",
+        "en": "Four apartment towers are the next sales pipeline",
+        "cn": "四栋公寓楼是下一批销售来源"
+      },
+      "text": {
+        "vi": "Cụm HH1–HH4 cao 33 tầng gồm 2.494 căn hộ đang làm phần hầm và chờ đủ điều kiện mở bán. Đây là nguồn doanh số tiếp theo cho các năm sau khi phần thấp tầng, đã bán khoảng 56%, được bàn giao.",
+        "en": "The 33-storey HH1–HH4 towers, with 2,494 apartments, are at basement stage and awaiting sale eligibility. They are the next source of sales after the low-rise section, about 56% sold, is handed over.",
+        "cn": "33层的HH1至HH4四栋楼共2,494套公寓，正在建地下室并等待开售条件。在已售约56%的低层产品交付后，它们是下一批销售来源。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "TCH báo cáo cập nhật tháng 5/2026",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_Cap_nhat_TCH_T5_2026_31fe03518e.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi khởi công lô I.14; chưa khởi công trước cuối 2027 làm yếu luận điểm.",
+        "en": "Track construction start on plot I.14; no start by end-2027 weakens the thesis.",
+        "cn": "跟踪I.14地块开工；若2027年底前未开工则削弱论点。"
+      },
+      "title": {
+        "vi": "Lô đất Bắc Sông Cấm bổ sung dự án bàn giao từ 2028",
+        "en": "A new Cam River plot adds handovers from 2028",
+        "cn": "禁河北岸新地块自2028年起贡献交付"
+      },
+      "text": {
+        "vi": "Công ty con đã trúng lô I.14 khoảng 3,2 ha tại Thủy Nguyên, phát triển hai tòa tối đa 41 tầng với tổng vốn hơn 6.200 tỷ đồng, dự kiến bàn giao từ 2028. CRV không có nợ vay tài chính cuối niên độ 2025, tạo dư địa huy động vốn.",
+        "en": "A subsidiary won the 3.2 ha I.14 plot in Thuy Nguyen for two towers of up to 41 floors, investment over VND 6,200 bn, with handovers expected from 2028. CRV had no financial debt at FY2025 end, leaving room to fund it.",
+        "cn": "子公司拍得水源区约3.2公顷的I.14地块，建设两栋最高41层塔楼，总投资超6.2万亿越南盾，预计2028年起交付。CRV在2025财年末无金融借款，融资空间充足。"
+      },
+      "sources": [
+        {
+          "publisher": "Fili",
+          "title": "Chủ dự án Hoàng Huy New City II lên kế hoạch lãi sau thuế gấp 22 lần",
+          "date": "2026-07-07",
+          "url": "https://fili.vn/2026/07/chu-du-an-hoang-huy-new-city-ii-len-ke-hoach-lai-sau-thue-gap-22-lan-737-1463229.htm"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "HHS đặt mục tiêu doanh thu 3.000 tỷ, chia cổ tức 7%",
+          "date": "2026-04-24",
+          "url": "https://stockbiz.vn/tin-tuc/hhs--dat-muc-tieu-doanh-thu-3000-ty-chia-co-tuc-7/39674873"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Cổ phiếu tăng mạnh do phát hành quyền mua",
+        "en": "Large dilution from the rights issue",
+        "cn": "配股带来大幅摊薄"
+      },
+      "text": {
+        "vi": "Kế hoạch chào bán 259 triệu cổ phiếu theo tỷ lệ 5:3 giá 10.000 đồng làm số cổ phiếu tăng 60%, lợi nhuận mỗi cổ phiếu bị pha loãng.",
+        "en": "A 5:3 rights issue of 259 million shares at VND 10,000 would raise the share count by 60% and dilute earnings per share.",
+        "cn": "拟按5:3以10,000越南盾配售2.59亿股，股本增加60%，每股收益将被摊薄。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "Hoàng Huy HHS huy động gần 2.600 tỷ đồng từ cổ đông",
+          "date": "2026-08-27",
+          "url": "https://doanhnhan.baophapluat.vn/hoang-huy-hhs-huy-dong-gan-2-600-ty-dong-tu-co-dong-don-luc-gom-co-phan-nha-dai-loc.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tài sản dồn vào hai dự án tại Hải Phòng",
+        "en": "Assets concentrated in two Hai Phong projects",
+        "cn": "资产集中于海防两个项目"
+      },
+      "text": {
+        "vi": "Khoảng 16.340 trong gần 17.961 tỷ đồng tồn kho nằm ở New City II và Bắc Sông Cấm, nên sức mua yếu hoặc chậm tiến độ sẽ ảnh hưởng trực tiếp.",
+        "en": "About VND 16,340 bn of nearly 17,961 bn in inventory sits in New City II and North Cam River, exposing profit to weak demand or delays.",
+        "cn": "近17.961万亿越南盾存货中约16.34万亿集中于New City II和禁河北项目，需求走弱或延期将直接冲击利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Hoàng Huy HHS báo lãi quý III/2026 tăng 1.780%",
+          "date": "2026-10-30",
+          "url": "https://nguoiquansat.vn/hoang-huy-hhs-bao-lai-quy-iii-2026-tang-1-780-325074.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nền lợi nhuận tài chính đột biến không lặp lại",
+        "en": "Last year's financial gains will not repeat",
+        "cn": "上年大额金融收益难以重现"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 giảm 93% còn hơn 261 tỷ đồng, vì doanh thu tài chính từ trên 3.736 tỷ năm trước xuống dưới 94 tỷ.",
+        "en": "9M 2026 net profit fell 93% to about VND 261 bn as financial income dropped from over VND 3,736 bn to under 94 bn.",
+        "cn": "2026年前九个月税后利润降93%至约2610亿越南盾，金融收入由超3.736万亿降至不足940亿。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Hoàng Huy HHS báo lãi quý III/2026 tăng 1.780%",
+          "date": "2026-10-30",
+          "url": "https://nguoiquansat.vn/hoang-huy-hhs-bao-lai-quy-iii-2026-tang-1-780-325074.html"
+        }
+      ]
+    }
+  ]
+}

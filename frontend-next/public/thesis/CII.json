@@ -1,0 +1,158 @@
+{
+  "symbol": "CII",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu thu phí 9 tháng 2027 không vượt mức 2.113 tỷ đồng của cùng kỳ 2026.",
+        "en": "9M 2027 toll revenue fails to exceed the VND 2,113bn of 9M 2026.",
+        "cn": "2027年前九个月通行费收入未超过2026年同期的21130亿越南盾。"
+      },
+      "title": {
+        "vi": "Lưu lượng và giá vé nâng doanh thu thu phí BOT",
+        "en": "Traffic and fee changes lift BOT toll revenue",
+        "cn": "车流增长与调价推高收费收入"
+      },
+      "text": {
+        "vi": "Doanh thu thu phí 9 tháng 2026 đạt 2.113 tỷ đồng nhờ lưu lượng xe tăng và điều chỉnh giá vé trên cao tốc Trung Lương – Mỹ Thuận. Các trạm đang khai thác tạo nguồn thu ổn định dài hạn để trả lãi và đầu tư tiếp.",
+        "en": "Toll revenue reached VND 2,113bn in 9M 2026 on more traffic and a fee change on the Trung Luong–My Thuan expressway. Operating toll roads give long-term recurring income to service debt and fund new projects.",
+        "cn": "受车流增长和中良至美顺高速收费调整带动，2026年前九个月通行费收入达21130亿越南盾。在运营收费公路提供长期稳定现金，用于付息和再投资。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "CII: Dòng tiền thu phí giao thông có đủ bù đắp áp lực lãi vay?",
+          "date": "2026-12-25",
+          "url": "https://24hmoney.vn/news/cii-dong-tien-thu-phi-giao-thong-co-du-bu-dap-ap-luc-lai-vay-c30a2874504.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Giải ngân hoặc thi công chậm khiến mốc thu phí 2029 bị lùi trong các công bố năm 2027.",
+        "en": "2027 disclosures push tolling beyond 2029 because of slow funding or construction.",
+        "cn": "2027年披露显示因拨款或施工缓慢，收费时间推迟至2029年以后。"
+      },
+      "title": {
+        "vi": "Mở rộng cao tốc miền Tây tạo tài sản thu phí lớn",
+        "en": "Western expressway expansion builds a large toll asset",
+        "cn": "西部高速扩建打造大型收费资产"
+      },
+      "text": {
+        "vi": "Dự án TP.HCM – Trung Lương – Mỹ Thuận hơn 36.000 tỷ đồng, nhóm CII góp 55%, đã được thu xếp hơn 27.000 tỷ đồng tín dụng. Kế hoạch thu phí từ 2029 trong khoảng 17 năm; công ty đặt mục tiêu khi đó doanh thu và lợi nhuận tăng gấp đôi.",
+        "en": "The HCMC–Trung Luong–My Thuan project of over VND 36 trillion, 55% held by the CII group, has more than VND 27 trillion of credit arranged. Tolling is planned from 2029 for about 17 years, when the company targets double the revenue and profit.",
+        "cn": "胡志明市至中良至美顺项目总投资超36万亿越南盾，CII系持股55%，已落实超27万亿越南盾贷款。计划2029年起收费约17年，公司目标届时收入和利润翻番。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "CII thu xếp hơn 1 tỷ USD mở rộng cao tốc TP.HCM - Trung Lương - Mỹ Thuận",
+          "date": "2026-07-18",
+          "url": "https://theleader.vn/cii-thu-xep-hon-1-ty-usd-mo-rong-cao-toc-tphcm--trung-luong--my-thuan-d46913.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "CII: Chào bán thêm 200 tỷ đồng trái phiếu",
+          "date": "2026-10-15",
+          "url": "https://stockbiz.vn/tin-tuc/cii-chao-ban-them-200-ty-dong-trai-phieu/42298659"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 dự án chưa giải phóng mặt bằng hoặc thi công đáng kể.",
+        "en": "No meaningful land clearance or construction by end-2027.",
+        "cn": "到2027年底征地或施工仍无实质进展。"
+      },
+      "title": {
+        "vi": "Dự án Quốc lộ 13 nối thêm nguồn thu BOT",
+        "en": "National Highway 13 adds another BOT income source",
+        "cn": "13号国道项目增添BOT收入"
+      },
+      "text": {
+        "vi": "Liên danh do nhóm CII góp 51% được chọn đầu tư mở rộng 5,9 km Quốc lộ 13 với vốn khoảng 6.276 tỷ đồng. Dự án khởi công theo kế hoạch cuối tháng 8/2026 và dự kiến khai thác từ đầu năm 2029.",
+        "en": "A consortium in which the CII group holds 51% was chosen to widen 5.9 km of National Highway 13 for about VND 6,276bn. Work was due to start in late August 2026, with operation expected from early 2029.",
+        "cn": "CII系持股51%的联合体中标扩建13号国道5.9公里，投资约62760亿越南盾。计划2026年8月底开工，预计2029年初投入运营。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "CII được chọn làm tuyến đường 6.276 tỷ đồng tại cửa ngõ TP.HCM",
+          "date": "2026-08-27",
+          "url": "https://stockbiz.vn/tin-tuc/cii-ong-trum-bot-duoc-chon-lam-tuyen-duong-6276-co-10-14-lan-xe-tai-cua-ngo-huyet-mach-cua-tphcm/41616780"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lãi vay lớn bào mòn lợi nhuận",
+        "en": "Heavy interest cost consumes earnings",
+        "cn": "利息负担沉重侵蚀利润"
+      },
+      "text": {
+        "vi": "Chi phí đi vay thực trả 9 tháng 2026 là 1.631 tỷ đồng, khoảng 77% doanh thu thu phí, và lợi nhuận sau thuế giảm gần 40% còn 145 tỷ đồng.",
+        "en": "Borrowing costs paid were VND 1,631bn in 9M 2026, about 77% of toll revenue, and net profit fell nearly 40% to VND 145bn.",
+        "cn": "2026年前九个月实际支付借款成本16310亿越南盾，约为通行费收入的77%；税后利润下降近40%至1450亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "CII: Dòng tiền thu phí giao thông có đủ bù đắp áp lực lãi vay?",
+          "date": "2026-12-25",
+          "url": "https://24hmoney.vn/news/cii-dong-tien-thu-phi-giao-thong-co-du-bu-dap-ap-luc-lai-vay-c30a2874504.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Trái phiếu chuyển đổi có thể pha loãng mạnh",
+        "en": "Convertible bonds could dilute heavily",
+        "cn": "可转债或带来大幅稀释"
+      },
+      "text": {
+        "vi": "Riêng lô phát hành tháng 11/2026 nếu chuyển đổi hết sẽ thêm khoảng 522 triệu cổ phiếu ở giá 10.000 đồng, qua 24 đợt.",
+        "en": "The November 2026 issue alone would add about 522 million shares at VND 10,000 if fully converted, over 24 rounds.",
+        "cn": "仅2026年11月发行的一批，若全部转股将按每股10,000越南盾分24期新增约5.22亿股。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "CII phân phối gần 52,2 triệu trái phiếu chuyển đổi, thu về hơn 5.200 tỷ đồng",
+          "date": "2026-11-25",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-ha-tang-ky-thuat-tp-hcm-cii-phan-phoi-gan-52-2-trieu-trai-phieu-chuyen-doi-thu-ve-hon-5-200-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dòng tiền âm khiến doanh nghiệp phụ thuộc vay mới",
+        "en": "Negative cash flow leaves reliance on new funding",
+        "cn": "现金流为负，依赖新融资"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 âm 1.652 tỷ đồng và một phần vốn trái phiếu đã phải chuyển sang trả nợ gốc đến hạn.",
+        "en": "Operating cash flow was minus VND 1,652bn in 9M 2026, and some bond proceeds were redirected to repay maturing principal.",
+        "cn": "2026年前九个月经营现金流为负16520亿越南盾，部分债券募资已改用于偿还到期本金。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "CII: Dòng tiền thu phí giao thông có đủ bù đắp áp lực lãi vay?",
+          "date": "2026-12-25",
+          "url": "https://24hmoney.vn/news/cii-dong-tien-thu-phi-giao-thong-co-du-bu-dap-ap-luc-lai-vay-c30a2874504.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "CII: Chào bán thêm 200 tỷ đồng trái phiếu",
+          "date": "2026-10-15",
+          "url": "https://stockbiz.vn/tin-tuc/cii-chao-ban-them-200-ty-dong-trai-phieu/42298659"
+        }
+      ]
+    }
+  ]
+}

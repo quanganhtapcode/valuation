@@ -1,0 +1,165 @@
+{
+  "symbol": "SHI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Đến cuối 2027 diện tích cho thuê lũy kế chưa tăng đáng kể so với 40 ha.",
+        "en": "Cumulative leased area has not risen meaningfully above 40 hectares by end-2027.",
+        "cn": "到2027年底累计出租面积较40公顷无明显增加。"
+      },
+      "title": {
+        "vi": "Cho thuê đất khu công nghiệp Tam Dương bổ sung dòng tiền",
+        "en": "Land leasing at Tam Duong industrial park adds cash flow",
+        "cn": "三阳工业园土地出租增加现金流"
+      },
+      "text": {
+        "vi": "Khu công nghiệp SHI IP Tam Dương đã cho thuê khoảng 40 ha tính đến cuối năm 2025. Công ty đặt mục tiêu cho thuê thêm 10-20 ha trong 2026, thu 500-600 tỷ đồng, và có thể thu thêm khoảng 1.500 tỷ đồng trong 2027.",
+        "en": "SHI IP Tam Duong had leased about 40 hectares by the end of 2025. The company targets another 10-20 hectares in 2026 for VND500-600bn, and about VND1,500bn of further leasing income is possible in 2027.",
+        "cn": "SHI IP三阳工业园截至2025年末已出租约40公顷。公司目标2026年再租出10至20公顷、回款5000亿至6000亿越南盾，2027年有望再收约15000亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "ĐHĐCĐ Sơn Hà: Chốt mục tiêu doanh thu 13.000 tỷ, định hướng làm nhà ở xã hội",
+          "url": "https://vietnamfinance.vn/dhdcd-son-ha-chot-muc-tieu-doanh-thu-13000-ty-dinh-huong-lam-nha-o-xa-hoi-d143903.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Đại hội đồng cổ đông năm 2026: Sơn Hà đặt mục tiêu doanh thu 13.000 tỷ đồng",
+          "url": "https://stockbiz.vn/tin-tuc/shi-dai-hoi-dong-co-dong-nam-2026-son-ha-dat-muc-tieu-doanh-thu-13000-ty-dong/39732743"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý trong năm 2027 giảm so với cùng kỳ.",
+        "en": "Quarterly revenue falls year on year during 2027.",
+        "cn": "2027年单季收入同比下降。"
+      },
+      "title": {
+        "vi": "Xuất khẩu và bán hàng trong nước đẩy doanh thu lên mức cao",
+        "en": "Exports and home sales push revenue to new highs",
+        "cn": "出口与内销推动收入创新高"
+      },
+      "text": {
+        "vi": "Doanh thu thuần quý 3/2026 đạt 2.947 tỷ đồng, tăng 36%, đưa lũy kế 9 tháng lên 8.288 tỷ đồng, tăng 19%. Công ty đã mở rộng ra hơn 50 quốc gia và giảm phụ thuộc vào Ấn Độ từ hơn 80% xuống dưới 30% doanh số xuất khẩu.",
+        "en": "Q3 2026 net revenue rose 36% to VND2,947bn, taking the nine-month figure to VND8,288bn, up 19%. Sales now reach over 50 countries, and India's share of exports has dropped from more than 80% to below 30%.",
+        "cn": "2026年三季度净收入增长36%至29470亿越南盾，前九个月达82880亿越南盾，增长19%。产品已销往50多个国家，印度占出口的比重从80%以上降至30%以下。"
+      },
+      "sources": [
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Sơn Hà: Doanh thu quý III tăng trưởng ấn tượng",
+          "date": "2026-10-30",
+          "url": "https://thoibaotaichinhvietnam.vn/son-ha-doanh-thu-quy-iii-tang-truong-an-tuong-206132.html"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "ĐHĐCĐ Sơn Hà: Chốt mục tiêu doanh thu 13.000 tỷ, định hướng làm nhà ở xã hội",
+          "url": "https://vietnamfinance.vn/dhdcd-son-ha-chot-muc-tieu-doanh-thu-13000-ty-dinh-huong-lam-nha-o-xa-hoi-d143903.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lợi nhuận gộp năm 2027 thấp hơn mức 9,6% của 9 tháng 2026.",
+        "en": "Gross margin in 2027 comes in below the 9.6% of 9M 2026.",
+        "cn": "2027年毛利率低于2026年前九个月的9.6%。"
+      },
+      "title": {
+        "vi": "Kiểm soát chi phí và sản phẩm mới mở đường cải thiện lãi",
+        "en": "Cost control and new products open room for better profit",
+        "cn": "控费与新产品打开盈利改善空间"
+      },
+      "text": {
+        "vi": "Chi phí hoạt động 9 tháng 2026 tăng 14%, chậm hơn doanh thu. Khi các sản phẩm mới, hiện còn gánh khấu hao cao, đạt quy mô và mảng môi trường nước đóng góp, công ty kỳ vọng lợi nhuận cải thiện rõ trong 2027-2028.",
+        "en": "Operating costs rose 14% in 9M 2026, slower than revenue. As new products, still carrying heavy depreciation, reach scale and the water and environment business contributes, the company expects clearly better profitability in 2027-2028.",
+        "cn": "2026年前九个月营业费用增长14%，慢于收入。随着目前折旧负担较重的新产品形成规模、水务环保业务贡献利润，公司预计2027至2028年盈利明显改善。"
+      },
+      "sources": [
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Sơn Hà: Doanh thu quý III tăng trưởng ấn tượng",
+          "date": "2026-10-30",
+          "url": "https://thoibaotaichinhvietnam.vn/son-ha-doanh-thu-quy-iii-tang-truong-an-tuong-206132.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Đại hội đồng cổ đông năm 2026: Sơn Hà đặt mục tiêu doanh thu 13.000 tỷ đồng",
+          "url": "https://stockbiz.vn/tin-tuc/shi-dai-hoi-dong-co-dong-nam-2026-son-ha-dat-muc-tieu-doanh-thu-13000-ty-dong/39732743"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đòn bẩy cao khiến lợi nhuận nhạy với lãi suất",
+        "en": "High leverage makes profit sensitive to interest rates",
+        "cn": "高杠杆使利润对利率敏感"
+      },
+      "text": {
+        "vi": "Nợ phải trả 7.717 tỷ đồng tại 30/9/2026, gấp khoảng 3,5 lần vốn chủ sở hữu 2.211 tỷ đồng.",
+        "en": "Liabilities stood at VND7,717bn on 30 September 2026, about 3.5 times equity of VND2,211bn.",
+        "cn": "2026年9月末负债77170亿越南盾，约为股东权益22110亿越南盾的3.5倍。"
+      },
+      "sources": [
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Sơn Hà: Doanh thu quý III tăng trưởng ấn tượng",
+          "date": "2026-10-30",
+          "url": "https://thoibaotaichinhvietnam.vn/son-ha-doanh-thu-quy-iii-tang-truong-an-tuong-206132.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lãi rất mỏng, dễ lỡ kế hoạch lợi nhuận",
+        "en": "Very thin margins put the profit plan at risk",
+        "cn": "利润率极薄，利润目标易落空"
+      },
+      "text": {
+        "vi": "Lợi nhuận sau thuế 9 tháng 2026 chỉ 49 tỷ đồng trên doanh thu 8.288 tỷ đồng, mới bằng 56% kế hoạch 87 tỷ đồng; năm 2025 đạt 71% kế hoạch.",
+        "en": "Nine-month 2026 after-tax profit was just VND49bn on VND8,288bn of revenue, 56% of the VND87bn plan; 2025 reached only 71% of its plan.",
+        "cn": "2026年前九个月税后利润仅490亿越南盾（收入82880亿），只完成870亿目标的56%；2025年仅完成目标的71%。"
+      },
+      "sources": [
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Sơn Hà: Doanh thu quý III tăng trưởng ấn tượng",
+          "date": "2026-10-30",
+          "url": "https://thoibaotaichinhvietnam.vn/son-ha-doanh-thu-quy-iii-tang-truong-an-tuong-206132.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Đại hội đồng cổ đông năm 2026: Sơn Hà đặt mục tiêu doanh thu 13.000 tỷ đồng",
+          "url": "https://stockbiz.vn/tin-tuc/shi-dai-hoi-dong-co-dong-nam-2026-son-ha-dat-muc-tieu-doanh-thu-13000-ty-dong/39732743"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Hạ tầng khu công nghiệp chậm làm lùi dòng tiền cho thuê",
+        "en": "Slow park infrastructure could delay leasing cash",
+        "cn": "园区基建滞后或推迟租赁回款"
+      },
+      "text": {
+        "vi": "Tháng 2/2025 dự án còn thiếu hạ tầng kỹ thuật và trạm xử lý nước thải tập trung; mới giao đất khoảng 81,2 trên 156,7 ha.",
+        "en": "As of February 2025 the park still lacked full infrastructure and a central wastewater plant, with only about 81.2 of 156.7 hectares allocated.",
+        "cn": "截至2025年2月园区基建和集中污水处理厂尚未完工，156.7公顷中仅交付约81.2公顷土地。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Vĩnh Phúc chỉ đạo đẩy nhanh dự án khu công nghiệp gần 1.600 tỷ đồng của Sơn Hà (SHI)",
+          "date": "2025-02-14",
+          "url": "https://nguoiquansat.vn/vinh-phuc-chi-dao-day-nhanh-du-an-khu-cong-nghiep-gan-1-600-ty-dong-cua-son-ha-shi-198563.html"
+        }
+      ]
+    }
+  ]
+}

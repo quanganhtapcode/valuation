@@ -1,0 +1,156 @@
+{
+  "symbol": "IJC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu xây lắp. Dưới 300 tỷ đồng trong 2027 làm yếu luận điểm.",
+        "en": "Track construction revenue. Under VND 300 bn in 2027 would weaken the thesis.",
+        "cn": "跟踪施工收入。若2027年低于3000亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Gói thầu hạ tầng giao thông nâng doanh thu xây lắp đến 2028",
+        "en": "Transport contracts lift construction revenue to 2028",
+        "cn": "交通工程订单支撑施工收入至2028年"
+      },
+      "text": {
+        "vi": "IJC đảm nhận hơn 684 tỷ đồng, khoảng 39,8% gói thầu Vành đai 4 trị giá 1.720 tỷ, phải hoàn thành trước 30/8/2028. Cùng với cao tốc TP.HCM - Chơn Thành, công ty đặt mục tiêu 682 tỷ đồng doanh thu xây lắp năm 2026, mảng không ghi nhận doanh thu trong 2025.",
+        "en": "IJC holds over VND 684 bn, about 39.8%, of a VND 1,720 bn Ring Road 4 package due by 30 August 2028. With the HCMC–Chon Thanh expressway, it targets VND 682 bn of construction revenue in 2026, after booking none in 2025.",
+        "cn": "IJC承担1.72万亿越南盾四环路标段中的逾6840亿越南盾（约39.8%），须于2028年8月30日前完工。连同胡志明市至Chon Thanh高速，公司目标2026年施工收入6820亿越南盾，而2025年该项为零。"
+      },
+      "sources": [
+        {
+          "publisher": "Moneyf",
+          "title": "Becamex IJC hé lộ phần việc gần 700 tỷ đồng tại dự án Vành đai 4 TP.HCM",
+          "date": "2026-11-10",
+          "url": "https://moneyf.vn/becamex-ijc-he-lo-phan-viec-gan-700-ty-dong-tai-du-gkw0ms23"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "Becamex IJC tăng tốc doanh thu 2026: mảng thi công xây dựng bứt phá",
+          "date": "2026-03-21",
+          "url": "https://vcci.com.vn/tin-tuc/becamex-ijc-tang-toc-doanh-thu-2026-mang-thi-cong-xay-dung-but-pha"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu bất động sản. Dưới 500 tỷ đồng trong 2027 làm yếu luận điểm.",
+        "en": "Track property revenue. Under VND 500 bn in 2027 would weaken the thesis.",
+        "cn": "跟踪房地产收入。若2027年低于5000亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Khoảng 57 ha đất thương mại sạch để mở bán tiếp",
+        "en": "About 57 ha of clean commercial land remains for future sales",
+        "cn": "约57公顷手续基本完备的商业用地待开发"
+      },
+      "text": {
+        "vi": "IJC còn khoảng 57 ha đất thương mại nhận từ Becamex, pháp lý cơ bản hoàn tất. Sunflower II đã bán 100 căn biệt thự; chung cư IJC Aroma vốn khoảng 1.580 tỷ đồng dự kiến xong trong 2027, cùng Prince Town II tạo nguồn hàng gối đầu.",
+        "en": "IJC still has about 57 ha of commercial land obtained from Becamex, with legal work largely done. Sunflower II has sold 100 villas, and the roughly VND 1,580 bn IJC Aroma apartments, due in 2027, plus Prince Town II add to the pipeline.",
+        "cn": "IJC仍持有来自Becamex的约57公顷商业用地，手续基本完备。Sunflower II已售100套别墅；总投资约1.58万亿越南盾的IJC Aroma公寓计划2027年完工，与Prince Town II共同提供后续货源。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "“Bước lùi” của IJC",
+          "url": "https://diendandoanhnghiep.vn/buoc-lui-cua-ijc-10175351.html"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "Becamex IJC tăng tốc doanh thu 2026: mảng thi công xây dựng bứt phá",
+          "date": "2026-03-21",
+          "url": "https://vcci.com.vn/tin-tuc/becamex-ijc-tang-toc-doanh-thu-2026-mang-thi-cong-xay-dung-but-pha"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi doanh thu thu phí hằng năm. Dưới 320 tỷ đồng trong 2027 làm yếu luận điểm.",
+        "en": "Track annual toll revenue. Under VND 320 bn in 2027 would weaken the thesis.",
+        "cn": "跟踪年度收费收入。若2027年低于3200亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Trạm thu phí Quốc lộ 13 cho dòng tiền đều",
+        "en": "Highway 13 tolls provide steady cash flow",
+        "cn": "13号国道收费带来稳定现金流"
+      },
+      "text": {
+        "vi": "Thu phí BOT đạt 332 tỷ đồng trong 2025, chiếm 19% doanh thu, và kế hoạch 2026 là 338 tỷ. Nguồn tiền thu hằng ngày này ít phụ thuộc chu kỳ bất động sản, giúp công ty có vốn trả nợ và góp vào các dự án hạ tầng mới.",
+        "en": "BOT toll revenue was VND 332 bn in 2025, 19% of the total, with VND 338 bn planned for 2026. This daily cash depends little on the property cycle and helps service debt and fund stakes in new infrastructure projects.",
+        "cn": "2025年BOT收费收入3320亿越南盾，占总收入19%，2026年计划3380亿越南盾。这笔日常现金受地产周期影响小，有助于偿债及投资新基建项目。"
+      },
+      "sources": [
+        {
+          "publisher": "VCCI",
+          "title": "Becamex IJC tăng tốc doanh thu 2026: mảng thi công xây dựng bứt phá",
+          "date": "2026-03-21",
+          "url": "https://vcci.com.vn/tin-tuc/becamex-ijc-tang-toc-doanh-thu-2026-mang-thi-cong-xay-dung-but-pha"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Doanh thu giảm mạnh, kế hoạch 2026 khó đạt",
+        "en": "Sharp revenue decline puts the 2026 plan at risk",
+        "cn": "收入大幅下滑，2026年计划承压"
+      },
+      "text": {
+        "vi": "Doanh thu thuần quý 3/2026 giảm 76,8% còn 156 tỷ đồng; lãi 9 tháng 321 tỷ, mới đạt 59,4% kế hoạch 541 tỷ.",
+        "en": "Q3 2026 net revenue fell 76.8% to VND 156 bn; nine-month profit of VND 321 bn reached only 59.4% of the VND 541 bn plan.",
+        "cn": "2026年第三季度净收入下降76.8%至1560亿越南盾；前9个月利润3210亿越南盾，仅完成5410亿越南盾计划的59.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Becamex IJC rót thêm hơn 123 tỷ đồng khi lãi 9 tháng giảm 19,2%",
+          "date": "2026-12-01",
+          "url": "https://doanhnhan.baophapluat.vn/becamex-ijc-ijc-rot-them-hon-123-ty-dong-vao-doanh-nghiep-ha-tang-va-xay-dung-khi-lai-9-thang-giam-19-2.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn lớn bị khóa trong các khoản góp vào hạ tầng",
+        "en": "Large capital locked into infrastructure stakes",
+        "cn": "大量资金锁定于基建参股"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 góp vốn 1.981 tỷ đồng, gồm 1.078 tỷ cho công ty Vành đai 4, 510 tỷ cho công ty cao tốc và 363 tỷ cho Becamex Bình Phước.",
+        "en": "The 2026 plan commits VND 1,981 bn of equity, including VND 1,078 bn to the Ring Road 4 company, VND 510 bn to the expressway and VND 363 bn to Becamex Binh Phuoc.",
+        "cn": "2026年计划出资1.981万亿越南盾，其中四环路公司1.078万亿、高速公司5100亿、Becamex Binh Phuoc 3630亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VCCI",
+          "title": "Becamex IJC tăng tốc doanh thu 2026: mảng thi công xây dựng bứt phá",
+          "date": "2026-03-21",
+          "url": "https://vcci.com.vn/tin-tuc/becamex-ijc-tang-toc-doanh-thu-2026-mang-thi-cong-xay-dung-but-pha"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Sức mua yếu, lãi vay và cạnh tranh tại Bình Dương",
+        "en": "Weak demand, borrowing costs and local competition",
+        "cn": "需求疲弱、利率与本地竞争"
+      },
+      "text": {
+        "vi": "Thanh khoản bất động sản hồi phục chậm, lãi vay cao đầu 2026 và dự án Green City 20 ha của BCM có thể cạnh tranh trực tiếp với Prince Town II, IJC Aroma.",
+        "en": "Property liquidity is recovering slowly, lending rates rose in early 2026, and BCM's 20 ha Green City may compete directly with Prince Town II and IJC Aroma.",
+        "cn": "地产成交复苏缓慢，2026年初贷款利率走高，BCM的20公顷Green City项目可能与Prince Town II和IJC Aroma直接竞争。"
+      },
+      "sources": [
+        {
+          "publisher": "Diễn đàn Doanh nghiệp",
+          "title": "“Bước lùi” của IJC",
+          "url": "https://diendandoanhnghiep.vn/buoc-lui-cua-ijc-10175351.html"
+        }
+      ]
+    }
+  ]
+}

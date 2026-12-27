@@ -1,0 +1,176 @@
+{
+  "symbol": "VSH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi vay dài hạn cuối 2027; vẫn trên 2.000 tỷ đồng thì việc giảm nợ đã chững lại.",
+        "en": "Watch long-term loans at end-2027; still above VND 2,000 billion would mean paydown has stalled.",
+        "cn": "关注2027年末长期借款；若仍高于20000亿越南盾，说明降债停滞。"
+      },
+      "title": {
+        "vi": "Trả nợ Thượng Kon Tum giảm gánh lãi vay",
+        "en": "Thuong Kon Tum repayments ease interest costs",
+        "cn": "偿还上昆嵩贷款减轻利息"
+      },
+      "text": {
+        "vi": "Vay dài hạn giảm 17% trong 9 tháng 2026, còn hơn 2.100 tỷ đồng, chủ yếu do trả gốc khoản vay dự án Thượng Kon Tum. Dư nợ tiếp tục giảm sẽ cắt chi phí lãi, để lại nhiều dòng tiền hơn cho cổ đông trong 2027.",
+        "en": "Long-term loans fell 17% in 9M 2026 to just over VND 2,100 billion, mainly as Thuong Kon Tum project debt was repaid. Further paydown would cut interest costs and leave more cash flow for shareholders in 2027.",
+        "cn": "2026年前九个月长期借款下降17%至略高于21000亿越南盾，主要是偿还上昆嵩项目贷款本金。债务继续下降将减少利息支出，2027年可为股东留下更多现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "VSH: lãi quý III giảm sâu vì El Nino, vẫn vượt kế hoạch lợi nhuận cả năm",
+          "date": "2026-10-27",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-vinh-son-song-hinh-vsh-lai-quy-3-giam-sau-vi-el-nino-doanh-nghiep-van-vuot-ke-hoach-loi-nhuan-ca-nam.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp quý trong 2027; dưới 46% của quý 3/2026 thì giá không còn bù được sản lượng.",
+        "en": "Watch 2027 quarterly gross margin; below Q3 2026's 46% means price no longer offsets output.",
+        "cn": "关注2027年单季毛利率；若低于2026年三季度的46%，说明电价已难弥补减产。"
+      },
+      "title": {
+        "vi": "Giá thị trường cao bù một phần sản lượng",
+        "en": "High market prices cushion lower output",
+        "cn": "高市场电价部分抵消减产"
+      },
+      "text": {
+        "vi": "Quý 2/2026, sản lượng giảm gần 12% nhưng lãi tăng 44% và biên gộp lên 56% từ 50% nhờ giá bán cạnh tranh cao. Giá thị trường được dự báo đạt 1.532 đồng/kWh năm 2027, hỗ trợ doanh thu khi nước về trở lại.",
+        "en": "In Q2 2026 output fell nearly 12%, yet profit rose 44% and gross margin reached 56% from 50% on higher competitive-market prices. The market price is forecast at VND 1,532/kWh in 2027, supporting revenue as inflows recover.",
+        "cn": "2026年二季度发电量下降近12%，但受竞争市场电价走高带动，利润增长44%，毛利率由50%升至56%。2027年市场电价预计为每度1532越南盾，来水恢复时将支撑收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "VSH báo lãi quý II/2026 tăng 44% nhờ giá điện cạnh tranh",
+          "date": "2026-07-27",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-vinh-son-song-hinh-vsh-bao-lai-quy-ii-2026-tang-44-nho-gia-dien-canh-tranh.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "El Nino tiếp sức cho cổ phiếu điện than",
+          "date": "2026-10-05",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/el-nino-tiep-suc-cho-co-phieu-dien-than-35287838"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "VSH: lãi quý III giảm sâu vì El Nino, vẫn vượt kế hoạch lợi nhuận cả năm",
+          "date": "2026-10-27",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-vinh-son-song-hinh-vsh-lai-quy-3-giam-sau-vi-el-nino-doanh-nghiep-van-vuot-ke-hoach-loi-nhuan-ca-nam.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi cổ tức năm 2027; mức dưới 20% mệnh giá là tín hiệu suy yếu.",
+        "en": "Watch the 2027 dividend; below 20% of par would weaken this.",
+        "cn": "关注2027年度分红；若低于面值20%，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Cổ tức tiền mặt đều đặn từ dòng tiền phát điện",
+        "en": "Regular cash dividends from generation cash flow",
+        "cn": "发电现金流支撑稳定现金分红"
+      },
+      "text": {
+        "vi": "Cổ tức tạm ứng năm 2026 đạt 25% mệnh giá, gồm 15% trả tháng 9 và 10% trả cuối tháng 11. Công ty đặt mức tối thiểu 20% cho 2026, trong khi tiền và tiền gửi tăng gần 61% lên 761 tỷ đồng tại 30/9/2026.",
+        "en": "Interim dividends for 2026 reached 25% of par, 15% paid in September and 10% scheduled for late November. The company planned at least 20% for 2026, while cash and deposits rose nearly 61% to VND 761 billion at 30 September 2026.",
+        "cn": "2026年度中期分红达面值的25%，其中9月派发15%，11月下旬派发10%。公司计划2026年分红不低于20%，截至2026年9月30日现金及存款增长近61%至7610亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "VSH sắp chi hơn 236 tỷ đồng trả cổ tức dù lợi nhuận quý III giảm sâu",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-vinh-son-song-hinh-vsh-sap-chi-hon-236-ty-dong-tra-co-tuc-du-loi-nhuan-quy-iii-giam-sau.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Năm 2026, Thủy điện Vĩnh Sơn - Sông Hinh đặt mục tiêu kinh doanh đi lùi",
+          "date": "2026-03-09",
+          "url": "https://doanhnhan.baophapluat.vn/nam-2026-thuy-dien-vinh-son-song-hinh-vsh-dat-muc-tieu-kinh-doanh-di-lui.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "VSH: lãi quý III giảm sâu vì El Nino, vẫn vượt kế hoạch lợi nhuận cả năm",
+          "date": "2026-10-27",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-vinh-son-song-hinh-vsh-lai-quy-3-giam-sau-vi-el-nino-doanh-nghiep-van-vuot-ke-hoach-loi-nhuan-ca-nam.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "El Niño kéo sản lượng xuống",
+        "en": "El Niño drags output down",
+        "cn": "厄尔尼诺拖累发电量"
+      },
+      "text": {
+        "vi": "Sản lượng quý 3/2026 giảm gần 44% và lãi giảm 43%; El Niño có thể kéo dài đến tháng 6/2027, khiến nước về ba hồ tiếp tục thấp.",
+        "en": "Q3 2026 output fell nearly 44% and profit 43%; El Niño could last until June 2027, keeping inflows to the three reservoirs low.",
+        "cn": "2026年三季度发电量下降近44%、利润下降43%；厄尔尼诺可能持续到2027年6月，三座水库来水或继续偏少。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "VSH: lãi quý III giảm sâu vì El Nino, vẫn vượt kế hoạch lợi nhuận cả năm",
+          "date": "2026-10-27",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-vinh-son-song-hinh-vsh-lai-quy-3-giam-sau-vi-el-nino-doanh-nghiep-van-vuot-ke-hoach-loi-nhuan-ca-nam.html"
+        },
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vay ngắn hạn tăng và dư nợ còn lớn",
+        "en": "Short-term loans up and debt still sizeable",
+        "cn": "短期借款增加且债务仍较多"
+      },
+      "text": {
+        "vi": "Vay ngân hàng ngắn hạn hơn 239 tỷ đồng, gấp hơn đôi đầu năm, cùng hơn 2.100 tỷ đồng vay dài hạn, khiến lợi nhuận nhạy với lãi suất tăng.",
+        "en": "Short-term bank loans of over VND 239 billion, more than double the start-of-year level, plus over 2,100 billion long-term, leave profit exposed to higher rates.",
+        "cn": "短期银行借款超2390亿越南盾，较年初增逾一倍，另有超21000亿越南盾长期借款，利润对利率上升较敏感。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "VSH: lãi quý III giảm sâu vì El Nino, vẫn vượt kế hoạch lợi nhuận cả năm",
+          "date": "2026-10-27",
+          "url": "https://doanhnhan.baophapluat.vn/thuy-dien-vinh-son-song-hinh-vsh-lai-quy-3-giam-sau-vi-el-nino-doanh-nghiep-van-vuot-ke-hoach-loi-nhuan-ca-nam.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Ít dự án mở rộng công suất trong ngắn hạn",
+        "en": "Little near-term capacity growth",
+        "cn": "短期内扩产空间有限"
+      },
+      "text": {
+        "vi": "Công ty đã trình tạm dừng ba dự án nâng cấp, mở rộng tại Vĩnh Sơn và Sông Hinh, nên tăng trưởng 1–3 năm tới phụ thuộc chủ yếu vào thủy văn và giá điện.",
+        "en": "The company proposed suspending three Vinh Son and Song Hinh upgrade projects, so growth over 1–3 years depends mostly on hydrology and power prices.",
+        "cn": "公司提请暂停永山与生兴的三个改扩建项目，未来1至3年增长主要取决于来水和电价。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Năm 2026, Thủy điện Vĩnh Sơn - Sông Hinh đặt mục tiêu kinh doanh đi lùi",
+          "date": "2026-03-09",
+          "url": "https://doanhnhan.baophapluat.vn/nam-2026-thuy-dien-vinh-son-song-hinh-vsh-dat-muc-tieu-kinh-doanh-di-lui.html"
+        }
+      ]
+    }
+  ]
+}

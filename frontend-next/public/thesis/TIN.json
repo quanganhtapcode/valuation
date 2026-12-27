@@ -1,0 +1,164 @@
+{
+  "symbol": "TIN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Dư nợ cuối 2026 thấp hơn kế hoạch cấp tín dụng khoảng 24.454 tỷ đồng hoặc đi ngang trong 2027.",
+        "en": "Credit ends 2026 below the plan of about VND 24,454 billion, or stops growing in 2027.",
+        "cn": "2026年末信贷低于约244540亿越南盾的计划，或2027年停止增长。"
+      },
+      "title": {
+        "vi": "Cho vay qua ví điện tử và ứng dụng đẩy dư nợ tăng nhanh",
+        "en": "Lending through e-wallets and apps drives fast loan growth",
+        "cn": "借助电子钱包与应用放贷推动贷款高增"
+      },
+      "text": {
+        "vi": "Khoản vay Tin Vay được đưa lên MoMo, Zalo, ZaloPay, Viettel Money, VNPT và ứng dụng riêng, duyệt tự động trong vài phút. Dư nợ cuối quý 3/2026 đạt gần 20.928 tỷ đồng, tăng hơn 124%, kéo thu nhập lãi thuần 9 tháng tăng gần 160% lên hơn 5.186 tỷ đồng.",
+        "en": "Tin Vay loans are offered on MoMo, Zalo, ZaloPay, Viettel Money, VNPT and the company's own app, with automated approval in minutes. Loans neared VND 20,928 billion at end-Q3 2026, up over 124%, lifting 9M net interest income almost 160% to over VND 5,186 billion.",
+        "cn": "Tin Vay贷款接入MoMo、Zalo、ZaloPay、Viettel Money、VNPT及自有应用，数分钟内自动审批。2026年三季度末贷款近209280亿越南盾，增长超124%，带动前九个月净利息收入增长近160%至逾51860亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Thượng tầng xáo trộn, VietCredit đứng trước đợt thay đổi lớn ở bộ máy quản trị",
+          "date": "2026-12-18",
+          "url": "https://vnbusiness.vn/thuong-tang-xao-tron-vietcredit-dung-truoc-dot-thay-doi-lon-o-bo-may-quan-tri.html"
+        },
+        {
+          "publisher": "Hiệp hội Ngân hàng Việt Nam",
+          "title": "Vững đà tăng trưởng, VietCredit tiếp tục mở rộng mảng vay tiêu dùng cá nhân",
+          "date": "2026-04-09",
+          "url": "https://vnba.org.vn/vi/vung-da-tang-truong--vietcredit-tiep-tuc-mo-rong-mang-vay-tieu-dung-ca-nhan-21422.htm"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lãi trước thuế 2026 dưới 1.800 tỷ đồng hoặc lợi nhuận 2027 giảm so với 2026.",
+        "en": "2026 pre-tax profit misses VND 1,800 billion, or 2027 profit falls below 2026.",
+        "cn": "2026年税前利润不足18000亿越南盾，或2027年利润低于2026年。"
+      },
+      "title": {
+        "vi": "Mô hình số giúp chi phí tăng chậm hơn thu nhập",
+        "en": "A digital model keeps costs growing far slower than income",
+        "cn": "数字化模式使成本增速远低于收入"
+      },
+      "text": {
+        "vi": "Sau khi bỏ thẻ vay và đóng 27 điểm giới thiệu dịch vụ, công ty chuyển sang cho vay số trên hệ thống tự phát triển, từ lỗ 156 tỷ đồng năm 2024 sang lãi trước thuế hơn 1.300 tỷ đồng năm 2025. Lãi trước thuế 9 tháng 2026 đạt 1.559 tỷ đồng, gần gấp đôi cùng kỳ.",
+        "en": "After dropping its loan card and closing 27 service points, the company moved to digital lending on in-house systems, turning a VND 156 billion loss in 2024 into over VND 1,300 billion pre-tax profit in 2025. 9M 2026 pre-tax profit reached VND 1,559 billion, almost double.",
+        "cn": "公司停办贷款卡并关闭27个服务网点，转向基于自研系统的数字放贷，由2024年亏损1560亿越南盾转为2025年税前利润逾13000亿越南盾。2026年前九个月税前利润15590亿越南盾，接近翻倍。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Ba niềm tin ngược dòng tạo nên cuộc cách mạng tại VietCredit",
+          "date": "2026-12-18",
+          "url": "https://cafef.vn/ba-niem-tin-nguoc-dong-tao-nen-cuoc-cach-mang-tai-vietcredit-188261218095108405.chn"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Thượng tầng xáo trộn, VietCredit đứng trước đợt thay đổi lớn ở bộ máy quản trị",
+          "date": "2026-12-18",
+          "url": "https://vnbusiness.vn/thuong-tang-xao-tron-vietcredit-dung-truoc-dot-thay-doi-lon-o-bo-may-quan-tri.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Đợt tăng vốn chưa hoàn tất trong 2027 hoặc tỷ lệ an toàn vốn buộc công ty hạ kế hoạch dư nợ.",
+        "en": "The capital increase is not completed in 2027, or capital adequacy forces a lower loan plan.",
+        "cn": "增资在2027年仍未完成，或资本充足率迫使公司下调贷款计划。"
+      },
+      "title": {
+        "vi": "Lợi nhuận giữ lại tạo nền vốn để cho vay tiếp",
+        "en": "Retained profit builds capital for further lending",
+        "cn": "留存利润夯实后续放贷的资本基础"
+      },
+      "text": {
+        "vi": "Lãi lớn từ 2025 được giữ lại làm dày vốn chủ, hỗ trợ tỷ lệ an toàn vốn khi mở rộng dư nợ. Công ty dự kiến chia hơn 83 triệu cổ phiếu thưởng (tỷ lệ 90%) và ESOP, tăng vốn điều lệ gần 840 tỷ đồng; cổ phiếu thưởng không mang thêm tiền mới.",
+        "en": "Large profits since 2025 are being retained, thickening equity and supporting capital adequacy as the loan book grows. The company plans over 83 million bonus shares (90% ratio) and an ESOP, raising charter capital by nearly VND 840 billion; bonus shares bring no new cash.",
+        "cn": "2025年以来的可观利润予以留存，增厚权益并支撑贷款扩张中的资本充足率。公司拟按90%比例派发逾8300万股红股并实施员工持股，注册资本增加近8400亿越南盾；红股不带来新增资金。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Thượng tầng xáo trộn, VietCredit đứng trước đợt thay đổi lớn ở bộ máy quản trị",
+          "date": "2026-12-18",
+          "url": "https://vnbusiness.vn/thuong-tang-xao-tron-vietcredit-dung-truoc-dot-thay-doi-lon-o-bo-may-quan-tri.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu cao và chi phí dự phòng rất lớn",
+        "en": "High bad debt and very heavy provisions",
+        "cn": "不良率高企，拨备负担沉重"
+      },
+      "text": {
+        "vi": "Nợ xấu cuối quý 3/2026 khoảng 6,75% (giữa năm 7,55%), dự phòng 9 tháng vượt 2.144 tỷ đồng, buộc công ty hạ kế hoạch lãi 2026 từ 2.400 xuống 1.800 tỷ đồng.",
+        "en": "Bad debt was about 6.75% at end-Q3 2026 (7.55% mid-year) and 9M provisions topped VND 2,144 billion, forcing the 2026 profit plan down from VND 2,400 billion to 1,800 billion.",
+        "cn": "2026年三季度末不良率约6.75%（年中7.55%），前九个月拨备超21440亿越南盾，2026年利润计划被迫由24000亿下调至18000亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Thượng tầng xáo trộn, VietCredit đứng trước đợt thay đổi lớn ở bộ máy quản trị",
+          "date": "2026-12-18",
+          "url": "https://vnbusiness.vn/thuong-tang-xao-tron-vietcredit-dung-truoc-dot-thay-doi-lon-o-bo-may-quan-tri.html"
+        },
+        {
+          "publisher": "Báo Pháp luật Việt Nam",
+          "title": "Nợ xấu vượt ngưỡng 7,5%, VietCredit (TIN) chịu áp lực lớn từ chi phí dự phòng và lỗ dịch vụ",
+          "date": "2026-08-29",
+          "url": "https://doanhnhan.baophapluat.vn/no-xau-vuot-nguong-7-5-vietcredit-tin-chiu-ap-luc-lon-tu-chi-phi-du-phong-va-lo-dich-vu.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phí trả cho nền tảng đối tác ăn vào lợi nhuận",
+        "en": "Partner platform fees eat into profit",
+        "cn": "合作平台费用侵蚀利润"
+      },
+      "text": {
+        "vi": "Mảng dịch vụ lỗ thuần 712 tỷ đồng trong 6 tháng 2026 (cùng kỳ lỗ 202 tỷ đồng), riêng chi phí nền tảng số và thu hộ lên 697 tỷ đồng.",
+        "en": "Services lost a net VND 712 billion in 1H 2026 (202 billion a year earlier), with digital platform and collection fees alone at VND 697 billion.",
+        "cn": "2026年上半年服务业务净亏损7120亿越南盾（上年同期亏损2020亿），仅数字平台及代收费用即达6970亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật Việt Nam",
+          "title": "Nợ xấu vượt ngưỡng 7,5%, VietCredit (TIN) chịu áp lực lớn từ chi phí dự phòng và lỗ dịch vụ",
+          "date": "2026-08-29",
+          "url": "https://doanhnhan.baophapluat.vn/no-xau-vuot-nguong-7-5-vietcredit-tin-chiu-ap-luc-lon-tu-chi-phi-du-phong-va-lo-dich-vu.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn dựa nhiều vào giấy tờ có giá",
+        "en": "Funding leans heavily on issued debt",
+        "cn": "资金高度依赖发行债务凭证"
+      },
+      "text": {
+        "vi": "Giấy tờ có giá tăng gấp đôi lên 12.161 tỷ đồng giữa 2026 trong khi tiền gửi giảm 8% còn 2.256 tỷ đồng, nên lãi suất thị trường tăng sẽ đẩy chi phí vốn lên.",
+        "en": "Issued paper doubled to VND 12,161 billion by mid-2026 while deposits fell 8% to 2,256 billion, so higher market rates would raise funding costs.",
+        "cn": "2026年年中发行债务凭证翻倍至121610亿越南盾，存款下降8%至22560亿越南盾，市场利率上行将推高资金成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật Việt Nam",
+          "title": "Nợ xấu vượt ngưỡng 7,5%, VietCredit (TIN) chịu áp lực lớn từ chi phí dự phòng và lỗ dịch vụ",
+          "date": "2026-08-29",
+          "url": "https://doanhnhan.baophapluat.vn/no-xau-vuot-nguong-7-5-vietcredit-tin-chiu-ap-luc-lon-tu-chi-phi-du-phong-va-lo-dich-vu.html"
+        }
+      ]
+    }
+  ]
+}

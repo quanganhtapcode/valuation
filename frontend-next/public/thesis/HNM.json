@@ -1,0 +1,178 @@
+{
+  "symbol": "HNM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý 2027 tăng dưới 10% so với cùng kỳ sẽ làm yếu luận điểm.",
+        "en": "Quarterly revenue growth below 10% year on year in 2027 would weaken the thesis.",
+        "cn": "若2027年单季收入同比增速低于10%，论点将减弱。"
+      },
+      "title": {
+        "vi": "Doanh thu tăng tốc nhờ sản phẩm và phân phối mới",
+        "en": "New products and reach speed up sales growth",
+        "cn": "新品与渠道扩张加快收入增长"
+      },
+      "text": {
+        "vi": "Doanh thu quý III/2026 tăng 31% lên 200 tỷ đồng, 9 tháng tăng 11% lên 585 tỷ đồng. Công ty đã đưa hàng vào miền Nam, Tây Nguyên và ra mắt sữa chua ít đường tháng 4/2026; mục tiêu cả năm là 1.000 tỷ đồng doanh thu bán hàng.",
+        "en": "Q3 2026 revenue rose 31% to VND 200 bn and 9M revenue 11% to VND 585 bn. The company has entered southern and Central Highlands markets and launched low-sugar yoghurt in April 2026, targeting VND 1,000 bn of 2026 sales.",
+        "cn": "2026年三季度收入增长31%至2000亿越南盾，前九个月增长11%至5850亿越南盾。公司产品已进入南部及西原市场，4月推出低糖酸奶，全年销售目标1万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Bức tranh ngành sữa đổi sắc sau 9 tháng kinh doanh",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/buc-tranh-nganh-sua-doi-sac-sau-9-thang-kinh-doanh-35291866",
+          "date": "2026-11-08"
+        },
+        {
+          "publisher": "Hanoimilk",
+          "title": "Báo cáo của Ban Giám đốc về kết quả sản xuất kinh doanh năm 2025 và kế hoạch năm 2026",
+          "url": "https://hanoimilk.com/blogs/dai-hoi-co-dong/bao-cao-cua-ban-giam-doc-ve-ket-qua-san-xuat-kinh-doanh-nam-2025-va-ke",
+          "date": "2026-05-20"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý 2027 dưới 18,3% của quý III/2026 sẽ làm yếu luận điểm.",
+        "en": "Quarterly gross margin below Q3 2026's 18.3% during 2027 would weaken the thesis.",
+        "cn": "若2027年单季毛利率低于2026年三季度的18.3%，论点将减弱。"
+      },
+      "title": {
+        "vi": "Biên gộp cao hơn cho dư địa phục hồi lãi",
+        "en": "Higher gross margin gives profit room to recover",
+        "cn": "毛利率提升为利润复苏提供空间"
+      },
+      "text": {
+        "vi": "Biên gộp nửa đầu 2026 đạt 21%, so với 16% cùng kỳ, nhờ giá vốn tăng chậm hơn doanh thu. Nếu giữ được mức này khi quy mô bán hàng tăng trong 2027, chi phí bán hàng và lãi vay được phân bổ tốt hơn, giúp lãi từ kinh doanh chính phục hồi.",
+        "en": "Gross margin was 21% in H1 2026 against 16% a year earlier as costs grew more slowly than sales. Holding it while volumes expand in 2027 would better absorb selling and interest costs and help core profit recover.",
+        "cn": "2026年上半年毛利率从上年同期的16%升至21%，成本增速低于收入。若2027年销量扩大时能保持该水平，销售与利息费用将得到更好摊薄，主业利润有望恢复。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Hanoimilk (HNM) lãi ròng 7,8 tỷ đồng trong quý II/2026, biên lợi nhuận gộp cải thiện",
+          "url": "https://doanhnhan.baophapluat.vn/hanoimilk-hnm-lai-rong-7-8-ty-dong-trong-quy-ii-2026-bien-loi-nhuan-gop-cai-thien.html",
+          "date": "2026-07-22"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Ngành sữa quý 3/2026: lợi nhuận đồng loạt khởi sắc",
+          "url": "https://24hmoney.vn/news/nganh-sua-quy-3-2026-loi-nhuan-dong-loat-khoi-sac-c2a2855951.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng 2026 công bố dưới 40 triệu lít mà không tăng tiếp trong 2027 sẽ làm yếu luận điểm.",
+        "en": "2026 output below 40 million litres with no further rise in 2027 would weaken the thesis.",
+        "cn": "若2026年产量低于4000万升且2027年不再增长，论点将减弱。"
+      },
+      "title": {
+        "vi": "Máy rót mới mở công suất cho hàng gia công",
+        "en": "New filling lines add room for contract packing",
+        "cn": "新灌装线为代工业务扩充产能"
+      },
+      "text": {
+        "vi": "Nhà máy đang lắp thêm máy rót tốc độ cao để tự động hóa và tăng công suất, phục vụ cả thương hiệu riêng lẫn gia công cho đối tác. Kế hoạch 2026 là sản xuất 40 triệu lít, tăng 14,9% so với 34,8 triệu lít năm 2025.",
+        "en": "The plant is adding high-speed filling lines to automate and expand capacity for both its own brands and contract packing. The 2026 plan calls for 40 million litres of output, up 14.9% from 34.8 million litres in 2025.",
+        "cn": "工厂正增加高速灌装线以提高自动化和产能，服务自有品牌及代工客户。2026年计划产量4000万升，较2025年的3480万升增长14.9%。"
+      },
+      "sources": [
+        {
+          "publisher": "Hanoimilk",
+          "title": "Báo cáo của Ban Giám đốc về kết quả sản xuất kinh doanh năm 2025 và kế hoạch năm 2026",
+          "url": "https://hanoimilk.com/blogs/dai-hoi-co-dong/bao-cao-cua-ban-giam-doc-ve-ket-qua-san-xuat-kinh-doanh-nam-2025-va-ke",
+          "date": "2026-05-20"
+        },
+        {
+          "publisher": "Hanoimilk",
+          "title": "Nghị quyết và tài liệu Đại hội đồng cổ đông thường niên năm 2026",
+          "url": "https://cafef1.mediacdn.vn/download/120626/hnm-nghi-quyet-ai-hoi-dong-co-dong-thuong-nien-nam-2026-2-619600.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lãi hoạt động gần cạn vì chi phí tăng",
+        "en": "Rising costs have nearly wiped out operating profit",
+        "cn": "费用上升几乎耗尽营业利润"
+      },
+      "text": {
+        "vi": "Quý III/2026 lãi từ kinh doanh chỉ gần 0,26 tỷ đồng, giảm 89%; lãi ròng 3,3 tỷ đồng nhờ thu nhập khác 6,2 tỷ đồng, chủ yếu từ thanh lý.",
+        "en": "Q3 2026 operating profit was only about VND 0.26 bn, down 89%; net profit of VND 3.3 bn relied on VND 6.2 bn of other income, mainly disposals.",
+        "cn": "2026年三季度营业利润仅约2.6亿越南盾，下降89%；33亿越南盾净利润依赖62亿越南盾其他收入，主要来自资产处置。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Ngành sữa quý 3/2026: lợi nhuận đồng loạt khởi sắc",
+          "url": "https://24hmoney.vn/news/nganh-sua-quy-3-2026-loi-nhuan-dong-loat-khoi-sac-c2a2855951.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Bức tranh ngành sữa đổi sắc sau 9 tháng kinh doanh",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/buc-tranh-nganh-sua-doi-sac-sau-9-thang-kinh-doanh-35291866",
+          "date": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vay nợ để mở rộng làm lãi vay tăng mạnh",
+        "en": "Expansion borrowing drives up interest costs",
+        "cn": "扩张借款推高利息"
+      },
+      "text": {
+        "vi": "Lãi vay quý III/2026 lên 8,8 tỷ đồng, gấp 8 lần cùng kỳ; dự án trại bò sữa còn cần giải phóng mặt bằng và huy động thêm vốn.",
+        "en": "Q3 2026 interest expense reached VND 8.8 bn, eight times a year earlier, and the dairy farm project still needs land clearance and fresh capital.",
+        "cn": "2026年三季度利息支出达88亿越南盾，为上年同期的8倍；奶牛场项目仍需征地并追加融资。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Ngành sữa quý 3/2026: lợi nhuận đồng loạt khởi sắc",
+          "url": "https://24hmoney.vn/news/nganh-sua-quy-3-2026-loi-nhuan-dong-loat-khoi-sac-c2a2855951.html"
+        },
+        {
+          "publisher": "Hanoimilk",
+          "title": "Báo cáo của Ban Giám đốc về kết quả sản xuất kinh doanh năm 2025 và kế hoạch năm 2026",
+          "url": "https://hanoimilk.com/blogs/dai-hoi-co-dong/bao-cao-cua-ban-giam-doc-ve-ket-qua-san-xuat-kinh-doanh-nam-2025-va-ke",
+          "date": "2026-05-20"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khó đạt kế hoạch lợi nhuận đã đặt",
+        "en": "Profit plan looks hard to reach",
+        "cn": "利润计划恐难完成"
+      },
+      "text": {
+        "vi": "Lãi sau thuế 9 tháng 2026 chỉ đạt 14,8 tỷ đồng, tăng khoảng 1% dù doanh thu tăng 11%. Đà tăng lãi chậm làm tăng rủi ro hụt kế hoạch lợi nhuận.",
+        "en": "Nine-month 2026 net profit was only VND 14.8 bn, up about 1% on 11% sales growth. Slow earnings growth increases the risk of missing the profit target.",
+        "cn": "2026年前九个月营收增长11%，税后利润仅增约1%至148亿越南盾。利润增长缓慢加大了业绩不达标的风险。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Bức tranh ngành sữa đổi sắc sau 9 tháng kinh doanh",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/buc-tranh-nganh-sua-doi-sac-sau-9-thang-kinh-doanh-35291866",
+          "date": "2026-11-08"
+        },
+        {
+          "publisher": "Hanoimilk",
+          "title": "Báo cáo của Ban Giám đốc về kết quả sản xuất kinh doanh năm 2025 và kế hoạch năm 2026",
+          "url": "https://hanoimilk.com/blogs/dai-hoi-co-dong/bao-cao-cua-ban-giam-doc-ve-ket-qua-san-xuat-kinh-doanh-nam-2025-va-ke",
+          "date": "2026-05-20"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "symbol": "MZG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý 2027 không vượt mức 1.393 tỷ đồng của quý III/2026 sẽ làm yếu luận điểm.",
+        "en": "Quarterly revenue not exceeding Q3 2026's VND 1,393 bn during 2027 would weaken the thesis.",
+        "cn": "若2027年单季收入未超过2026年三季度的13930亿越南盾，论点将减弱。"
+      },
+      "title": {
+        "vi": "Dây chuyền PM5 thêm 100.000 tấn giấy mỗi năm",
+        "en": "PM5 line adds 100,000 tonnes of annual capacity",
+        "cn": "PM5产线年增产能10万吨"
+      },
+      "text": {
+        "vi": "Dây chuyền PM5 tại Nghi Sơn ra cuộn giấy đầu tiên ngày 14/9/2026, bổ sung công suất thiết kế 100.000 tấn/năm. Năm 2027 là năm đầu đóng góp trọn vẹn, giúp tăng sản lượng so với doanh thu 3.761 tỷ đồng của 9 tháng 2026.",
+        "en": "The PM5 line at Nghi Son produced its first reel on 14 September 2026, adding 100,000 tonnes of design capacity a year. 2027 is its first full year, lifting volumes from a base that delivered VND 3,761 bn of revenue in 9M 2026.",
+        "cn": "宜山PM5产线于2026年9月14日下线首卷纸，新增年设计产能10万吨。2027年为首个完整运营年度，有望在2026年前九个月收入37610亿越南盾的基础上提升销量。"
+      },
+      "sources": [
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "CEO Miza (MZG): Chúng tôi sẽ chiếm lĩnh phân khúc giấy bao bì cao cấp",
+          "url": "https://daibieunhandan.vn/ceo-miza-mzg-chung-toi-se-chiem-linh-phan-khuc-giay-bao-bi-cao-cap-10422313.html",
+          "date": "2026-07-02"
+        },
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "Miza (MZG) chính thức niêm yết trên HOSE, bước vào chu kỳ tăng trưởng mới",
+          "url": "https://daibieunhandan.vn/miza-mzg-chinh-thuc-niem-yet-tren-hose-buoc-vao-chu-ky-tang-truong-moi-voi-muc-tieu-loi-nhuan-tang-gan-70-10422319.html",
+          "date": "2026-07-02"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Miza: Áp lực nợ vay vượt 4.000 tỷ đồng sau những khoản đầu tư tại Nghi Sơn",
+          "url": "https://vietnamfinance.vn/miza-ap-luc-no-vay-vuot-4000-ty-dong-sau-nhung-khoan-dau-tu-tai-nghi-son-d153199.html",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý 2027 thấp hơn mức khoảng 10,4% của quý III/2026 sẽ làm yếu luận điểm.",
+        "en": "Quarterly gross margin in 2027 below Q3 2026's roughly 10.4% would weaken the thesis.",
+        "cn": "若2027年单季毛利率低于2026年三季度约10.4%，论点将减弱。"
+      },
+      "title": {
+        "vi": "Chuyển sang giấy cao cấp, giảm mảng thương mại",
+        "en": "Shift to premium grades, away from trading",
+        "cn": "转向高端纸种，压缩贸易业务"
+      },
+      "text": {
+        "vi": "PM5 tập trung làm Kraftliner và giấy mặt trắng, phân khúc còn phụ thuộc nhập khẩu. Quý I/2026 biên gộp mảng sản xuất đạt 17,6% so với 2,7% của thương mại; lợi nhuận gộp quý III tăng 37,8%, nhanh hơn mức tăng doanh thu 14%.",
+        "en": "PM5 targets kraftliner and white-top liner, grades still reliant on imports. In Q1 2026 manufacturing earned a 17.6% gross margin against 2.7% for trading, and Q3 gross profit rose 37.8%, well ahead of 14% revenue growth.",
+        "cn": "PM5主攻牛卡纸和白面牛卡纸，这类纸种仍依赖进口。2026年一季度制造业务毛利率17.6%，贸易仅2.7%；三季度毛利增长37.8%，远快于收入14%的增幅。"
+      },
+      "sources": [
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "CEO Miza (MZG): Chúng tôi sẽ chiếm lĩnh phân khúc giấy bao bì cao cấp",
+          "url": "https://daibieunhandan.vn/ceo-miza-mzg-chung-toi-se-chiem-linh-phan-khuc-giay-bao-bi-cao-cap-10422313.html",
+          "date": "2026-07-02"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Miza: Áp lực nợ vay vượt 4.000 tỷ đồng sau những khoản đầu tư tại Nghi Sơn",
+          "url": "https://vietnamfinance.vn/miza-ap-luc-no-vay-vuot-4000-ty-dong-sau-nhung-khoan-dau-tu-tai-nghi-son-d153199.html",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lãi sau thuế 2026 dưới 200,7 tỷ đồng hoặc doanh thu nửa đầu 2027 không tăng sẽ làm yếu luận điểm.",
+        "en": "2026 net profit below VND 200.7 bn, or flat H1 2027 revenue, would weaken the thesis.",
+        "cn": "若2026年税后利润低于2007亿越南盾，或2027年上半年收入不增长，论点将减弱。"
+      },
+      "title": {
+        "vi": "Nhu cầu bao bì tăng hỗ trợ tiêu thụ",
+        "en": "Rising packaging demand supports sales",
+        "cn": "包装需求增长支撑销售"
+      },
+      "text": {
+        "vi": "Tiêu thụ giấy bao bì nội địa 9 tháng 2026 tăng khoảng 12,7%. Miza đã đạt 158 tỷ đồng lãi sau thuế sau 9 tháng, tăng 87%, và đặt mục tiêu 200,7 tỷ đồng cả năm; cầu tiếp tục tăng trong 2027 sẽ giúp hấp thụ công suất mới.",
+        "en": "Domestic packaging paper consumption rose about 12.7% in 9M 2026. Miza's 9M net profit rose 87% to VND 158 bn against a full-year target of VND 200.7 bn; further demand growth in 2027 would help absorb the new capacity.",
+        "cn": "2026年前九个月国内包装纸消费增长约12.7%。Miza前九个月税后利润增长87%至1580亿越南盾，全年目标2007亿越南盾；2027年需求继续增长将有助于消化新产能。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "DHC (Q3/2026): KQKD tích cực, đẩy mạnh triển khai Giao Long 3",
+          "url": "https://dsc.com.vn/bao-cao-phan-tich/dhc-capnhat26q3",
+          "date": "2026-11-27"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Miza: Áp lực nợ vay vượt 4.000 tỷ đồng sau những khoản đầu tư tại Nghi Sơn",
+          "url": "https://vietnamfinance.vn/miza-ap-luc-no-vay-vuot-4000-ty-dong-sau-nhung-khoan-dau-tu-tai-nghi-son-d153199.html",
+          "date": "2026-11-05"
+        },
+        {
+          "publisher": "Đại biểu Nhân dân",
+          "title": "CEO Miza (MZG): Chúng tôi sẽ chiếm lĩnh phân khúc giấy bao bì cao cấp",
+          "url": "https://daibieunhandan.vn/ceo-miza-mzg-chung-toi-se-chiem-linh-phan-khuc-giay-bao-bi-cao-cap-10422313.html",
+          "date": "2026-07-02"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Đòn bẩy cao, lãi vay vượt lợi nhuận",
+        "en": "High leverage, with interest above net profit",
+        "cn": "杠杆高企，利息超过净利润"
+      },
+      "text": {
+        "vi": "Nợ vay hơn 4.000 tỷ đồng cuối quý III/2026 so với vốn chủ 1.630 tỷ đồng; lãi vay 9 tháng 190 tỷ đồng, cao hơn lãi sau thuế 158 tỷ đồng.",
+        "en": "Debt topped VND 4,000 bn at end-Q3 2026 against equity of VND 1,630 bn; 9M interest of VND 190 bn exceeded net profit of VND 158 bn.",
+        "cn": "2026年三季度末借款超过40000亿越南盾，权益为16300亿越南盾；前九个月利息1900亿越南盾，高于税后利润1580亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Miza: Áp lực nợ vay vượt 4.000 tỷ đồng sau những khoản đầu tư tại Nghi Sơn",
+          "url": "https://vietnamfinance.vn/miza-ap-luc-no-vay-vuot-4000-ty-dong-sau-nhung-khoan-dau-tu-tai-nghi-son-d153199.html",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Rủi ro môi trường và pháp lý tại Nghi Sơn",
+        "en": "Environmental and legal risk at Nghi Son",
+        "cn": "宜山工厂的环保与法律风险"
+      },
+      "text": {
+        "vi": "Miza Nghi Sơn từng bị phạt gần 558 triệu đồng năm 2022 vì xả thải vượt chuẩn, và năm 2023 công an khởi tố vụ án gây ô nhiễm môi trường tại đây.",
+        "en": "Miza Nghi Son was fined nearly VND 558 million in 2022 over wastewater, and police opened a criminal pollution case at the site in 2023.",
+        "cn": "Miza宜山公司2022年因废水超标被罚近5.58亿越南盾，2023年警方就该处环境污染立案侦查。"
+      },
+      "sources": [
+        {
+          "publisher": "Việt Báo",
+          "title": "Công ty Cổ phần Miza: Nợ vượt 4.500 tỷ đồng, chiếm hơn 73% tổng nguồn vốn",
+          "url": "https://vietbao.vn/index%2ephp/print-614682.html",
+          "date": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành thêm làm pha loãng cổ phiếu",
+        "en": "New share issues dilute existing holders",
+        "cn": "增发摊薄现有股东权益"
+      },
+      "text": {
+        "vi": "Kế hoạch gồm chào bán 30 triệu cổ phiếu giá 10.000 đồng để góp 300 tỷ đồng vào Miza Nghi Sơn, cùng cổ tức cổ phiếu 10% và phát hành ESOP tối đa 2%.",
+        "en": "Plans include 30 million rights shares at VND 10,000 to put VND 300 bn into Miza Nghi Son, plus a 10% stock dividend and an ESOP of up to 2%.",
+        "cn": "计划以每股1万越南盾配售3000万股，向Miza宜山注资3000亿越南盾，另有10%股票股利及最多2%的员工持股发行。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "MZG: Báo cáo cập nhật ĐHĐCĐ và triển vọng 2026",
+          "url": "https://24hmoney.vn/news/mzg-bao-cao-cap-nhat-dhdcd-va-trien-vong-2026-c30a2777528.html",
+          "date": "2026-04-29"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "symbol": "SHB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Tăng trưởng tín dụng năm 2027 thấp hơn 12%.",
+        "en": "Credit growth for 2027 comes in below 12%.",
+        "cn": "2027年信贷增速低于12%。"
+      },
+      "title": {
+        "vi": "Vốn mới mở dư địa tăng trưởng tín dụng",
+        "en": "New capital creates room for loan growth",
+        "cn": "新增资本打开信贷增长空间"
+      },
+      "text": {
+        "vi": "SHB đã phát hành thêm hơn 750 triệu cổ phiếu, nâng vốn điều lệ lên 53.442 tỷ đồng, và đã nhận đủ tiền bán SHBFinance ngày 15/10/2026. Vốn dày hơn cho phép mở rộng cho vay và thu nhập lãi trong 2027.",
+        "en": "SHB has issued over 750 million new shares, taking charter capital to VND 53,442 billion, and received full payment for SHBFinance on 15 October 2026. The thicker capital base supports loan and interest income growth in 2027.",
+        "cn": "SHB已增发逾7.5亿股，注册资本增至53.442万亿越南盾，并于2026年10月15日收讫SHBFinance转让款。资本增厚有利于2027年扩大放贷和利息收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "SHB đã nhận toàn bộ giá trị chuyển nhượng SHBFinance từ Krungsri",
+          "url": "https://baodautu.vn/shb-da-nhan-toan-bo-gia-tri-chuyen-nhuong-shbfinance-tu-krungsri-d724959.html"
+        },
+        {
+          "publisher": "Người Đưa Tin",
+          "title": "SHB lãi trước thuế hơn 14.309 tỷ đồng sau 9 tháng, đạt 81% kế hoạch đề ra",
+          "url": "https://www.nguoiduatin.vn/shb-lai-truoc-thue-hon-14309-ty-dong-sau-9-thang-dat-81-ke-hoach-de-ra-204261102103807663.htm"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Tỷ lệ nợ xấu lên trên 2,5% hoặc bao phủ xuống dưới 70% trong 2027.",
+        "en": "The bad-loan ratio rises above 2.5%, or coverage falls below 70%, during 2027.",
+        "cn": "2027年不良率升破2.5%，或拨备覆盖率跌破70%。"
+      },
+      "title": {
+        "vi": "Xử lý nợ xấu giúp lợi nhuận có dư địa đi lên",
+        "en": "Cleaning up bad debt leaves room for earnings",
+        "cn": "不良清理为利润上行留出空间"
+      },
+      "text": {
+        "vi": "Tỷ lệ nợ xấu giảm từ 2,37% cuối 2025 xuống 2,22% ngày 30/9/2026, tỷ lệ bao phủ tăng từ khoảng 72% lên 81,7%. Nếu chi phí dự phòng 2027 hạ nhiệt, phần lớn mức giảm sẽ chảy vào lợi nhuận.",
+        "en": "The bad-loan ratio fell from 2.37% at end-2025 to 2.22% on 30 September 2026 and coverage rose from about 72% to 81.7%. If provisioning eases in 2027, much of the saving would reach profit.",
+        "cn": "不良率从2025年末的2.37%降至2026年9月30日的2.22%，拨备覆盖率从约72%升至81.7%。若2027年拨备支出回落，节省部分将大多转化为利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "SHB lãi hơn 14.300 tỷ đồng sau 9 tháng, thu nhập từ dịch vụ tăng mạnh",
+          "url": "https://nguoiquansat.vn/shb-lai-hon-14-300-ty-dong-sau-9-thang-thu-nhap-tu-dich-vu-tang-manh-325518.html"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý II – SHB",
+          "date": "2026-08-13",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260813_SHB_Bao_cao_cap_nhat_KQKD_Q2_2026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lợi nhuận trước thuế năm 2027 giảm so với 2026.",
+        "en": "Pre-tax profit for 2027 falls below 2026.",
+        "cn": "2027年税前利润低于2026年。"
+      },
+      "title": {
+        "vi": "Định giá thấp hơn giá trị sổ sách trong khi lãi tăng",
+        "en": "Shares trade below book while profit grows",
+        "cn": "利润增长而股价低于账面价值"
+      },
+      "text": {
+        "vi": "Cổ phiếu giao dịch quanh 0,6 lần giá trị sổ sách, thấp nhất 5 năm, trong khi lợi nhuận trước thuế 9 tháng 2026 đạt 14.309 tỷ đồng, tăng 16,9% và bằng 81% kế hoạch năm.",
+        "en": "The shares trade at about 0.6 times book value, a five-year low, although nine-month 2026 pre-tax profit rose 16.9% to VND 14,309 billion, 81% of the full-year plan.",
+        "cn": "股价约为账面价值的0.6倍，处于五年低位；而2026年前九个月税前利润增长16.9%至14.309万亿越南盾，完成全年计划的81%。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Lợi nhuận tăng 57%, cổ phiếu SHB đứng trước triển vọng phục hồi",
+          "url": "https://moneyf.vn/loi-nhuan-tang-57-co-phieu-shb-dung-truoc-trien-vo-s1tgbsut"
+        },
+        {
+          "publisher": "Người Đưa Tin",
+          "title": "SHB lãi trước thuế hơn 14.309 tỷ đồng sau 9 tháng, đạt 81% kế hoạch đề ra",
+          "url": "https://www.nguoiduatin.vn/shb-lai-truoc-thue-hon-14309-ty-dong-sau-9-thang-dat-81-ke-hoach-de-ra-204261102103807663.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thu dịch vụ dựa vào khoản phải thu lớn khó đánh giá",
+        "en": "Fees rest on a large, hard-to-judge receivable",
+        "cn": "手续费收入依赖庞大且难评估的应收款"
+      },
+      "text": {
+        "vi": "Phải thu từ mua hẳn miễn truy đòi bộ chứng từ đạt 75.520 tỷ đồng, nằm ngoài chỉ tiêu phân loại nợ; nguồn phí gắn với nghiệp vụ này mới xuất hiện từ quý 4/2025.",
+        "en": "Receivables from non-recourse document purchases reached VND 75,520 billion, outside bad-debt classification; the fees tied to this business only appeared in Q4 2025.",
+        "cn": "无追索权单据买断应收款达75.52万亿越南盾，未纳入贷款分类；与之相关的手续费收入自2025年第四季度才出现。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý II – SHB",
+          "date": "2026-08-13",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260813_SHB_Bao_cao_cap_nhat_KQKD_Q2_2026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ cần chú ý và lãi phải thu tăng mạnh",
+        "en": "Watch-list loans and accrued interest are surging",
+        "cn": "关注类贷款与应收利息激增"
+      },
+      "text": {
+        "vi": "Nợ nhóm 2 tăng khoảng 126% và lãi, phí phải thu tăng 73,2% lên 22.446 tỷ đồng sau 9 tháng 2026, có thể làm nợ xấu và dự phòng tăng.",
+        "en": "Group 2 loans rose about 126% and accrued interest and fees 73.2% to VND 22,446 billion in 9M 2026, which could lift bad debt and provisions.",
+        "cn": "2026年前九个月第二类贷款增加约126%，应收利息和费用增长73.2%至22.446万亿越南盾，可能推高不良与拨备。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Lợi nhuận tăng 57%, cổ phiếu SHB đứng trước triển vọng phục hồi",
+          "url": "https://moneyf.vn/loi-nhuan-tang-57-co-phieu-shb-dung-truoc-trien-vo-s1tgbsut"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "SHB lãi hơn 14.300 tỷ đồng sau 9 tháng, thu nhập từ dịch vụ tăng mạnh",
+          "url": "https://nguoiquansat.vn/shb-lai-hon-14-300-ty-dong-sau-9-thang-thu-nhap-tu-dich-vu-tang-manh-325518.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tập trung vào bất động sản, xây dựng và chi phí vốn cao",
+        "en": "Property concentration and costly funding",
+        "cn": "房地产集中度高且资金成本偏高"
+      },
+      "text": {
+        "vi": "Bất động sản và xây dựng chiếm 48,1% dư nợ cuối 2025, còn chi phí vốn quý 2/2026 lên 6,3%, tăng 1,5 điểm phần trăm sau bốn quý, ép biên lãi.",
+        "en": "Property and construction were 48.1% of loans at end-2025, and funding cost reached 6.3% in Q2 2026, up 1.5 points in four quarters, squeezing margins.",
+        "cn": "2025年末房地产和建筑占贷款48.1%；2026年第二季度资金成本升至6.3%，四个季度上升1.5个百分点，挤压息差。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD Quý II – SHB",
+          "date": "2026-08-13",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/08/20260813_SHB_Bao_cao_cap_nhat_KQKD_Q2_2026.pdf"
+        }
+      ]
+    }
+  ]
+}

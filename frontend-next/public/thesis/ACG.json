@@ -1,0 +1,175 @@
+{
+  "symbol": "ACG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý 2027 không tăng so với cùng kỳ sẽ làm yếu luận điểm.",
+        "en": "Quarterly revenue failing to grow year on year in 2027 would weaken the thesis.",
+        "cn": "若2027年单季收入同比不增长，论点将减弱。"
+      },
+      "title": {
+        "vi": "Nhu cầu nội thất trong nước phục hồi",
+        "en": "Domestic furniture demand is recovering",
+        "cn": "国内家具需求复苏"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 tăng 20,8% lên 3.551 tỷ đồng, chủ yếu nhờ bán hàng trong nước khi nhà ở và căn hộ ấm lại. Lượng căn hộ bàn giao mới tăng có thể tiếp tục kéo nhu cầu gỗ công nghiệp và nội thất trong 2027.",
+        "en": "Revenue rose 20.8% to VND 3,551 bn in 9M 2026, driven mainly by domestic sales as housing and apartments picked up. More new apartment handovers could keep lifting demand for engineered wood and fittings in 2027.",
+        "cn": "2026年前九个月收入增长20.8%至35510亿越南盾，主要受住房和公寓回暖带动的内销推动。新房交付增加有望在2027年继续拉动人造板和家装需求。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Gỗ An Cường (ACG): Lãi 424,72 tỷ đồng trong 9 tháng, tài sản dở dang tăng hơn 44 lần",
+          "url": "https://doanhnhan.baophapluat.vn/go-an-cuong-acg-lai-424-72-ty-dong-trong-9-thang-tai-san-do-dang-tang-hon-44-lan.html",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "Gỗ An Cường: Doanh thu quý 2 tiếp tục vượt kỳ vọng nhờ sức cầu nội địa, lợi nhuận cốt lõi tăng trưởng vững chắc",
+          "url": "https://24hmoney.vn/news/go-an-cuong-doanh-thu-quy-2-tiep-tuc-vuot-ky-vong-nho-suc-cau-noi-dia-loi-nhuan-cot-loi-tang-truong-vung-chac-c30a2814607.html",
+          "date": "2026-07-31"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý 2027 dưới 28,6% sẽ làm yếu luận điểm.",
+        "en": "A quarterly gross margin below 28.6% in 2027 would weaken the thesis.",
+        "cn": "若2027年单季毛利率低于28.6%，论点将减弱。"
+      },
+      "title": {
+        "vi": "Biên gộp cải thiện nâng lợi nhuận cốt lõi",
+        "en": "Better gross margin lifts core earnings",
+        "cn": "毛利率改善提升核心盈利"
+      },
+      "text": {
+        "vi": "Biên gộp quý III/2026 đạt 30,2%, so với 28,6% cùng kỳ, giúp lợi nhuận gộp tăng 8,2% dù doanh thu chỉ tăng 2,2%. Giữ được biên trên 30% khi doanh thu tăng lại trong 2027 sẽ chuyển thành lợi nhuận cao hơn.",
+        "en": "Gross margin reached 30.2% in Q3 2026 against 28.6% a year earlier, lifting gross profit 8.2% on only 2.2% revenue growth. Holding it above 30% as sales growth resumes in 2027 would translate into higher earnings.",
+        "cn": "2026年三季度毛利率从上年同期的28.6%升至30.2%，收入仅增2.2%而毛利增长8.2%。若2027年收入恢复增长时毛利率保持在30%以上，利润将进一步提升。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Gỗ An Cường ghi nhận lợi nhuận quý III/2026 cao nhất trong 5 năm",
+          "url": "https://doanhnghiepkinhtexanh.vn/go-an-cuong-ghi-nhan-loi-nhuan-quy-iii2026-cao-nhat-trong-5-nam-a55287.html",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Gỗ An Cường (ACG): Lãi 424,72 tỷ đồng trong 9 tháng, tài sản dở dang tăng hơn 44 lần",
+          "url": "https://doanhnhan.baophapluat.vn/go-an-cuong-acg-lai-424-72-ty-dong-trong-9-thang-tai-san-do-dang-tang-hon-44-lan.html",
+          "date": "2026-10-30"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 chưa công bố lịch vận hành thương mại sẽ làm yếu luận điểm.",
+        "en": "No announced commercial start date by end-2027 would weaken the thesis.",
+        "cn": "若到2027年底仍未公布商业投产时间，论点将减弱。"
+      },
+      "title": {
+        "vi": "Nhà máy MDF mới mở rộng nguồn tăng trưởng",
+        "en": "A new MDF plant widens the growth base",
+        "cn": "中密度纤维板新厂拓宽增长来源"
+      },
+      "text": {
+        "vi": "Nhà máy tại Đồng Nai có vốn đầu tư khoảng 2.700 tỷ đồng, công suất 450.000 m³/năm, đã ghi nhận khoảng 1.470 tỷ đồng đầu tư đến cuối quý III/2026. Khi vận hành, nhà máy bổ sung năng lực sản xuất ván MDF và khả năng cung ứng cho thị trường.",
+        "en": "The roughly VND 2,700 bn Dong Nai plant, with capacity of 450,000 cubic metres a year, had about VND 1,470 bn invested by end-Q3 2026. Once running, it adds in-house MDF output and supply capacity.",
+        "cn": "同奈工厂总投资约27000亿越南盾，年产能45万立方米，截至2026年三季度末已投入约14700亿越南盾。投产后将增加自产中密度纤维板产能与供货能力。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Gỗ An Cường ghi nhận lợi nhuận quý III/2026 cao nhất trong 5 năm",
+          "url": "https://doanhnghiepkinhtexanh.vn/go-an-cuong-ghi-nhan-loi-nhuan-quy-iii2026-cao-nhat-trong-5-nam-a55287.html",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "VIBE 2026: An Cường ra mắt thương hiệu vật liệu tự nhiên",
+          "url": "https://vnbusiness.vn/vibe-2026-quy-tu-khoang-700-gian-hang-an-cuong-gioi-thieu-he-vat-lieu-moi.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay tăng gần gấp đôi để xây nhà máy",
+        "en": "Debt nearly doubled to build the plant",
+        "cn": "建厂使借款近乎翻倍"
+      },
+      "text": {
+        "vi": "Nợ vay tăng 97% so với đầu năm, lên 2.492 tỷ đồng cuối quý III/2026; lãi vay tăng và công ty con đang xây nhà máy còn lỗ.",
+        "en": "Debt rose 97% year to date to VND 2,492 bn at end-Q3 2026, interest costs are climbing and the subsidiary building the plant is still loss-making.",
+        "cn": "2026年三季度末借款较年初增长97%至24920亿越南盾，利息上升，负责建厂的子公司仍在亏损。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Gỗ An Cường (ACG): Lãi 424,72 tỷ đồng trong 9 tháng, tài sản dở dang tăng hơn 44 lần",
+          "url": "https://doanhnhan.baophapluat.vn/go-an-cuong-acg-lai-424-72-ty-dong-trong-9-thang-tai-san-do-dang-tang-hon-44-lan.html",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Gỗ An Cường ghi nhận lợi nhuận quý III/2026 cao nhất trong 5 năm",
+          "url": "https://doanhnghiepkinhtexanh.vn/go-an-cuong-ghi-nhan-loi-nhuan-quy-iii2026-cao-nhat-trong-5-nam-a55287.html",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoản cho vay Novareal quá hạn",
+        "en": "The Novareal loan is overdue",
+        "cn": "对Novareal的贷款逾期"
+      },
+      "text": {
+        "vi": "Khoản cho vay 390,4 tỷ đồng với Novareal đã quá hạn và mới trích lập 195,2 tỷ đồng, tương đương 50%; thu hồi kém sẽ phải trích thêm.",
+        "en": "A VND 390.4 bn loan to Novareal is overdue with only VND 195.2 bn, or 50%, provided for; weak recovery would force further provisions.",
+        "cn": "对Novareal的3904亿越南盾贷款已逾期，仅计提1952亿越南盾（50%）；回收不力将需追加计提。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Gỗ An Cường (ACG) trích lập dự phòng hàng trăm tỷ đồng nợ xấu từ Novareal và nhóm Hưng Thịnh",
+          "url": "https://doanhnhan.baophapluat.vn/go-an-cuong-acg-trich-lap-du-phong-hang-tram-ty-dong-no-xau-tu-novareal-va-nhom-hung-thinh.html",
+          "date": "2026-09-03"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận được đỡ bởi hoàn nhập dự phòng",
+        "en": "Profit growth leaned on a provision reversal",
+        "cn": "利润增长依赖拨备转回"
+      },
+      "text": {
+        "vi": "Lãi quý III/2026 tăng chủ yếu nhờ hoàn nhập gần 79 tỷ đồng dự phòng phải thu; công ty cũng đã hạ kế hoạch lãi 2026 từ 604 tỷ xuống 550 tỷ đồng.",
+        "en": "Q3 2026 profit growth came mainly from a near VND 79 bn provision reversal, and the 2026 profit plan was cut from VND 604 bn to VND 550 bn.",
+        "cn": "2026年三季度利润增长主要来自约790亿越南盾坏账准备转回；2026年利润计划也从6040亿下调至5500亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "Gỗ An Cường ghi nhận lợi nhuận quý III/2026 cao nhất trong 5 năm",
+          "url": "https://doanhnghiepkinhtexanh.vn/go-an-cuong-ghi-nhan-loi-nhuan-quy-iii2026-cao-nhat-trong-5-nam-a55287.html",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "Doanh Nhân (Pháp Luật Việt Nam)",
+          "title": "Gỗ An Cường (ACG): Lãi 424,72 tỷ đồng trong 9 tháng, tài sản dở dang tăng hơn 44 lần",
+          "url": "https://doanhnhan.baophapluat.vn/go-an-cuong-acg-lai-424-72-ty-dong-trong-9-thang-tai-san-do-dang-tang-hon-44-lan.html",
+          "date": "2026-10-30"
+        }
+      ]
+    }
+  ]
+}

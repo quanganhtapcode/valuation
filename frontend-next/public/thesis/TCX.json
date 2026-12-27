@@ -1,0 +1,164 @@
+{
+  "symbol": "TCX",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Dư nợ ký quỹ cuối quý không tăng so với mức 54.740 tỷ đồng trong năm 2027.",
+        "en": "Margin balances fail to rise above VND 54,740 bn during 2027.",
+        "cn": "2027年季末融资余额未能超过547400亿越南盾。"
+      },
+      "title": {
+        "vi": "Còn dư địa lớn để mở rộng cho vay ký quỹ",
+        "en": "Ample room to grow margin lending",
+        "cn": "融资业务仍有较大扩张空间"
+      },
+      "text": {
+        "vi": "Dư nợ cho vay ký quỹ và ứng trước đạt 54.740 tỷ đồng cuối quý 3/2026, tăng 25% từ đầu năm; thu nhập mảng này tăng 55% lên 1.548 tỷ đồng. Dư nợ mới bằng 1,15 lần vốn chủ so với trần 2 lần, đủ chỗ tăng tiếp trong 2027.",
+        "en": "Margin loans and advances reached VND 54,740 bn at end-Q3 2026, up 25% year to date, and segment income rose 55% to VND 1,548 bn. Loans equal 1.15 times equity against a cap of 2, leaving room to grow in 2027.",
+        "cn": "2026年三季度末融资及预付款余额547400亿越南盾，较年初增长25%，该业务收入增长55%至15480亿越南盾。余额为净资产的1.15倍，上限2倍，2027年仍有空间。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "TCBS báo lãi quý 3/2026 cao nhất lịch sử, vượt 2.100 tỷ đồng",
+          "date": "2026-10-19",
+          "url": "https://cafef.vn/tcbs-bao-lai-quy-3-2026-cao-nhat-lich-su-loi-nhuan-vuot-2100-ty-dong-18826101821571957.chn"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "ĐHĐCĐ TCBS 2026: kế hoạch mở rộng dư nợ margin và đa dạng hóa doanh thu",
+          "date": "2026-04-25",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-chung-khoan-ky-thuong-tcx-2026-ke-hoach-mo-rong-du-no-margin-va-chien-luoc-da-dang-hoa-doanh-thu-de-duy-tri-roe.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Thị phần phát hành trái phiếu ngoài ngân hàng xuống dưới 35% trong một quý.",
+        "en": "Share of non-bank bond issuance drops below 35% in any quarter.",
+        "cn": "任一季度非银行企业债发行份额低于35%。"
+      },
+      "title": {
+        "vi": "Vị thế lớn ở trái phiếu doanh nghiệp tạo nguồn phí",
+        "en": "Strong corporate bond position feeds fee income",
+        "cn": "企业债优势带来费用收入"
+      },
+      "text": {
+        "vi": "Quý 3/2026, giá trị phát hành đạt khoảng 29.700 tỷ đồng, bằng 46% trái phiếu doanh nghiệp ngoài ngân hàng; phân phối hơn 45.600 tỷ đồng, tăng 144%. Thu nhập ngân hàng đầu tư tăng 45%, là nguồn lãi ít dùng vốn hơn cho vay.",
+        "en": "Issuance reached about VND 29.7 trillion in Q3 2026, a 46% share of non-bank corporate bonds, and distribution rose 144% to over VND 45.6 trillion. Investment banking income grew 45%, a source that uses less capital than lending.",
+        "cn": "2026年三季度承销发行约29.7万亿越南盾，占非银行企业债46%；分销逾45.6万亿越南盾，增长144%。投行收入增长45%，占用资本少于放贷业务。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "TCBS báo lãi quý 3/2026 cao nhất lịch sử, vượt 2.100 tỷ đồng",
+          "date": "2026-10-19",
+          "url": "https://cafef.vn/tcbs-bao-lai-quy-3-2026-cao-nhat-lich-su-loi-nhuan-vuot-2100-ty-dong-18826101821571957.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Số tài khoản tăng dưới 10% trong năm 2027 hoặc thị phần HOSE xuống dưới 8%.",
+        "en": "Accounts grow less than 10% in 2027 or HOSE share falls below 8%.",
+        "cn": "2027年账户增速低于10%或HOSE份额低于8%。"
+      },
+      "title": {
+        "vi": "Nền khách hàng lớn mở đường cho sản phẩm thu phí",
+        "en": "Large client base supports new fee products",
+        "cn": "庞大客户群支撑新收费产品"
+      },
+      "text": {
+        "vi": "TCBS có hơn 1,3 triệu tài khoản, tăng 14%, và giữ 10,03% thị phần môi giới HOSE trong quý 3/2026. Công cụ iTracker đã có khoảng 30.000–40.000 người dùng; sản phẩm mới được định hướng đóng góp đáng kể vào doanh thu từ 2027–2028.",
+        "en": "TCBS had over 1.3 million accounts, up 14%, and a 10.03% HOSE brokerage share in Q3 2026. Its iTracker tool has about 30,000–40,000 users, and the company expects new products to add meaningful revenue from 2027–2028.",
+        "cn": "公司账户超130万户，增长14%，2026年三季度HOSE经纪份额10.03%。iTracker工具约有3万至4万用户，公司预计新产品自2027至2028年起贡献可观收入。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "TCBS báo lãi quý 3/2026 cao nhất lịch sử, vượt 2.100 tỷ đồng",
+          "date": "2026-10-19",
+          "url": "https://cafef.vn/tcbs-bao-lai-quy-3-2026-cao-nhat-lich-su-loi-nhuan-vuot-2100-ty-dong-18826101821571957.chn"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "ĐHĐCĐ TCBS 2026: kế hoạch mở rộng dư nợ margin và đa dạng hóa doanh thu",
+          "date": "2026-04-25",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-chung-khoan-ky-thuong-tcx-2026-ke-hoach-mo-rong-du-no-margin-va-chien-luoc-da-dang-hoa-doanh-thu-de-duy-tri-roe.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phụ thuộc lớn vào chu kỳ trái phiếu doanh nghiệp",
+        "en": "Heavy reliance on the corporate bond cycle",
+        "cn": "高度依赖企业债周期"
+      },
+      "text": {
+        "vi": "Phát hành và phân phối trái phiếu là nguồn thu chính; một biến cố tín dụng hay quy định siết lại có thể làm khối lượng 29.700 tỷ đồng mỗi quý sụt mạnh.",
+        "en": "Bond issuance and distribution are core earners; a credit event or tighter rules could sharply shrink the VND 29.7 trillion quarterly issuance volume.",
+        "cn": "债券承销与分销是主要收入来源；信用事件或监管收紧可能使单季29.7万亿越南盾的发行量大幅下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "TCBS báo lãi quý 3/2026 cao nhất lịch sử, vượt 2.100 tỷ đồng",
+          "date": "2026-10-19",
+          "url": "https://cafef.vn/tcbs-bao-lai-quy-3-2026-cao-nhat-lich-su-loi-nhuan-vuot-2100-ty-dong-18826101821571957.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn vay tăng, hơn một nửa từ nước ngoài",
+        "en": "Borrowing is rising, over half from abroad",
+        "cn": "借款上升且过半来自境外"
+      },
+      "text": {
+        "vi": "Nợ vay hơn 46.900 tỷ đồng, tăng 38% từ đầu năm, 54% từ quốc tế; chi phí hay khả năng gia hạn, như khoản 488 triệu USD, có thể tác động lợi nhuận.",
+        "en": "Borrowings exceed VND 46.9 trillion, up 38% year to date, 54% from abroad; funding costs or rollovers, such as a USD 488m loan, could hit profit.",
+        "cn": "借款超46.9万亿越南盾，较年初增38%，54%来自境外；融资成本或续期（如4.88亿美元贷款）可能影响利润。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "TCBS báo lãi quý 3/2026 cao nhất lịch sử, vượt 2.100 tỷ đồng",
+          "date": "2026-10-19",
+          "url": "https://cafef.vn/tcbs-bao-lai-quy-3-2026-cao-nhat-lich-su-loi-nhuan-vuot-2100-ty-dong-18826101821571957.chn"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Vay 488 triệu USD không cần tài sản bảo đảm, TCBS xin lùi hạn trả nợ gốc thêm tối đa 1 năm",
+          "date": "2026-12-02",
+          "url": "https://nguoiquansat.vn/vay-488-trieu-usd-khong-can-tai-san-bao-dam-tcbs-tcx-bat-ngo-xin-lui-han-tra-no-goc-them-toi-da-1-nam-331399.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cạnh tranh lãi vay thu hẹp biên cho vay",
+        "en": "Lending-rate competition squeezes spreads",
+        "cn": "融资利率竞争压缩利差"
+      },
+      "text": {
+        "vi": "Công ty chấp nhận biên lãi ròng thấp hơn năm 2025 để giành khách; nếu chi phí vốn tăng mà dư nợ không tăng đủ, lãi từ cho vay ký quỹ sẽ chịu áp lực.",
+        "en": "TCBS accepts a lower net interest margin than in 2025 to win clients; if funding costs rise and loans grow too slowly, lending profit will suffer.",
+        "cn": "公司接受低于2025年的净息差以争取客户；若资金成本上升而余额增长不足，融资利润将承压。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "ĐHĐCĐ TCBS 2026: kế hoạch mở rộng dư nợ margin và đa dạng hóa doanh thu",
+          "date": "2026-04-25",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-chung-khoan-ky-thuong-tcx-2026-ke-hoach-mo-rong-du-no-margin-va-chien-luoc-da-dang-hoa-doanh-thu-de-duy-tri-roe.html"
+        }
+      ]
+    }
+  ]
+}

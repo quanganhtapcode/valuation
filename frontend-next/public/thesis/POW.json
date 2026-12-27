@@ -1,0 +1,176 @@
+{
+  "symbol": "POW",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng Nhơn Trạch 3&4 và tỷ lệ hợp đồng; thấp hơn 65% làm yếu luận điểm.",
+        "en": "Track Nhon Trach 3&4 output and contracted share; a share below 65% weakens the thesis.",
+        "cn": "跟踪仁泽3、4号发电量及合同比例；若低于65%则削弱论点。"
+      },
+      "title": {
+        "vi": "Nhơn Trạch 3&4 nâng quy mô và dần chuyển từ lỗ sang lãi",
+        "en": "Nhon Trach 3&4 adds scale and should turn profitable",
+        "cn": "仁泽3、4号机组扩大规模并有望扭亏"
+      },
+      "text": {
+        "vi": "Cụm LNG 1.624 MW vận hành từ cuối 2025, được cam kết sản lượng hợp đồng tối thiểu 65%, khoảng 5,3 tỷ kWh mỗi năm. Sau khi còn lỗ trong 2026, cụm này được dự báo lãi khoảng 1.000 tỷ đồng năm 2028 nhờ vốn đầu tư thấp hơn dự toán.",
+        "en": "The 1,624 MW LNG plants, running since late 2025, have at least 65% contracted output, about 5.3 bn kWh a year. After a 2026 loss, they are forecast to earn about VND 1,000 bn in 2028, helped by below-budget construction costs.",
+        "cn": "1,624兆瓦LNG机组自2025年底投运，合同电量至少65%，约每年53亿度。预计2026年仍亏损，2028年盈利约1万亿越南盾，受益于投资低于预算。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "POW báo cáo lần đầu: Kỷ nguyên LNG mở ra chu kỳ tăng trưởng mới",
+          "date": "2026-08-28",
+          "url": "https://s3-storage.shs.com.vn/shs-website/POW_Bao_cao_doanh_nghiep_42668e3be8.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "POW Update Report",
+          "date": "2026-05-29",
+          "url": "https://finance.vietstock.vn/downloadedoc/20651"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng điện 2027; thấp hơn mức 23,8 tỷ kWh của 11 tháng 2026 làm yếu luận điểm.",
+        "en": "Track 2027 output; a full year below the 23.8 bn kWh of 11M 2026 weakens the thesis.",
+        "cn": "跟踪2027年发电量；若全年低于2026年前11个月的238亿度则削弱论点。"
+      },
+      "title": {
+        "vi": "Nguy cơ thiếu điện giúp các nhà máy được huy động cao",
+        "en": "Tight power supply favours high plant dispatch",
+        "cn": "电力供应偏紧利好机组调度"
+      },
+      "text": {
+        "vi": "Nguồn điện mới chậm tiến độ trong khi phụ tải tăng, tạo nguy cơ thiếu điện giai đoạn 2026–2028, còn El Nino làm thủy điện giảm. Nhiệt điện than và khí của công ty hưởng lợi; lợi nhuận cốt lõi 2027 được dự báo tăng khoảng 34%.",
+        "en": "New capacity is lagging demand, pointing to tight supply in 2026–2028, while El Nino curbs hydropower. This favours the company's coal and gas plants, with 2027 core profit forecast to grow about 34%.",
+        "cn": "新增电源落后于需求，2026至2028年存在缺电风险，厄尔尼诺又压低水电出力。公司煤电和气电受益，预计2027年核心利润增长约34%。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "POW báo cáo lần đầu: Kỷ nguyên LNG mở ra chu kỳ tăng trưởng mới",
+          "date": "2026-08-28",
+          "url": "https://s3-storage.shs.com.vn/shs-website/POW_Bao_cao_doanh_nghiep_42668e3be8.pdf"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "POW Update Report",
+          "date": "2026-05-29",
+          "url": "https://finance.vietstock.vn/downloadedoc/20651"
+        },
+        {
+          "publisher": "Thị trường Tài chính Tiền tệ",
+          "title": "PV Power vượt 10% kế hoạch sản lượng điện năm",
+          "date": "2026-12-16",
+          "url": "https://thitruongtaichinhtiente.vn/pv-power-vuot-10-ke-hoach-san-luong-dien-nam-doanh-thu-11-thang-hon-63-000-ty-dong-87793.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi khí mỏ mới về Cà Mau; chưa có dòng khí trong nửa đầu 2028 làm yếu luận điểm.",
+        "en": "Track first new gas to Ca Mau; none by mid-2028 weakens the thesis.",
+        "cn": "跟踪金瓯新气源通气；若2028年上半年仍未通气则削弱论点。"
+      },
+      "title": {
+        "vi": "Mỏ khí mới bổ sung nhiên liệu cho các nhà máy khí",
+        "en": "New gas fields replenish fuel for the gas plants",
+        "cn": "新气田补充燃气电厂燃料"
+      },
+      "text": {
+        "vi": "Khí từ các mỏ Khánh Mỹ – Đầm Dơi và Nam Du – U Minh được kỳ vọng cấp cho Cà Mau 1&2, cụm chiếm khoảng 37,5% doanh thu điện, từ quý 4/2027. Nguồn khí mới ở Đông Nam Bộ giai đoạn 2026–2028 cũng hỗ trợ các nhà máy Nhơn Trạch.",
+        "en": "Gas from the Khanh My–Dam Doi and Nam Du–U Minh fields is expected to supply Ca Mau 1&2, about 37.5% of power revenue, from Q4 2027. New southeastern gas in 2026–2028 also supports the Nhon Trach plants.",
+        "cn": "Khanh My–Dam Doi和Nam Du–U Minh气田预计自2027年四季度起向约占售电收入37.5%的金瓯1、2号供气。2026至2028年东南部新气源也将支持仁泽电厂。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "POW báo cáo lần đầu: Kỷ nguyên LNG mở ra chu kỳ tăng trưởng mới",
+          "date": "2026-08-28",
+          "url": "https://s3-storage.shs.com.vn/shs-website/POW_Bao_cao_doanh_nghiep_42668e3be8.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 nhiều khoản bất thường",
+        "en": "2026 profit leans on one-off items",
+        "cn": "2026年利润含较多一次性收益"
+      },
+      "text": {
+        "vi": "Ước khoảng 2.800 tỷ đồng lãi 9 tháng 2026 là khoản không thường xuyên, và phải thu khách hàng đã tăng 68,8% lên gần 24.000 tỷ đồng.",
+        "en": "About VND 2,800 bn of 9M 2026 profit is estimated to be non-recurring, while customer receivables rose 68.8% to nearly VND 24,000 bn.",
+        "cn": "2026年前九个月约2.8万亿越南盾利润估计为非经常性收益，应收客户款增68.8%至近24万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "PV Power lãi vượt 6 lần kế hoạch năm sau 9 tháng",
+          "date": "2026-11-08",
+          "url": "https://cafef.vn/pv-power-pow-bao-lai-vuot-6-lan-ke-hoach-nam-chi-sau-9-thang-nho-dau-188261108101433278.chn"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Lãi đột biến nhờ khoản thu bất thường, PV Power còn nhiều điểm gợn",
+          "date": "2026-11-05",
+          "url": "https://vnbusiness.vn/lai-dot-bien-nho-khoan-thu-bat-thuong-ket-qua-kinh-doanh-pv-power-con-nhieu-diem-gon.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay và chi phí lãi tăng mạnh",
+        "en": "Debt and interest costs have jumped",
+        "cn": "债务与利息支出大增"
+      },
+      "text": {
+        "vi": "Nợ vay khoảng 37.500 tỷ đồng, lãi vay 9 tháng 2026 tăng từ 411 lên 1.569 tỷ đồng; phần lớn nợ dài hạn bằng USD chịu rủi ro tỷ giá.",
+        "en": "Borrowings are about VND 37,500 bn and 9M 2026 interest rose from VND 411 bn to 1,569 bn; mostly USD long-term debt adds currency risk.",
+        "cn": "借款约37.5万亿越南盾，前九个月利息由4110亿增至1.569万亿越南盾；长期债务多为美元，存在汇率风险。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Lãi đột biến nhờ khoản thu bất thường, PV Power còn nhiều điểm gợn",
+          "date": "2026-11-05",
+          "url": "https://vnbusiness.vn/lai-dot-bien-nho-khoan-thu-bat-thuong-ket-qua-kinh-doanh-pv-power-con-nhieu-diem-gon.html"
+        },
+        {
+          "publisher": "SHS",
+          "title": "POW báo cáo lần đầu: Kỷ nguyên LNG mở ra chu kỳ tăng trưởng mới",
+          "date": "2026-08-28",
+          "url": "https://s3-storage.shs.com.vn/shs-website/POW_Bao_cao_doanh_nghiep_42668e3be8.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nhơn Trạch 3&4 phụ thuộc sản lượng hợp đồng",
+        "en": "Nhon Trach 3&4 depends on contracted volumes",
+        "cn": "仁泽3、4号依赖合同电量"
+      },
+      "text": {
+        "vi": "Giá điện LNG khoảng 2.850 đồng/kWh, gần gấp đôi giá thị trường, nên phần ngoài hợp đồng khó bán và giảm tỷ lệ 65% sẽ làm lỗ kéo dài.",
+        "en": "LNG power costs about VND 2,850/kWh, nearly twice the market price, so uncontracted output is hard to sell and a cut to the 65% level would prolong losses.",
+        "cn": "LNG电价约2,850越南盾/度，近市场价两倍，合同外电量难售出，若65%比例下调，亏损将延续。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS",
+          "title": "POW báo cáo lần đầu: Kỷ nguyên LNG mở ra chu kỳ tăng trưởng mới",
+          "date": "2026-08-28",
+          "url": "https://s3-storage.shs.com.vn/shs-website/POW_Bao_cao_doanh_nghiep_42668e3be8.pdf"
+        }
+      ]
+    }
+  ]
+}

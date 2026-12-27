@@ -1,0 +1,164 @@
+{
+  "symbol": "TID",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi việc thu đủ tiền và ghi nhận lãi. Chưa hoàn tất đến giữa 2027 làm yếu luận điểm.",
+        "en": "Track receipt of payment and booking of the gain. Not completed by mid-2027 weakens the thesis.",
+        "cn": "跟踪收款与收益确认。若2027年中仍未完成则削弱论点。"
+      },
+      "title": {
+        "vi": "Bán 51% chủ dự án Cù Lao Tân Vạn thu về trên 1.000 tỷ",
+        "en": "Selling 51% of the Tan Van project owner brings over VND 1 trillion",
+        "cn": "出让Tan Van项目公司51%股权回笼逾1万亿"
+      },
+      "text": {
+        "vi": "Tháng 10/2026, TTC Land trúng đấu giá 27,54 triệu cổ phần Tín Nghĩa Á Châu (51%) do TID bán. Giá khởi điểm hơn 1.001 tỷ đồng, so với giá trị sổ sách 275,4 tỷ đồng tại TID. Hoàn tất giao dịch có thể bổ sung tiền và lợi nhuận cho TID.",
+        "en": "In October 2026, TTC Land won the auction for 27.54 million Tin Nghia A Chau shares (51%) sold by TID. The starting price exceeded VND 1,001 bn, compared with TID’s VND 275.4 bn book value. Completion could add cash and profit for TID.",
+        "cn": "2026年10月，TTC Land竞得TID出售的Tin Nghia A Chau股份2754万股（占51%）。起拍价超过1.001万亿越南盾，TID账面价值为2754亿越南盾。交易完成后有望为TID带来现金和利润。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Dự án Đảo Kim Quy hơn 10.300 tỷ đồng về tay TTC Land",
+          "date": "2026-10-16",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/du-an-dao-kim-quy-hon-10300-ty-dong-ve-tay-ttc-land-35288535"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Tổng công ty Tín Nghĩa: Lợi nhuận 9 tháng giảm gần 70%",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-tin-nghia-tid-loi-nhuan-9-thang-giam-gan-70-nhan-lai-luong-co-phan-nghin-ty-tai-du-an-cu-lao-tan-van.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi ngày đấu giá và kết quả. Không công bố hoặc bất thành trong 2027 làm yếu luận điểm.",
+        "en": "Track the auction date and result. No date or a failed auction in 2027 weakens the thesis.",
+        "cn": "跟踪拍卖日期与结果。若2027年未公布或流拍则削弱论点。"
+      },
+      "title": {
+        "vi": "Đấu giá dự án Phước Tân mở thêm một nguồn thu lớn",
+        "en": "Auctioning the Phuoc Tan project adds another large inflow",
+        "cn": "拍卖Phuoc Tan项目带来又一大笔进账"
+      },
+      "text": {
+        "vi": "TID và công ty con TIP dự định đấu giá 80% vốn chủ dự án 156,63 ha với giá khởi điểm tối thiểu 1.271 tỷ đồng. Riêng 40% TID sở hữu trực tiếp thu ít nhất khoảng 636 tỷ đồng so với vốn đầu tư 280 tỷ, nếu đấu giá thành công.",
+        "en": "TID and its subsidiary TIP plan to auction 80% of the owner of a 156.63 ha project at a minimum of VND 1,271 bn. TID's direct 40% alone would fetch at least about VND 636 bn against VND 280 bn invested, if the auction succeeds.",
+        "cn": "TID与子公司TIP计划拍卖156.63公顷项目公司80%股权，起拍价不低于1.271万亿越南盾。若拍卖成功，仅TID直接持有的40%至少可收回约6360亿越南盾，而投资额为2800亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nhóm Tín Nghĩa muốn bán 80% vốn chủ dự án Khu dân cư Phước Tân",
+          "date": "2026-11-30",
+          "url": "https://cafef.vn/nhom-tin-nghia-muon-ban-80-von-chu-du-an-khu-dan-cu-phuoc-tan-gia-khoi-diem-hon-1200-ty-dong-188261130110451691.chn"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi diện tích cho thuê mới mỗi năm. Dưới 10 ha trong 2027 làm yếu luận điểm.",
+        "en": "Track new leased area each year. Under 10 ha in 2027 would weaken the thesis.",
+        "cn": "跟踪每年新增出租面积。若2027年不足10公顷则削弱论点。"
+      },
+      "title": {
+        "vi": "Còn hơn 70 ha đất khu công nghiệp để cho thuê tại Đồng Nai, Vũng Tàu",
+        "en": "Over 70 ha of industrial land is still available to lease",
+        "cn": "仍有逾70公顷工业用地可出租"
+      },
+      "text": {
+        "vi": "Quỹ đất còn cho thuê gồm 50 ha tại KCN Đất Đỏ, 21,3 ha tại Ông Kèo và 2 ha tại Nhơn Trạch 3. Cho thuê dần số đất này tạo tiền thu trước và doanh thu nhiều năm, đúng trọng tâm hạ tầng khu công nghiệp của kế hoạch tái cấu trúc 2026.",
+        "en": "Land available to lease includes 50 ha at Dat Do, 21.3 ha at Ong Keo and 2 ha at Nhon Trach 3. Leasing it brings upfront cash and multi-year revenue, in line with the 2026 restructuring focus on industrial park infrastructure.",
+        "cn": "可出租土地包括Dat Do工业园50公顷、Ong Keo 21.3公顷及Nhon Trach 3 2公顷。逐步出租将带来预收现金和多年收入，契合2026年重组聚焦工业园基础设施的方向。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Tổng công ty Tín Nghĩa tái cấu trúc mạnh năm 2026",
+          "date": "2026-05-28",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-tin-nghia-tid-tai-cau-truc-manh-nam-2026-thoai-von-du-an-bat-dong-san-tap-trung-4-mang-cot-loi.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận kế hoạch và thực tế đều giảm sâu",
+        "en": "Both planned and actual profit are down sharply",
+        "cn": "计划与实际利润均大幅下滑"
+      },
+      "text": {
+        "vi": "Lãi 9 tháng 2026 giảm 69,2%, còn kế hoạch cả năm là 450 tỷ đồng lợi nhuận, thấp hơn 46% so với 2025.",
+        "en": "Nine-month 2026 profit fell 69.2%, and the full-year plan of VND 450 bn is 46% below 2025.",
+        "cn": "2026年前9个月利润下降69.2%，全年计划利润4500亿越南盾，较2025年低46%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Tổng công ty Tín Nghĩa: Lợi nhuận 9 tháng giảm gần 70%",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-tin-nghia-tid-loi-nhuan-9-thang-giam-gan-70-nhan-lai-luong-co-phan-nghin-ty-tai-du-an-cu-lao-tan-van.html"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Tổng công ty Tín Nghĩa tái cấu trúc mạnh năm 2026",
+          "date": "2026-05-28",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-tin-nghia-tid-tai-cau-truc-manh-nam-2026-thoai-von-du-an-bat-dong-san-tap-trung-4-mang-cot-loi.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thoái vốn dự án là nguồn lãi một lần, chưa chắc chắn",
+        "en": "Divestment gains are one-off and not yet certain",
+        "cn": "转让收益为一次性且尚不确定"
+      },
+      "text": {
+        "vi": "Khoản thu từ Phước Tân chưa có ngày đấu giá; TID từng hủy hợp đồng cũ tại Cù Lao Tân Vạn và phải hoàn trả 689 tỷ đồng cho bên mua.",
+        "en": "Phuoc Tan has no auction date yet, and TID once cancelled an earlier Tan Van contract and had to refund VND 689 bn to the buyer.",
+        "cn": "Phuoc Tan尚无拍卖日期；TID此前曾取消Tan Van旧合同，并向买方退还6890亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Nhóm Tín Nghĩa muốn bán 80% vốn chủ dự án Khu dân cư Phước Tân",
+          "date": "2026-11-30",
+          "url": "https://cafef.vn/nhom-tin-nghia-muon-ban-80-von-chu-du-an-khu-dan-cu-phuoc-tan-gia-khoi-diem-hon-1200-ty-dong-188261130110451691.chn"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Tổng công ty Tín Nghĩa: Lợi nhuận 9 tháng giảm gần 70%",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-tin-nghia-tid-loi-nhuan-9-thang-giam-gan-70-nhan-lai-luong-co-phan-nghin-ty-tai-du-an-cu-lao-tan-van.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chuẩn mực mới dàn trải doanh thu cho thuê đất",
+        "en": "New accounting rules spread land lease revenue over time",
+        "cn": "新会计准则使土地租赁收入分期确认"
+      },
+      "text": {
+        "vi": "Thông tư 99/2025 yêu cầu phân bổ doanh thu cho thuê đất, hạ tầng thu trước theo thời hạn thuê, nên lãi từ hợp đồng mới đến dần thay vì một lần.",
+        "en": "Circular 99/2025 requires upfront land and infrastructure lease revenue to be spread over the lease term, so profit from new leases arrives gradually.",
+        "cn": "第99/2025号通告要求将预收土地及基建租金按租期分摊，新合同利润将逐步而非一次性确认。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Tổng công ty Tín Nghĩa: Lợi nhuận 9 tháng giảm gần 70%",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-tin-nghia-tid-loi-nhuan-9-thang-giam-gan-70-nhan-lai-luong-co-phan-nghin-ty-tai-du-an-cu-lao-tan-van.html"
+        }
+      ]
+    }
+  ]
+}

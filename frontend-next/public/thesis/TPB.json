@@ -1,0 +1,164 @@
+{
+  "symbol": "TPB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu nhập lãi thuần 2027; tăng dưới 10% sẽ làm yếu luận điểm.",
+        "en": "Track 2027 net interest income; growth below 10% would weaken the thesis.",
+        "cn": "跟踪2027年净利息收入；增速低于10%则论点减弱。"
+      },
+      "title": {
+        "vi": "Cho vay doanh nghiệp nhỏ và vừa mở rộng nguồn thu lãi",
+        "en": "SME lending is widening the interest income base",
+        "cn": "中小企业贷款扩大利息收入来源"
+      },
+      "text": {
+        "vi": "Dư nợ doanh nghiệp nhỏ và vừa tăng 26,7% trong nửa đầu 2026, lên 37% danh mục; đây là mảng lãi suất cao hơn. Thu nhập lãi thuần quý 3 tăng 36,6% so với cùng kỳ; đà này tiếp diễn trong 2027 sẽ nâng lợi nhuận trước dự phòng.",
+        "en": "SME loans grew 26.7% in H1 2026 to 37% of the book, a higher-yielding segment. Q3 net interest income rose 36.6% year on year; sustaining this into 2027 would lift pre-provision profit.",
+        "cn": "2026年上半年中小企业贷款增长26.7%，占贷款组合37%，该板块收益率更高。第三季度净利息收入同比增长36.6%；若延续至2027年，将推高拨备前利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "TPB: Bỏ trái phiếu, ôm SME, lợi nhuận quý 3 ước tăng khoảng 13%-31% so với cùng kỳ",
+          "url": "https://elibook.vn/2026/10/06/tpb-bo-trai-phieu-om-sme-loi-nhuan-quy-3-uoc-tang-khoang-13-31-so-voi-cung-ky/",
+          "date": "2026-10-06"
+        },
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "TPBank quý III/2026: Lợi nhuận tăng 57%, nợ xấu tăng 78%",
+          "url": "https://doanhnghiepkinhtexanh.vn/tpbank-quy-iii2026-loi-nhuan-tang-57-no-xau-tang-78-a55328.html",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi tỷ lệ chi phí trên thu nhập cả năm 2027; vượt 40% sẽ làm yếu luận điểm.",
+        "en": "Track the full-year 2027 cost-to-income ratio; above 40% would weaken the thesis.",
+        "cn": "跟踪2027全年成本收入比；超过40%则论点减弱。"
+      },
+      "title": {
+        "vi": "Thu phí tăng và chi phí được kiểm soát",
+        "en": "Fee income is up and costs are contained",
+        "cn": "手续费收入增长，费用受控"
+      },
+      "text": {
+        "vi": "9 tháng 2026, lãi thuần dịch vụ đạt 3.559 tỷ đồng, tăng 21,3%. Quý 3, chi phí chỉ tăng 6,1% trong khi tổng thu nhập tăng 26,1%, kéo tỷ lệ chi phí trên thu nhập về 31,9%. Giữ được chênh lệch này sẽ giúp tỷ suất sinh lời trên vốn cải thiện.",
+        "en": "Net fee income reached VND 3,559 billion in 9M 2026, up 21.3%. In Q3 costs rose only 6.1% against 26.1% operating income growth, taking the cost-to-income ratio to 31.9%. Keeping that gap would improve return on equity.",
+        "cn": "2026年前9个月手续费净收入达35590亿越南盾，增长21.3%。第三季度费用仅增6.1%，营业收入增长26.1%，成本收入比降至31.9%。保持这一差距有助于提升净资产收益率。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "TPBank lãi trước thuế gần 7.500 tỷ đồng sau 9 tháng",
+          "url": "https://cafef.vn/tpbank-lai-truoc-thue-gan-7500-ty-dong-sau-9-thang-188261028192125199.chn",
+          "date": "2026-10-28"
+        },
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "TPBank quý III/2026: Lợi nhuận tăng 57%, nợ xấu tăng 78%",
+          "url": "https://doanhnghiepkinhtexanh.vn/tpbank-quy-iii2026-loi-nhuan-tang-57-no-xau-tang-78-a55328.html",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi ROE 2027; dưới 15% thì mức định giá thấp là có lý do.",
+        "en": "Track 2027 ROE; below 15% would justify the low valuation.",
+        "cn": "跟踪2027年净资产收益率；低于15%则低估值有其道理。"
+      },
+      "title": {
+        "vi": "Định giá thấp so với lịch sử và nhóm tư nhân",
+        "en": "Valuation is low against history and private peers",
+        "cn": "估值低于历史水平和同业"
+      },
+      "text": {
+        "vi": "Đầu tháng 10/2026, ở giá 11.900 đồng, giá trên giá trị sổ sách dự phóng khoảng 0,7–0,77 lần, thấp hơn bình quân 5 năm và khoảng 40% so với nhóm ngân hàng tư nhân, trong khi ROE quanh 17%. Giữ được mức sinh lời này tạo dư địa định giá lại.",
+        "en": "In early October 2026, at VND 11,900, forward price-to-book was about 0.7–0.77x, below the five-year average and about 40% under private peers, with ROE near 17%. Sustaining that return leaves room for a re-rating.",
+        "cn": "2026年10月初股价11,900越南盾时，预期市净率约0.7至0.77倍，低于五年均值，较民营银行同业低约40%，而净资产收益率约17%。若回报保持，估值有修复空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "TPB: Bỏ trái phiếu, ôm SME, lợi nhuận quý 3 ước tăng khoảng 13%-31% so với cùng kỳ",
+          "url": "https://elibook.vn/2026/10/06/tpb-bo-trai-phieu-om-sme-loi-nhuan-quy-3-uoc-tang-khoang-13-31-so-voi-cung-ky/",
+          "date": "2026-10-06"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu tăng nhanh, bao phủ giảm mạnh",
+        "en": "Bad loans up fast, coverage sharply down",
+        "cn": "不良贷款快速增加，覆盖率大降"
+      },
+      "text": {
+        "vi": "Tại 30/9/2026 nợ xấu 2,10% so với 1,29% đầu năm, bao phủ giảm từ 92% còn 57%; dự phòng tăng thêm sẽ cản lợi nhuận.",
+        "en": "NPLs were 2.10% at 30 September 2026 against 1.29% at the start of the year and coverage fell from 92% to 57%; extra provisions would curb profit.",
+        "cn": "2026年9月末不良率2.10%（年初1.29%），拨备覆盖率从92%降至57%；追加计提将压制利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "TPBank quý III/2026: Lợi nhuận tăng 57%, nợ xấu tăng 78%",
+          "url": "https://doanhnghiepkinhtexanh.vn/tpbank-quy-iii2026-loi-nhuan-tang-57-no-xau-tang-78-a55328.html",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoản liên quan trái phiếu BCG tại công ty chứng khoán",
+        "en": "BCG bond exposure at the securities arm",
+        "cn": "证券子公司的BCG债券敞口"
+      },
+      "text": {
+        "vi": "Công ty chứng khoán con giữ khoảng 800 tỷ đồng trái phiếu BCG và 5.200 tỷ đồng phải thu, có thể phải trích dự phòng dần đến 2028.",
+        "en": "The securities subsidiary holds about VND 800 billion of BCG bonds and VND 5.2 trillion of receivables that may need provisioning through 2028.",
+        "cn": "证券子公司持有约8000亿越南盾BCG债券及5.2万亿越南盾应收款，可能需计提拨备至2028年。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "TPB: Bỏ trái phiếu, ôm SME, lợi nhuận quý 3 ước tăng khoảng 13%-31% so với cùng kỳ",
+          "url": "https://elibook.vn/2026/10/06/tpb-bo-trai-phieu-om-sme-loi-nhuan-quy-3-uoc-tang-khoang-13-31-so-voi-cung-ky/",
+          "date": "2026-10-06"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí vốn cao có thể thu hẹp biên lãi",
+        "en": "High funding costs could squeeze the margin",
+        "cn": "资金成本高企或挤压净息差"
+      },
+      "text": {
+        "vi": "Chi phí lãi 9 tháng 2026 tăng 66,2%, nhanh hơn thu nhập lãi 44,6%; NIM được dự báo giảm còn khoảng 2,8% trong 2027.",
+        "en": "Interest expense rose 66.2% in 9M 2026, faster than the 44.6% rise in interest income; NIM is forecast to slip to about 2.8% in 2027.",
+        "cn": "2026年前9个月利息支出增长66.2%，快于利息收入的44.6%；预计2027年净息差降至约2.8%。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nghiệp Kinh tế Xanh",
+          "title": "TPBank quý III/2026: Lợi nhuận tăng 57%, nợ xấu tăng 78%",
+          "url": "https://doanhnghiepkinhtexanh.vn/tpbank-quy-iii2026-loi-nhuan-tang-57-no-xau-tang-78-a55328.html",
+          "date": "2026-10-31"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "TPB: Bỏ trái phiếu, ôm SME, lợi nhuận quý 3 ước tăng khoảng 13%-31% so với cùng kỳ",
+          "url": "https://elibook.vn/2026/10/06/tpb-bo-trai-phieu-om-sme-loi-nhuan-quy-3-uoc-tang-khoang-13-31-so-voi-cung-ky/",
+          "date": "2026-10-06"
+        }
+      ]
+    }
+  ]
+}

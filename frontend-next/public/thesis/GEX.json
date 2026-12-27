@@ -1,0 +1,196 @@
+{
+  "symbol": "GEX",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu thiết bị điện 2027; thấp hơn nhiều so với 33.952 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Electrical equipment revenue in 2027; falling well short of VND33,952bn would weaken the thesis.",
+        "cn": "跟踪2027年电气设备营收；远低于33.952万亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Thiết bị điện là trụ cột, hưởng đầu tư lưới điện",
+        "en": "Electrical equipment rides the grid build-out",
+        "cn": "电气设备受益于电网建设"
+      },
+      "text": {
+        "vi": "Lợi nhuận cốt lõi của GELEX Electric tăng 32% trong 9 tháng 2026. Với khoảng 30-40% thị phần cáp điện và 18,1 tỷ USD dành cho lưới truyền tải 2026-2030, doanh thu mảng thiết bị điện được dự báo đạt 33.952 tỷ đồng năm 2027.",
+        "en": "GELEX Electric’s core profit rose 32% in 9M 2026. With an estimated 30-40% of the cable market and USD18.1bn earmarked for transmission in 2026-2030, electrical equipment revenue is forecast to reach VND33,952bn in 2027.",
+        "cn": "2026年前9个月GELEX Electric核心利润增长32%。公司电缆市占率约30%至40%，2026至2030年输电网投资约181亿美元，电气设备营收预计2027年达33.952万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "CTCP Tập đoàn Gelex (GEX): Vững vàng tăng trưởng sau tái cấu trúc",
+          "date": "2026-02-13",
+          "url": "https://www.kbsec.com.vn/pic/Service/KBSV_Baocaolandau_GEX_20260213.pdf"
+        },
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "GELEX Electric vượt kế hoạch năm, lợi nhuận cốt lõi tăng 32%",
+          "date": "2026-10-29",
+          "url": "https://cafef.vn/gelex-electric-vuot-ke-hoach-nam-loi-nhuan-cot-loi-tang-32-18826102907344609.chn"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Doanh thu cho thuê khu công nghiệp của Viglacera; giảm so với cùng kỳ trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Viglacera’s industrial park revenue; a year-on-year fall in 2027 would weaken the thesis.",
+        "cn": "跟踪Viglacera工业园收入；2027年同比下降则削弱论点。"
+      },
+      "title": {
+        "vi": "Khu công nghiệp Viglacera nâng lợi nhuận",
+        "en": "Viglacera’s industrial parks lift profit",
+        "cn": "Viglacera工业园提升利润"
+      },
+      "text": {
+        "vi": "Doanh thu cho thuê hạ tầng khu công nghiệp của Viglacera 9 tháng 2026 đạt khoảng 3.271 tỷ đồng, tăng 40,2%, góp khoảng 54% lãi gộp của đơn vị này. Khu công nghiệp mới, gồm dự án tại Hưng Yên, bổ sung quỹ đất cho thuê những năm tới.",
+        "en": "Viglacera’s industrial park leasing revenue rose 40.2% to about VND3,271bn in 9M 2026, around 54% of its gross profit. New parks, including one in Hung Yen, add land to lease in coming years.",
+        "cn": "2026年前9个月Viglacera工业园租赁收入增长40.2%至约3.271万亿越南盾，约占其毛利的54%。包括兴安项目在内的新园区将为未来几年增加可租土地。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Hệ sinh thái GELEX đồng loạt vượt kế hoạch lợi nhuận sau 9 tháng",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/he-sinh-thai-gelex-dong-loat-vuot-ke-hoach-loi-nhuan-sau-9-thang-35289238"
+        },
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        },
+        {
+          "publisher": "Markettimes",
+          "title": "GELEX ghi nhận lợi nhuận trước thuế 9 tháng đạt 3.931 tỷ đồng, với động lực từ tài sản chất lượng và quản trị chủ động",
+          "date": "2026-10-27",
+          "url": "https://markettimes.vn/gelex-ghi-nhan-loi-nhuan-truoc-thue-9-thang-dat-3-931-ty-dong-voi-dong-luc-tu-tai-san-chat-luong-va-quan-tri-chu-dong-133512.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Mở bán Hải Phòng trong quý 1/2027; lùi sang nửa cuối 2027 sẽ làm yếu luận điểm.",
+        "en": "Hai Phong sales launch in Q1 2027; a slip into H2 2027 would weaken the thesis.",
+        "cn": "跟踪海防项目2027年一季度开盘；推迟至下半年则削弱论点。"
+      },
+      "title": {
+        "vi": "Nhà ở mở thêm chu kỳ lợi nhuận",
+        "en": "Housing opens a new profit cycle",
+        "cn": "住宅开发打开新盈利周期"
+      },
+      "text": {
+        "vi": "Dự án nhà ở Hải Phòng hợp tác cùng Frasers dự kiến bán chính thức quý 1/2027. Hai dự án 113 ha tại Đồng Nai có tổng vốn khoảng 35 nghìn tỷ đồng, lợi nhuận trước lãi vay và thuế ước khoảng 12 nghìn tỷ đồng, dự kiến ghi nhận từ 2028.",
+        "en": "The Hai Phong housing project with Frasers is due for official sales in Q1 2027. Two Dong Nai projects on 113 ha need about VND35 trillion, with about VND12 trillion of EBIT expected to be booked from 2028.",
+        "cn": "与Frasers合作的海防住宅项目预计2027年一季度正式开盘。同奈113公顷的两个项目总投资约35万亿越南盾，预计自2028年起确认息税前利润约12万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ Hạ tầng GELEX (GEL) 2026: chào bán 100 triệu cổ phiếu trả nợ dự án sân bay Gia Bình",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-ha-tang-gelex-gel-2026-chao-ban-100-trieu-co-phieu-tra-no-du-an-san-bay-gia-binh-uoc-lai-6-thang-dat-980-ty-dong.html"
+        },
+        {
+          "publisher": "Markettimes",
+          "title": "GELEX ghi nhận lợi nhuận trước thuế 9 tháng đạt 3.931 tỷ đồng, với động lực từ tài sản chất lượng và quản trị chủ động",
+          "date": "2026-10-27",
+          "url": "https://markettimes.vn/gelex-ghi-nhan-loi-nhuan-truoc-thue-9-thang-dat-3-931-ty-dong-voi-dong-luc-tu-tai-san-chat-luong-va-quan-tri-chu-dong-133512.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ vay và chi phí lãi vay tăng nhanh",
+        "en": "Debt and interest costs are climbing fast",
+        "cn": "债务与利息支出快速上升"
+      },
+      "text": {
+        "vi": "Nợ vay khoảng 33.426 tỷ đồng cuối quý 3/2026, lãi vay 9 tháng tăng 82% lên 1.552 tỷ đồng; dự án chậm sinh lời sẽ kéo lợi nhuận xuống.",
+        "en": "Borrowings were about VND33.4 trillion at end-Q3 2026 and 9M interest rose 82% to VND1,552bn; slow project returns would hit profit.",
+        "cn": "2026年三季度末借款约33.4万亿越南盾，前9个月利息增82%至1.552万亿；项目回报慢将拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Hệ sinh thái GELEX đồng loạt vượt kế hoạch lợi nhuận sau 9 tháng",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/he-sinh-thai-gelex-dong-loat-vuot-ke-hoach-loi-nhuan-sau-9-thang-35289238"
+        },
+        {
+          "publisher": "FireAnt",
+          "title": "Chi phí lãi vay tăng hơn 80%, rót thêm gần 15.000 tỷ vào 8 doanh nghiệp",
+          "date": "2026-11-06",
+          "url": "https://fireant.vn/bai-viet/gex-chi-phi-lai-vay-tang-hon-80-rot-them-gan-15000-ty-vao-8-doanh-nghiep/42679618"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Sân bay Gia Bình là khoản đặt cược lớn, lợi ích chưa rõ",
+        "en": "Gia Binh airport is a big bet with unclear payback",
+        "cn": "嘉平机场投资大、回报不明"
+      },
+      "text": {
+        "vi": "Công ty con góp 20% vào dự án tổng vốn dự kiến 195 nghìn tỷ đồng, khai thác thương mại đầy đủ vào 2030, nên vốn và lãi vay đi trước doanh thu.",
+        "en": "A subsidiary holds 20% of a VND195 trillion project not in full commercial use until 2030, so capital and interest come long before revenue.",
+        "cn": "子公司出资20%参与预计总投资195万亿越南盾的项目，2030年才全面商运，投入与利息远早于收入。"
+      },
+      "sources": [
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật Việt Nam)",
+          "title": "ĐHĐCĐ Hạ tầng GELEX (GEL) 2026: chào bán 100 triệu cổ phiếu trả nợ dự án sân bay Gia Bình",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-ha-tang-gelex-gel-2026-chao-ban-100-trieu-co-phieu-tra-no-du-an-san-bay-gia-binh-uoc-lai-6-thang-dat-980-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá đồng, nhôm cao và chi phí tăng ép biên",
+        "en": "Costly metals and inputs squeeze margins",
+        "cn": "金属及成本上涨挤压利润率"
+      },
+      "text": {
+        "vi": "Quý 1/2026 biên gộp thiết bị điện giảm 1,4 điểm còn 14,5%; giá đồng, nhôm, logistics tiếp tục cao sẽ kéo lợi nhuận mảng chính xuống.",
+        "en": "Electrical equipment gross margin fell 1.4 points to 14.5% in Q1 2026; persistently dear copper, aluminium and logistics would cut core profit.",
+        "cn": "2026年一季度电气设备毛利率下降1.4个百分点至14.5%；铜、铝和物流成本若持续高企，核心利润将受损。"
+      },
+      "sources": [
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        },
+        {
+          "publisher": "KBSV",
+          "title": "CTCP Tập đoàn Gelex (GEX): Vững vàng tăng trưởng sau tái cấu trúc",
+          "date": "2026-02-13",
+          "url": "https://www.kbsec.com.vn/pic/Service/KBSV_Baocaolandau_GEX_20260213.pdf"
+        }
+      ]
+    }
+  ]
+}

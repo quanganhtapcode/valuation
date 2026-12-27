@@ -1,0 +1,159 @@
+{
+  "symbol": "OCB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu thuần dịch vụ 2027; tăng dưới 15% sẽ làm yếu luận điểm.",
+        "en": "Track 2027 net fee income; growth below 15% would weaken the thesis.",
+        "cn": "跟踪2027年手续费净收入；增速低于15%则论点减弱。"
+      },
+      "title": {
+        "vi": "Thu nhập ngoài lãi trở thành nguồn tăng trưởng mới",
+        "en": "Non-interest income is a new growth source",
+        "cn": "非利息收入成为新增长点"
+      },
+      "text": {
+        "vi": "9 tháng 2026, thu ngoài lãi tăng 43%, riêng thu thuần dịch vụ tăng 39,6% và quý 3 tăng 62,3%, nhờ thanh toán, thẻ, bảo lãnh, thư tín dụng và tư vấn. Nếu duy trì trong 2027, lợi nhuận bớt phụ thuộc vào biên lãi đang chịu sức ép.",
+        "en": "Non-interest income rose 43% in 9M 2026, with net fees up 39.6% (62.3% in Q3) from payments, cards, guarantees, letters of credit and advisory. Sustaining this in 2027 would reduce reliance on a margin under pressure.",
+        "cn": "2026年前9个月非息收入增长43%，其中手续费净收入增长39.6%（第三季度62.3%），来自支付、银行卡、担保、信用证和咨询。若2027年延续，利润对承压息差的依赖将降低。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "OCB tăng trưởng lợi nhuận hơn 20% sau 9 tháng",
+          "url": "https://cafef.vn/ocb-tang-truong-loi-nhuan-hon-20-sau-9-thang-188261026153730203.chn",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi lợi nhuận 2027; tăng dưới 10% sẽ làm yếu luận điểm.",
+        "en": "Track 2027 profit; growth below 10% would weaken the thesis.",
+        "cn": "跟踪2027年利润；增速低于10%则论点减弱。"
+      },
+      "title": {
+        "vi": "Kiểm soát chi phí hỗ trợ lợi nhuận tiếp tục tăng",
+        "en": "Cost control supports further profit growth",
+        "cn": "费用管控支撑利润继续增长"
+      },
+      "text": {
+        "vi": "9 tháng 2026, lợi nhuận trước thuế đạt 4.123 tỷ đồng, tăng 20,2%, với tổng thu thuần tăng 17,5% và tỷ lệ chi phí trên thu nhập giảm 4,5%. Lợi nhuận sau thuế được dự báo tăng khoảng 11,6% trong 2027 nhờ nền hiệu quả này.",
+        "en": "Pre-tax profit reached VND 4,123 billion in 9M 2026, up 20.2%, with net operating income up 17.5% and a 4.5% improvement in the cost-to-income ratio. Net profit is forecast to grow about 11.6% in 2027 on this base.",
+        "cn": "2026年前9个月税前利润41230亿越南盾，增长20.2%，营业净收入增长17.5%，成本收入比下降4.5%。在此基础上，预计2027年税后利润增长约11.6%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "OCB tăng trưởng lợi nhuận hơn 20% sau 9 tháng",
+          "url": "https://cafef.vn/ocb-tang-truong-loi-nhuan-hon-20-sau-9-thang-188261026153730203.chn",
+          "date": "2026-10-26"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "MBS dự báo lợi nhuận ngành ngân hàng tăng 20,5% năm 2027 dù lãi suất khó hạ, nợ xấu tăng",
+          "url": "https://nhipsongkinhdoanh.vn/mbs-du-bao-loi-nhuan-nganh-ngan-hang-tang-20-5--nam-2027-du-lai-suat-kho-ha--no-xau-tang-35836.htm"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng tín dụng 2027; dưới 12% cho thấy dư địa vốn chưa phát huy.",
+        "en": "Track 2027 credit growth; below 12% would show the capital is underused.",
+        "cn": "跟踪2027年信贷增速；低于12%说明资本未充分发挥。"
+      },
+      "title": {
+        "vi": "Vốn dày hơn tạo dư địa mở rộng tín dụng",
+        "en": "A larger capital base adds lending room",
+        "cn": "资本增厚打开信贷扩张空间"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 nâng vốn điều lệ từ 26.631 tỷ lên 30.625 tỷ đồng bằng cổ phiếu từ vốn chủ sở hữu. Tổng tài sản 30/9/2026 đạt 363.726 tỷ đồng, tăng 12,6% từ đầu năm; vốn giữ lại giúp tiếp tục mở rộng dư nợ và thu nhập lãi trong 2027.",
+        "en": "The 2026 plan lifts charter capital from VND 26,631 billion to VND 30,625 billion via shares issued from equity. Total assets reached VND 363.7 trillion on 30 September 2026, up 12.6% YTD; retained capital supports loan and income growth in 2027.",
+        "cn": "2026年计划以权益转增股本方式将注册资本从266310亿增至306250亿越南盾。2026年9月末总资产363.7万亿越南盾，较年初增长12.6%；留存资本支撑2027年贷款与收入增长。"
+      },
+      "sources": [
+        {
+          "publisher": "VNBA",
+          "title": "OCB dự kiến tăng vốn điều lệ lên 30.625 tỷ đồng, đặt mục tiêu lợi nhuận tăng 39%",
+          "url": "https://vnba.org.vn/vi/ocb-du-kien-tang-von-dieu-le-len-30-625-ty-dong--dat-muc-tieu-loi-nhuan-tang-39-21500.htm"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "OCB tăng trưởng lợi nhuận hơn 20% sau 9 tháng",
+          "url": "https://cafef.vn/ocb-tang-truong-loi-nhuan-hon-20-sau-9-thang-188261026153730203.chn",
+          "date": "2026-10-26"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu gần 4%, phần lớn là nợ có khả năng mất vốn",
+        "en": "NPLs near 4%, mostly loss-category loans",
+        "cn": "不良率近4%，多为损失类贷款"
+      },
+      "text": {
+        "vi": "Nợ xấu tăng từ 3,19% lên 3,99% tại 30/9/2026, khoảng hai phần ba là nhóm 5, bao phủ chỉ 58%; trích lập thêm sẽ kéo lợi nhuận.",
+        "en": "NPLs rose from 3.19% to 3.99% at 30 September 2026, about two-thirds in group 5, with only 58% coverage; more provisions would drag on profit.",
+        "cn": "2026年9月末不良率从3.19%升至3.99%，约三分之二为第五类，覆盖率仅58%；追加计提将拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "Nợ xấu OCB tăng",
+          "url": "https://viettimes.vn/no-xau-ocb-tang-post207520.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền gửi gần như đi ngang, chi phí lãi tăng mạnh",
+        "en": "Deposits flat while interest costs surge",
+        "cn": "存款几乎停滞，利息支出激增"
+      },
+      "text": {
+        "vi": "Tiền gửi khách hàng 9 tháng 2026 chỉ tăng 1,3% trong khi cho vay tăng 11% và chi phí lãi tăng 51%, gây sức ép lên biên lãi.",
+        "en": "Customer deposits rose only 1.3% in 9M 2026 while loans grew 11% and interest expense rose 51%, pressuring the margin.",
+        "cn": "2026年前9个月客户存款仅增1.3%，贷款增长11%，利息支出增长51%，净息差承压。"
+      },
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "Nợ xấu OCB tăng",
+          "url": "https://viettimes.vn/no-xau-ocb-tang-post207520.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch lợi nhuận 2026 khó đạt",
+        "en": "The 2026 profit plan looks hard to meet",
+        "cn": "2026年利润目标难以完成"
+      },
+      "text": {
+        "vi": "Sau 9 tháng mới đạt 59,2% mục tiêu 6.960 tỷ đồng; cần khoảng 2.837 tỷ đồng trong quý 4, cao hơn nhiều mức 1.653 tỷ đồng của quý 3.",
+        "en": "Nine months delivered 59.2% of the VND 6,960 billion target; Q4 would need about VND 2,837 billion, far above Q3's VND 1,653 billion.",
+        "cn": "前9个月仅完成69600亿越南盾目标的59.2%；第四季度需约28370亿越南盾，远高于第三季度的16530亿。"
+      },
+      "sources": [
+        {
+          "publisher": "VietTimes",
+          "title": "Nợ xấu OCB tăng",
+          "url": "https://viettimes.vn/no-xau-ocb-tang-post207520.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "OCB tăng trưởng lợi nhuận hơn 20% sau 9 tháng",
+          "url": "https://cafef.vn/ocb-tang-truong-loi-nhuan-hon-20-sau-9-thang-188261026153730203.chn",
+          "date": "2026-10-26"
+        }
+      ]
+    }
+  ]
+}

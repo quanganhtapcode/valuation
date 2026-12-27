@@ -1,0 +1,181 @@
+{
+  "symbol": "SEA",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi liên kết cả năm 2027 giảm so với 2026 sẽ làm yếu luận điểm.",
+        "en": "Full-year 2027 associate profit below 2026 would weaken the thesis.",
+        "cn": "2027年全年联营收益低于2026年将削弱论点。"
+      },
+      "title": {
+        "vi": "Công ty liên kết là nguồn lợi nhuận chính và đang tăng",
+        "en": "Associates are the main and growing profit source",
+        "cn": "联营公司是主要且增长中的利润来源"
+      },
+      "text": {
+        "vi": "Quý 3/2026, lãi từ công ty liên kết hơn 38,3 tỷ đồng, tăng 14,3%, góp phần đưa lãi sau thuế lên 56,5 tỷ đồng, tăng 55,2%. Trong mạng lưới có doanh nghiệp thức ăn chăn nuôi Việt Pháp với lãi sau thuế 707 tỷ đồng.",
+        "en": "In Q3 2026, profit from associates exceeded VND 38.3 bn, up 14.3%, helping net profit rise 55.2% to VND 56.5 bn. The network includes feed producer Viet Phap, with VND 707 bn in after-tax profit.",
+        "cn": "2026年三季度联营收益超过383亿越南盾，增长14.3%，带动税后利润增长55.2%至565亿越南盾。旗下企业网络中有饲料企业越法公司，其税后利润达7070亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "SCIC chưa thể thoái vốn tại Seaprodex",
+          "date": "2026-12-24",
+          "url": "https://cafef.vn/scic-chua-the-thoai-von-tai-seaprodex-188261224102818559.chn"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "Seaprodex đặt kế hoạch lãi gần 80 tỷ đồng sau một năm biến động cổ đông",
+          "url": "https://vietstock.vn/2026/04/seaprodex-dat-ke-hoach-lai-gan-80-ty-dong-sau-mot-nam-bien-dong-co-dong-quyet-liet-737-1427941.htm"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt chi trong 2027 dưới 500 đồng/cổ phiếu sẽ làm yếu luận điểm.",
+        "en": "A 2027 cash dividend below VND 500 per share would weaken the thesis.",
+        "cn": "2027年现金股息低于每股500越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Bảng cân đối ít nợ hỗ trợ cổ tức tiền mặt",
+        "en": "A low-debt balance sheet supports cash dividends",
+        "cn": "低负债资产负债表支撑现金分红"
+      },
+      "text": {
+        "vi": "Ngày 30/9/2026, nợ phải trả chỉ hơn 315,5 tỷ đồng trên tổng tài sản gần 2.963 tỷ đồng; thu nhập tài chính quý 3 tăng 86,5% lên gần 13 tỷ đồng. Cổ tức 500 đồng/cổ phiếu có lịch chi trả tháng 10/2026.",
+        "en": "At 30 September 2026, liabilities were just over VND 315.5 bn against nearly VND 2,963 bn of assets, and Q3 financial income rose 86.5% to almost VND 13 bn. A VND 500 per share dividend was scheduled for October 2026.",
+        "cn": "2026年9月30日负债仅约3155亿越南盾，总资产近2.963万亿越南盾；三季度财务收入增长86.5%至近130亿越南盾。公司定于2026年10月派发每股500越南盾现金股息。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "SCIC chưa thể thoái vốn tại Seaprodex",
+          "date": "2026-12-24",
+          "url": "https://cafef.vn/scic-chua-the-thoai-von-tai-seaprodex-188261224102818559.chn"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Seaprodex dự chi khoảng 62 tỷ đồng trả cổ tức, lãi quý II đi lùi",
+          "url": "https://doanhnhan.baophapluat.vn/seaprodex-sea-du-chi-khoang-62-ty-dong-tra-co-tuc-lai-quy-ii-di-lui.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Đến cuối 2027 khu Đồng Khởi vẫn chưa có giấy chứng nhận sẽ làm yếu luận điểm.",
+        "en": "No Dong Khoi land-use certificate by end-2027 would weaken the thesis.",
+        "cn": "到2027年底Dong Khoi地块仍无权证将削弱论点。"
+      },
+      "title": {
+        "vi": "Quỹ đất trung tâm TP.HCM có thể mở khóa giá trị",
+        "en": "Central Ho Chi Minh City land could unlock value",
+        "cn": "胡志明市中心土地有望释放价值"
+      },
+      "text": {
+        "vi": "Seaprodex có khu 2-4-6 Đồng Khởi rộng 1.522 m2 cùng nhiều lô khác, đã đầu tư dở dang 692 tỷ đồng tại Đồng Khởi. Nếu được cấp giấy chứng nhận, dự án thương mại – văn phòng có thể triển khai và tạo dòng tiền.",
+        "en": "Seaprodex holds the 1,522 sq m site at 2-4-6 Dong Khoi and other plots, with VND 692 bn already sunk in Dong Khoi. A land-use certificate would allow the office-retail project to proceed and generate cash.",
+        "cn": "公司持有Dong Khoi 2-4-6号1522平方米地块及其他土地，Dong Khoi项目在建投入已达6920亿越南盾。若取得土地使用权证，商业办公项目可启动并带来现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đấu Thầu",
+          "title": "SCIC đấu giá lô cổ phần chi phối Seaprodex: cơ hội sở hữu những mảnh đất vàng",
+          "url": "https://baodauthau.vn/scic-dau-gia-lo-co-phan-chi-phoi-seaprodex-co-hoi-so-huu-nhung-manh-dat-vang-post206592.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Seaprodex: cổ đông lớn đổi chủ, lợi nhuận đạt đỉnh và vướng mắc pháp lý tại đất vàng",
+          "date": "2026-02-04",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-thuy-san-viet-nam-seaprodex-co-dong-lon-doi-chu-loi-nhuan-dat-dinh-va-vuong-mac-phap-ly-tai-dat-vang.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Pháp lý khu đất Đồng Khởi kéo dài",
+        "en": "Dong Khoi land issues drag on",
+        "cn": "Dong Khoi地块法律问题久拖未决"
+      },
+      "text": {
+        "vi": "Khu 2-4-6 Đồng Khởi chưa có giấy chứng nhận dù đã nộp nghĩa vụ tài chính từ 2017, và tranh chấp khoản vay 250 tỷ đồng năm 2016 vẫn chưa xử lý xong.",
+        "en": "The 2-4-6 Dong Khoi site still lacks a certificate despite fees paid since 2017, and a dispute over a VND 250 bn loan from 2016 remains open.",
+        "cn": "Dong Khoi 2-4-6号地块虽自2017年已缴纳相关费用但仍无权证，2016年一笔2500亿越南盾借款的纠纷也未了结。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Seaprodex: cổ đông lớn đổi chủ, lợi nhuận đạt đỉnh và vướng mắc pháp lý tại đất vàng",
+          "date": "2026-02-04",
+          "url": "https://doanhnhan.baophapluat.vn/tong-cong-ty-thuy-san-viet-nam-seaprodex-co-dong-lon-doi-chu-loi-nhuan-dat-dinh-va-vuong-mac-phap-ly-tai-dat-vang.html"
+        },
+        {
+          "publisher": "Báo Đấu Thầu",
+          "title": "SCIC đấu giá lô cổ phần chi phối Seaprodex: cơ hội sở hữu những mảnh đất vàng",
+          "url": "https://baodauthau.vn/scic-dau-gia-lo-co-phan-chi-phoi-seaprodex-co-hoi-so-huu-nhung-manh-dat-vang-post206592.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kinh doanh lõi yếu, Đồ hộp Hạ Long thua lỗ",
+        "en": "Weak core sales and losses at Halong Canfoco",
+        "cn": "主业疲弱，下龙罐头持续亏损"
+      },
+      "text": {
+        "vi": "Doanh thu quý 3/2026 giảm 31,8%, còn công ty liên kết Đồ hộp Hạ Long lỗ quý thứ tư liên tiếp sau sự cố an toàn thực phẩm, lỗ 9 tháng khoảng 24 tỷ đồng.",
+        "en": "Q3 2026 revenue fell 31.8%, and associate Halong Canfoco posted a fourth straight quarterly loss after a food-safety scandal, about VND 24 bn over nine months.",
+        "cn": "2026年三季度收入下降31.8%；联营公司下龙罐头在食品安全事件后连续第四个季度亏损，前九个月亏损约240亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "SCIC chưa thể thoái vốn tại Seaprodex",
+          "date": "2026-12-24",
+          "url": "https://cafef.vn/scic-chua-the-thoai-von-tai-seaprodex-188261224102818559.chn"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Đồ hộp Hạ Long chìm trong thua lỗ bốn quý liên tiếp sau sự cố an toàn thực phẩm",
+          "url": "https://doanhnhan.baophapluat.vn/do-hop-ha-long-can-chim-trong-thua-lo-bon-quy-lien-tiep-sau-su-co-an-toan-thuc-pham.html"
+        },
+        {
+          "publisher": "VietTimes",
+          "title": "Ai đang nắm cổ phần Đồ hộp Hạ Long",
+          "url": "https://viettimes.vn/ai-dang-nam-co-phan-do-hop-ha-long-cong-ty-lien-quan-vu-120-tan-thit-heo-benh-post193519.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thoái vốn nhà nước bất thành nhiều lần",
+        "en": "State divestment has repeatedly failed",
+        "cn": "国有股转让屡次流拍"
+      },
+      "text": {
+        "vi": "Ba phiên đấu giá 63,38% vốn của SCIC, giá khởi điểm hơn 8.509 tỷ đồng, đều không thành, phiên gần nhất do không ai đăng ký đến 21/12/2026.",
+        "en": "Three auctions of SCIC's 63.38% stake, at a starting price above VND 8,509 bn, failed; the latest drew no bidders by 21 December 2026.",
+        "cn": "国资投资公司SCIC所持63.38%股份三次拍卖均未成功，起拍价逾8.509万亿越南盾，最近一次截至2026年12月21日无人报名。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "SCIC chưa thể thoái vốn tại Seaprodex",
+          "date": "2026-12-24",
+          "url": "https://cafef.vn/scic-chua-the-thoai-von-tai-seaprodex-188261224102818559.chn"
+        },
+        {
+          "publisher": "Báo Đấu Thầu",
+          "title": "SCIC đấu giá lô cổ phần chi phối Seaprodex: cơ hội sở hữu những mảnh đất vàng",
+          "url": "https://baodauthau.vn/scic-dau-gia-lo-co-phan-chi-phoi-seaprodex-co-hoi-so-huu-nhung-manh-dat-vang-post206592.html"
+        }
+      ]
+    }
+  ]
+}

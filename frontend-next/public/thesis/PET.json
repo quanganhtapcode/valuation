@@ -1,0 +1,164 @@
+{
+  "symbol": "PET",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Phân phối công nghệ tiếp tục tăng quy mô",
+        "en": "Technology distribution continues to scale",
+        "cn": "科技产品分销继续扩大规模"
+      },
+      "text": {
+        "vi": "Công ty con PSD ước doanh thu quý 3/2026 gần 3.700 tỷ đồng, tăng trên 61%. Doanh thu 9 tháng vượt 9.000 tỷ đồng nhờ các ngành hàng công nghệ, điện tử và điện lạnh. Nếu tiếp tục tăng sản lượng trong 2027 và giữ biên gộp, mảng phân phối sẽ hỗ trợ lợi nhuận PET.",
+        "en": "Subsidiary PSD estimated Q3 2026 revenue at nearly VND 3.7 trillion, up over 61%. Nine-month sales exceeded VND 9 trillion on technology, electronics and appliances. More volume in 2027 would lift PET’s distribution profit if gross margins hold.",
+        "cn": "子公司PSD估算2026年第三季度收入近3.7万亿越南盾，同比增长超过61%。科技、电子和家电业务带动前九个月销售超过9万亿越南盾。若2027年销量继续增长且毛利率稳定，分销业务将支撑PET利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Petrosetco Distribution",
+          "title": "Kết quả kinh doanh 9 tháng 2026 của PSD",
+          "url": "https://www.psd.com.vn/psd-hoan-thanh-101-ke-hoach-doanh-thu-2026/"
+        },
+        {
+          "publisher": "Thương Gia",
+          "title": "Kết quả phân phối quý 3/2026",
+          "url": "https://thuonggiaonline.vn/loi-nhuan-ban-le-quy-32026-phan-hoa-dien-may-nha-thuoc-tang-manh-trang-suc-hut-hoi-post574855.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu PSD 9 tháng 2027. Nếu không vượt 9.000 tỷ đồng, đà mở rộng phân phối suy yếu.",
+        "en": "Track PSD’s 9M 2027 sales. Failing to exceed VND 9 trillion would weaken the distribution growth thesis.",
+        "cn": "跟踪PSD在2027年前九个月的收入。若未超过9万亿越南盾，分销增长论点减弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Liên doanh xử lý nước mở thêm nguồn thu dài hạn",
+        "en": "Wastewater ventures create a long-term earnings option",
+        "cn": "污水处理合资项目创造长期收益机会"
+      },
+      "text": {
+        "vi": "PET dự trù góp 2.200 tỷ đồng, sở hữu 41–51% trong ba liên doanh xử lý nước thải tại TP.HCM. Tổng mức đầu tư các dự án BT gần 37.000 tỷ đồng. Từ 2027, phê duyệt và ký hợp đồng có thể mở đường cho lợi nhuận dự án và quyền nhận quỹ đất đối ứng.",
+        "en": "PET budgeted VND 2.2 trillion for 41–51% stakes in three HCMC wastewater ventures. The build-transfer projects total nearly VND 37 trillion. Approvals and signed contracts from 2027 could create a path to project earnings and land received as consideration.",
+        "cn": "PET预算投入2.2万亿越南盾，在胡志明市三家污水处理合资企业持股41%至51%。建设移交项目总投资近37万亿越南盾。若从2027年起获批并签约，有望获得项目收益和作为对价的土地。"
+      },
+      "sources": [
+        {
+          "publisher": "ASEMConnect Vietnam",
+          "title": "Petrosetco first-half results and shareholder-approved investments",
+          "url": "https://asemconnectvietnam.gov.vn/default.aspx?ID1=2&ID8=150516&ZID1=6"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi phê duyệt và hợp đồng BT. Nếu cuối 2027 chưa có hợp đồng, đóng góp dự án chưa thể định thời điểm.",
+        "en": "Track approvals and BT contracts. No signed contract by end-2027 would leave the earnings timetable unconfirmed.",
+        "cn": "跟踪审批及建设移交合同。若2027年底尚未签约，项目盈利时点无法确定。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Phát hành cổ phiếu tạo vốn dài hạn cho dự án",
+        "en": "Share issue would fund long-term projects",
+        "cn": "发行股份为长期项目筹资"
+      },
+      "text": {
+        "vi": "Đại hội 2026 thông qua chào bán khoảng 106,7 triệu cổ phiếu giá 10.000 đồng. Nếu thực hiện, PET có thể huy động khoảng 1.067 tỷ đồng để tài trợ đầu tư, gồm Cape Pearl, và hạn chế tăng thêm vay lãi khi các dự án tiến sang giai đoạn triển khai.",
+        "en": "The 2026 AGM approved offering about 106.7 million shares at VND 10,000. A completed issue could provide roughly VND 1.067 trillion for projects including Cape Pearl, reducing reliance on additional interest-bearing debt as projects advance.",
+        "cn": "2026年股东大会通过以每股10,000越南盾发行约1.067亿股。若完成发行，可为包括Cape Pearl在内的项目筹资约1.067万亿越南盾，减少项目推进对新增有息债务的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "ĐHĐCĐ Petrosetco: Hé lộ triển khai 3 dự án hạ tầng xử lý nước quy mô tại TP.HCM",
+          "date": "2026-04-24",
+          "url": "https://baodautu.vn/dhdcd-petrosetco-he-lo-trien-khai-3-du-an-ha-tang-xu-ly-nuoc-quy-mo-tai-tphcm-d576645.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "After Petrovietnam divestment, Petrosetco reveals major ambitions, prepares to welcome strategic investors",
+          "date": "2026-04-07",
+          "url": "https://theinvestor.vn/after-petrovietnam-divestment-petrosetco-reveals-major-ambitions-prepares-to-welcome-strategic-investors-d18780.html"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi vốn thực thu. Nếu không huy động đủ khoảng 1.067 tỷ đồng, nhu cầu vốn vay cho đầu tư có thể cao hơn.",
+        "en": "Track proceeds. Raising less than roughly VND 1.067 trillion would increase reliance on other funding.",
+        "cn": "跟踪实际募资额。若低于约1.067万亿越南盾，项目可能更依赖其他资金。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lãi vay tăng nhanh hơn lợi nhuận gộp",
+        "en": "Interest costs can outpace gross profit",
+        "cn": "利息费用可能快于毛利增长"
+      },
+      "text": {
+        "vi": "Lãi vay quý 3/2026 là 142,4 tỷ đồng, gấp 4,1 lần cùng kỳ. Nếu vẫn trên 32% lợi nhuận gộp trong 2027, tăng doanh thu có thể ít cải thiện lợi nhuận ròng.",
+        "en": "Q3 2026 interest expense was VND 142.4 billion, 4.1 times the prior year. If it stays above 32% of gross profit in 2027, higher sales may yield little net profit improvement.",
+        "cn": "2026年第三季度利息费用为1,424亿越南盾，是上年同期的4.1倍。若2027年仍超过毛利的32%，销售增长可能难以改善净利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Điện tử và Ứng dụng",
+          "title": "Lợi nhuận quý III của Petrosetco tăng 46%, lãi vay gấp hơn 4 lần",
+          "url": "https://dientuungdung.vn/loi-nhuan-quy-iii-cua-petrosetco-tang-46-lai-vay-gap-hon-4-lan-19551.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn lưu động giữ tiền mặt",
+        "en": "Working capital ties up cash",
+        "cn": "营运资金占用现金"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 âm 1.492,6 tỷ đồng. Nếu phải thu và tồn kho tiếp tục tăng nhanh hơn doanh thu, tăng trưởng sẽ cần thêm vốn lưu động.",
+        "en": "Operating cash flow was negative VND 1.493 trillion in 9M 2026. If receivables and inventory keep growing faster than revenue, growth will absorb more working capital.",
+        "cn": "2026年前九个月经营现金流净流出约1.493万亿越南盾。若应收账款和库存增速继续超过收入，增长将占用更多营运资金。"
+      },
+      "sources": [
+        {
+          "publisher": "Điện tử và Ứng dụng",
+          "title": "Lợi nhuận quý III của Petrosetco tăng 46%, lãi vay gấp hơn 4 lần",
+          "url": "https://dientuungdung.vn/loi-nhuan-quy-iii-cua-petrosetco-tang-46-lai-vay-gap-hon-4-lan-19551.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Quỹ đất đối ứng phụ thuộc pháp lý",
+        "en": "Land consideration depends on approvals",
+        "cn": "土地对价取决于审批进度"
+      },
+      "text": {
+        "vi": "Nếu cuối 2027 liên doanh chưa ký hợp đồng BT hoặc chưa chốt quỹ đất đối ứng, PET có thể phải duy trì vốn dự án mà chưa ghi nhận lợi nhuận.",
+        "en": "If the ventures lack signed BT contracts or confirmed land consideration by end-2027, PET may have to keep capital committed without recognizing earnings.",
+        "cn": "若到2027年底合资项目尚未签订建设移交合同或确定土地对价，PET可能需继续占用资金而无法确认利润。"
+      },
+      "sources": [
+        {
+          "publisher": "ASEMConnect Vietnam",
+          "title": "Petrosetco first-half results and shareholder-approved investments",
+          "url": "https://asemconnectvietnam.gov.vn/default.aspx?ID1=2&ID8=150516&ZID1=6"
+        },
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "ĐHĐCĐ Petrosetco: Hé lộ triển khai 3 dự án hạ tầng xử lý nước quy mô tại TP.HCM",
+          "date": "2026-04-24",
+          "url": "https://baodautu.vn/dhdcd-petrosetco-he-lo-trien-khai-3-du-an-ha-tang-xu-ly-nuoc-quy-mo-tai-tphcm-d576645.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "After Petrovietnam divestment, Petrosetco reveals major ambitions, prepares to welcome strategic investors",
+          "date": "2026-04-07",
+          "url": "https://theinvestor.vn/after-petrovietnam-divestment-petrosetco-reveals-major-ambitions-prepares-to-welcome-strategic-investors-d18780.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "symbol": "CTD",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Hợp đồng chờ thi công xuống dưới 70.000 tỷ đồng trong niên độ 2027.",
+        "en": "Backlog falls below VND 70 trillion during fiscal 2027.",
+        "cn": "2027财年内在手订单降至70万亿越南盾以下。"
+      },
+      "title": {
+        "vi": "Hợp đồng chờ thi công kỷ lục bảo đảm doanh thu",
+        "en": "Record backlog underpins revenue",
+        "cn": "创纪录在手订单支撑收入"
+      },
+      "text": {
+        "vi": "Giá trị hợp đồng chờ thi công gần 77.100 tỷ đồng cuối tháng 9/2026, sau khi trúng thêm khoảng 14.500 tỷ đồng trong quý. Công ty đặt mục tiêu doanh thu niên độ 2027 đạt 42.000 tỷ đồng, tăng 22%.",
+        "en": "Backlog reached nearly VND 77.1 trillion at end-September 2026 after about VND 14.5 trillion of wins in the quarter. The company targets revenue of VND 42 trillion in the year to June 2027, up 22%.",
+        "cn": "2026年9月底在手订单近77.1万亿越南盾，当季新中标约14.5万亿越南盾。公司目标是截至2027年6月的财年收入达42万亿越南盾，增长22%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu vượt 11.200 tỷ đồng, Coteccons vẫn phải đối mặt áp lực dòng tiền",
+          "date": "2026-11-03",
+          "url": "https://vnbusiness.vn/doanh-thu-vuot-11200-ty-dong-coteccons-van-phai-doi-mat-ap-luc-dong-tien.html"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Đại hội cổ đông Coteccons: tham vọng lợi nhuận ngàn tỷ",
+          "date": "2026-10-21",
+          "url": "https://doanhnhan.baophapluat.vn/dai-hoi-co-dong-coteccons-ctd-tham-vong-loi-nhuan-ngan-ty-mo-room-ngoai-va-tien-vao-mang-duong-sat.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý giảm xuống dưới 4,5% trong niên độ 2027.",
+        "en": "Quarterly gross margin drops below 4.5% in fiscal 2027.",
+        "cn": "2027财年单季毛利率降至4.5%以下。"
+      },
+      "title": {
+        "vi": "Giá thầu tốt hơn giúp biên gộp phục hồi",
+        "en": "Better contract pricing lifts gross margin",
+        "cn": "中标价格改善推动毛利率回升"
+      },
+      "text": {
+        "vi": "Biên gộp quý 7–9/2026 đạt gần 5% so với 4,64% cùng kỳ, lợi nhuận gộp tăng 62,6% lên 561,7 tỷ đồng. Nguồn việc dồi dào giảm nhu cầu bỏ thầu giá thấp, còn công trình hạ tầng và kỹ thuật đặc thù có đơn giá tốt hơn.",
+        "en": "Gross margin was nearly 5% in July–September 2026 against 4.64% a year earlier, and gross profit rose 62.6% to VND 561.7bn. A full order book eases low-bid pressure, and infrastructure and complex works are priced better.",
+        "cn": "2026年7至9月毛利率接近5%，上年同期为4.64%；毛利增长62.6%至5617亿越南盾。订单充足减轻了低价投标压力，基建和高技术工程定价更好。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu vượt 11.200 tỷ đồng, Coteccons vẫn phải đối mặt áp lực dòng tiền",
+          "date": "2026-11-03",
+          "url": "https://vnbusiness.vn/doanh-thu-vuot-11200-ty-dong-coteccons-van-phai-doi-mat-ap-luc-dong-tien.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "CTD - Báo cáo cập nhật nhanh",
+          "date": "2026-08-25",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/25/CTDCap-nhat-nhanhAug2026_c1ebd641.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Không có thêm hợp đồng hạ tầng lớn nào đến cuối 2027.",
+        "en": "No further large infrastructure contract is won by end-2027.",
+        "cn": "到2027年底未再获得大型基建合同。"
+      },
+      "title": {
+        "vi": "Hạ tầng và đường sắt đô thị mở thêm thị trường",
+        "en": "Infrastructure and rail work open a new market",
+        "cn": "基建与轨道交通开辟新市场"
+      },
+      "text": {
+        "vi": "Công ty đã ký hai gói cầu và cầu cạn tuyến đường sắt Bến Thành – Cần Giờ trị giá khoảng 7.000 tỷ đồng. Đến 2030, mục tiêu doanh thu 68.000 tỷ đồng với khoảng một nửa từ công nghiệp, hạ tầng và dịch vụ chuyên sâu.",
+        "en": "The company has signed two bridge and viaduct packages worth about VND 7 trillion on the Ben Thanh–Can Gio rail line. It targets revenue of VND 68 trillion by 2030, about half from industrial, infrastructure and specialist work.",
+        "cn": "公司已签下边城至芹耶铁路的两个桥梁及高架标段，金额约7万亿越南盾。目标到2030年收入达68万亿越南盾，约一半来自工业、基建和专业服务。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Đại hội cổ đông Coteccons: tham vọng lợi nhuận ngàn tỷ",
+          "date": "2026-10-21",
+          "url": "https://doanhnhan.baophapluat.vn/dai-hoi-co-dong-coteccons-ctd-tham-vong-loi-nhuan-ngan-ty-mo-room-ngoai-va-tien-vao-mang-duong-sat.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "CTD - Báo cáo cập nhật nhanh",
+          "date": "2026-08-25",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/25/CTDCap-nhat-nhanhAug2026_c1ebd641.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phải thu lớn và nợ xấu từ dự án cũ",
+        "en": "Large receivables and bad debts from old projects",
+        "cn": "应收账款高企，旧项目坏账未清"
+      },
+      "text": {
+        "vi": "Phải thu khách hàng 16.041 tỷ đồng cuối tháng 9/2026, trong đó nợ xấu gần 1.840 tỷ đồng mới dự phòng 1.299 tỷ đồng; chủ đầu tư chậm trả có thể buộc trích thêm.",
+        "en": "Customer receivables were VND 16,041bn at end-September 2026, including nearly VND 1,840bn of bad debt with only VND 1,299bn provided; late payers could force further charges.",
+        "cn": "2026年9月底应收客户款达160410亿越南盾，其中坏账近18400亿越南盾，仅计提12990亿越南盾；业主拖款可能迫使继续计提。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu vượt 11.200 tỷ đồng, Coteccons vẫn phải đối mặt áp lực dòng tiền",
+          "date": "2026-11-03",
+          "url": "https://vnbusiness.vn/doanh-thu-vuot-11200-ty-dong-coteccons-van-phai-doi-mat-ap-luc-dong-tien.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vay nợ tăng nhanh đẩy chi phí lãi vay",
+        "en": "Fast-rising borrowing drives up interest costs",
+        "cn": "借款快速增加推高利息支出"
+      },
+      "text": {
+        "vi": "Dư nợ vay gần 8.000 tỷ đồng, tăng 34,6% trong một quý, còn lãi vay gần 158 tỷ đồng gấp hơn 3,5 lần cùng kỳ và bằng 28% lợi nhuận gộp.",
+        "en": "Borrowing of nearly VND 8 trillion rose 34.6% in one quarter, while interest of almost VND 158bn was over 3.5 times a year earlier and equal to 28% of gross profit.",
+        "cn": "借款近8万亿越南盾，单季增长34.6%；利息支出近1580亿越南盾，为上年同期的3.5倍以上，相当于毛利的28%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu vượt 11.200 tỷ đồng, Coteccons vẫn phải đối mặt áp lực dòng tiền",
+          "date": "2026-11-03",
+          "url": "https://vnbusiness.vn/doanh-thu-vuot-11200-ty-dong-coteccons-van-phai-doi-mat-ap-luc-dong-tien.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dòng tiền kinh doanh âm khi quy mô tăng nhanh",
+        "en": "Operating cash flow stays negative as volume grows",
+        "cn": "规模扩张下经营现金流仍为负"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh âm 774,5 tỷ đồng trong quý 7–9/2026, và giá vật liệu neo cao có thể bào mòn biên lợi nhuận vốn chỉ quanh 5%.",
+        "en": "Operating cash flow was minus VND 774.5bn in July–September 2026, and high material prices could erode a gross margin of only about 5%.",
+        "cn": "2026年7至9月经营现金流为负7745亿越南盾，建材价格高企还可能侵蚀仅约5%的毛利率。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu vượt 11.200 tỷ đồng, Coteccons vẫn phải đối mặt áp lực dòng tiền",
+          "date": "2026-11-03",
+          "url": "https://vnbusiness.vn/doanh-thu-vuot-11200-ty-dong-coteccons-van-phai-doi-mat-ap-luc-dong-tien.html"
+        },
+        {
+          "publisher": "FPTS",
+          "title": "CTD - Báo cáo cập nhật nhanh",
+          "date": "2026-08-25",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/25/CTDCap-nhat-nhanhAug2026_c1ebd641.pdf"
+        }
+      ]
+    }
+  ]
+}

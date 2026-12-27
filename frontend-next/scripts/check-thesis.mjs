@@ -27,6 +27,7 @@ for (const file of files) {
         const thesis = JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8'));
         if (`${thesis.symbol}.json` !== file) problems.push('symbol does not match the file name');
         if (!validDay(thesis.asOf)) problems.push('asOf must be YYYY-MM-DD');
+        const seen = new Set();
         for (const [part, sizes] of Object.entries(limits)) {
             const entries = thesis[part] ?? [];
             if (entries.length !== 3) problems.push(`needs exactly 3 ${part}`);
@@ -44,6 +45,13 @@ for (const file of files) {
                     if (part === 'points' && (!populated(watch) || watch.length > (lang === 'cn' ? 75 : 150))) {
                         problems.push(`${name} ${lang} watch: ${watch.length} characters`);
                     }
+                    for (const [field, value] of Object.entries({ title, text, watch })) {
+                        if (!populated(value)) continue;
+                        const key = [lang, field, value.trim().normalize('NFC')].join('|');
+                        if (seen.has(key)) problems.push(`${name} repeats ${lang} ${field}`);
+                        seen.add(key);
+                        if ((lang === 'cn') !== /\p{Script=Han}/u.test(value)) problems.push(`${name} check language of ${lang} ${field}`);
+                    }
                     const displayed = `${title} ${text} ${watch}`.normalize('NFC');
                     for (const ch of displayed) {
                         if (!/[\u3000-\u9fff\uff00-\uffef]/.test(ch)) latin.add(ch);
@@ -52,7 +60,11 @@ for (const file of files) {
                     if (source) problems.push(`${name} ${lang} names a source: "${source[0]}"`);
                 }
                 if (!Array.isArray(entry.sources) || !entry.sources.length || entry.sources.length > 3) problems.push(`${name} needs 1 to 3 sources`);
+                const urls = new Set();
                 for (const source of entry.sources ?? []) {
+                    if (urls.has(source.url)) problems.push(`${name} repeats a source`);
+                    urls.add(source.url);
+                    if (source.date > thesis.asOf) problems.push(`${name} cites a source published after asOf`);
                     if (!populated(source.publisher) || !populated(source.title) || !URL.canParse(source.url) || !/^https?:\/\//.test(source.url ?? '')) problems.push(`${name} has an incomplete source`);
                     if (source.date !== undefined && !validDay(source.date)) problems.push(`${name} source date must be YYYY-MM-DD`);
                 }

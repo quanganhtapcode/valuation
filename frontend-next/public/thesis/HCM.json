@@ -1,0 +1,193 @@
+{
+  "symbol": "HCM",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi đợt riêng lẻ và dư nợ. Chưa hoàn tất trước giữa 2027 hoặc dư nợ dưới 32.000 tỷ đồng làm yếu luận điểm.",
+        "en": "Track the placement and loan book. No completion by mid-2027 or loans below VND 32 trillion would weaken the thesis.",
+        "cn": "跟踪定增及两融余额。若2027年年中前未完成或余额低于32万亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Vốn mới nới trần cho vay ký quỹ trong 2027",
+        "en": "New capital lifts the margin lending ceiling in 2027",
+        "cn": "新增资本抬升2027年两融上限"
+      },
+      "text": {
+        "vi": "Gần 2.700 tỷ đồng từ quyền mua đã được đưa vào cho vay ký quỹ trong tháng 10/2026. Đợt riêng lẻ 200 triệu cổ phiếu giá 23.000 đồng, khoảng 4.600 tỷ đồng, nếu hoàn tất sẽ nới thêm dư địa so với dư nợ 29.170 tỷ đồng cuối quý 3.",
+        "en": "Nearly VND 2,700bn from the rights issue went into margin lending by October 2026. A 200 million-share private placement at VND 23,000, about VND 4,600bn, would add more room beyond the VND 29,170bn loan book at end-Q3.",
+        "cn": "配股所得近27000亿越南盾已于2026年10月前投入两融业务。若以每股23,000越南盾定向增发2亿股（约46000亿）完成，将在第三季末29.17万亿越南盾余额上进一步扩容。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "HSC đã giải ngân xong gần 2.700 tỷ đồng huy động từ cổ phiếu",
+          "date": "2026-11-06",
+          "url": "https://cafef.vn/hsc-da-giai-ngan-xong-gan-2700-ty-dong-huy-dong-tu-co-phieu-188261106154804445.chn"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "10 nhà đầu tư dự mua 200 triệu cổ phiếu riêng lẻ của HSC",
+          "date": "2026-09-24",
+          "url": "https://cafef.vn/10-nha-dau-tu-du-mua-200-trieu-co-phieu-rieng-le-cua-hsc-18826092407132569.chn"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Lợi nhuận quý III suy giảm, HSC còn cách xa mục tiêu năm 2026",
+          "date": "2026-10-21",
+          "url": "https://vietnamfinance.vn/loi-nhuan-quy-iii-lao-doc-hsc-con-cach-xa-muc-tieu-nam-2026-d152364.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi phí môi giới khách tổ chức 2027. Thấp hơn mức 596 tỷ đồng của 2025 làm yếu luận điểm.",
+        "en": "Track 2027 institutional brokerage fees. A level below the VND 596bn of 2025 would weaken the thesis.",
+        "cn": "跟踪2027年机构经纪佣金。若低于2025年的5960亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Thế mạnh khách tổ chức đón vốn ngoại sau nâng hạng",
+        "en": "Institutional franchise is placed for post-upgrade flows",
+        "cn": "机构业务优势有望承接升级后外资"
+      },
+      "text": {
+        "vi": "Phí môi giới khách tổ chức đạt 596 tỷ đồng năm 2025, tăng 61% và bằng khoảng một nửa doanh thu phí môi giới. FTSE Russell nâng tỷ trọng cổ phiếu Việt Nam qua ba đợt vào tháng 3, 6 và 9/2027, có thể kéo giao dịch của quỹ ngoại tăng.",
+        "en": "Institutional brokerage fees reached VND 596bn in 2025, up 61% and about half of brokerage fee revenue. FTSE Russell raises Vietnam’s index weight in March, June and September 2027, which can lift foreign fund trading.",
+        "cn": "2025年机构经纪佣金达5960亿越南盾，增长61%，约占经纪佣金收入一半。富时罗素将于2027年3月、6月和9月提高越南权重，有望带动外资基金交易。"
+      },
+      "sources": [
+        {
+          "publisher": "HSC",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-03",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/3/20260403___hcm___bao_cao_thuong_nien_nam_2025.pdf"
+        },
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Chốt lộ trình đưa cổ phiếu Việt Nam vào bộ chỉ số toàn cầu của FTSE Russell",
+          "url": "https://thoibaotaichinhvietnam.vn/chot-lo-trinh-dua-co-phieu-viet-nam-vao-bo-chi-so-toan-cau-cua-ftse-russell-chia-4-dot-hoan-tat-vao-thang-92027-195218.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi gộp tự doanh hằng quý. Xuống dưới 150 tỷ đồng trong hai quý liền làm yếu luận điểm.",
+        "en": "Track quarterly proprietary gross profit. Below VND 150bn for two straight quarters would weaken the thesis.",
+        "cn": "跟踪季度自营毛利。若连续两季低于1500亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Danh mục tự doanh trung tính giữ thu nhập ổn định hơn",
+        "en": "Market-neutral investing steadies earnings",
+        "cn": "市场中性自营业务稳定收益"
+      },
+      "text": {
+        "vi": "Công ty tập trung tạo lập thị trường ETF, chứng quyền và công cụ nợ thay vì nắm cổ phiếu lớn. Quý 3/2026, lãi gộp tự doanh đạt 247 tỷ đồng, tăng 9,3%, với trái phiếu chiếm 72% danh mục và cổ phiếu chỉ 6%.",
+        "en": "The company focuses on ETF and covered-warrant market making and debt instruments rather than large equity bets. Q3 2026 proprietary gross profit was VND 247bn, up 9.3%, with bonds at 72% of the portfolio and shares only 6%.",
+        "cn": "公司侧重ETF与备兑权证做市及债务工具，而非大量持股。2026年第三季自营毛利2470亿越南盾，增长9.3%，债券占组合72%，股票仅6%。"
+      },
+      "sources": [
+        {
+          "publisher": "HSC",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-04-03",
+          "url": "https://static2.vietstock.vn/vietstock/2026/4/3/20260403___hcm___bao_cao_thuong_nien_nam_2025.pdf"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "HCM: Quý III/2026 kinh doanh suy giảm, tăng vốn chậm trễ",
+          "date": "2026-11-18",
+          "url": "https://24hmoney.vn/news/hcm-quy-iii-2026-kinh-doanh-suy-giam-tang-von-cham-tre-c30a2859920.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thị phần và lợi nhuận môi giới giảm mạnh",
+        "en": "Brokerage share and profit have dropped sharply",
+        "cn": "经纪份额与利润大幅下滑"
+      },
+      "text": {
+        "vi": "Thị phần HOSE giảm còn 6,01% trong quý 3/2026 và lãi gộp môi giới chỉ 7 tỷ đồng, giảm 97%, khi thanh khoản yếu và cạnh tranh phí gay gắt.",
+        "en": "HOSE market share fell to 6.01% in Q3 2026 and brokerage gross profit sank 97% to VND 7bn amid thin liquidity and fierce fee competition.",
+        "cn": "2026年第三季胡志明交易所份额降至6.01%，经纪毛利下降97%至70亿越南盾，流动性低迷且费率竞争激烈。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "HCM: Quý III/2026 kinh doanh suy giảm, tăng vốn chậm trễ",
+          "date": "2026-11-18",
+          "url": "https://24hmoney.vn/news/hcm-quy-iii-2026-kinh-doanh-suy-giam-tang-von-cham-tre-c30a2859920.html"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Lợi nhuận quý III suy giảm, HSC còn cách xa mục tiêu năm 2026",
+          "date": "2026-10-21",
+          "url": "https://vietnamfinance.vn/loi-nhuan-quy-iii-lao-doc-hsc-con-cach-xa-muc-tieu-nam-2026-d152364.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí vốn tăng ăn vào thu nhập cho vay",
+        "en": "Rising funding costs eat into lending income",
+        "cn": "资金成本上升侵蚀两融收益"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay quý 3/2026 tăng 30% lên 508 tỷ đồng, nhanh hơn mức tăng 18% của thu nhập cho vay; 9 tháng mới đạt 46,7% kế hoạch lợi nhuận năm.",
+        "en": "Q3 2026 interest expense rose 30% to VND 508bn, faster than the 18% rise in lending income; 9M profit reached only 46.7% of the annual plan.",
+        "cn": "2026年第三季利息支出增30%至5080亿越南盾，快于两融收入18%的增幅；前九个月仅完成年度利润计划46.7%。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Lợi nhuận quý III suy giảm, HSC còn cách xa mục tiêu năm 2026",
+          "date": "2026-10-21",
+          "url": "https://vietnamfinance.vn/loi-nhuan-quy-iii-lao-doc-hsc-con-cach-xa-muc-tieu-nam-2026-d152364.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "HSC đã giải ngân xong gần 2.700 tỷ đồng huy động từ cổ phiếu",
+          "date": "2026-11-06",
+          "url": "https://cafef.vn/hsc-da-giai-ngan-xong-gan-2700-ty-dong-huy-dong-tu-co-phieu-188261106154804445.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phải tiếp tục tăng vốn, gây pha loãng",
+        "en": "Repeated capital raises dilute shareholders",
+        "cn": "持续增资带来股权摊薄"
+      },
+      "text": {
+        "vi": "Dư nợ ký quỹ thường xuyên sát trần 2 lần vốn chủ sở hữu; đợt riêng lẻ thêm 200 triệu cổ phiếu chưa công bố hoàn tất, và có thể phải huy động tiếp.",
+        "en": "Margin loans repeatedly hit the cap of twice equity; a further 200 million-share placement is not yet reported complete, and more raises may follow.",
+        "cn": "两融余额屡次逼近权益2倍上限；2亿股定增尚未公布完成，之后可能还需继续融资。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "10 nhà đầu tư dự mua 200 triệu cổ phiếu riêng lẻ của HSC",
+          "date": "2026-09-24",
+          "url": "https://cafef.vn/10-nha-dau-tu-du-mua-200-trieu-co-phieu-rieng-le-cua-hsc-18826092407132569.chn"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "HCM: Quý III/2026 kinh doanh suy giảm, tăng vốn chậm trễ",
+          "date": "2026-11-18",
+          "url": "https://24hmoney.vn/news/hcm-quy-iii-2026-kinh-doanh-suy-giam-tang-von-cham-tre-c30a2859920.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "ĐHĐCĐ Chứng khoán HSC: Tâm điểm kế hoạch tăng vốn",
+          "date": "2026-04-23",
+          "url": "https://mekongasean.vn/dhdcd-chung-khoan-hsc-tam-diem-ke-hoach-tang-von-54428.html"
+        }
+      ]
+    }
+  ]
+}

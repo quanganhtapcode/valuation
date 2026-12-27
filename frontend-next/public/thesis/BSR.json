@@ -1,0 +1,191 @@
+{
+  "symbol": "BSR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Mở rộng Dung Quất tạo công suất chế biến mới",
+        "en": "Dung Quat expansion adds refining capacity",
+        "cn": "Dung Quat扩建增加炼油能力"
+      },
+      "text": {
+        "vi": "Dự án 1,49 tỷ USD nâng công suất từ 148.000 lên 171.000 thùng/ngày. Sản lượng bán thêm có thể tăng lãi sau khi vận hành nếu chênh lệch giá đầu ra đủ bù khấu hao, lãi vay và chi phí lọc.",
+        "en": "The USD1.49bn project lifts capacity from 148,000 to 171,000 barrels a day. More sales can add earnings after commissioning if product spreads cover refining costs, depreciation and debt interest.",
+        "cn": "项目投资14.9亿美元，将日产能从14.8万桶提高到17.1万桶。投产后新增销量可增加利润，前提是成品价差覆盖炼制、折旧及利息成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Tiền Phong",
+          "title": "BSR phát hành Hồ sơ mời đề xuất tài trợ vốn dự án nâng cấp mở rộng",
+          "date": "2026-08-10",
+          "url": "https://tienphong.vn/bsr-phat-hanh-ho-so-moi-de-xuat-tai-tro-von-du-an-nang-cap-mo-rong-post1866658.tpo"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Lọc hóa dầu Bình Sơn (BSR): Dự báo lợi nhuận lập đỉnh 32.600 tỷ đồng nhờ chu kỳ crack spread và động lực dài hạn từ dự án Dung Quất",
+          "date": "2026-10-11",
+          "url": "https://doanhnhan.baophapluat.vn/loc-hoa-dau-binh-son-bsr-du-bao-loi-nhuan-lap-dinh-32-600-ty-dong-nho-chu-ky-crack-spread-va-dong-luc-dai-han-tu-du-an-dung-quat.html"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Nhiều “ông lớn” dầu khí vượt kế hoạch năm 2026, năm 2027 có còn thuận lợi?",
+          "date": "2026-12-21",
+          "url": "https://nhipsongkinhdoanh.vn/nhieu--ong-lon--dau-khi-vuot-ke-hoach-nam-2026--nam-2027-co-con-thuan-loi-36352.htm"
+        }
+      ],
+      "driver": "capital",
+      "watch": {
+        "vi": "Vốn đầu tư vượt 1,49 tỷ USD hoặc tiến độ vận hành thương mại tiếp tục lùi.",
+        "en": "Investment exceeds USD1.49bn or the commercial start date slips further.",
+        "cn": "投资超过14.9亿美元，或商业投运继续延迟。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Bể chứa mới linh hoạt nguồn dầu thô",
+        "en": "New storage makes crude sourcing more flexible",
+        "cn": "新储罐提高原油采购灵活性"
+      },
+      "text": {
+        "vi": "Bể số 9 khánh thành tháng 8/2026, nâng dung tích chứa dầu thô 12,5% lên 585.000 m³. Dung tích bổ sung giúp BSR nhận lô hàng đúng giá và giảm nguy cơ thiếu nguyên liệu làm gián đoạn sản xuất.",
+        "en": "Tank 9 opened in August 2026, lifting crude storage 12.5% to 585,000 cubic metres. Extra tank space gives BSR room to take attractively priced deliveries and avoid crude shortages that interrupt runs.",
+        "cn": "2026年8月9号储罐启用，原油储量增加12.5%至58.5万立方米。新增库容便于接收有价格优势的原油，降低缺料停产风险。"
+      },
+      "sources": [
+        {
+          "publisher": "BSR",
+          "title": "BSR trong hành trình kiến tạo động lực tăng trưởng mới tại Quảng Ngãi",
+          "url": "https://bsr.com.vn/vi/w/bsr-trong-hanh-trinh-kien-tao-dong-luc-tang-truong-moi-tai-quang-ngai"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Tồn kho dầu thô tăng nhưng số ngày gián đoạn nguyên liệu không giảm.",
+        "en": "Crude inventories increase without a reduction in days lost to feedstock disruptions.",
+        "cn": "原油存货上升，但原料不足造成的停工天数未降。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Nhiên liệu Euro V mở cơ hội đổi cơ cấu sản phẩm",
+        "en": "Euro V fuels can improve the sales mix",
+        "cn": "欧五燃料有望优化销售结构"
+      },
+      "text": {
+        "vi": "Nâng cấp Dung Quất theo gói EPC tháng 7/2026 cho phép sản xuất nhiên liệu Euro V. Sản phẩm sạch hơn giúp BSR đáp ứng tiêu chuẩn thị trường và có thể cải thiện lãi mỗi thùng nếu giá bán bù thêm chi phí chế biến.",
+        "en": "The July 2026 Dung Quat EPC package includes upgrades for Euro V fuels. Meeting tighter specifications can support market access and per-barrel profit if pricing covers added processing costs.",
+        "cn": "2026年7月Dung Quat工程包包含欧五燃料改造。达到更严格标准有助于保住销售市场，售价覆盖额外加工成本时可增加桶利润。"
+      },
+      "sources": [
+        {
+          "publisher": "BSR",
+          "title": "Triển khai hợp đồng EPC nâng cấp mở rộng Dung Quất",
+          "url": "https://bsr.com.vn/vi/web/bsr/w/dong-luc-moi-cho-bsr-trien-khai-hop-dong-epc-du-an-nang-cap-mo-rong-nmld-dung-quat"
+        },
+        {
+          "publisher": "BSR",
+          "title": "BSR trong hành trình kiến tạo động lực tăng trưởng mới tại Quảng Ngãi",
+          "url": "https://bsr.com.vn/vi/w/bsr-trong-hanh-trinh-kien-tao-dong-luc-tang-truong-moi-tai-quang-ngai"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Nhiên liệu Euro V không đạt giá bán đủ bù chi phí chế biến tăng thêm.",
+        "en": "Euro V fuel pricing fails to cover additional processing costs.",
+        "cn": "欧五燃料售价未能覆盖新增加工成本。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chênh lệch lọc dầu dự kiến co lại",
+        "en": "Refining spreads are expected to narrow",
+        "cn": "炼油价差预计收窄"
+      },
+      "text": {
+        "vi": "BSR dự kiến crack spread bình quân năm 2027 khoảng 23 USD/thùng, giảm 28% so với 2026. Thu nhập mỗi thùng thấp hơn làm giảm khả năng hấp thụ định phí.",
+        "en": "BSR expects a crack spread of about USD23 a barrel in 2027, down 28% from 2026. Lower earnings per barrel make fixed costs harder to absorb.",
+        "cn": "BSR预计2027年平均炼油价差每桶23美元，较2026年降28%。单位收入下降将削弱固定成本分摊。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "BSR ước lãi 9 tháng cao kỷ lục, hé lộ kế hoạch thoái vốn Nhà nước",
+          "date": "2026-10-16",
+          "url": "https://cafef.vn/bsr-uoc-lai-9-thang-cao-ky-luc-he-lo-ke-hoach-thoai-von-nha-nuoc-188261016092540928.chn"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Nhiều “ông lớn” dầu khí vượt kế hoạch năm 2026, năm 2027 có còn thuận lợi?",
+          "date": "2026-12-21",
+          "url": "https://nhipsongkinhdoanh.vn/nhieu--ong-lon--dau-khi-vuot-ke-hoach-nam-2026--nam-2027-co-con-thuan-loi-36352.htm"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Lọc hóa dầu Bình Sơn (BSR): Dự báo lợi nhuận lập đỉnh 32.600 tỷ đồng nhờ chu kỳ crack spread và động lực dài hạn từ dự án Dung Quất",
+          "date": "2026-10-11",
+          "url": "https://doanhnhan.baophapluat.vn/loc-hoa-dau-binh-son-bsr-du-bao-loi-nhuan-lap-dinh-32-600-ty-dong-nho-chu-ky-crack-spread-va-dong-luc-dai-han-tu-du-an-dung-quat.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bảo dưỡng tổng thể giảm ngày chạy máy",
+        "en": "Turnaround reduces refinery operating days",
+        "cn": "大修减少运行天数"
+      },
+      "text": {
+        "vi": "Bảo dưỡng tổng thể dự kiến khoảng 32 ngày trong 2027. Nếu kéo dài, sản lượng thất thu và chi phí bảo dưỡng có thể vượt giả định cả năm.",
+        "en": "The planned turnaround lasts about 32 days in 2027. An overrun may reduce throughput and raise maintenance costs above full-year assumptions.",
+        "cn": "2027年计划大修约32天。检修超期可能降低加工量，并将费用推高至全年假设以上。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "BSR ước lãi 9 tháng cao kỷ lục, hé lộ kế hoạch thoái vốn Nhà nước",
+          "date": "2026-10-16",
+          "url": "https://cafef.vn/bsr-uoc-lai-9-thang-cao-ky-luc-he-lo-ke-hoach-thoai-von-nha-nuoc-188261016092540928.chn"
+        },
+        {
+          "publisher": "Nhịp Sống Kinh Doanh",
+          "title": "Nhiều “ông lớn” dầu khí vượt kế hoạch năm 2026, năm 2027 có còn thuận lợi?",
+          "date": "2026-12-21",
+          "url": "https://nhipsongkinhdoanh.vn/nhieu--ong-lon--dau-khi-vuot-ke-hoach-nam-2026--nam-2027-co-con-thuan-loi-36352.htm"
+        },
+        {
+          "publisher": "Doanh Nhân - Báo Pháp Luật",
+          "title": "Lọc hóa dầu Bình Sơn (BSR): Dự báo lợi nhuận lập đỉnh 32.600 tỷ đồng nhờ chu kỳ crack spread và động lực dài hạn từ dự án Dung Quất",
+          "date": "2026-10-11",
+          "url": "https://doanhnhan.baophapluat.vn/loc-hoa-dau-binh-son-bsr-du-bao-loi-nhuan-lap-dinh-32-600-ty-dong-nho-chu-ky-crack-spread-va-dong-luc-dai-han-tu-du-an-dung-quat.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thoái vốn nhà nước tạo thêm nguồn cung cổ phiếu",
+        "en": "State stake sale brings share supply to market",
+        "cn": "国有股份出售增加市场供给"
+      },
+      "text": {
+        "vi": "Petrovietnam dự kiến bán tối thiểu 2,13% vốn BSR trước tháng 3/2027. Lượng cổ phiếu ra thị trường cùng lúc có thể gây áp lực nếu nhu cầu thấp.",
+        "en": "Petrovietnam plans to sell at least 2.13% of BSR by March 2027. The additional block of shares may pressure trading prices if demand is weak.",
+        "cn": "Petrovietnam计划于2027年3月前出售至少2.13%的BSR股份。若承接需求不足，集中供给可能压低交易价格。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "BSR dự kiến thoái vốn nhà nước đầu năm 2027",
+          "date": "2026-10-16",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bsr-du-kien-thoai-von-nha-nuoc-dau-nam-2027-35288528"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "BSR ước lãi 9 tháng cao kỷ lục, hé lộ kế hoạch thoái vốn Nhà nước",
+          "date": "2026-10-16",
+          "url": "https://cafef.vn/bsr-uoc-lai-9-thang-cao-ky-luc-he-lo-ke-hoach-thoai-von-nha-nuoc-188261016092540928.chn"
+        }
+      ]
+    }
+  ]
+}

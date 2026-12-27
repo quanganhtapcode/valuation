@@ -1,0 +1,176 @@
+{
+  "symbol": "HVN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Mạng quốc tế mở rộng đỡ doanh thu vận chuyển",
+        "en": "Expanded international network supports traffic revenue",
+        "cn": "国际航线扩张支撑客运收入"
+      },
+      "text": {
+        "vi": "Doanh thu dịch vụ quốc tế công ty mẹ quý 3/2026 tăng 26,7% trong khi nội địa giảm 8,4%. Hãng đã chở hơn 20 triệu khách trong 9 tháng, tăng 4,3%. Nếu các đường bay mới thu hút đủ khách 2027, phần doanh thu ngoài nước có thể hỗ trợ lợi nhuận vận chuyển.",
+        "en": "Parent-company international service revenue rose 26.7% in Q3 2026 while domestic revenue fell 8.4%. The airline transported over 20 million passengers in 9M, up 4.3%. If new routes attract enough passengers in 2027, international revenue can support transport profit.",
+        "cn": "2026年第三季度母公司国际业务收入增长26.7%，国内收入下降8.4%。前九个月运送旅客逾2,000万人次，同比增长4.3%。若2027年新增航线吸引足够旅客，国际业务有望支撑客运盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Vietnam Airlines Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/hvn-q3-npat-mi-falls-77-yoy-on-fuel-cost-shock-significant-downside-to-2026f-earnings-forecast-earnings-flash"
+        },
+        {
+          "publisher": "Vietnam Airlines",
+          "title": "Kết quả kinh doanh 9 tháng 2026",
+          "url": "https://spirit.vietnamairlines.com/bay-cao-khat-vong-cong-hien/chuyen-dong-24-7/doanh-thu-hop-nhat-hon-114-000-ty-dong-vietnam-airlines-duy-tri-tang-truong-hai-con-so.html"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu dịch vụ quốc tế quý năm 2027. Nếu tăng trưởng về 0 hoặc âm, nguồn bù cho nội địa suy yếu.",
+        "en": "Track quarterly international service revenue in 2027. Flat or negative YoY growth would weaken the thesis.",
+        "cn": "跟踪2027年季度国际业务收入。若同比持平或下降，国际业务的支撑将减弱。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Chi phí nhiên liệu giảm có thể giúp phục hồi biên lãi",
+        "en": "Lower fuel prices could restore margins",
+        "cn": "燃油价格回落有望修复利润率"
+      },
+      "text": {
+        "vi": "Lãi ròng quý 3/2026 chỉ còn 145 tỷ đồng, giảm 77% do nhiên liệu đắt. Một kịch bản 2027 ở giá Jet A1 khoảng 115 USD/thùng cho lãi ròng thuộc cổ đông mẹ khoảng 7.793 tỷ đồng. Nhiên liệu hạ giá có thể chuyển phần tăng doanh thu thành lợi nhuận.",
+        "en": "Q3 2026 attributable profit fell 77% to VND 145 billion as fuel costs rose. A 2027 scenario at about USD 115 per barrel for Jet A1 yields VND 7.793 trillion in attributable profit. Lower fuel prices would help revenue growth translate into earnings.",
+        "cn": "受燃油成本上涨影响，2026年第三季度归母净利润下降77%至1,450亿越南盾。在2027年航空煤油每桶约115美元的情景下，归母净利润可达约7.793万亿越南盾。油价回落有利于收入增长转化为利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "Vietnam Airlines Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/hvn-q3-npat-mi-falls-77-yoy-on-fuel-cost-shock-significant-downside-to-2026f-earnings-forecast-earnings-flash"
+        },
+        {
+          "publisher": "MoneyF",
+          "title": "Vietnam Airlines có thể lỗ hơn 1.400 tỷ đồng trong quý IV/2026: Giá nhiên liệu giảm nhưng hãng vẫn chưa hết áp lực",
+          "date": "2026-12-26",
+          "url": "https://moneyf.vn/vietnam-airlines-co-the-lo-hon-1400-ty-dong-trong-ust7u4qz"
+        }
+      ],
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi giá Jet A1 bình quân 2027. Nếu duy trì đáng kể trên 115 USD/thùng, dư địa phục hồi lợi nhuận thu hẹp.",
+        "en": "Track average Jet A1 in 2027. Sustained pricing materially above USD 115 per barrel would weaken the recovery case.",
+        "cn": "跟踪2027年航空煤油均价。若持续明显高于每桶115美元，利润修复空间将收窄。"
+      }
+    },
+    {
+      "title": {
+        "vi": "Máy bay thuê tạo công suất trước đơn hàng mua",
+        "en": "Leased aircraft add capacity ahead of direct orders",
+        "cn": "租赁飞机提前补充运力"
+      },
+      "text": {
+        "vi": "Hãng ký thuê 19 Boeing 737 MAX dự kiến giao trong 2028, trước 50 chiếc mua giao từ 2030 đến 2032. Khi đưa máy bay vào khai thác, Vietnam Airlines có thể tăng chuyến bay đường ngắn và giảm chi phí nhiên liệu trên ghế nếu hệ số sử dụng đủ cao.",
+        "en": "Vietnam Airlines signed leases for 19 Boeing 737 MAX aircraft scheduled for 2028, ahead of 50 purchased aircraft due in 2030–2032. Once in service, the leased fleet could add short-haul frequencies and lower fuel costs per seat if utilization is high.",
+        "cn": "越南航空已签约租赁19架波音737 MAX，预计2028年交付，早于2030至2032年交付的50架采购飞机。租赁飞机投入运营后有望增加短途班次，在利用率较高时降低每座燃油成本。"
+      },
+      "sources": [
+        {
+          "publisher": "Civil Aviation Authority of Vietnam",
+          "title": "Vietnam Airlines fleet modernization",
+          "url": "https://caa.gov.vn/Pages/Print.aspx?NewsId=20261214085422550"
+        }
+      ],
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số Boeing 737 MAX thuê nhận trong 2028. Nếu dưới 19 chiếc, nguồn công suất tăng thêm sẽ thấp hơn kế hoạch.",
+        "en": "Track leased Boeing 737 MAX deliveries in 2028. Fewer than 19 would put capacity additions below plan.",
+        "cn": "跟踪2028年租赁波音737 MAX交付量。若少于19架，新增运力将低于计划。"
+      }
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá nhiên liệu cao có thể kéo lỗ trở lại",
+        "en": "Costly fuel could bring losses back",
+        "cn": "高燃油价格可能引发再度亏损"
+      },
+      "text": {
+        "vi": "Kịch bản Jet A1 bình quân 145 USD/thùng cho lỗ ròng cổ đông mẹ 2027 khoảng 1.639 tỷ đồng. Giá duy trì ở vùng này là tín hiệu áp lực biên lãi.",
+        "en": "At an average Jet A1 price of USD 145 per barrel, one 2027 scenario implies a VND 1.639 trillion attributable loss. Sustained prices near that level would pressure margins.",
+        "cn": "若航空煤油均价达每桶145美元，2027年一种情景下归母净亏损约为1.639万亿越南盾。油价持续处于这一水平将压低利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "Vietnam Airlines có thể lỗ hơn 1.400 tỷ đồng trong quý IV/2026: Giá nhiên liệu giảm nhưng hãng vẫn chưa hết áp lực",
+          "date": "2026-12-26",
+          "url": "https://moneyf.vn/vietnam-airlines-co-the-lo-hon-1400-ty-dong-trong-ust7u4qz"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "Vietnam Airlines Q3 2026 earnings flash",
+          "url": "https://www.vietcap.com.vn/en/research-center/hvn-q3-npat-mi-falls-77-yoy-on-fuel-cost-shock-significant-downside-to-2026f-earnings-forecast-earnings-flash"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch tăng công suất phụ thuộc giao tàu",
+        "en": "Capacity plans rely on aircraft deliveries",
+        "cn": "运力增长依赖飞机交付"
+      },
+      "text": {
+        "vi": "Toàn bộ 19 tàu thuê Boeing dự kiến đến năm 2028. Nếu hãng không bổ sung được nguồn tàu khác trong 2027, số chuyến mới có thể bị giới hạn.",
+        "en": "The 19 leased Boeing aircraft are due in 2028. A failure to source other aircraft in 2027 would constrain the airline’s ability to add flights in the interim.",
+        "cn": "19架租赁波音飞机预计于2028年交付。若2027年无法获得其他飞机，过渡期内新增航班将受限。"
+      },
+      "sources": [
+        {
+          "publisher": "Civil Aviation Authority of Vietnam",
+          "title": "Vietnam Airlines fleet modernization",
+          "url": "https://caa.gov.vn/Pages/Print.aspx?NewsId=20261214085422550"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "HVN - Conservative full-year 2026 guidance reflects fuel price shock, fleet expansion remains on track - AGM Note",
+          "date": "2026-06-29",
+          "url": "https://www.vietcap.com.vn/en/research-center/hvn-conservative-full-year-2026-guidance-reflects-fuel-price-shock-fleet-expansion-remains-on-track-agm-note"
+        },
+        {
+          "publisher": "Viet Nam News",
+          "title": "Vietnam Airlines plans to lease 19 Boeing 737 MAX 8 Aircraft",
+          "date": "2026-07-22",
+          "url": "https://vietnamnews.vn/economy/1795945/vietnam-airlines-plans-to-lease-19-boeing-737-max-8-aircraft.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đợt huy động vốn có thể pha loãng cổ đông",
+        "en": "A capital raise could dilute shareholders",
+        "cn": "融资可能摊薄现有持股"
+      },
+      "text": {
+        "vi": "Vietnam Airlines đang chuẩn bị đợt huy động vốn thứ hai tối đa 13.000 tỷ đồng. Nếu thực hiện, cổ đông hiện hữu có thể phải góp thêm để giữ tỷ lệ sở hữu.",
+        "en": "Vietnam Airlines is preparing a second capital raise of up to VND 13 trillion. If it proceeds, existing shareholders may need to subscribe to maintain ownership.",
+        "cn": "越南航空正准备最多13万亿越南盾的第二轮融资。若实施，现有股东可能需要认购以维持持股比例。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "HOSE gỡ hạn chế giao dịch cổ phiếu HVN sau khi Vietnam Airlines phục hồi tài chính",
+          "date": "2026-07-14",
+          "url": "https://vneconomy.vn/hose-go-han-che-giao-dich-co-phieu-hvn-sau-khi-vietnam-airlines-phuc-hoi-tai-chinh.htm"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Vietnam Airlines to pay dividends after accumulated losses are fully cleared: chairman",
+          "date": "2026-06-29",
+          "url": "https://theinvestor.vn/vietnam-airlines-to-pay-dividends-after-accumulated-losses-are-fully-cleared-chairman-d19420.html"
+        }
+      ]
+    }
+  ]
+}

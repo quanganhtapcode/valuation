@@ -1,0 +1,176 @@
+{
+  "symbol": "VIF",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi liên doanh, liên kết cả năm 2027 thấp hơn mức 231 tỷ đồng của 9 tháng 2026 sẽ làm yếu luận điểm.",
+        "en": "Full-year 2027 joint venture income below 9M 2026's VND 231 bn would weaken the thesis.",
+        "cn": "若2027年全年合营联营收益低于2026年前九个月的2310亿越南盾，论点将减弱。"
+      },
+      "title": {
+        "vi": "Lãi từ liên doanh, nòng cốt là Yamaha, phục hồi mạnh",
+        "en": "Joint venture income, led by Yamaha, rebounds",
+        "cn": "以雅马哈为主的合资收益大幅回升"
+      },
+      "text": {
+        "vi": "Phần lãi từ công ty liên doanh, liên kết đạt 231 tỷ đồng trong 9 tháng 2026, so với 100 tỷ đồng cùng kỳ. Nhà máy Yamaha Motor Việt Nam từng dừng tháng 10–11/2025 do ngập; hoạt động bình thường trở lại hỗ trợ lợi nhuận 2027.",
+        "en": "Share of joint venture and associate profit reached VND 231 bn in 9M 2026 against VND 100 bn a year earlier. Yamaha Motor Vietnam's plant was halted by flooding in October–November 2025; normal operation supports 2027 earnings.",
+        "cn": "2026年前九个月合营及联营收益2310亿越南盾，上年同期为1000亿越南盾。雅马哈越南工厂曾因洪水于2025年10至11月停产，恢复正常运营将支撑2027年盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinafor",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "url": "https://vinafor.com.vn/upload/files/BCTC-Q3-2026/VI_BaoCaoTaiChinhHopNhat_Q3_2026.pdf",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Vinafor",
+          "title": "Report on production and business results, term 2021-2026, and 2026 plan (AGM 2026)",
+          "url": "https://vinafor.com.vn/upload/files/DHDCD2026/TL29042026/EN_29042026/EN_BC%20SXKD%20%C4%90H%C4%90C%C4%90%20nhi%E1%BB%87m%20k%E1%BB%B3%202026-2031%20(EN).pdf",
+          "date": "2026-04-29"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức năm 2026 được duyệt chi dưới 7,5% sẽ làm yếu luận điểm.",
+        "en": "A 2026 dividend paid below 7.5% would weaken the thesis.",
+        "cn": "若2026年实际分红低于7.5%，论点将减弱。"
+      },
+      "title": {
+        "vi": "Tiền gửi dồi dào, ít nợ đỡ cổ tức và đầu tư",
+        "en": "Ample cash and low debt support dividends",
+        "cn": "现金充裕、负债低，支撑分红与投资"
+      },
+      "text": {
+        "vi": "Cuối quý III/2026, tiền và đầu tư đến đáo hạn ngắn hạn khoảng 2.342 tỷ đồng, trong khi tổng nợ phải trả chỉ 493 tỷ đồng trên tài sản 5.707 tỷ đồng. Công ty dự kiến nâng cổ tức 2026 lên 7,5% và đầu tư 279 tỷ đồng trong năm.",
+        "en": "At end-Q3 2026, cash and short-term held-to-maturity investments were about VND 2,342 bn, while total liabilities were only VND 493 bn on VND 5,707 bn of assets. The 2026 plan raises the dividend to 7.5% and invests VND 279 bn.",
+        "cn": "2026年三季度末现金及短期持有至到期投资约23420亿越南盾，总资产57070亿越南盾中负债仅4930亿越南盾。公司计划将2026年分红提高到7.5%，并投资2790亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinafor",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "url": "https://vinafor.com.vn/upload/files/BCTC-Q3-2026/VI_BaoCaoTaiChinhHopNhat_Q3_2026.pdf",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Vinafor",
+          "title": "Report on production and business results, term 2021-2026, and 2026 plan (AGM 2026)",
+          "url": "https://vinafor.com.vn/upload/files/DHDCD2026/TL29042026/EN_29042026/EN_BC%20SXKD%20%C4%90H%C4%90C%C4%90%20nhi%E1%BB%87m%20k%E1%BB%B3%202026-2031%20(EN).pdf",
+          "date": "2026-04-29"
+        },
+        {
+          "publisher": "Tâm An Chứng Khoán",
+          "title": "VIF quý III/2026: đọc báo cáo tài chính",
+          "url": "https://tamanchungkhoan.vn/phan-tich/vif-quy-3-2026-lai-truoc-thue-430-0-ty-ban-hang-sau-chi-phi-49-7-ty-giai-ma-mo-hinh-kinh-doanh-190",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu hợp nhất 2026 dưới 2.495 tỷ đồng hoặc 2027 không tăng sẽ làm yếu luận điểm.",
+        "en": "2026 revenue below VND 2,495 bn, or no growth in 2027, would weaken the thesis.",
+        "cn": "若2026年收入低于24950亿越南盾或2027年不增长，论点将减弱。"
+      },
+      "title": {
+        "vi": "Rừng chứng chỉ và chế biến gỗ mở rộng doanh thu",
+        "en": "Certified forests and wood processing add sales",
+        "cn": "认证林与木材加工扩大收入"
+      },
+      "text": {
+        "vi": "Vinafor có khoảng 23.300 ha rừng trong phạm vi chứng chỉ FSC năm 2026, giúp đáp ứng quy định chống phá rừng của EU. Công ty đặt mục tiêu doanh thu hợp nhất 2.495 tỷ đồng năm 2026, tăng 10%, và 2.787 tỷ đồng vào 2028.",
+        "en": "Vinafor has about 23,300 hectares of forest under FSC certification in 2026, helping meet EU deforestation rules. It targets consolidated revenue of VND 2,495 bn in 2026, up 10%, and VND 2,787 bn in 2028.",
+        "cn": "Vinafor 2026年FSC认证林面积约2.33万公顷，有助于满足欧盟零毁林法规。公司目标2026年合并收入24950亿越南盾、增长10%，2028年达27870亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinafor",
+          "title": "Vinafor mở rộng diện tích rừng được chứng nhận FSC",
+          "url": "https://vinafor.com.vn/tin-tuc-vinafor/vinafor-mo-rong-dien-tich-rung-duoc-chung-nhan-fsc%C2%AE-61517.html",
+          "date": "2026-10-15"
+        },
+        {
+          "publisher": "Vinafor",
+          "title": "Report on production and business results, term 2021-2026, and 2026 plan (AGM 2026)",
+          "url": "https://vinafor.com.vn/upload/files/DHDCD2026/TL29042026/EN_29042026/EN_BC%20SXKD%20%C4%90H%C4%90C%C4%90%20nhi%E1%BB%87m%20k%E1%BB%B3%202026-2031%20(EN).pdf",
+          "date": "2026-04-29"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phụ thuộc Yamaha khi xe máy điện lấn thị phần",
+        "en": "Reliance on Yamaha as electric bikes gain share",
+        "cn": "依赖雅马哈而电动摩托抢占市场"
+      },
+      "text": {
+        "vi": "Doanh số Yamaha tại Việt Nam giảm 17,3% năm 2025 và bị VinFast vượt qua; thị phần tiếp tục mất sẽ kéo giảm nguồn lãi liên doanh.",
+        "en": "Yamaha's Vietnam sales fell 17.3% in 2025 and VinFast overtook it; further share loss would cut joint venture income.",
+        "cn": "雅马哈2025年在越南销量下降17.3%并被VinFast超越；份额继续流失将削减合资收益。"
+      },
+      "sources": [
+        {
+          "publisher": "Thanh Niên",
+          "title": "VinFast vượt Yamaha về doanh số bán xe máy tại Việt Nam",
+          "url": "https://thanhnien.vn/vinfast-vuot-yamaha-ve-doanh-so-ban-xe-may-tai-viet-nam-185260126210244212.htm",
+          "date": "2026-01-27"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận quý III có khoản thanh lý một lần",
+        "en": "Q3 profit included a one-off disposal gain",
+        "cn": "三季度利润含一次性处置收益"
+      },
+      "text": {
+        "vi": "Lãi sau thuế hợp nhất quý III/2026 tăng 36,4%, một phần nhờ hơn 51 tỷ đồng lãi trước thuế từ thanh lý khoản đầu tư tài chính. Khoản lãi này khó lặp lại hằng năm.",
+        "en": "Consolidated Q3 2026 net profit rose 36.4%, helped by more than VND 51bn in pre-tax gains from disposing of a financial investment. Such gains are unlikely to recur every year.",
+        "cn": "2026年三季度合并税后利润增长36.4%，部分得益于超过510亿越南盾的金融投资处置税前收益。此类收益难以每年重复。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinafor",
+          "title": "Giải trình chênh lệch lợi nhuận sau thuế quý III/2026",
+          "url": "https://vinafor.com.vn/upload/files/BCTC-Q3-2026/VI_GiaiTrinhLienQuanDenBCTC_Q3_2026.pdf",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Tâm An Chứng Khoán",
+          "title": "VIF quý III/2026: đọc báo cáo tài chính",
+          "url": "https://tamanchungkhoan.vn/phan-tich/vif-quy-3-2026-lai-truoc-thue-430-0-ty-ban-hang-sau-chi-phi-49-7-ty-giai-ma-mo-hinh-kinh-doanh-190",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bão lũ và vướng mắc đất đai ở mảng rừng",
+        "en": "Storms and land problems in forestry",
+        "cn": "林业面临风灾水患与土地问题"
+      },
+      "text": {
+        "vi": "Thiên tai cuối 2025 gây thiệt hại rừng, khiến kế hoạch trồng mới 2026 giảm còn 2.999 ha, khai thác còn 2.806 ha; hồ sơ đất nhiều nơi còn vướng.",
+        "en": "Late-2025 storms damaged forests, cutting the 2026 planting plan to 2,999 ha and harvesting to 2,806 ha, while land paperwork remains unresolved in places.",
+        "cn": "2025年下半年风灾水患损毁林地，2026年造林计划降至2999公顷、采伐降至2806公顷，部分土地手续仍未解决。"
+      },
+      "sources": [
+        {
+          "publisher": "Vinafor",
+          "title": "Report on production and business results, term 2021-2026, and 2026 plan (AGM 2026)",
+          "url": "https://vinafor.com.vn/upload/files/DHDCD2026/TL29042026/EN_29042026/EN_BC%20SXKD%20%C4%90H%C4%90C%C4%90%20nhi%E1%BB%87m%20k%E1%BB%B3%202026-2031%20(EN).pdf",
+          "date": "2026-04-29"
+        }
+      ]
+    }
+  ]
+}

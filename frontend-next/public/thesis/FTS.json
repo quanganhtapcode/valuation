@@ -1,0 +1,164 @@
+{
+  "symbol": "FTS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi chênh lệch giữa lãi cho vay và lãi vay. Thu hẹp dưới 5,2 điểm phần trăm trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track the spread between lending and borrowing rates. Below 5.2 points in 2027 would weaken the thesis.",
+        "cn": "跟踪融资利率与借款利率之差。2027年低于5.2个百分点将削弱论点。"
+      },
+      "title": {
+        "vi": "Chênh lệch lãi cho vay rộng hơn năm trước",
+        "en": "The lending spread is wider than a year ago",
+        "cn": "融资利差较上年扩大"
+      },
+      "text": {
+        "vi": "Lãi suất cho vay ký quỹ bình quân đạt khoảng 12% trong quý 3/2026, lãi vay bình quân khoảng 6%; một năm trước là 9,6% và 4,4%. Cho vay mang về 185,7 tỷ đồng, 68% doanh thu quý, và là trụ đỡ lợi nhuận bước sang 2027.",
+        "en": "The average margin lending rate was about 12% in Q3 2026 against a funding cost of about 6%, versus 9.6% and 4.4% a year earlier. Lending brought VND 185.7 bn, 68% of quarterly revenue, and anchors profit into 2027.",
+        "cn": "2026年第三季度融资平均利率约12%，借款成本约6%，上年同期分别为9.6%和4.4%。融资收入1857亿越南盾，占当季收入68%，是进入2027年的利润支柱。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Chứng khoán FPT (FTS): cập nhật KQKD Q3/2026",
+          "date": "2026-11-03",
+          "url": "https://finance.vietstock.vn/downloadedoc/22820"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ cho vay. Nếu đến cuối 2027 vẫn quanh hoặc dưới 6.027 tỷ đồng, dư địa không được tận dụng.",
+        "en": "Track the loan book. Still at or below VND 6,027 bn at end-2027 would mean the room goes unused.",
+        "cn": "跟踪贷款余额。若2027年末仍在6.027万亿越南盾或以下，说明空间未被利用。"
+      },
+      "title": {
+        "vi": "Đòn bẩy thấp cho phép cho vay mở rộng trở lại",
+        "en": "Low leverage leaves room to grow lending again",
+        "cn": "低杠杆为融资重新扩张留出空间"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, dư nợ cho vay 6.027 tỷ đồng bằng 1,35 lần vốn chủ sở hữu 4.468 tỷ, thấp hơn trần 2 lần, tương ứng dư địa khoảng 2.900 tỷ. Khi thanh khoản phục hồi trong 2027, công ty có thể giải ngân thêm mà không cần gọi vốn mới.",
+        "en": "At end-Q3 2026 loans of VND 6,027 bn were 1.35 times equity of VND 4,468 bn, below the 2x cap, leaving about VND 2,900 bn of room. If liquidity recovers in 2027, lending can grow without raising new capital.",
+        "cn": "2026年第三季度末贷款6.027万亿越南盾，为净资产4.468万亿的1.35倍，低于2倍上限，尚有约2.9万亿空间。若2027年成交回暖，无需募资即可增加放贷。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Chứng khoán FPT (FTS): cập nhật KQKD Q3/2026",
+          "date": "2026-11-03",
+          "url": "https://finance.vietstock.vn/downloadedoc/22820"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi cổ tức và lãi từ danh mục năm 2027. Dưới mức 266 tỷ đồng của 9 tháng 2026 sẽ làm yếu luận điểm.",
+        "en": "Track 2027 dividend and interest income. Below the VND 266 bn of 9M 2026 would weaken the thesis.",
+        "cn": "跟踪2027年股息利息收入。低于2026年前9个月的2660亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Trái phiếu và tiền gửi tạo thu nhập đều hơn",
+        "en": "Bonds and deposits provide steadier income",
+        "cn": "债券与存款带来更稳定收入"
+      },
+      "text": {
+        "vi": "Danh mục FVTPL đạt 5.124 tỷ đồng cuối quý 3/2026, gồm khoảng 2.760 tỷ trái phiếu và hơn 2.000 tỷ tiền gửi, chứng chỉ tiền gửi. Cổ tức và lãi từ danh mục đạt 266 tỷ sau 9 tháng, gấp 4 lần, giảm phụ thuộc vào môi giới.",
+        "en": "The FVTPL book was VND 5,124 bn at end-Q3 2026, including about VND 2,760 bn of bonds and over VND 2,000 bn of deposits. Its dividend and interest income reached VND 266 bn in nine months, four times higher, reducing reliance on brokerage.",
+        "cn": "2026年第三季度末FVTPL组合5.124万亿越南盾，其中债券约2.76万亿，存款及存单超2万亿。前9个月股息利息收入2660亿，为上年4倍，降低了对经纪业务的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "FPTS: Lợi nhuận quý III giảm 35%, doanh thu môi giới lao dốc gần 76%",
+          "date": "2026-10-25",
+          "url": "https://vietnamfinance.vn/fpts-loi-nhuan-quy-iii-giam-35-doanh-thu-moi-gioi-lao-doc-gan-76-d152612.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Cổ phiếu FPTS tăng trần từ đáy 3 năm: Nội lực hay áp lực phía sau bức tranh tăng trưởng?",
+          "date": "2026-12-22",
+          "url": "https://nguoiquansat.vn/co-phieu-fpts-tang-tran-tu-day-3-nam-noi-luc-hay-ap-luc-phia-sau-buc-tranh-tang-truong-334733.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Doanh thu môi giới lao dốc và phải giảm phí",
+        "en": "Brokerage revenue has collapsed despite fee cuts",
+        "cn": "经纪收入大跌且需降费"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới quý 3/2026 giảm 75,9% còn 19,6 tỷ đồng; công ty đã hạ phí để giữ khách trong khi đối thủ tăng vốn mạnh.",
+        "en": "Q3 2026 brokerage revenue fell 75.9% to VND 19.6 bn; the firm has cut fees to keep clients while rivals raise large amounts of capital.",
+        "cn": "2026年第三季度经纪收入降75.9%至196亿越南盾；公司降费留客，而同业在大举增资。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Chứng khoán FPT (FTS): cập nhật KQKD Q3/2026",
+          "date": "2026-11-03",
+          "url": "https://finance.vietstock.vn/downloadedoc/22820"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "FPTS: Lợi nhuận quý III giảm 35%, doanh thu môi giới lao dốc gần 76%",
+          "date": "2026-10-25",
+          "url": "https://vietnamfinance.vn/fpts-loi-nhuan-quy-iii-giam-35-doanh-thu-moi-gioi-lao-doc-gan-76-d152612.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dư nợ cho vay đã co lại đáng kể",
+        "en": "The loan book has shrunk considerably",
+        "cn": "融资余额明显收缩"
+      },
+      "text": {
+        "vi": "Dư nợ cho vay giảm từ 8.896 tỷ đồng cuối quý 3/2025 còn 6.027 tỷ một năm sau; nếu tiếp tục mất khách, doanh thu chủ lực sẽ giảm.",
+        "en": "Loans fell from VND 8,896 bn at end-Q3 2025 to VND 6,027 bn a year later; further client losses would cut the main revenue line.",
+        "cn": "贷款余额由2025年第三季度末的8.896万亿越南盾降至一年后的6.027万亿；若客户继续流失，主要收入将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTCP Chứng khoán FPT (FTS): cập nhật KQKD Q3/2026",
+          "date": "2026-11-03",
+          "url": "https://finance.vietstock.vn/downloadedoc/22820"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu May Sông Hồng làm lợi nhuận dao động",
+        "en": "The May Song Hong stake makes profit swing",
+        "cn": "May Song Hong持股使利润波动"
+      },
+      "text": {
+        "vi": "Khoản MSH giá gốc khoảng 11 tỷ đồng được ghi 357,6 tỷ cuối quý 3/2026, khoảng 8% vốn chủ; giá MSH giảm sẽ ghi thẳng vào kết quả quý.",
+        "en": "The MSH stake, cost about VND 11 bn, was carried at VND 357.6 bn at end-Q3 2026, about 8% of equity; a price fall hits quarterly results.",
+        "cn": "MSH持股成本约110亿越南盾，2026年第三季度末账面3576亿，约占净资产8%；股价下跌将直接计入季度业绩。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "FPTS: Lợi nhuận quý III giảm 35%, doanh thu môi giới lao dốc gần 76%",
+          "date": "2026-10-25",
+          "url": "https://vietnamfinance.vn/fpts-loi-nhuan-quy-iii-giam-35-doanh-thu-moi-gioi-lao-doc-gan-76-d152612.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Cổ phiếu FPTS tăng trần từ đáy 3 năm: Nội lực hay áp lực phía sau bức tranh tăng trưởng?",
+          "date": "2026-12-22",
+          "url": "https://nguoiquansat.vn/co-phieu-fpts-tang-tran-tu-day-3-nam-noi-luc-hay-ap-luc-phia-sau-buc-tranh-tang-truong-334733.html"
+        }
+      ]
+    }
+  ]
+}

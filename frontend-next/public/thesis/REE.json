@@ -1,0 +1,164 @@
+{
+  "symbol": "REE",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi vận hành thương mại Duyên Hải 2 và 3; chưa vận hành trong nửa đầu 2027 làm yếu luận điểm.",
+        "en": "Track Duyen Hai 2 and 3 commercial operation; none by mid-2027 weakens the thesis.",
+        "cn": "跟踪沿海2、3号商业运营；若2027年上半年仍未投运则削弱论点。"
+      },
+      "title": {
+        "vi": "Điện gió mới tăng doanh thu năng lượng từ 2027",
+        "en": "New wind farms raise power revenue from 2027",
+        "cn": "新增风电自2027年起提升电力收入"
+      },
+      "text": {
+        "vi": "Duyên Hải 2 và 3, tổng 128 MW, hoàn thiện cuối 2026 và được dự báo mang về khoảng 800 tỷ đồng doanh thu mỗi năm từ 2027. Cụm Phú Cường, vốn trên 9.000 tỷ đồng, là bước tiếp theo với doanh thu kỳ vọng hơn 1.100 tỷ đồng mỗi năm.",
+        "en": "Duyen Hai 2 and 3, 128 MW in total, are being completed in late 2026 and are forecast to bring about VND 800 bn a year from 2027. The Phu Cuong cluster, over VND 9,000 bn of investment, follows with more than VND 1,100 bn a year expected.",
+        "cn": "合计128兆瓦的沿海2、3号风电2026年底完工，预计自2027年起年收入约8000亿越南盾。投资超9万亿越南盾的富强风电群接续推进，预期年收入超1.1万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "REE: Chu kỳ thuận lợi của mảng phi năng lượng",
+          "date": "2026-09-15",
+          "url": "https://finance.vietstock.vn/downloadedoc/22213"
+        },
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "REE lãi ròng 9 tháng vượt 2.100 tỷ đồng",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/cong-ty-co-phan-co-dien-lanh-ree-lai-rong-9-thang-vuot-2-100-ty-dong-day-manh-giai-ngan-du-an-nang-luong.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu cơ điện 2027; thấp hơn khoảng 4.500 tỷ đồng làm yếu luận điểm.",
+        "en": "Track 2027 M&E revenue; below about VND 4,500 bn weakens the thesis.",
+        "cn": "跟踪2027年机电收入；若低于约4.5万亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Hợp đồng cơ điện ký mới cao kéo doanh thu 2027",
+        "en": "Record M&E orders support 2027 revenue",
+        "cn": "机电新签订单高增支撑2027年收入"
+      },
+      "text": {
+        "vi": "9 tháng 2026, giá trị hợp đồng cơ điện ký mới đạt 9.069 tỷ đồng, gấp 2,7 lần cùng kỳ, gồm cả các dự án lớn như trung tâm dữ liệu. Doanh thu mảng này được dự báo đạt khoảng 5.200 tỷ đồng năm 2027, tăng 15%.",
+        "en": "New M&E contracts reached VND 9,069 bn in 9M 2026, 2.7 times a year earlier, including large work such as data centres. Segment revenue is forecast at about VND 5,200 bn in 2027, up 15%.",
+        "cn": "2026年前九个月机电新签合同9.069万亿越南盾，为上年同期2.7倍，含数据中心等大型项目。预计该板块2027年收入约5.2万亿越南盾，增长15%。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "REE báo doanh thu cao nhất lịch sử, mảng bất động sản đi lùi",
+          "date": "2026-10-30",
+          "url": "https://cafef.vn/co-dien-lanh-ree-bao-doanh-thu-cao-nhat-lich-su-mang-bds-di-lui-188261030081005122.chn"
+        },
+        {
+          "publisher": "KBSV",
+          "title": "REE: Chu kỳ thuận lợi của mảng phi năng lượng",
+          "date": "2026-09-15",
+          "url": "https://finance.vietstock.vn/downloadedoc/22213"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tỷ lệ lấp đầy E.town 6; dưới 68% trong 2027 làm yếu luận điểm.",
+        "en": "Track E.town 6 occupancy; below 68% in 2027 weakens the thesis.",
+        "cn": "跟踪E.town 6出租率；若2027年低于68%则削弱论点。"
+      },
+      "title": {
+        "vi": "E.town 6 lấp đầy dần tăng thu nhập cho thuê",
+        "en": "Filling E.town 6 lifts recurring rental income",
+        "cn": "E.town 6出租率提升增加租金收入"
+      },
+      "text": {
+        "vi": "REE có khoảng 182.000 m² văn phòng cho thuê. Tỷ lệ lấp đầy bình quân của E.town 6 được dự báo tăng từ 68% năm 2026 lên 85% năm 2027, đưa doanh thu cho thuê văn phòng lên khoảng 1.400 tỷ đồng.",
+        "en": "REE has about 182,000 m² of offices for lease. Average occupancy at E.town 6 is forecast to rise from 68% in 2026 to 85% in 2027, taking office rental revenue to about VND 1,400 bn.",
+        "cn": "REE拥有约18.2万平方米可出租办公面积。预计E.town 6平均出租率由2026年的68%升至2027年的85%，带动写字楼租金收入至约1.4万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "REE: Chu kỳ thuận lợi của mảng phi năng lượng",
+          "date": "2026-09-15",
+          "url": "https://finance.vietstock.vn/downloadedoc/22213"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "El Nino làm giảm sản lượng thủy điện",
+        "en": "El Nino cuts hydropower output",
+        "cn": "厄尔尼诺削减水电出力"
+      },
+      "text": {
+        "vi": "Sản lượng thủy điện quý 2/2026 giảm 23%, và mưa tại Tây Nguyên – Nam Bộ cuối 2026 được dự báo thấp hơn trung bình 20–40%.",
+        "en": "Hydropower output fell 23% in Q2 2026, and late-2026 rainfall in the Central Highlands and the south is forecast 20–40% below average.",
+        "cn": "2026年二季度水电发电量降23%，预计2026年末西原和南部降雨较常年偏少20%至40%。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "REE: Chu kỳ thuận lợi của mảng phi năng lượng",
+          "date": "2026-09-15",
+          "url": "https://finance.vietstock.vn/downloadedoc/22213"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bán dự án bất động sản chững lại",
+        "en": "Property development sales have stalled",
+        "cn": "房地产开发销售停滞"
+      },
+      "text": {
+        "vi": "Doanh thu phát triển dự án 9 tháng 2026 gần như bằng không (khoảng 1 tỷ đồng, cùng kỳ 175 tỷ) do The Light Square chưa ghi nhận thêm.",
+        "en": "Development revenue was almost nil in 9M 2026, about VND 1 bn against 175 bn, with no further sales booked at The Light Square.",
+        "cn": "2026年前九个月开发收入仅约10亿越南盾（上年同期1750亿），The Light Square未新增确认销售。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "REE báo doanh thu cao nhất lịch sử, mảng bất động sản đi lùi",
+          "date": "2026-10-30",
+          "url": "https://cafef.vn/co-dien-lanh-ree-bao-doanh-thu-cao-nhat-lich-su-mang-bds-di-lui-188261030081005122.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn đầu tư điện gió lớn",
+        "en": "Heavy wind-power spending",
+        "cn": "风电投资支出庞大"
+      },
+      "text": {
+        "vi": "Vay nợ khoảng 11.465 tỷ đồng và chi phí dở dang tăng gấp đôi lên 4.857 tỷ; dự án chậm sẽ tăng chi phí lãi trước khi có doanh thu.",
+        "en": "Borrowings are about VND 11,465 bn and construction in progress doubled to 4,857 bn; delays would add interest costs before revenue starts.",
+        "cn": "借款约11.465万亿越南盾，在建工程翻倍至4.857万亿；项目延期将在产生收入前推高利息支出。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "REE báo doanh thu cao nhất lịch sử, mảng bất động sản đi lùi",
+          "date": "2026-10-30",
+          "url": "https://cafef.vn/co-dien-lanh-ree-bao-doanh-thu-cao-nhat-lich-su-mang-bds-di-lui-188261030081005122.chn"
+        },
+        {
+          "publisher": "Doanh nhân - Báo Pháp luật",
+          "title": "REE lãi ròng 9 tháng vượt 2.100 tỷ đồng",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/cong-ty-co-phan-co-dien-lanh-ree-lai-rong-9-thang-vuot-2-100-ty-dong-day-manh-giai-ngan-du-an-nang-luong.html"
+        }
+      ]
+    }
+  ]
+}

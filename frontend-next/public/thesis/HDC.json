@@ -1,0 +1,150 @@
+{
+  "symbol": "HDC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh số ký bán. Dưới 1.000 tỷ đồng trong 2027 làm yếu luận điểm.",
+        "en": "Track contracted sales. Under VND 1,000 bn in 2027 would weaken the thesis.",
+        "cn": "跟踪签约销售额。若2027年低于1万亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "The Light City là nguồn bán hàng chủ lực từ 2026",
+        "en": "The Light City is the main sales source from 2026",
+        "cn": "The Light City是2026年起的主力销售来源"
+      },
+      "text": {
+        "vi": "Dự án khoảng 49 ha tại Vũng Tàu chuẩn bị mở bán đợt 3 trong 2026; giai đoạn 2 gần 22 ha dự kiến triển khai từ 2027. Doanh số bán bất động sản toàn công ty được dự báo đạt 1.100 tỷ đồng năm 2026 và 1.600 tỷ năm 2027.",
+        "en": "The roughly 49 ha Vung Tau project is preparing its third sales round in 2026, and the near-22 ha second phase is due to start from 2027. Company-wide contracted property sales are forecast at VND 1,100 bn in 2026 and VND 1,600 bn in 2027.",
+        "cn": "头顿约49公顷项目拟于2026年推出第三批房源，近22公顷的二期预计2027年起实施。公司房产签约销售额预计2026年达1.1万亿越南盾，2027年达1.6万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamBiz",
+          "title": "TP.HCM cho phép Hodeco chuyển hơn 4.000 m² đất làm dự án nhà ở",
+          "date": "2026-10-16",
+          "url": "https://vietnambiz.vn/tp-hcm-cho-phep-hodeco-chuyen-hon-4000-m2-dat-lam-du-an-nha-o-202610168162116.htm"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "HDC: cập nhật – The Light City giai đoạn 1, Eco Home 1",
+          "date": "2026-01-09",
+          "url": "https://finance.vietstock.vn/downloadedoc/18591"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi người mua và tiền thu về. Chưa ký hợp đồng đến cuối 2027 làm yếu luận điểm.",
+        "en": "Track the buyer and cash received. No signed contract by end-2027 weakens the thesis.",
+        "cn": "跟踪买方与回款。若2027年底仍未签约则削弱论点。"
+      },
+      "title": {
+        "vi": "Chuyển nhượng Seavillage có thể mang về khoản lãi lớn",
+        "en": "The Seavillage transfer could bring a large gain",
+        "cn": "转让Seavillage有望带来可观收益"
+      },
+      "text": {
+        "vi": "HĐQT đã thông qua nguyên tắc chuyển nhượng toàn bộ dự án Hodeco Seavillage, khoảng 2,58 ha, với giá 1.050 tỷ đồng, gấp khoảng 28 lần chi phí dở dang 37,4 tỷ tại 30/6/2026. Khi hoàn tất, giao dịch bổ sung lãi và tiền cho các dự án nhà ở.",
+        "en": "The board approved in principle the transfer of the whole 2.58 ha Hodeco Seavillage project for VND 1,050 bn, about 28 times the VND 37.4 bn of costs carried at 30 June 2026. Completion would add profit and cash for the housing projects.",
+        "cn": "董事会原则上同意以1.05万亿越南盾整体转让约2.58公顷的Hodeco Seavillage项目，约为2026年6月30日在建成本374亿越南盾的28倍。交易完成将为住宅项目增加利润和现金。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Chuyển nhượng dự án Seavillage giá 1.050 tỷ đồng",
+          "date": "2026-10-06",
+          "url": "https://doanhnhan.baophapluat.vn/chuyen-nhuong-du-an-seavillage-gia-1-050-ty-dong-hodeco-hdc-thu-ve-gap-28-lan-gia-tri-so-sach.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số căn bàn giao. Chưa bàn giao đáng kể trong 2027 làm yếu luận điểm.",
+        "en": "Track units handed over. No material handovers in 2027 would weaken the thesis.",
+        "cn": "跟踪交付套数。若2027年无实质交付则削弱论点。"
+      },
+      "title": {
+        "vi": "Nhà ở xã hội Ecotown Phú Mỹ thêm nguồn bàn giao",
+        "en": "Ecotown Phu My social housing adds handovers",
+        "cn": "Ecotown Phu My保障房增加交付来源"
+      },
+      "text": {
+        "vi": "Cụm 870 căn hộ xã hội tại Ecotown Phú Mỹ đã cất nóc block Eco Home 1 cuối 2025, lịch bàn giao 2026-2028. Phân khúc giá vừa túi tiền này được dự báo đóng góp khoảng 35% doanh thu bất động sản năm 2027.",
+        "en": "Of the 870 social apartments planned at Ecotown Phu My, the Eco Home 1 block topped out at end-2025, with handovers scheduled for 2026–2028. This affordable segment is forecast to supply about 35% of 2027 property revenue.",
+        "cn": "Ecotown Phu My规划870套保障性公寓，其中Eco Home 1楼栋于2025年底封顶，计划2026至2028年交付。该平价产品预计贡献2027年房地产收入约35%。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "HDC: cập nhật – The Light City giai đoạn 1, Eco Home 1",
+          "date": "2026-01-09",
+          "url": "https://finance.vietstock.vn/downloadedoc/18591"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tiền mặt rất mỏng trong khi nợ vay còn lớn",
+        "en": "Very thin cash against sizeable debt",
+        "cn": "现金极薄而债务仍高"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền chỉ khoảng 20,6 tỷ đồng, vay và trái phiếu khoảng 2.087 tỷ, dòng tiền kinh doanh 9 tháng âm hơn 534 tỷ đồng.",
+        "en": "At end-Q3 2026 cash was only about VND 20.6 bn, loans and bonds about VND 2,087 bn, and nine-month operating cash flow below minus VND 534 bn.",
+        "cn": "2026年第三季度末现金仅约206亿越南盾，贷款及债券约2.087万亿越南盾，前9个月经营现金流净流出超5340亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnFinance",
+          "title": "Hodeco đạt hơn 459 tỷ đồng doanh thu sau 9 tháng",
+          "url": "https://vnfinance.vn/hodeco-dat-hon-459-ty-dong-doanh-thu-sau-9-thang-tang-63-74088.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc chuyển nhượng, bàn giao còn yếu",
+        "en": "Profit relies on asset sales while handovers stay weak",
+        "cn": "利润依赖资产转让，交付仍弱"
+      },
+      "text": {
+        "vi": "Lãi 9 tháng 2026 giảm gần 73%, mới đạt 33,5% kế hoạch; doanh thu bất động sản quý 3 chỉ khoảng 11,6 tỷ đồng và lỗ gộp.",
+        "en": "Nine-month 2026 profit fell nearly 73% to 33.5% of plan; Q3 property revenue was only about VND 11.6 bn, with a gross loss.",
+        "cn": "2026年前9个月利润下降近73%，仅完成计划的33.5%；第三季度房地产收入仅约116亿越南盾且毛亏。"
+      },
+      "sources": [
+        {
+          "publisher": "VnFinance",
+          "title": "Hodeco đạt hơn 459 tỷ đồng doanh thu sau 9 tháng",
+          "url": "https://vnfinance.vn/hodeco-dat-hon-459-ty-dong-doanh-thu-sau-9-thang-tang-63-74088.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chuyển đổi trái phiếu làm pha loãng cổ phiếu",
+        "en": "Bond conversion dilutes shareholders",
+        "cn": "可转债转股摊薄股权"
+      },
+      "text": {
+        "vi": "Đợt chuyển đổi tháng 12/2026 thêm khoảng 19,98 triệu cổ phiếu, người sở hữu nhận trong tháng 1-2/2027.",
+        "en": "The December 2026 conversion adds about 19.98 million shares, to be delivered to holders in January–February 2027.",
+        "cn": "2026年12月转股新增约1998万股，持有人将于2027年1至2月收到。"
+      },
+      "sources": [
+        {
+          "publisher": "FireAnt",
+          "title": "Hodeco hoàn tất phát hành gần 20 triệu cổ phiếu để chuyển đổi trái phiếu",
+          "date": "2026-12-25",
+          "url": "https://fireant.vn/bai-viet/hdc-hodeco-hoan-tat-phat-hanh-gan-20-trieu-co-phieu-de-chuyen-doi-trai-phieu/43310600"
+        }
+      ]
+    }
+  ]
+}

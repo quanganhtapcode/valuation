@@ -1,0 +1,164 @@
+{
+  "symbol": "BAB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu nhập lãi thuần năm 2027; không tăng so cùng kỳ sẽ làm yếu luận điểm.",
+        "en": "Track 2027 net interest income; no year-on-year growth would weaken the thesis.",
+        "cn": "跟踪2027年净利息收入；若同比无增长，论点削弱。"
+      },
+      "title": {
+        "vi": "Cho vay mở rộng đưa thu nhập lãi thuần tăng 19%",
+        "en": "Loan growth lifted net interest income 19%",
+        "cn": "贷款扩张带动净利息收入增长19%"
+      },
+      "text": {
+        "vi": "Thu nhập lãi thuần 9 tháng 2026 đạt 2.933 tỷ đồng, tăng 19%; dư nợ cho vay đạt 138.333 tỷ đồng, tăng 9% so với đầu năm. Kế hoạch cả năm là tăng dư nợ 8-12%, tạo nền tài sản sinh lãi lớn hơn cho 2027.",
+        "en": "Net interest income rose 19% to VND 2,933 bn in the first nine months of 2026, and customer loans reached VND 138,333 bn, up 9% year to date. The full-year plan of 8–12% loan growth builds a larger earning base for 2027.",
+        "cn": "2026年前9个月净利息收入2.933万亿越南盾，增长19%；客户贷款138.333万亿越南盾，较年初增长9%。全年计划贷款增长8%至12%，为2027年扩大生息资产。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Bac A Bank giữ đà tăng lợi nhuận nhờ giảm dự phòng",
+          "url": "https://mekongasean.vn/bac-a-bank-giu-da-tang-loi-nhuan-nho-giam-du-phong-61398.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "ĐHĐCĐ Bac A Bank: Mục tiêu lợi nhuận tăng từ 2-12%, hoãn chào bán cho cổ đông",
+          "url": "https://mekongasean.vn/dhdcd-bac-a-bank-muc-tieu-loi-nhuan-tang-tu-2-12-hoan-cha-o-ban-cho-co-dong-54181.html",
+          "date": "2026-04-18"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi tỷ lệ nợ xấu; vượt 1,5% trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track the NPL ratio; a reading above 1.5% in 2027 would weaken the thesis.",
+        "cn": "跟踪不良率；2027年超过1.5%将削弱论点。"
+      },
+      "title": {
+        "vi": "Nợ xấu thấp giúp kiểm soát chi phí tín dụng",
+        "en": "A low bad-loan ratio helps contain credit costs",
+        "cn": "低不良率有助于控制信用成本"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, nợ xấu là 1.645 tỷ đồng, bằng 1,19% dư nợ, dưới ngưỡng mục tiêu 1,5%. Quý 3, chi phí dự phòng giảm 63% so với cùng kỳ; nếu chất lượng nợ được giữ, áp lực trích lập lên lợi nhuận 2027 sẽ nhẹ hơn.",
+        "en": "Bad loans were VND 1,645 bn at end-Q3 2026, or 1.19% of the book, below the 1.5% ceiling. Q3 provision expense fell 63% from a year earlier; holding asset quality would ease the drag on 2027 profit.",
+        "cn": "2026年三季度末不良贷款1.645万亿越南盾，占贷款1.19%，低于1.5%的目标上限。三季度拨备支出同比下降63%；资产质量若保持，2027年利润受拨备拖累较轻。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Bac A Bank giữ đà tăng lợi nhuận nhờ giảm dự phòng",
+          "url": "https://mekongasean.vn/bac-a-bank-giu-da-tang-loi-nhuan-nho-giam-du-phong-61398.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "ĐHĐCĐ Bac A Bank: Mục tiêu lợi nhuận tăng từ 2-12%, hoãn chào bán cho cổ đông",
+          "url": "https://mekongasean.vn/dhdcd-bac-a-bank-muc-tieu-loi-nhuan-tang-tu-2-12-hoan-cha-o-ban-cho-co-dong-54181.html",
+          "date": "2026-04-18"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng dư nợ 2027; dưới 8% cho thấy vốn mới chưa được sử dụng tốt.",
+        "en": "Track 2027 loan growth; below 8% would show the new capital is underused.",
+        "cn": "跟踪2027年贷款增速；低于8%说明新增资本利用不足。"
+      },
+      "title": {
+        "vi": "Vốn mới củng cố dư địa tăng tín dụng",
+        "en": "New capital adds room to grow lending",
+        "cn": "新增资本拓宽放贷空间"
+      },
+      "text": {
+        "vi": "Tháng 6/2026, cổ tức cổ phiếu 7,5% nâng vốn điều lệ từ 10.721 lên 11.525 tỷ đồng, đồng thời ngân hàng huy động 1.435 tỷ đồng trái phiếu 7 năm được tính vào vốn cấp 2. Nguồn vốn này hỗ trợ tăng dư nợ và các tỷ lệ an toàn trong 2027.",
+        "en": "In June 2026 a 7.5% stock dividend raised charter capital from VND 10,721 bn to VND 11,525 bn, and VND 1,435 bn of seven-year bonds counting as Tier 2 capital was sold. This supports loan growth and capital ratios into 2027.",
+        "cn": "2026年6月，7.5%股票股利使注册资本由10.721万亿增至11.525万亿越南盾，并发行1.435万亿越南盾可计入二级资本的7年期债券，支持2027年放贷与资本充足。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Bac A Bank (BAB) tăng vốn điều lệ lên hơn 11.500 tỷ đồng, thu ròng nghìn tỷ từ kênh trái phiếu",
+          "url": "https://doanhnhan.baophapluat.vn/bac-a-bank-bab-tang-von-dieu-le-len-hon-11-500-ty-dong-thu-rong-nghin-ty-tu-kenh-trai-phieu.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "ĐHĐCĐ Bac A Bank: Mục tiêu lợi nhuận tăng từ 2-12%, hoãn chào bán cho cổ đông",
+          "url": "https://mekongasean.vn/dhdcd-bac-a-bank-muc-tieu-loi-nhuan-tang-tu-2-12-hoan-cha-o-ban-cho-co-dong-54181.html",
+          "date": "2026-04-18"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận cốt lõi đi xuống do chi phí tăng",
+        "en": "Core earnings are shrinking as costs rise",
+        "cn": "费用上升致核心盈利下滑"
+      },
+      "text": {
+        "vi": "Quý 3/2026, thu nhập lãi thuần giảm 4% còn chi phí hoạt động tăng 24%, khiến lợi nhuận thuần trước dự phòng giảm 28% còn 165 tỷ đồng.",
+        "en": "In Q3 2026 net interest income fell 4% while operating costs rose 24%, cutting pre-provision profit 28% to VND 165 bn.",
+        "cn": "2026年三季度净利息收入下降4%，营业费用增长24%，拨备前利润下降28%至1650亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Bac A Bank giữ đà tăng lợi nhuận nhờ giảm dự phòng",
+          "url": "https://mekongasean.vn/bac-a-bank-giu-da-tang-loi-nhuan-nho-giam-du-phong-61398.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền gửi khách hàng tăng chậm hơn cho vay",
+        "en": "Customer deposits lag loan growth",
+        "cn": "客户存款增速落后于贷款"
+      },
+      "text": {
+        "vi": "9 tháng 2026, tiền gửi chỉ tăng 2% trong khi cho vay tăng 9%, buộc ngân hàng tăng 52% vốn liên ngân hàng và 31% giấy tờ có giá, dễ đội chi phí vốn.",
+        "en": "Deposits grew just 2% against 9% loan growth in nine months of 2026, so interbank funds rose 52% and debt securities 31%, which can raise funding costs.",
+        "cn": "2026年前9个月存款仅增2%，贷款增9%，同业资金增52%、发行票据增31%，资金成本易抬升。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Bac A Bank giữ đà tăng lợi nhuận nhờ giảm dự phòng",
+          "url": "https://mekongasean.vn/bac-a-bank-giu-da-tang-loi-nhuan-nho-giam-du-phong-61398.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khó đạt kế hoạch lợi nhuận năm 2026",
+        "en": "The 2026 profit target looks stretched",
+        "cn": "2026年利润目标压力大"
+      },
+      "text": {
+        "vi": "Dự phòng 9 tháng gấp 2,1 lần cùng kỳ, lợi nhuận trước thuế chỉ tăng 2% lên 829 tỷ đồng, bằng khoảng 50-55% kế hoạch 1.500-1.650 tỷ đồng.",
+        "en": "Nine-month provisions were 2.1 times a year earlier and pre-tax profit rose only 2% to VND 829 bn, about 50–55% of the VND 1,500–1,650 bn plan.",
+        "cn": "前9个月拨备为上年同期2.1倍，税前利润仅增2%至8290亿越南盾，约完成全年计划的50%至55%。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Bac A Bank giữ đà tăng lợi nhuận nhờ giảm dự phòng",
+          "url": "https://mekongasean.vn/bac-a-bank-giu-da-tang-loi-nhuan-nho-giam-du-phong-61398.html"
+        },
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "ĐHĐCĐ Bac A Bank: Mục tiêu lợi nhuận tăng từ 2-12%, hoãn chào bán cho cổ đông",
+          "url": "https://mekongasean.vn/dhdcd-bac-a-bank-muc-tieu-loi-nhuan-tang-tu-2-12-hoan-cha-o-ban-cho-co-dong-54181.html",
+          "date": "2026-04-18"
+        }
+      ]
+    }
+  ]
+}

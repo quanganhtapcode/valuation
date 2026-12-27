@@ -1,0 +1,170 @@
+{
+  "symbol": "QTP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng điện năm 2027 xuống dưới 6,6 tỷ kWh.",
+        "en": "2027 output falls below 6.6 billion kWh.",
+        "cn": "2027年发电量低于66亿千瓦时。"
+      },
+      "title": {
+        "vi": "Nhu cầu huy động nhiệt điện cao kéo sản lượng tăng",
+        "en": "Strong coal-power dispatch lifts output",
+        "cn": "煤电调度需求旺盛带动发电量"
+      },
+      "text": {
+        "vi": "Sản lượng điện 9 tháng 2026 đạt 5,5 tỷ kWh, tăng 14%, đưa lãi sau thuế lên 600 tỷ đồng, tăng 52%. El Nino làm thủy điện giảm, nên nhiệt điện than được dự báo còn được huy động cao ít nhất đến quý II/2027.",
+        "en": "Output rose 14% to 5.5 billion kWh in 9M 2026, lifting net profit 52% to VND 600bn. With El Nino curbing hydropower, coal plants are forecast to stay heavily dispatched until at least Q2 2027.",
+        "cn": "2026年前九个月发电量增长14%至55亿千瓦时，税后利润增长52%至6000亿越南盾。厄尔尼诺压低水电出力，预计煤电高负荷调度至少持续到2027年二季度。"
+      },
+      "sources": [
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật QTP",
+          "date": "2026-10-26",
+          "url": "https://cdn.simplize.vn/simplizevn/report/QTP/20261027_cap_nhat_qtp_mua.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo QTP quý II/2026",
+          "date": "2026-08-12",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_QTP_Q2_2026_20260827_1034_761dfeb2cc.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lợi nhuận gộp cả năm 2027 xuống dưới 6%.",
+        "en": "Full-year 2027 gross margin falls below 6%.",
+        "cn": "2027年全年毛利率低于6%。"
+      },
+      "title": {
+        "vi": "Chi phí than thấp hơn giúp giữ chênh lệch giá điện",
+        "en": "Lower coal costs help protect the power spread",
+        "cn": "煤炭成本较低有利于维持价差"
+      },
+      "text": {
+        "vi": "Chi phí than của nhà máy tương đối thấp hơn các nhà máy than cùng khu vực. Quý II/2026, giá bán bình quân tăng 20% lên 1.736 đồng/kWh, giúp biên gộp tăng từ 9,33% lên 11,56% so với cùng kỳ.",
+        "en": "Fuel costs are relatively low against nearby coal plants. In Q2 2026 the average selling price rose 20% to VND 1,736 per kWh, lifting gross margin year on year from 9.33% to 11.56%.",
+        "cn": "公司煤炭成本低于周边燃煤电厂。2026年二季度平均售电价同比上涨20%至每千瓦时1736越南盾，毛利率从9.33%升至11.56%。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo QTP quý II/2026",
+          "date": "2026-08-12",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_QTP_Q2_2026_20260827_1034_761dfeb2cc.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt cho năm 2026 thấp hơn 700 đồng/cổ phiếu.",
+        "en": "The cash dividend for 2026 comes in below VND 700 per share.",
+        "cn": "2026年度现金分红低于每股700越南盾。"
+      },
+      "title": {
+        "vi": "Hết nợ vay, dòng tiền rộng rãi cho cổ tức và đầu tư",
+        "en": "Debt-free balance sheet supports dividends and capex",
+        "cn": "无借款，现金流支撑分红与投资"
+      },
+      "text": {
+        "vi": "Công ty đã trả hết nợ vay trong quý IV/2025 và khấu hao 9 tháng 2026 giảm 20%. Vị thế tiền ròng tạo dư địa vừa tài trợ dự án khí thải vừa chia cổ tức, dự báo 700 đồng/cổ phiếu cho 2026 và 1.000 đồng cho 2027.",
+        "en": "All loans were repaid by Q4 2025 and depreciation fell 20% in 9M 2026. A net cash position leaves room to fund the emissions project and pay dividends, forecast at VND 700 per share for 2026 and VND 1,000 for 2027.",
+        "cn": "公司已于2025年四季度还清借款，2026年前九个月折旧下降20%。净现金状态可兼顾烟气改造与分红，预计2026年每股分红700越南盾，2027年1000越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật QTP",
+          "date": "2026-10-26",
+          "url": "https://cdn.simplize.vn/simplizevn/report/QTP/20261027_cap_nhat_qtp_mua.pdf"
+        },
+        {
+          "publisher": "KIS Việt Nam",
+          "title": "QTP – Báo cáo cập nhật 1Q26",
+          "date": "2026-05-06",
+          "url": "https://cdn.simplize.vn/simplizevn/report/QTP/qtp_bao_cao_cap_nhat_mua_1q26_loi_nhuan_rong_tiep_tuc_tang_truong.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dự án khí thải làm dừng máy và tăng chi phí",
+        "en": "Emissions retrofit brings outages and costs",
+        "cn": "烟气改造带来停机和成本"
+      },
+      "text": {
+        "vi": "Hợp đồng EPC 3.271 tỷ đồng dùng cả vốn vay; dừng máy 2 tháng được dự báo làm lãi 2027 giảm 21%, còn 562 tỷ đồng.",
+        "en": "The VND 3,271bn EPC contract is partly debt-funded, and a two-month outage is forecast to cut 2027 profit by 21% to VND 562bn.",
+        "cn": "32710亿越南盾工程总包合同部分依靠借款，预计停机两个月令2027年利润下降21%至5620亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Tiền Phong",
+          "title": "Ký hợp đồng EPC nâng cấp hệ thống xử lý khí thải Nhiệt điện Quảng Ninh",
+          "date": "2026-10-16",
+          "url": "https://tienphong.vn/ky-hop-dong-epc-nang-cap-he-thong-xu-ly-khi-thai-nhiet-dien-quang-ninh-post1891177.tpo"
+        },
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật QTP",
+          "date": "2026-10-26",
+          "url": "https://cdn.simplize.vn/simplizevn/report/QTP/20261027_cap_nhat_qtp_mua.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vụ án chỉnh sửa số liệu quan trắc khí thải",
+        "en": "Emissions-data manipulation case",
+        "cn": "排放监测数据造假案"
+      },
+      "text": {
+        "vi": "Một phó tổng giám đốc bị khởi tố, tạm giam tháng 2/2026 trong vụ can thiệp số liệu quan trắc khí thải; hệ quả pháp lý và chi phí chưa rõ.",
+        "en": "A deputy CEO was charged and detained in February 2026 in an emissions-monitoring tampering case; legal and cost consequences remain unclear.",
+        "cn": "一名副总经理于2026年2月因排放监测数据造假案被起诉羁押，法律后果与相关成本尚不明朗。"
+      },
+      "sources": [
+        {
+          "publisher": "VTC News",
+          "title": "Bắt Phó Tổng Giám đốc Nhiệt điện Quảng Ninh: thủ đoạn chỉnh số liệu khí thải",
+          "date": "2026-03-30",
+          "url": "https://vtcnews.vn/bat-pho-tong-giam-doc-nhiet-dien-quang-ninh-he-lo-thu-doan-phu-phep-so-lieu-khi-thai-ar1010148.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá than tăng và thời tiết hết thuận lợi",
+        "en": "Costlier coal and fading weather tailwind",
+        "cn": "煤价上涨与天气红利消退"
+      },
+      "text": {
+        "vi": "Biên gộp 9 tháng 2026 chỉ 8%, nên giá than tăng hoặc thủy điện phục hồi sau El Nino có thể làm lợi nhuận giảm mạnh.",
+        "en": "With a 9M 2026 gross margin of only 8%, costlier coal or a hydropower rebound after El Nino could sharply reduce profit.",
+        "cn": "2026年前九个月毛利率仅8%，煤价上涨或厄尔尼诺后水电回升都可能令利润大幅下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "ACBS",
+          "title": "Cập nhật QTP",
+          "date": "2026-10-26",
+          "url": "https://cdn.simplize.vn/simplizevn/report/QTP/20261027_cap_nhat_qtp_mua.pdf"
+        },
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo QTP quý II/2026",
+          "date": "2026-08-12",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BC_QTP_Q2_2026_20260827_1034_761dfeb2cc.pdf"
+        }
+      ]
+    }
+  ]
+}

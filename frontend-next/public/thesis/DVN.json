@@ -1,0 +1,179 @@
+{
+  "symbol": "DVN",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi từ liên doanh, liên kết cả năm 2027 thấp hơn 274 tỷ đồng.",
+        "en": "Full-year 2027 associate profit falls below VND 274 bn.",
+        "cn": "2027年全年联营收益低于2740亿越南盾。"
+      },
+      "title": {
+        "vi": "Lãi từ công ty liên kết, gồm Sanofi Việt Nam, tăng mạnh",
+        "en": "Profit from associates, including Sanofi Vietnam, jumps",
+        "cn": "含赛诺菲越南在内的联营收益大增"
+      },
+      "text": {
+        "vi": "Lợi nhuận từ liên doanh, liên kết đạt 274 tỷ đồng trong 9 tháng 2026, gấp hơn 5 lần cùng kỳ. Việc nâng sở hữu Sanofi Việt Nam từ 15% lên 30% giúp phần lãi được chia lớn hơn, đưa lợi nhuận sau thuế tăng 34% lên 438 tỷ đồng.",
+        "en": "Profit from joint ventures and associates reached VND 274 bn in 9M 2026, over five times a year earlier. Raising the Sanofi Vietnam stake from 15% to 30% enlarges the share of earnings and helped lift net profit 34% to VND 438 bn.",
+        "cn": "2026年前九个月合营及联营收益2740亿越南盾，为上年同期5倍多。对赛诺菲越南持股从15%升至30%扩大了利润分成，推动税后利润增长34%至4380亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Lãi lớn, Vinapharm (DVN) xin ý kiến cổ đông tạm ứng cổ tức bằng tiền",
+          "url": "https://nguoiquansat.vn/lai-lon-vinapharm-dvn-xin-y-kien-co-dong-tam-ung-co-tuc-bang-tien-329108.html"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "Đại hội cổ đông Vinapharm: Trả cổ tức 10%, lên kế hoạch niêm yết trên HoSE",
+          "date": "2026-04-24",
+          "url": "https://vneconomy.vn/dai-hoi-co-dong-vinapharm-tra-co-tuc-10-len-ke-hoach-niem-yet-tren-hose.htm"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp cả năm 2027 giảm xuống dưới 10,5%.",
+        "en": "Full-year 2027 gross margin drops below 10.5%.",
+        "cn": "2027年全年毛利率降至10.5%以下。"
+      },
+      "title": {
+        "vi": "Biên gộp phân phối và sản xuất được cải thiện",
+        "en": "Gross margin in distribution and production is improving",
+        "cn": "流通与生产毛利率改善"
+      },
+      "text": {
+        "vi": "Biên lợi nhuận gộp 9 tháng 2026 tăng từ 10,2% lên 11,6% trên doanh thu 4.095 tỷ đồng. Riêng quý II, lợi nhuận gộp tăng 28% lên 173 tỷ đồng; giữ được biên này trong 2027 sẽ nâng lợi nhuận từ hoạt động chính.",
+        "en": "The 9M 2026 gross margin rose from 10.2% to 11.6% on revenue of VND 4,095 bn. Q2 gross profit alone grew 28% to VND 173 bn, and holding the margin through 2027 would lift earnings from the core business.",
+        "cn": "2026年前九个月收入40950亿越南盾，毛利率由10.2%升至11.6%。仅二季度毛利就增长28%至1730亿越南盾；2027年保持该水平将提升主业盈利。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Vinapharm (DVN) sắp chi 237 tỷ đồng tạm ứng cổ tức, lợi nhuận 9 tháng đạt 93,8% kế hoạch",
+          "url": "https://doanhnhan.baophapluat.vn/vinapharm-dvn-sap-chi-237-ty-dong-tam-ung-co-tuc-loi-nhuan-9-thang-dat-93-8-ke-hoach.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "Bức tranh tài chính ngành dược bán niên 2026",
+          "url": "https://stockbiz.vn/tin-tuc/buc-tranh-tai-chinh-nganh-duoc-ban-nien-2026-vinapharm-vo-dich-doanh-thu-duoc-hau-giang-vua-loi-nhuan/41451258"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt bị cắt giảm hoặc đến cuối 2027 chưa nộp hồ sơ niêm yết HoSE.",
+        "en": "The dividend is cut, or no HoSE listing filing is made by end-2027.",
+        "cn": "现金股利被削减，或到2027年底仍未提交上市申请。"
+      },
+      "title": {
+        "vi": "Cổ tức tiền mặt đều và kế hoạch chuyển sàn HoSE",
+        "en": "Regular cash dividends and a planned HoSE listing",
+        "cn": "稳定现金股利与拟转胡志明交易所"
+      },
+      "text": {
+        "vi": "Công ty đã trả cổ tức tiền mặt 10% cho 2025 và dự kiến tạm ứng thêm 10% cho 2026, khoảng 237 tỷ đồng, vào 27/1/2027; lợi nhuận chưa phân phối còn 1.390 tỷ đồng. Kế hoạch niêm yết trên HoSE có thể giúp cổ phiếu được giao dịch rộng hơn.",
+        "en": "DVN paid a 10% cash dividend for 2025 and plans a further 10% interim for 2026, about VND 237 bn, on 27 January 2027, with VND 1,390 bn of retained earnings left. A planned HoSE listing could widen trading in the shares.",
+        "cn": "公司已发放2025年10%现金股利，拟于2027年1月27日再预发2026年10%（约2370亿越南盾），未分配利润尚有13900亿越南盾。拟转胡志明交易所上市有望扩大股票交易。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Vinapharm (DVN) sắp chi 237 tỷ đồng tạm ứng cổ tức, lợi nhuận 9 tháng đạt 93,8% kế hoạch",
+          "url": "https://doanhnhan.baophapluat.vn/vinapharm-dvn-sap-chi-237-ty-dong-tam-ung-co-tuc-loi-nhuan-9-thang-dat-93-8-ke-hoach.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Lãi lớn, Vinapharm (DVN) xin ý kiến cổ đông tạm ứng cổ tức bằng tiền",
+          "url": "https://nguoiquansat.vn/lai-lon-vinapharm-dvn-xin-y-kien-co-dong-tam-ung-co-tuc-bang-tien-329108.html"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "Đại hội cổ đông Vinapharm: Trả cổ tức 10%, lên kế hoạch niêm yết trên HoSE",
+          "date": "2026-04-24",
+          "url": "https://vneconomy.vn/dai-hoi-co-dong-vinapharm-tra-co-tuc-10-len-ke-hoach-niem-yet-tren-hose.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận phụ thuộc lớn vào công ty liên kết",
+        "en": "Earnings lean heavily on associates",
+        "cn": "盈利高度依赖联营公司"
+      },
+      "text": {
+        "vi": "Lãi liên kết 274 tỷ đồng bằng khoảng 58% lợi nhuận trước thuế 474 tỷ đồng trong 9 tháng 2026; biến động ở Sanofi Việt Nam hay đơn vị khác sẽ ảnh hưởng mạnh.",
+        "en": "Associate profit of VND 274 bn equalled about 58% of VND 474 bn pre-tax profit in 9M 2026, so a setback at Sanofi Vietnam or others would hit hard.",
+        "cn": "联营收益2740亿越南盾约占2026年前九个月税前利润4740亿越南盾的58%，赛诺菲越南等一旦波动影响很大。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Lãi lớn, Vinapharm (DVN) xin ý kiến cổ đông tạm ứng cổ tức bằng tiền",
+          "url": "https://nguoiquansat.vn/lai-lon-vinapharm-dvn-xin-y-kien-co-dong-tam-ung-co-tuc-bang-tien-329108.html"
+        },
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Vinapharm (DVN) sắp chi 237 tỷ đồng tạm ứng cổ tức, lợi nhuận 9 tháng đạt 93,8% kế hoạch",
+          "url": "https://doanhnhan.baophapluat.vn/vinapharm-dvn-sap-chi-237-ty-dong-tam-ung-co-tuc-loi-nhuan-9-thang-dat-93-8-ke-hoach.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 được đặt thấp hơn đỉnh 2025",
+        "en": "The 2026 plan sits well below the 2025 peak",
+        "cn": "2026年目标远低于2025年高点"
+      },
+      "text": {
+        "vi": "Kế hoạch lợi nhuận trước thuế 2026 là 506 tỷ đồng, thấp hơn khoảng 39% so với 825 tỷ đồng năm 2025, cho thấy mức lãi năm trước khó lặp lại.",
+        "en": "The 2026 pre-tax profit plan of VND 506 bn is about 39% below the VND 825 bn earned in 2025, suggesting last year’s level may not repeat.",
+        "cn": "2026年税前利润计划5060亿越南盾，比2025年的8250亿越南盾低约39%，说明上年水平或难重现。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Vinapharm (DVN) sắp chi 237 tỷ đồng tạm ứng cổ tức, lợi nhuận 9 tháng đạt 93,8% kế hoạch",
+          "url": "https://doanhnhan.baophapluat.vn/vinapharm-dvn-sap-chi-237-ty-dong-tam-ung-co-tuc-loi-nhuan-9-thang-dat-93-8-ke-hoach.html"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "Đại hội cổ đông Vinapharm: Trả cổ tức 10%, lên kế hoạch niêm yết trên HoSE",
+          "date": "2026-04-24",
+          "url": "https://vneconomy.vn/dai-hoi-co-dong-vinapharm-tra-co-tuc-10-len-ke-hoach-niem-yet-tren-hose.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên phân phối mỏng, dễ bị chi phí bào mòn",
+        "en": "Thin distribution margin is easily eroded",
+        "cn": "流通毛利薄、易受成本侵蚀"
+      },
+      "text": {
+        "vi": "Biên gộp chỉ khoảng 11,6% trong 9 tháng 2026; phụ thuộc nguyên liệu nhập khẩu, tỷ giá tăng hoặc giá thầu giảm có thể nhanh chóng xóa phần lãi lõi.",
+        "en": "Gross margin was only about 11.6% in 9M 2026; reliance on imported ingredients means a weaker dong or lower tender prices could quickly erase core profit.",
+        "cn": "2026年前九个月毛利率仅约11.6%；原料依赖进口，汇率走弱或招标价下降会很快抹去主业利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Vinapharm (DVN) sắp chi 237 tỷ đồng tạm ứng cổ tức, lợi nhuận 9 tháng đạt 93,8% kế hoạch",
+          "url": "https://doanhnhan.baophapluat.vn/vinapharm-dvn-sap-chi-237-ty-dong-tam-ung-co-tuc-loi-nhuan-9-thang-dat-93-8-ke-hoach.html"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "Đại hội cổ đông Vinapharm: Trả cổ tức 10%, lên kế hoạch niêm yết trên HoSE",
+          "date": "2026-04-24",
+          "url": "https://vneconomy.vn/dai-hoi-co-dong-vinapharm-tra-co-tuc-10-len-ke-hoach-niem-yet-tren-hose.htm"
+        }
+      ]
+    }
+  ]
+}

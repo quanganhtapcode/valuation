@@ -1,0 +1,170 @@
+{
+  "symbol": "SAB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi tổng cổ tức; luận điểm yếu đi nếu cổ tức năm 2026 dưới 5.000 đồng/cổ phiếu.",
+        "en": "Track the total dividend; the case weakens if 2026 pays under VND 5,000 a share.",
+        "cn": "跟踪全年股息；若2026年度低于每股5,000越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Bảng cân đối dư tiền nuôi cổ tức cao",
+        "en": "A cash-rich balance sheet funds high dividends",
+        "cn": "净现金充裕支撑高分红"
+      },
+      "text": {
+        "vi": "Cuối quý 2/2026, tiền mặt ròng khoảng 20.362 tỷ đồng, còn dòng tiền kinh doanh 9 tháng đạt 4.124 tỷ (+23,1%). Nguồn này đỡ cổ tức tiền mặt: đợt tạm ứng 2026 là 3.000 đồng/cổ phiếu, chi ngày 2/2/2027.",
+        "en": "Net cash was about VND 20,362 bn at end-Q2 2026 and nine-month operating cash flow reached VND 4,124 bn (+23.1%). This backs cash dividends, including a 2026 advance of VND 3,000 a share payable on 2 February 2027.",
+        "cn": "2026年二季度末净现金约20.362万亿越南盾，前九个月经营现金流4.124万亿越南盾（+23.1%）。这支撑现金分红，2026年中期股息每股3,000越南盾，2027年2月2日发放。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "SAB: Báo cáo cập nhật kết quả kinh doanh quý 2/2026",
+          "date": "2026-08-24",
+          "url": "https://finance.vietstock.vn/downloadedoc/21828"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Sabeco lãi 3.761 tỷ đồng sau 9 tháng, tạm ứng cổ tức tiền mặt 30%",
+          "date": "2026-10-30",
+          "url": "https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên lãi gộp; luận điểm yếu đi nếu xuống dưới 35% trong 2027.",
+        "en": "Watch gross margin; the case weakens if it drops below 35% in 2027.",
+        "cn": "关注毛利率；若2027年低于35%，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Tăng giá bán và tối ưu chi phí nâng biên lãi gộp",
+        "en": "Price rises and cost control lift gross margin",
+        "cn": "提价与控本推高毛利率"
+      },
+      "text": {
+        "vi": "Biên lãi gộp 9 tháng 2026 đạt 38% so với 35,2% cùng kỳ nhờ tối ưu sản xuất, mạch nha, gạo rẻ và giá lon đã chốt. Hai đợt tăng giá trong tháng 4 và 5/2026 cho thấy khả năng chuyển giá trước lộ trình thuế mới.",
+        "en": "Nine-month 2026 gross margin was 38% against 35.2%, helped by production efficiency, cheaper malt and rice and pre-fixed can prices. Price rises in April and May 2026 show some pricing power ahead of higher taxes.",
+        "cn": "2026年前九个月毛利率为38%，上年同期35.2%，得益于生产优化、麦芽和大米价格较低及易拉罐价格锁定。2026年4月和5月两次提价显示税率上调前具有一定定价能力。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Sabeco lãi 3.761 tỷ đồng sau 9 tháng, tạm ứng cổ tức tiền mặt 30%",
+          "date": "2026-10-30",
+          "url": "https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn"
+        },
+        {
+          "publisher": "VDSC",
+          "title": "KQKD đi ngang so với cùng kỳ cho một mùa hè có sự kiện lớn (SAB)",
+          "date": "2026-09-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/22325"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu thuần; luận điểm yếu đi nếu doanh thu 2027 thấp hơn 2026.",
+        "en": "Track net revenue; the case weakens if 2027 revenue is below 2026.",
+        "cn": "跟踪净收入；若2027年收入低于2026年，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Kênh hiện đại và lon nhỏ giúp giữ thị phần",
+        "en": "Modern trade and small cans help defend market share",
+        "cn": "现代渠道与小罐装助力守住份额"
+      },
+      "text": {
+        "vi": "Sabeco lần đầu dẫn đầu kênh bán lẻ hiện đại vào tháng 4/2026, giá trị hàng bán qua thương mại điện tử tăng 109%, và Saigon Chill, 333 Pilsner lon 250ml đóng góp nổi bật trong quý 2. Doanh thu 2027 có thêm điểm tựa từ sản phẩm mới.",
+        "en": "Sabeco led modern retail for the first time in April 2026, e-commerce merchandise value rose 109%, and 250ml Saigon Chill and 333 Pilsner cans stood out in Q2. New formats give 2027 revenue added support.",
+        "cn": "Sabeco于2026年4月首次在现代零售渠道排名第一，电商成交额增长109%，250毫升装Saigon Chill和333 Pilsner在二季度表现突出。新产品为2027年收入提供支撑。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "KQKD đi ngang so với cùng kỳ cho một mùa hè có sự kiện lớn (SAB)",
+          "date": "2026-09-28",
+          "url": "https://finance.vietstock.vn/downloadedoc/22325"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Thuế tiêu thụ đặc biệt tăng từ 2027",
+        "en": "Excise tax rises from 2027",
+        "cn": "消费税自2027年起上调"
+      },
+      "text": {
+        "vi": "Thuế bia tăng từ 65% lên 70% ngày 1/1/2027 rồi 90% năm 2031; khó chuyển hết vào giá bán có thể làm giảm sản lượng và lợi nhuận.",
+        "en": "Beer excise goes from 65% to 70% on 1 January 2027 and 90% by 2031; failure to pass it on fully could hit volume and profit.",
+        "cn": "啤酒消费税2027年1月1日由65%升至70%，2031年达90%；若无法完全转嫁，销量和利润可能受损。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "SAB: Báo cáo cập nhật kết quả kinh doanh quý 2/2026",
+          "date": "2026-08-24",
+          "url": "https://finance.vietstock.vn/downloadedoc/21828"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Sabeco faces market share pressure, rising costs ahead of excise tax hikes",
+          "date": "2026-11-23",
+          "url": "https://theinvestor.vn/sabeco-faces-market-share-pressure-rising-costs-ahead-of-excise-tax-hikes-d20509.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cạnh tranh đẩy chi phí bán hàng tăng",
+        "en": "Competition pushes up selling costs",
+        "cn": "竞争推高销售费用"
+      },
+      "text": {
+        "vi": "Chi phí bán hàng quý 2/2026 tăng 25,9% trong khi doanh thu chỉ tăng 1,2%; quý 3 lợi nhuận cổ đông công ty mẹ giảm 9,4%.",
+        "en": "Selling expenses rose 25.9% in Q2 2026 while revenue grew only 1.2%; Q3 profit attributable to the parent fell 9.4%.",
+        "cn": "2026年二季度销售费用增长25.9%，而收入仅增1.2%；三季度归母净利润下降9.4%。"
+      },
+      "sources": [
+        {
+          "publisher": "Techcom Securities",
+          "title": "SAB: Báo cáo cập nhật kết quả kinh doanh quý 2/2026",
+          "date": "2026-08-24",
+          "url": "https://finance.vietstock.vn/downloadedoc/21828"
+        },
+        {
+          "publisher": "BBW",
+          "title": "Lợi nhuận quý III của Sabeco giảm chủ yếu do nền so sánh cao",
+          "url": "https://bbw.vn/loi-nhuan-quy-iii-cua-sabeco-giam-chu-yeu-do-nen-so-sanh-cao-61245.html",
+          "date": "2026-10-31"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá nguyên liệu 2027 có thể cao hơn",
+        "en": "2027 input costs may be higher",
+        "cn": "2027年原料成本或走高"
+      },
+      "text": {
+        "vi": "Lợi thế giá lon và mạch nha chốt cho 2026 sẽ hết; nguyên liệu cho quý 4/2026 và nửa đầu 2027 đã chốt giá cao hơn có thể kéo biên lãi xuống.",
+        "en": "The benefit of can and malt prices fixed for 2026 will lapse; higher locked prices for Q4 2026 and first-half 2027 inputs could pull margins down.",
+        "cn": "2026年锁定的易拉罐和麦芽价格优势将结束；2026年四季度和2027年上半年原料锁价较高，可能压低利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Sabeco faces market share pressure, rising costs ahead of excise tax hikes",
+          "date": "2026-11-23",
+          "url": "https://theinvestor.vn/sabeco-faces-market-share-pressure-rising-costs-ahead-of-excise-tax-hikes-d20509.html"
+        }
+      ]
+    }
+  ]
+}

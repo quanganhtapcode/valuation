@@ -1,0 +1,151 @@
+{
+  "symbol": "VBB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi kết quả chào bán sau hạn 15/1/2027; thu dưới 2.961 tỷ đồng làm giảm dư địa.",
+        "en": "Check results after the 15 January 2027 deadline; raising under VND 2,961 bn cuts the room.",
+        "cn": "关注2027年1月15日截止后的结果；募资不足2.961万亿越南盾将缩小空间。"
+      },
+      "title": {
+        "vi": "Vốn mới gần 3.000 tỷ đồng mở dư địa tín dụng",
+        "en": "Nearly VND 3 trillion of new equity adds lending room",
+        "cn": "近3万亿越南盾新股本拓展信贷空间"
+      },
+      "text": {
+        "vi": "Đợt chào bán 296 triệu cổ phiếu giá 10.000 đồng dự kiến thu 2.961 tỷ đồng, nâng vốn điều lệ từ 11.846 lên 14.807 tỷ đồng đầu 2027. Sau đợt phát hành cho người lao động tiếp theo, vốn có thể vượt 15.540 tỷ đồng, đỡ cho tăng trưởng dư nợ.",
+        "en": "A 296 million share rights issue at VND 10,000 is set to raise VND 2,961 bn and lift charter capital from VND 11,846 bn to VND 14,807 bn in early 2027. A later staff issue could take it above VND 15,540 bn, supporting loan growth.",
+        "cn": "以每股10,000越南盾配售2.96亿股，预计募资2.961万亿越南盾，2027年初注册资本由11.846万亿增至14.807万亿。其后员工持股发行可使资本超过15.54万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Vietbank (VBB) xin gia hạn đợt chào bán hơn 296 triệu cổ phiếu và giảm mục tiêu lợi nhuận năm 2026 về 1.700 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/vietbank-vbb-xin-gia-han-dot-chao-ban-hon-296-trieu-co-phieu-va-giam-muc-tieu-loi-nhuan-nam-2026-ve-1-700-ty-dong.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Vietbank (VBB): Lợi nhuận 9 tháng tăng 50%, chốt lịch phát hành gần 300 triệu cổ phiếu",
+          "url": "https://doanhnhan.baophapluat.vn/vietbank-vbb-loi-nhuan-9-thang-tang-50-chot-lich-phat-hanh-gan-300-trieu-co-phieu.html"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi tỷ lệ nợ xấu; quay lại trên 2,5% trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track the NPL ratio; a return above 2.5% in 2027 would weaken the thesis.",
+        "cn": "跟踪不良率；2027年重回2.5%以上将削弱论点。"
+      },
+      "title": {
+        "vi": "Nợ xấu giảm, chi phí dự phòng nhẹ hơn",
+        "en": "Fewer bad loans lighten provision costs",
+        "cn": "不良下降减轻拨备负担"
+      },
+      "text": {
+        "vi": "Tỷ lệ nợ xấu giảm từ 2,92% đầu năm xuống 2,28% cuối quý 3/2026, nợ nhóm 5 giảm từ 2.151 còn 1.088 tỷ đồng. Chi phí dự phòng 9 tháng giảm 30% còn 207 tỷ đồng; duy trì xu hướng này sẽ giúp lợi nhuận 2027.",
+        "en": "The NPL ratio fell from 2.92% to 2.28% by end-Q3 2026, and loss-category loans dropped from VND 2,151 bn to VND 1,088 bn. Nine-month provisions fell 30% to VND 207 bn; sustaining this would help 2027 profit.",
+        "cn": "不良率由年初2.92%降至2026年三季度末2.28%，损失类贷款由2.151万亿降至1.088万亿越南盾。前9个月拨备下降30%至2070亿越南盾，若趋势延续将利好2027年利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "Vietbank lãi hơn 1.320 tỷ đồng sau 9 tháng",
+          "url": "https://vietbao.vn/vietbank-lai-hon-1320-ty-dong-sau-9-thang-614643.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lãi dịch vụ và ngoại hối 2027; giảm so với 2026 sẽ làm yếu luận điểm.",
+        "en": "Track 2027 fee and FX income; a fall from 2026 would weaken the thesis.",
+        "cn": "跟踪2027年手续费与外汇收入；低于2026年将削弱论点。"
+      },
+      "title": {
+        "vi": "Thu ngoài lãi mở rộng, bớt phụ thuộc tín dụng",
+        "en": "Broader fee and trading income adds earnings",
+        "cn": "非息收入扩张丰富盈利来源"
+      },
+      "text": {
+        "vi": "9 tháng 2026, lãi dịch vụ đạt 156 tỷ đồng, tăng 26%; kinh doanh ngoại hối đạt 99 tỷ đồng, tăng 30%; hoạt động khác lãi 181 tỷ đồng thay vì lỗ. Nhờ vậy lợi nhuận trước thuế tăng 52% lên 1.321 tỷ đồng.",
+        "en": "In the first nine months of 2026 fee income rose 26% to VND 156 bn, FX gains 30% to VND 99 bn, and other activities earned VND 181 bn after a loss. This helped pre-tax profit rise 52% to VND 1,321 bn.",
+        "cn": "2026年前9个月手续费净收入1560亿越南盾，增长26%；外汇收益990亿，增长30%；其他业务由亏转盈1810亿越南盾。税前利润因此增长52%至1.321万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "Vietbank lãi hơn 1.320 tỷ đồng sau 9 tháng",
+          "url": "https://vietbao.vn/vietbank-lai-hon-1320-ty-dong-sau-9-thang-614643.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Biên lãi chịu ép, kế hoạch lợi nhuận bị hạ",
+        "en": "Margin pressure forced a lower profit target",
+        "cn": "息差承压，利润目标下调"
+      },
+      "text": {
+        "vi": "Quý 3/2026, thu nhập lãi thuần giảm 13,4%; do hạ lãi suất cho vay, mục tiêu lợi nhuận trước thuế năm 2026 bị cắt từ 2.100 xuống 1.700 tỷ đồng.",
+        "en": "Net interest income fell 13.4% in Q3 2026, and lower lending rates led the 2026 pre-tax profit target to be cut from VND 2,100 bn to VND 1,700 bn.",
+        "cn": "2026年三季度净利息收入下降13.4%，因下调贷款利率，全年税前利润目标由2.1万亿降至1.7万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Vietbank điều chỉnh giảm gần 20% kế hoạch lợi nhuận vì hạ lãi suất",
+          "url": "https://nguoiquansat.vn/vietbank-dieu-chinh-giam-gan-20-ke-hoach-loi-nhuan-vi-ha-lai-suat-327360.html",
+          "date": "2026-11-10"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ cần chú ý tăng mạnh",
+        "en": "Special-mention loans rise sharply",
+        "cn": "关注类贷款大幅增加"
+      },
+      "text": {
+        "vi": "Nợ nhóm 2 tăng gần 90% từ đầu năm lên 2.061 tỷ đồng cuối quý 3/2026, nợ nhóm 3 và 4 cũng tăng. Nếu chất lượng các khoản vay tiếp tục giảm, ngân hàng có thể phải trích thêm dự phòng.",
+        "en": "Special-mention loans rose almost 90% year to date to VND 2,061 bn at end-Q3 2026. Substandard and doubtful loans also grew. Further credit deterioration could require more provisions.",
+        "cn": "截至2026年三季度末，关注类贷款较年初增长近90%至20610亿越南盾，次级及可疑类贷款也增加。若贷款质量进一步恶化，银行可能需要增加拨备。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "Vietbank lãi hơn 1.320 tỷ đồng sau 9 tháng",
+          "url": "https://vietbao.vn/vietbank-lai-hon-1320-ty-dong-sau-9-thang-614643.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Pha loãng lớn khi số cổ phiếu tăng nhanh",
+        "en": "A much larger share count dilutes earnings",
+        "cn": "股本快速扩张带来摊薄"
+      },
+      "text": {
+        "vi": "Hai đợt phát hành đưa vốn điều lệ tăng khoảng 31%; nếu lợi nhuận tăng chậm hơn, lãi trên mỗi cổ phiếu sẽ giảm, và đợt chào bán đã phải xin gia hạn.",
+        "en": "The two issues would raise charter capital about 31%; slower profit growth would cut earnings per share, and the rights issue already needed an extension request.",
+        "cn": "两次发行使注册资本增加约31%；若利润增速较慢，每股收益将下降，且配股已申请延期。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Vietbank (VBB) xin gia hạn đợt chào bán hơn 296 triệu cổ phiếu và giảm mục tiêu lợi nhuận năm 2026 về 1.700 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/vietbank-vbb-xin-gia-han-dot-chao-ban-hon-296-trieu-co-phieu-va-giam-muc-tieu-loi-nhuan-nam-2026-ve-1-700-ty-dong.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "Vietbank (VBB): Lợi nhuận 9 tháng tăng 50%, chốt lịch phát hành gần 300 triệu cổ phiếu",
+          "url": "https://doanhnhan.baophapluat.vn/vietbank-vbb-loi-nhuan-9-thang-tang-50-chot-lich-phat-hanh-gan-300-trieu-co-phieu.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "symbol": "KHG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tiến độ bàn giao. Chưa bàn giao đến cuối quý 4/2027 làm yếu luận điểm.",
+        "en": "Track handover progress. No handovers by end-Q4 2027 would weaken the thesis.",
+        "cn": "跟踪交付进度。若2027年第四季度末仍未交付则削弱论点。"
+      },
+      "title": {
+        "vi": "Khải Hoàn Prime vào kỳ bàn giao trong 2027",
+        "en": "Khai Hoan Prime reaches handover in 2027",
+        "cn": "Khai Hoan Prime于2027年进入交付期"
+      },
+      "text": {
+        "vi": "Ba tháp của dự án đã xong phần thô, hướng tới bàn giao quý 3/2027. KHG được mua sản phẩm từ chủ đầu tư để bán lại, giá trị giao dịch tối đa 2.000 tỷ đồng, so với doanh thu 601 tỷ năm 2025, nên bán tốt sẽ nâng mạnh doanh thu.",
+        "en": "All three towers are structurally complete, with handover targeted for Q3 2027. KHG may buy units from the project owner for resale, up to VND 2,000 bn of transactions against 2025 revenue of VND 601 bn, so strong sales would lift revenue sharply.",
+        "cn": "项目三栋塔楼主体已完工，目标2027年第三季度交付。KHG可从开发商购入房源转售，交易额上限2万亿越南盾，而2025年收入为6010亿越南盾，销售顺利将大幅提升收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Tiền Phong",
+          "title": "Mua căn hộ Khải Hoàn Prime sắp bàn giao",
+          "date": "2026-12-21",
+          "url": "https://tienphong.vn/mua-can-ho-khai-hoan-prime-sap-ban-giao-huong-cam-ket-thue-lai-288-trieu-dong-post1904492.tpo"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Khải Hoàn Land muốn ôm hàng tại dự án Khải Hoàn Prime để kinh doanh và bán lại",
+          "date": "2026-01-02",
+          "url": "https://doanhnhan.baophapluat.vn/khai-hoan-land-khg-muon-om-hang-tai-du-an-khai-hoan-prime-de-kinh-doanh-va-ban-lai-90409.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu cả năm so với mục tiêu 1.250 tỷ đồng. Dưới 600 tỷ trong 2027 làm yếu luận điểm.",
+        "en": "Track annual revenue against the VND 1,250 bn goal. Under VND 600 bn in 2027 weakens the thesis.",
+        "cn": "跟踪全年收入与1.25万亿越南盾目标。若2027年低于6000亿则削弱论点。"
+      },
+      "title": {
+        "vi": "Mảng môi giới, phân phối tăng mạnh từ 2025",
+        "en": "Brokerage and distribution grew strongly in 2025",
+        "cn": "经纪分销业务2025年大幅增长"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới đạt khoảng 480 tỷ đồng năm 2025, từ 144 tỷ năm 2024. Công ty đặt kế hoạch đưa ra khoảng 4.000 sản phẩm trong 2026 và 20.000 sản phẩm trong ba năm, tạo nguồn phí và doanh thu bán hàng nếu thị trường hấp thụ.",
+        "en": "Brokerage revenue reached about VND 480 bn in 2025, up from VND 144 bn in 2024. The company plans to market about 4,000 units in 2026 and 20,000 over three years, a source of fees and sales revenue if the market absorbs them.",
+        "cn": "2025年经纪收入约4800亿越南盾，2024年为1440亿越南盾。公司计划2026年推出约4000套产品、三年内2万套，若市场能够消化，将带来佣金和销售收入。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "From property broker to developer: Is Khai Hoan Land Group ready?",
+          "url": "https://theinvestor.vn/from-property-broker-to-developer-is-khai-hoan-land-group-ready-d18851.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số căn Imperial bán được và tiến độ thi công. Chậm lịch bàn giao 7/2028 làm yếu luận điểm.",
+        "en": "Track Imperial units sold and works. A slip from the July 2028 handover weakens the thesis.",
+        "cn": "跟踪Imperial销售与施工。若偏离2028年7月交付计划则削弱论点。"
+      },
+      "title": {
+        "vi": "Khải Hoàn Imperial là nguồn hàng lớn cho 2027-2028",
+        "en": "Khai Hoan Imperial is the next large project for 2027–2028",
+        "cn": "Khai Hoan Imperial接力2027至2028年"
+      },
+      "text": {
+        "vi": "Dự án gồm hai tháp 41 tầng trên Quốc lộ 13 (phường Thuận Giao), khởi công ngày 29/5/2026 và dự kiến bàn giao tháng 7/2028. Bán hàng trong quá trình xây dựng giúp thu tiền trước và chuyển công ty dần sang vai trò phát triển dự án.",
+        "en": "The two 41-storey towers on Highway 13 in Thuan Giao ward started construction on 29 May 2026, with handover due in July 2028. Pre-sales during construction would bring in cash early and move the company further into development.",
+        "cn": "项目位于Thuan Giao坊13号国道，含两栋41层塔楼，2026年5月29日开工，预计2028年7月交付。建设期预售可提前回款，推动公司向开发商转型。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu tư",
+          "title": "Khải Hoàn Land cùng Phước Thành tăng tốc xây dựng Khải Hoàn Imperial",
+          "date": "2026-06-03",
+          "url": "https://baodautu.vn/khai-hoan-land-cung-phuoc-thanh-tang-toc-xay-dung-khai-hoan-imperial-de-ban-giao-vao-thang-72028-d611087.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Tiền mặt rất mỏng và dòng tiền kinh doanh âm",
+        "en": "Very thin cash and negative operating cash flow",
+        "cn": "现金极少且经营现金流为负"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026 tiền mặt chỉ 53 tỷ đồng, dòng tiền kinh doanh 9 tháng âm 968 tỷ đồng, trong khi vừa duyệt góp 1.302 tỷ vào dự án Suối Cát.",
+        "en": "Cash was only VND 53 bn at end-Q3 2026 and nine-month operating cash flow minus VND 968 bn, yet VND 1,302 bn was just approved for the Suoi Cat project.",
+        "cn": "2026年第三季度末现金仅530亿越南盾，前9个月经营现金流为负9680亿越南盾，却刚批准向Suoi Cat项目出资1.302万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Khải Hoàn Land góp 1.302 tỷ đồng hợp tác phát triển dự án Suối Cát",
+          "url": "https://doanhnhan.baophapluat.vn/khai-hoan-land-khg-gop-1-302-ty-dong-hop-tac-phat-trien-du-an-suoi-cat-tai-lam-dong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn lớn nằm ở các hợp đồng hợp tác đầu tư",
+        "en": "Large sums tied up in business cooperation contracts",
+        "cn": "大量资金沉淀于合作投资合同"
+      },
+      "text": {
+        "vi": "Phải thu từ hợp đồng hợp tác gần 4.600 tỷ đồng, trải trên 5 đối tác và 8 dự án, gồm dự án Suối Cát còn trong danh sách vướng mắc của tỉnh.",
+        "en": "Receivables under cooperation contracts are nearly VND 4,600 bn across five partners and eight projects; Suoi Cat is still on the province's list of stalled projects.",
+        "cn": "合作合同应收款近4.6万亿越南盾，涉及5个合作方和8个项目；Suoi Cat仍在省级问题项目清单上。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "From property broker to developer: Is Khai Hoan Land Group ready?",
+          "url": "https://theinvestor.vn/from-property-broker-to-developer-is-khai-hoan-land-group-ready-d18851.html"
+        },
+        {
+          "publisher": "Doanh nhân (Báo Pháp luật)",
+          "title": "Khải Hoàn Land góp 1.302 tỷ đồng hợp tác phát triển dự án Suối Cát",
+          "url": "https://doanhnhan.baophapluat.vn/khai-hoan-land-khg-gop-1-302-ty-dong-hop-tac-phat-trien-du-an-suoi-cat-tai-lam-dong.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành thêm cổ phiếu có thể pha loãng và khó thành công",
+        "en": "Share issuance may dilute and be hard to place",
+        "cn": "增发可能摊薄且发行难度大"
+      },
+      "text": {
+        "vi": "Cổ đông đã duyệt chào bán riêng lẻ tối đa 80 triệu cổ phiếu, giá không dưới 10.000 đồng, cao hơn nhiều thị giá khoảng 5.600 đồng khi công bố.",
+        "en": "Shareholders approved a private placement of up to 80 million shares at no less than VND 10,000, far above the VND 5,600 market price at the time.",
+        "cn": "股东已批准定向增发最多8000万股，价格不低于10,000越南盾，远高于当时约5,600越南盾的市价。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "From property broker to developer: Is Khai Hoan Land Group ready?",
+          "url": "https://theinvestor.vn/from-property-broker-to-developer-is-khai-hoan-land-group-ready-d18851.html"
+        }
+      ]
+    }
+  ]
+}

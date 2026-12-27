@@ -1,0 +1,172 @@
+{
+  "symbol": "MSR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng nửa đầu 2027 dưới 3.500 tấn, chậm so với kế hoạch cả năm.",
+        "en": "First-half 2027 output below 3,500 tonnes, behind the full-year plan.",
+        "cn": "2027年上半年产量低于3500吨，落后于全年计划。"
+      },
+      "title": {
+        "vi": "Sản lượng vonfram tăng mạnh trong 2027",
+        "en": "Tungsten output is set to rise sharply in 2027",
+        "cn": "2027年钨产量有望大幅增长"
+      },
+      "text": {
+        "vi": "Sản lượng vonfram dự kiến tăng từ khoảng 6.000 tấn trong 2026 lên gần 8.000 tấn trong 2027, đơn hàng cho năm tới đã gần kín. Hợp đồng bao tiêu khoảng 1.250 tấn mỗi năm trong hơn 8 năm với đối tác Mỹ Elmet giúp đầu ra ổn định hơn.",
+        "en": "Tungsten output is planned to rise from about 6,000 tonnes in 2026 to nearly 8,000 in 2027, with next year's orders almost fully booked. An offtake of about 1,250 tonnes a year for over eight years with US partner Elmet steadies demand.",
+        "cn": "钨产量计划从2026年约6000吨增至2027年近8000吨，明年订单已接近排满。与美国伙伴Elmet签订的每年约1250吨、期限超过8年的包销协议使销路更稳定。"
+      },
+      "sources": [
+        {
+          "publisher": "Luật sư Việt Nam",
+          "title": "Lợi nhuận tăng mạnh, Vietcap dự báo MSR tiếp tục tăng trưởng năm 2027",
+          "date": "2026-11-23",
+          "url": "https://lsvn.vn/loi-nhuan-tang-manh-vietcap-du-bao-msr-tiep-tuc-tang-truong-nam-2027-a183020.html"
+        },
+        {
+          "publisher": "Doanh nhân Pháp luật",
+          "title": "Giá vonfram phục hồi mạnh, Masan High-Tech Materials (MSR) rộng cửa tăng trưởng nhờ kín đơn hàng năm 2027",
+          "url": "https://doanhnhan.baophapluat.vn/gia-vonfram-phuc-hoi-manh-masan-high-tech-materials-msr-rong-cua-tang-truong-nho-kin-don-hang-nam-2027.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lãi gộp năm 2027 không cải thiện so với 2026 dù sản lượng tăng.",
+        "en": "Gross margin in 2027 does not improve on 2026 despite higher volume.",
+        "cn": "产量增加但2027年毛利率未较2026年改善。"
+      },
+      "title": {
+        "vi": "Mỏ Núi Pháo được mở rộng, thêm quặng tự chủ",
+        "en": "A larger Nui Phao licence adds in-house ore",
+        "cn": "Núi Pháo扩证增加自有矿石"
+      },
+      "text": {
+        "vi": "Giấy phép điều chỉnh tháng 2/2026 mở diện tích khai thác từ 90 ha lên 151,8 ha, cho phép khai thác thêm 14,6 triệu tấn quặng trong 5,5 năm. Tăng tỷ trọng quặng tự khai thác so với tinh quặng mua ngoài có thể giúp cải thiện biên lãi từ 2027.",
+        "en": "A February 2026 licence change enlarged the mining area from 90 to 151.8 hectares, allowing 14.6 million more tonnes of ore over 5.5 years. A higher share of own ore versus bought concentrate could lift margins from 2027.",
+        "cn": "2026年2月调整后的采矿证将开采面积从90公顷扩至151.8公顷，5.5年内可增采矿石1460万吨。相对于外购精矿，提高自采矿石比例有望自2027年起改善利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Cú trở mình của Masan High-Tech Materials (MSR) khi giá vonfram, giấy phép và đòn bẩy cùng xoay chiều",
+          "date": "2026-05-05",
+          "url": "https://nguoiquansat.vn/cu-tro-minh-cua-masan-high-tech-materials-msr-khi-gia-vonfram-giay-phep-va-don-bay-cung-xoay-chieu-289828.html"
+        },
+        {
+          "publisher": "Doanh nhân Pháp luật",
+          "title": "Giá vonfram phục hồi mạnh, Masan High-Tech Materials (MSR) rộng cửa tăng trưởng nhờ kín đơn hàng năm 2027",
+          "url": "https://doanhnhan.baophapluat.vn/gia-vonfram-phuc-hoi-manh-masan-high-tech-materials-msr-rong-cua-tang-truong-nho-kin-don-hang-nam-2027.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Nợ trên EBITDA quay lại trên 2 lần, hoặc cổ tức 2027 thấp hơn 50% lợi nhuận.",
+        "en": "Debt to EBITDA climbs back above 2 times, or 2027 payout falls below 50%.",
+        "cn": "债务与EBITDA之比回升至2倍以上，或2027年分红率低于50%。"
+      },
+      "title": {
+        "vi": "Nợ giảm, dòng tiền mở đường cho cổ tức tiền mặt",
+        "en": "Lower debt opens the way to cash dividends",
+        "cn": "债务下降为现金分红铺路"
+      },
+      "text": {
+        "vi": "Tỷ lệ nợ trên lợi nhuận trước lãi, thuế và khấu hao giảm còn 1,4 lần cuối quý 3/2026. Từ năm 2027, công ty định hướng chia cổ tức tiền mặt tối thiểu 50% lợi nhuận sau thuế hợp nhất nếu đáp ứng điều kiện; 9 tháng 2026 lãi 4.350 tỷ đồng.",
+        "en": "Debt fell to 1.4 times EBITDA at the end of Q3 2026. From 2027 the company aims to pay at least 50% of consolidated after-tax profit as cash dividends, subject to conditions; 9M 2026 profit was VND4,350bn.",
+        "cn": "2026年三季度末债务与EBITDA之比降至1.4倍。公司拟自2027年起在满足条件时将合并税后利润的至少50%用于现金分红；2026年前九个月利润43500亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân Pháp luật",
+          "title": "Masan Group: MSR hướng tới 10.000 tấn vonfram và chuẩn bị lên sàn HOSE",
+          "date": "2026-10-27",
+          "url": "https://doanhnhan.baophapluat.vn/masan-group-msn-msr-huong-toi-10-000-tan-vonfram-va-chuan-bi-len-san-hose.html"
+        },
+        {
+          "publisher": "Luật sư Việt Nam",
+          "title": "Lợi nhuận tăng mạnh, Vietcap dự báo MSR tiếp tục tăng trưởng năm 2027",
+          "date": "2026-11-23",
+          "url": "https://lsvn.vn/loi-nhuan-tang-manh-vietcap-du-bao-msr-tiep-tuc-tang-truong-nam-2027-a183020.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá vonfram đảo chiều sẽ kéo lợi nhuận giảm mạnh",
+        "en": "A tungsten price reversal would hit profit hard",
+        "cn": "钨价反转将重创利润"
+      },
+      "text": {
+        "vi": "Giá APT tại Rotterdam đầu tháng 12/2026 là 2.600-2.930 USD/mtu, thấp hơn đỉnh 3.320 USD tháng 4 và gấp nhiều lần mức 740-800 USD một năm trước.",
+        "en": "Rotterdam APT was USD2,600-2,930/mtu in early December 2026, below April's USD3,320 peak but far above USD740-800 a year earlier.",
+        "cn": "2026年12月初鹿特丹APT价格为每吨度2600至2930美元，低于4月3320美元高点，但远高于一年前的740至800美元。"
+      },
+      "sources": [
+        {
+          "publisher": "Fastmarkets",
+          "title": "Tungsten markets navigate challenging times as 2026 ends; 2027 preview",
+          "url": "https://www.fastmarkets.com/insights/tungsten-markets-navigate-challenging-times-as-2026-ends-headwinds-tailwinds-on-the-horizon-2027-preview/"
+        },
+        {
+          "publisher": "Luật sư Việt Nam",
+          "title": "Lợi nhuận tăng mạnh, Vietcap dự báo MSR tiếp tục tăng trưởng năm 2027",
+          "date": "2026-11-23",
+          "url": "https://lsvn.vn/loi-nhuan-tang-manh-vietcap-du-bao-msr-tiep-tuc-tang-truong-nam-2027-a183020.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nguồn cung mới ngoài Trung Quốc làm thị trường bớt khan hiếm",
+        "en": "New supply could ease the tungsten shortage",
+        "cn": "新增供应或缓解钨短缺"
+      },
+      "text": {
+        "vi": "Sản lượng khai thác sơ cấp toàn cầu được dự báo tăng nhanh hơn nhu cầu trong vài năm tới, với rủi ro giảm giá quốc tế ngày càng lớn.",
+        "en": "Primary mine output is forecast to outgrow demand over the next few years, with rising downside risk to international prices.",
+        "cn": "预计未来几年全球原生矿产量增速将超过需求，国际价格下行风险上升。"
+      },
+      "sources": [
+        {
+          "publisher": "Fastmarkets",
+          "title": "Tungsten markets navigate challenging times as 2026 ends; 2027 preview",
+          "url": "https://www.fastmarkets.com/insights/tungsten-markets-navigate-challenging-times-as-2026-ends-headwinds-tailwinds-on-the-horizon-2027-preview/"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kế hoạch mở rộng còn phụ thuộc thăm dò và cấp phép",
+        "en": "Further expansion depends on exploration and permits",
+        "cn": "进一步扩产取决于勘探与审批"
+      },
+      "text": {
+        "vi": "Công suất 10.000 tấn mỗi năm mới ở giai đoạn nghiên cứu, còn khu Núi Pháo mở rộng và Núi Chiếm chưa có giấy phép thăm dò, khai thác.",
+        "en": "A 10,000-tonne capacity is still under study, and the Nui Phao extension and Nui Chiem areas lack exploration and mining licences.",
+        "cn": "年产1万吨仍处于研究阶段，Núi Pháo扩区和Núi Chiếm矿区尚未取得勘探及采矿许可。"
+      },
+      "sources": [
+        {
+          "publisher": "Luật sư Việt Nam",
+          "title": "Lợi nhuận tăng mạnh, Vietcap dự báo MSR tiếp tục tăng trưởng năm 2027",
+          "date": "2026-11-23",
+          "url": "https://lsvn.vn/loi-nhuan-tang-manh-vietcap-du-bao-msr-tiep-tuc-tang-truong-nam-2027-a183020.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Cú trở mình của Masan High-Tech Materials (MSR) khi giá vonfram, giấy phép và đòn bẩy cùng xoay chiều",
+          "date": "2026-05-05",
+          "url": "https://nguoiquansat.vn/cu-tro-minh-cua-masan-high-tech-materials-msr-khi-gia-vonfram-giay-phep-va-don-bay-cung-xoay-chieu-289828.html"
+        }
+      ]
+    }
+  ]
+}

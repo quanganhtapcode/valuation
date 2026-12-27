@@ -1,0 +1,164 @@
+{
+  "symbol": "CTI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Mỏ Thiện Tân 10 chưa bán đá thương mại đến giữa 2027.",
+        "en": "Thien Tan 10 has no commercial stone sales by mid-2027.",
+        "cn": "到2027年中善新10号矿仍无石料商业销售。"
+      },
+      "title": {
+        "vi": "Mở lại mỏ đá giúp bán thêm vật liệu cho vùng Đông Nam Bộ",
+        "en": "Restarting quarries adds stone sales in the southeast",
+        "cn": "重启采石场扩大东南部石料销售"
+      },
+      "text": {
+        "vi": "Công ty đặt kế hoạch đưa mỏ Xuân Hòa khai thác lại từ quý II và mỏ Thiện Tân 10 từ quý III/2026. Đá thiếu hụt quanh sân bay Long Thành và các dự án đầu tư công đã đưa doanh thu mảng đá quý III/2025 lên 35 tỷ đồng từ 5 tỷ đồng, mở dư địa tăng tiếp trong 2027.",
+        "en": "The company planned to restart Xuan Hoa from Q2 and Thien Tan 10 from Q3 2026. Stone shortages around Long Thanh airport and public works had lifted quarry revenue to VND 35 bn in Q3 2025 from VND 5 bn, leaving room for more in 2027.",
+        "cn": "公司计划2026年二季度重启春和矿、三季度重启善新10号矿。龙城机场及公共工程带来石料短缺，使2025年三季度石料收入从50亿增至350亿越南盾，2027年仍有增长空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Cường Thuận IDICO (CTI) lùi chỉ tiêu lợi nhuận 2026, dồn 700 tỷ đồng cho loạt dự án hạ tầng",
+          "url": "https://doanhnhan.baophapluat.vn/cuong-thuan-idico-cti-lui-chi-tieu-loi-nhuan-2026-don-700-ty-dong-cho-loat-du-an-ha-tang.html"
+        },
+        {
+          "publisher": "BSC",
+          "title": "CTI – Cập nhật KQKD quý 3/2025",
+          "date": "2025-12-12",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/14751"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Doanh thu BOT một quý giảm so với cùng kỳ trong 2027.",
+        "en": "Quarterly toll revenue declines year on year in 2027.",
+        "cn": "2027年单季收费收入同比下降。"
+      },
+      "title": {
+        "vi": "Trạm thu phí đem lại dòng tiền đều với biên cao",
+        "en": "Toll roads deliver steady, high-margin cash",
+        "cn": "收费公路带来稳定的高毛利现金流"
+      },
+      "text": {
+        "vi": "Mảng BOT đạt 150 tỷ đồng doanh thu và 105 tỷ đồng lãi gộp trong quý III/2025, tăng 17% và 16%; riêng Tỉnh lộ 319 tăng 51% nhờ đường nối tới khu công nghiệp. Nguồn thu này giúp trang trải lãi vay và vốn cho mỏ đá, dự án mới.",
+        "en": "Toll operations brought VND 150 bn of revenue and VND 105 bn of gross profit in Q3 2025, up 17% and 16%; Road 319 alone rose 51% on new industrial park links. This cash helps cover interest and fund quarries and new projects.",
+        "cn": "2025年三季度收费业务收入1500亿、毛利1050亿越南盾，分别增长17%和16%；319号省道因连接工业区的新路增长51%。这笔现金有助于偿付利息并投资矿山和新项目。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTI – Cập nhật KQKD quý 3/2025",
+          "date": "2025-12-12",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/14751"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 dự án chưa mở bán được sản phẩm.",
+        "en": "The project has not started sales by end-2027.",
+        "cn": "到2027年底项目仍未开售。"
+      },
+      "title": {
+        "vi": "Khu dân cư Phước Tân mở nguồn thu bất động sản",
+        "en": "The Phuoc Tan housing project opens a property income stream",
+        "cn": "福新住宅项目开辟地产收入"
+      },
+      "text": {
+        "vi": "Dự án khu dân cư 10,4 ha tại phường Phước Tân (Đồng Nai) được đặt lịch khởi công quý III/2026, trong kế hoạch đầu tư 700 tỷ đồng của năm. Khi đủ điều kiện mở bán, dự án bổ sung doanh thu ngoài thu phí, đá và xây lắp.",
+        "en": "The 10.4-ha housing project in Phuoc Tan ward, Dong Nai, was scheduled to break ground in Q3 2026 under a VND 700 bn investment plan for the year. Once sales are permitted, it would add revenue beyond tolls, stone and construction.",
+        "cn": "同奈省福新坊10.4公顷住宅项目定于2026年三季度开工，属当年7000亿越南盾投资计划的一部分。达到开售条件后，可在收费、石料和施工之外增加收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Cường Thuận IDICO (CTI) lùi chỉ tiêu lợi nhuận 2026, dồn 700 tỷ đồng cho loạt dự án hạ tầng",
+          "url": "https://doanhnhan.baophapluat.vn/cuong-thuan-idico-cti-lui-chi-tieu-loi-nhuan-2026-don-700-ty-dong-cho-loat-du-an-ha-tang.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá vốn tăng nhanh hơn doanh thu",
+        "en": "Costs are rising faster than revenue",
+        "cn": "成本增速快于收入"
+      },
+      "text": {
+        "vi": "Sáu tháng 2026 doanh thu tăng 16% nhưng giá vốn tăng 30%, lãi gộp giảm 4% còn 242 tỷ đồng; công ty đặt mục tiêu lợi nhuận cả năm giảm gần 24%.",
+        "en": "In H1 2026 revenue rose 16% but cost of sales 30%, cutting gross profit 4% to VND 242 bn; the full-year plan has profit down almost 24%.",
+        "cn": "2026年上半年收入增长16%而成本增长30%，毛利下降4%至2420亿越南盾；公司全年利润目标下降近24%。"
+      },
+      "sources": [
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "CTI giải trình biến động lợi nhuận bán niên 2026",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-phat-trien-cuong-thuan-idico-cti-bi-hose-nhac-nho-do-cham-cong-bo-thong-tin-bien-dong-loi-nhuan.html"
+        },
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Cường Thuận IDICO (CTI) lùi chỉ tiêu lợi nhuận 2026, dồn 700 tỷ đồng cho loạt dự án hạ tầng",
+          "url": "https://doanhnhan.baophapluat.vn/cuong-thuan-idico-cti-lui-chi-tieu-loi-nhuan-2026-don-700-ty-dong-cho-loat-du-an-ha-tang.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mỏ mới và bất động sản có thể chậm thủ tục",
+        "en": "New quarry and property work may slip on approvals",
+        "cn": "新矿与地产项目或因审批延期"
+      },
+      "text": {
+        "vi": "Mỏ Thiện Tân 10 đã lùi lịch khai thác nhiều lần từ 2025 do thủ tục thuê đất; chậm tiếp ở mỏ hoặc khu Phước Tân sẽ đẩy doanh thu sang sau 2027.",
+        "en": "Thien Tan 10 has been pushed back repeatedly since 2025 over land-lease paperwork; further delay there or at Phuoc Tan would move revenue beyond 2027.",
+        "cn": "善新10号矿因土地租赁手续自2025年起多次延期；该矿或福新项目再拖延，收入将推至2027年以后。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "CTI: Bứt phá lợi nhuận từ năm 2026 khi mỏ đá Thiện Tân 10 đi vào hoạt động đầy đủ",
+          "date": "2025-07-04",
+          "url": "https://elibook.vn/2025/07/04/cti-but-pha-loi-nhuan-tu-nam-2026-khi-mo-da-thien-tan-10-di-vao-hoat-dong-day-du/"
+        },
+        {
+          "publisher": "Pháp luật Việt Nam",
+          "title": "Cường Thuận IDICO (CTI) lùi chỉ tiêu lợi nhuận 2026, dồn 700 tỷ đồng cho loạt dự án hạ tầng",
+          "url": "https://doanhnhan.baophapluat.vn/cuong-thuan-idico-cti-lui-chi-tieu-loi-nhuan-2026-don-700-ty-dong-cho-loat-du-an-ha-tang.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn kẹt ở BOT Quốc lộ 91, lãi vay vẫn phải trả",
+        "en": "Capital stuck in the Highway 91 toll project still costs interest",
+        "cn": "91号国道收费项目占款仍须付息"
+      },
+      "text": {
+        "vi": "Việc Nhà nước mua lại dự án BOT Quốc lộ 91 chưa hoàn tất; chừng nào chưa xong, công ty còn gánh khoảng 70 tỷ đồng lãi vay mỗi năm cho dự án.",
+        "en": "A state buyback of the Highway 91 toll project is not complete; until it is, the company keeps bearing about VND 70 bn a year of related interest.",
+        "cn": "91号国道收费项目的国家回购尚未完成；在此之前，公司每年仍须为该项目承担约700亿越南盾利息。"
+      },
+      "sources": [
+        {
+          "publisher": "BSC",
+          "title": "CTI – Cập nhật KQKD quý 3/2025",
+          "date": "2025-12-12",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/14751"
+        },
+        {
+          "publisher": "BSC",
+          "title": "CTI – Báo cáo cập nhật doanh nghiệp",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/13855"
+        }
+      ]
+    }
+  ]
+}

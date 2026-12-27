@@ -1,0 +1,174 @@
+{
+  "symbol": "VGC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Diện tích đất khu công nghiệp bàn giao năm 2027 dưới 140 ha làm yếu luận điểm.",
+        "en": "Industrial land handovers below 140 ha in 2027 would weaken the thesis.",
+        "cn": "2027年工业用地交付低于140公顷则论点减弱。"
+      },
+      "title": {
+        "vi": "Bàn giao đất khu công nghiệp tăng mạnh",
+        "en": "Industrial land handovers are rising sharply",
+        "cn": "工业园交地面积大幅增长"
+      },
+      "text": {
+        "vi": "Viglacera bàn giao 120 ha đất khu công nghiệp trong 9 tháng 2026, tăng 41%, đưa doanh thu cho thuê hạ tầng lên 3.271 tỷ đồng, tăng 40%. Diện tích bàn giao được dự báo đạt khoảng 183 ha trong 2027 khi vốn FDI công nghệ cao đổ về miền Bắc.",
+        "en": "Viglacera handed over 120 ha of industrial land in 9M 2026, up 41%, lifting park leasing revenue 40% to VND 3,271 bn. Handovers are forecast at about 183 ha in 2027 as high-tech foreign investment flows into northern Vietnam.",
+        "cn": "2026年前九个月Viglacera交付工业用地120公顷，增长41%，园区租赁收入增长40%至32710亿越南盾。随着高科技外资涌向越南北部，预计2027年交地约183公顷。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Viglacera: kết quả quý III và 9 tháng 2026",
+          "url": "https://24hmoney.vn/posts/-c55a2850297.html"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Viglacera lãi quý III tăng gấp 5,2 lần",
+          "url": "https://doanhnhan.baophapluat.vn/viglacera-vgc-lai-quy-iii-tang-gap-5-2-lan-mang-kinh-va-guong-chuyen-tu-lo-sang-lai.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Ông lớn sở hữu hơn 5.000ha khu công nghiệp đón chu kỳ FDI mới",
+          "url": "https://nguoiquansat.vn/ong-lon-so-huu-5-000ha-khu-cong-nghiep-don-chu-ky-fdi-moi-duoc-du-bao-lai-hon-1-800-ty-dong-318685.html",
+          "date": "2026-09-27"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Ba khu công nghiệp mới chưa khởi công đủ vào cuối 2027 làm yếu luận điểm.",
+        "en": "Any of the three new parks not started by end-2027 would weaken the thesis.",
+        "cn": "到2027年底三个新园区未全部开工则论点减弱。"
+      },
+      "title": {
+        "vi": "Gần 900 ha khu công nghiệp mới bổ sung quỹ đất cho thuê",
+        "en": "Nearly 900 ha of new parks replenish land supply",
+        "cn": "近900公顷新园区补充可租土地"
+      },
+      "text": {
+        "vi": "Kế hoạch 2026 gồm khởi công Tây Phổ Yên 500 ha, Phù Ninh giai đoạn 1 150 ha và Hưng Yên số 1 217 ha. Khu Thuận Thành I đã có khách thuê lớn như THK và Johnson Health Tech, giúp tạo doanh thu cho thuê trong các năm sau 2026.",
+        "en": "The 2026 plan starts Tay Pho Yen (500 ha), Phu Ninh phase 1 (150 ha) and Hung Yen No. 1 (217 ha). Thuan Thanh I already has large anchor tenants, including THK and Johnson Health Tech, supporting leasing revenue after 2026.",
+        "cn": "2026年计划开工西普安500公顷、符宁一期150公顷和兴安一号217公顷。顺成一号园区已引入THK、乔山健康科技等大型主力租户，支撑2026年后的租赁收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ Viglacera 2026: chuẩn bị khởi công gần 900 ha khu công nghiệp",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-viglacera-vgc-2026-de-xuat-lui-thoi-han-thoai-von-nha-nuoc-chuan-bi-khoi-cong-900-ha-khu-cong-nghiep.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Ông lớn sở hữu hơn 5.000ha khu công nghiệp đón chu kỳ FDI mới",
+          "url": "https://nguoiquansat.vn/ong-lon-so-huu-5-000ha-khu-cong-nghiep-don-chu-ky-fdi-moi-duoc-du-bao-lai-hon-1-800-ty-dong-318685.html",
+          "date": "2026-09-27"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp mảng kính trở lại âm trong bất kỳ quý nào của 2027 làm yếu luận điểm.",
+        "en": "A negative glass gross margin in any quarter of 2027 would weaken the thesis.",
+        "cn": "2027年任一季度玻璃毛利率转负则论点减弱。"
+      },
+      "title": {
+        "vi": "Mảng kính có lãi trở lại, vật liệu xây dựng cải thiện biên",
+        "en": "Glass returns to profit, lifting materials margins",
+        "cn": "玻璃业务扭亏，建材利润率改善"
+      },
+      "text": {
+        "vi": "Doanh thu kính và gương 9 tháng 2026 đạt 2.109 tỷ đồng, tăng 49%, và biên gộp kính chuyển từ âm 2,3% sang dương 8,8%. Thuế chống bán phá giá đối với kính và gạch ốp lát nhập khẩu hỗ trợ giá bán, sản lượng của nhà sản xuất trong nước.",
+        "en": "Glass and mirror revenue rose 49% to VND 2,109 bn in 9M 2026, and glass gross margin turned from -2.3% to 8.8%. Anti-dumping duties on imported glass and ceramic tiles support prices and volumes for local producers.",
+        "cn": "2026年前九个月玻璃及镜子收入增长49%至21090亿越南盾，玻璃毛利率由-2.3%转为8.8%。对进口玻璃和瓷砖征收反倾销税，有利于本土厂商的价格与销量。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Viglacera: kết quả quý III và 9 tháng 2026",
+          "url": "https://24hmoney.vn/posts/-c55a2850297.html"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Viglacera lãi quý III tăng gấp 5,2 lần",
+          "url": "https://doanhnhan.baophapluat.vn/viglacera-vgc-lai-quy-iii-tang-gap-5-2-lan-mang-kinh-va-guong-chuyen-tu-lo-sang-lai.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Ông lớn sở hữu hơn 5.000ha khu công nghiệp đón chu kỳ FDI mới",
+          "url": "https://nguoiquansat.vn/ong-lon-so-huu-5-000ha-khu-cong-nghiep-don-chu-ky-fdi-moi-duoc-du-bao-lai-hon-1-800-ty-dong-318685.html",
+          "date": "2026-09-27"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận khu công nghiệp biến động theo tiến độ bàn giao",
+        "en": "Park profit swings with the timing of handovers",
+        "cn": "园区利润随交地节奏波动"
+      },
+      "text": {
+        "vi": "Biên gộp khu công nghiệp quý 3/2026 lên tới 71,1% so với bình quân 9 tháng 53,3%; cơ cấu bàn giao thay đổi hoặc khách thuê chậm sẽ kéo lợi nhuận giảm.",
+        "en": "Park gross margin hit 71.1% in Q3 2026 against 53.3% for 9M; a different handover mix or slower tenants would pull profit down.",
+        "cn": "2026年三季度园区毛利率高达71.1%，前九个月为53.3%；交地结构变化或招租放缓将拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "Viglacera: kết quả quý III và 9 tháng 2026",
+          "url": "https://24hmoney.vn/posts/-c55a2850297.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Gạch ốp lát dư cung kìm giá bán",
+        "en": "Tile overcapacity holds back prices",
+        "cn": "瓷砖产能过剩压制价格"
+      },
+      "text": {
+        "vi": "Công suất gạch ốp lát toàn ngành vẫn vượt xa nhu cầu; nếu bất động sản hồi phục chậm trong 2027, giá bán và hiệu suất nhà máy sẽ chịu sức ép.",
+        "en": "Industry tile capacity still far exceeds demand; a slow property recovery in 2027 would pressure prices and plant utilisation.",
+        "cn": "行业瓷砖产能仍远超需求；若2027年房地产复苏缓慢，售价和工厂开工率将承压。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Ông lớn sở hữu hơn 5.000ha khu công nghiệp đón chu kỳ FDI mới",
+          "url": "https://nguoiquansat.vn/ong-lon-so-huu-5-000ha-khu-cong-nghiep-don-chu-ky-fdi-moi-duoc-du-bao-lai-hon-1-800-ty-dong-318685.html",
+          "date": "2026-09-27"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đầu tư khu công nghiệp mới ép lên nguồn tiền",
+        "en": "New park investment strains cash",
+        "cn": "新园区投资考验资金"
+      },
+      "text": {
+        "vi": "Tiền và tương đương tiền giảm từ 2.374 xuống 918 tỷ đồng trong 9 tháng, trong khi nợ vay còn 5.251 tỷ đồng và nhiều dự án mới cần vốn từ 2027.",
+        "en": "Cash and equivalents fell from VND 2,374 bn to VND 918 bn in 9M, with VND 5,251 bn of borrowings and several new projects needing funds from 2027.",
+        "cn": "前九个月现金及等价物从23740亿降至9180亿越南盾，借款仍有52510亿越南盾，多个新项目自2027年起需要资金。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân",
+          "title": "Viglacera lãi quý III tăng gấp 5,2 lần",
+          "url": "https://doanhnhan.baophapluat.vn/viglacera-vgc-lai-quy-iii-tang-gap-5-2-lan-mang-kinh-va-guong-chuyen-tu-lo-sang-lai.html"
+        },
+        {
+          "publisher": "Doanh Nhân",
+          "title": "ĐHĐCĐ Viglacera 2026: chuẩn bị khởi công gần 900 ha khu công nghiệp",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-viglacera-vgc-2026-de-xuat-lui-thoi-han-thoai-von-nha-nuoc-chuan-bi-khoi-cong-900-ha-khu-cong-nghiep.html"
+        }
+      ]
+    }
+  ]
+}

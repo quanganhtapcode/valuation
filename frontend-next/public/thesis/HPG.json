@@ -66,15 +66,14 @@
         },
         {
           "publisher": "VBSE",
-          "title": "Báo cáo phân tích doanh nghiệp HPG",
-          "date": "2026-12-11",
-          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
+          "title": "Báo cáo đánh giá doanh nghiệp HPG",
+          "url": "https://www.vbse.vn/khach-hang-ca-nhan/bao-cao-danh-gia-doanh-nghiep-hpg/"
         },
         {
           "publisher": "ACBS",
-          "title": "HPG Update",
+          "title": "Báo cáo cập nhật HPG",
           "date": "2026-11-10",
-          "url": "https://acbs.com.vn/en/report/hpg-update"
+          "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/bao-cao-cap-nhat-hpg"
         }
       ]
     },
@@ -102,10 +101,9 @@
           "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/11/bcq3-2026-vn-3.pdf#page=6"
         },
         {
-          "publisher": "VBSE",
-          "title": "Báo cáo phân tích doanh nghiệp HPG",
-          "date": "2026-12-11",
-          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
+          "publisher": "Hòa Phát",
+          "title": "Nhà máy sản xuất ray và thép đặc biệt của Hòa Phát đã hoàn thành gần 70% tiến độ dự án",
+          "url": "https://www.hoaphat.com.vn/tin-tuc/nha-may-san-xuat-ray-va-thep-dac-biet-cua-hoa-phat-da-hoan-thanh-gan-70-tien-do-du-an.html"
         }
       ]
     }
@@ -118,22 +116,20 @@
         "cn": "焦煤涨价挤压毛利率"
       },
       "text": {
-        "vi": "Nếu tồn kho than giá thấp cạn mà giá thép không tăng bù, biên gộp quý có thể giảm dưới mức 19,2% của quý III/2026.",
-        "en": "As low-cost coal inventory runs out, quarterly gross margin could fall below Q3 2026’s 19.2% if steel prices fail to offset higher costs.",
-        "cn": "若低价煤库存耗尽且钢价未能覆盖新增成本，单季毛利率可能跌破2026年三季度的19.2%。"
+        "vi": "Tồn kho nguyên liệu giá thấp giúp giữ biên gộp quý III/2026 ở 19,2%. Nếu than luyện cốc đầu vào đắt lên khi phải bổ sung tồn kho mà giá bán thép không tăng tương ứng, biên gộp có thể giảm.",
+        "en": "Low-cost raw materials helped sustain the 19.2% gross margin in Q3 2026. If coking coal costs rise as inventory is replenished and steel prices fail to keep pace, gross margin could narrow.",
+        "cn": "低价原料库存支撑2026年第三季度19.2%的毛利率。若补库时炼焦煤成本上涨、钢材售价未同步上涨，毛利率可能收窄。"
       },
       "sources": [
         {
           "publisher": "VBSE",
-          "title": "Báo cáo phân tích doanh nghiệp HPG",
-          "date": "2026-12-11",
-          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
+          "title": "Báo cáo đánh giá doanh nghiệp HPG",
+          "url": "https://www.vbse.vn/khach-hang-ca-nhan/bao-cao-danh-gia-doanh-nghiep-hpg/"
         },
         {
           "publisher": "ACBS",
-          "title": "HPG Update",
-          "date": "2026-11-10",
-          "url": "https://acbs.com.vn/en/report/hpg-update"
+          "title": "Báo cáo cập nhật HPG",
+          "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/bao-cao-cap-nhat-hpg"
         }
       ]
     },
@@ -144,9 +140,9 @@
         "cn": "利息费用侵蚀利润"
       },
       "text": {
-        "vi": "Lãi vay Dung Quất 2 đã ngừng vốn hóa sau khi vận hành. Nếu dư nợ hoặc lãi suất tiếp tục tăng, tỷ lệ EBIT trên chi phí lãi vay có thể xuống dưới 5,2 lần của quý III/2026.",
-        "en": "Dung Quat 2 interest is now expensed. If debt or rates keep rising, EBIT interest coverage could fall below the 5.2 times recorded in Q3 2026.",
-        "cn": "榕桔二期投产后，相关利息计入当期费用。若债务或利率继续上升，利息保障倍数可能跌破2026年三季度的5.2倍。"
+        "vi": "Lãi vay Dung Quất 2 đã ngừng vốn hóa sau khi nhà máy đi vào hoạt động. Dư nợ hoặc lãi suất tăng thêm có thể làm chi phí lãi vay tăng nhanh hơn lợi nhuận hoạt động.",
+        "en": "Dung Quat 2 interest stopped being capitalized after the plant began operating. Higher borrowings or rates could cause interest expense to grow faster than operating profit.",
+        "cn": "榕桔二期投产后，借款利息停止资本化。借款余额或利率若进一步上升，利息支出增速可能超过经营利润。"
       },
       "sources": [
         {
@@ -154,12 +150,6 @@
           "title": "HPG Q3 2026 Earnings Flash",
           "date": "2026-10-30",
           "url": "https://www.vietcap.com.vn/en/research-center/hpg-q3-core-earnings-surge-on-stronger-than-expected-asps-margins-record-hrc-volume-well-above-expectations-earnings-flash"
-        },
-        {
-          "publisher": "VBSE",
-          "title": "Báo cáo phân tích doanh nghiệp HPG",
-          "date": "2026-12-11",
-          "url": "https://www.vbse.vn/wp-content/uploads/2026/12/Bao-cao-phan-tich-HPG.pdf"
         }
       ]
     },

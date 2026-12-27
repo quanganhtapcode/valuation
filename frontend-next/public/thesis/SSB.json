@@ -1,0 +1,154 @@
+{
+  "symbol": "SSB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi lợi nhuận quý 2027; dưới mức 1.315 tỷ đồng của quý 3/2026 làm yếu đà phục hồi.",
+        "en": "Track 2027 quarterly profit; below Q3 2026's VND 1,315 billion would weaken recovery.",
+        "cn": "跟踪2027年季度利润；低于2026年第三季度的13150亿则复苏减弱。"
+      },
+      "title": {
+        "vi": "Hoạt động cốt lõi phục hồi từ quý 3",
+        "en": "Core operations recovered from Q3",
+        "cn": "核心业务自第三季度回升"
+      },
+      "text": {
+        "vi": "Lợi nhuận trước thuế quý 3/2026 đạt gần 1.315 tỷ đồng, tăng hơn 30% so với cùng kỳ; dư nợ tín dụng 9 tháng tăng 11,3%, vượt kế hoạch kỳ. Đà tăng dư nợ và thu ngoại hối (tăng 145%) tạo nền để lợi nhuận phục hồi trong 2027.",
+        "en": "Q3 2026 pre-tax profit was nearly VND 1,315 billion, up more than 30% year on year; credit grew 11.3% in nine months, ahead of the period plan. Loan growth and FX income (up 145%) give a base for recovery in 2027.",
+        "cn": "2026年第三季度税前利润近13150亿越南盾，同比增长超30%；前9个月信贷增长11.3%，超同期计划。贷款增长与外汇收益（增145%）为2027年利润回升打基础。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "SeABank lãi 1.315 tỷ đồng trong quý III/2026, tăng 37,5% cùng kỳ",
+          "url": "https://vnbusiness.vn/seabank-lai-1315-ty-dong-trong-quy-iii2026-tang-375-cung-ky-tong-tai-san-vuot-429376-ty-dong.html"
+        },
+        {
+          "publisher": "VietBao",
+          "title": "SeABank lãi trước thuế gần 3.940 tỷ đồng sau 9 tháng, tiền gửi khách hàng giảm gần một nửa",
+          "url": "https://vietbao.vn/seabank-lai-truoc-thue-gan-3940-ty-dong-sau-9-thang-tien-gui-khach-hang-giam-gan-mot-nua-614105.html",
+          "date": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi công bố bán vốn trong 2027; hết 2027 chưa có đối tác thì luận điểm yếu đi.",
+        "en": "Watch for a stake-sale announcement in 2027; no partner by year-end weakens it.",
+        "cn": "关注2027年股权出售公告；到年底仍无战投则论点减弱。"
+      },
+      "title": {
+        "vi": "Room ngoại 30% mở đường đón nhà đầu tư chiến lược",
+        "en": "A 30% foreign cap opens the door to a partner",
+        "cn": "30%外资上限为引入战投铺路"
+      },
+      "text": {
+        "vi": "Room ngoại đã nâng từ 5% lên 30% giữa 2026, trong khi khối ngoại mới giữ khoảng 6,63 triệu cổ phiếu và ngân hàng chưa có cổ đông chiến lược. Một đợt bán vốn, nếu diễn ra, sẽ bổ sung vốn cho tăng trưởng; chưa có thương vụ được công bố.",
+        "en": "The foreign ownership cap rose from 5% to 30% in mid-2026, while foreigners held only about 6.63 million shares and there is no strategic investor. A stake sale, if it happens, would add growth capital; no deal has been announced.",
+        "cn": "2026年年中外资持股上限从5%提至30%，而外资仅持约663万股，该行尚无战略投资者。若实现股权出售，将补充增长资本；目前尚未公布任何交易。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "SeABank nới room ngoại lên 30%, kỳ vọng đón thương vụ mới?",
+          "url": "https://vietnamfinance.vn/seabank-noi-room-ngoai-len-30-ky-vong-don-thuong-vu-moi-d145644.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi thu nhập lãi thuần 2027; giảm so với 2026 cho thấy nguồn vốn chưa giúp được biên lãi.",
+        "en": "Track 2027 net interest income; a fall from 2026 would show funding is not helping.",
+        "cn": "跟踪2027年净利息收入；低于2026年说明资金未见效。"
+      },
+      "title": {
+        "vi": "Nguồn vốn từ định chế quốc tế hỗ trợ cho vay dài hạn",
+        "en": "Development-finance funding backs term lending",
+        "cn": "国际机构资金支持中长期放贷"
+      },
+      "text": {
+        "vi": "Tính đến tháng 10/2025, ngân hàng đã huy động gần 1,1 tỷ USD từ các tổ chức như DFC, IFC, AIIB, Norfund; riêng FMO và Proparco giải ngân đủ 80 triệu USD. Nguồn trung, dài hạn này bổ sung cho tiền gửi và hỗ trợ cho vay xanh, mua nhà và doanh nghiệp nhỏ.",
+        "en": "By October 2025 the bank had raised nearly USD 1.1 billion from institutions including DFC, IFC, AIIB and Norfund, with a USD 80 million FMO–Proparco loan fully drawn. This term money complements deposits for green, home and small-business lending.",
+        "cn": "截至2025年10月，该行从DFC、IFC、AIIB、Norfund等机构筹资近11亿美元，其中FMO和Proparco的8000万美元已全额提款。中长期资金补充存款，支持绿色、住房和小企业贷款。"
+      },
+      "sources": [
+        {
+          "publisher": "VNBA",
+          "title": "SeABank nhận giải ngân toàn bộ 80 triệu USD từ FMO và Proparco",
+          "url": "https://vnba.org.vn/vi/seabank-nhan-giai-ngan-toan-bo-80-trieu-usd-tu-fmo-va-proparco-19171.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 giảm mạnh và kế hoạch bị hạ",
+        "en": "2026 profit sharply down and the plan cut",
+        "cn": "2026年利润大降且目标下调"
+      },
+      "text": {
+        "vi": "Lãi trước thuế 9 tháng 2026 giảm 41,5%, do cùng kỳ có hơn 2.600 tỷ đồng thu góp vốn, và kế hoạch năm bị hạ 15% còn 6.008 tỷ đồng.",
+        "en": "9M 2026 pre-tax profit fell 41.5% as the prior year held over VND 2.6 trillion of equity-stake income, and the annual target was cut 15% to VND 6,008 billion.",
+        "cn": "2026年前9个月税前利润降41.5%（上年同期含逾2.6万亿越南盾股权收益），全年目标下调15%至60080亿。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "SeABank lãi trước thuế gần 3.940 tỷ đồng sau 9 tháng, tiền gửi khách hàng giảm gần một nửa",
+          "url": "https://vietbao.vn/seabank-lai-truoc-thue-gan-3940-ty-dong-sau-9-thang-tien-gui-khach-hang-giam-gan-mot-nua-614105.html",
+          "date": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phụ thuộc vốn liên ngân hàng và giấy tờ có giá",
+        "en": "Reliance on interbank and securities funding",
+        "cn": "依赖同业及债券融资"
+      },
+      "text": {
+        "vi": "9 tháng 2026, tiền gửi khách hàng chỉ tăng khoảng 4.000 tỷ đồng, trong khi vốn từ tổ chức tín dụng tăng 22,6% và giấy tờ có giá tăng 54%.",
+        "en": "In 9M 2026 customer deposits rose only about VND 4 trillion, while interbank funding grew 22.6% and securities issued 54%.",
+        "cn": "2026年前9个月客户存款仅增约4万亿越南盾，同业资金增22.6%，发行有价证券增54%。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "SeABank lãi trước thuế gần 3.940 tỷ đồng sau 9 tháng, tiền gửi khách hàng giảm gần một nửa",
+          "url": "https://vietbao.vn/seabank-lai-truoc-thue-gan-3940-ty-dong-sau-9-thang-tien-gui-khach-hang-giam-gan-mot-nua-614105.html",
+          "date": "2026-11-01"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ xấu trên 2% và cổ phiếu mới làm loãng",
+        "en": "NPLs above 2% and dilution from new shares",
+        "cn": "不良率超2%且新股摊薄"
+      },
+      "text": {
+        "vi": "Nợ xấu 2,28% cuối quý 3/2026; vốn điều lệ tăng từ 28.450 lên 34.688 tỷ đồng, nên lợi nhuận phục hồi chậm sẽ làm EPS giảm.",
+        "en": "NPLs were 2.28% at end-Q3 2026; charter capital rose from VND 28,450 billion to VND 34,688 billion, so a slow profit recovery would cut EPS.",
+        "cn": "2026年第三季度末不良率2.28%；注册资本从284500亿增至346880亿越南盾，利润复苏缓慢将拉低每股收益。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "SeABank lãi 1.315 tỷ đồng trong quý III/2026, tăng 37,5% cùng kỳ",
+          "url": "https://vnbusiness.vn/seabank-lai-1315-ty-dong-trong-quy-iii2026-tang-375-cung-ky-tong-tai-san-vuot-429376-ty-dong.html"
+        },
+        {
+          "publisher": "VietBao",
+          "title": "SeABank lãi trước thuế gần 3.940 tỷ đồng sau 9 tháng, tiền gửi khách hàng giảm gần một nửa",
+          "url": "https://vietbao.vn/seabank-lai-truoc-thue-gan-3940-ty-dong-sau-9-thang-tien-gui-khach-hang-giam-gan-mot-nua-614105.html",
+          "date": "2026-11-01"
+        }
+      ]
+    }
+  ]
+}

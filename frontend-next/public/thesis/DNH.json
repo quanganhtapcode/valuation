@@ -1,0 +1,171 @@
+{
+  "symbol": "DNH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi giá điện thị trường bình quân 2027; dưới 1.444 đồng/kWh thì động lực này suy yếu.",
+        "en": "Watch the 2027 average market price; below VND 1,444/kWh the driver weakens.",
+        "cn": "关注2027年市场平均电价；若低于每度1444越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Giá điện thị trường cao nâng lợi nhuận",
+        "en": "Higher power market prices lift earnings",
+        "cn": "市场电价走高推升利润"
+      },
+      "text": {
+        "vi": "Lãi 9 tháng 2026 vượt 1.000 tỷ đồng, tăng 61%, nhờ giá thị trường điện cao. Giá thị trường bình quân được dự báo đạt 1.532 đồng/kWh năm 2027, so với 1.444 đồng trong 9 tháng 2026, giúp mỗi kWh bán ra theo giá thị trường sinh lời hơn.",
+        "en": "Net profit for 9M 2026 passed VND 1,000 billion, up 61%, on higher market prices. The average market price is forecast at VND 1,532/kWh in 2027, against 1,444 in 9M 2026, which would raise the margin on each kWh sold at market rates.",
+        "cn": "受市场电价走高带动，2026年前九个月利润超过1万亿越南盾，增长61%。2027年市场平均电价预计为每度1532越南盾，高于2026年前九个月的1444越南盾，有利于提高按市场价售电的利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "Thương Trường",
+          "title": "Nhiệt điện tăng lãi mạnh trong quý III, nhiều doanh nghiệp thủy điện hụt hơi vì El Nino",
+          "date": "2026-11-30",
+          "url": "https://thuongtruong.com.vn/news/nhiet-dien-tang-lai-manh-trong-quy-iii-nhieu-doanh-nghiep-thuy-dien-hut-hoi-vi-el-nino-172604.html"
+        },
+        {
+          "publisher": "Kinh tế Môi trường",
+          "title": "Ngành điện lãi hơn 4.600 tỷ đồng trong quý III/2026",
+          "date": "2026-12-02",
+          "url": "https://kinhtemoitruong.vn/nganh-dien-lai-hon-4600-ty-dong-trong-quy-iii2026-nhiet-dien-huong-loi-tu-el-nino-120351.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "El Nino tiếp sức cho cổ phiếu điện than",
+          "date": "2026-10-05",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/el-nino-tiep-suc-cho-co-phieu-dien-than-35287838"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi dư nợ vay cuối 2026 và 2027; tăng trở lại trên 1.300 tỷ đồng là tín hiệu xấu.",
+        "en": "Watch year-end debt for 2026 and 2027; a rise back above VND 1,300 billion would weaken this.",
+        "cn": "关注2026和2027年末借款余额；若回升至13000亿越南盾以上，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Nợ vay giảm dần, chi phí lãi nhẹ hơn",
+        "en": "Shrinking debt lowers interest costs",
+        "cn": "债务下降减轻利息负担"
+      },
+      "text": {
+        "vi": "Dư nợ vay còn 1.215 tỷ đồng ngày 30/6/2026, giảm 6,6% so với đầu năm, và chi phí lãi vay quý 2 giảm 13,9%. Cuối 2025 công ty có 2.061 tỷ đồng tiền và tiền gửi, lớn hơn đáng kể dư nợ này, nên dòng tiền phát điện ít bị ràng buộc.",
+        "en": "Borrowings were VND 1,215 billion at 30 June 2026, down 6.6% year to date, and Q2 interest expense fell 13.9%. Cash and deposits stood at VND 2,061 billion at end-2025, well above that debt, leaving generation cash flow largely unencumbered.",
+        "cn": "截至2026年6月30日借款为12150亿越南盾，较年初下降6.6%，二季度利息支出下降13.9%。2025年末现金及存款为20610亿越南盾，明显高于借款，发电现金流受约束较小。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "BCTC quý 2/2026 DNH",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/bctc-quy-22026-dnh-loi-nhuan-sau-thue-cong-ty-me-q22026-tang-5048-so-voi-cung-ky-dat-3729-ty-dong-35251702"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Một doanh nghiệp thủy điện báo lãi hơn 900 tỷ năm 2025",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/mot-doanh-nghiep-thuy-dien-bao-lai-hon-900-ty-nam-2025-35186306"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi tổng cổ tức năm 2026; dưới 20% mệnh giá là tín hiệu suy yếu.",
+        "en": "Watch the total 2026 dividend; below 20% of par would weaken this.",
+        "cn": "关注2026年度股息总额；若低于面值20%，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Tiền mặt dồi dào đỡ cho cổ tức",
+        "en": "Ample cash supports dividends",
+        "cn": "充裕现金支撑分红"
+      },
+      "text": {
+        "vi": "Lợi nhuận sau thuế 2025 đạt 948 tỷ đồng và công ty tạm ứng 14% cổ tức, hơn 591 tỷ đồng, trong tháng 2/2026. Lãi 9 tháng 2026 đã hơn 1.000 tỷ đồng, cùng 2.061 tỷ đồng tiền và tiền gửi cuối 2025, tạo nguồn để duy trì chi trả tiền mặt.",
+        "en": "Profit after tax was VND 948 billion in 2025, and a 14% interim dividend, over VND 591 billion, was paid in February 2026. With 9M 2026 profit above 1,000 billion and 2,061 billion of cash and deposits at end-2025, cash payouts are well funded.",
+        "cn": "2025年税后利润9480亿越南盾，2026年2月派发14%中期股息，超5910亿越南盾。2026年前九个月利润已超1万亿越南盾，加上2025年末20610亿越南盾现金及存款，现金分红来源充足。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Một doanh nghiệp thủy điện báo lãi hơn 900 tỷ năm 2025",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/mot-doanh-nghiep-thuy-dien-bao-lai-hon-900-ty-nam-2025-35186306"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Cổ đông của Thủy điện Đa Nhim - Hàm Thuận - Đa Mi sắp nhận hơn 590 tỷ đồng cổ tức",
+          "url": "https://doanhnhan.baophapluat.vn/co-dong-cua-thuy-dien-da-nhim--ham-thuan--da-mi-dnh-sap-nhan-duoc-hon-590-ty-dong-tien-co-tuc-90277.html"
+        },
+        {
+          "publisher": "Thương Trường",
+          "title": "Nhiệt điện tăng lãi mạnh trong quý III, nhiều doanh nghiệp thủy điện hụt hơi vì El Nino",
+          "date": "2026-11-30",
+          "url": "https://thuongtruong.com.vn/news/nhiet-dien-tang-lai-manh-trong-quy-iii-nhieu-doanh-nghiep-thuy-dien-hut-hoi-vi-el-nino-172604.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "El Niño làm giảm nước về hồ",
+        "en": "El Niño cuts reservoir inflows",
+        "cn": "厄尔尼诺减少水库来水"
+      },
+      "text": {
+        "vi": "El Niño có thể kéo dài đến tháng 6/2027 và làm sản lượng thủy điện toàn hệ thống giảm 6–10 tỷ kWh, ảnh hưởng sản lượng của công ty.",
+        "en": "El Niño could last until June 2027 and cut system-wide hydro output by 6–10 billion kWh, which would also weigh on the company's generation.",
+        "cn": "厄尔尼诺可能持续到2027年6月，全系统水电发电量或减少60至100亿度，公司发电量也会受影响。"
+      },
+      "sources": [
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Định giá cao so với giá trị sổ sách",
+        "en": "Rich valuation against book value",
+        "cn": "相对账面价值估值偏高"
+      },
+      "text": {
+        "vi": "Ở giá 57.000 đồng, P/E 4 quý khoảng 17,8 lần và P/B 4,1 lần, nên lợi nhuận giảm do thủy văn có thể khiến giá điều chỉnh mạnh.",
+        "en": "At VND 57,000, the trailing P/E is about 17.8 times and P/B 4.1 times, so a weather-driven profit drop could hit the share price hard.",
+        "cn": "按57000越南盾股价计，滚动市盈率约17.8倍、市净率4.1倍，若来水导致利润下滑，股价回调幅度可能较大。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "DNH: chỉ số định giá và lợi nhuận theo quý",
+          "date": "2026-12-25",
+          "url": "https://24hmoney.vn/stock/dnh"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu tự do chuyển nhượng rất ít",
+        "en": "Very small free float",
+        "cn": "自由流通股极少"
+      },
+      "text": {
+        "vi": "EVNGENCO1 nắm 99,93% vốn, nên thanh khoản rất thấp và cổ đông nhỏ gần như không tác động được đến cổ tức hay đầu tư.",
+        "en": "EVNGENCO1 owns 99.93%, so liquidity is very thin and minority holders have almost no say over dividends or investment.",
+        "cn": "EVNGENCO1持股99.93%，流动性极低，小股东对分红或投资几乎没有话语权。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "Cổ đông của Thủy điện Đa Nhim - Hàm Thuận - Đa Mi sắp nhận hơn 590 tỷ đồng cổ tức",
+          "url": "https://doanhnhan.baophapluat.vn/co-dong-cua-thuy-dien-da-nhim--ham-thuan--da-mi-dnh-sap-nhan-duoc-hon-590-ty-dong-tien-co-tuc-90277.html"
+        }
+      ]
+    }
+  ]
+}

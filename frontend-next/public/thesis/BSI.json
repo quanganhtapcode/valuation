@@ -1,0 +1,162 @@
+{
+  "symbol": "BSI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu tư vấn và bảo lãnh năm 2027. Nếu thấp hơn mức 212 tỷ đồng của 9 tháng 2026, luận điểm yếu đi.",
+        "en": "Track 2027 advisory and underwriting revenue. A result below the VND 212 bn of 9M 2026 would weaken the thesis.",
+        "cn": "跟踪2027年顾问及承销收入。若低于2026年前9个月的2120亿越南盾，论点减弱。"
+      },
+      "title": {
+        "vi": "Ngân hàng đầu tư đã thành nguồn thu lớn",
+        "en": "Investment banking has become a major income stream",
+        "cn": "投行业务已成为重要收入来源"
+      },
+      "text": {
+        "vi": "Doanh thu ngân hàng đầu tư 9 tháng 2026 đạt 212 tỷ đồng, tăng 354%. Riêng quý 3, BSC chiếm 7,8% giá trị trái phiếu doanh nghiệp được công ty chứng khoán tư vấn (không tính trái phiếu ngân hàng), thứ 3 thị trường, tạo nền cho phí 2027.",
+        "en": "Investment banking revenue rose 354% to VND 212 bn in the first nine months of 2026. In Q3 BSC handled 7.8% of non-bank corporate bonds arranged by securities firms, ranking third, a base for 2027 fees.",
+        "cn": "2026年前9个月投行收入增354%至2120亿越南盾。第三季度BSC占券商承做的非银行企业债金额7.8%，排名第三，为2027年费用收入打下基础。"
+      },
+      "sources": [
+        {
+          "publisher": "SHS Research",
+          "title": "KQKD ngành chứng khoán Q3 & 9T/2026 & triển vọng 2027",
+          "url": "https://finance.vietstock.vn/downloadedoc/22722"
+        },
+        {
+          "publisher": "Techcom Securities",
+          "title": "Cập nhật Ngành Chứng khoán – Q3/2026",
+          "url": "https://finance.vietstock.vn/downloadedoc/22910"
+        },
+        {
+          "publisher": "Thời báo Tài chính Việt Nam",
+          "title": "Chứng khoán BIDV (BSC): Doanh thu quý III tăng 19%, mảng IB đóng góp lớn",
+          "date": "2026-10-22",
+          "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-bidv-bsc-doanh-thu-quy-iii-tang-19-mang-ib-dong-gop-lon-205739.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi việc hoàn tất đợt phát hành trong nửa đầu 2027. Nếu hoãn hoặc bán không hết, luận điểm yếu đi.",
+        "en": "Track completion of the issue in the first half of 2027. A delay or undersubscription would weaken the thesis.",
+        "cn": "跟踪2027年上半年配股完成情况。推迟或未足额认购将削弱论点。"
+      },
+      "title": {
+        "vi": "Phát hành quyền mua nâng nền vốn và trần cho vay",
+        "en": "A rights issue would lift capital and the lending ceiling",
+        "cn": "配股将扩大资本并抬高融资上限"
+      },
+      "text": {
+        "vi": "Công ty xin ý kiến bán 134,95 triệu cổ phiếu giá 21.000 đồng, thu khoảng 2.834 tỷ, giải ngân vào giấy tờ có giá trong quý 1-2/2027. Cuối quý 3/2026 dư nợ đã bằng 177% vốn chủ, gần trần 200%, nên vốn mới mở lại dư địa tăng trưởng.",
+        "en": "The firm seeks approval to sell 134.95 million shares at VND 21,000, raising about VND 2,834 bn for debt securities in Q1-Q2 2027. Loans were already 177% of equity at end-Q3 2026, near the 200% cap, so new capital reopens room to grow.",
+        "cn": "公司拟以每股21000越南盾发行1.3495亿股，募资约2.834万亿，2027年第一、二季度投向有价证券。2026年第三季度末融资余额已为净资产的177%，接近200%上限，新资本将重新打开空间。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "BSI lấy ý kiến cổ đông tăng vốn lên 4.048,5 tỷ đồng",
+          "date": "2026-12-21",
+          "url": "https://vneconomy.vn/bsi-lay-y-kien-co-dong-tang-von-len-40485-ty-dong.htm"
+        },
+        {
+          "publisher": "VDSC",
+          "title": "Ngành chứng khoán: kết quả kinh doanh Q3-2026",
+          "date": "2026-11-11",
+          "url": "https://finance.vietstock.vn/downloadedoc/23087"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi dư nợ cho vay hằng quý. Giảm xuống dưới 9.338 tỷ đồng trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track quarterly loan balances. A fall below VND 9,338 bn in 2027 would weaken the thesis.",
+        "cn": "跟踪各季贷款余额。2027年降至9.338万亿越南盾以下将削弱论点。"
+      },
+      "title": {
+        "vi": "Cho vay ký quỹ tiếp tục mở rộng",
+        "en": "Margin lending continues to expand",
+        "cn": "融资业务持续扩张"
+      },
+      "text": {
+        "vi": "Các khoản cho vay đạt khoảng 10.374 tỷ đồng ngày 30/9/2026, tăng từ 9.338 tỷ đầu năm, và doanh thu cho vay quý 3 tăng 39%. Đây là nguồn thu lặp lại giúp bù cho môi giới suy giảm khi bước sang 2027.",
+        "en": "Loans were about VND 10,374 bn on 30 September 2026, up from VND 9,338 bn at the start of the year, and Q3 lending revenue rose 39%. This recurring income helps offset weaker brokerage going into 2027.",
+        "cn": "2026年9月30日贷款余额约10.374万亿越南盾，年初为9.338万亿，第三季度融资收入增39%。这一经常性收入有助于在进入2027年时对冲经纪业务下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "BSC: Chi phí lãi vay tăng vọt đẩy lợi nhuận quý III/2026 giảm sâu",
+          "date": "2026-10-22",
+          "url": "https://vietnamfinance.vn/bsc-chi-phi-lai-vay-tang-vot-day-loi-nhuan-quy-iii-2026-giam-sau-d152433.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí vốn tăng đang ăn mòn lợi nhuận",
+        "en": "Rising funding costs are eating into profit",
+        "cn": "融资成本上升侵蚀利润"
+      },
+      "text": {
+        "vi": "Chi phí tài chính quý 3/2026 tăng 133%, nợ vay ngắn hạn lên khoảng 12.090 tỷ đồng; lãi trước thuế quý giảm còn 207 tỷ từ 269 tỷ cùng kỳ.",
+        "en": "Q3 2026 financial expense rose 133% and short-term debt reached about VND 12,090 bn; quarterly pre-tax profit fell to VND 207 bn from VND 269 bn.",
+        "cn": "2026年第三季度财务费用增133%，短期借款约12.09万亿越南盾；季度税前利润由2690亿降至2070亿。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "BSC: Chi phí lãi vay tăng vọt đẩy lợi nhuận quý III/2026 giảm sâu",
+          "date": "2026-10-22",
+          "url": "https://vietnamfinance.vn/bsc-chi-phi-lai-vay-tang-vot-day-loi-nhuan-quy-iii-2026-giam-sau-d152433.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đợt quyền mua 2:1 làm pha loãng mạnh",
+        "en": "The 2-for-1 rights issue brings heavy dilution",
+        "cn": "2配1配股带来明显摊薄"
+      },
+      "text": {
+        "vi": "Số cổ phiếu có thể tăng 50% với 134,95 triệu cổ phiếu mới; cổ đông không nộp thêm tiền sẽ bị giảm tỷ lệ sở hữu và lãi trên mỗi cổ phiếu.",
+        "en": "The share count could rise 50% with 134.95 million new shares; holders who do not subscribe face a smaller stake and lower earnings per share.",
+        "cn": "新增1.3495亿股将使股本扩大50%；不认购的股东持股比例和每股收益都会下降。"
+      },
+      "sources": [
+        {
+          "publisher": "VnEconomy",
+          "title": "BSI lấy ý kiến cổ đông tăng vốn lên 4.048,5 tỷ đồng",
+          "date": "2026-12-21",
+          "url": "https://vneconomy.vn/bsi-lay-y-kien-co-dong-tang-von-len-40485-ty-dong.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Môi giới sụt giảm theo thanh khoản",
+        "en": "Brokerage is shrinking with market liquidity",
+        "cn": "经纪业务随流动性萎缩"
+      },
+      "text": {
+        "vi": "Doanh thu môi giới quý 3/2026 giảm 57% so với cùng kỳ; nếu giá trị giao dịch toàn thị trường còn thấp trong 2027, mảng này tiếp tục kéo lợi nhuận.",
+        "en": "Q3 2026 brokerage revenue fell 57% year on year; if market turnover stays low in 2027, the segment will keep dragging on profit.",
+        "cn": "2026年第三季度经纪收入同比降57%；若2027年市场成交仍低迷，该业务将继续拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "BSC: Chi phí lãi vay tăng vọt đẩy lợi nhuận quý III/2026 giảm sâu",
+          "date": "2026-10-22",
+          "url": "https://vietnamfinance.vn/bsc-chi-phi-lai-vay-tang-vot-day-loi-nhuan-quy-iii-2026-giam-sau-d152433.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "symbol": "DGC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi giá bán phốt pho vàng; luận điểm yếu đi nếu xuống dưới 4.000 USD/tấn trong 2027.",
+        "en": "Track the yellow phosphorus price; the case weakens if it drops below USD 4,000 in 2027.",
+        "cn": "跟踪黄磷售价；若2027年跌破每吨4,000美元，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Nhu cầu phốt pho vàng từ bán dẫn, AI đỡ giá bán",
+        "en": "Chip and AI demand supports yellow phosphorus prices",
+        "cn": "芯片与AI需求支撑黄磷价格"
+      },
+      "text": {
+        "vi": "Phốt pho vàng, mảng chiếm khoảng 65% doanh thu, đạt giá bán 4.631 USD/tấn trong quý 2/2026, tăng 16,4% so với cùng kỳ. Nhu cầu từ bán dẫn, AI và trung tâm dữ liệu mở dư địa tăng doanh thu các năm tới.",
+        "en": "Yellow phosphorus, about 65% of revenue, sold at USD 4,631 a tonne in Q2 2026, up 16.4% year on year. Demand from semiconductors, AI and data centres leaves room for revenue growth in the coming years.",
+        "cn": "黄磷约占收入65%，2026年二季度售价为每吨4,631美元，同比上涨16.4%。来自半导体、AI和数据中心的需求为未来几年收入增长提供空间。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo cập nhật DGC quý 2/2026",
+          "date": "2026-07-27",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BCCN_DGC_Q2_2026_f4ec47b822.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày chạy thử; luận điểm yếu đi nếu dự án chưa vận hành vào cuối quý 3/2027.",
+        "en": "Watch commissioning; the case weakens if the plant is not running by end-Q3 2027.",
+        "cn": "关注投产时间；若2027年三季度末仍未运行，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Tổ hợp Nghi Sơn thêm mảng xút và hóa chất từ 2027",
+        "en": "The Nghi Son complex adds caustic soda and chemicals from 2027",
+        "cn": "宜山项目2027年起新增烧碱等业务"
+      },
+      "text": {
+        "vi": "Dự án 2.900 tỷ đồng, đã giải ngân 1.408,8 tỷ đến 30/9/2026, dự kiến hoàn thành quý 2/2027. Giai đoạn đầu có công suất 50.000 tấn xút/năm và khách hàng đã cam kết mua 50% sản lượng.",
+        "en": "The VND 2,900 bn project, with VND 1,408.8 bn spent by 30 September 2026, is due in Q2 2027. Phase one can make 50,000 tonnes of caustic soda a year, with customers committed to buying 50%.",
+        "cn": "项目投资2.9万亿越南盾，截至2026年9月30日已投入14088亿越南盾，预计2027年二季度完工。一期年产烧碱5万吨，客户已承诺包销50%。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Hóa chất Đức Giang (DGC) nâng vốn dự án Nghi Sơn lên 2.900 tỷ đồng, lùi tiến độ sang quý II/2027",
+          "date": "2026-12-12",
+          "url": "https://doanhnhan.baophapluat.vn/hoa-chat-duc-giang-dgc-nang-von-du-an-nghi-son-len-2-900-ty-dong-lui-tien-do-sang-quy-ii-2027.html"
+        },
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Hóa chất Đức Giang (DGC): Loạt khách hàng cam kết mua 50% sản lượng tổ hợp hóa chất Nghi Sơn",
+          "date": "2025-05-25",
+          "url": "https://tapchicongthuong.vn/hoa-chat-duc-giang--dgc-loat-khach-hang-cam-ket-mua-50--san-luong-to-hop-hoa-chat-nghi-son-140848.htm"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu axit nhiệt; luận điểm yếu đi nếu xuống dưới 400 tỷ đồng một quý.",
+        "en": "Track acid revenue; the case weakens if it falls below VND 400 bn a quarter.",
+        "cn": "跟踪磷酸收入；若单季低于4000亿越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Axit photphoric nhiệt tăng nhanh, thêm doanh thu chế biến",
+        "en": "Fast-growing thermal phosphoric acid adds downstream sales",
+        "cn": "热法磷酸快速增长，扩大深加工收入"
+      },
+      "text": {
+        "vi": "Quý 2/2026, sản lượng axit photphoric nhiệt đạt 17.200 tấn (+58,5%) với giá 1.140 USD/tấn (+8,2%), đưa doanh thu mảng này lên 516 tỷ đồng (+71,5%) và bù một phần đà giảm của các mảng khác.",
+        "en": "In Q2 2026 thermal phosphoric acid volume reached 17,200 tonnes (+58.5%) at USD 1,140 a tonne (+8.2%), lifting segment revenue to VND 516 bn (+71.5%) and partly offsetting declines elsewhere.",
+        "cn": "2026年二季度热法磷酸销量1.72万吨（+58.5%），售价每吨1,140美元（+8.2%），该业务收入增至5160亿越南盾（+71.5%），部分抵消其他业务下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "Báo cáo cập nhật DGC quý 2/2026",
+          "date": "2026-07-27",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/BCCN_DGC_Q2_2026_f4ec47b822.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vụ án khai thác, kế toán chưa khép lại",
+        "en": "The mining and accounting case remains open",
+        "cn": "采矿与会计案件尚未了结"
+      },
+      "text": {
+        "vi": "Vụ án khởi tố tháng 3/2026 về môi trường, khai thác tại khai trường 25 và kế toán khiến kiểm toán ngoại trừ; cổ phiếu vẫn bị cảnh báo, chưa thể lượng hóa khoản truy thu hay chi phí phục hồi.",
+        "en": "A March 2026 criminal case over pollution, Pit 25 mining and accounting left a qualified audit and a stock warning; possible back-payments and clean-up costs cannot yet be quantified.",
+        "cn": "2026年3月就污染、25号采场开采及会计问题立案，导致审计保留意见，股票仍被警示；可能的追缴和环境修复费用尚无法量化。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Gần 34.800 cổ đông Hóa chất Đức Giang (DGC) đón tin vui",
+          "date": "2026-12-01",
+          "url": "https://nguoiquansat.vn/gan-34-800-co-dong-hoa-chat-duc-giang-dgc-don-tin-vui-331133.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Mất nguồn quặng tự khai thác kéo giảm biên lãi",
+        "en": "Losing own ore squeezes margins",
+        "cn": "自采矿石中断压缩利润率"
+      },
+      "text": {
+        "vi": "Khai trường 25 tạm dừng và giấy phép hết hạn cuối 2026; phải mua quặng ngoài khiến biên lãi gộp quý 3/2026 còn 20,5% so với 31,1% cùng kỳ.",
+        "en": "Pit 25 is halted and its licence expires at end-2026; buying outside ore cut Q3 2026 gross margin to 20.5% from 31.1% a year earlier.",
+        "cn": "25号采场停产且许可证2026年底到期；外购矿石使2026年三季度毛利率由上年同期的31.1%降至20.5%。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Hóa chất Đức Giang (DGC) nâng vốn dự án Nghi Sơn lên 2.900 tỷ đồng, lùi tiến độ sang quý II/2027",
+          "date": "2026-12-12",
+          "url": "https://doanhnhan.baophapluat.vn/hoa-chat-duc-giang-dgc-nang-von-du-an-nghi-son-len-2-900-ty-dong-lui-tien-do-sang-quy-ii-2027.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "CTCK đánh giá kịch bản tại Hóa chất Đức Giang: quá trình gia hạn giấy phép khai thác khai trường 25 có thể bị ảnh hưởng",
+          "date": "2026-03-18",
+          "url": "https://cafef.vn/ctck-danh-gia-kich-ban-tai-hoa-chat-duc-giang-qua-trinh-gia-han-giay-phep-khai-thac-khai-truong-25-co-the-bi-anh-huong-188260318145626559.chn"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thuế xuất khẩu phốt pho vàng tăng lên 15%",
+        "en": "Yellow phosphorus export duty rises to 15%",
+        "cn": "黄磷出口税上调至15%"
+      },
+      "text": {
+        "vi": "Thuế xuất khẩu chung tăng từ 10% lên 15% từ 1/1/2027, gây sức ép lên lãi mảng phốt pho vàng. Hàng đủ điều kiện xuất sang Nhật Bản và EU được hưởng thuế suất 0% theo các hiệp định thương mại.",
+        "en": "The general export duty rises from 10% to 15% on 1 January 2027, pressuring yellow phosphorus margins. Qualifying shipments to Japan and the EU receive a 0% rate under trade agreements.",
+        "cn": "2027年1月1日起一般出口税率由10%升至15%，给黄磷业务利润率带来压力。按贸易协定，符合条件的对日和对欧盟出口适用0%税率。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Hóa chất Đức Giang (DGC): Giá bán phốt pho vàng cao hơn 50% so với đối thủ lớn thứ 2 thế giới",
+          "date": "2025-07-29",
+          "url": "https://tapchicongthuong.vn/hoa-chat-duc-giang--dgc-gia-ban-phot-pho-vang-cao-hon-50--so-voi-doi-thu-lon-thu-2-the-gioi-158607.htm"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "DGC: Báo cáo cập nhật",
+          "url": "https://static1.vietstock.vn/edocs/19289/DGC_20260302_MUA.pdf"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "symbol": "HAG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến hết quý 4/2027 chưa ghi nhận doanh thu cà phê sẽ làm yếu luận điểm.",
+        "en": "No coffee revenue booked by the end of Q4 2027 would weaken the thesis.",
+        "cn": "若到2027年第四季度末仍无咖啡收入，论点将减弱。"
+      },
+      "title": {
+        "vi": "Vườn cà phê bắt đầu cho thu từ cuối 2027",
+        "en": "Coffee estates start yielding from late 2027",
+        "cn": "咖啡园2027年底起开始贡献收入"
+      },
+      "text": {
+        "vi": "Đến 17/11/2026 đã trồng mới 10.000 ha cà phê, kế hoạch thêm 5.000 ha trong 2027 và đạt 20.000 ha vào 2028. Vụ thu thương mại đầu tiên được dự báo ghi nhận từ tháng 10/2027, mở thêm một nguồn doanh thu lớn bên cạnh trái cây.",
+        "en": "By 17 November 2026, 10,000 ha of coffee had been planted, with 5,000 ha more planned for 2027 and 20,000 ha by 2028. First commercial sales are expected from October 2027, adding a large revenue stream alongside fruit.",
+        "cn": "截至2026年11月17日已新种咖啡1万公顷，计划2027年再种5000公顷，2028年达到2万公顷。首批商业收成预计自2027年10月起入账，在水果之外新增一项重要收入来源。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeBiz",
+          "title": "HAGL muốn nắm gần 100% vốn doanh nghiệp trồng cà phê, nhắm mục tiêu 20.000 ha năm 2028",
+          "url": "https://cafebiz.vn/hoang-anh-gia-lai-cua-bau-duc-muon-nam-gan-100-von-doanh-nghiep-trong-ca-phe-nham-muc-tieu-phu-kin-20000-ha-nam-2028-176261221112054646.chn"
+        },
+        {
+          "publisher": "VietNamNet",
+          "title": "Coffee set to reshape HGI's business as Bau Duc raises his bet",
+          "url": "https://vietnamnet.vn/en/coffee-set-to-reshape-hgi-s-business-as-bau-duc-raises-his-bet-2547321.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên gộp quý trong 2027; xuống dưới 40% sẽ làm yếu luận điểm.",
+        "en": "Track quarterly gross margin in 2027; a fall below 40% would weaken the thesis.",
+        "cn": "跟踪2027年季度毛利率；跌破40%将削弱论点。"
+      },
+      "title": {
+        "vi": "Trái cây cải thiện biên gộp, sầu riêng tăng diện tích thu hoạch",
+        "en": "Fruit lifts margins as more durian comes into harvest",
+        "cn": "水果提升毛利率，榴莲采收面积扩大"
+      },
+      "text": {
+        "vi": "Quý 3/2026, trái cây mang về hơn 1.460 tỷ đồng và biên gộp tăng từ 40% lên gần 46%. Diện tích sầu riêng thu hoạch tại công ty con HGI được dự báo tăng từ 775 ha năm 2026 lên 1.075 ha năm 2027, hỗ trợ lợi nhuận.",
+        "en": "In Q3 2026, fruit brought in over VND 1,460 bn and gross margin rose from 40% to nearly 46%. Harvested durian area at subsidiary HGI is forecast to grow from 775 ha in 2026 to 1,075 ha in 2027, supporting profit.",
+        "cn": "2026年第三季度水果收入超过1.46万亿越南盾，毛利率从40%升至近46%。子公司HGI的榴莲采收面积预计从2026年的775公顷增至2027年的1075公顷，支撑利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "HAG lãi 9 tháng vượt 2.400 tỷ đồng, chi phí phát triển vườn cà phê phình to",
+          "date": "2026-11-01",
+          "url": "https://doanhnhan.baophapluat.vn/hoang-anh-gia-lai-hag-lai-9-thang-vuot-2-400-ty-dong-chi-phi-phat-trien-vuon-ca-phe-phinh-to.html"
+        },
+        {
+          "publisher": "Tin Nhanh Chứng Khoán",
+          "title": "IPO HGI, trả nợ hay trồng cà phê, tuy hai mà một",
+          "url": "https://m.tinnhanhchungkhoan.vn/ipo-dau-tu-quoc-te-hoang-anh-gia-lai-hgi-tra-no-hay-trong-ca-phe-tuy-hai-ma-mot-post396509.amp"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Tổng vay vượt xa mức 8.720 tỷ đồng của quý 3/2026 trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Borrowings far above end-Q3 2026's VND 8,720 bn in 2027 would weaken it.",
+        "cn": "2027年借款远超2026年三季度末的8.72万亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Tái cơ cấu nợ và IPO công ty con bổ sung nguồn vốn",
+        "en": "Debt clean-up and a subsidiary IPO add funding",
+        "cn": "债务重组与子公司上市补充资金"
+      },
+      "text": {
+        "vi": "Tháng 3/2026, HAG được miễn 1.534 tỷ đồng lãi và tất toán lô trái phiếu HAGLBOND16. Công ty con HGI bán 18,8 triệu cổ phiếu giá 60.600 đồng, khoảng 1.139 tỷ đồng, chủ yếu để cơ cấu nợ và trả vay, giảm áp lực vốn.",
+        "en": "In March 2026, HAG had VND 1,534 bn of interest waived and settled its HAGLBOND16 bonds. Subsidiary HGI sold 18.8 million shares at VND 60,600, about VND 1,139 bn, mainly to restructure and repay debt.",
+        "cn": "2026年3月HAG获减免利息1.534万亿越南盾，并结清HAGLBOND16债券。子公司HGI以每股60600越南盾出售1880万股，约募资1.139万亿越南盾，主要用于重组和偿还债务。"
+      },
+      "sources": [
+        {
+          "publisher": "Tuổi Trẻ",
+          "title": "Hoàng Anh Gia Lai giảm 164 tỉ lợi nhuận sau kiểm toán",
+          "date": "2026-09-01",
+          "url": "https://tuoitre.vn/hoang-anh-gia-lai-cua-bau-duc-giam-164-ti-loi-nhuan-sau-kiem-toan-10026083123412541.htm"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "HGI lên sàn UPCoM với định giá vốn hóa vượt 11.300 tỷ đồng",
+          "date": "2026-10-30",
+          "url": "https://doanhnhan.baophapluat.vn/dau-tu-quoc-te-hoang-anh-gia-lai-hgi-len-san-upcom-voi-dinh-gia-von-hoa-vuot-11-300-ty-dong.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "HAGL's nine-month profit doubles on $59 mln bond interest waiver",
+          "url": "https://theinvestor.vn/hagls-nine-month-profit-doubles-on-59-mln-bond-interest-waiver-d20355.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 phụ thuộc khoản miễn lãi một lần",
+        "en": "2026 profit leans on a one-off interest waiver",
+        "cn": "2026年利润依赖一次性利息减免"
+      },
+      "text": {
+        "vi": "Lãi ròng 9 tháng hơn 2.400 tỷ đồng chủ yếu nhờ khoản miễn lãi trái phiếu hơn 1.500 tỷ đồng, nên lợi nhuận 2027 có thể giảm nếu vận hành không bù được.",
+        "en": "Nine-month net profit above VND 2,400 bn relied mainly on a bond interest waiver of over VND 1,500 bn, so 2027 profit may fall unless operations fill the gap.",
+        "cn": "前九个月超过2.4万亿越南盾的净利润主要来自逾1.5万亿越南盾的债券利息减免，若经营无法弥补，2027年利润可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "HAGL's nine-month profit doubles on $59 mln bond interest waiver",
+          "url": "https://theinvestor.vn/hagls-nine-month-profit-doubles-on-59-mln-bond-interest-waiver-d20355.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "HAG lãi 9 tháng vượt 2.400 tỷ đồng, chi phí phát triển vườn cà phê phình to",
+          "date": "2026-11-01",
+          "url": "https://doanhnhan.baophapluat.vn/hoang-anh-gia-lai-hag-lai-9-thang-vuot-2-400-ty-dong-chi-phi-phat-trien-vuon-ca-phe-phinh-to.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay ngắn hạn lớn so với tiền mặt",
+        "en": "Short-term debt is large relative to cash",
+        "cn": "短期债务远高于现金"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, vay ngắn hạn 5.470 tỷ đồng trong tổng vay gần 8.720 tỷ đồng, trong khi tiền và tiền gửi chỉ gần 1.630 tỷ đồng.",
+        "en": "At end-Q3 2026, short-term debt was VND 5,470 bn of nearly VND 8,720 bn in total borrowings, against only about VND 1,630 bn of cash and deposits.",
+        "cn": "2026年三季度末，近8.72万亿越南盾借款中短期债务达5.47万亿越南盾，而现金及存款仅约1.63万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "HAGL's nine-month profit doubles on $59 mln bond interest waiver",
+          "url": "https://theinvestor.vn/hagls-nine-month-profit-doubles-on-59-mln-bond-interest-waiver-d20355.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn cà phê lớn, thu hoạch chưa được kiểm chứng",
+        "en": "Heavy coffee spending before any proven harvest",
+        "cn": "咖啡投入巨大而收成尚未验证"
+      },
+      "text": {
+        "vi": "Chi phí trồng cà phê đã hơn 3.920 tỷ đồng, gấp 2,2 lần đầu năm 2026; nếu vụ cuối 2027 chậm hoặc năng suất thấp, vốn sẽ bị chôn lâu hơn.",
+        "en": "Coffee planting costs passed VND 3,920 bn, 2.2 times the start of 2026; a delayed or weak late-2027 harvest would leave that capital tied up longer.",
+        "cn": "咖啡种植成本已超过3.92万亿越南盾，为2026年初的2.2倍；若2027年底收成推迟或产量偏低，资金占用时间将更长。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật Việt Nam",
+          "title": "HAG lãi 9 tháng vượt 2.400 tỷ đồng, chi phí phát triển vườn cà phê phình to",
+          "date": "2026-11-01",
+          "url": "https://doanhnhan.baophapluat.vn/hoang-anh-gia-lai-hag-lai-9-thang-vuot-2-400-ty-dong-chi-phi-phat-trien-vuon-ca-phe-phinh-to.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "symbol": "BFC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng tiêu thụ nửa đầu 2027 thấp hơn cùng kỳ 2026.",
+        "en": "Sales volume in H1 2027 falls below the same period of 2026.",
+        "cn": "2027年上半年销量低于2026年同期。"
+      },
+      "title": {
+        "vi": "Sản lượng phân bón hồi phục và kế hoạch 2027 đi lên",
+        "en": "Fertiliser volumes recover, with a higher 2027 target",
+        "cn": "肥料销量回升，2027年目标上调"
+      },
+      "text": {
+        "vi": "Sản lượng tiêu thụ quý 3/2026 ước đạt 191.546 tấn, tăng 36,7% khi giá phân giảm từ đỉnh và nhu cầu tích trữ trở lại. Cho 2027, công ty đặt mục tiêu 768.000 tấn và doanh thu 12.090 tỷ đồng.",
+        "en": "Sales volume rose an estimated 36.7% to 191,546 tonnes in Q3 2026 as prices came off their peak and restocking returned. For 2027 the company targets 768,000 tonnes and VND 12,090 billion of revenue.",
+        "cn": "随着化肥价格从高点回落、补库需求恢复，2026年第三季度销量预估增长36.7%至191,546吨。公司2027年目标为销量76.8万吨、收入12.09万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Phân bón Bình Điền vượt kế hoạch lợi nhuận năm, chuyên gia dự báo bất ngờ trong quý IV",
+          "url": "https://kinhtechungkhoan.vn/phan-bon-binh-dien-vuot-ke-hoach-loi-nhuan-nam-chuyen-gia-du-bao-bat-ngo-trong-quy-iv"
+        },
+        {
+          "publisher": "Sài Gòn Giải Phóng",
+          "title": "Dấu ấn bản lĩnh của Đảng bộ Công ty Phân bón Bình Điền năm 2026",
+          "url": "https://www.sggp.org.vn/dau-an-ban-linh-cua-dang-bo-cong-ty-phan-bon-binh-dien-nam-2026-post888462.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp quý trong nửa đầu 2027 xuống dưới 11%.",
+        "en": "Quarterly gross margin in H1 2027 drops below 11%.",
+        "cn": "2027年上半年单季毛利率低于11%。"
+      },
+      "title": {
+        "vi": "Biên gộp đang cải thiện trở lại",
+        "en": "Gross margin is improving again",
+        "cn": "毛利率重新改善"
+      },
+      "text": {
+        "vi": "Biên gộp quý 3/2026 đạt 12,4%, so với 10,7% cùng kỳ, đưa lợi nhuận gộp tăng 71,5% lên 378,7 tỷ đồng. Khi hàng tồn kho giá vốn cao từ quý 2 được tiêu thụ hết, chi phí đầu vào 2027 có thể dễ thở hơn.",
+        "en": "Gross margin reached 12.4% in Q3 2026 against 10.7% a year earlier, lifting gross profit 71.5% to VND 378.7 billion. Once high-cost stock built in Q2 is sold, input costs could ease in 2027.",
+        "cn": "2026年第三季度毛利率为12.4%，上年同期为10.7%，毛利增长71.5%至3787亿越南盾。待第二季度形成的高成本库存消化完毕，2027年成本压力有望缓解。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Bình Điền doanh thu tăng mạnh, lợi nhuận vẫn đi lùi, lãi vay phình to",
+          "url": "https://vnbusiness.vn/binh-dien-doanh-thu-tang-manh-loi-nhuan-van-di-lui-lai-vay-phinh-to.html"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Phân bón Bình Điền vượt kế hoạch lợi nhuận năm, chuyên gia dự báo bất ngờ trong quý IV",
+          "url": "https://kinhtechungkhoan.vn/phan-bon-binh-dien-vuot-ke-hoach-loi-nhuan-nam-chuyen-gia-du-bao-bat-ngo-trong-quy-iv"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt cho 2026 thấp hơn 3.500 đồng/cổ phiếu, hoặc dòng tiền kinh doanh năm 2027 âm.",
+        "en": "The 2026 cash dividend is below VND 3,500 a share, or operating cash flow turns negative in 2027.",
+        "cn": "2026年度现金股利低于每股3500越南盾，或2027年经营现金流为负。"
+      },
+      "title": {
+        "vi": "Cổ tức tiền mặt cao đi cùng dòng tiền cải thiện",
+        "en": "A solid cash dividend with better cash flow",
+        "cn": "较高现金股利与现金流改善"
+      },
+      "text": {
+        "vi": "Cổ tức 2025 bằng tiền tỷ lệ 35%, tức 3.500 đồng/cổ phiếu, tổng hơn 200 tỷ đồng, chi trả trong tháng 8/2026. Lưu chuyển tiền kinh doanh 9 tháng 2026 đã dương 25,8 tỷ đồng, từ mức âm 1.114,8 tỷ đồng cùng kỳ.",
+        "en": "The 2025 cash dividend was 35% of par, or VND 3,500 a share and over VND 200 billion, paid in August 2026. Nine-month 2026 operating cash flow turned positive at VND 25.8 billion from negative VND 1,114.8 billion.",
+        "cn": "2025年度现金股利为面值的35%，即每股3500越南盾、合计超过2000亿越南盾，2026年8月派发。2026年前九个月经营现金流由上年同期-1.1148万亿越南盾转为+258亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Phân bón Bình Điền sắp chi hơn 200 tỷ đồng trả cổ tức",
+          "url": "https://mekongasean.vn/phan-bon-binh-dien-sap-chi-hon-200-ty-do-ng-tra-co-tuc-57408.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Bình Điền doanh thu tăng mạnh, lợi nhuận vẫn đi lùi, lãi vay phình to",
+          "url": "https://vnbusiness.vn/binh-dien-doanh-thu-tang-manh-loi-nhuan-van-di-lui-lai-vay-phinh-to.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá nguyên liệu tăng nhanh hơn giá NPK",
+        "en": "Input costs rising faster than NPK prices",
+        "cn": "原料涨价快于NPK售价"
+      },
+      "text": {
+        "vi": "Cạnh tranh NPK gay gắt khiến khó chuyển chi phí urê, DAP, kali vào giá bán; tồn kho 2.233,2 tỷ đồng cũng có thể mất giá nếu giá phân giảm.",
+        "en": "Intense NPK competition limits pass-through of urea, DAP and potash costs, while VND 2,233.2 billion of inventory could lose value if fertiliser prices fall.",
+        "cn": "NPK竞争激烈，尿素、DAP和钾肥成本难以转嫁；若肥价下跌，2.2332万亿越南盾库存还可能贬值。"
+      },
+      "sources": [
+        {
+          "publisher": "HASECO",
+          "title": "BFC: Định giá vượt ngưỡng hợp lý",
+          "date": "2026-03-06",
+          "url": "https://haseco.vn/wp-content/uploads/2026/03/Bao-cao-cap-nhat-BFC-Haseco.pdf"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Bình Điền doanh thu tăng mạnh, lợi nhuận vẫn đi lùi, lãi vay phình to",
+          "url": "https://vnbusiness.vn/binh-dien-doanh-thu-tang-manh-loi-nhuan-van-di-lui-lai-vay-phinh-to.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay ngắn hạn và chi phí lãi tăng",
+        "en": "Short-term debt and interest costs are up",
+        "cn": "短期债务与利息支出上升"
+      },
+      "text": {
+        "vi": "Chi phí lãi vay 9 tháng 2026 tăng 2,6 lần lên 81,5 tỷ đồng và nợ vay khoảng 1.614,9 tỷ đồng, góp phần khiến lợi nhuận trước thuế giảm 18,8%.",
+        "en": "Nine-month 2026 interest expense rose 2.6 times to VND 81.5 billion on about VND 1,614.9 billion of debt, helping push pre-tax profit down 18.8%.",
+        "cn": "2026年前九个月利息支出增至2.6倍、达815亿越南盾，借款约1.6149万亿越南盾，是税前利润下降18.8%的原因之一。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Bình Điền doanh thu tăng mạnh, lợi nhuận vẫn đi lùi, lãi vay phình to",
+          "url": "https://vnbusiness.vn/binh-dien-doanh-thu-tang-manh-loi-nhuan-van-di-lui-lai-vay-phinh-to.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thời tiết El Niño làm giảm nhu cầu phân bón",
+        "en": "El Nino weather could weaken fertiliser demand",
+        "cn": "厄尔尼诺天气或削弱用肥需求"
+      },
+      "text": {
+        "vi": "El Niño quay lại có thể làm nông dân giảm hoặc lùi bón phân; sản lượng tiêu thụ quý 2/2026 từng giảm 57%, cho thấy nhu cầu biến động mạnh.",
+        "en": "A returning El Nino could make farmers cut or delay application; the 57% volume drop in Q2 2026 shows how sharply demand can swing.",
+        "cn": "厄尔尼诺回归可能使农户减少或推迟施肥；2026年第二季度销量曾下降57%，显示需求波动剧烈。"
+      },
+      "sources": [
+        {
+          "publisher": "HASECO",
+          "title": "BFC: Định giá vượt ngưỡng hợp lý",
+          "date": "2026-03-06",
+          "url": "https://haseco.vn/wp-content/uploads/2026/03/Bao-cao-cap-nhat-BFC-Haseco.pdf"
+        },
+        {
+          "publisher": "Kinh tế Chứng khoán",
+          "title": "Phân bón Bình Điền vượt kế hoạch lợi nhuận năm, chuyên gia dự báo bất ngờ trong quý IV",
+          "url": "https://kinhtechungkhoan.vn/phan-bon-binh-dien-vuot-ke-hoach-loi-nhuan-nam-chuyen-gia-du-bao-bat-ngo-trong-quy-iv"
+        }
+      ]
+    }
+  ]
+}

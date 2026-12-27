@@ -1,0 +1,163 @@
+{
+  "symbol": "STB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "title": {
+        "vi": "Dư nợ phục hồi sau bước đầu tái cơ cấu",
+        "en": "Credit picks up after initial restructuring",
+        "cn": "初步重组后信贷增长提速"
+      },
+      "text": {
+        "vi": "Tín dụng tăng 11,8% đến cuối quý III/2026, từ mức tăng 1,5% cuối quý II, khi ngân hàng đẩy mạnh cho vay sau bước đầu tổ chức lại hoạt động. Dư nợ bình quân cao hơn có thể hỗ trợ lợi nhuận trước dự phòng năm 2027 nếu biên lãi ổn định.",
+        "en": "Credit growth accelerated from 1.5% YTD at end-Q2 to 11.8% at end-Q3 2026 as Sacombank resumed lending after initial restructuring. A higher average loan balance can lift 2027 pre-provision earnings if margins stabilize.",
+        "cn": "初步重组后恢复放贷，2026年信贷较年初增速由二季度末的1.5%升至三季度末的11.8%。若息差趋稳，平均贷款余额提高或带动2027年拨备前利润。"
+      },
+      "watch": {
+        "vi": "Thu nhập lãi thuần trong nửa đầu 2027 tiếp tục giảm so với cùng kỳ.",
+        "en": "Net interest income still falls year on year in H1 2027.",
+        "cn": "2027年上半年净利息收入仍同比下滑。"
+      },
+      "driver": "revenue",
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "STB Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/stb-credit-growth-momentum-builds-but-asset-quality-remains-key-hurdle-to-earnings-recovery-analyst-meeting-note"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Sacombank nearly a year into restructuring",
+          "url": "https://theinvestor.vn/sacombank-nearly-a-year-into-restructuring-d20451.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí vận hành giảm nâng lãi trước dự phòng",
+        "en": "Lower operating costs lift pre-provision profit",
+        "cn": "运营成本下降提高拨备前利润"
+      },
+      "text": {
+        "vi": "Tỷ lệ chi phí trên thu nhập giảm từ 46,1% xuống 32,6% trong 9 tháng đầu 2026, còn lãi trước dự phòng tăng 42,6%. Nếu tiết kiệm chi phí duy trì trong 2027, ngân hàng có thể giữ lại nhiều thu nhập hơn để xử lý nợ xấu.",
+        "en": "The cost-to-income ratio fell from 46.1% to 32.6% in 9M 2026, and pre-provision profit rose 42.6%. If savings hold in 2027, more operating income will be available to absorb credit costs.",
+        "cn": "2026年前九个月成本收入比由46.1%降至32.6%，拨备前利润增长42.6%。若2027年节支成效持续，银行可保留更多营业收入用于消化信用成本。"
+      },
+      "watch": {
+        "vi": "Tỷ lệ chi phí trên thu nhập vượt lại 46,1% trong 2027.",
+        "en": "The cost-to-income ratio rises back above 46.1% in 2027.",
+        "cn": "2027年成本收入比回升至46.1%以上。"
+      },
+      "driver": "margin",
+      "sources": [
+        {
+          "publisher": "Sacombank",
+          "title": "Sacombank được vinh danh trong Top 100 doanh nghiệp tiêu biểu 2026",
+          "url": "https://www.sacombank.com.vn/trang-chu/tin-tuc/tin-sacombank/2026/sacombank-duoc-bo-cong-thuong-vinh-danh-trong-top-100-doanh-nghiep-tieu-bieu-2026.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xử lý cổ phần thế chấp có thể thu hồi nợ tồn đọng",
+        "en": "Pledged stake resolution could release recoveries",
+        "cn": "处置质押股份有望收回存量债务"
+      },
+      "text": {
+        "vi": "Lô cổ phần 32,5% đang thế chấp tại VAMC là hạng mục lớn còn lại của đề án tái cơ cấu. Nếu phương án được phê duyệt và giao dịch hoàn tất trong 2027, tiền thu ròng có thể giúp thu hồi khoản nợ đã xử lý và tạo lợi nhuận một lần.",
+        "en": "A 32.5% stake pledged to VAMC remains a major unresolved item. If authorities approve a plan and a transaction closes in 2027, net proceeds could support recovery of legacy debt and produce a one-off earnings contribution.",
+        "cn": "质押给越南资产管理公司的32.5%股份是重组方案中的主要待处置事项。若方案获批且交易在2027年完成，净回款有望帮助收回存量债务并贡献一次性利润。"
+      },
+      "watch": {
+        "vi": "Phương án xử lý lô cổ phần 32,5% chưa được phê duyệt đến cuối 2027.",
+        "en": "No approved resolution for the 32.5% pledged stake by end-2027.",
+        "cn": "到2027年底32.5%质押股份仍无获批处置方案。"
+      },
+      "driver": "capital",
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD quý III/2026 · STB",
+          "date": "2026-10-30",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261030_STB_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ xấu hợp nhất cao đè lên lợi nhuận",
+        "en": "High consolidated bad debt pressures earnings",
+        "cn": "合并口径不良贷款偏高压制利润"
+      },
+      "text": {
+        "vi": "Nợ nhóm 3–5 hợp nhất đạt 7,33% cuối quý III/2026. Nếu tỷ lệ không giảm trong 2027, dự phòng có thể tiếp tục hấp thụ phần lớn lãi trước dự phòng.",
+        "en": "Consolidated group 3–5 loans reached 7.33% at end-Q3 2026. If the ratio fails to fall in 2027, provisions could continue consuming much of pre-provision profit.",
+        "cn": "2026年三季度末合并口径第3至第5类贷款占比达7.33%。若2027年未下降，拨备可能继续消耗大量拨备前利润。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD quý III/2026 · STB",
+          "date": "2026-10-30",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261030_STB_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Sacombank nearly a year into restructuring",
+          "url": "https://theinvestor.vn/sacombank-nearly-a-year-into-restructuring-d20451.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tăng huy động nhanh có thể kéo biên lãi xuống",
+        "en": "Fast deposit growth can pressure lending margins",
+        "cn": "存款快速增长可能压低净息差"
+      },
+      "text": {
+        "vi": "Tiền gửi tăng 25,4% từ đầu năm đến cuối quý III/2026, hơn gấp đôi tăng trưởng tín dụng. Nếu chênh lệch kéo dài và vốn dư có lợi suất thấp, biên lãi có thể giảm.",
+        "en": "Deposits grew 25.4% through Q3 2026, more than twice credit growth. If the gap persists and excess funding earns low yields, net interest margin can shrink.",
+        "cn": "截至2026年三季度末，存款较年初增长25.4%，超过信贷增幅两倍。若差距持续且多余资金收益较低，净息差可能收窄。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "STB Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/stb-credit-growth-momentum-builds-but-asset-quality-remains-key-hurdle-to-earnings-recovery-analyst-meeting-note"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Sacombank nearly a year into restructuring",
+          "url": "https://theinvestor.vn/sacombank-nearly-a-year-into-restructuring-d20451.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phí cam kết giảm làm hụt thu ngoài lãi",
+        "en": "Lower commitment fees can cut noninterest income",
+        "cn": "承诺费减少可能拖累非息收入"
+      },
+      "text": {
+        "vi": "Phí cam kết hỗ trợ tăng thu dịch vụ trong quý II và III/2026. Nếu phí dịch vụ thuần giảm so với cùng kỳ trong 2027, thu ngoài lãi có thể khó bù biên lãi yếu.",
+        "en": "Commitment fees boosted service income in Q2 and Q3 2026. If net fee income falls year on year in 2027, noninterest earnings may struggle to offset weak margins.",
+        "cn": "承诺费支撑了2026年二、三季度服务收入。若2027年净手续费收入同比下降，非息收入可能难以弥补息差走弱的影响。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietcap",
+          "title": "STB Analyst Meeting Note",
+          "url": "https://www.vietcap.com.vn/en/research-center/stb-credit-growth-momentum-builds-but-asset-quality-remains-key-hurdle-to-earnings-recovery-analyst-meeting-note"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "Báo cáo cập nhật KQKD quý III/2026 · STB",
+          "date": "2026-10-30",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/10/20261030_STB_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+        }
+      ]
+    }
+  ]
+}

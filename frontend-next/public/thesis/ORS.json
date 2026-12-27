@@ -1,0 +1,160 @@
+{
+  "symbol": "ORS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ margin; không tăng so với 2.663 tỷ đồng trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track the margin book; no growth from VND 2,663 bn during 2027 would weaken the thesis.",
+        "cn": "跟踪融资余额；2027年未超过26,630亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Vốn mới tạo dư địa lớn cho vay ký quỹ",
+        "en": "Fresh equity leaves large room for margin lending",
+        "cn": "新增资本为融资业务留出空间"
+      },
+      "text": {
+        "vi": "Dư nợ margin đạt 2.663 tỷ đồng cuối quý 3/2026, tăng khoảng 86% so với đầu năm, nhưng mới bằng khoảng một phần ba vốn chủ 7.888 tỷ đồng. Lãi cho vay quý 3 tăng 141% và còn nhiều dư địa trong 2027.",
+        "en": "The margin book reached VND 2,663 bn at end-Q3 2026, up about 86% year to date, yet only about a third of VND 7,888 bn equity. Q3 lending interest rose 141%, with ample room to grow in 2027.",
+        "cn": "2026年第三季度末融资余额26,630亿越南盾，较年初增长约86%，仅约为78,880亿越南盾权益的三分之一。当季贷款利息收入增长141%，2027年仍有较大空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Chứng khoán Tiên Phong (TPS) báo lãi quý 3 sụt giảm, dư nợ margin tăng mạnh lên 2.663 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-tien-phong-tps-bao-lai-quy-3-sut-giam-du-no-margin-tang-manh-len-2-663-ty-dong.html"
+        },
+        {
+          "publisher": "TPS",
+          "title": "Báo cáo tài chính quý III/2026",
+          "url": "https://tpbs.com.vn/vi/thong-tin-tps/quan-he-co-dong/bao-cao-tai-chinh/tps-bao-cao-tai-chinh-quy-3-nam-2026?postId=2956"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu môi giới quý; dưới 25 tỷ đồng trong 2027 cho thấy khách hàng ngân hàng chưa chuyển sang.",
+        "en": "Track quarterly brokerage revenue; under VND 25 bn in 2027 would show bank clients are not converting.",
+        "cn": "跟踪季度经纪收入；2027年低于250亿越南盾说明银行客户转化不足。"
+      },
+      "title": {
+        "vi": "Khai thác tệp khách hàng của ngân hàng mẹ TPBank",
+        "en": "Tapping parent TPBank's customer base",
+        "cn": "挖掘母行TPBank客户资源"
+      },
+      "text": {
+        "vi": "TPBank nắm 51% và có khoảng 16 triệu khách cá nhân cùng mạng lưới doanh nghiệp. Công ty đặt mục tiêu thị phần môi giới cổ phiếu 1–1,2% và vào top 10 trong 3 năm; doanh thu môi giới quý 3/2026 đã tăng 31%.",
+        "en": "TPBank owns 51% and brings about 16 million retail customers plus corporate clients. TPS targets a 1–1.2% equity brokerage share and a top-10 position within three years; Q3 2026 brokerage revenue rose 31%.",
+        "cn": "TPBank持股51%，拥有约1600万个人客户及企业客户资源。公司目标股票经纪市占率1%至1.2%并在三年内进入前十，2026年第三季度经纪收入增长31%。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "ORS: Chứng khoán Tiên Phong xin cổ đông ba năm để vào top 10",
+          "url": "https://stockbiz.vn/tin-tuc/ors-chung-khoan-tien-phong-xin-co-dong-ba-nam-de-vao-top-10/39649332"
+        },
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Chứng khoán Tiên Phong (TPS) báo lãi quý 3 sụt giảm, dư nợ margin tăng mạnh lên 2.663 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-tien-phong-tps-bao-lai-quy-3-sut-giam-du-no-margin-tang-manh-len-2-663-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi tỷ lệ chi phí tài chính trên nợ vay; tăng mạnh trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track finance cost relative to borrowings; a sharp rise in 2027 would weaken the thesis.",
+        "cn": "跟踪财务费用与借款之比；2027年大幅上升将削弱论点。"
+      },
+      "title": {
+        "vi": "Xếp hạng tín nhiệm cải thiện hỗ trợ vốn vay",
+        "en": "A stronger credit rating supports funding",
+        "cn": "信用评级提升有利融资"
+      },
+      "text": {
+        "vi": "Tín nhiệm được nâng từ BBB lên BBB+ nhờ khả năng hỗ trợ từ TPBank sau khi ngân hàng nâng sở hữu từ 9% lên 51% cuối 2025. Điều này giúp huy động vốn thuận lợi hơn để mở rộng cho vay, đầu tư trong 2027.",
+        "en": "The credit rating moved from BBB to BBB+ on expected support from TPBank, which raised its stake from 9% to 51% at end-2025. That should ease funding for more lending and investment in 2027.",
+        "cn": "因TPBank在2025年底将持股从9%提高至51%、支持预期增强，公司评级由BBB上调至BBB+。这有利于2027年筹资扩大放贷和投资。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "ORS: Chứng khoán Tiên Phong xin cổ đông ba năm để vào top 10",
+          "url": "https://stockbiz.vn/tin-tuc/ors-chung-khoan-tien-phong-xin-co-dong-ba-nam-de-vao-top-10/39649332"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Khoản phải thu từ bán tài sản tài chính tăng nhanh",
+        "en": "Receivables from asset sales have surged",
+        "cn": "出售金融资产应收款激增"
+      },
+      "text": {
+        "vi": "Phải thu bán tài sản tài chính tăng từ 48 tỷ đồng cuối 2025 lên 3.892 tỷ đồng cuối quý 3/2026; nếu chậm thu hồi, công ty có thể phải trích lập lớn.",
+        "en": "Receivables from financial-asset sales jumped from VND 48 bn at end-2025 to VND 3,892 bn at end-Q3 2026; slow collection could force large provisions.",
+        "cn": "出售金融资产应收款从2025年底的480亿越南盾增至2026年三季度末的38,920亿越南盾；回收缓慢或需大额计提。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "ORS: kết quả kinh doanh, báo cáo tài chính",
+          "url": "https://stockbiz.vn/ma-chung-khoan/ORS/tai-chinh"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lỗ tự doanh và rủi ro trái phiếu chưa niêm yết",
+        "en": "Trading losses and unlisted bond exposure",
+        "cn": "自营亏损与未上市债券风险"
+      },
+      "text": {
+        "vi": "Bán tài sản quý 3/2026 lỗ ròng gần 58 tỷ đồng; công ty nắm hơn 2.000 tỷ đồng trái phiếu chưa niêm yết và từng vướng vụ trái phiếu nhóm Bamboo Capital.",
+        "en": "Asset sales lost a net VND 58 bn in Q3 2026; TPS holds over VND 2,000 bn of unlisted bonds and was caught up in Bamboo Capital group bonds.",
+        "cn": "2026年第三季度出售资产净亏近580亿越南盾；公司持有超2万亿越南盾未上市债券，曾卷入Bamboo Capital系债券事件。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán Tiên Phong: Lợi nhuận giảm hơn 35% vì tự doanh",
+          "url": "https://vietnamfinance.vn/chung-khoan-tien-phong-loi-nhuan-giam-hon-35-vi-tu-doanh-d152520.html"
+        },
+        {
+          "publisher": "CafeLand",
+          "title": "Chứng khoán Tiên Phong khắc phục sự cố kiểm toán, nỗi lo trái phiếu Bamboo Capital đã tan?",
+          "url": "https://cafeland.vn/tin-tuc/chung-khoan-tien-phong-khac-phuc-su-co-kiem-toan-co-phieu-tang-manh-noi-lo-trai-phieu-bamboo-capital-da-tan-142547.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Nợ vay tăng và dòng tiền kinh doanh âm",
+        "en": "Rising debt and negative operating cash flow",
+        "cn": "债务上升且经营现金流为负"
+      },
+      "text": {
+        "vi": "9 tháng 2026 dòng tiền kinh doanh âm 5.946 tỷ đồng, nợ phải trả lên 9.426 tỷ đồng; lãi suất tăng sẽ bào mòn lợi nhuận.",
+        "en": "Operating cash flow was minus VND 5,946 bn in 9M 2026 and liabilities reached VND 9,426 bn; higher rates would erode profit.",
+        "cn": "2026年前九个月经营现金流为负59,460亿越南盾，负债升至94,260亿越南盾；利率上升将侵蚀利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Chứng khoán Tiên Phong: Lợi nhuận giảm hơn 35% vì tự doanh",
+          "url": "https://vietnamfinance.vn/chung-khoan-tien-phong-loi-nhuan-giam-hon-35-vi-tu-doanh-d152520.html"
+        },
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Chứng khoán Tiên Phong (TPS) báo lãi quý 3 sụt giảm, dư nợ margin tăng mạnh lên 2.663 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/chung-khoan-tien-phong-tps-bao-lai-quy-3-sut-giam-du-no-margin-tang-manh-len-2-663-ty-dong.html"
+        }
+      ]
+    }
+  ]
+}

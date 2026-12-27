@@ -1,0 +1,176 @@
+{
+  "symbol": "DHT",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến giữa 2027 nhà máy chưa có chứng nhận Japan-GMP hoặc chưa bán hàng thương mại.",
+        "en": "No Japan-GMP certificate or commercial output by mid-2027.",
+        "cn": "到2027年中仍无日本GMP认证或商业化产出。"
+      },
+      "title": {
+        "vi": "Nhà máy công nghệ cao Japan-GMP mở thêm công suất giá trị cao",
+        "en": "A Japan-GMP high-tech plant adds higher-value capacity",
+        "cn": "日本GMP高科技工厂增加高附加值产能"
+      },
+      "text": {
+        "vi": "Dự án nhà máy CNC Hataphar trị giá 1.350 tỷ đồng đang hoàn tất chứng nhận Japan-GMP, công ty đặt mục tiêu sản xuất thương mại từ 2026. Khi chạy ổn định trong 2027, nhà máy có thể cung cấp thuốc chất lượng cao hơn cho đấu thầu và xuất khẩu.",
+        "en": "The VND 1,350 bn Hataphar high-tech plant is completing Japan-GMP certification, with commercial output targeted from 2026. Stable running in 2027 would let it supply higher-grade drugs for hospital tenders and export.",
+        "cn": "总投资13500亿越南盾的Hataphar高科技工厂正在完成日本GMP认证，公司目标2026年起商业化生产。若2027年稳定运行，可为医院招标和出口供应更高等级药品。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Dược phẩm Hà Tây: Doanh thu nghìn tỷ, vì sao lợi nhuận đi lùi?",
+          "date": "2026-04-02",
+          "url": "https://baodauthau.vn/duoc-pham-ha-tay-doanh-thu-nghin-ty-vi-sao-loi-nhuan-di-lui-post196330.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược phẩm Hà Tây tăng vốn lên gần 1.000 tỷ: Lợi nhuận giảm, hơn 800 tỷ đồng đang nằm ở tài sản dở dang",
+          "url": "https://vnbusiness.vn/duoc-pham-ha-tay-tang-von-len-gan-1000-ty-loi-nhuan-giam-hon-800-ty-dong-dang-nam-o-tai-san-do-dang.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên gộp cả năm 2027 không cao hơn mức khoảng 8% của nửa đầu 2026.",
+        "en": "2027 gross margin fails to exceed the roughly 8% of H1 2026.",
+        "cn": "2027年毛利率未高于2026年上半年约8%的水平。"
+      },
+      "title": {
+        "vi": "Hợp tác với ASKA đưa thuốc chuyển giao công nghệ vào danh mục",
+        "en": "ASKA partnership brings technology-transfer drugs",
+        "cn": "与ASKA合作引入技术转移药品"
+      },
+      "text": {
+        "vi": "Đối tác Nhật ASKA đã nâng sở hữu lên 32,6% qua đợt phát hành riêng lẻ 180,6 tỷ đồng và hợp tác về thuốc chuyển giao công nghệ, biệt dược gốc. Danh mục giá trị cao hơn có thể cải thiện biên lợi nhuận từ 2027, thay cho phụ thuộc vào thuốc generic.",
+        "en": "Japan’s ASKA raised its stake to 32.6% through a VND 180.6 bn private placement and partners on technology-transfer and originator drugs. A richer mix could lift margins from 2027 and reduce reliance on generics.",
+        "cn": "日本ASKA通过1806亿越南盾定向增发将持股升至32.6%，并合作开发技术转移药与原研药。产品结构升级有望自2027年起改善利润率，降低对仿制药的依赖。"
+      },
+      "sources": [
+        {
+          "publisher": "VIR",
+          "title": "ASKA Pharmaceutical raises ownership in Ha Tay Pharmaceutical to nearly 33 per cent",
+          "url": "https://vir.com.vn/aska-pharmaceutical-raises-ownership-in-ha-tay-pharmaceutical-to-nearly-33-per-cent-108037.html"
+        },
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Dược phẩm Hà Tây: Doanh thu nghìn tỷ, vì sao lợi nhuận đi lùi?",
+          "date": "2026-04-02",
+          "url": "https://baodauthau.vn/duoc-pham-ha-tay-doanh-thu-nghin-ty-vi-sao-loi-nhuan-di-lui-post196330.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu cả năm 2027 thấp hơn mức 2.293 tỷ đồng của 2025.",
+        "en": "2027 revenue falls below the 2025 level of VND 2,293 bn.",
+        "cn": "2027年收入低于2025年的22930亿越南盾。"
+      },
+      "title": {
+        "vi": "Mạng lưới đấu thầu bệnh viện rộng ở miền Bắc",
+        "en": "A wide hospital tender network in the north",
+        "cn": "北方广泛的医院招标网络"
+      },
+      "text": {
+        "vi": "Năm 2025 công ty trúng 158 gói cung ứng cho hơn 400 bệnh viện và cơ sở y tế, hoạt động đấu thầu tăng 134%, doanh thu đạt 2.293 tỷ đồng, vượt kế hoạch 28,6%. Doanh thu nửa đầu 2026 tiếp tục tăng 6,9% lên 1.145 tỷ đồng.",
+        "en": "In 2025 DHT won 158 supply packages serving more than 400 hospitals and health facilities, with tender activity up 134% and revenue of VND 2,293 bn, 28.6% above plan. H1 2026 revenue rose a further 6.9% to VND 1,145 bn.",
+        "cn": "2025年公司中标158个供应包，覆盖400多家医院和医疗机构，招标活动增长134%，收入22930亿越南盾，超计划28.6%。2026年上半年收入再增6.9%至11450亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Dược phẩm Hà Tây: Doanh thu nghìn tỷ, vì sao lợi nhuận đi lùi?",
+          "date": "2026-04-02",
+          "url": "https://baodauthau.vn/duoc-pham-ha-tay-doanh-thu-nghin-ty-vi-sao-loi-nhuan-di-lui-post196330.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược phẩm Hà Tây tăng vốn lên gần 1.000 tỷ: Lợi nhuận giảm, hơn 800 tỷ đồng đang nằm ở tài sản dở dang",
+          "url": "https://vnbusiness.vn/duoc-pham-ha-tay-tang-von-len-gan-1000-ty-loi-nhuan-giam-hon-800-ty-dong-dang-nam-o-tai-san-do-dang.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Biên gộp mỏng làm lợi nhuận đi xuống nhiều năm",
+        "en": "Thin margins have eroded profit for years",
+        "cn": "低毛利使利润连年下滑"
+      },
+      "text": {
+        "vi": "Lợi nhuận sau thuế giảm trong giai đoạn 2022–2025, còn 52,4 tỷ đồng năm 2025 và giảm tiếp 45,4% còn 20,4 tỷ đồng nửa đầu 2026 do giá vốn cao và giá thầu bị ép.",
+        "en": "Net profit fell from 2022 to 2025, reaching VND 52.4 bn in 2025, then dropped 45.4% to VND 20.4 bn in H1 2026 on high costs and squeezed tender prices.",
+        "cn": "税后利润在2022至2025年期间下降，2025年为524亿越南盾，2026年上半年因成本高、招标价受压再降45.4%至204亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Dược phẩm Hà Tây: Doanh thu nghìn tỷ, vì sao lợi nhuận đi lùi?",
+          "date": "2026-04-02",
+          "url": "https://baodauthau.vn/duoc-pham-ha-tay-doanh-thu-nghin-ty-vi-sao-loi-nhuan-di-lui-post196330.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược phẩm Hà Tây tăng vốn lên gần 1.000 tỷ: Lợi nhuận giảm, hơn 800 tỷ đồng đang nằm ở tài sản dở dang",
+          "url": "https://vnbusiness.vn/duoc-pham-ha-tay-tang-von-len-gan-1000-ty-loi-nhuan-giam-hon-800-ty-dong-dang-nam-o-tai-san-do-dang.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khấu hao nhà máy mới đến trước doanh thu",
+        "en": "New plant costs arrive before its revenue",
+        "cn": "新厂成本先于收入发生"
+      },
+      "text": {
+        "vi": "Khoảng 822 tỷ đồng còn nằm ở xây dựng dở dang tại 30/6/2026; chi phí vận hành, khấu hao cao trong khi sản lượng ban đầu thấp có thể kéo lợi nhuận giảm thêm.",
+        "en": "About VND 822 bn sat in construction in progress at 30 June 2026; heavy running costs and depreciation on low early output could cut profit further.",
+        "cn": "2026年6月末在建工程约8220亿越南盾；初期产量低而运营与折旧成本高，可能进一步拖累利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược phẩm Hà Tây tăng vốn lên gần 1.000 tỷ: Lợi nhuận giảm, hơn 800 tỷ đồng đang nằm ở tài sản dở dang",
+          "url": "https://vnbusiness.vn/duoc-pham-ha-tay-tang-von-len-gan-1000-ty-loi-nhuan-giam-hon-800-ty-dong-dang-nam-o-tai-san-do-dang.html"
+        },
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Dược phẩm Hà Tây: Doanh thu nghìn tỷ, vì sao lợi nhuận đi lùi?",
+          "date": "2026-04-02",
+          "url": "https://baodauthau.vn/duoc-pham-ha-tay-doanh-thu-nghin-ty-vi-sao-loi-nhuan-di-lui-post196330.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Định giá cao so với mức lãi hiện tại",
+        "en": "The valuation is high for current earnings",
+        "cn": "估值相对当前盈利偏高"
+      },
+      "text": {
+        "vi": "Vốn hóa khoảng 4.850 tỷ đồng tháng 9/2026 gấp hơn 90 lần lợi nhuận 52,4 tỷ đồng của 2025, nên giá dễ giảm nếu nhà máy mới chậm đóng góp.",
+        "en": "A market value near VND 4,850 bn in September 2026 was over 90 times 2025 profit of VND 52.4 bn, leaving the price exposed if the new plant disappoints.",
+        "cn": "2026年9月市值约48500亿越南盾，超过2025年524亿越南盾利润的90倍，若新厂贡献不及预期股价易下跌。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Dược phẩm Hà Tây tăng vốn lên gần 1.000 tỷ: Lợi nhuận giảm, hơn 800 tỷ đồng đang nằm ở tài sản dở dang",
+          "url": "https://vnbusiness.vn/duoc-pham-ha-tay-tang-von-len-gan-1000-ty-loi-nhuan-giam-hon-800-ty-dong-dang-nam-o-tai-san-do-dang.html"
+        },
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Dược phẩm Hà Tây: Doanh thu nghìn tỷ, vì sao lợi nhuận đi lùi?",
+          "date": "2026-04-02",
+          "url": "https://baodauthau.vn/duoc-pham-ha-tay-doanh-thu-nghin-ty-vi-sao-loi-nhuan-di-lui-post196330.html"
+        }
+      ]
+    }
+  ]
+}

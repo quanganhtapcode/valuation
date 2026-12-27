@@ -1,0 +1,157 @@
+{
+  "symbol": "HSG",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng bán nội địa nửa đầu niên độ 2026-2027 không tăng so với cùng kỳ.",
+        "en": "Domestic volume fails to grow year on year in the first half of FY2026-27.",
+        "cn": "2026—2027财年上半年内销量同比未增长。"
+      },
+      "title": {
+        "vi": "Tiêu thụ tôn mạ nội địa phục hồi nhờ phòng vệ thương mại",
+        "en": "Trade defence helps domestic coated steel sales recover",
+        "cn": "贸易防卫助力内销镀层钢板回升"
+      },
+      "text": {
+        "vi": "Thuế chống bán phá giá đối với tôn mạ Trung Quốc, Hàn Quốc và nhu cầu xây dựng khởi sắc hỗ trợ thị trường trong nước. Sản lượng tôn mạ được dự báo đạt 1,38 triệu tấn trong niên độ 2026-2027, tăng 8%, riêng nội địa tăng 10%.",
+        "en": "Anti-dumping duties on Chinese and Korean coated steel and firmer construction demand support the home market. Coated steel volume is forecast to reach 1.38 million tonnes in FY2026-27, up 8%, with domestic sales up 10%.",
+        "cn": "对中国和韩国镀层钢板的反倾销税以及建筑需求回暖支撑内销。预计2026—2027财年镀层钢板销量达138万吨，增长8%，其中内销增长10%。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "HSG: Hoa Sen Home tiếp sức cho mảng kinh doanh cốt lõi",
+          "url": "https://finance.vietstock.vn/downloadedoc/22312"
+        },
+        {
+          "publisher": "VCCI",
+          "title": "Việt Nam áp thuế chống bán phá giá thép mạ nhập từ Trung Quốc, Hàn Quốc",
+          "date": "2025-08-18",
+          "url": "https://www.vcci.com.vn/tin-tuc/viet-nam-ap-thue-chong-ban-pha-gia-thep-ma-nhap-tu-trung-quoc-han-quoc"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lợi nhuận Hoa Sen Home niên độ 2026-2027 không tăng so với mức 78 tỷ đồng của năm 2025.",
+        "en": "Hoa Sen Home profit in FY2026-27 does not rise above the VND78bn earned in 2025.",
+        "cn": "2026—2027财年Hoa Sen Home利润未超过2025年的780亿越南盾。"
+      },
+      "title": {
+        "vi": "Hoa Sen Home thêm nguồn lợi nhuận ít phụ thuộc chu kỳ thép",
+        "en": "Hoa Sen Home adds earnings less tied to the steel cycle",
+        "cn": "Hoa Sen Home带来受钢价周期影响较小的利润"
+      },
+      "text": {
+        "vi": "Chuỗi siêu thị vật liệu xây dựng có 147 cửa hàng tính đến tháng 8/2026 và đang chuyển đổi thêm khoảng 8-9 cửa hàng mỗi quý. Lợi nhuận hoạt động mảng này được dự báo tăng 50-60% mỗi năm trong hai niên độ tới, đóng góp khoảng 20% toàn tập đoàn.",
+        "en": "The building materials chain had 147 stores as of August 2026 and is converting about 8-9 more a quarter. Its operating profit is forecast to grow 50-60% a year over the next two fiscal years, reaching about 20% of the group total.",
+        "cn": "建材超市连锁截至2026年8月有147家门店，每季度再改造约8至9家。预计未来两个财年其经营利润年增50%至60%，约占集团总额的20%。"
+      },
+      "sources": [
+        {
+          "publisher": "VDSC",
+          "title": "HSG: Hoa Sen Home tiếp sức cho mảng kinh doanh cốt lõi",
+          "url": "https://finance.vietstock.vn/downloadedoc/22312"
+        },
+        {
+          "publisher": "Doanh nhân Pháp luật",
+          "title": "Tập đoàn Hoa Sen (HSG) tối ưu mảng tôn thép, dồn lực đưa chuỗi bán lẻ vật liệu lên sàn chứng khoán",
+          "date": "2026-03-07",
+          "url": "https://doanhnhan.baophapluat.vn/tap-doan-hoa-sen-hsg-toi-uu-mang-ton-thep-don-luc-dua-chuoi-ban-le-vat-lieu-len-san-chung-khoan.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Sản lượng xuất khẩu theo quý trong niên độ 2026-2027 xuống dưới 130.000 tấn.",
+        "en": "Quarterly export volume falls below 130,000 tonnes during FY2026-27.",
+        "cn": "2026—2027财年单季出口量降至13万吨以下。"
+      },
+      "title": {
+        "vi": "Xuất khẩu lấy lại đà nhờ mở thị trường mới",
+        "en": "New markets help exports regain momentum",
+        "cn": "开拓新市场带动出口回升"
+      },
+      "text": {
+        "vi": "Sản lượng xuất khẩu quý 7-9/2026 đạt 162.000 tấn, tăng 34% so với cùng kỳ, nhờ chuyển hướng sang các thị trường mới như Brazil. Đà này có thể kéo sản lượng cả niên độ 2026-2027 phục hồi từ mức nền thấp 518.000 tấn, giảm 23%, của niên độ trước.",
+        "en": "Exports reached 162,000 tonnes in July-September 2026, up 34% year on year, helped by a shift to new markets such as Brazil. That could lift FY2026-27 volume from a low base of 518,000 tonnes, down 23%, in the prior year.",
+        "cn": "受益于转向巴西等新市场，2026年7至9月出口量达16.2万吨，同比增长34%。这有望带动2026—2027财年出口从上一财年51.8万吨（下降23%）的低基数回升。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu tăng, lợi nhuận của Hoa Sen ra sao?",
+          "url": "https://vnbusiness.vn/doanh-thu-tang-loi-nhuan-cua-hoa-sen-ra-sao.html"
+        },
+        {
+          "publisher": "VDSC",
+          "title": "HSG: Hoa Sen Home tiếp sức cho mảng kinh doanh cốt lõi",
+          "url": "https://finance.vietstock.vn/downloadedoc/22312"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vay ngắn hạn và chi phí lãi tăng nhanh",
+        "en": "Short-term debt and interest costs are rising fast",
+        "cn": "短期借款和利息支出快速上升"
+      },
+      "text": {
+        "vi": "Vay ngắn hạn tăng 66,5% lên 7.333 tỷ đồng và lãi vay tăng 127% lên 420 tỷ đồng trong niên độ 2025-2026, còn dòng tiền kinh doanh giảm gần 94% còn 225 tỷ đồng.",
+        "en": "Short-term debt rose 66.5% to VND7,333bn and interest expense 127% to VND420bn in FY2025-26, while operating cash flow fell nearly 94% to VND225bn.",
+        "cn": "2025—2026财年短期借款增长66.5%至73330亿越南盾，利息支出增127%至4200亿越南盾，经营现金流下降近94%至2250亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu tăng, lợi nhuận của Hoa Sen ra sao?",
+          "url": "https://vnbusiness.vn/doanh-thu-tang-loi-nhuan-cua-hoa-sen-ra-sao.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Rào cản thương mại thu hẹp thị trường xuất khẩu",
+        "en": "Trade barriers narrow export markets",
+        "cn": "贸易壁垒收窄出口市场"
+      },
+      "text": {
+        "vi": "Malaysia áp thuế chống bán phá giá tạm thời 13,24% với Hoa Sen từ tháng 11/2026, cao hơn mức của Nam Kim; kết luận cuối cùng dự kiến vào tháng 3/2027.",
+        "en": "Malaysia set a 13.24% provisional anti-dumping duty on Hoa Sen in November 2026, higher than Nam Kim's; a final ruling is expected in March 2027.",
+        "cn": "马来西亚2026年11月对Hoa Sen征收13.24%的临时反倾销税，高于Nam Kim；终裁预计在2027年3月。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chi 6.200 tỷ đồng xây nhà máy mới, Thép Nam Kim (NKG) tìm được đường trở lại thị trường Mỹ",
+          "url": "https://nguoiquansat.vn/chi-6-200-ty-dong-xay-nha-may-moi-thep-nam-kim-nkg-tim-duoc-duong-tro-lai-thi-truong-my-335174.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lợi nhuận mỏng, dễ tổn thương khi giá thép biến động",
+        "en": "Thin margins leave profit exposed to steel price swings",
+        "cn": "利润率偏薄，易受钢价波动冲击"
+      },
+      "text": {
+        "vi": "Lợi nhuận công ty mẹ quý 7-9/2026 giảm 35% còn 55 tỷ đồng dù doanh thu tăng 24%, nên tồn kho 8.722 tỷ đồng có thể gây lỗ nếu giá thép giảm.",
+        "en": "Parent-company profit fell 35% to VND55bn in July-September 2026 despite 24% higher revenue, so VND8,722bn of inventory could cause losses if steel prices drop.",
+        "cn": "2026年7至9月收入增24%，归母利润却降35%至550亿越南盾；若钢价下跌，87220亿越南盾库存可能带来亏损。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Doanh thu tăng, lợi nhuận của Hoa Sen ra sao?",
+          "url": "https://vnbusiness.vn/doanh-thu-tang-loi-nhuan-cua-hoa-sen-ra-sao.html"
+        }
+      ]
+    }
+  ]
+}

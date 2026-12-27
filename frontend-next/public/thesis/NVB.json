@@ -1,0 +1,171 @@
+{
+  "symbol": "NVB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu nhập lãi thuần 2027; tăng dưới 20% sẽ làm yếu luận điểm.",
+        "en": "Track 2027 net interest income; growth below 20% would weaken the thesis.",
+        "cn": "跟踪2027年净利息收入；增速低于20%则论点减弱。"
+      },
+      "title": {
+        "vi": "Quy mô cho vay tăng nhanh kéo thu nhập lõi",
+        "en": "Fast loan growth is driving core income",
+        "cn": "贷款快速扩张带动核心收入"
+      },
+      "text": {
+        "vi": "Cho vay khách hàng tăng hơn 53.000 tỷ đồng trong 9 tháng 2026, lên 150.661 tỷ đồng, gồm nhiều dự án hạ tầng, đô thị. Thu nhập lãi thuần tăng 71% lên hơn 3.330 tỷ đồng; dư nợ mới còn đóng góp trọn năm trong 2027.",
+        "en": "Customer loans rose by more than VND 53 trillion in 9M 2026 to VND 150.7 trillion, including infrastructure and urban projects. Net interest income rose 71% to over VND 3,330 billion; the new loans earn a full year in 2027.",
+        "cn": "2026年前9个月客户贷款增加超53万亿至150.7万亿越南盾，含多个基建和城市项目。净利息收入增长71%至逾33300亿；新增贷款将在2027年贡献全年收益。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "NCB báo lãi kỷ lục gần 1.574 tỷ đồng sau 9 tháng",
+          "url": "https://vietbao.vn/ncb-bao-lai-ky-luc-gan-1574-ty-dong-sau-9-thang-613780.html",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Index.vn",
+          "title": "NCB lãi quý III tăng 346%, khoản phải thu gấp 10 lần",
+          "url": "https://index.vn/tin-tuc/ncb-bao-lai-quy-iii-tang-hon-346-khoan-phai-thu-tang-gap-10-lan"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi kết quả chào bán; thu dưới 33.000 tỷ đồng sau quý 1/2027 làm yếu luận điểm.",
+        "en": "Track the placement; raising under VND 33 trillion after Q1 2027 weakens the thesis.",
+        "cn": "跟踪发行结果；2027年一季度后募资不足33万亿则论点减弱。"
+      },
+      "title": {
+        "vi": "Kế hoạch bơm 33.000 tỷ đồng vốn mới",
+        "en": "A plan to inject VND 33 trillion of new equity",
+        "cn": "拟注入33万亿越南盾新股本"
+      },
+      "text": {
+        "vi": "Ngân hàng Nhà nước đã chấp thuận tăng vốn; ngân hàng dự kiến bán riêng lẻ 3,3 tỷ cổ phiếu giá 10.000 đồng từ tháng 12/2026 đến quý 1/2027. Nếu bán hết, vốn chủ sở hữu từ khoảng 25.166 tỷ lên gần 58.000 tỷ đồng, mở mạnh dư địa cho vay.",
+        "en": "With central bank approval, NCB plans to privately place 3.3 billion shares at VND 10,000 from December 2026 to Q1 2027. A full sale would lift equity from about VND 25.2 trillion to nearly VND 58 trillion, greatly widening lending room.",
+        "cn": "经越南国家银行批准，该行拟于2026年12月至2027年一季度以10,000越南盾定向发行33亿股。若全部售出，权益将从约25.2万亿增至近58万亿越南盾，大幅扩大放贷空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân Báo Pháp Luật",
+          "title": "NCB (NVB) dự kiến phát hành 3,3 tỷ cổ phiếu tăng vốn lên 62.280 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/ncb-nvb-du-kien-phat-hanh-3-3-ty-co-phieu-tang-von-len-62-280-ty-dong-tien-vao-nhom-8-ngan-hang-von-lon-nhat.html"
+        },
+        {
+          "publisher": "MekongASEAN",
+          "title": "NCB được chấp thuận tăng vốn lên hơn 62.000 tỷ đồng",
+          "url": "https://mekongasean.vn/ncb-duoc-chap-thuan-tang-von-len-hon-62000-ty-dong-60103.html"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi lỗ lũy kế cuối 2027; còn trên 2.000 tỷ đồng nghĩa là xử lý chậm.",
+        "en": "Track accumulated losses at end-2027; above VND 2 trillion means a slow clean-up.",
+        "cn": "跟踪2027年末累计亏损；仍超2万亿越南盾说明化解缓慢。"
+      },
+      "title": {
+        "vi": "Xử lý tồn tại cũ giúp sinh lời trở lại",
+        "en": "Legacy clean-up is restoring profitability",
+        "cn": "历史问题化解推动盈利恢复"
+      },
+      "text": {
+        "vi": "Theo phương án cơ cấu lại, nợ xấu nội bảng giảm từ 8,63% xuống 4,87% trong 9 tháng 2026 và lỗ lũy kế từ khoảng 5.760 tỷ còn 4.190 tỷ đồng. Lãi trước thuế 9 tháng đạt 1.574 tỷ đồng; xóa hết lỗ sẽ cải thiện vị thế vốn.",
+        "en": "Under the restructuring plan, on-balance-sheet NPLs fell from 8.63% to 4.87% in 9M 2026 and accumulated losses from about VND 5,760 billion to VND 4,190 billion. Nine-month pre-tax profit was VND 1,574 billion; clearing the losses would strengthen capital.",
+        "cn": "按重组方案，2026年前9个月表内不良率从8.63%降至4.87%，累计亏损从约57600亿降至41900亿越南盾。前9个月税前利润15740亿；弥补全部亏损将增强资本实力。"
+      },
+      "sources": [
+        {
+          "publisher": "Index.vn",
+          "title": "NCB lãi quý III tăng 346%, khoản phải thu gấp 10 lần",
+          "url": "https://index.vn/tin-tuc/ncb-bao-lai-quy-iii-tang-hon-346-khoan-phai-thu-tang-gap-10-lan"
+        },
+        {
+          "publisher": "Doanh Nhân Báo Pháp Luật",
+          "title": "NCB (NVB) dự kiến phát hành 3,3 tỷ cổ phiếu tăng vốn lên 62.280 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/ncb-nvb-du-kien-phat-hanh-3-3-ty-co-phieu-tang-von-len-62-280-ty-dong-tien-vao-nhom-8-ngan-hang-von-lon-nhat.html"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "NVB: Lỗ lũy kế 5.763 tỷ đồng, tín dụng chảy mạnh vào bất động sản",
+          "url": "https://stockbiz.vn/tin-tuc/nvb-lo-luy-ke-5763-ty-dong-tin-dung-chay-manh-vao-bat-dong-san/39523826"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Gánh nặng nợ cũ còn lớn, dự phòng rất mỏng",
+        "en": "Large legacy bad debt with very thin cover",
+        "cn": "历史不良仍重，拨备极薄"
+      },
+      "text": {
+        "vi": "Tại 30/9/2026 còn 6.571 tỷ đồng nợ có khả năng mất vốn, dự phòng chỉ bằng khoảng 25,5% nợ xấu và lỗ lũy kế 4.190 tỷ đồng.",
+        "en": "At 30 September 2026 loss-category loans were VND 6,571 billion, provisions covered only about 25.5% of NPLs and accumulated losses were VND 4,190 billion.",
+        "cn": "2026年9月末损失类贷款65710亿越南盾，拨备覆盖率仅约25.5%，累计亏损41900亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Index.vn",
+          "title": "NCB lãi quý III tăng 346%, khoản phải thu gấp 10 lần",
+          "url": "https://index.vn/tin-tuc/ncb-bao-lai-quy-iii-tang-hon-346-khoan-phai-thu-tang-gap-10-lan"
+        },
+        {
+          "publisher": "Doanh Nhân Báo Pháp Luật",
+          "title": "NCB (NVB) dự kiến phát hành 3,3 tỷ cổ phiếu tăng vốn lên 62.280 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/ncb-nvb-du-kien-phat-hanh-3-3-ty-co-phieu-tang-von-len-62-280-ty-dong-tien-vao-nhom-8-ngan-hang-von-lon-nhat.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phát hành rất lớn và giá cổ phiếu cao hơn giá trị sổ sách",
+        "en": "Huge issuance and a price well above book",
+        "cn": "大规模增发且股价远高于净资产"
+      },
+      "text": {
+        "vi": "Đợt bán làm số cổ phiếu tăng 112,7%; giá quanh 16.000 đồng ngày 14/12/2026 so với giá trị sổ sách khoảng 8.600 đồng dễ bị điều chỉnh.",
+        "en": "The sale raises the share count 112.7%; a price near VND 16,000 on 14 December 2026 against book value of about VND 8,600 is open to correction.",
+        "cn": "增发使股本增112.7%；2026年12月14日股价约16,000越南盾，而每股净资产约8,600，回调风险较高。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh Nhân Báo Pháp Luật",
+          "title": "NCB (NVB) dự kiến phát hành 3,3 tỷ cổ phiếu tăng vốn lên 62.280 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/ncb-nvb-du-kien-phat-hanh-3-3-ty-co-phieu-tang-von-len-62-280-ty-dong-tien-vao-nhom-8-ngan-hang-von-lon-nhat.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Khoản phải thu phình to, cho vay tập trung bất động sản",
+        "en": "Swollen receivables and property concentration",
+        "cn": "应收款膨胀且贷款集中于房地产"
+      },
+      "text": {
+        "vi": "Khoản phải thu tăng gấp 10 lên 28.917 tỷ đồng tại 30/9/2026, còn xây dựng và bất động sản chiếm 37,8% dư nợ cuối 2025.",
+        "en": "Receivables grew tenfold to VND 28,917 billion by 30 September 2026, and construction and property were 37.8% of loans at end-2025.",
+        "cn": "2026年9月末应收款增至289170亿越南盾（增10倍）；2025年末建筑与房地产占贷款37.8%。"
+      },
+      "sources": [
+        {
+          "publisher": "Index.vn",
+          "title": "NCB lãi quý III tăng 346%, khoản phải thu gấp 10 lần",
+          "url": "https://index.vn/tin-tuc/ncb-bao-lai-quy-iii-tang-hon-346-khoan-phai-thu-tang-gap-10-lan"
+        },
+        {
+          "publisher": "Stockbiz",
+          "title": "NVB: Lỗ lũy kế 5.763 tỷ đồng, tín dụng chảy mạnh vào bất động sản",
+          "url": "https://stockbiz.vn/tin-tuc/nvb-lo-luy-ke-5763-ty-dong-tin-dung-chay-manh-vao-bat-dong-san/39523826"
+        }
+      ]
+    }
+  ]
+}

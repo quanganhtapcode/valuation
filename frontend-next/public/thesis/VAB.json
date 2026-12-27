@@ -1,0 +1,173 @@
+{
+  "symbol": "VAB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi tiến độ chào bán và số vốn thực góp. Trì hoãn hoặc huy động thấp hơn 3.300 tỷ đồng làm yếu luận điểm.",
+        "en": "Track the share sales and cash raised. Delays or proceeds below VND 3,300 bn would weaken the thesis.",
+        "cn": "跟踪发行进度及实收款项。延期或募集金额低于3.3万亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Kế hoạch tăng vốn mở rộng dư địa tín dụng",
+        "en": "A capital plan to widen lending room",
+        "cn": "增资计划拓宽信贷空间"
+      },
+      "text": {
+        "vi": "Vốn điều lệ tăng từ 8.164 lên 9.021 tỷ đồng tháng 8/2026 nhờ phát hành từ vốn chủ sở hữu. Phương án ĐHĐCĐ gồm chào bán cho cổ đông hiện hữu và phát hành cho người lao động, có thể bổ sung 3.300 tỷ đồng tiền mới nếu hoàn tất.",
+        "en": "Charter capital rose from VND 8,164 bn to VND 9,021 bn in August 2026 through an issue capitalized from existing equity. The AGM plan includes a rights offer and an employee issue that could raise VND 3,300 bn in cash if completed.",
+        "cn": "2026年8月，该行通过权益转增将注册资本从8.164万亿越南盾提高至9.021万亿。股东大会方案还包括配股和员工持股发行，若完成可募集3.3万亿越南盾现金。"
+      },
+      "sources": [
+        {
+          "publisher": "VietABank",
+          "title": "Công bố kết quả đợt phát hành cổ phiếu tăng vốn điều lệ đợt 1 năm 2026",
+          "url": "https://vietabank.com.vn/Uploads/Download/Investors/CBTT%20ve%20Nghi%20quyet%20HDQT%20va%20Bao%20cao%20ket%20qua%20phat%20hanh%20co.pdf#page=4"
+        },
+        {
+          "publisher": "VietABank",
+          "title": "Tờ trình phương án tăng vốn điều lệ năm 2026",
+          "url": "https://www.vietabank.com.vn/Uploads/Download/Investors/To%20trinh%20Phuong%20an%20Tang%20von%20Dieu%20le.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tăng trưởng cho vay và lãi dịch vụ 2027; cho vay tăng dưới 11% làm yếu luận điểm.",
+        "en": "Track 2027 loans and fees; loan growth under 11% would weaken the thesis.",
+        "cn": "跟踪2027年贷款与手续费；贷款增速低于11%将削弱论点。"
+      },
+      "title": {
+        "vi": "Dư nợ tăng và thu dịch vụ bứt lên",
+        "en": "Loan growth and fast-rising fee income",
+        "cn": "贷款增长与手续费收入快速上升"
+      },
+      "text": {
+        "vi": "Dư nợ cho vay cuối quý III/2026 đạt 96.680 tỷ đồng, tăng 11,3% so với cùng kỳ. Ngân hàng sau đó điều chỉnh kế hoạch dư nợ tín dụng cuối năm xuống 96.886 tỷ đồng. Lãi thuần dịch vụ 9 tháng tăng 51%, nhờ doanh thu thanh toán tăng khoảng 65%.",
+        "en": "Loans reached VND 96,680 bn at the end of Q3 2026, up 11.3% year on year. The bank later lowered its year-end credit target to VND 96,886 bn. Nine-month net service income rose 51%, helped by about 65% growth in payment service revenue.",
+        "cn": "截至2026年第三季度末，贷款余额为96.68万亿越南盾，同比增长11.3%。该行随后将年末信贷余额目标下调至96.886万亿越南盾。前九个月服务净收入增长51%，受益于支付服务收入增长约65%。"
+      },
+      "sources": [
+        {
+          "publisher": "VNBA",
+          "title": "VietABank: Lợi nhuận trước thuế 9 tháng đạt 1.191 tỷ đồng, tăng 13,42%",
+          "url": "https://vnba.org.vn/vi/vietabank--loi-nhuan-truoc-thue-9-thang-dat-1-191-ty-dong--tang-13-42-24072.htm"
+        },
+        {
+          "publisher": "VietABank",
+          "title": "VietABank điều chỉnh kế hoạch kinh doanh, ưu tiên giảm lãi suất và đồng hành cùng khách hàng",
+          "url": "https://vietabank.com.vn/tin-tuc/tin-vietabank/vietabank-dieu-chinh-ke-hoach-kinh-doanh-uu-tien-giam-lai-suat-va-dong-hanh-cung-khach-hang.html"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi tỷ lệ nợ xấu; vượt 2% trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track the NPL ratio; a move above 2% in 2027 would weaken the thesis.",
+        "cn": "跟踪不良率；2027年超过2%将削弱论点。"
+      },
+      "title": {
+        "vi": "Nợ nhóm 5 đã được xử lý, chi phí vận hành thấp",
+        "en": "Loss loans cleared out and costs kept low",
+        "cn": "损失类贷款出清且费用率低"
+      },
+      "text": {
+        "vi": "Sau khi dùng 497 tỷ đồng dự phòng xử lý nợ, nợ nhóm 5 cuối quý 3/2026 chỉ còn 24 tỷ đồng so với 652 tỷ đầu năm; tỷ lệ nợ xấu 1,38%, chi phí trên thu nhập 37,6%. Nền này giúp tăng trưởng tín dụng chuyển thành lợi nhuận 2027.",
+        "en": "After using VND 497 bn of provisions for write-offs, loss-category loans fell to VND 24 bn at end-Q3 2026 from VND 652 bn; the NPL ratio is 1.38% and cost-to-income 37.6%. That helps loan growth turn into 2027 profit.",
+        "cn": "动用4970亿越南盾拨备核销后，2026年三季度末损失类贷款由年初6520亿降至240亿；不良率1.38%，成本收入比37.6%，有利于信贷增长在2027年转化为利润。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "Nợ nhóm 3 tăng gấp 2,6 lần tại VietABank, tỉ lệ bao phủ nợ xấu thu hẹp",
+          "url": "https://vietbao.vn/no-nhom-3-tang-gap-26-lan-tai-vietabank-ti-le-bao-phu-no-xau-thu-hep-614206.html",
+          "date": "2026-11-02"
+        },
+        {
+          "publisher": "VNBA",
+          "title": "VietABank: Lợi nhuận trước thuế 9 tháng đạt 1.191 tỷ đồng, tăng 13,42%",
+          "url": "https://vnba.org.vn/vi/vietabank--loi-nhuan-truoc-thue-9-thang-dat-1-191-ty-dong--tang-13-42-24072.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí lãi tăng nhanh ép thu nhập lãi thuần",
+        "en": "Surging interest costs squeeze the margin",
+        "cn": "利息支出激增挤压息差"
+      },
+      "text": {
+        "vi": "Quý III/2026, chi phí lãi tăng 48,6% khiến thu nhập lãi thuần giảm 16,3% so với cùng kỳ. Lãi trước thuế 9 tháng đạt 1.191 tỷ đồng, bằng khoảng 68% kế hoạch đã điều chỉnh.",
+        "en": "In Q3 2026, interest expense rose 48.6% and net interest income fell 16.3% year on year. Nine-month pre-tax profit reached VND 1,191 bn, about 68% of the revised target.",
+        "cn": "2026年第三季度，利息支出同比增长48.6%，净利息收入下降16.3%。前九个月税前利润为1.191万亿越南盾，约为调整后目标的68%。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "Nợ nhóm 3 tăng gấp 2,6 lần tại VietABank, tỉ lệ bao phủ nợ xấu thu hẹp",
+          "url": "https://vietbao.vn/no-nhom-3-tang-gap-26-lan-tai-vietabank-ti-le-bao-phu-no-xau-thu-hep-614206.html",
+          "date": "2026-11-02"
+        },
+        {
+          "publisher": "VNBA",
+          "title": "VietABank: Lợi nhuận trước thuế 9 tháng đạt 1.191 tỷ đồng, tăng 13,42%",
+          "url": "https://vnba.org.vn/vi/vietabank--loi-nhuan-truoc-thue-9-thang-dat-1-191-ty-dong--tang-13-42-24072.htm"
+        },
+        {
+          "publisher": "VietABank",
+          "title": "VietABank điều chỉnh kế hoạch kinh doanh, ưu tiên giảm lãi suất và đồng hành cùng khách hàng",
+          "url": "https://vietabank.com.vn/tin-tuc/tin-vietabank/vietabank-dieu-chinh-ke-hoach-kinh-doanh-uu-tien-giam-lai-suat-va-dong-hanh-cung-khach-hang.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bộ đệm dự phòng mỏng đi, nợ nhóm 3 tăng",
+        "en": "Coverage has thinned as substandard loans jump",
+        "cn": "拨备覆盖下降，次级类激增"
+      },
+      "text": {
+        "vi": "Tỷ lệ bao phủ nợ xấu giảm từ 91,2% còn 54,8% trong khi nợ nhóm 3 tăng gấp 2,6 lần lên 1.302 tỷ đồng, có thể buộc tăng trích lập năm 2027.",
+        "en": "Coverage fell from 91.2% to 54.8% while substandard loans rose 2.6 times to VND 1,302 bn, which could force higher provisions in 2027.",
+        "cn": "拨备覆盖率由91.2%降至54.8%，次级类贷款增至原2.6倍达1.302万亿越南盾，2027年或需增提。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "Nợ nhóm 3 tăng gấp 2,6 lần tại VietABank, tỉ lệ bao phủ nợ xấu thu hẹp",
+          "url": "https://vietbao.vn/no-nhom-3-tang-gap-26-lan-tai-vietabank-ti-le-bao-phu-no-xau-thu-hep-614206.html",
+          "date": "2026-11-02"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đợt chào bán lớn có thể pha loãng",
+        "en": "A large rights issue would dilute holders",
+        "cn": "大额配股带来摊薄"
+      },
+      "text": {
+        "vi": "Nếu chào bán cho cổ đông và phát hành cho người lao động hoàn tất, số cổ phiếu tăng. Nếu lợi nhuận tăng chậm hơn số cổ phiếu bình quân, EPS có thể giảm.",
+        "en": "Completing the rights and employee issues would increase the share count. EPS could fall if profit rises more slowly than the weighted-average share count.",
+        "cn": "若配股和员工持股发行完成，股本将扩大。若利润增速低于加权平均股数增速，每股收益可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "VietABank",
+          "title": "Công bố kết quả đợt phát hành cổ phiếu tăng vốn điều lệ đợt 1 năm 2026",
+          "url": "https://vietabank.com.vn/Uploads/Download/Investors/CBTT%20ve%20Nghi%20quyet%20HDQT%20va%20Bao%20cao%20ket%20qua%20phat%20hanh%20co.pdf#page=4"
+        },
+        {
+          "publisher": "VietABank",
+          "title": "Tờ trình phương án tăng vốn điều lệ năm 2026",
+          "url": "https://www.vietabank.com.vn/Uploads/Download/Investors/To%20trinh%20Phuong%20an%20Tang%20von%20Dieu%20le.pdf#page=12"
+        }
+      ]
+    }
+  ]
+}

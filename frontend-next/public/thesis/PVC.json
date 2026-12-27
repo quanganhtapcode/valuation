@@ -1,0 +1,157 @@
+{
+  "symbol": "PVC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu 2027 thấp hơn mức thực hiện 2026 hoặc số giếng phục vụ dưới khoảng 30 giếng một năm.",
+        "en": "2027 revenue falls below 2026, or the number of wells served drops under about 30 a year.",
+        "cn": "2027年收入低于2026年，或年服务井数降至约30口以下。"
+      },
+      "title": {
+        "vi": "Hoạt động khoan sôi động đẩy doanh thu tăng nhanh",
+        "en": "A busier drilling cycle is lifting revenue fast",
+        "cn": "钻井活动升温推动收入快速增长"
+      },
+      "text": {
+        "vi": "Doanh thu 11 tháng 2026 ước đạt 6.656 tỷ đồng, tăng 62%. PVChem giữ khoảng 75-80% thị phần dung dịch khoan trong nước, nên hưởng lợi trực tiếp nếu số giếng khoan tăng theo kịch bản 90-100 giếng mỗi năm của ngành.",
+        "en": "Revenue for the first 11 months of 2026 is estimated at VND 6,656 billion, up 62%. PVChem holds about 75-80% of the domestic drilling-fluid market, so it benefits directly if drilling rises towards the industry scenario of 90-100 wells a year.",
+        "cn": "2026年前11个月收入预计66560亿越南盾，增长62%。PVChem约占国内钻井液市场75%至80%，若钻井量按行业设想升至每年90至100口井，公司将直接受益。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "PVChem (PVC) sắp chào bán 78,8 triệu cổ phiếu, dự kiến thu về 788 tỷ đồng",
+          "date": "2026-12-10",
+          "url": "https://www.tinnhanhchungkhoan.vn/pvchem-pvc-sap-chao-ban-788-trieu-co-phieu-du-kien-thu-ve-788-ty-dong-post402986.html"
+        },
+        {
+          "publisher": "Người Đưa Tin",
+          "title": "ĐHĐCĐ: Vừa trúng gói thầu 16 triệu USD, PVChem vẫn đối mặt áp lực chi phí đầu vào",
+          "date": "2026-04-24",
+          "url": "https://www.nguoiduatin.vn/dhdcd-vua-trung-goi-thau-16-trieu-usd-pvchem-van-doi-mat-ap-luc-chi-phi-dau-vao-204260424164622161.htm"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến cuối 2027 công ty chưa thắng thêm gói dung dịch khoan hoặc dịch vụ nào tại Lô B.",
+        "en": "No further drilling-fluid or service package is won at Block B by end-2027.",
+        "cn": "到2027年末未在B区块赢得新的钻井液或服务合同。"
+      },
+      "title": {
+        "vi": "Gói dầu nền Lô B tạo nguồn việc đến 2031",
+        "en": "A Block B base-oil contract adds work to 2031",
+        "cn": "B区块基础油合同提供至2031年业务"
+      },
+      "text": {
+        "vi": "PVChem đã trúng gói cung cấp dầu nền cho dự án Lô B - Ô Môn trị giá khoảng 16 triệu USD, thực hiện trong giai đoạn 2026-2031. Dự án khoan nhiều giếng này còn mở cơ hội cho dung dịch khoan và các dịch vụ kỹ thuật liên quan.",
+        "en": "PVChem has won a base-oil supply package for the Block B-O Mon project worth about USD 16 million, running over 2026-2031. The project's large drilling programme also opens opportunities in drilling fluids and related technical services.",
+        "cn": "PVChem中标B区块—乌门项目基础油供应包，金额约1600万美元，执行期2026至2031年。该项目钻井量大，还为钻井液及相关技术服务带来机会。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Đưa Tin",
+          "title": "ĐHĐCĐ: Vừa trúng gói thầu 16 triệu USD, PVChem vẫn đối mặt áp lực chi phí đầu vào",
+          "date": "2026-04-24",
+          "url": "https://www.nguoiduatin.vn/dhdcd-vua-trung-goi-thau-16-trieu-usd-pvchem-van-doi-mat-ap-luc-chi-phi-dau-vao-204260424164622161.htm"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Đến hết 2027 nhà máy chưa xây dựng đáng kể hoặc lịch vận hành lùi quá quý 3/2028.",
+        "en": "No substantial construction by end-2027, or commercial operation slips beyond Q3 2028.",
+        "cn": "到2027年末未实质施工，或投运时间晚于2028年三季度。"
+      },
+      "title": {
+        "vi": "Liên doanh khí công nghiệp là nguồn thu mới từ 2028",
+        "en": "An industrial gas venture adds a new stream from 2028",
+        "cn": "工业气体合资项目自2028年带来新收入"
+      },
+      "text": {
+        "vi": "PVChem lập liên doanh với Messer đầu tư khoảng 37 triệu USD làm nhà máy khí công nghiệp 200.000 tấn/năm tại Cái Mép, dùng khí lạnh từ kho LNG để tiết kiệm điện. Nhà máy dự kiến khởi công quý 3/2026 và vận hành thương mại quý 3/2028.",
+        "en": "PVChem and Messer are investing about USD 37 million in a 200,000-tonne-a-year industrial gas plant at Cai Mep that uses LNG cold energy to save power. Construction was due to start in Q3 2026, with commercial operation in Q3 2028.",
+        "cn": "PVChem与Messer合资投入约3700万美元，在盖梅建设年产20万吨工业气体工厂，利用LNG冷能节电。项目计划2026年三季度开工，2028年三季度商业运营。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietstock",
+          "title": "PVChem, Messer form $37m industrial gas joint venture in Cái Mép",
+          "url": "https://en.vietstock.vn/2025/11/pvchem-messer-form-37m-industrial-gas-joint-venture-in-cai-mep-974-624355.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dòng tiền âm sâu và nợ vay tăng nhanh",
+        "en": "Deeply negative cash flow and fast-rising debt",
+        "cn": "经营现金流大幅为负且借款激增"
+      },
+      "text": {
+        "vi": "Dòng tiền kinh doanh 9 tháng 2026 âm 946 tỷ đồng do phải thu tăng, nợ vay ngắn hạn lên 1.610 tỷ đồng từ 743 tỷ đồng đầu năm.",
+        "en": "Operating cash flow was minus VND 946 billion in 9M 2026 as receivables rose, and short-term debt climbed to VND 1,610 billion from 743 billion at the start of the year.",
+        "cn": "因应收款增加，2026年前九个月经营现金流为负9460亿越南盾，短期借款由年初7430亿增至16100亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "PVChem báo lãi 9 tháng hơn 34 tỷ đồng, dòng tiền kinh doanh âm gần 946 tỷ",
+          "date": "2026-10-30",
+          "url": "https://vnbusiness.vn/pvchem-bao-lai-9-thang-hon-34-ty-dong-dong-tien-kinh-doanh-am-gan-946-ty.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Biên lãi rất mỏng và cạnh tranh tăng",
+        "en": "Razor-thin margins and tougher competition",
+        "cn": "利润微薄且竞争加剧"
+      },
+      "text": {
+        "vi": "Biên gộp 9 tháng 2026 chỉ 5,81% và lãi sau thuế vỏn vẹn 35 tỷ đồng, trong khi công ty phải cạnh tranh với Baker Hughes và nhiều đơn vị khác.",
+        "en": "The 9M 2026 gross margin was only 5.81% and net profit just VND 35 billion, while the company competes with Baker Hughes and others.",
+        "cn": "2026年前九个月毛利率仅5.81%，税后利润仅350亿越南盾，同时需与Baker Hughes等企业竞争。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "PVChem báo lãi 9 tháng hơn 34 tỷ đồng, dòng tiền kinh doanh âm gần 946 tỷ",
+          "date": "2026-10-30",
+          "url": "https://vnbusiness.vn/pvchem-bao-lai-9-thang-hon-34-ty-dong-dong-tien-kinh-doanh-am-gan-946-ty.html"
+        },
+        {
+          "publisher": "Người Đưa Tin",
+          "title": "ĐHĐCĐ: Vừa trúng gói thầu 16 triệu USD, PVChem vẫn đối mặt áp lực chi phí đầu vào",
+          "date": "2026-04-24",
+          "url": "https://www.nguoiduatin.vn/dhdcd-vua-trung-goi-thau-16-trieu-usd-pvchem-van-doi-mat-ap-luc-chi-phi-dau-vao-204260424164622161.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đợt chào bán lớn pha loãng cổ phiếu",
+        "en": "A large rights issue dilutes shareholders",
+        "cn": "大规模配股摊薄股权"
+      },
+      "text": {
+        "vi": "PVChem chào bán 78,8 triệu cổ phiếu giá 10.000 đồng, tương ứng 100 cổ phiếu được mua thêm khoảng 97, hạn nộp tiền đến 29/1/2027.",
+        "en": "PVChem is offering 78.8 million shares at VND 10,000, about 97 new shares per 100 held, with payment due by 29 January 2027.",
+        "cn": "PVChem按每股10,000越南盾配售7880万股，约每100股可认购97股，缴款截止2027年1月29日。"
+      },
+      "sources": [
+        {
+          "publisher": "Tin nhanh chứng khoán",
+          "title": "PVChem (PVC) sắp chào bán 78,8 triệu cổ phiếu, dự kiến thu về 788 tỷ đồng",
+          "date": "2026-12-10",
+          "url": "https://www.tinnhanhchungkhoan.vn/pvchem-pvc-sap-chao-ban-788-trieu-co-phieu-du-kien-thu-ve-788-ty-dong-post402986.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "symbol": "PDR",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi mở bán 239 Cách Mạng Tháng Tám. Chưa mở bán vào cuối 2027 làm yếu luận điểm.",
+        "en": "Watch the 239 Cach Mang Thang Tam launch. No sales by end-2027 weakens the thesis.",
+        "cn": "关注该项目开盘。若2027年底仍未开盘则论点削弱。"
+      },
+      "title": {
+        "vi": "Dự án 239 Cách Mạng Tháng Tám đưa nguồn bán vào lõi TP.HCM",
+        "en": "239 Cach Mang Thang Tam brings sales to central HCMC",
+        "cn": "239 Cách Mạng Tháng Tám项目进军市中心"
+      },
+      "text": {
+        "vi": "Dự án 239 Cách Mạng Tháng Tám (tổng vốn khoảng 5.500 tỷ đồng) dự kiến mở bán cuối 2026–2027. Vị trí nội đô khan hiếm hỗ trợ giá bán và biên lợi nhuận; doanh thu 2027 được dự báo tăng 60% lên 1.492 tỷ đồng.",
+        "en": "The 239 Cach Mang Thang Tam project (about VND 5,500 bn) is due to launch in late 2026–2027. Its scarce inner-city site supports price and margin; 2027 revenue is forecast up 60% to VND 1,492 bn.",
+        "cn": "239 Cách Mạng Tháng Tám项目（总投资约55,000亿越南盾）预计2026年底至2027年开盘。稀缺的市中心地段支撑售价和利润率；2027年收入预计增长60%至14,920亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Phát triển Bất động sản Phát Đạt (PDR): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-10",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-PDR-10092026-j6an.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi tiến độ thi công và giải ngân tại Thủ Thiêm. Đình trệ kéo dài trong 2027 làm yếu luận điểm.",
+        "en": "Track construction and funding at Thu Thiem. A prolonged stall in 2027 would weaken the thesis.",
+        "cn": "跟踪守添施工与放款进度。若2027年长期停滞则论点削弱。"
+      },
+      "title": {
+        "vi": "Thủ Thiêm mở nguồn lợi nhuận dài hạn từ 2028",
+        "en": "Thu Thiem opens a long-term profit source from 2028",
+        "cn": "守添项目自2028年开辟长期利润来源"
+      },
+      "text": {
+        "vi": "Phát Đạt sở hữu 35% dự án Lotte Eco Smart City tại Thủ Thiêm (khoảng 60.000 tỷ đồng), khởi công tháng 10/2026 và có hạn mức tài trợ tối đa 8.835 tỷ đồng từ MBBank. Lợi nhuận được dự báo có từ 2028.",
+        "en": "PDR owns 35% of Lotte Eco Smart City in Thu Thiem (about VND 60 trillion), which broke ground in October 2026 with an MB credit line of up to VND 8,835 bn. Profit is forecast from 2028.",
+        "cn": "Phát Đạt持有守添Lotte Eco Smart City项目35%股权（约60万亿越南盾），2026年10月动工，并获MBBank最高88,350亿越南盾授信。预计2028年起贡献利润。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Phát triển Bất động sản Phát Đạt (PDR): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-10",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-PDR-10092026-j6an.pdf"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Phát Đạt nói gì về việc đóng thêm 3.600 tỷ tiền đất tại Lotte Eco Smart City Thu Thiem?",
+          "date": "2026-12-01",
+          "url": "https://vietnamfinance.vn/phat-dat-noi-gi-ve-viec-dong-them-3600-ty-tien-dat-tai-lotte-eco-smart-city-thu-thiem-d154525.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi nợ vay trên vốn chủ. Vượt 0,5 lần trong 2027 làm yếu luận điểm.",
+        "en": "Track debt to equity. A ratio above 0.5x in 2027 would weaken the thesis.",
+        "cn": "跟踪借款权益比。若2027年超过0.5倍则论点削弱。"
+      },
+      "title": {
+        "vi": "Thoái vốn giúp giảm nợ, dồn lực cho dự án mới",
+        "en": "Divestments cut debt and free capital for new projects",
+        "cn": "退出投资降低负债，聚焦新项目"
+      },
+      "text": {
+        "vi": "Bán bớt dự án giúp dư nợ vay giảm 27% còn 4.406 tỷ đồng cuối quý 2/2026, nợ vay trên vốn chủ còn 0,33 lần, thấp nhất 10 quý. Đây là dư địa vốn và tín dụng cho các dự án trung tâm và ven biển.",
+        "en": "Project sales cut borrowings 27% to VND 4,406 bn at end-Q2 2026, taking debt to equity to 0.33x, a 10-quarter low. That leaves capital and credit room for central and coastal projects.",
+        "cn": "出售项目使2026年第二季度末借款下降27%至44,060亿越南盾，借款权益比降至0.33倍，为10个季度最低，为核心区与滨海项目留出资金和信贷空间。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Phát triển Bất động sản Phát Đạt (PDR): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-10",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-PDR-10092026-j6an.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Hoạt động cốt lõi còn lỗ và thiếu sản phẩm bàn giao",
+        "en": "Core operations lose money and handovers are scarce",
+        "cn": "核心业务亏损且缺少交付项目"
+      },
+      "text": {
+        "vi": "Loại phần tài chính chủ yếu từ thoái vốn, hoạt động 6 tháng 2026 lỗ khoảng 777 tỷ đồng và không có doanh thu chuyển nhượng bất động sản.",
+        "en": "Excluding financial items, mostly divestment gains, H1 2026 operations lost about VND 777 bn, with no property transfer revenue.",
+        "cn": "剔除主要来自退出投资的财务收益后，2026年上半年经营亏损约7,770亿越南盾，且无房地产转让收入。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Phát triển Bất động sản Phát Đạt (PDR): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-10",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-PDR-10092026-j6an.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Tiền đất tại Thủ Thiêm có thể tăng",
+        "en": "The Thu Thiem land fee may rise",
+        "cn": "守添土地费用可能上调"
+      },
+      "text": {
+        "vi": "Kiểm toán Nhà nước tính lại có thể làm tiền đất dự án Lotte Eco Smart City tăng khoảng 3.648 tỷ đồng, ảnh hưởng vốn góp và hiệu quả dự án.",
+        "en": "A State Audit recalculation could raise the Lotte Eco Smart City land fee by about VND 3,648 bn, affecting capital needs and returns.",
+        "cn": "国家审计署重新测算可能使该项目土地费增加约36,480亿越南盾，影响出资额与回报。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Phát Đạt nói gì về việc đóng thêm 3.600 tỷ tiền đất tại Lotte Eco Smart City Thu Thiem?",
+          "date": "2026-12-01",
+          "url": "https://vietnamfinance.vn/phat-dat-noi-gi-ve-viec-dong-them-3600-ty-tien-dat-tai-lotte-eco-smart-city-thu-thiem-d154525.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cần thêm vốn, cổ phiếu có thể bị pha loãng",
+        "en": "New capital needs could dilute shareholders",
+        "cn": "融资需求可能稀释股权"
+      },
+      "text": {
+        "vi": "Công ty đã thông qua chào bán 199,6 triệu cổ phiếu cho cổ đông hiện hữu để thu gần 2.000 tỷ đồng; vốn chậm về sẽ làm trễ các dự án.",
+        "en": "A rights issue of 199.6 million shares to raise nearly VND 2,000 bn has been approved; delayed funding would push back projects.",
+        "cn": "公司已通过向现有股东配售1.996亿股、募资近20,000亿越南盾的方案；资金到位延迟将拖慢项目。"
+      },
+      "sources": [
+        {
+          "publisher": "VFS",
+          "title": "CTCP Phát triển Bất động sản Phát Đạt (PDR): Báo cáo phân tích doanh nghiệp",
+          "date": "2026-09-10",
+          "url": "https://image.vfs.com.vn/cmsupload/VFS-Bao-cao-ngan-doanh-nghiep-PDR-10092026-j6an.pdf"
+        }
+      ]
+    }
+  ]
+}

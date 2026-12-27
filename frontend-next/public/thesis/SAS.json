@@ -1,0 +1,175 @@
+{
+  "symbol": "SAS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lượng khách quốc tế qua Tân Sơn Nhất ngừng tăng so với cùng kỳ trước khi Long Thành mở.",
+        "en": "International traffic at Tan Son Nhat stops growing before Long Thanh opens.",
+        "cn": "龙城机场启用前新山一机场国际客流停止增长。"
+      },
+      "title": {
+        "vi": "Khách quốc tế tại Tân Sơn Nhất còn tăng",
+        "en": "International traffic at Tan Son Nhat is growing",
+        "cn": "新山一机场国际客流增长"
+      },
+      "text": {
+        "vi": "Tân Sơn Nhất được dự báo đón 46,3 triệu lượt khách năm 2026, tăng 10%, trong đó khách quốc tế 19,9 triệu lượt, tăng 13%. Miễn thuế, phòng chờ và ăn uống hưởng lợi trực tiếp cho đến khi các chuyến bay quốc tế chuyển sang Long Thành.",
+        "en": "Tan Son Nhat is forecast to handle 46.3 million passengers in 2026, up 10%, including 19.9 million international, up 13%. Duty-free, lounges and dining benefit directly until international flights move to Long Thanh.",
+        "cn": "预计2026年新山一机场客流4630万人次，增长10%，其中国际旅客1990万人次，增长13%。在国际航班转往龙城机场前，免税、贵宾厅和餐饮直接受益。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ Sasco: ước lãi trước thuế 6 tháng trên 400 tỷ, mảng miễn thuế đang chuyển tiếp",
+          "date": "2026-06-25",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-sasco-uoc-lai-truoc-thue-6-thang-tren-400-ty-mang-mien-thue-dang-trong-giai-doan-chuyen-tiep-35240394"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Lãi gộp quý trong năm 2027 giảm so với cùng kỳ.",
+        "en": "Quarterly gross profit falls year on year in 2027.",
+        "cn": "2027年单季毛利同比下降。"
+      },
+      "title": {
+        "vi": "Cơ cấu kinh doanh mới đang cải thiện lợi nhuận",
+        "en": "New operating mix is lifting profitability",
+        "cn": "经营结构调整提升盈利"
+      },
+      "text": {
+        "vi": "Quý 3/2026, lãi gộp tăng 8% lên hơn 507 tỷ đồng dù doanh thu gần 780 tỷ đồng giảm nhẹ; lãi trước thuế 9 tháng đạt 638 tỷ đồng, tăng 55%. Tự vận hành miễn thuế cho biên gộp cao hơn hợp tác trước đây, và công ty đã ký đối tác mới.",
+        "en": "Q3 2026 gross profit rose 8% to over VND 507 bn although revenue of nearly VND 780 bn dipped; 9M pre-tax profit rose 55% to VND 638 bn. Self-run duty-free earns a higher gross margin than the old partnership, and a new partner is signed.",
+        "cn": "2026年三季度收入近7800亿越南盾、略降，毛利仍增8%至逾5070亿；前九个月税前利润增长55%至6380亿越南盾。自营免税毛利率高于原合作模式，公司已签约新伙伴。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "SASCO báo lãi 9 tháng tăng 64%",
+          "url": "https://vietbao.vn/index%2Ephp/print-614523.html"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ Sasco: ước lãi trước thuế 6 tháng trên 400 tỷ, mảng miễn thuế đang chuyển tiếp",
+          "date": "2026-06-25",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-sasco-uoc-lai-truoc-thue-6-thang-tren-400-ty-mang-mien-thue-dang-trong-giai-doan-chuyen-tiep-35240394"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "Sasco ước lãi gần 670 tỷ đồng sau 9 tháng, chuẩn bị ba mảng kinh doanh tại Long Thành",
+          "date": "2026-10-08",
+          "url": "https://vietnambiz.vn/sasco-uoc-lai-gan-670-ty-dong-sau-9-thang-chuan-bi-ba-mang-kinh-doanh-tai-long-thanh-202610821050756.htm"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Cổ tức tiền mặt cho năm 2026 thấp hơn 3.000 đồng/cổ phiếu.",
+        "en": "The cash dividend for 2026 falls below VND 3,000 a share.",
+        "cn": "2026年度现金股息低于每股3000越南盾。"
+      },
+      "title": {
+        "vi": "Tiền gửi dồi dào và cổ tức tiền mặt cao",
+        "en": "Ample deposits and high cash dividends",
+        "cn": "存款充裕、现金分红高"
+      },
+      "text": {
+        "vi": "Cổ tức tiền mặt năm 2025 là 4.624 đồng/cổ phiếu, hơn 617 tỷ đồng. Cuối quý 2/2026 công ty còn khoảng 1.241 tỷ đồng tiền và đầu tư nắm giữ đến đáo hạn, chủ yếu là tiền gửi, tạo dư địa vừa chia cổ tức vừa chuẩn bị đấu thầu tại Long Thành.",
+        "en": "The 2025 cash dividend was VND 4,624 a share, over VND 617 bn. At end-Q2 2026 the company still held about VND 1,241 bn of cash and held-to-maturity investments, mostly deposits, to fund dividends and Long Thanh bids.",
+        "cn": "2025年现金股息为每股4624越南盾，总额逾6170亿。2026年二季度末仍持有约12410亿越南盾现金及持有至到期投资（以存款为主），可兼顾分红与龙城投标。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ Sasco: ước lãi trước thuế 6 tháng trên 400 tỷ, mảng miễn thuế đang chuyển tiếp",
+          "date": "2026-06-25",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-sasco-uoc-lai-truoc-thue-6-thang-tren-400-ty-mang-mien-thue-dang-trong-giai-doan-chuyen-tiep-35240394"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "Sasco ước lãi gần 670 tỷ đồng sau 9 tháng, chuẩn bị ba mảng kinh doanh tại Long Thành",
+          "date": "2026-10-08",
+          "url": "https://vietnambiz.vn/sasco-uoc-lai-gan-670-ty-dong-sau-9-thang-chuan-bi-ba-mang-kinh-doanh-tai-long-thanh-202610821050756.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Long Thành sẽ lấy phần lớn khách quốc tế",
+        "en": "Long Thanh will take most international traffic",
+        "cn": "龙城机场将分走多数国际客流"
+      },
+      "text": {
+        "vi": "Theo mô hình dài hạn, sân bay mới nhận 80% chuyến bay quốc tế, Tân Sơn Nhất chỉ còn 20%; thời điểm khai thác đang được đề xuất là tháng 10/2027.",
+        "en": "The long-term plan gives the new airport 80% of international flights and Tan Son Nhat 20%; an October 2027 commercial start is proposed.",
+        "cn": "按长期方案，新机场承接80%国际航班，新山一仅保留20%；拟议商业运营时间为2027年10月。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Chính thức trình Chính phủ lùi thời gian khai thác sân bay Long Thành",
+          "date": "2026-12-18",
+          "url": "https://nguoiquansat.vn/chinh-thuc-trinh-chinh-phu-lui-thoi-gian-khai-thac-san-bay-long-thanh-334141.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phải đấu thầu tại Long Thành, thị phần có thể thấp hơn",
+        "en": "Must bid for Long Thanh, likely with less share",
+        "cn": "龙城须参与投标，份额或更低"
+      },
+      "text": {
+        "vi": "SASCO chưa biết lịch mở thầu và cho rằng thị phần tại sân bay mới có thể thấp hơn mức hiện có ở Tân Sơn Nhất.",
+        "en": "SASCO has no tender timeline yet and says its share at the new airport may be lower than at Tan Son Nhat.",
+        "cn": "公司尚未获知招标时间表，并认为在新机场的份额可能低于新山一机场。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ Sasco: ước lãi trước thuế 6 tháng trên 400 tỷ, mảng miễn thuế đang chuyển tiếp",
+          "date": "2026-06-25",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-sasco-uoc-lai-truoc-thue-6-thang-tren-400-ty-mang-mien-thue-dang-trong-giai-doan-chuyen-tiep-35240394"
+        },
+        {
+          "publisher": "VietnamBiz",
+          "title": "Sasco ước lãi gần 670 tỷ đồng sau 9 tháng, chuẩn bị ba mảng kinh doanh tại Long Thành",
+          "date": "2026-10-08",
+          "url": "https://vietnambiz.vn/sasco-uoc-lai-gan-670-ty-dong-sau-9-thang-chuan-bi-ba-mang-kinh-doanh-tai-long-thanh-202610821050756.htm"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Miễn thuế không còn lợi nhuận bảo đảm",
+        "en": "Duty-free has lost its profit guarantee",
+        "cn": "免税业务不再有利润保底"
+      },
+      "text": {
+        "vi": "Đối tác cũ kết thúc hợp đồng cuối 2025; mảng chiếm gần 30% doanh thu nay không còn lợi nhuận tối thiểu được bảo đảm và thêm rủi ro tồn kho.",
+        "en": "The former partner left at end-2025; the segment, nearly 30% of revenue, no longer has a guaranteed minimum profit and now carries stock risk.",
+        "cn": "原合作方合同于2025年底结束；占收入近30%的免税业务不再有最低利润保证，并增加库存风险。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "ĐHĐCĐ Sasco: ước lãi trước thuế 6 tháng trên 400 tỷ, mảng miễn thuế đang chuyển tiếp",
+          "date": "2026-06-25",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/dhdcd-sasco-uoc-lai-truoc-thue-6-thang-tren-400-ty-mang-mien-thue-dang-trong-giai-doan-chuyen-tiep-35240394"
+        },
+        {
+          "publisher": "Tuổi Trẻ",
+          "title": "SASCO tìm lối ra mới cho chuỗi hàng miễn thuế tại sân bay năm 2026",
+          "date": "2026-06-26",
+          "url": "https://tuoitre.vn/loi-ra-nao-cho-chuoi-hang-mien-thue-o-san-bay-100260626105045952.htm"
+        }
+      ]
+    }
+  ]
+}

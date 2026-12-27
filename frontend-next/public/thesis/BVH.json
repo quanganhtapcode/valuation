@@ -1,0 +1,167 @@
+{
+  "symbol": "BVH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lợi nhuận sau thuế năm 2027 tăng dưới 15%.",
+        "en": "Net profit grows less than 15% in 2027.",
+        "cn": "2027年税后利润增速低于15%。"
+      },
+      "title": {
+        "vi": "Lãi suất cao được khóa vào danh mục đầu tư rất lớn",
+        "en": "High rates locked into a very large portfolio",
+        "cn": "庞大投资组合锁定高利率"
+      },
+      "text": {
+        "vi": "Danh mục đầu tư thuần khoảng 289.000 tỷ đồng cuối quý 3/2026. Riêng quý 2, Bảo Việt chuyển 23.598 tỷ đồng sang tiền gửi dài hạn lãi tới 8,6% và mua trái phiếu lãi tới 10%. Lợi nhuận được dự báo tăng khoảng 35% trong năm 2027.",
+        "en": "Net investments were about VND 289,000 bn at end-Q3 2026. In Q2 alone, Bao Viet moved VND 23,598 bn into long-term deposits paying up to 8.6% and bought bonds yielding up to 10%. Profit is forecast to rise about 35% in 2027.",
+        "cn": "2026年三季度末投资净额约2890000亿越南盾。仅二季度就将235980亿转为长期存款，利率最高8.6%，并买入收益率最高10%的债券。预计2027年利润增长约35%。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "BVH: Lãi suất chưa chịu hạ nhiệt, lợi nhuận quý 2 bùng nổ và cửa thoái vốn nhà nước hé mở",
+          "date": "2026-09-20",
+          "url": "https://elibook.vn/2026/09/20/bvh-lai-suat-chua-chiu-ha-nhiet-loi-nhuan-quy-2-bung-no-va-cua-thoai-von-nha-nuoc-he-mo/"
+        },
+        {
+          "publisher": "VietnamFinance",
+          "title": "Bảo Việt: Lợi nhuận tăng 24%, tiền gửi ngân hàng mang về hàng nghìn tỷ đồng",
+          "url": "https://vietnamfinance.vn/bao-viet-loi-nhuan-tang-24-tien-gui-ngan-hang-mang-ve-2600-ty-dong-d153010.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mã cổ phiếu bảo hiểm được Vietcap khuyến nghị mua",
+          "date": "2026-08-31",
+          "url": "https://nguoiquansat.vn/ma-co-phieu-bao-hiem-duoc-vietcap-khuyen-nghi-mua-du-dia-tang-gia-33-313550.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu phi nhân thọ tăng dưới 8% trong năm 2027.",
+        "en": "Non-life revenue grows less than 8% in 2027.",
+        "cn": "2027年非寿险收入增速低于8%。"
+      },
+      "title": {
+        "vi": "Mảng phi nhân thọ tăng nhanh",
+        "en": "Non-life business is growing fast",
+        "cn": "非寿险业务增长较快"
+      },
+      "text": {
+        "vi": "Doanh thu Bảo hiểm Bảo Việt 9 tháng 2026 đạt hơn 11.000 tỷ đồng, tăng 15%, lãi sau thuế 245 tỷ đồng, tăng 23%; thị phần khoảng 12,2%, đứng thứ hai. Đà này bổ sung phí và tiền đầu tư khi bảo hiểm nhân thọ còn chậm.",
+        "en": "Bao Viet Insurance revenue topped VND 11,000 bn in 9M 2026, up 15%, with net profit up 23% to VND 245 bn and a market share of about 12.2%, second in the sector. This adds premiums and float while life insurance stays slow.",
+        "cn": "保险子公司2026年前九个月非寿险收入超110000亿越南盾，增长15%，税后利润增长23%至2450亿，市场份额约12.2%居第二。在寿险放缓时补充保费与可投资资金。"
+      },
+      "sources": [
+        {
+          "publisher": "VietnamFinance",
+          "title": "Bảo Việt: Lợi nhuận tăng 24%, tiền gửi ngân hàng mang về hàng nghìn tỷ đồng",
+          "url": "https://vietnamfinance.vn/bao-viet-loi-nhuan-tang-24-tien-gui-ngan-hang-mang-ve-2600-ty-dong-d153010.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mã cổ phiếu bảo hiểm được Vietcap khuyến nghị mua",
+          "date": "2026-08-31",
+          "url": "https://nguoiquansat.vn/ma-co-phieu-bao-hiem-duoc-vietcap-khuyen-nghi-mua-du-dia-tang-gia-33-313550.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Chưa có phương án tăng vốn hay thoái vốn cụ thể được duyệt trước cuối 2027.",
+        "en": "No concrete capital or divestment plan is approved by end-2027.",
+        "cn": "到2027年底仍无获批的具体增资或减持方案。"
+      },
+      "title": {
+        "vi": "Tái cơ cấu 2026–2030 mở khả năng thêm vốn",
+        "en": "2026–2030 restructuring opens room for capital",
+        "cn": "2026–2030年重组打开增资空间"
+      },
+      "text": {
+        "vi": "Đại hội cổ đông tháng 6/2026 duyệt chiến lược cho phép tăng vốn hoặc cổ phần hóa một phần hai công ty bảo hiểm mà vẫn giữ chi phối. Quyết định 40/2026 ngày 5/8/2026 về cơ cấu lại vốn nhà nước có thể giúp thực hiện kế hoạch trong giai đoạn này.",
+        "en": "The June 2026 shareholder meeting approved a strategy allowing new capital or partial equitisation of the two insurers while keeping control. Decision 40/2026 of 5 August 2026 on state capital could help carry it out before 2030.",
+        "cn": "2026年6月股东大会通过战略，允许两家保险子公司增资或部分股份化并保持控股。2026年8月5日关于国有资本重组的第40号决定有助于在2030年前推进。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Tập đoàn Bảo Việt (BVH) hé lộ kế hoạch tái cơ cấu lớn, nhiều công ty con có thể cổ phần hóa",
+          "url": "https://nguoiquansat.vn/tap-doan-bao-viet-bvh-he-lo-ke-hoach-tai-co-cau-lon-nhieu-cong-ty-con-co-the-co-phan-hoa-301346.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mã cổ phiếu bảo hiểm được Vietcap khuyến nghị mua",
+          "date": "2026-08-31",
+          "url": "https://nguoiquansat.vn/ma-co-phieu-bao-hiem-duoc-vietcap-khuyen-nghi-mua-du-dia-tang-gia-33-313550.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dự phòng có thể tăng lại khi lãi suất giảm",
+        "en": "Reserve costs may return as rates fall",
+        "cn": "降息后准备金支出可能回升"
+      },
+      "text": {
+        "vi": "Lãi quý 2/2026 được đẩy bởi hoàn nhập khoảng 2.400 tỷ đồng dự phòng cam kết lãi suất; khoản này khó lặp lại và có thể phải trích lại.",
+        "en": "Q2 2026 profit was boosted by about VND 2,400 bn of released interest-guarantee reserves, which is unlikely to recur and may be rebuilt.",
+        "cn": "2026年二季度利润受益于约24000亿越南盾利率承诺准备金转回，难以重现，且可能需重新计提。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mã cổ phiếu bảo hiểm được Vietcap khuyến nghị mua",
+          "date": "2026-08-31",
+          "url": "https://nguoiquansat.vn/ma-co-phieu-bao-hiem-duoc-vietcap-khuyen-nghi-mua-du-dia-tang-gia-33-313550.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bảo hiểm nhân thọ phục hồi chậm, chi trả tăng",
+        "en": "Life insurance recovery is slow as payouts rise",
+        "cn": "寿险复苏缓慢而给付上升"
+      },
+      "text": {
+        "vi": "Phí bảo hiểm nhân thọ gốc nửa đầu 2026 giảm 3,3% còn 16.100 tỷ đồng, trong khi chi bồi thường nhân thọ tăng 20,1% lên khoảng 9.300 tỷ đồng.",
+        "en": "Life direct premiums fell 3.3% to VND 16,100 bn in H1 2026, while life claims and benefits rose 20.1% to about VND 9,300 bn.",
+        "cn": "2026年上半年寿险原保费下降3.3%至161000亿越南盾，而寿险赔付给付增长20.1%至约93000亿。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mã cổ phiếu bảo hiểm được Vietcap khuyến nghị mua",
+          "date": "2026-08-31",
+          "url": "https://nguoiquansat.vn/ma-co-phieu-bao-hiem-duoc-vietcap-khuyen-nghi-mua-du-dia-tang-gia-33-313550.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi suất đầu tư sẽ trở về bình thường",
+        "en": "Investment returns will normalise",
+        "cn": "投资收益率将回归常态"
+      },
+      "text": {
+        "vi": "Khi đợt lãi suất cao qua đi, tăng trưởng lợi nhuận được dự báo chậm lại còn khoảng 12,5% trong năm 2028 từ mức trên 35% của 2027.",
+        "en": "Once the high-rate period passes, profit growth is forecast to slow to about 12.5% in 2028 from over 35% in 2027.",
+        "cn": "高利率周期过去后，预计利润增速将由2027年的35%以上放缓至2028年约12.5%。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Mã cổ phiếu bảo hiểm được Vietcap khuyến nghị mua",
+          "date": "2026-08-31",
+          "url": "https://nguoiquansat.vn/ma-co-phieu-bao-hiem-duoc-vietcap-khuyen-nghi-mua-du-dia-tang-gia-33-313550.html"
+        }
+      ]
+    }
+  ]
+}

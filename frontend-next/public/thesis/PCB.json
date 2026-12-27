@@ -1,0 +1,158 @@
+{
+  "symbol": "PCB",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi dư nợ 2027; tăng dưới 13% cho thấy vốn mới chưa được triển khai tốt.",
+        "en": "Track 2027 loan growth; under 13% would show the new capital is slow to deploy.",
+        "cn": "跟踪2027年贷款增速；低于13%说明新资本投放偏慢。"
+      },
+      "title": {
+        "vi": "Hơn 4.000 tỷ đồng vốn mới hỗ trợ tăng tín dụng",
+        "en": "Over VND 4 trillion of new equity supports lending",
+        "cn": "逾4万亿越南盾新股本支持放贷"
+      },
+      "text": {
+        "vi": "Đợt chào bán riêng lẻ 300 triệu cổ phiếu giá 13.628 đồng đã phân phối hết, thu ròng 4.083 tỷ đồng và đưa vốn điều lệ từ 9.000 lên 12.000 tỷ đồng sau thủ tục. Vốn này dùng để cấp tín dụng, cải thiện hệ số an toàn vốn từ 2027.",
+        "en": "A private placement of 300 million shares at VND 13,628 was fully taken up, netting VND 4,083 bn and taking charter capital from VND 9,000 bn to VND 12,000 bn once registered. The money funds lending and lifts capital adequacy from 2027.",
+        "cn": "以每股13,628越南盾定向发行3亿股已全部认购，募资净额4.083万亿越南盾，注册资本办妥手续后由9万亿增至12万亿。资金用于放贷，自2027年改善资本充足率。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "PVcomBank phân phối thành công toàn bộ 300 triệu cổ phiếu",
+          "url": "https://cafef.vn/pvcombank-phan-phoi-thanh-cong-toan-bo-300-trieu-co-phieu-188261201163416667.chn",
+          "date": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi thu nhập lãi thuần quý trong 2027; dưới mức 1.964 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track 2027 quarterly net interest income; below VND 1,964 bn would weaken the thesis.",
+        "cn": "跟踪2027年季度净利息收入；低于1.964万亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Thu nhập lãi thuần phục hồi mạnh",
+        "en": "Net interest income is recovering strongly",
+        "cn": "净利息收入强劲回升"
+      },
+      "text": {
+        "vi": "Thu nhập lãi thuần 9 tháng 2026 đạt 4.680 tỷ đồng, gấp 3,2 lần cùng kỳ, riêng quý 3 gần 1.964 tỷ đồng; dư nợ cho vay tăng 13,1% từ đầu năm lên 171.452 tỷ đồng. Lợi nhuận trước thuế 9 tháng đạt 1.878 tỷ đồng, tăng 35%.",
+        "en": "Net interest income reached VND 4,680 bn in the first nine months of 2026, 3.2 times a year earlier, including nearly VND 1,964 bn in Q3; loans grew 13.1% year to date to VND 171,452 bn. Nine-month pre-tax profit rose 35% to VND 1,878 bn.",
+        "cn": "2026年前9个月净利息收入4.68万亿越南盾，为上年同期3.2倍，其中三季度近1.964万亿；贷款较年初增长13.1%至171.452万亿越南盾。税前利润增长35%至1.878万亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "PVcomBank (PCB): Lãi trước thuế 9 tháng tăng 35%, thu nhập lãi thuần gấp 3,2 lần cùng kỳ",
+          "url": "https://doanhnhan.baophapluat.vn/pvcombank-pcb-lai-truoc-thue-9-thang-tang-35-thu-nhap-lai-thuan-gap-3-2-lan-cung-ky.html"
+        },
+        {
+          "publisher": "Tạp chí Điện tử & Ứng dụng",
+          "title": "Lợi nhuận quý III PVcomBank tăng 47%, nợ mất vốn tăng 27,9%",
+          "url": "https://baomoi.com/loi-nhuan-quy-iii-pvcombank-tang-47-no-mat-von-tang-27-9-c56463244.epi"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi số dư tiền gửi không kỳ hạn 2027; giảm so với 2026 sẽ làm yếu luận điểm.",
+        "en": "Track current-account balances in 2027; a fall from 2026 would weaken the thesis.",
+        "cn": "跟踪2027年活期存款余额；低于2026年将削弱论点。"
+      },
+      "title": {
+        "vi": "Tiền gửi không kỳ hạn tăng giúp giảm chi phí vốn",
+        "en": "Growing current accounts can lower funding costs",
+        "cn": "活期存款增长有助降低资金成本"
+      },
+      "text": {
+        "vi": "Tiền gửi không kỳ hạn năm 2025 tăng 46% và tiếp tục tăng trong nửa đầu 2026, nhờ kênh đối tác và hệ sinh thái dịch vụ với y tế, giáo dục, điện lực, viễn thông. Tỷ trọng vốn rẻ cao hơn sẽ hỗ trợ biên lãi trong 2027.",
+        "en": "Current-account deposits grew 46% in 2025 and kept rising in the first half of 2026, helped by partner channels serving healthcare, education, power and telecom. A larger share of cheap funding would support 2027 margins.",
+        "cn": "2025年活期存款增长46%，2026年上半年继续增加，得益于覆盖医疗、教育、电力、电信的合作渠道。低成本资金占比提高将支撑2027年息差。"
+      },
+      "sources": [
+        {
+          "publisher": "Tiền Phong",
+          "title": "ĐHĐCĐ PVcomBank: Tăng tốc chuyển đổi, kiến tạo giá trị bền vững",
+          "url": "https://tienphong.vn/dhdcd-pvcombank-tang-toc-chuyen-doi-kien-tao-gia-tri-ben-vung-post1854896.tpo",
+          "date": "2026-06-27"
+        },
+        {
+          "publisher": "Tiền Phong",
+          "title": "Dấu mốc UPCoM và bước chuyển sang giai đoạn tăng tốc mới",
+          "url": "https://tienphong.vn/dau-moc-upcom-va-buoc-chuyen-sang-giai-doan-tang-toc-moi-post1871170.tpo"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Nợ có khả năng mất vốn lớn, dự phòng mỏng",
+        "en": "Large loss-category loans, thin coverage",
+        "cn": "损失类贷款庞大，拨备薄弱"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, nợ xấu 4.883 tỷ đồng, trong đó nợ nhóm 5 tăng 27,9% lên 4.118 tỷ đồng, còn dự phòng chỉ bao phủ khoảng 50% nợ xấu.",
+        "en": "At end-Q3 2026 bad loans were VND 4,883 bn, with loss-category loans up 27.9% to VND 4,118 bn and provisions covering only about 50%.",
+        "cn": "2026年三季度末不良贷款4.883万亿越南盾，其中损失类增27.9%至4.118万亿，拨备覆盖率仅约50%。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "PVcomBank: Nợ nhóm 5 tăng mạnh, chi phí dự phòng giảm sâu",
+          "url": "https://vietbao.vn/pvcombank-no-nhom-5-tang-manh-chi-phi-du-phong-giam-sau-614558.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lợi nhuận dựa vào việc cắt giảm dự phòng",
+        "en": "Profit growth relies on lower provisions",
+        "cn": "利润增长依赖少提拨备"
+      },
+      "text": {
+        "vi": "9 tháng 2026, lợi nhuận trước dự phòng giảm 56% còn 2.277 tỷ đồng; lợi nhuận vẫn tăng nhờ chi phí dự phòng giảm gần 90%, điều khó lặp lại.",
+        "en": "Pre-provision profit fell 56% to VND 2,277 bn in nine months of 2026; profit still rose only because provisions dropped nearly 90%, which is hard to repeat.",
+        "cn": "2026年前9个月拨备前利润下降56%至2.277万亿越南盾；利润增长靠拨备减少近90%，难以重复。"
+      },
+      "sources": [
+        {
+          "publisher": "Vietbao",
+          "title": "PVcomBank: Nợ nhóm 5 tăng mạnh, chi phí dự phòng giảm sâu",
+          "url": "https://vietbao.vn/pvcombank-no-nhom-5-tang-manh-chi-phi-du-phong-giam-sau-614558.html"
+        },
+        {
+          "publisher": "Báo Pháp Luật",
+          "title": "PVcomBank (PCB): Lãi trước thuế 9 tháng tăng 35%, thu nhập lãi thuần gấp 3,2 lần cùng kỳ",
+          "url": "https://doanhnhan.baophapluat.vn/pvcombank-pcb-lai-truoc-thue-9-thang-tang-35-thu-nhap-lai-thuan-gap-3-2-lan-cung-ky.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ phiếu mới làm loãng lợi nhuận",
+        "en": "New shares dilute earnings",
+        "cn": "新股摊薄收益"
+      },
+      "text": {
+        "vi": "Số cổ phiếu tăng 33,3% sau đợt chào bán; nếu lợi nhuận 2027 tăng chậm hơn mức này, lãi trên mỗi cổ phiếu sẽ giảm.",
+        "en": "The share count rises 33.3% after the placement; if 2027 profit grows more slowly than that, earnings per share would fall.",
+        "cn": "定增后股本增加33.3%；若2027年利润增速低于该比例，每股收益将下降。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "PVcomBank phân phối thành công toàn bộ 300 triệu cổ phiếu",
+          "url": "https://cafef.vn/pvcombank-phan-phoi-thanh-cong-toan-bo-300-trieu-co-phieu-188261201163416667.chn",
+          "date": "2026-12-01"
+        }
+      ]
+    }
+  ]
+}

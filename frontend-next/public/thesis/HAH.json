@@ -1,0 +1,168 @@
+{
+  "symbol": "HAH",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi ngày nhận tàu 3.000 TEU đầu tiên; lùi quá quý 1/2028 sẽ làm yếu luận điểm.",
+        "en": "Track delivery of the first 3,000 TEU ship; a slip beyond Q1 2028 would weaken the thesis.",
+        "cn": "跟踪首艘3000标箱船交付；若推迟到2028年一季度之后，论点减弱。"
+      },
+      "title": {
+        "vi": "Tàu đóng mới đưa công suất đội tàu tăng mạnh từ 2028",
+        "en": "New vessels sharply expand fleet capacity from 2028",
+        "cn": "新造船自2028年起大幅扩充运力"
+      },
+      "text": {
+        "vi": "Bốn tàu 3.000 TEU được giao từ tháng 12/2027 đến tháng 9/2028, sau đó là các tàu 7.100 TEU. Đội hiện có khoảng 36 nghìn TEU, còn chương trình đóng mới 10 tàu (gồm liên doanh) trên 44 nghìn TEU, giúp tăng doanh thu khai thác và cho thuê.",
+        "en": "Four 3,000 TEU ships are due from December 2027 to September 2028, followed by 7,100 TEU units. Against a fleet of about 36,000 TEU, the 10-ship newbuild programme, including the joint venture, adds over 44,000 TEU to earn charter and freight revenue.",
+        "cn": "4艘3000标箱新船定于2027年12月至2028年9月交付，其后是7100标箱船。现有船队约3.6万标箱，含合资公司在内的10艘新造船计划运力超过4.4万标箱，将增加租船和运费收入。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "HAH - Kết quả kinh doanh Q3/26 chưa nổi bật",
+          "url": "https://24hmoney.vn/news/hah-ket-qua-kinh-doanh-q3-26-chua-noi-bat-c30a2851653.html",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "HAH: lãi 1,000 tỷ đồng, đặt cọc 907 tỷ đồng cho những con tàu chưa hạ thủy",
+          "url": "https://elibook.vn/2026/10/26/hah-lai-1000-ty-dong-dat-coc-907-ty-dong-cho-nhung-con-tau-chua-ha-thuy/",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi giá thuê khi tái ký trong 2027; thấp hơn hợp đồng cũ sẽ làm yếu luận điểm.",
+        "en": "Track 2027 charter renewals; rates below the expiring contracts would weaken the thesis.",
+        "cn": "跟踪2027年续租价格；若低于到期合同价，论点减弱。"
+      },
+      "title": {
+        "vi": "Hợp đồng cho thuê định hạn giữ dòng thu trong 2027",
+        "en": "Time charters support revenue into 2027",
+        "cn": "期租合同支撑2027年收入"
+      },
+      "text": {
+        "vi": "Doanh thu cho thuê tàu định hạn quý 3/2026 tăng 21%. Các hợp đồng ưu tiên kỳ hạn 12–24 tháng giúp nguồn thu ít chịu tác động khi cước giao ngay giảm; giá thuê tàu 1.700 TEU, cỡ chủ lực, đã tăng 34% từ đầu năm lên 35.059 USD/ngày.",
+        "en": "Time-charter revenue rose 21% in Q3 2026. A preference for 12–24 month contracts cushions income if spot freight falls, while the day rate for 1,700 TEU ships, the core size, is up 34% year to date at USD 35,059.",
+        "cn": "2026年第三季度期租收入增长21%。公司偏好12至24个月合同，可缓冲即期运价下跌的影响；主力船型1700标箱的日租金较年初上涨34%，至35,059美元。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "HAH: lãi 1,000 tỷ đồng, đặt cọc 907 tỷ đồng cho những con tàu chưa hạ thủy",
+          "url": "https://elibook.vn/2026/10/26/hah-lai-1000-ty-dong-dat-coc-907-ty-dong-cho-nhung-con-tau-chua-ha-thuy/",
+          "date": "2026-10-26"
+        },
+        {
+          "publisher": "24HMoney",
+          "title": "HAH: Mở rộng đội tàu có giúp duy trì tăng trưởng khi giá cước suy giảm?",
+          "url": "https://24hmoney.vn/news/hah-mo-rong-doi-tau-co-giup-duy-tri-tang-truong-khi-gia-cuoc-suy-giam-c30a2874469.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên lãi gộp quý; dưới 33% trong 2027 cho thấy lợi thế này không đủ bù chi phí.",
+        "en": "Track quarterly gross margin; below 33% in 2027 would show this is not offsetting costs.",
+        "cn": "跟踪季度毛利率；2027年低于33%说明该优势不足以抵消成本。"
+      },
+      "title": {
+        "vi": "Phân khúc tàu nhỏ ít bị áp lực dư cung hơn",
+        "en": "Small ships face less oversupply pressure",
+        "cn": "小型船过剩压力相对较小"
+      },
+      "text": {
+        "vi": "Đơn đặt đóng ở các nhóm tàu dưới 8.000 TEU chỉ bằng khoảng 16% đội hiện hữu, trong khi 29% công suất đã trên 20 tuổi. Điều này giúp giá thuê tàu feeder khó giảm nhanh như cước giao ngay, hỗ trợ biên lãi của đội tàu trong 2027.",
+        "en": "Orders for ships below 8,000 TEU equal only about 16% of the existing fleet, while 29% of capacity is over 20 years old. This should keep feeder charter rates from falling as fast as spot freight, supporting fleet margins in 2027.",
+        "cn": "8000标箱以下船型的手持订单仅约为现有运力的16%，而29%的运力船龄超过20年。支线船租金因此较难像即期运价那样快速下跌，有利于2027年船队利润率。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "HAH: lãi 1,000 tỷ đồng, đặt cọc 907 tỷ đồng cho những con tàu chưa hạ thủy",
+          "url": "https://elibook.vn/2026/10/26/hah-lai-1000-ty-dong-dat-coc-907-ty-dong-cho-nhung-con-tau-chua-ha-thuy/",
+          "date": "2026-10-26"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Dư cung tàu toàn cầu kéo giá cước và giá thuê giảm",
+        "en": "Global oversupply could drag down freight and charter rates",
+        "cn": "全球运力过剩或压低运价和租金"
+      },
+      "text": {
+        "vi": "Đơn đặt đóng bằng khoảng 30% đội tàu container thế giới; Biển Đỏ thông trở lại sẽ tăng thêm công suất hiệu dụng và có thể khiến lợi nhuận 2027 đi ngang hoặc giảm.",
+        "en": "The order book is about 30% of the global container fleet; a Red Sea reopening would add effective capacity and could leave 2027 profit flat or lower.",
+        "cn": "集装箱船手持订单约为全球运力的30%；若红海复航，有效运力将增加，2027年利润可能持平或下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Công Thương",
+          "title": "Xếp dỡ Hải An (HAH): Giá cho thuê tàu cao gấp đôi mức hòa vốn",
+          "url": "https://tapchicongthuong.vn/xep-do-hai-an--hah-gia-cho-thue-tau-cao-gap-doi-muc-hoa-von--he-lo-chien-luoc--song-con-524812.htm"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "HAH: lãi 1,000 tỷ đồng, đặt cọc 907 tỷ đồng cho những con tàu chưa hạ thủy",
+          "url": "https://elibook.vn/2026/10/26/hah-lai-1000-ty-dong-dat-coc-907-ty-dong-cho-nhung-con-tau-chua-ha-thuy/",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Vốn đầu tư lớn làm tăng nợ vay và pha loãng",
+        "en": "Heavy capex raises debt and dilution risk",
+        "cn": "巨额资本开支推高债务与摊薄风险"
+      },
+      "text": {
+        "vi": "Phần vốn của HAH cho tàu mới gần 500 triệu USD, dự kiến vay khoảng 60%; nợ vay đã lên 2.599 tỷ đồng và còn kế hoạch trái phiếu kèm chứng quyền tối đa 1.883 tỷ đồng.",
+        "en": "HAH's share of newbuild capex is near USD 500 million, about 60% debt-funded; borrowings reached VND 2,599 bn and bonds with warrants of up to VND 1,883 bn are planned.",
+        "cn": "HAH承担的新船投资近5亿美元，约60%拟靠贷款；借款已达25,990亿越南盾，另拟发行最多18,830亿越南盾附认股权证债券。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "HAH - Kết quả kinh doanh Q3/26 chưa nổi bật",
+          "url": "https://24hmoney.vn/news/hah-ket-qua-kinh-doanh-q3-26-chua-noi-bat-c30a2851653.html",
+          "date": "2026-10-30"
+        },
+        {
+          "publisher": "Elibook",
+          "title": "HAH: lãi 1,000 tỷ đồng, đặt cọc 907 tỷ đồng cho những con tàu chưa hạ thủy",
+          "url": "https://elibook.vn/2026/10/26/hah-lai-1000-ty-dong-dat-coc-907-ty-dong-cho-nhung-con-tau-chua-ha-thuy/",
+          "date": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá nhiên liệu cao thu hẹp biên lãi",
+        "en": "Expensive fuel squeezes margins",
+        "cn": "燃油高价挤压利润率"
+      },
+      "text": {
+        "vi": "Biên lãi gộp quý 3/2026 giảm còn 35,5% do chi phí nhiên liệu; nếu dầu neo trên 100 USD/thùng và cước không tăng, biên có thể lùi về 30–33%.",
+        "en": "Fuel costs cut Q3 2026 gross margin to 35.5%; if oil stays above USD 100 a barrel without higher freight, it could slip to 30–33%.",
+        "cn": "燃油成本使2026年第三季度毛利率降至35.5%；若油价维持每桶100美元以上而运价不涨，毛利率或降至30%至33%。"
+      },
+      "sources": [
+        {
+          "publisher": "24HMoney",
+          "title": "HAH - Kết quả kinh doanh Q3/26 chưa nổi bật",
+          "url": "https://24hmoney.vn/news/hah-ket-qua-kinh-doanh-q3-26-chua-noi-bat-c30a2851653.html",
+          "date": "2026-10-30"
+        }
+      ]
+    }
+  ]
+}

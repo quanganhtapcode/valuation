@@ -1,0 +1,180 @@
+{
+  "symbol": "VCF",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu thuần; luận điểm yếu đi nếu cả năm 2026 dưới 2.900 tỷ đồng.",
+        "en": "Track net revenue; the case weakens if 2026 ends below VND 2,900 bn.",
+        "cn": "跟踪净收入；若2026年全年低于2.9万亿越南盾，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Mạng lưới Masan đẩy doanh thu tăng tốc",
+        "en": "Masan's network is speeding up sales",
+        "cn": "依托Masan网络，收入增长提速"
+      },
+      "text": {
+        "vi": "Doanh thu quý 3/2026 đạt 720 tỷ đồng, tăng 32%; 9 tháng bán cho Masan Consumer khoảng 1.700 tỷ (+9,9%). Kênh truyền thống của Masan tăng 17,3% trong quý 3, tạo đà tiêu thụ cho mùa Tết và 2027.",
+        "en": "Q3 2026 revenue was VND 720 bn, up 32%, and nine-month sales to Masan Consumer were about VND 1,700 bn (+9.9%). Masan's traditional-trade sales rose 17.3% in Q3, supporting Tet and 2027 demand.",
+        "cn": "2026年三季度收入7200亿越南盾，增长32%；前九个月向Masan Consumer销售约1.7万亿越南盾（+9.9%）。Masan传统渠道三季度增长17.3%，支撑春节及2027年销售。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Vinacafé Biên Hòa (VCF) bứt phá doanh thu quý 3, nối dài chuỗi 9 quý liên tiếp lãi trên 100 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/vinacafe-bien-hoa-vcf-but-pha-doanh-thu-quy-3-noi-dai-chuoi-9-quy-lien-tiep-lai-tren-100-ty-dong.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Vinacafé Biên Hòa hụt hơi lợi nhuận vì nguồn thu tài chính suy giảm",
+          "date": "2026-10-22",
+          "url": "https://vnbusiness.vn/vinacafe-bien-hoa-hut-hoi-loi-nhuan-vi-nguon-thu-tai-chinh-suy-giam.html"
+        },
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Masan Consumer (MCH) đạt tăng trưởng doanh thu quý 3 cao nhất 3 năm",
+          "date": "2026-10-22",
+          "url": "https://doanhnhan.baophapluat.vn/masan-consumer-mch-dat-tang-truong-doanh-thu-quy-3-cao-nhat-3-nam-loi-nhuan-9-thang-vuot-5-200-ty-dong.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi biên lãi gộp; luận điểm yếu đi nếu vẫn dưới 22% đến giữa 2027.",
+        "en": "Watch gross margin; the case weakens if it stays below 22% into mid-2027.",
+        "cn": "关注毛利率；若到2027年中仍低于22%，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Giá cà phê hạt giảm mạnh mở cơ hội nới biên lãi",
+        "en": "Falling bean prices open room for wider margins",
+        "cn": "咖啡豆价格大跌带来利润率空间"
+      },
+      "text": {
+        "vi": "Cà phê Tây Nguyên ngày 21/12/2026 còn 71.800-72.500 đồng/kg, so với đỉnh 115.000-118.000 đồng cuối 2025. Nếu giữ được giá bán, biên lãi gộp 22,2% của quý 3/2026 có thể cải thiện trong 2027.",
+        "en": "Central Highlands coffee was VND 71,800-72,500 a kg on 21 December 2026, against a late-2025 peak of 115,000-118,000. If selling prices hold, the 22.2% gross margin of Q3 2026 could improve in 2027.",
+        "cn": "2026年12月21日西原地区咖啡价为每公斤71,800至72,500越南盾，低于2025年末115,000至118,000的高点。若售价稳定，2026年三季度22.2%的毛利率有望在2027年改善。"
+      },
+      "sources": [
+        {
+          "publisher": "VietBao",
+          "title": "Giá cà phê hôm nay 21/12: cà phê trong nước có giá 71.800-72.500 đồng/kg",
+          "date": "2026-12-21",
+          "url": "https://vietbao.vn/gia-ca-phe-hom-nay-2112-ca-phe-trong-nuoc-co-gia-71800-72500-dongkg-619519.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Coffee exports hit record high but corporate profits remain mixed",
+          "date": "2026-11-16",
+          "url": "https://theinvestor.vn/coffee-exports-hit-record-high-but-corporate-profits-remain-mixed-d20450.html"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi phương án cổ tức tại đại hội 2027; luận điểm yếu đi nếu tiếp tục không chia.",
+        "en": "Watch the 2027 AGM dividend plan; the case weakens if nothing is paid again.",
+        "cn": "关注2027年股东大会分红方案；若仍不分红，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Lãi đều và tiền gửi lớn tạo dư địa chia cổ tức",
+        "en": "Steady profits and cash leave room for payouts",
+        "cn": "盈利稳定、现金充裕，具备分红空间"
+      },
+      "text": {
+        "vi": "Công ty lãi trên 100 tỷ đồng mỗi quý suốt 9 quý đến quý 3/2026 và có 685,6 tỷ tiền cùng đầu tư ngắn hạn, bằng 32% tài sản, so với vay ngắn hạn 204 tỷ. Cổ tức tiền mặt 2024 từng là 48.000 đồng/cổ phiếu.",
+        "en": "Quarterly profit topped VND 100 bn for nine quarters to Q3 2026, and cash plus short-term investments were VND 685.6 bn, 32% of assets, against VND 204 bn of short-term debt. The 2024 cash dividend was VND 48,000 a share.",
+        "cn": "截至2026年三季度公司连续9个季度利润超1000亿越南盾，现金及短期投资6856亿越南盾，占资产32%，短期借款2040亿越南盾。2024年现金股息曾达每股48,000越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Pháp luật (Doanh nhân)",
+          "title": "Vinacafé Biên Hòa (VCF) bứt phá doanh thu quý 3, nối dài chuỗi 9 quý liên tiếp lãi trên 100 tỷ đồng",
+          "url": "https://doanhnhan.baophapluat.vn/vinacafe-bien-hoa-vcf-but-pha-doanh-thu-quy-3-noi-dai-chuoi-9-quy-lien-tiep-lai-tren-100-ty-dong.html"
+        },
+        {
+          "publisher": "VnBusiness",
+          "title": "Vinacafé Biên Hòa hụt hơi lợi nhuận vì nguồn thu tài chính suy giảm",
+          "date": "2026-10-22",
+          "url": "https://vnbusiness.vn/vinacafe-bien-hoa-hut-hoi-loi-nhuan-vi-nguon-thu-tai-chinh-suy-giam.html"
+        },
+        {
+          "publisher": "VnEconomy",
+          "title": "VCF trả cổ tức 480% bằng tiền, công ty mẹ sắp nhận hơn 1.260 tỷ đồng",
+          "date": "2025-09-19",
+          "url": "https://vneconomy.vn/vcf-tra-co-tuc-480-bang-tien-cong-ty-me-sap-nhan-hon-1260-ty-dong.htm"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Phụ thuộc gần như hoàn toàn vào Masan",
+        "en": "Almost total reliance on Masan",
+        "cn": "几乎完全依赖Masan"
+      },
+      "text": {
+        "vi": "Phải thu từ Masan Consumer lên 538 tỷ đồng, tăng 50,5% từ đầu năm và chiếm 93,6% phải thu khách hàng; dòng tiền kinh doanh 9 tháng giảm 31,2%.",
+        "en": "Receivables from Masan Consumer reached VND 538 bn, up 50.5% this year and 93.6% of trade receivables; nine-month operating cash flow fell 31.2%.",
+        "cn": "对Masan Consumer应收款达5380亿越南盾，年初以来增50.5%，占客户应收93.6%；前九个月经营现金流下降31.2%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Vinacafé Biên Hòa hụt hơi lợi nhuận vì nguồn thu tài chính suy giảm",
+          "date": "2026-10-22",
+          "url": "https://vnbusiness.vn/vinacafe-bien-hoa-hut-hoi-loi-nhuan-vi-nguon-thu-tai-chinh-suy-giam.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Thu nhập tài chính giảm kéo lợi nhuận đi lùi",
+        "en": "Lower financial income drags profit down",
+        "cn": "财务收入减少拖累利润"
+      },
+      "text": {
+        "vi": "Thu nhập tài chính 9 tháng 2026 giảm từ khoảng 76,6 tỷ còn 31 tỷ đồng, khiến lãi sau thuế giảm 4,6% dù doanh thu tăng 7,5%.",
+        "en": "Nine-month 2026 financial income fell from about VND 76.6 bn to 31 bn, cutting net profit 4.6% despite 7.5% revenue growth.",
+        "cn": "2026年前九个月财务收入从约766亿降至310亿越南盾，收入增7.5%的情况下净利润下降4.6%。"
+      },
+      "sources": [
+        {
+          "publisher": "VnBusiness",
+          "title": "Vinacafé Biên Hòa hụt hơi lợi nhuận vì nguồn thu tài chính suy giảm",
+          "date": "2026-10-22",
+          "url": "https://vnbusiness.vn/vinacafe-bien-hoa-hut-hoi-loi-nhuan-vi-nguon-thu-tai-chinh-suy-giam.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Cổ tức thất thường, cổ phiếu trôi nổi rất ít",
+        "en": "Irregular dividends and a tiny free float",
+        "cn": "分红不稳定且流通股极少"
+      },
+      "text": {
+        "vi": "Masan Beverage nắm 98,79% vốn, đủ chi phối biểu quyết về cổ tức. Công ty không chia cổ tức năm 2025; lượng cổ phiếu tự do thấp có thể khiến cổ đông nhỏ khó giao dịch.",
+        "en": "Masan Beverage owns 98.79%, giving it control of dividend votes. The company is paying no dividend for 2025, and the small free float may make shares hard to trade.",
+        "cn": "Masan Beverage持股98.79%，可主导股息表决。公司2025年度不分红，流通股较少也可能使小股东难以交易。"
+      },
+      "sources": [
+        {
+          "publisher": "Mekong ASEAN",
+          "title": "Vinacafé Biên Hòa sẽ không chia cổ tức năm 2025",
+          "date": "2026-03-31",
+          "url": "https://mekongasean.vn/vinacafe-bien-hoa-se-khong-chia-co-tuc-nam-2025-53375.html"
+        },
+        {
+          "publisher": "Vinacafé Biên Hòa",
+          "title": "Báo cáo thường niên 2025",
+          "date": "2026-03-20",
+          "url": "https://vinacafebienhoa.com/wp-content/uploads/2026/03/20260320-VCF-Bao-cao-thuong-nien-Nam-2025.pdf"
+        }
+      ]
+    }
+  ]
+}

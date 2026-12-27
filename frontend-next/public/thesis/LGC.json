@@ -1,0 +1,168 @@
+{
+  "symbol": "LGC",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu thuần quý trong năm 2027 thấp hơn mức 696 tỷ đồng của quý 1/2026.",
+        "en": "Quarterly net revenue in 2027 falls below the VND 696bn of Q1 2026.",
+        "cn": "2027年单季净收入低于2026年第一季度的6960亿越南盾。"
+      },
+      "title": {
+        "vi": "Giá vé mới của cao tốc Trung Lương - Mỹ Thuận nâng doanh thu",
+        "en": "New tolls on the Trung Luong - My Thuan expressway lift revenue",
+        "cn": "中良至美顺高速调价提升收入"
+      },
+      "text": {
+        "vi": "Công ty nắm 89% doanh nghiệp BOT cao tốc Trung Lương - Mỹ Thuận, nơi phí tăng 12.000-16.000 đồng mỗi lượt ô tô từ ngày 1/11/2025. Hợp đồng BOT cho điều chỉnh phí 3 năm một lần, nên mức mới đóng góp trọn năm 2026 và hưởng thêm khi lưu lượng tăng.",
+        "en": "The company owns 89% of the Trung Luong - My Thuan BOT operator, where tolls rose by VND 12,000-16,000 a trip from 1 November 2025. The contract allows a reset every three years, so the new rates count for all of 2026 and gain further from traffic growth.",
+        "cn": "公司持有中良至美顺高速BOT运营商89%股权，该路段自2025年11月1日起单次通行费上调12000至16000越南盾。BOT合同每三年调价一次，新费率贡献2026全年收入，并随车流增长进一步受益。"
+      },
+      "sources": [
+        {
+          "publisher": "CII",
+          "title": "CII B&R chính thức nắm giữ 89% cổ phần tại Công ty Cổ phần BOT Trung Lương – Mỹ Thuận",
+          "date": "2023-10-23",
+          "url": "https://cii.com.vn/ngay-23102023-cong-ty-co-phan-dau-tu-cau-duong-cii-mot-cong-ty-con-cua-cii-da-hoan-thanh-thu-tuc-phap-ly-de-chinh-thuc-nam-giu-89-co-phan-tai-cong-ty-co-phan-bot-trung-luong-my-thuan-d.html"
+        },
+        {
+          "publisher": "VnExpress",
+          "title": "Cao tốc Trung Lương - Mỹ Thuận tăng phí",
+          "url": "https://vnexpress.net/cao-toc-trung-luong-my-thuan-tang-phi-4951370.html"
+        },
+        {
+          "publisher": "CII B&R",
+          "title": "Báo cáo tài chính hợp nhất quý I/2026",
+          "date": "2026-04-29",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458891/20260429%20-%20LGC%20-%20BCTC%20Hop%20Nhat%20Quy%201%202026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Biên lợi nhuận gộp quý xuống dưới 60% trong năm 2027.",
+        "en": "Quarterly gross margin drops below 60% in 2027.",
+        "cn": "2027年单季毛利率降至60%以下。"
+      },
+      "title": {
+        "vi": "Thu phí có biên lợi nhuận gộp cao và đang cải thiện",
+        "en": "Toll roads earn a high and improving gross margin",
+        "cn": "收费公路毛利率高且持续改善"
+      },
+      "text": {
+        "vi": "Quý 1/2026, doanh thu thuần tăng khoảng 9,5% lên 696 tỷ đồng còn lợi nhuận gộp tăng 15% lên 472 tỷ đồng, biên gộp gần 68% so với 64% cùng kỳ. Chi phí của đường thu phí phần lớn ổn định, nên lưu lượng tăng thêm chuyển nhiều vào lợi nhuận gộp.",
+        "en": "In Q1 2026 net revenue rose about 9.5% to VND 696bn while gross profit rose 15% to VND 472bn, a margin near 68% against 64% a year earlier. Toll road costs are largely stable, so extra traffic flows strongly into gross profit.",
+        "cn": "2026年第一季度净收入增长约9.5%至6960亿越南盾，毛利增长15%至4720亿越南盾，毛利率近68%，上年同期为64%。收费公路成本相对稳定，新增车流大部分转化为毛利。"
+      },
+      "sources": [
+        {
+          "publisher": "CII B&R",
+          "title": "Báo cáo tài chính hợp nhất quý I/2026",
+          "date": "2026-04-29",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458891/20260429%20-%20LGC%20-%20BCTC%20Hop%20Nhat%20Quy%201%202026.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Tổng nợ phải trả tăng trở lại trên 18.000 tỷ đồng trong năm 2027.",
+        "en": "Total liabilities rise back above VND 18 trillion in 2027.",
+        "cn": "2027年总负债回升至18万亿越南盾以上。"
+      },
+      "title": {
+        "vi": "Dòng tiền thu phí giúp giảm dần nghĩa vụ nợ",
+        "en": "Toll cash flow is gradually reducing liabilities",
+        "cn": "通行费现金流使负债逐步下降"
+      },
+      "text": {
+        "vi": "Tổng nợ phải trả giảm từ 18.133 tỷ đồng cuối tháng 6/2025 xuống 16.672 tỷ đồng cuối tháng 6/2026. Lợi nhuận kinh doanh trước thay đổi vốn lưu động quý 1/2026 đạt khoảng 618 tỷ đồng, tạo nguồn trả lãi, trả nợ và tăng vốn chủ sở hữu.",
+        "en": "Total liabilities fell from VND 18,133bn at end-June 2025 to VND 16,672bn at end-June 2026. Operating profit before working capital changes was about VND 618bn in Q1 2026, a source for interest, repayments and equity growth.",
+        "cn": "总负债由2025年6月末的181330亿越南盾降至2026年6月末的166720亿越南盾。2026年第一季度营运资本变动前经营利润约6180亿越南盾，可用于付息、还债和增厚权益。"
+      },
+      "sources": [
+        {
+          "publisher": "CII B&R",
+          "title": "Báo cáo tài chính hợp nhất quý I/2026",
+          "date": "2026-04-29",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458891/20260429%20-%20LGC%20-%20BCTC%20Hop%20Nhat%20Quy%201%202026.pdf"
+        },
+        {
+          "publisher": "CII B&R",
+          "title": "Báo cáo tài chính hợp nhất soát xét bán niên 2026",
+          "date": "2026-08-28",
+          "url": "https://ciibr.com.vn/vi/quan-he-co-dong/bao-cao-tai-chinh/bao-cao-tai-chinh-hop-nhat-soat-xet-ban-nien-nam-2026-429.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Chi phí lãi vay tăng làm lợi nhuận giảm sâu",
+        "en": "Higher interest costs have cut profit sharply",
+        "cn": "利息上升令利润大幅下滑"
+      },
+      "text": {
+        "vi": "Lãi ròng cổ đông công ty mẹ 9 tháng 2026 khoảng 238 tỷ đồng, giảm 42%; chi phí lãi vay quý 1 tăng 31% lên 299 tỷ đồng.",
+        "en": "Parent net profit for 9M 2026 was about VND 238bn, down 42%; Q1 interest expense rose 31% to VND 299bn.",
+        "cn": "2026年前九个月归母净利润约2380亿越南盾，下降42%；第一季度利息支出增长31%至2990亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "CII B&R",
+          "title": "Báo cáo tài chính hợp nhất quý I/2026",
+          "date": "2026-04-29",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458891/20260429%20-%20LGC%20-%20BCTC%20Hop%20Nhat%20Quy%201%202026.pdf"
+        },
+        {
+          "publisher": "CII B&R",
+          "title": "Báo cáo tài chính hợp nhất quý III/2026",
+          "date": "2026-10-29",
+          "url": "https://ciibr.com.vn/vi/quan-he-co-dong/bao-cao-tai-chinh/bao-cao-tai-chinh-hop-nhat-quy-3-nam-2026-432.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Đòn bẩy cao khiến lợi nhuận nhạy với lãi suất",
+        "en": "High leverage leaves profit exposed to interest rates",
+        "cn": "高杠杆使利润对利率敏感"
+      },
+      "text": {
+        "vi": "Cuối tháng 3/2026, vay ngắn và dài hạn khoảng 15.774 tỷ đồng, gấp 2,5 lần vốn chủ sở hữu 6.277 tỷ đồng.",
+        "en": "At end-March 2026 borrowings were about VND 15,774bn, 2.5 times equity of VND 6,277bn.",
+        "cn": "2026年3月末长短期借款约157740亿越南盾，为62770亿越南盾所有者权益的2.5倍。"
+      },
+      "sources": [
+        {
+          "publisher": "CII B&R",
+          "title": "Báo cáo tài chính hợp nhất quý I/2026",
+          "date": "2026-04-29",
+          "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2458891/20260429%20-%20LGC%20-%20BCTC%20Hop%20Nhat%20Quy%201%202026.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Công ty mẹ vay nhiều và đem cổ phiếu LGC thế chấp",
+        "en": "Indebted parent has pledged LGC shares",
+        "cn": "母公司负债高并质押LGC股份"
+      },
+      "text": {
+        "vi": "Công ty mẹ CII có gần 28.800 tỷ đồng nợ vay và trái phiếu chuyển đổi cuối tháng 9/2026, và tháng 12/2026 đã thế chấp 17,5 triệu cổ phiếu LGC.",
+        "en": "Parent CII had nearly VND 28.8 trillion of debt and convertible bonds at end-September 2026 and pledged 17.5 million LGC shares in December 2026.",
+        "cn": "母公司CII在2026年9月末借款及可转债近28.8万亿越南盾，并于2026年12月质押1750万股LGC股份。"
+      },
+      "sources": [
+        {
+          "publisher": "Tạp chí Thương trường",
+          "title": "CII huy động thêm 500 tỷ đồng trái phiếu, dòng tiền kinh doanh âm hơn 1.650 tỷ đồng",
+          "url": "https://thuongtruong.com.vn/news/cii-huy-dong-them-500-ty-dong-trai-phieu-dong-tien-kinh-doanh-am-hon-1650-ty-dong-173786.html"
+        }
+      ]
+    }
+  ]
+}

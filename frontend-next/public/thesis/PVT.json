@@ -1,0 +1,167 @@
+{
+  "symbol": "PVT",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi lãi gộp vận tải hằng quý trong 2027; thấp hơn mức 728 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track quarterly transport gross profit in 2027; below VND 728 bn would weaken the thesis.",
+        "cn": "跟踪2027年季度运输毛利；低于7280亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Khóa giá thuê cao bằng hợp đồng định hạn",
+        "en": "Time charters lock in high rates",
+        "cn": "期租合同锁定高租金"
+      },
+      "text": {
+        "vi": "Cước Aframax, MR và Handymax quý 3/2026 tăng 93%, 52% và 44% so với cùng kỳ, lãi gộp vận tải đạt 728 tỷ đồng, tăng 38%. Công ty ưu tiên hợp đồng 1–2 năm, giúp giữ một phần mặt bằng giá cao trong 2027.",
+        "en": "Aframax, MR and Handymax rates rose 93%, 52% and 44% year on year in Q3 2026, and transport gross profit grew 38% to VND 728 bn. A preference for one- to two-year contracts should carry part of these rates into 2027.",
+        "cn": "2026年第三季度阿芙拉型、MR型和灵便型运价同比分别上涨93%、52%和44%，运输毛利增长38%至7280亿越南盾。公司优先签1至2年合同，可将部分高租金延续到2027年。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "PVT, PVP: Cổ phiếu luôn xuống tàu trước khi cước cập bến, lần này có khác?",
+          "url": "https://elibook.vn/2026/11/24/pvt-pvp-co-phieu-luon-xuong-tau-truoc-khi-cuoc-cap-ben-lan-nay-co-khac/",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi số tàu nhận trong 2027; dưới 4 tàu cho thấy mục tiêu 2030 bị chậm.",
+        "en": "Track 2027 vessel additions; fewer than four would signal the 2030 target is slipping.",
+        "cn": "跟踪2027年新增船舶；少于4艘说明2030年目标滞后。"
+      },
+      "title": {
+        "vi": "Đội tàu mở rộng tạo thêm doanh thu",
+        "en": "A larger fleet adds revenue",
+        "cn": "船队扩张增加收入"
+      },
+      "text": {
+        "vi": "Trong 2026 công ty thêm 4 tàu, nâng đội tàu lên 69 chiếc với hơn 2,1 triệu DWT, và đặt mục tiêu khoảng 100 tàu vào 2030. Đàm phán chở dầu thô dài hạn cho Lọc dầu Nghi Sơn, nếu thành, mở đường đầu tư tàu VLCC khoảng 100 triệu USD.",
+        "en": "Four vessels added in 2026 took the fleet to 69, over 2.1 million DWT, with about 100 targeted by 2030. Talks on long-term crude shipping for the Nghi Son refinery, if successful, would support a VLCC investment of about USD 100 million.",
+        "cn": "公司2026年新增4艘船，船队达69艘、超过210万载重吨，目标2030年约100艘。与宜山炼厂的长期原油运输合同若谈成，将支持购置约1亿美元的超大型油轮。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Từng có 7 con tàu mắc kẹt tại eo biển Hormuz, một doanh nghiệp Việt bất ngờ ước lãi lớn nhất 25 năm",
+          "url": "https://cafef.vn/tung-co-7-con-tau-va-hon-150-thuyen-vien-mac-ket-tai-eo-bien-hormuz-mot-doanh-nghiep-viet-bat-ngo-uoc-lai-lon-nhat-25-nam-188261221112241752.chn",
+          "date": "2026-12-21"
+        },
+        {
+          "publisher": "BSC",
+          "title": "Tổng CTCP Vận tải Dầu khí (PVT) - Báo cáo cập nhật",
+          "url": "https://finance.vietstock.vn/downloadedoc/20506",
+          "date": "2026-05-27"
+        },
+        {
+          "publisher": "SHS",
+          "title": "Báo cáo phân tích lần đầu PVT",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_lan_dau_PVT_e9b9d03e9d.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi nợ vay ròng và số tàu mới; nợ tăng mạnh mà đội tàu không tăng sẽ làm yếu luận điểm.",
+        "en": "Track net debt against vessel additions; sharply higher debt without fleet growth weakens it.",
+        "cn": "跟踪净负债与新增船舶；负债大增而船队不扩张将削弱论点。"
+      },
+      "title": {
+        "vi": "Bảng cân đối mạnh cho dư địa mua tàu",
+        "en": "A strong balance sheet leaves room to buy ships",
+        "cn": "稳健的资产负债表为购船留出空间"
+      },
+      "text": {
+        "vi": "Cuối quý 3/2026, tiền và đầu tư ngắn hạn đạt 6.345 tỷ đồng, nợ vay ròng chỉ 619 tỷ đồng. Công ty có thể mua tàu khi giá tàu hạ mà không cần tăng đòn bẩy nhiều, qua đó mở rộng nguồn thu trong 2027–2028.",
+        "en": "At end-Q3 2026, cash and short-term investments were VND 6,345 bn and net debt only VND 619 bn. PVT could buy ships when vessel prices ease without a large rise in leverage, expanding revenue in 2027–2028.",
+        "cn": "2026年第三季度末，现金及短期投资63,450亿越南盾，净负债仅6190亿越南盾。船价回落时公司可在不大幅加杠杆的情况下购船，扩大2027至2028年收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "PVT, PVP: Cổ phiếu luôn xuống tàu trước khi cước cập bến, lần này có khác?",
+          "url": "https://elibook.vn/2026/11/24/pvt-pvp-co-phieu-luon-xuong-tau-truoc-khi-cuoc-cap-ben-lan-nay-co-khac/",
+          "date": "2026-11-24"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Cước tàu hạ trong 2027 khi nguồn cung tăng",
+        "en": "Rates may fall in 2027 as supply grows",
+        "cn": "运力增加或使2027年运价回落"
+      },
+      "text": {
+        "vi": "Giá cước được giả định giảm khoảng 15–20% trong 2027, khi 246 tàu dầu sản phẩm, 222 tàu hóa chất và 143 tàu dầu thô đóng mới được bàn giao.",
+        "en": "Rates could drop about 15–20% in 2027 as 246 product tankers, 222 chemical tankers and 143 crude tankers are delivered.",
+        "cn": "2027年将交付246艘成品油轮、222艘化学品船和143艘原油轮，运价或下跌约15%至20%。"
+      },
+      "sources": [
+        {
+          "publisher": "Elibook",
+          "title": "PVT, PVP: Cổ phiếu luôn xuống tàu trước khi cước cập bến, lần này có khác?",
+          "url": "https://elibook.vn/2026/11/24/pvt-pvp-co-phieu-luon-xuong-tau-truoc-khi-cuoc-cap-ben-lan-nay-co-khac/",
+          "date": "2026-11-24"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Xung đột Trung Đông gây gián đoạn và tăng chi phí",
+        "en": "Middle East conflict disrupts voyages and lifts costs",
+        "cn": "中东冲突干扰航运并推高成本"
+      },
+      "text": {
+        "vi": "Từng có 7 tàu bị kẹt tại eo biển Hormuz; phí bảo hiểm chiến tranh và việc đổi hải trình làm tăng chi phí nếu căng thẳng kéo dài.",
+        "en": "Seven vessels were once stuck in the Strait of Hormuz; war-risk premiums and rerouting raise costs if tensions persist.",
+        "cn": "公司曾有7艘船滞留霍尔木兹海峡；若紧张局势持续，战争险保费和绕航将推高成本。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "Từng có 7 con tàu mắc kẹt tại eo biển Hormuz, một doanh nghiệp Việt bất ngờ ước lãi lớn nhất 25 năm",
+          "url": "https://cafef.vn/tung-co-7-con-tau-va-hon-150-thuyen-vien-mac-ket-tai-eo-bien-hormuz-mot-doanh-nghiep-viet-bat-ngo-uoc-lai-lon-nhat-25-nam-188261221112241752.chn",
+          "date": "2026-12-21"
+        },
+        {
+          "publisher": "SHS",
+          "title": "Báo cáo phân tích lần đầu PVT",
+          "url": "https://s3-storage.shs.com.vn/shs-website/Bao_cao_lan_dau_PVT_e9b9d03e9d.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá tàu cao làm chậm kế hoạch đầu tư",
+        "en": "High vessel prices slow expansion",
+        "cn": "高船价拖慢扩张"
+      },
+      "text": {
+        "vi": "10 tháng đầu 2026 chỉ bổ sung 3 tàu vì giá tàu cũ cao; mua ở vùng giá này khi cước sắp hạ có thể làm giảm hiệu quả vốn.",
+        "en": "Only three ships were added in the first 10 months of 2026 as second-hand prices were high; buying now before rates fall could weaken returns.",
+        "cn": "因二手船价高企，2026年前10个月仅新增3艘船；若在运价回落前高价购船，回报可能下降。"
+      },
+      "sources": [
+        {
+          "publisher": "TheLEADER",
+          "title": "Lợi nhuận kỷ lục, PVTrans vẫn chưa 'mặn mà' mua thêm tàu",
+          "url": "https://theleader.vn/loi-nhuan-ky-luc-pvtrans-van-chua-man-ma-mua-them-tau-d48451.html"
+        },
+        {
+          "publisher": "BSC",
+          "title": "Tổng CTCP Vận tải Dầu khí (PVT) - Báo cáo cập nhật",
+          "url": "https://finance.vietstock.vn/downloadedoc/20506",
+          "date": "2026-05-27"
+        }
+      ]
+    }
+  ]
+}

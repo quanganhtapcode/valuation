@@ -1,0 +1,164 @@
+{
+  "symbol": "IMP",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu xuất khẩu và thuốc chuyển giao; chưa có đóng góp rõ trong 2027 làm yếu luận điểm.",
+        "en": "Track export and transferred-drug sales; no visible contribution in 2027 weakens the thesis.",
+        "cn": "跟踪出口及技术转移产品收入；若2027年无明显贡献则削弱论点。"
+      },
+      "title": {
+        "vi": "Chủ sở hữu mới Livzon mở thêm sản phẩm và thị trường",
+        "en": "New owner Livzon adds products and export routes",
+        "cn": "新控股股东丽珠带来新产品与出口渠道"
+      },
+      "text": {
+        "vi": "Livzon nắm quyền chi phối từ 2026, đang chuyển giao công nghệ 3 thuốc tiêm vô trùng và chuẩn bị hồ sơ nhập khẩu 4 thuốc chuyên khoa. Công ty đã ký hợp đồng phân phối tại Thái Lan, mở đường tăng xuất khẩu sang Đông Nam Á từ 2027.",
+        "en": "Livzon took control in 2026, is transferring technology for 3 sterile injectables and preparing import filings for 4 specialty drugs. A distribution contract signed in Thailand opens the way to higher Southeast Asian exports from 2027.",
+        "cn": "丽珠于2026年取得控股权，正转移3个无菌注射剂的技术，并筹备4个专科药的进口申报。公司已签署泰国分销合同，为2027年起扩大东南亚出口铺路。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "IMP cập nhật Q2/2026",
+          "date": "2026-07-22",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/IMP_Q2_2026_cdf4a682be.pdf"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Imexpharm tăng tốc hậu đổi chủ",
+          "date": "2026-11-13",
+          "url": "https://theleader.vn/imexpharm-tang-toc-hau-doi-chu-d48550.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Theo dõi doanh thu quý 1/2027; không vượt mức 546 tỷ đồng của quý 1/2026 làm yếu luận điểm.",
+        "en": "Track Q1 2027 revenue; failing to beat Q1 2026's VND 546 bn weakens the thesis.",
+        "cn": "跟踪2027年一季度收入；若未超过2026年一季度的5460亿越南盾则削弱论点。"
+      },
+      "title": {
+        "vi": "Kiểm soát chi phí giữ lợi nhuận tăng, chờ doanh thu hồi phục",
+        "en": "Cost control lifts profit while sales await recovery",
+        "cn": "成本管控支撑利润增长，静待收入回升"
+      },
+      "text": {
+        "vi": "9 tháng 2026, lãi sau thuế tăng khoảng 7% lên 260 tỷ đồng dù doanh thu giảm 8%. Dây chuyền tiêm penicillin, khoảng 15–20% doanh thu, đã chạy lại sau bảo trì, tạo nền so sánh thấp cho 2027.",
+        "en": "In 9M 2026, net profit rose about 7% to VND 260 bn although revenue fell 8%. The penicillin injectable line, about 15–20% of revenue, is running again after maintenance, leaving a low base for 2027.",
+        "cn": "2026年前九个月收入下降8%，税后利润仍增约7%至2600亿越南盾。约占收入15%至20%的青霉素注射剂生产线检修后复产，为2027年形成低基数。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Doanh thu giảm 8%, Imexpharm vẫn lãi 260 tỷ đồng sau 9 tháng",
+          "date": "2026-10-25",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/doanh-thu-giam-8-imexpharm-van-lai-260-ty-dong-sau-9-thang-35289103"
+        },
+        {
+          "publisher": "DSC",
+          "title": "IMP cập nhật Q2/2026",
+          "date": "2026-07-22",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/IMP_Q2_2026_cdf4a682be.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tiến độ xây dựng IMP5; lịch vận hành lùi sau 2030 làm yếu luận điểm.",
+        "en": "Track IMP5 construction; a start date slipping past 2030 weakens the thesis.",
+        "cn": "跟踪IMP5建设进度；若投产时间推迟至2030年以后则削弱论点。"
+      },
+      "title": {
+        "vi": "Nhà máy IMP5 mở sang thuốc ngoài kháng sinh",
+        "en": "The IMP5 plant moves the company beyond antibiotics",
+        "cn": "IMP5工厂拓展非抗生素药品"
+      },
+      "text": {
+        "vi": "Dự án khoảng 1.495 tỷ đồng theo chuẩn EU-GMP, khởi công cuối 2025, sản xuất thuốc tim mạch, tiểu đường, tiêu hóa và xương khớp. Nhà máy dự kiến vận hành trong giai đoạn 2028–2030, thêm danh mục để dự thầu bệnh viện.",
+        "en": "The roughly VND 1,495 bn EU-GMP project, started in late 2025, will make cardiovascular, diabetes, digestive and musculoskeletal drugs. It is due to operate between 2028 and 2030, widening the range offered in hospital tenders.",
+        "cn": "总投资约1.495万亿越南盾的EU-GMP项目于2025年底开工，生产心血管、糖尿病、消化及骨关节药品。预计2028至2030年间投产，丰富医院招标产品。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "IMP cập nhật Q2/2026",
+          "date": "2026-07-22",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/IMP_Q2_2026_cdf4a682be.pdf"
+        },
+        {
+          "publisher": "TheLEADER",
+          "title": "Imexpharm tăng tốc hậu đổi chủ",
+          "date": "2026-11-13",
+          "url": "https://theleader.vn/imexpharm-tang-toc-hau-doi-chu-d48550.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Cạnh tranh gay gắt ở kênh bệnh viện",
+        "en": "Tougher competition in hospital tenders",
+        "cn": "医院招标渠道竞争加剧"
+      },
+      "text": {
+        "vi": "Nhiều nhà máy EU-GMP mới đi vào hoạt động khiến doanh thu kênh đấu thầu 6 tháng 2026 giảm khoảng 9%, còn 599 tỷ đồng.",
+        "en": "New EU-GMP plants entering the market cut hospital-tender revenue by about 9% to VND 599 bn in the first half of 2026.",
+        "cn": "多家新EU-GMP工厂投产，使2026年上半年招标渠道收入下降约9%至5990亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "IMP cập nhật Q2/2026",
+          "date": "2026-07-22",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/IMP_Q2_2026_cdf4a682be.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Kênh nhà thuốc chững lại",
+        "en": "Pharmacy sales are stalling",
+        "cn": "药店渠道销售停滞"
+      },
+      "text": {
+        "vi": "Doanh thu kênh nhà thuốc 6 tháng 2026 giảm 13% còn 457 tỷ đồng, do hiệu thuốc truyền thống thận trọng trước quy định thuế và kê đơn mới.",
+        "en": "Pharmacy-channel revenue fell 13% to VND 457 bn in H1 2026 as traditional drugstores turned cautious over new tax and prescription rules.",
+        "cn": "受税务和处方新规影响，传统药店趋于谨慎，2026年上半年药店渠道收入降13%至4570亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "IMP cập nhật Q2/2026",
+          "date": "2026-07-22",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/IMP_Q2_2026_cdf4a682be.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Giá hoạt chất nhập khẩu tăng",
+        "en": "Rising imported ingredient prices",
+        "cn": "进口原料药涨价"
+      },
+      "text": {
+        "vi": "Giá hoạt chất đang tăng và lượng mua chốt giá trước chỉ đến hết quý 3/2026, nên biên lợi nhuận có thể giảm từ quý 4/2026.",
+        "en": "Ingredient prices are rising and purchase prices were locked only through Q3 2026, so margins could slip from Q4 2026.",
+        "cn": "原料药价格上涨，而锁价采购仅覆盖至2026年三季度，利润率或自四季度起下滑。"
+      },
+      "sources": [
+        {
+          "publisher": "DSC",
+          "title": "IMP cập nhật Q2/2026",
+          "date": "2026-07-22",
+          "url": "https://extgw.dsc.com.vn/eback/uploads/IMP_Q2_2026_cdf4a682be.pdf"
+        }
+      ]
+    }
+  ]
+}

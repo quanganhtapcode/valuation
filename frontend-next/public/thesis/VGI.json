@@ -1,0 +1,176 @@
+{
+  "symbol": "VGI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu quý hợp nhất của năm 2027 tăng dưới 10% so với cùng kỳ.",
+        "en": "Consolidated quarterly revenue grows less than 10% year on year in 2027.",
+        "cn": "2027年合并单季收入同比增速低于10%。"
+      },
+      "title": {
+        "vi": "Thuê bao tăng ở châu Phi và Haiti kéo doanh thu",
+        "en": "Africa and Haiti subscriber growth drives revenue",
+        "cn": "非洲与海地用户增长拉动收入"
+      },
+      "text": {
+        "vi": "Quý 3/2026, tính theo nội tệ, Halotel tại Tanzania tăng 34%, Natcom tại Haiti tăng 27%, Movitel tại Mozambique tăng 22%. Mức thâm nhập di động và phủ sóng 4G còn thấp ở các thị trường này được dự báo giữ doanh thu viễn thông tăng hai chữ số trong 2027.",
+        "en": "In local currency, Q3 2026 revenue rose 34% at Halotel in Tanzania, 27% at Natcom in Haiti and 22% at Movitel in Mozambique. Low mobile and 4G penetration is forecast to keep telecom revenue growing at double digits in 2027.",
+        "cn": "按当地货币计，2026年三季度坦桑尼亚Halotel收入增长34%，海地Natcom增长27%，莫桑比克Movitel增长22%。移动与4G渗透率偏低，预计2027年电信收入保持两位数增长。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "VGI lãi ròng giảm 23% trong quý III, tỷ giá trở thành biến số đáng lo ngại",
+          "date": "2026-12-16",
+          "url": "https://moneyf.vn/vgi-lai-rong-giam-23-trong-quy-iii-ty-gia-tro-than-q6zbaygt"
+        },
+        {
+          "publisher": "Rồng Việt",
+          "title": "VGI - Cập nhật định giá: Nền tảng vững chắc để tiến tới thị trường mới",
+          "date": "2026-10-02",
+          "url": "https://finance.vietstock.vn/downloadedoc/22360"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Doanh thu ví điện tử các thị trường chính tăng dưới 20% trong năm 2027.",
+        "en": "E-wallet revenue in the main markets grows less than 20% in 2027.",
+        "cn": "2027年主要市场电子钱包收入增速低于20%。"
+      },
+      "title": {
+        "vi": "Ví điện tử và dịch vụ số là động lực thứ hai",
+        "en": "E-wallets and digital services are a second engine",
+        "cn": "电子钱包与数字服务成第二引擎"
+      },
+      "text": {
+        "vi": "Ví Halopesa tại Tanzania tăng 42% trong quý 3/2026. Dịch vụ ngoài viễn thông được dự báo tăng khoảng 37% mỗi năm trong 2026–2027 nhờ tiền di động, nội dung và giải pháp số ở những thị trường còn thiếu hạ tầng ngân hàng.",
+        "en": "The Halopesa e-wallet in Tanzania grew 42% in Q3 2026. Non-telecom services are forecast to grow about 37% a year in 2026–2027, led by mobile money, content and digital solutions in markets with thin banking infrastructure.",
+        "cn": "2026年三季度坦桑尼亚电子钱包Halopesa增长42%。移动支付、内容和数字解决方案面向银行基础设施薄弱的市场，预计2026至2027年非电信服务年增约37%。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "VGI lãi ròng giảm 23% trong quý III, tỷ giá trở thành biến số đáng lo ngại",
+          "date": "2026-12-16",
+          "url": "https://moneyf.vn/vgi-lai-rong-giam-23-trong-quy-iii-ty-gia-tro-than-q6zbaygt"
+        },
+        {
+          "publisher": "Rồng Việt",
+          "title": "VGI - Cập nhật định giá: Nền tảng vững chắc để tiến tới thị trường mới",
+          "date": "2026-10-02",
+          "url": "https://finance.vietstock.vn/downloadedoc/22360"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Dự án Dominica chưa có doanh thu thương mại vào cuối năm 2027.",
+        "en": "No commercial revenue from the Dominican project by end-2027.",
+        "cn": "到2027年底多米尼加项目仍无商业收入。"
+      },
+      "title": {
+        "vi": "Tiền mặt lớn đủ sức cho cổ tức và thị trường mới",
+        "en": "Large cash pile funds dividends and new markets",
+        "cn": "充裕现金支撑分红与新市场"
+      },
+      "text": {
+        "vi": "Cuối quý 2/2026, tiền và tiền gửi hơn 43.800 tỷ đồng, lãi tiền gửi và cho vay quý đó trên 1.213 tỷ đồng. Nguồn này hỗ trợ cổ tức tiền mặt và dự án 560 triệu USD tại Cộng hòa Dominica, nơi có thể cung cấp dịch vụ từ 2027.",
+        "en": "Cash and deposits topped VND 43,800 bn at end-Q2 2026, earning over VND 1,213 bn of interest that quarter. This backs cash dividends and a USD 560m project in the Dominican Republic, where service can start from 2027.",
+        "cn": "2026年二季度末现金及存款超438000亿越南盾，当季利息收入逾12130亿越南盾。这支撑现金分红和多米尼加5.6亿美元项目，该市场自2027年起可提供服务。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VGI - Cập nhật KQKD quý 2/2026",
+          "date": "2026-08-18",
+          "url": "https://finance.vietstock.vn/downloadedoc/21702"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Viettel Global được dự báo lãi trước thuế hơn 17.400 tỷ đồng, mở thêm cơ hội tại thị trường mới",
+          "date": "2026-10-05",
+          "url": "https://nguoiquansat.vn/viettel-global-vgi-duoc-du-bao-lai-truoc-thue-hon-17-400-ty-dong-mo-them-co-hoi-tai-thi-truong-moi-voi-du-an-560-trieu-usd-320351.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Biến động tỷ giá làm lợi nhuận lên xuống mạnh",
+        "en": "Currency swings make earnings volatile",
+        "cn": "汇率波动导致利润大起大落"
+      },
+      "text": {
+        "vi": "Quý 3/2026 lỗ tỷ giá ròng 663 tỷ đồng so với lãi 1.425 tỷ đồng cùng kỳ, khiến lãi sau thuế giảm 23% dù doanh thu vẫn tăng 15%.",
+        "en": "A VND 663 bn net FX loss in Q3 2026, against a VND 1,425 bn gain a year earlier, cut net profit 23% even as revenue grew 15%.",
+        "cn": "2026年三季度汇兑净亏损6630亿越南盾（上年同期收益14250亿），收入增长15%而税后利润下降23%。"
+      },
+      "sources": [
+        {
+          "publisher": "MoneyF",
+          "title": "VGI lãi ròng giảm 23% trong quý III, tỷ giá trở thành biến số đáng lo ngại",
+          "date": "2026-12-16",
+          "url": "https://moneyf.vn/vgi-lai-rong-giam-23-trong-quy-iii-ty-gia-tro-than-q6zbaygt"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Rủi ro chính trị và đầu tư ở thị trường mới",
+        "en": "Political and investment risk in frontier markets",
+        "cn": "新兴市场的政治与投资风险"
+      },
+      "text": {
+        "vi": "Bất ổn tại Haiti, Myanmar có thể làm gián đoạn hoạt động; dự án Dominica 560 triệu USD cần thời gian mới có lãi và có thể phải vay thêm.",
+        "en": "Unrest in Haiti or Myanmar could disrupt operations, and the USD 560m Dominican project will take time to earn and may need borrowing.",
+        "cn": "海地、缅甸的动荡可能干扰经营；5.6亿美元的多米尼加项目盈利尚需时日，并可能需要借款。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VGI - Cập nhật KQKD quý 2/2026",
+          "date": "2026-08-18",
+          "url": "https://finance.vietstock.vn/downloadedoc/21702"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Viettel Global được dự báo lãi trước thuế hơn 17.400 tỷ đồng, mở thêm cơ hội tại thị trường mới",
+          "date": "2026-10-05",
+          "url": "https://nguoiquansat.vn/viettel-global-vgi-duoc-du-bao-lai-truoc-thue-hon-17-400-ty-dong-mo-them-co-hoi-tai-thi-truong-moi-voi-du-an-560-trieu-usd-320351.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chưa đạt điều kiện công ty đại chúng",
+        "en": "Public-company free-float rule not met",
+        "cn": "尚未满足公众公司条件"
+      },
+      "text": {
+        "vi": "Cổ đông nhỏ nắm chưa đến 1% so với mức tối thiểu 10%, nên phải chào bán thêm khoảng 9% hoặc đối mặt nguy cơ mất tư cách công ty đại chúng.",
+        "en": "Small shareholders hold under 1% against a 10% minimum, so about 9% must be offered or public-company status is at risk.",
+        "cn": "中小股东持股不足1%，低于10%的最低要求，须再发售约9%，否则可能失去公众公司资格。"
+      },
+      "sources": [
+        {
+          "publisher": "TCBS",
+          "title": "VGI - Cập nhật KQKD quý 2/2026",
+          "date": "2026-08-18",
+          "url": "https://finance.vietstock.vn/downloadedoc/21702"
+        },
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "ĐHĐCĐ Viettel Global 2026: mục tiêu doanh thu 52.561 tỷ đồng và bài toán tỷ giá",
+          "date": "2026-04-23",
+          "url": "https://doanhnhan.baophapluat.vn/dhdcd-viettel-global-vgi-2026-dat-muc-tieu-doanh-thu-52-561-ty-dong-loay-hoay-bai-toan-ty-gia-va-nguy-co-mat-tu-cach-cong-ty-dai-chung.html"
+        }
+      ]
+    }
+  ]
+}

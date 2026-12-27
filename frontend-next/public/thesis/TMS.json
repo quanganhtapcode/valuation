@@ -1,0 +1,150 @@
+{
+  "symbol": "TMS",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu và biên lãi gộp 2027; doanh thu quý dưới 954 tỷ đồng sẽ làm yếu luận điểm.",
+        "en": "Track 2027 revenue and gross margin; quarterly revenue below VND 954 bn would weaken the thesis.",
+        "cn": "跟踪2027年收入和毛利率；季度收入低于9540亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Dịch vụ logistics lấy lại đà tăng doanh thu",
+        "en": "Logistics revenue is growing again",
+        "cn": "物流业务收入恢复增长"
+      },
+      "text": {
+        "vi": "Doanh thu thuần quý 3/2026 đạt 999 tỷ đồng, tăng 7,3% và cao nhất trong 8 quý; lãi gộp đạt 171 tỷ đồng. Nếu nhu cầu vận tải, kho bãi tiếp tục tăng trong 2027, lợi nhuận cốt lõi có thêm dư địa cải thiện.",
+        "en": "Q3 2026 net revenue rose 7.3% to VND 999 bn, the highest in eight quarters, with gross profit of VND 171 bn. Continued transport and warehousing demand in 2027 would leave room for core earnings to improve.",
+        "cn": "2026年第三季度净收入增长7.3%至9990亿越南盾，为八个季度最高，毛利1710亿越南盾。若2027年运输和仓储需求继续增长，核心利润仍有提升空间。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "TMS: kết quả kinh doanh, báo cáo tài chính",
+          "url": "https://stockbiz.vn/ma-chung-khoan/TMS/tai-chinh"
+        }
+      ]
+    },
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Theo dõi lãi từ liên doanh, liên kết; dưới 54 tỷ đồng một quý trong 2027 sẽ làm yếu luận điểm.",
+        "en": "Track associate profit; below VND 54 bn a quarter in 2027 would weaken the thesis.",
+        "cn": "跟踪联营收益；2027年单季低于540亿越南盾将削弱论点。"
+      },
+      "title": {
+        "vi": "Công ty liên doanh, liên kết đóng góp lãi đáng kể",
+        "en": "Associates make a large profit contribution",
+        "cn": "联营企业贡献可观利润"
+      },
+      "text": {
+        "vi": "Vốn đầu tư vào công ty liên doanh, liên kết đạt 2.124 tỷ đồng cuối quý 3/2026. Phần lãi nhận được quý 3 là 66 tỷ đồng, bằng gần một nửa lãi trước thuế 141 tỷ đồng, tạo nguồn lợi nhuận bổ sung cho 2027.",
+        "en": "Investments in joint ventures and associates reached VND 2,124 bn at end-Q3 2026. Their VND 66 bn share of profit that quarter was nearly half of VND 141 bn pre-tax profit, an added earnings stream for 2027.",
+        "cn": "2026年第三季度末对合营及联营企业投资达21,240亿越南盾。当季分占利润660亿越南盾，接近税前利润1410亿越南盾的一半，为2027年提供额外利润来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "TMS: kết quả kinh doanh, báo cáo tài chính",
+          "url": "https://stockbiz.vn/ma-chung-khoan/TMS/tai-chinh"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi tiến độ xây kho; chưa khai thác vào cuối 2027 sẽ đẩy lùi đóng góp doanh thu.",
+        "en": "Track construction; a warehouse not operating by end-2027 would delay the revenue contribution.",
+        "cn": "跟踪仓库建设进度；若2027年底仍未投运，收入贡献将推迟。"
+      },
+      "title": {
+        "vi": "Kho mới tại Long Thành mở rộng năng lực",
+        "en": "A new Long Thanh warehouse adds capacity",
+        "cn": "隆城新仓库扩充能力"
+      },
+      "text": {
+        "vi": "Công ty con Transimex Logistics (TMS nắm 82,29% quyền biểu quyết) đầu tư kho Lộc An - Bình Sơn, Đồng Nai, hơn 179,3 tỷ đồng, với đất thuê 46 năm và giải ngân từ quý 3/2026. Kho mới bổ sung nguồn thu dịch vụ khi vận hành.",
+        "en": "Transimex Logistics, in which TMS holds 82.29% of votes, is investing over VND 179.3 bn in the Loc An–Binh Son warehouse in Dong Nai, on 46-year land, with spending from Q3 2026. It adds service revenue once open.",
+        "cn": "子公司Transimex Logistics（TMS持有82.29%表决权）在同奈投资逾1793亿越南盾建设禄安—平山仓库，土地租期46年，2026年第三季度起投入。投运后增加服务收入。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Transimex Logistics (TOT) huy động 100 tỷ đồng phát triển dự án kho bãi",
+          "url": "https://doanhnhan.baophapluat.vn/cam-co-loat-co-phieu-transimex-logistics-tot-huy-dong-100-ty-dong-phat-trien-du-an-kho-bai.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 có khoản thu đột biến khó lặp lại",
+        "en": "2026 profit includes a large one-off",
+        "cn": "2026年利润含大额一次性收益"
+      },
+      "text": {
+        "vi": "Quý 2/2026 ghi nhận 412,3 tỷ đồng thu nhập khác, giúp lãi sau thuế đạt 316,4 tỷ đồng; lợi nhuận 2027 có thể giảm mạnh nếu không có khoản tương tự.",
+        "en": "Q2 2026 booked VND 412.3 bn of other income, lifting after-tax profit to VND 316.4 bn; 2027 earnings could fall sharply without a similar item.",
+        "cn": "2026年第二季度确认4123亿越南盾其他收入，使税后利润达3164亿越南盾；若无类似项目，2027年利润可能大幅下降。"
+      },
+      "sources": [
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Transimex (TMS): Sắp phát hành hơn 12 triệu cổ phiếu để trả cổ tức, lãi quý II/2026 tăng bằng lần",
+          "url": "https://doanhnhan.baophapluat.vn/transimex-tms-sap-phat-hanh-hon-12-trieu-co-phieu-de-tra-co-tuc-lai-quy-ii-2026-tang-bang-lan.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Chi phí lãi vay lớn và dòng tiền kinh doanh âm",
+        "en": "Heavy interest cost and negative operating cash flow",
+        "cn": "利息负担重且经营现金流为负"
+      },
+      "text": {
+        "vi": "Lãi vay quý 3/2026 là 49 tỷ đồng, so với lãi trước thuế 141 tỷ đồng, và dòng tiền kinh doanh âm 68,8 tỷ đồng; nợ phải trả ở mức 3.689 tỷ đồng.",
+        "en": "Q3 2026 interest was VND 49 bn against VND 141 bn pre-tax profit, operating cash flow was minus VND 68.8 bn and liabilities stood at VND 3,689 bn.",
+        "cn": "2026年第三季度利息支出490亿越南盾，税前利润1410亿越南盾，经营现金流为负688亿越南盾，负债36,890亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "TMS: kết quả kinh doanh, báo cáo tài chính",
+          "url": "https://stockbiz.vn/ma-chung-khoan/TMS/tai-chinh"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Trái phiếu chuyển đổi và ESOP gây pha loãng",
+        "en": "Convertible bonds and ESOP dilute shareholders",
+        "cn": "可转债与员工持股摊薄股权"
+      },
+      "text": {
+        "vi": "Công ty đã phát hành 400 tỷ đồng trái phiếu chuyển đổi kỳ hạn 2 năm, lãi 7%/năm, và dự kiến gần 1,85 triệu cổ phiếu ESOP bằng 80% giá trị sổ sách.",
+        "en": "VND 400 bn of two-year, 7% convertible bonds were issued, and nearly 1.85 million ESOP shares are planned at 80% of book value.",
+        "cn": "公司已发行4000亿越南盾两年期、年息7%的可转债，并拟按账面价值80%发行近185万股员工持股。"
+      },
+      "sources": [
+        {
+          "publisher": "Stockbiz",
+          "title": "Transimex hoàn tất chào bán 4 triệu trái phiếu chuyển đổi, thu về 400 tỷ đồng",
+          "url": "https://stockbiz.vn/tin-tuc/tms-transimex-hoan-tat-chao-ban-4-trieu-trai-phieu-chuyen-doi-thu-ve-400-ty-dong/39294238"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Transimex chào bán 400 tỷ đồng trái phiếu chuyển đổi",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/transimex-chao-ban-400-ty-dong-trai-phieu-chuyen-doi-35180064"
+        },
+        {
+          "publisher": "Doanh nhân & Pháp luật",
+          "title": "Transimex đặt mục tiêu lãi năm 2026 tăng gần 41%, phát hành gần 1,85 triệu cổ phiếu ESOP",
+          "url": "https://doanhnhan.baophapluat.vn/ong-lon-van-tai-transimex-tms-dat-muc-tieu-lai-nam-2026-tang-gan-41-phat-hanh-gan-1-85-trieu-co-phieu-esop.html"
+        }
+      ]
+    }
+  ]
+}

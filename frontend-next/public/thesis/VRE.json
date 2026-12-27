@@ -1,0 +1,190 @@
+{
+  "symbol": "VRE",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi doanh thu cho thuê và tỷ lệ lấp đầy 2027. Tăng dưới 10% hoặc lấp đầy xuống dưới 86% làm yếu luận điểm.",
+        "en": "Track 2027 leasing revenue and occupancy. Growth below 10% or occupancy under 86% would weaken the thesis.",
+        "cn": "跟踪2027年租赁收入和出租率。增速低于10%或出租率低于86%则削弱论点。"
+      },
+      "title": {
+        "vi": "Trung tâm thương mại hiện hữu tăng tiền thuê đều đặn",
+        "en": "Existing malls can keep lifting rental income",
+        "cn": "现有商场租金收入可稳步增长"
+      },
+      "text": {
+        "vi": "Tỷ lệ lấp đầy cuối quý 2/2026 đạt 88,6%, tăng 2,3 điểm phần trăm sau một năm. Khoảng 80% tiền thuê theo hợp đồng cố định điều chỉnh theo CPI, và công ty đặt mục tiêu doanh thu thuê tại trung tâm hiện hữu tăng 10–12% mỗi năm.",
+        "en": "Occupancy reached 88.6% at the end of Q2 2026, up 2.3 points in a year. About 80% of rent comes from fixed contracts indexed to CPI, and the company targets 10–12% annual rental revenue growth at existing malls.",
+        "cn": "2026年第二季度末出租率为88.6%，同比提高2.3个百分点。约80%租金来自随CPI调整的固定合同，公司目标是现有商场租金收入每年增长10–12%。"
+      },
+      "sources": [
+        {
+          "publisher": "Znews",
+          "title": "Vincom Retail lãi gần 18 tỷ đồng mỗi ngày",
+          "url": "https://znews.vn/vincom-retail-lai-gan-18-ty-dong-moi-ngay-post1673338.html"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Vincom Retail targets 10-12% rental growth despite high rates slowing tenant expansion",
+          "date": "2026-10-19",
+          "url": "https://theinvestor.vn/vincom-retail-targets-10-12-rental-growth-despite-high-rates-slowing-tenant-expansion-d20259.html"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi diện tích khai trương 2027–2028. Dưới 100.000 m² mỗi năm cho thấy kế hoạch mở rộng chậm tiến độ.",
+        "en": "Track 2027–2028 openings. Less than 100,000 m² a year would show the expansion plan slipping.",
+        "cn": "跟踪2027–2028年开业面积。若每年不足10万平方米，说明扩张计划滞后。"
+      },
+      "title": {
+        "vi": "Quỹ mặt bằng đã đặt cọc mở chu kỳ mở rộng mới",
+        "en": "Secured pipeline opens a new expansion cycle",
+        "cn": "已锁定的项目储备开启新扩张周期"
+      },
+      "text": {
+        "vi": "Công ty đặt kế hoạch thêm 600.000–700.000 m² sàn trung tâm thương mại trong 5 năm và đã đặt cọc cho khoảng 737.000 m², so với gần 1,91 triệu m² hiện có. Phần lớn dự án mới được dự báo bắt đầu vận hành từ cuối 2027.",
+        "en": "The company plans to add 600,000–700,000 m² of mall floor space over five years and has deposits covering about 737,000 m², against nearly 1.91 million m² today. Most new projects are expected to start operating from late 2027.",
+        "cn": "公司计划五年内新增60万至70万平方米商场面积，已支付订金锁定约73.7万平方米，现有面积近191万平方米。多数新项目预计从2027年底开始运营。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Vincom Retail targets 10-12% rental growth despite high rates slowing tenant expansion",
+          "date": "2026-10-19",
+          "url": "https://theinvestor.vn/vincom-retail-targets-10-12-rental-growth-despite-high-rates-slowing-tenant-expansion-d20259.html"
+        },
+        {
+          "publisher": "BSC",
+          "title": "Báo cáo cập nhật VRE",
+          "date": "2026-08-19",
+          "url": "https://www.bsc.com.vn/Report/ReportFile/15798"
+        },
+        {
+          "publisher": "Vincom Retail",
+          "title": "Corporate Presentation, June 2026",
+          "url": "https://ir.vincom.com.vn/wp-content/uploads/2026/06/2026.06_Corporate-Presentation_EN-2.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi đợt mở bán shophouse. Chưa mở bán trước cuối 2027 làm yếu luận điểm.",
+        "en": "Watch for the shophouse sales launch. No launch by end-2027 would weaken the thesis.",
+        "cn": "关注商铺开盘。若2027年底前仍未开售则削弱论点。"
+      },
+      "title": {
+        "vi": "Bán shophouse bổ sung nguồn lợi nhuận từ 2027",
+        "en": "Shophouse sales add a new profit source from 2027",
+        "cn": "商铺销售自2027年起增添利润来源"
+      },
+      "text": {
+        "vi": "Công ty nắm khoảng 211.000 m² sàn shophouse tại Hải Phòng, Quảng Ninh và TP.HCM, dự kiến mở bán trở lại từ nửa cuối 2027. Mảng bất động sản được dự báo tăng từ mức không đáng kể lên khoảng 11% doanh thu năm 2027 và 26% năm 2028.",
+        "en": "The company holds about 211,000 m² of shophouse area in Hai Phong, Quang Ninh and Ho Chi Minh City, with sales expected to resume from H2 2027. Property sales are forecast to rise from negligible to about 11% of revenue in 2027 and 26% in 2028.",
+        "cn": "公司在海防、广宁和胡志明市持有约21.1万平方米商铺面积，预计2027年下半年恢复销售。房产销售占收入比重预计从微乎其微升至2027年约11%、2028年约26%。"
+      },
+      "sources": [
+        {
+          "publisher": "VCCI",
+          "title": "Hơn 211.000 m2 shophouse chờ đóng góp, Vincom Retail mở thêm động lực tăng trưởng từ 2027",
+          "url": "https://www.vcci.com.vn/tin-tuc/hon-211000-m2-shophouse-cho-dong-gop-vincom-retail-mo-them-dong-luc-tang-truong-tu-2027"
+        },
+        {
+          "publisher": "Vincom Retail",
+          "title": "Corporate Presentation, June 2026",
+          "url": "https://ir.vincom.com.vn/wp-content/uploads/2026/06/2026.06_Corporate-Presentation_EN-2.pdf"
+        },
+        {
+          "publisher": "The Investor",
+          "title": "Vincom Retail targets 10-12% rental growth despite high rates slowing tenant expansion",
+          "date": "2026-10-19",
+          "url": "https://theinvestor.vn/vincom-retail-targets-10-12-rental-growth-despite-high-rates-slowing-tenant-expansion-d20259.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Vốn lớn đặt cọc cho dự án trong hệ sinh thái Vingroup",
+        "en": "Large deposits tied up in Vingroup-linked projects",
+        "cn": "大额订金沉淀于Vingroup关联项目"
+      },
+      "text": {
+        "vi": "Tạm ứng và đặt cọc cho các dự án chờ triển khai hơn 24.000 tỷ đồng, khoảng 40% tổng tài sản tại 30/9/2025; dòng tiền kinh doanh năm 2025 âm 3.262 tỷ đồng.",
+        "en": "Advances and deposits for pending projects exceeded VND 24 trillion, about 40% of total assets at 30 September 2025; 2025 operating cash flow was negative VND 3,262bn.",
+        "cn": "截至2025年9月30日，待建项目预付款和订金超24万亿越南盾，约占总资产40%；2025年经营现金流为负32620亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Đặt cọc hơn 6.000 tỷ đồng vào dự án tại Cần Giờ",
+          "date": "2025-10-30",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/mot-doanh-nghiep-chi-hon-6000-ty-dong-dat-coc-vao-sieu-du-an-co-toa-thap-lan-bien-cao-nhat-the-gioi-cua-ty-phu-pham-nhat-vuong-35151167"
+        },
+        {
+          "publisher": "TCBS",
+          "title": "VRE Initiation Report",
+          "date": "2026-06-09",
+          "url": "https://www.tcbs.com.vn/wp-content/uploads/2026/06/VRE_Bao_cao_phan_tich_chi_tiet_EN.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Shophouse có thể tiếp tục lùi thời điểm mở bán",
+        "en": "Shophouse launches could slip again",
+        "cn": "商铺开售可能再次推迟"
+      },
+      "text": {
+        "vi": "Đợt bán shophouse dự kiến từ cuối 2025 đã lùi nhiều lần, nay phụ thuộc thanh khoản thị trường để kịp nửa cuối 2027.",
+        "en": "Shophouse presales once expected from end-2025 have been pushed back repeatedly and now need a liquid market to start in H2 2027.",
+        "cn": "原定2025年底起的商铺预售已多次推迟，能否在2027年下半年启动取决于市场流动性。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Vincom Retail targets 10-12% rental growth despite high rates slowing tenant expansion",
+          "date": "2026-10-19",
+          "url": "https://theinvestor.vn/vincom-retail-targets-10-12-rental-growth-despite-high-rates-slowing-tenant-expansion-d20259.html"
+        },
+        {
+          "publisher": "Vietcap",
+          "title": "VRE analyst meeting note, Q3 2025",
+          "date": "2025-10-30",
+          "url": "https://trading.vietcap.com.vn/iq/report-detail/en/vre-stable-retail-leasing-growth-stronger-financial-other-income-drive-9m-profit-growth-analyst-meeting-note-earnings-flash"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Lãi suất cao làm khách thuê chậm mở rộng",
+        "en": "High interest rates slow tenant expansion",
+        "cn": "高利率拖慢租户扩张"
+      },
+      "text": {
+        "vi": "Lãi suất cao khiến khách thuê nhỏ ngại mở thêm cửa hàng, và tăng trưởng doanh số khách thuê đã chậm từ 25–30% nửa đầu 2026 xuống 20–25%.",
+        "en": "High rates are deterring smaller tenants from opening stores, and tenant sales growth has slowed from 25–30% in H1 2026 to 20–25%.",
+        "cn": "高利率令小型租户不愿开新店，租户销售增速已从2026年上半年的25–30%放缓至20–25%。"
+      },
+      "sources": [
+        {
+          "publisher": "The Investor",
+          "title": "Vincom Retail targets 10-12% rental growth despite high rates slowing tenant expansion",
+          "date": "2026-10-19",
+          "url": "https://theinvestor.vn/vincom-retail-targets-10-12-rental-growth-despite-high-rates-slowing-tenant-expansion-d20259.html"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "Lãi suất cao khiến khách thuê Vincom Retail ngại mở thêm cửa hàng",
+          "date": "2026-10-19",
+          "url": "https://cafef.vn/lai-suat-cao-khien-khach-thue-vincom-retail-ngai-mo-them-cua-hang-188261019101546783.chn"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "symbol": "PGV",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Theo dõi sản lượng cả năm 2027; không vượt 2026 là tín hiệu suy yếu.",
+        "en": "Watch full-year 2027 output; failing to exceed 2026 would weaken this.",
+        "cn": "关注2027年全年发电量；若未超过2026年，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Huy động nhiệt điện tăng khi thiếu thủy điện",
+        "en": "Thermal dispatch rises as hydro falls short",
+        "cn": "水电短缺推高火电调度"
+      },
+      "text": {
+        "vi": "Sản lượng 9 tháng 2026 đạt 22,1 tỷ kWh, tăng 11,5%, và doanh thu quý 3 tăng 43%. Năm 2027, nhu cầu điện được dự báo 395–408 tỷ kWh so với 356 tỷ kWh năm 2026, trong khi thủy điện giảm, thuận cho các nhà máy than và khí của tổng công ty.",
+        "en": "Output reached 22.1 billion kWh in 9M 2026, up 11.5%, and Q3 revenue rose 43%. Demand is forecast at 395–408 billion kWh in 2027 against 356 billion in 2026 while hydro falls, which favours the company's coal and gas plants.",
+        "cn": "2026年前九个月发电221亿度，增长11.5%，三季度收入增长43%。2027年用电需求预计3950至4080亿度，高于2026年的3560亿度，而水电下降，利好公司的煤电和气电机组。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu Tư",
+          "title": "EVNGENCO3 gia tăng sản lượng điện, thúc đẩy dự án đầu tư mới",
+          "date": "2026-11-02",
+          "url": "https://baodautu.vn/evngenco3-gia-tang-san-luong-dien-thuc-day-du-an-dau-tu-moi-d735907.html"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "EVNGENCO3 bất ngờ báo lãi 3.400 tỷ đồng, tăng vọt 200% so với cùng kỳ",
+          "date": "2026-11-01",
+          "url": "https://nguoiquansat.vn/evngenco-pgv-bat-ngo-bao-lai-3-400-ty-dong-tang-vot-200-so-voi-cung-ky-325419.html"
+        },
+        {
+          "publisher": "Tiền Phong",
+          "title": "Căng thẳng cung ứng điện trước mùa khô năm 2027",
+          "date": "2026-12-08",
+          "url": "https://tienphong.vn/cang-thang-cung-ung-dien-truoc-mua-kho-nam-2027-post1901257.tpo"
+        }
+      ]
+    },
+    {
+      "driver": "cashflow",
+      "watch": {
+        "vi": "Theo dõi lãi vay quý trong 2027; trở lại trên 400 tỷ đồng là tín hiệu suy yếu.",
+        "en": "Watch 2027 quarterly interest expense; a return above VND 400 billion would weaken this.",
+        "cn": "关注2027年单季利息支出；若回升至4000亿越南盾以上，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Trả nợ nhanh làm giảm chi phí lãi",
+        "en": "Fast debt paydown cuts interest costs",
+        "cn": "加快还债降低利息支出"
+      },
+      "text": {
+        "vi": "Nợ vay giảm hơn 5.087 tỷ đồng, tương đương 18,6%, trong 9 tháng 2026. Chi phí lãi vay quý 3 giảm từ 409 tỷ xuống 300 tỷ đồng; nợ tiếp tục giảm sẽ nâng phần lợi nhuận và dòng tiền còn lại cho cổ đông trong 2027.",
+        "en": "Borrowings fell by more than VND 5,087 billion, or 18.6%, in 9M 2026. Q3 interest expense dropped from 409 billion to 300 billion, and further paydown would leave more profit and cash flow for shareholders in 2027.",
+        "cn": "2026年前九个月借款减少超过50870亿越南盾，降幅18.6%。三季度利息支出由4090亿降至3000亿越南盾，债务继续下降将在2027年为股东留下更多利润与现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "EVNGENCO3 bất ngờ báo lãi 3.400 tỷ đồng, tăng vọt 200% so với cùng kỳ",
+          "date": "2026-11-01",
+          "url": "https://nguoiquansat.vn/evngenco-pgv-bat-ngo-bao-lai-3-400-ty-dong-tang-vot-200-so-voi-cung-ky-325419.html"
+        }
+      ]
+    },
+    {
+      "driver": "capital",
+      "watch": {
+        "vi": "Theo dõi việc khởi công các dự án; đến cuối 2027 chưa dự án nào khởi công là tín hiệu yếu.",
+        "en": "Watch construction starts; none by end-2027 would weaken this.",
+        "cn": "关注项目开工；若到2027年底无一开工，该逻辑减弱。"
+      },
+      "title": {
+        "vi": "Danh mục nguồn điện mới đang được mở",
+        "en": "A pipeline of new capacity is taking shape",
+        "cn": "新电源项目储备成形"
+      },
+      "text": {
+        "vi": "Thủy điện Buôn Kuốp và Srêpốk 3 mở rộng đã vào quy hoạch; điện mặt trời nổi Buôn Kuốp được chấp thuận tháng 7/2026. Ngày 30/9/2026, liên danh có tổng công ty được chọn làm nhà máy điện linh hoạt Ninh Bình, thêm nguồn tăng trưởng sau 2027.",
+        "en": "Buon Kuop and Srepok 3 hydro expansions are in the power plan, and Buon Kuop floating solar was approved in July 2026. On 30 September 2026 its joint venture was chosen for the Ninh Binh flexible plant, adding growth beyond 2027.",
+        "cn": "昆阔普与斯雷波克3号水电扩建已纳入规划，昆阔普水面光伏于2026年7月获批。2026年9月30日公司参与的联合体获选投资宁平灵活电厂，为2027年后增添增长来源。"
+      },
+      "sources": [
+        {
+          "publisher": "Báo Đầu Tư",
+          "title": "EVNGENCO3 gia tăng sản lượng điện, thúc đẩy dự án đầu tư mới",
+          "date": "2026-11-02",
+          "url": "https://baodautu.vn/evngenco3-gia-tang-san-luong-dien-thuc-day-du-an-dau-tu-moi-d735907.html"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lợi nhuận 2026 nhờ một phần thay đổi kế toán",
+        "en": "2026 profit is partly helped by accounting",
+        "cn": "2026年利润部分来自会计变更"
+      },
+      "text": {
+        "vi": "Việc đổi cách ghi nhận chi phí sửa chữa lớn khiến khoảng 875 tỷ đồng được phân bổ dần, nên lãi quý 3 cao bất thường sẽ còn gánh chi phí các kỳ sau.",
+        "en": "A change in major-repair accounting deferred about VND 875 billion of costs, flattering Q3 profit and leaving charges for later periods.",
+        "cn": "大修费用会计处理变更使约8750亿越南盾费用递延摊销，抬高了三季度利润，并将计入以后各期。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "EVNGENCO3 bất ngờ báo lãi 3.400 tỷ đồng, tăng vọt 200% so với cùng kỳ",
+          "date": "2026-11-01",
+          "url": "https://nguoiquansat.vn/evngenco-pgv-bat-ngo-bao-lai-3-400-ty-dong-tang-vot-200-so-voi-cung-ky-325419.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Rủi ro tỷ giá với nợ vay lớn",
+        "en": "Currency risk on a large debt load",
+        "cn": "大额债务的汇率风险"
+      },
+      "text": {
+        "vi": "Nợ vay còn hàng chục nghìn tỷ đồng; 9 tháng 2025 lỗ tỷ giá hơn 1.000 tỷ đồng, trái với lãi tỷ giá hơn 363 tỷ đồng của 9 tháng 2026.",
+        "en": "Debt remains above VND 20,000 billion; FX losses topped 1,000 billion in 9M 2025, against an FX gain of over 363 billion in 9M 2026.",
+        "cn": "债务仍超20万亿越南盾；2025年前九个月汇兑亏损逾10000亿越南盾，而2026年前九个月为汇兑收益逾3630亿越南盾。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "EVNGENCO3 bất ngờ báo lãi 3.400 tỷ đồng, tăng vọt 200% so với cùng kỳ",
+          "date": "2026-11-01",
+          "url": "https://nguoiquansat.vn/evngenco-pgv-bat-ngo-bao-lai-3-400-ty-dong-tang-vot-200-so-voi-cung-ky-325419.html"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Phải thu tập trung vào bên mua điện",
+        "en": "Receivables concentrated on the power buyer",
+        "cn": "应收账款集中于购电方"
+      },
+      "text": {
+        "vi": "Công ty Mua bán điện chiếm khoảng 98% phải thu, tương đương 10.335 tỷ đồng tại 30/9/2026, nên chậm thanh toán sẽ ép dòng tiền.",
+        "en": "EVN's power trading company owed VND 10,335 billion, about 98% of receivables, at 30 September 2026, so late payment would squeeze cash.",
+        "cn": "截至2026年9月30日，购电公司欠款103350亿越南盾，约占应收账款98%，回款延迟会挤压现金流。"
+      },
+      "sources": [
+        {
+          "publisher": "Người Quan Sát",
+          "title": "EVNGENCO3 bất ngờ báo lãi 3.400 tỷ đồng, tăng vọt 200% so với cùng kỳ",
+          "date": "2026-11-01",
+          "url": "https://nguoiquansat.vn/evngenco-pgv-bat-ngo-bao-lai-3-400-ty-dong-tang-vot-200-so-voi-cung-ky-325419.html"
+        }
+      ]
+    }
+  ]
+}

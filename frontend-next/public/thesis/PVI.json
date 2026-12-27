@@ -1,0 +1,164 @@
+{
+  "symbol": "PVI",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "roe",
+      "watch": {
+        "vi": "Lãi tiền gửi quý của năm 2027 giảm so với cùng kỳ.",
+        "en": "Quarterly deposit interest falls year on year in 2027.",
+        "cn": "2027年单季存款利息同比下降。"
+      },
+      "title": {
+        "vi": "Danh mục tiền gửi lớn hưởng mặt bằng lãi suất cao",
+        "en": "Large deposit book earns from high rates",
+        "cn": "大额存款受益于高利率"
+      },
+      "text": {
+        "vi": "Tiền gửi và chứng chỉ tiền gửi khoảng 16.811 tỷ đồng cuối quý 3/2026, lãi tiền gửi quý tăng 38%. Một phần đã khóa kỳ hạn dài ở lãi suất khoảng 9%, giúp thu nhập đầu tư, nguồn lợi nhuận chính của PVI, giữ ở mức cao trong 2027.",
+        "en": "Deposits and certificates of deposit were about VND 16,811 bn at end-Q3 2026, and quarterly deposit interest rose 38%. Some are locked in for longer terms near 9%, supporting investment income, PVI's main profit source, into 2027.",
+        "cn": "2026年三季度末存款及存单约168110亿越南盾，当季存款利息增长38%。部分资金以约9%的利率锁定较长期限，有助于主要利润来源投资收益在2027年保持高位。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Bức tranh đầu tư của PVI: Tăng tiền gửi ngân hàng, thu hẹp danh mục trái phiếu",
+          "date": "2026-10-29",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/buc-tranh-dau-tu-cua-pvi-tang-tien-gui-ngan-hang-thu-hep-danh-muc-trai-phieu-35289390"
+        },
+        {
+          "publisher": "Vietstock",
+          "title": "ĐHĐCĐ PVI: Mục tiêu lợi nhuận giảm 15%, trả cổ tức tỷ lệ 33%",
+          "date": "2026-04-17",
+          "url": "https://vietstock.vn/2026/04/dhdcd-pvi-muc-tieu-loi-nhuan-giam-15-tra-co-tuc-ty-le-33-737-1428132.htm"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Phí bảo hiểm gốc năm 2027 tăng dưới 10%.",
+        "en": "Direct premiums grow less than 10% in 2027.",
+        "cn": "2027年原保费增速低于10%。"
+      },
+      "title": {
+        "vi": "Vốn lớn hơn giúp giành hợp đồng bảo hiểm lớn",
+        "en": "More capital helps win large insurance contracts",
+        "cn": "资本增厚助力承揽大单"
+      },
+      "text": {
+        "vi": "PVI Insurance tăng vốn lên 5.000 tỷ đồng đầu năm 2026. Phí bảo hiểm gốc được dự báo đạt 17.162 tỷ đồng năm 2026, tăng 15,1%, và giữ nhịp tương tự đến 2030. PVI là doanh nghiệp phi nhân thọ Việt Nam duy nhất được AM Best xếp hạng A-.",
+        "en": "PVI Insurance raised capital to VND 5,000 bn in early 2026. Direct premiums are forecast at VND 17,162 bn for 2026, up 15.1%, with a similar pace to 2030. It is the only Vietnamese non-life insurer rated A- by AM Best.",
+        "cn": "PVI保险2026年初增资至50000亿越南盾。预计2026年原保费171620亿越南盾，增长15.1%，至2030年增速相近。公司是越南唯一获AM Best A-评级的非寿险企业。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "PVI - Báo cáo cập nhật định giá",
+          "date": "2026-08-26",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/26/Bao_cao_cap_nhat_dinh_gia_PVIDuyenNTM_b05135c7.pdf"
+        },
+        {
+          "publisher": "Báo Đấu thầu",
+          "title": "Liên danh Bảo Việt - Bảo Minh - PVI trúng gói thầu bảo hiểm hàng không 814 tỷ đồng",
+          "date": "2026-12-03",
+          "url": "https://baodauthau.vn/lien-danh-bao-viet-bao-minh-pvi-trung-goi-thau-bao-hiem-hang-khong-814-ty-dong-post214427.html"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Tỷ lệ kết hợp cả năm 2027 vượt 92%.",
+        "en": "The 2027 full-year combined ratio exceeds 92%.",
+        "cn": "2027年全年综合成本率超过92%。"
+      },
+      "title": {
+        "vi": "Khai thác hiệu quả và giữ lại nhiều phí hơn",
+        "en": "Disciplined underwriting and higher retention",
+        "cn": "承保效率高、自留比例提升"
+      },
+      "text": {
+        "vi": "Tỷ lệ kết hợp 6 tháng đầu 2026 là 85,4%, so với trung bình ngành 91,4%. Tỷ lệ phí giữ lại đạt 28,9%, tăng 1,7 điểm sau các đợt tăng vốn, nhờ đó phần lợi nhuận bảo hiểm PVI được hưởng trên mỗi đồng phí có thể tăng trong 2027.",
+        "en": "The combined ratio was 85.4% in H1 2026 against an industry average of 91.4%. Retention reached 28.9%, up 1.7 points after capital increases, so PVI can keep more underwriting profit per unit of premium in 2027.",
+        "cn": "2026年上半年综合成本率85.4%，行业平均91.4%。增资后保费自留率升至28.9%，提高1.7个百分点，2027年每单位保费可留存更多承保利润。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "PVI - Báo cáo cập nhật định giá",
+          "date": "2026-08-26",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/26/Bao_cao_cap_nhat_dinh_gia_PVIDuyenNTM_b05135c7.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Lãi suất giảm sẽ bào mòn nguồn lợi nhuận chính",
+        "en": "Falling rates would erode the main profit source",
+        "cn": "降息将侵蚀主要利润来源"
+      },
+      "text": {
+        "vi": "Đầu tư tài chính tạo 85,1% lợi nhuận trước thuế năm 2025 và tiền gửi chiếm khoảng 70% danh mục, nên lãi suất huy động giảm sẽ tác động mạnh.",
+        "en": "Investments made 85.1% of 2025 pre-tax profit and deposits are about 70% of the portfolio, so lower deposit rates would hit hard.",
+        "cn": "2025年投资收益占税前利润85.1%，存款约占投资组合70%，存款利率下行影响显著。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "PVI - Báo cáo cập nhật định giá",
+          "date": "2026-08-26",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/26/Bao_cao_cap_nhat_dinh_gia_PVIDuyenNTM_b05135c7.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Một phần tăng trưởng đến từ đổi cách trích dự phòng",
+        "en": "Part of growth came from a reserving change",
+        "cn": "部分增长来自准备金计提方法变更"
+      },
+      "text": {
+        "vi": "Thay đổi này cộng khoảng 263 tỷ đồng vào lãi sau thuế 9 tháng 2026; loại ra, lợi nhuận giảm khoảng 4,9% và hiệu ứng có thể không lặp lại.",
+        "en": "The change added about VND 263 bn to 9M 2026 net profit; without it profit fell about 4.9%, and the boost may not recur.",
+        "cn": "该变更使2026年前九个月税后利润增加约2630亿越南盾；剔除后利润下降约4.9%，且该利好未必重现。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Bức tranh đầu tư của PVI: Tăng tiền gửi ngân hàng, thu hẹp danh mục trái phiếu",
+          "date": "2026-10-29",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/buc-tranh-dau-tu-cua-pvi-tang-tien-gui-ngan-hang-thu-hep-danh-muc-trai-phieu-35289390"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Bão lũ và tổn thất lớn làm tăng bồi thường",
+        "en": "Storms and large losses can lift claims",
+        "cn": "风暴洪水与大额损失推高赔付"
+      },
+      "text": {
+        "vi": "Sau siêu bão Yagi 2024 và khoảng 15 cơn bão năm 2025, một mùa thiên tai nặng có thể đẩy chi bồi thường và tỷ lệ kết hợp lên cao.",
+        "en": "After Typhoon Yagi in 2024 and about 15 storms in 2025, a severe disaster season could push up claims and the combined ratio.",
+        "cn": "继2024年超强台风“摩羯”和2025年约15场风暴后，严重灾害季可能推高赔付和综合成本率。"
+      },
+      "sources": [
+        {
+          "publisher": "FPTS",
+          "title": "PVI - Báo cáo cập nhật định giá",
+          "date": "2026-08-26",
+          "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/26/Bao_cao_cap_nhat_dinh_gia_PVIDuyenNTM_b05135c7.pdf"
+        },
+        {
+          "publisher": "DNSE",
+          "title": "Bức tranh đầu tư của PVI: Tăng tiền gửi ngân hàng, thu hẹp danh mục trái phiếu",
+          "date": "2026-10-29",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/buc-tranh-dau-tu-cua-pvi-tang-tien-gui-ngan-hang-thu-hep-danh-muc-trai-phieu-35289390"
+        }
+      ]
+    }
+  ]
+}

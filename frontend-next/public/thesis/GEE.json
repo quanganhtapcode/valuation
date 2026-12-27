@@ -1,0 +1,175 @@
+{
+  "symbol": "GEE",
+  "asOf": "2026-12-27",
+  "points": [
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Tiến độ giải ngân lưới điện của EVN và doanh thu quý; doanh thu giảm so với cùng kỳ trong 2027 sẽ làm yếu luận điểm.",
+        "en": "EVN grid spending and quarterly revenue; a year-on-year revenue fall in 2027 would weaken the thesis.",
+        "cn": "跟踪越南电力集团电网投资及季度营收；2027年营收同比下降则削弱论点。"
+      },
+      "title": {
+        "vi": "Đầu tư lưới điện kéo dài nhu cầu cáp và máy biến áp",
+        "en": "Grid spending extends cable and transformer demand",
+        "cn": "电网投资延续电缆与变压器需求"
+      },
+      "text": {
+        "vi": "Quy hoạch điện VIII dành khoảng 18,1 tỷ USD cho lưới truyền tải 2026-2030. Với nhóm Gelex giữ khoảng 30-40% thị phần cáp điện, lợi nhuận GEE được dự báo tăng kép 12%/năm đến 2030 khi đơn hàng điện lực tiếp tục được triển khai.",
+        "en": "The power plan earmarks about USD18.1bn for transmission in 2026-2030. With the Gelex group at an estimated 30-40% of the cable market, GEE profit is forecast to compound 12% a year to 2030 as utility orders keep flowing.",
+        "cn": "第八个电力规划为2026至2030年输电网安排约181亿美元。Gelex系电缆市占率约30%至40%，随着电力订单持续落地，GEE利润预计至2030年年均复合增长12%。"
+      },
+      "sources": [
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        },
+        {
+          "publisher": "KBSV",
+          "title": "CTCP Tập đoàn Gelex (GEX): Vững vàng tăng trưởng sau tái cấu trúc",
+          "date": "2026-02-13",
+          "url": "https://www.kbsec.com.vn/pic/Service/KBSV_Baocaolandau_GEX_20260213.pdf"
+        }
+      ]
+    },
+    {
+      "driver": "revenue",
+      "watch": {
+        "vi": "Lợi nhuận mảng thiết bị điện theo quý; giảm so với cùng kỳ trong nửa đầu 2027 sẽ làm yếu luận điểm.",
+        "en": "Quarterly electrical equipment profit; a year-on-year fall in H1 2027 would weaken the thesis.",
+        "cn": "跟踪电气设备季度利润；2027年上半年同比下降则削弱论点。"
+      },
+      "title": {
+        "vi": "Mảng cốt lõi tăng mạnh, thêm đầu ra xuất khẩu",
+        "en": "Core business is growing and exporting more",
+        "cn": "核心业务增长并拓展出口"
+      },
+      "text": {
+        "vi": "Doanh thu 9 tháng 2026 tăng 44,2% lên 26.293 tỷ đồng, lãi trước thuế mảng thiết bị điện tăng 32% lên hơn 2.717 tỷ. Cáp CADIVI đã bán tại hơn 14 nước, gồm Mỹ và Nhật, còn THIBIDI đang tìm thêm thị trường máy biến áp.",
+        "en": "9M 2026 revenue rose 44.2% to VND26,293bn and electrical equipment pre-tax profit rose 32% to over VND2,717bn. CADIVI cables sell in more than 14 countries, including the US and Japan, and THIBIDI is seeking new transformer markets.",
+        "cn": "2026年前9个月营收增长44.2%至26.293万亿越南盾，电气设备税前利润增长32%至逾2.717万亿。CADIVI电缆销往美国、日本等14个以上国家，THIBIDI正开拓变压器新市场。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "GELEX Electric vượt kế hoạch năm, lợi nhuận cốt lõi tăng 32%",
+          "date": "2026-10-29",
+          "url": "https://cafef.vn/gelex-electric-vuot-ke-hoach-nam-loi-nhuan-cot-loi-tang-32-18826102907344609.chn"
+        }
+      ]
+    },
+    {
+      "driver": "margin",
+      "watch": {
+        "vi": "Đơn hàng đầu tiên cho cuộn kháng 500kV hoặc cáp đường sắt; chưa có đến cuối 2027 sẽ làm yếu luận điểm.",
+        "en": "First orders for the 500kV reactor or rail cable; none by end-2027 would weaken the thesis.",
+        "cn": "跟踪500kV电抗器或高铁电缆首批订单；到2027年底仍无则削弱论点。"
+      },
+      "title": {
+        "vi": "Sản phẩm khó hơn mở hướng nâng giá trị",
+        "en": "Harder products open a route to higher value",
+        "cn": "高难度产品打开升值空间"
+      },
+      "text": {
+        "vi": "TBD, do GEE sở hữu 46,9%, đang nghiên cứu cuộn kháng 500kV; CADIVI tìm đối tác nhận chuyển giao công nghệ cáp cho đường sắt cao tốc. Cổ đông ngày 23/10/2026 cũng thêm mảng phần mềm, IoT, tự động hóa, có thể nâng tỷ trọng sản phẩm biên cao sau 2027.",
+        "en": "TBD, 46.9%-owned by GEE, is developing a 500kV shunt reactor, while CADIVI seeks technology partners for high-speed rail cable. On 23 October 2026 shareholders also added software, IoT and automation, which could raise the higher-margin mix beyond 2027.",
+        "cn": "GEE持股46.9%的TBD正研制500kV并联电抗器；CADIVI正寻找高铁电缆技术转让伙伴。2026年10月23日股东大会还新增软件、物联网和自动化业务，2027年后有望提高高毛利产品占比。"
+      },
+      "sources": [
+        {
+          "publisher": "CafeF",
+          "title": "GELEX Electric mở rộng vai trò trong chiến lược công nghiệp của GELEX",
+          "date": "2026-10-24",
+          "url": "https://cafef.vn/gelex-electric-mo-rong-vai-tro-trong-chien-luoc-cong-nghiep-cua-gelex-188261024123220352.chn"
+        },
+        {
+          "publisher": "Người Quan Sát",
+          "title": "Công ty do nhóm Gelex góp gần 50% vốn khởi công dự án cấp quốc gia, đích thân lãnh đạo Hà Nội ra chỉ đạo",
+          "date": "2026-09-29",
+          "url": "https://nguoiquansat.vn/cong-ty-do-nhom-gelex-gop-gan-50-von-khoi-cong-du-an-cap-quoc-gia-dich-than-lanh-dao-ha-noi-ra-chi-dao-319064.html"
+        },
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "title": {
+        "vi": "Giá đồng, nhôm cao ép biên lãi gộp",
+        "en": "High copper and aluminium squeeze margins",
+        "cn": "铜铝高价挤压毛利率"
+      },
+      "text": {
+        "vi": "Đồng và PVC chiếm 65-70% giá thành cáp; quý 1/2026 biên gộp thiết bị điện của nhóm Gelex giảm 1,4 điểm còn 14,5% và có thể giảm tiếp.",
+        "en": "Copper and PVC are 65-70% of cable cost; the Gelex group’s Q1 2026 equipment gross margin fell 1.4 points to 14.5% and could fall further.",
+        "cn": "铜和PVC占电缆成本65%至70%；2026年一季度Gelex系电气设备毛利率下降1.4个百分点至14.5%，仍可能下行。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "CTCP Tập đoàn Gelex (GEX): Vững vàng tăng trưởng sau tái cấu trúc",
+          "date": "2026-02-13",
+          "url": "https://www.kbsec.com.vn/pic/Service/KBSV_Baocaolandau_GEX_20260213.pdf"
+        },
+        {
+          "publisher": "ABS Research",
+          "title": "GEX - Triển vọng tích cực nhưng lợi nhuận ngắn hạn gặp nhiều thách thức",
+          "date": "2026-06-29",
+          "url": "https://www.abs.vn/wp-content/uploads/2026/06/GEX_260629_Note.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Dự án lưới điện chậm triển khai",
+        "en": "Delays in grid projects",
+        "cn": "电网项目进度延迟"
+      },
+      "text": {
+        "vi": "EVN là khách hàng chính; nếu các dự án truyền tải trong Quy hoạch điện VIII triển khai muộn, đơn hàng máy biến áp và cáp sẽ chậm lại.",
+        "en": "EVN is the main customer; if planned transmission projects start late, transformer and cable orders will slow.",
+        "cn": "越南电力集团是主要客户；若规划中的输电项目推迟，变压器与电缆订单将放缓。"
+      },
+      "sources": [
+        {
+          "publisher": "KBSV",
+          "title": "CTCP Tập đoàn Gelex (GEX): Vững vàng tăng trưởng sau tái cấu trúc",
+          "date": "2026-02-13",
+          "url": "https://www.kbsec.com.vn/pic/Service/KBSV_Baocaolandau_GEX_20260213.pdf"
+        }
+      ]
+    },
+    {
+      "title": {
+        "vi": "Không còn lãi thoái vốn làm lợi nhuận hợp nhất giảm",
+        "en": "Profit falls without one-off divestment gains",
+        "cn": "缺少一次性转让收益令利润下降"
+      },
+      "text": {
+        "vi": "Kế hoạch lãi trước thuế 2026 là 2.705 tỷ đồng, thấp hơn 36,5% so với 4.262 tỷ của 2025 vốn có lãi thoái vốn một lần.",
+        "en": "The 2026 pre-tax plan of VND2,705bn is 36.5% below 2025’s VND4,262bn, which included one-off divestment gains.",
+        "cn": "2026年税前利润计划2.705万亿越南盾，比含一次性转让收益的2025年4.262万亿低36.5%。"
+      },
+      "sources": [
+        {
+          "publisher": "DNSE",
+          "title": "Hệ sinh thái GELEX đồng loạt vượt kế hoạch lợi nhuận sau 9 tháng",
+          "url": "https://www.dnse.com.vn/senses/tin-tuc/he-sinh-thai-gelex-dong-loat-vuot-ke-hoach-loi-nhuan-sau-9-thang-35289238"
+        },
+        {
+          "publisher": "CafeF",
+          "title": "GELEX Electric vượt kế hoạch năm, lợi nhuận cốt lõi tăng 32%",
+          "date": "2026-10-29",
+          "url": "https://cafef.vn/gelex-electric-vuot-ke-hoach-nam-loi-nhuan-cot-loi-tang-32-18826102907344609.chn"
+        }
+      ]
+    }
+  ]
+}
