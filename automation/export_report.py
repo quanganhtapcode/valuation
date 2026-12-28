@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Send the past week's downloads to Telegram: how many, by which IP address, and what.
+"""Send the past week's downloads to Telegram: how many, by which IP address, what and when.
 
     python automation/export_report.py --dry-run             # print instead of sending
     python automation/export_report.py --days 30 --dry-run
@@ -61,6 +61,24 @@ def describe(row) -> str:
     return " · ".join(dict.fromkeys(filter(None, (name, kind, (row["format"] or "").upper(), row["years"]))))
 
 
+def clock(at: str) -> str:
+    return f"{datetime.fromisoformat(at):%H:%M %d/%m}"
+
+
+def file_lines(downloads: list) -> list[str]:
+    """One line per file with its download time, latest first."""
+    times = defaultdict(list)
+    for row in downloads:
+        times[describe(row)].append(row["at"])
+    lines = []
+    for text, at in sorted(times.items(), key=lambda item: max(item[1]), reverse=True):
+        first, last = clock(min(at)), clock(max(at))
+        since = f", lần đầu {first}" if first != last else ""
+        repeat = f" (×{len(at)}{since})" if len(at) > 1 else ""
+        lines.append(f"   • {last}: {html.escape(text)}{repeat}")
+    return lines
+
+
 def render(start: datetime, end: datetime, rows: list, before: list) -> str:
     days = (end - start).days
     title = f"<b>📥 Lượt tải {days} ngày qua</b> ({start:%d/%m} đến {end:%d/%m/%Y})"
@@ -77,9 +95,9 @@ def render(start: datetime, end: datetime, rows: list, before: list) -> str:
     shown = 0
     for ip, downloads in ranked[:TOP_IPS]:
         country = next((row["country"] for row in downloads if row["country"]), "")
-        files = Counter(map(describe, downloads)).most_common()
+        files = file_lines(downloads)
         block = [f"<code>{html.escape(ip)}</code>{f' ({html.escape(country)})' if country else ''}: {len(downloads)} lượt"]
-        block += [f"   • {html.escape(text)}{f' (×{count})' if count > 1 else ''}" for text, count in files[:FILES_PER_IP]]
+        block += files[:FILES_PER_IP]
         if len(files) > FILES_PER_IP:
             block.append(f"   • và {len(files) - FILES_PER_IP} loại khác")
         if len("\n".join(lines + block)) > TELEGRAM_SAFE_LENGTH - 60:

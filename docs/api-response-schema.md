@@ -83,8 +83,7 @@ Files keep their binary stream and response headers. WebSocket frames are a
 separate transport and retain their existing protocol.
 
 Serialization runs after application error normalization and before compression
-and ETag generation. The compatibility proxy forwards contract headers and
-streams successful bodies without parsing them. Deploy/reload the backend before
+and ETag generation. Deploy/reload the backend before
 shipping the updated frontend. A client receiving an old server response without
 the schema header continues to read it unchanged.
 

@@ -26,7 +26,7 @@ Trình duyệt -> trading-api.quanganh.org/v1/valuation/... -> Flask API
 
 | Biến | Vai trò |
 | --- | --- |
-| `BACKEND_API_URL` | Backend cho proxy phía server ở production |
+| `BACKEND_API_URL` | Backend cho server rendering ở production |
 | `BACKEND_API_URL_LOCAL` | Backend cho môi trường development |
 | `NEXT_PUBLIC_API_BASE_URL` | Gốc REST API phía trình duyệt |
 | `NEXT_PUBLIC_BACKEND_WS_URL` | Địa chỉ WebSocket phía trình duyệt |
@@ -34,7 +34,7 @@ Trình duyệt -> trading-api.quanganh.org/v1/valuation/... -> Flask API
 Giá trị production của HTTP và WebSocket lần lượt là
 `https://trading-api.quanganh.org/v1/valuation` và `wss://trading-api.quanganh.org/v1/valuation`.
 Local thường dùng `http://127.0.0.1:8000/api` và `ws://127.0.0.1:8000`.
-Proxy `/api/...` vẫn phục vụ development và tương thích với client cũ; giá cổ phiếu có thể dùng proxy khi request trực tiếp thất bại. WebSocket kết nối trực tiếp tới VPS. Không đặt địa chỉ backend rải rác trong component.
+Website production không có đường dẫn `/api`. Khi chạy `npm run dev`, `next.config.mjs` chuyển `/api/...` tới backend local. WebSocket kết nối trực tiếp tới VPS. Không đặt địa chỉ backend rải rác trong component.
 
 Không dùng lại `NEXT_PUBLIC_API_URL` hoặc `NEXT_PUBLIC_REALTIME_API_URL`.
 Thay đổi biến `NEXT_PUBLIC_*` cần build và triển khai lại frontend.
@@ -43,7 +43,7 @@ Thay đổi biến `NEXT_PUBLIC_*` cần build và triển khai lại frontend.
 
 | Đường dẫn | Nội dung |
 | --- | --- |
-| `src/app/` | Trang, route và API proxy |
+| `src/app/` | Trang và route |
 | `src/components/` | Giao diện theo tính năng và UI dùng chung |
 | `src/hooks/`, `src/contexts/` | Hook và trạng thái dùng chung |
 | `src/lib/` | API client, kiểu dữ liệu, formatter và xuất Excel |
@@ -60,6 +60,6 @@ npm run build
 
 Nếu môi trường sandbox chặn tạo cổng loopback, Turbopack có thể báo `binding to a port: Operation not permitted` khi xử lý CSS. Có thể dùng `npm run build:webpack` để kiểm tra production build; lệnh này vẫn cần quyền tạo các tiến trình con. Đây là tùy chọn dự phòng, không thay đổi build mặc định.
 
-Với thay đổi proxy, kiểm tra `/api/health` qua frontend khi backend local đang chạy.
+Để kiểm tra kết nối local, mở `/api/health` qua frontend khi backend local đang chạy.
 Frontend production được triển khai riêng trên Vercel; sửa source trên VPS không
 tự cập nhật website. Không đưa secret phía server vào biến `NEXT_PUBLIC_*`.

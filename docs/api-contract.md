@@ -1,6 +1,6 @@
 # Quy ước API công khai
 
-Frontend gọi REST trực tiếp tới `https://trading-api.quanganh.org/v1/valuation`. Trong các bảng dưới, `/api` là tiền tố nội bộ Flask; khi gọi công khai, thay bằng `/v1/valuation`. Các route Next.js `/api` còn giữ cho tương thích và rollback. Xem `public-api-architecture.md`.
+Frontend gọi REST trực tiếp tới `https://trading-api.quanganh.org/v1/valuation`. Trong các bảng dưới, `/api` là tiền tố nội bộ Flask; khi gọi công khai, thay bằng `/v1/valuation`. Website không còn proxy `/api`; đường dẫn này chỉ có khi chạy frontend local. Xem `public-api-architecture.md`.
 
 ## Đặt tên và tương thích
 
@@ -10,7 +10,7 @@ Frontend gọi REST trực tiếp tới `https://trading-api.quanganh.org/v1/val
 - Dùng query cho bộ lọc, khoảng thời gian và phân trang. GET đọc dữ liệu; POST tính định giá với giả định trong JSON body.
 - Các URL dài trước đây (`/stocks/{symbol}/financial-statements`, `/financial-statements/exports`, `/financial-statements/workbooks/manifest`) tiếp tục hoạt động. Tên hiện hành lần lượt là `/stocks/{symbol}/financials`, `/exports/financials` và `/workbooks`.
 - Giữ URL cũ làm alias để client đang chạy tiếp tục hoạt động. Alias dùng cùng handler, HTTP method, validation và giới hạn tải; không chuyển hướng HTTP.
-- Code mới chỉ dùng đường dẫn chuẩn. Không thêm đường dẫn cũ vào component hoặc tạo thêm tên đồng nghĩa. Manifest chung nằm tại [lib/api/routeAliases.json](../frontend-next/src/lib/api/routeAliases.json), được cả backend và proxy đọc; URL của frontend tập trung tại [lib/api/core.ts](../frontend-next/src/lib/api/core.ts).
+- Code mới chỉ dùng đường dẫn chuẩn. Không thêm đường dẫn cũ vào component hoặc tạo thêm tên đồng nghĩa. Manifest chung nằm tại [lib/api/routeAliases.json](../frontend-next/src/lib/api/routeAliases.json), được cả backend và frontend đọc; URL của frontend tập trung tại [lib/api/core.ts](../frontend-next/src/lib/api/core.ts).
 
 ## Cổ phiếu và doanh nghiệp
 
@@ -106,7 +106,7 @@ Ví dụ lịch sử gọn:
 
 Các định dạng đầy đủ và alias cũ vẫn giữ để tương thích. Dùng danh từ rõ nghĩa (`quote`, `summary`, `financials`, `price-history`), không đổi thành mã viết tắt khó đọc chỉ để rút ngắn URL. Phần tiết kiệm chính nằm ở body, nén và tránh tải lại dữ liệu.
 
-Lỗi HTTP dùng cùng cấu trúc tại backend và proxy:
+Lỗi HTTP dùng cùng cấu trúc tại backend:
 
 ```json
 {"success":false,"error":{"code":"NOT_FOUND","message":"Symbol not found"}}
@@ -116,7 +116,7 @@ HTTP status giữ nguyên ý nghĩa: 400 dữ liệu đầu vào sai, 404 không
 
 ## Cache và dung lượng
 
-| Nhóm dữ liệu | Chính sách tại proxy |
+| Nhóm dữ liệu | Chính sách mặc định |
 | --- | --- |
 | Giá trực tiếp, orderbook, chỉ số hiện tại, overview có giá mới, lịch sử giá cập nhật, macro rates | `no-store` |
 | Lỗi, health, file export và manifest chứa URL tải | `no-store` |
@@ -125,15 +125,15 @@ HTTP status giữ nguyên ý nghĩa: 400 dữ liệu đầu vào sai, 404 không
 | Báo cáo và chuỗi tài chính, summary với `realtime=0` | 120 giây |
 | Hồ sơ doanh nghiệp và danh mục ít thay đổi | 600 giây |
 
-Alias cũ và URL chuẩn dùng cùng chính sách. `cache=no-store` hoặc `nocache=1` yêu cầu bỏ cache của proxy. Giới hạn từ upstream như `no-store`, `private`, `no-cache` và thời hạn ngắn hơn được giữ; proxy không nâng chúng thành cache công khai dài hơn. TTL này là lớp proxy, tách với thời gian cập nhật nguồn và cache bên trong backend.
+Alias cũ và URL chuẩn dùng cùng chính sách. `cache=no-store` hoặc `nocache=1` trả về `no-store`. TTL này là header HTTP của backend, tách với thời gian cập nhật nguồn và cache bên trong backend.
 
-Heatmap dùng cache ngắn để giảm lần đi qua function tới backend khi nhiều người mở trang. Chỉ response thành công được chia sẻ; lỗi và yêu cầu bỏ cache vẫn `no-store`. Các endpoint giá trực tiếp giữ nguyên chính sách, và fetch từ Next.js tới backend không tạo cache lưu lâu dài.
+Heatmap dùng cache ngắn. Chỉ response thành công được chia sẻ; lỗi và yêu cầu bỏ cache vẫn `no-store`. Các endpoint giá trực tiếp giữ nguyên chính sách, và fetch từ Next.js tới backend không tạo cache lưu lâu dài.
 
 Ưu tiên endpoint nhỏ đúng nhu cầu và `compact=1` khi chỉ hiển thị danh sách tin; không tải overview đầy đủ để chỉ lấy giá. `/market/overview?compact=1` chỉ trả `indexValuationChart`, bỏ bản sao `peChart` và rút gọn tin. Proxy chuyển tiếp body dạng stream, giữ status và header tải file; không giải mã rồi mã hóa lại toàn bộ JSON thành công. Proxy chỉ cache tại CDN, không tạo thêm một lớp cache fetch lâu dài trong Next.js.
 
 ## Triển khai
 
-Browser mới gọi trực tiếp các URL chuẩn; proxy tương thích và các fetch server-side vẫn dịch URL theo manifest chung. Triển khai backend trước frontend khi thêm định dạng response hoặc tham số mới. Backend và proxy cần `frontend-next/src/lib/api/routeAliases.json` cùng `lib/api/cacheRules.json`; backend không cần cài hay build Node để đọc chúng.
+Browser gọi trực tiếp các URL chuẩn; các fetch server-side vẫn dịch URL theo manifest chung. Triển khai backend trước frontend khi thêm định dạng response hoặc tham số mới. Backend và proxy cần `frontend-next/src/lib/api/routeAliases.json` cùng `lib/api/cacheRules.json`; backend không cần cài hay build Node để đọc chúng.
 
 Không xóa alias trong cùng đợt chuyển đổi. Trước khi bỏ một URL cũ, cần kiểm tra các client còn dùng nó và công bố thay đổi hợp đồng. Các tối ưu Python có hiệu lực khi tiến trình backend nạp phiên bản mới.
 

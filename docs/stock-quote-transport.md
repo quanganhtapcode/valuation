@@ -6,8 +6,7 @@ transport to the other REST resources. See `public-api-architecture.md` for the
 current configuration and deployment order.
 
 `NEXT_PUBLIC_API_BASE_URL` overrides the shared API base. Production defaults
-to the public backend; development defaults to `/api`. Set the variable to `/api`
-and rebuild to roll back to the Vercel proxy. This public URL is not a credential.
+to the public backend; development defaults to `/api`. This public URL is not a credential.
 No database migration is required.
 
 Quotes use a simple GET without cookies or custom headers, so no CORS preflight is
@@ -15,10 +14,9 @@ required. The backend must return an appropriate `Access-Control-Allow-Origin`
 header.
 
 Quote requests share the same in-flight request and retain successful results for
-at most one second. Network/CORS failures, timeouts (three seconds on the direct
-path), invalid JSON and HTTP 5xx fall back once to `/api`, with an eight-second
-timeout. HTTP 4xx, including 429, do not fall back. All quotes use `no-store`.
-
+at most one second. Network/CORS failures, timeouts (eight seconds),
+invalid JSON and HTTP errors return no quote; the next refresh tries again.
+All quotes use `no-store`.
 
 ## Measurement before this change
 
@@ -30,6 +28,4 @@ from one network location, not Vietnam browser timings or an isolated measuremen
 of Cloudflare overhead. Measure again from the target audience after deployment.
 
 Verify a deployed stock page in browser Network: quotes, summary and history go to
-the configured direct host. A local-only blocked
-request to the direct quote host should trigger one same-origin fallback. A 429
-should not. Check prices, orderbook and WebSocket updates on navigation.
+the configured direct host. Check prices, orderbook and WebSocket updates on navigation.

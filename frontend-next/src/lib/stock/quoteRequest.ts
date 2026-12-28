@@ -30,25 +30,11 @@ const requests = new Map<string, {
 }>();
 
 async function fetchQuote(key: string): Promise<StockQuotePayload | null> {
-    const directUrl = API.STOCK_QUOTE(key);
-    const proxyUrl = `/api/stocks/${encodeURIComponent(key)}/quote`;
-    const usesDirectApi = directUrl !== proxyUrl;
     try {
-        const response = await apiFetch(directUrl, {
+        const response = await apiFetch(API.STOCK_QUOTE(key), {
             cache: 'no-store',
             credentials: 'omit',
-            signal: AbortSignal.timeout(usesDirectApi ? 3000 : 8000),
-        });
-        // Do not retry client errors, especially rate limits, through another IP.
-        if (response.ok) return await response.json() as StockQuotePayload;
-        if (response.status < 500) return null;
-    } catch {
-        // Network, timeout, CORS or malformed responses can use the same-origin proxy.
-    }
-    if (!usesDirectApi) return null;
-    try {
-        const response = await apiFetch(proxyUrl, {
-            cache: 'no-store', signal: AbortSignal.timeout(8000),
+            signal: AbortSignal.timeout(8000),
         });
         return response.ok ? await response.json() as StockQuotePayload : null;
     } catch {

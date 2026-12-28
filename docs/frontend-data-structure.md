@@ -33,10 +33,8 @@ continue to use the shared connection in `lib/market/ffWS.ts`.
 
 ## Polymarket
 
-The dedicated Next.js route at `app/api/market/polymarket-events/route.ts`
-fetches and deduplicates upstream events with a five-minute cache and a
-10-second upstream timeout. The generic Flask proxy no longer handles this
-external source.
+The backend (`backend/services/polymarket.py`) fetches and deduplicates upstream
+events. The browser reads them from the public API host.
 
 The client selects up to three events and three outcomes per event. Probability
 is shown as a percentage; the existing daily price difference is multiplied by

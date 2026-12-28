@@ -46,15 +46,17 @@ const nextConfig = {
       },
     ],
   },
+  // Local development only: production browsers call the public API host directly.
+  async rewrites() {
+    if (process.env.NODE_ENV !== 'development') return [];
+    const backend = (process.env.BACKEND_API_URL_LOCAL || 'http://127.0.0.1:8000/api').replace(/\/+$/, '');
+    return [{ source: '/api/:path*', destination: `${backend}/:path*` }];
+  },
   async headers() {
     return [
       {
         source: '/:path*',
         headers: securityHeaders,
-      },
-      {
-        source: '/api/:path*',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
         source: '/ticker_data.json',

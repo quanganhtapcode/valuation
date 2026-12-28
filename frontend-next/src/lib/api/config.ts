@@ -1,5 +1,5 @@
-// One public REST origin for browser data and exports. /api remains a local
-// development / rollback option and a compatibility endpoint for older clients.
+// One public REST origin for browser data and exports. /api exists only in local
+// development, where next.config.mjs rewrites it to the local backend.
 export const API_BASE = (
     process.env.NEXT_PUBLIC_API_BASE_URL
     || (process.env.NODE_ENV === 'production' ? 'https://trading-api.quanganh.org/v1/valuation' : '/api')
