@@ -11,7 +11,7 @@ import { translations } from '@/lib/i18n/translations';
 import TechnicalChart from './TechnicalChart';
 import type { PriceBar } from '@/lib/market/indicators';
 import type { HistoryPeriod } from '@/lib/stock/navigationData';
-import { StockTabDropdown } from './StockTabControls';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 
 const TIMEFRAMES: TechnicalTimeframe[] = ['1h', '1d', '1w'];
 
@@ -32,31 +32,61 @@ interface TechnicalTabProps {
 const OTHER_TIMEFRAMES = ['1h', '1w'] as const;
 type SnapshotState = { symbol: string; frames: Partial<Record<TechnicalTimeframe, TechnicalApiResponse | null>> };
 
+type Tone = 'bull' | 'bear' | 'neutral';
+
+const TONE_TEXT: Record<Tone, string> = {
+    bull: 'text-emerald-700 dark:text-emerald-400',
+    bear: 'text-rose-700 dark:text-rose-400',
+    neutral: 'text-amber-700 dark:text-amber-400',
+};
+const TONE_FILL: Record<Tone, string> = { bull: 'fill-emerald-500', bear: 'fill-rose-500', neutral: 'fill-amber-400' };
+
+/** Gauge segments, left to right. */
+const SCALE = ['VERY_BAD', 'BAD', 'NEUTRAL', 'GOOD', 'VERY_GOOD'] as const;
+
+/** Display order and names of the provider's indicators. */
+const AVERAGES: Record<string, string> = {
+    ...Object.fromEntries([10, 20, 30, 50, 100, 200].flatMap(days => [[`sma${days}`, `SMA (${days})`], [`ema${days}`, `EMA (${days})`]])),
+    vwma20: 'VWMA (20)',
+    ichimoku: 'Ichimoku (9, 26, 52, 26)',
+};
+const OSCILLATORS: Record<string, string> = {
+    ao: 'AO',
+    momentum: 'MOM (10)',
+    rsi: 'RSI (14)',
+    adx: 'ADX (14)',
+    williamR: 'Williams %R (14)',
+    commodity: 'CCI (20)',
+    macd: 'MACD (12, 26)',
+    stochasticK: 'Stochastic %K (14, 3, 3)',
+    ultimateOscillator: 'UO (7, 14, 28)',
+    stochasticRsi: 'Stochastic RSI (3, 3, 14, 14)',
+};
+
 function valueText(value: number | null | undefined): string {
     if (value === null || value === undefined || Number.isNaN(value)) return '-';
-    return formatNumber(value, { maximumFractionDigits: value >= 1000 ? 0 : 2 });
+    const digits = Math.abs(value) >= 100 ? 0 : 1;
+    return formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
-function ratingBadgeClass(rating?: TechnicalRating): string {
-    const n = (rating || '').toString().toUpperCase();
-    if (n.includes('BUY') || n.includes('GOOD') || n.includes('BULL') || n.includes('VERY_GOOD'))
-        return 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-400 dark:ring-emerald-400/20';
-    if (n.includes('SELL') || n.includes('BAD') || n.includes('BEAR') || n.includes('VERY_BAD'))
-        return 'bg-red-50 text-red-700 ring-1 ring-inset ring-red-600/20 dark:bg-red-400/10 dark:text-red-400 dark:ring-red-400/20';
-    if (n.includes('NEUTRAL'))
-        return 'bg-gray-100 text-gray-600 ring-1 ring-inset ring-gray-600/20 dark:bg-gray-400/10 dark:text-gray-400 dark:ring-gray-400/20';
-    return 'bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20 dark:bg-amber-400/10 dark:text-amber-400 dark:ring-amber-400/20';
+function ratingTone(rating?: TechnicalRating): Tone {
+    const name = (rating || '').toUpperCase();
+    if (/BUY|GOOD|BULL/.test(name)) return 'bull';
+    if (/SELL|BAD|BEAR/.test(name)) return 'bear';
+    return 'neutral';
+}
+
+function isStrong(rating: string): boolean {
+    return /STRONG|VERY/.test(rating.toUpperCase());
 }
 
 function ratingLabel(rating: TechnicalRating, lang: Lang): string {
     if (!rating) return '—';
-    const n = rating.toUpperCase();
-    const strong = n.includes('STRONG') || n.includes('VERY');
+    const copy = localizedCopy[lang].components_StockDetail_TechnicalTab;
     const tone = ratingTone(rating);
-    if (tone === 'bull') return strong ? localizedCopy[lang].components_StockDetail_TechnicalTab.strongBuy : localizedCopy[lang].components_StockDetail_TechnicalTab.buy;
-    if (tone === 'bear') return strong ? localizedCopy[lang].components_StockDetail_TechnicalTab.strongSell : localizedCopy[lang].components_StockDetail_TechnicalTab.sell;
-    if (n.includes('NEUTRAL')) return localizedCopy[lang].components_StockDetail_TechnicalTab.neutral;
-    return rating.replaceAll('_', ' ');
+    if (tone === 'bull') return isStrong(rating) ? copy.strongBuy : copy.buy;
+    if (tone === 'bear') return isStrong(rating) ? copy.strongSell : copy.sell;
+    return copy.neutral;
 }
 
 function formatDateTime(value: string | null | undefined, lang: Lang): string {
@@ -66,184 +96,148 @@ function formatDateTime(value: string | null | undefined, lang: Lang): string {
     return d.toLocaleString(translations[lang].overview.locale, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
-function ratingTone(rating?: TechnicalRating): 'bull' | 'bear' | 'neutral' {
-    const n = (rating || '').toString().toUpperCase();
-    if (n.includes('BUY') || n.includes('GOOD') || n.includes('BULL') || n.includes('VERY_GOOD')) return 'bull';
-    if (n.includes('SELL') || n.includes('BAD') || n.includes('BEAR') || n.includes('VERY_BAD')) return 'bear';
-    return 'neutral';
+const CARD = 'min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900';
+
+/** Point on the dial, whose centre is (100, 100) in a 200 x 100 view box. */
+function dialPoint(degrees: number, radius: number): [number, number] {
+    const angle = degrees * Math.PI / 180;
+    // Fixed precision keeps server and browser markup identical.
+    return [Number((100 - radius * Math.cos(angle)).toFixed(2)), Number((100 - radius * Math.sin(angle)).toFixed(2))];
 }
 
-function bucketType(label: string): 'buy' | 'sell' | 'neutral' {
-    const n = label.toUpperCase();
-    if (n.includes('BUY') || n.includes('GOOD') || n.includes('BULL')) return 'buy';
-    if (n.includes('SELL') || n.includes('BAD') || n.includes('BEAR')) return 'sell';
-    return 'neutral';
+function segmentPath(index: number): string {
+    const from = index * 36 + (index ? 0.7 : 0);
+    const to = (index + 1) * 36 - (index < 4 ? 0.7 : 0);
+    return `M${dialPoint(from, 100)} A100 100 0 0 1 ${dialPoint(to, 100)} L${dialPoint(to, 84)} A84 84 0 0 0 ${dialPoint(from, 84)}Z`;
 }
 
-function DistributionBar({ buy, neutral, sell }: { buy: number; neutral: number; sell: number }) {
-    const total = buy + neutral + sell || 1;
-    const buyWidth = (buy / total) * 100;
-    const neutralWidth = (neutral / total) * 100;
-    const sellWidth = (sell / total) * 100;
-
-    return (
-        <div className="overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 h-1.5 lg:h-2.5">
-            <div className="flex h-full w-full">
-                <div className="bg-emerald-500" style={{ width: `${buyWidth}%` }} />
-                <div className="bg-slate-400 dark:bg-slate-500" style={{ width: `${neutralWidth}%` }} />
-                <div className="bg-rose-500" style={{ width: `${sellWidth}%` }} />
-            </div>
-        </div>
-    );
+interface GaugeData {
+    rating?: TechnicalRating;
+    values?: Record<string, number>;
 }
 
-function GaugeCard({ title, data, lang }: { title: string; data?: { rating?: TechnicalRating; values?: Record<string, number> }; lang: Lang }) {
+function Gauge({ title, data, lang, main = false }: { title: string; data?: GaugeData; lang: Lang; main?: boolean }) {
     const copy = translations[lang].detail.technical;
-    const entries = Object.entries(data?.values || {});
-    const ratingText = ratingLabel(data?.rating, lang);
-    const buy = entries.reduce((acc, [key, value]) => acc + (bucketType(key) === 'buy' ? Number(value || 0) : 0), 0);
-    const sell = entries.reduce((acc, [key, value]) => acc + (bucketType(key) === 'sell' ? Number(value || 0) : 0), 0);
-    const neutral = entries.reduce((acc, [key, value]) => acc + (bucketType(key) === 'neutral' ? Number(value || 0) : 0), 0);
-    const totalSignals = buy + sell + neutral;
-    const hasOnlyBucketEntries = entries.length > 0 && entries.every(([key]) => {
-        const n = key.toUpperCase();
-        return n.includes('BUY') || n.includes('SELL') || n.includes('NEUTRAL') || n.includes('GOOD') || n.includes('BAD') || n.includes('BULL') || n.includes('BEAR');
-    });
+    const tone = ratingTone(data?.rating);
+    const step = tone === 'neutral' ? 0 : isStrong(data?.rating || '') ? 2 : 1;
+    const active = data?.rating ? 2 + (tone === 'bear' ? -step : step) : -1;
+    const counts = { bear: 0, neutral: 0, bull: 0 };
+    for (const [key, value] of Object.entries(data?.values || {})) counts[ratingTone(key)] += Number(value) || 0;
 
     return (
-        <div className="min-w-0 px-4 py-2.5 lg:rounded-xl lg:border lg:border-slate-200 lg:bg-white lg:p-5 lg:dark:border-slate-800 lg:dark:bg-slate-900">
-            <div className="flex items-center justify-between gap-3 lg:items-start">
-                <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{title}</p>
-                <span className="ml-auto flex gap-2 text-xs font-medium tabular-nums lg:hidden">
-                    <span className="text-emerald-700 dark:text-emerald-400"><span className="sr-only">{copy.buy}: </span>{buy}</span>
-                    <span className="text-slate-500 dark:text-slate-400"><span className="sr-only">{copy.neutral}: </span>{neutral}</span>
-                    <span className="text-rose-700 dark:text-rose-400"><span className="sr-only">{copy.sell}: </span>{sell}</span>
-                </span>
-                <span className={`rounded-md px-2 py-0.5 text-xs font-semibold lg:px-3 lg:py-1 lg:text-sm ${ratingBadgeClass(data?.rating)}`}>
-                    {ratingText}
-                </span>
-            </div>
-
-            <div className="mt-2 space-y-2.5 lg:mt-3">
-                <DistributionBar buy={buy} neutral={neutral} sell={sell} />
-                <div className="hidden flex-wrap items-center gap-3 text-sm lg:flex">
-                    <span className="rounded-md bg-emerald-50 px-2 py-1 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">{copy.buy}: {buy}</span>
-                    <span className="rounded-md bg-slate-100 px-2 py-1 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{copy.neutral}: {neutral}</span>
-                    <span className="rounded-md bg-rose-50 px-2 py-1 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300">{copy.sell}: {sell}</span>
-                    {totalSignals > 0 && (
-                        <span className="ml-auto text-slate-500 dark:text-slate-400">{totalSignals} {copy.signals}</span>
-                    )}
-                </div>
-                {entries.length > 0 && !hasOnlyBucketEntries && (
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                        {entries.map(([key, value]) => (
-                            <span key={key} className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                                <span className="font-medium">{key}</span>
-                                <span className="font-semibold tabular-nums">{value}</span>
-                            </span>
+        <div className={`min-w-0 text-center ${main ? 'order-first col-span-2 md:order-none md:col-span-1' : ''}`}>
+            {/* The two smaller dials have no room for scale labels on phones. */}
+            <div className={`mx-auto ${main ? 'max-w-72 px-14 pt-7 md:max-w-80 md:px-12' : 'max-w-36 px-2 pt-2 md:max-w-72 md:px-12 md:pt-7'}`}>
+                <div className="relative">
+                    <svg viewBox="0 0 200 100" className="block w-full" aria-hidden="true">
+                        {SCALE.map((rating, index) => (
+                            <path key={rating} d={segmentPath(index)}
+                                className={index === active ? TONE_FILL[tone] : 'fill-slate-200 dark:fill-slate-700'} />
                         ))}
-                    </div>
-                )}
+                        {active >= 0 && (
+                            <path d="M9 100 L20 93.5 L20 106.5Z" transform={`rotate(${active * 36 + 18} 100 100)`}
+                                className="fill-slate-900 stroke-white dark:fill-white dark:stroke-slate-900" strokeWidth="1.5" strokeLinejoin="round" />
+                        )}
+                    </svg>
+                    {SCALE.map((rating, index) => {
+                        const [x, y] = dialPoint(index * 36 + 18, 106);
+                        const side = index < 2 ? '-100%' : index > 2 ? '0' : '-50%';
+                        const edge = index === 0 || index === 4;
+                        return (
+                            <span key={rating} aria-hidden="true"
+                                style={{ left: `${x / 2}%`, top: `${y}%`, transform: `translate(${side}, ${edge ? '-50%' : '-100%'})` }}
+                                className={`absolute text-[11px] leading-tight ${edge ? 'w-min' : 'whitespace-nowrap'} ${lang === 'cn' && edge ? 'min-w-[2em]' : ''} ${main ? '' : 'hidden md:block'} ${index === active ? `font-semibold ${TONE_TEXT[tone]}` : 'text-slate-500 dark:text-slate-400'}`}>
+                                {ratingLabel(rating, lang)}
+                            </span>
+                        );
+                    })}
+                    <strong className={`absolute inset-x-0 bottom-0 font-semibold leading-none ${main ? 'text-lg' : 'text-sm md:text-base'} ${data?.rating ? TONE_TEXT[tone] : 'text-slate-500'}`}>
+                        {ratingLabel(data?.rating, lang)}
+                    </strong>
+                </div>
             </div>
+            <h4 className="mt-3 text-sm font-semibold text-slate-900 dark:text-slate-100 md:text-base">{title}</h4>
+            <dl className="mt-2 flex justify-center gap-3 sm:gap-5">
+                {([['bear', copy.sell], ['neutral', copy.neutral], ['bull', copy.buy]] as const).map(([key, label]) => (
+                    <div key={key}>
+                        <dt className="whitespace-nowrap text-xs text-slate-500 dark:text-slate-400">{label}</dt>
+                        <dd className="mt-0.5 text-base font-semibold tabular-nums text-slate-900 dark:text-slate-100">{counts[key]}</dd>
+                    </div>
+                ))}
+            </dl>
         </div>
     );
 }
 
-function SignalTable({ title, rows, lang }: { title: string; rows: TechnicalSignal[]; lang: Lang }) {
+function SignalTable({ title, rows, names, lang }: { title: string; rows: TechnicalSignal[]; names: Record<string, string>; lang: Lang }) {
     const copy = translations[lang].detail.technical;
+    const order = Object.keys(names);
+    const rank = (row: TechnicalSignal) => {
+        const index = order.indexOf(row.name || '');
+        return index < 0 ? order.length : index;
+    };
+    // Unrated rows are helper lines (MACD signal, stochastic %D), not signals.
+    const signals = rows.filter(row => row.rating).sort((a, b) => rank(a) - rank(b));
     return (
-        <details className="min-w-0 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-medium text-slate-800 dark:text-slate-200">
-                {title}
-                <span className="ml-2 text-xs text-slate-500 dark:text-slate-400">{rows.length}</span>
-            </summary>
-            <div className="overflow-x-auto">
-            <DataTable variant="compact" className="text-left">
+        <div className={CARD}>
+            <DataTable variant="compact">
                 <thead>
                     <tr>
-                        <th>{copy.indicator}</th>
-                        <th className="text-right">{copy.value}</th>
-                        <th className="text-right">{copy.assessment}</th>
+                        <th scope="col">{title}</th>
+                        <th scope="col" className="text-right">{copy.value}</th>
+                        <th scope="col" className="whitespace-nowrap text-right">{copy.assessment}</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {rows.length > 0 ? rows.map((row, index) => (
-                        <tr key={`${row.name || 'signal'}-${index}`} className="border-t border-gray-100 dark:border-gray-800">
-                            <td className="font-medium text-gray-700 dark:text-gray-200">{row.name || '-'}</td>
-                            <td className="whitespace-nowrap text-right text-gray-900 dark:text-gray-100">{valueText(row.value)}</td>
-                            <td className="whitespace-nowrap text-right">
-                                <span className={`inline-flex whitespace-nowrap rounded-md px-2 py-1 text-xs font-semibold ${ratingBadgeClass(row.rating)}`}>
-                                    {ratingLabel(row.rating, lang)}
-                                </span>
-                            </td>
+                    {signals.map(row => (
+                        <tr key={row.name}>
+                            <th scope="row" className="font-medium text-slate-800 dark:text-slate-200">{names[row.name || ''] || row.name || '-'}</th>
+                            <td className="whitespace-nowrap text-right text-slate-900 dark:text-slate-100">{valueText(row.value)}</td>
+                            <td className={`whitespace-nowrap text-right font-medium ${TONE_TEXT[ratingTone(row.rating)]}`}>{ratingLabel(row.rating, lang)}</td>
                         </tr>
-                    )) : (
-                        <tr>
-                            <td colSpan={3} className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">{copy.noData}</td>
-                        </tr>
-                    )}
+                    ))}
                 </tbody>
             </DataTable>
-            </div>
-        </details>
+        </div>
     );
 }
 
-function PivotGrid({ pivot, lang }: { pivot?: TechnicalPivot; lang: Lang }) {
-    const [open, setOpen] = useState(false);
-    const copy = translations[lang].detail.technical;
-    const classicRows: Array<{ label: string; value?: number | null; cls: string }> = [
-        { label: 'R3', value: pivot?.resistance3, cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' },
-        { label: 'R2', value: pivot?.resistance2, cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' },
-        { label: 'R1', value: pivot?.resistance1, cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' },
-        { label: 'Pivot', value: pivot?.pivotPoint, cls: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300' },
-        { label: 'S1', value: pivot?.support1, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
-        { label: 'S2', value: pivot?.support2, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
-        { label: 'S3', value: pivot?.support3, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
-    ];
-
-    const fibonacciRows: Array<{ label: string; value?: number | null; cls: string }> = [
-        { label: 'Fib R1', value: pivot?.fibResistance1, cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' },
-        { label: 'Fib R2', value: pivot?.fibResistance2, cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' },
-        { label: 'Fib R3', value: pivot?.fibResistance3, cls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300' },
-        { label: 'Fib S1', value: pivot?.fibSupport1, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
-        { label: 'Fib S2', value: pivot?.fibSupport2, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
-        { label: 'Fib S3', value: pivot?.fibSupport3, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
-    ];
-
+function PivotTable({ pivot, lang }: { pivot: TechnicalPivot; lang: Lang }) {
+    const rows = [
+        ['S3', pivot.support3, pivot.fibSupport3],
+        ['S2', pivot.support2, pivot.fibSupport2],
+        ['S1', pivot.support1, pivot.fibSupport1],
+        ['P', pivot.pivotPoint, pivot.pivotPoint],
+        ['R1', pivot.resistance1, pivot.fibResistance1],
+        ['R2', pivot.resistance2, pivot.fibResistance2],
+        ['R3', pivot.resistance3, pivot.fibResistance3],
+    ] as const;
     return (
-        <div className="rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-4">
-            <button type="button" aria-expanded={open} aria-controls="pivot-levels" onClick={() => setOpen(value => !value)}
-                className="flex w-full items-center gap-2 px-4 py-3 text-left text-sm font-medium text-slate-800 dark:text-slate-200 sm:hidden">
-                <span aria-hidden="true" className={`text-[10px] ${open ? 'rotate-90' : ''}`}>▶</span>
-                Pivot
-                <span className="ml-auto flex gap-3 text-xs font-normal tabular-nums">
-                    <span className="text-emerald-700 dark:text-emerald-400">S1 {valueText(pivot?.support1)}</span>
-                    <span className="text-rose-700 dark:text-rose-400">R1 {valueText(pivot?.resistance1)}</span>
-                </span>
-            </button>
-            <div className="mb-3 hidden sm:block">
-                <TableTitle as="h4">{copy.pivotLevels}</TableTitle>
-                <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{copy.pivotSubtitle}</p>
-            </div>
-
-            <div id="pivot-levels" className={`${open ? 'px-4 pb-4' : 'hidden'} overflow-x-auto sm:block sm:p-0`}>
-                <DataTable variant="compact">
-                    <thead>
-                        <tr><th className="text-left">{localizedCopy[lang].components_StockDetail_TechnicalTab.level}</th><th className="text-right">Classic</th><th className="text-right">Fibonacci</th></tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                        {classicRows.map(row => (
-                            <tr key={row.label} className={row.label === 'Pivot' ? 'bg-slate-50 dark:bg-slate-800' : ''}>
-                                <th scope="row" className={`text-left font-semibold ${row.label.startsWith('R') ? 'text-rose-700 dark:text-rose-400' : row.label.startsWith('S') ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'}`}>{row.label}</th>
-                                <td className="text-right text-slate-900 dark:text-slate-100">{valueText(row.value)}</td>
-                                <td className="text-right text-slate-900 dark:text-slate-100">{valueText(fibonacciRows.find(fib => fib.label === `Fib ${row.label}`)?.value)}</td>
+        <div className={CARD}>
+            <DataTable variant="compact">
+                <thead>
+                    <tr>
+                        <th scope="col">Pivot</th>
+                        <th scope="col" className="text-right">Classic</th>
+                        <th scope="col" className="text-right">Fibonacci</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {rows.map(([level, classic, fibonacci]) => {
+                        const color = level === 'P' ? 'font-semibold text-blue-600 dark:text-blue-400' : 'text-slate-900 dark:text-slate-100';
+                        return (
+                            <tr key={level}>
+                                <th scope="row" className="font-medium text-slate-800 dark:text-slate-200">{level}</th>
+                                <td className={`text-right ${color}`}>{valueText(classic)}</td>
+                                <td className={`text-right ${color}`}>{valueText(fibonacci)}</td>
                             </tr>
-                        ))}
-                    </tbody>
-                </DataTable>
-                <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{localizedCopy[lang].components_StockDetail_TechnicalTab.rResistanceSSupportPivotPivot}</p>
-            </div>
+                        );
+                    })}
+                </tbody>
+            </DataTable>
+            <p className="border-t border-slate-100 px-3 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                {localizedCopy[lang].components_StockDetail_TechnicalTab.rResistanceSSupportPivotPivot}
+            </p>
         </div>
     );
 }
@@ -286,74 +280,65 @@ export default function TechnicalTab({ symbol, dailyTechnical, history, currentP
     const movingAverages = data?.movingAverages || [];
     const oscillators = data?.oscillators || [];
     const dateText = data && `${data.sessionDate ? translations[lang].detail.aiInsight.pivotSession : copy.updated}: ${data.sessionDate || formatDateTime(data.matchTime || current?.fetched_at_utc || current?.serverDateTime, lang)}`;
+    const hasSignals = movingAverages.length > 0 || oscillators.length > 0;
+    const price = currentPrice && currentPrice > 0 ? currentPrice : data?.price || history.at(-1)?.close;
     return (
         <div className="space-y-3 sm:space-y-5">
-            {/* Header */}
             <div className="flex w-full items-center justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                     <TableTitle>{copy.title}</TableTitle>
-                    {dateText && <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 sm:hidden">{dateText}</p>}
+                    {data && (
+                        <p className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-slate-500 dark:text-slate-400">
+                            <span>{copy.currentPrice}: <strong className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{valueText(price)}</strong></span>
+                            <span>{dateText}</span>
+                        </p>
+                    )}
                 </div>
-                <div className="flex shrink-0 gap-2">
-                    <StockTabDropdown
-                        align="right"
-                        label={TIMEFRAME_LABELS[activeFrame]}
-                        value={activeFrame}
-                        onChange={(frame) => setActiveFrame(frame as TechnicalTimeframe)}
-                        options={TIMEFRAMES.map((frame) => {
-                            const rating = frames[frame]?.data?.gaugeSummary?.rating;
-                            return {
-                                id: frame,
-                                label: (
-                                    <span className="flex items-center justify-between gap-3">
-                                        {TIMEFRAME_LABELS[frame]}
-                                        {rating ? <span className="text-[10px] capitalize opacity-70">{ratingLabel(rating, lang)}</span> : null}
-                                    </span>
-                                ),
-                            };
-                        })}
-                        ariaLabel={localizedCopy[lang].components_StockDetail_TechnicalTab.timeframe}
-                    />
-                </div>
+                <SegmentedControl
+                    className="shrink-0"
+                    value={activeFrame}
+                    onChange={setActiveFrame}
+                    options={TIMEFRAMES.map(frame => {
+                        const rating = frames[frame]?.data?.gaugeSummary?.rating;
+                        return { id: frame, label: TIMEFRAME_LABELS[frame], hint: rating ? ratingLabel(rating, lang) : undefined };
+                    })}
+                    ariaLabel={localizedCopy[lang].components_StockDetail_TechnicalTab.timeframe}
+                />
             </div>
 
-            {/* Loading */}
-            {loading && !showChart && (
-                <div className="grid gap-4 lg:grid-cols-3">
-                    <div className="h-10 animate-pulse rounded-tremor-default lg:h-28 bg-gray-100 dark:bg-gray-800" />
-                    <div className="h-10 animate-pulse rounded-tremor-default lg:h-28 bg-gray-100 dark:bg-gray-800" />
-                    <div className="h-10 animate-pulse rounded-tremor-default lg:h-28 bg-gray-100 dark:bg-gray-800" />
+            {loading && (
+                <div className="grid gap-3 sm:gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
+                    <div className="h-72 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />
+                    <div className="h-72 animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />
                 </div>
             )}
 
-            {/* Error */}
-            {!loading && !data && !showChart && (
-                <div className="rounded-tremor-default border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                    <p className="px-4 py-8 text-center text-sm text-gray-500 dark:text-gray-400">{copy.noTickerData}</p>
+            {!loading && !data && (
+                <p className={`${CARD} px-4 py-8 text-center text-sm text-slate-500 dark:text-slate-400`}>{copy.noTickerData}</p>
+            )}
+
+            {data && (
+                <div className={`grid items-start gap-3 sm:gap-4 ${hasSignals && data.pivot ? 'xl:grid-cols-[minmax(0,1fr)_18rem]' : ''}`}>
+                    {hasSignals && (
+                        <div className="min-w-0 space-y-3 sm:space-y-4">
+                            {data.gaugeSummary && (
+                                <div className={`${CARD} grid grid-cols-2 items-end gap-x-2 gap-y-6 px-2 py-4 md:grid-cols-3 md:py-5`}>
+                                    <Gauge title={copy.oscillators} data={data.gaugeOscillator} lang={lang} />
+                                    <Gauge title={copy.summary} data={data.gaugeSummary} lang={lang} main />
+                                    <Gauge title={copy.movingAverages} data={data.gaugeMovingAverage} lang={lang} />
+                                </div>
+                            )}
+                            <div className="grid items-start gap-3 sm:gap-4 md:grid-cols-2">
+                                {oscillators.length > 0 && <SignalTable title={copy.oscillators} rows={oscillators} names={OSCILLATORS} lang={lang} />}
+                                {movingAverages.length > 0 && <SignalTable title={copy.movingAverages} rows={movingAverages} names={AVERAGES} lang={lang} />}
+                            </div>
+                        </div>
+                    )}
+                    {data.pivot && <PivotTable pivot={data.pivot} lang={lang} />}
                 </div>
             )}
 
-            {/* Data */}
-            {!loading && data && (
-                <div className="space-y-4">
-                    <div className="hidden flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900 sm:flex">
-                        <p className="text-slate-500 dark:text-slate-400">{copy.currentPrice}<strong className="ml-2 text-lg font-semibold tabular-nums text-slate-900 dark:text-slate-100">{valueText(currentPrice && currentPrice > 0 ? currentPrice : data.price || history.at(-1)?.close)}</strong></p>
-                        <p className="text-slate-500 dark:text-slate-400">{dateText}</p>
-                    </div>
-
-                    {data.gaugeSummary && <div className="max-lg:divide-y max-lg:divide-slate-100 max-lg:rounded-xl max-lg:border max-lg:border-slate-200 max-lg:bg-white max-lg:dark:divide-slate-800 max-lg:dark:border-slate-800 max-lg:dark:bg-slate-900 lg:grid lg:grid-cols-3 lg:gap-4">
-                        <GaugeCard title={copy.summary} data={data.gaugeSummary} lang={lang} />
-                        <GaugeCard title={copy.movingAverages} data={data.gaugeMovingAverage} lang={lang} />
-                        <GaugeCard title={copy.oscillators} data={data.gaugeOscillator} lang={lang} />
-                    </div>}
-                </div>
-            )}
             {showChart && <TechnicalChart history={history} weekly={activeFrame === '1w'} />}
-            {(movingAverages.length > 0 || oscillators.length > 0) && <div className="grid gap-3 sm:gap-4 xl:grid-cols-2">
-                {movingAverages.length > 0 && <SignalTable title={copy.movingAverages} rows={movingAverages} lang={lang} />}
-                {oscillators.length > 0 && <SignalTable title={copy.oscillators} rows={oscillators} lang={lang} />}
-            </div>}
-            {data?.pivot && <PivotGrid pivot={data.pivot} lang={lang} />}
         </div>
     );
 }
