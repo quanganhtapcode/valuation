@@ -92,8 +92,9 @@ def _daily_pivots(symbol: str, now: datetime) -> Optional[dict[str, Any]]:
         "resistance1": 2 * pivot - low,
         "support2": pivot - spread,
         "resistance2": pivot + spread,
-        "support3": pivot - 2 * spread,
-        "resistance3": pivot + 2 * spread,
+        # Third levels follow Vietcap, whose own pivots serve the 1H and 1W frames.
+        "support3": 2 * pivot - high - spread,
+        "resistance3": 2 * pivot - low + spread,
     }
     for i, ratio in enumerate((0.382, 0.618, 1), 1):
         levels[f"fibSupport{i}"] = pivot - ratio * spread

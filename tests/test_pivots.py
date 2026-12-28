@@ -48,6 +48,7 @@ class TechnicalPivotTests(unittest.TestCase):
         data = self.read()['data']
         self.assertEqual(data['sessionDate'], '2026-11-30')
         self.assertEqual((data['pivot']['support1'], data['pivot']['resistance1']), (11800, 12700))
+        self.assertEqual((data['pivot']['support3'], data['pivot']['resistance3']), (10900, 13600))
         self.assertNotIn('gaugeSummary', data)
 
     def test_fresh_provider_and_other_timeframes(self):
