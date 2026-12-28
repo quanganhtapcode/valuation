@@ -1,7 +1,7 @@
 # Frontend Quang Anh Stocks
 
 Ứng dụng Next.js, React và TypeScript cho nền tảng nghiên cứu cổ phiếu.
-Xem [README dự án](../README.md) để biết kiến trúc backend và cách vận hành VPS.
+Xem [tài liệu vận hành](../docs/operations.md) để biết kiến trúc backend và cách vận hành VPS.
 
 ## Bắt đầu
 
