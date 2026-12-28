@@ -12,16 +12,13 @@ No database migration is required.
 
 Quotes use a simple GET without cookies or custom headers, so no CORS preflight is
 required. The backend must return an appropriate `Access-Control-Allow-Origin`
-header. Keep the website's referrer policy compatible with the origin rate limit:
-the existing policy sends `https://stock.quanganh.org/` on cross-origin requests.
+header.
 
 Quote requests share the same in-flight request and retain successful results for
 at most one second. Network/CORS failures, timeouts (three seconds on the direct
 path), invalid JSON and HTTP 5xx fall back once to `/api`, with an eight-second
 timeout. HTTP 4xx, including 429, do not fall back. All quotes use `no-store`.
 
-The public backend remains subject to Cloudflare/Nginx limits. Apply frontend and
-API-host security rules separately; allowing direct quotes is not crawl protection.
 
 ## Measurement before this change
 

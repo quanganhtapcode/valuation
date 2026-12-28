@@ -1,6 +1,6 @@
 # Tài liệu Quang Anh Stocks
 
-[README dự án](../README.md) giới thiệu dự án và cách chạy thử; [Vận hành](operations.md) mô tả triển khai trên VPS. Danh mục dưới đây giữ
+[README dự án](../README.md) giới thiệu dự án và cách chạy thử. Danh mục dưới đây giữ
 các hợp đồng dữ liệu, thiết kế và quy trình vẫn phục vụ source hiện tại.
 Các báo cáo kiểm tra theo ngày đã được đưa vào archive bảo trì bên ngoài project.
 
@@ -19,10 +19,8 @@ Các báo cáo kiểm tra theo ngày đã được đưa vào archive bảo trì
 - [News publisher logos](news-publisher-logos.md)
 - [Công cụ nghiên cứu trên Screener](screener-research-tools.md)
 - [SQLite maintenance](sqlite-maintenance.md)
-- [Vận hành](operations.md)
 - [SSI stock metric history backfill](ssi-stock-metrics.md)
 - [Phương pháp định giá](valuation-methods.md)
-- [Valuation data backup and restoration](valuation-data-backup.md)
 - [Valuation Excel export](valuation-excel-export.md)
 - [Valuation model and source review](valuation-model-review.md)
 - [Vietnam economic data refresh](vietnam-macro-update.md)

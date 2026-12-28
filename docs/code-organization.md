@@ -50,7 +50,6 @@ scripts/
     merge_ssi.py        Ghép dữ liệu SSI vào dữ liệu Vietcap
 automation/             Job vận hành: safe_run.sh, backup.py, excel_updater.py...
   systemd/              File service/timer/slice; setup_systemd.sh cài từ đây
-  nginx/                Cấu hình rate limit
 ```
 
 - Tên module, hàm và biến dùng snake_case; class dùng PascalCase, hằng số dùng

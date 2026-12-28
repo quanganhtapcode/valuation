@@ -43,8 +43,6 @@ for cacheable responses. No database migration is required.
 Successful GETs require backend CORS. JSON POSTs require OPTIONS and permission
 for Content-Type. `Access-Control-Expose-Headers` includes download filenames,
 row counts and retry metadata. Browser requests use no backend credentials.
-Keep the site's cross-origin referrer policy compatible with the current Nginx
-rate-limit classification; Origin/Referer are not authentication.
 
 ## Cloudflare and deployment order
 
@@ -52,8 +50,7 @@ rate-limit classification; Origin/Referer are not authentication.
 2. Verify fields, descriptions, compact Polymarket, existing canonical APIs,
    CORS/OPTIONS and downloads through the public gateway.
 3. Push/deploy the frontend. Verify Network requests use the central API host.
-4. Keep compatibility routes during the transition. Confirm deployment aliases
-   and the direct API host have appropriate abuse limits.
+4. Keep compatibility routes during the transition.
 
 Cloudflare does not cache JSON by default. Moving browser data off Vercel removes
 Vercel's response cache from the normal browser path; backend data caches remain.
@@ -61,8 +58,7 @@ The API emits shared-cache TTLs for a deliberate Cloudflare Cache Rule later.
 No Cloudflare dashboard settings are changed by this commit. Before making API
 JSON eligible for edge caching, ensure rules honor `no-store`, privacy and expiry,
 retain query parameters (symbol, period, language, filters, compact), and never
-force a TTL over live data, exports, errors or POSTs. Rate limits must still count
-cached responses when the goal is limiting data extraction.
+force a TTL over live data, exports, errors or POSTs.
 
 Rollback browser routing by setting `NEXT_PUBLIC_API_BASE_URL=/api` and rebuilding.
 Keep the new backend endpoints available because compatibility routes use them.
