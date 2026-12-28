@@ -9,7 +9,7 @@ import { loadResearch, type Research } from './research';
 /** What the PDF adds to the valuation: forecasts, news, prices and signals. Any part can be missing. */
 
 export interface ForecastYear {
-    year: number; forecast: boolean; eps: number; revenueGrowth: number | null; profitGrowth: number | null;
+    year: number; forecast: boolean; eps: number; bvps?: number; revenueGrowth: number | null; profitGrowth: number | null;
     roe: number | null; dividendYield: number | null;
 }
 export interface NewsItem { date: string; title: string; source: string; url: string }
@@ -79,7 +79,7 @@ export function readExtras(result: ValuationResult, analysis: Row, prices: Extra
     ].filter(item => editorial(item.title) && (!item.source || editorial(item.source)) && !seen.has(item.title) && seen.add(item.title)).sort((a, b) => b.date.localeCompare(a.date));
     return {
         forecasts: years.filter(row => num(row.eps) !== 0).map(row => ({
-            year: num(row.year), forecast: row.is_forecast === true, eps: num(row.eps),
+            year: num(row.year), forecast: row.is_forecast === true, eps: num(row.eps), bvps: num(row.bvps),
             revenueGrowth: maybe(row.revenue_growth, 0.01), profitGrowth: maybe(row.profit_growth, 0.01),
             roe: maybe(row.roe, 0.01), dividendYield: maybe(row.dividend_yield, 0.01),
         })).sort((a, b) => a.year - b.year).slice(-5),

@@ -211,13 +211,11 @@ def scenario_assumptions(growth: float, terminal_growth: float, required_return:
     """Bear, base and bull inputs around the base case."""
     return {
         'bear': {'growth': max(-0.10, growth - 0.02), 'terminal_growth': max(0.0, terminal_growth - 0.005),
-                 'required_return': min(0.35, required_return + 0.01), 'wacc': min(0.35, wacc + 0.01),
-                 'multiple_factor': 0.9},
+                 'required_return': min(0.35, required_return + 0.01), 'wacc': min(0.35, wacc + 0.01)},
         'base': {'growth': growth, 'terminal_growth': terminal_growth,
-                 'required_return': required_return, 'wacc': wacc, 'multiple_factor': 1.0},
+                 'required_return': required_return, 'wacc': wacc},
         'bull': {'growth': min(0.30, growth + 0.02), 'terminal_growth': min(0.08, terminal_growth + 0.005),
-                 'required_return': max(0.05, required_return - 0.01), 'wacc': max(0.05, wacc - 0.01),
-                 'multiple_factor': 1.1},
+                 'required_return': max(0.05, required_return - 0.01), 'wacc': max(0.05, wacc - 0.01)},
     }
 
 
@@ -237,6 +235,8 @@ def build_scenarios(
     required_return: float,
     wacc: float,
     current_price: float,
+    pb_roe: float | None = None,
+    pb_peer: float = 0.0,
 ) -> dict:
     """Value the company under bear, base and bull assumptions.
 
@@ -256,8 +256,27 @@ def build_scenarios(
             if vals[key] > 0:
                 operating, _ = _dcf_per_share(base, case['growth'], rate, case['terminal_growth'], years, factor)
                 vals[key] = max(0.0, operating + bridge)
-        for key in ('justified_pe', 'justified_pb'):
-            vals[key] *= case['multiple_factor']
+        # Stress earnings and the discount rate independently from book returns.
+        # Hold the peer book leg fixed; recompute the fundamental leg at scenario ROE.
+        direction = {'bear': -1, 'base': 0, 'bull': 1}[name]
+        stable = min(terminal_growth, max(0.0, required_return - 0.01))
+        spread = required_return - stable
+        # Keep a positive spread even for very low user-supplied discount rates.
+        delta = min(0.01, 0.5 * spread)
+        rate_factor = spread / (spread - direction * delta) if spread > 0 else 1.0
+        pe_factor = (1 + direction * 0.02) * rate_factor
+        pb_factor = rate_factor
+        if pb_roe is not None and spread > 0:
+            def book_multiple(shift):
+                justified = min(8.0, max(0.0, (pb_roe + shift * 0.01 - stable) / (spread - shift * delta)))
+                return 0.6 * justified + 0.4 * pb_peer if pb_peer > 0 else justified
+            if book_multiple(0) > 0:
+                pb_factor = book_multiple(direction) / book_multiple(0)
+            case['pb_roe'] = pb_roe + direction * 0.01
+        case.update(multiple_factor=pe_factor, pe_factor=pe_factor, pb_factor=pb_factor,
+                    eps_shock=direction * 0.02, multiple_ke=required_return - direction * delta)
+        vals['justified_pe'] *= pe_factor
+        vals['justified_pb'] *= pb_factor
         weighted = sum(vals[key] * _to_float(weights[key]) for key in models) / total_weight if total_weight > 0 else 0.0
         vals['weighted_average'] = weighted
         result[name] = {

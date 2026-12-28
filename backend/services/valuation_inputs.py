@@ -18,6 +18,7 @@ from backend.services.financials import (
     load_eps_cagr as vci_load_eps_cagr,
 )
 from backend.services.valuation_math import _to_float
+from backend.services.valuation_reference import implied_book, next_twelve_months, ratio_history
 
 logger = logging.getLogger(__name__)
 
@@ -212,24 +213,6 @@ peer_cache = PeerCache(ttl_seconds=3600)
 
 
 
-def next_twelve_months(years: list[dict], today: date) -> dict | None:
-    """Blend this year's and next year's forecast by the time left in the year.
-
-    In December this year's EPS is almost fully earned, so using it alone
-    would value the company on trailing profit.
-    """
-    forecasts = {int(row['year']): row for row in years if row['is_forecast'] and row.get('eps')}
-    current, following = forecasts.get(today.year), forecasts.get(today.year + 1)
-    if not current or not following:
-        return current or following
-    elapsed = today.timetuple().tm_yday / 366.0
-    def blend(field):
-        a, b = current.get(field), following.get(field)
-        return b if a is None else a if b is None else (1.0 - elapsed) * a + elapsed * b
-    return {**following, **{field: blend(field) for field in ('eps', 'roe', 'profit_growth', 'revenue_growth')},
-            'blend': {str(today.year): round(1.0 - elapsed, 4), str(today.year + 1): round(elapsed, 4)}}
-
-
 def load_forecast(symbol: str) -> dict:
     """Load the next-twelve-month VCI analyst forecast from the valuation cache.
 
@@ -259,6 +242,7 @@ def load_forecast(symbol: str) -> dict:
     for row in rows:
         record = dict(row)
         record['is_forecast'] = bool(record.get('is_forecast'))
+        record['bvps'] = implied_book(record)
         years.append(record)
     selected = next_twelve_months(years, date.today())
     return {
@@ -478,7 +462,7 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
         eps = current_price / ov_pe
         eps_source = 'derived: current_price / overview.pe'
 
-    # BVPS priority: vci_stats_financial (marketPrice/pb) → overview.bvps → fallback
+    # Fallbacks only: prefer attributable equity once the share count is known.
     sf_bvps = (screening_market_price / sf_pb) if (screening_market_price > 0 and sf_pb > 0) else 0.0
     if sf_bvps > 0:
         bvps = sf_bvps
@@ -527,12 +511,13 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
         eps_reported = eps
         eps = net_income_ttm / outstanding_share
         eps_source = f"{net_income_source}: parent net income / shares (isa23 sum was {eps_reported:,.0f})"
-    # VCI's ratio snapshot has no P/B or ROE for some companies (48 with
-    # positive equity had no P/B). Derive them from the statements, so the
-    # P/B and ROE-based models are not dropped.
+    # Use attributable equity first. A positive ratio must not mask negative equity.
     parent_equity = load_parent_equity(symbol)
+    if parent_equity is not None and parent_equity <= 0:
+        bvps = 0.0
+        bvps_source = 'non_positive_parent_equity'
     if parent_equity and parent_equity > 0:
-        if bvps <= 0 and outstanding_share > 0:
+        if outstanding_share > 0:
             bvps = parent_equity / outstanding_share
             bvps_source = 'vci_fs: parent equity (bsa78 - bsa210) / shares'
         if sf_roe == 0 and net_income_source.startswith('vci_fs') and net_income_ttm != 0:
@@ -570,6 +555,7 @@ def load_inputs(symbol: str, current_price_override: float | None = None) -> dic
         'eps_growth_3y': eps_cagr_3y,
         'eps_growth_suggestion': eps_cagr_5y,
         'analyst_forecast': analyst_forecast,
+        'ratio_history': ratio_history(symbol, date.today()),
         'screening_roe': float(sf_roe),
         'roe_source': roe_source,
         'parent_equity': parent_equity,

@@ -30,7 +30,7 @@ function load(file: string): Record<string, unknown> {
 }
 
 const { dcfValue, buildReport } = load(path.join(root, 'lib/stock/report/model.ts')) as unknown as typeof import('./model');
-const { verdictOf } = load(path.join(root, 'lib/stock/valuationModels.ts')) as unknown as typeof import('../valuationModels');
+const { verdictOf, weightedValuation } = load(path.join(root, 'lib/stock/valuationModels.ts')) as unknown as typeof import('../valuationModels');
 const { currentResearch } = load(path.join(root, 'lib/stock/report/research.ts')) as unknown as typeof import('./research');
 
 test('DCF with constant growth equals the Gordon formula plus the equity bridge', () => {
@@ -117,4 +117,11 @@ test('DCF separates suggested and applied growth and checks the recalculated bas
     assert.equal(bridge.stresses.length, 1);
     report.dcf.fcfe.input.base = 0;
     assert.equal(valuationBridge(report).stresses.length, 0);
+});
+
+test('a scenario that wipes out a model keeps its original weight', () => {
+    const weights = { fcff: 50, justified_pe: 50 };
+    const values = { fcff: 0, justified_pe: 100 };
+    assert.equal(weightedValuation(values, weights), 100);
+    assert.equal(weightedValuation(values, weights, true), 50);
 });

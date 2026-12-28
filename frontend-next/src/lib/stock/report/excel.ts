@@ -93,11 +93,17 @@ function assumptionsSheet(book: ExcelJS.Workbook, report: Report, t: ReportText)
     const epsUsed = pe.basis === 'eps_ntm_proxy' ? pad.entry(t.epsUsed, f`${eps}*(1+${growth})`, 'money', 'calc', epsBasis)
         : pe.basis === 'eps_ttm' ? pad.entry(t.epsUsed, f`${eps}`, 'money', 'calc', epsBasis)
             : pad.entry(t.epsUsed, pe.eps, 'money', 'input', epsBasis);
-    const pePeer = pad.entry(`P/E: ${t.peerMedian}`, pe.peer, 'times', 'input', t.peerNote);
-    const peForward = pad.entry(`P/E: ${t.forwardFlag}`, pe.forward ? 1 : 0, 'whole', 'input');
+    pad.entry(`P/E: ${t.peerMedian}`, pe.peer, 'times', 'input', t.peerNote);
+    const pePeer = pad.entry(`P/E: ${t.peerAdjusted}`, pe.peerUsed, 'times', 'input');
+    if (pe.ntm > 0) pad.entry('EPS NTM', pe.ntm, 'money', 'input');
     const peRoe = pad.entry(`P/E: ${t.roeUsed}`, pe.roe, 'rate', 'input');
     const peBlend = pad.entry(`P/E: ${t.blendFlag}`, pe.blended ? 1 : 0, 'whole', 'input');
-    const pbPeer = pad.entry(`P/B: ${t.peerMedian}`, pb.peer, 'times', 'input', t.peerNote);
+    const spotPeer = pad.entry(`P/B: ${t.peerMedian}`, pb.peer, 'times', 'input', t.peerNote);
+    const bookNtm = pad.entry('BVPS NTM', pb.bookNtm || null, 'money', 'input');
+    const pbNtm = pad.entry('P/B NTM · ' + t.peers, pb.peerNtm || null, 'times', 'input');
+    const comparable = pad.entry(`P/B: ${t.peerAdjusted}`, f`IF(AND(${pbNtm}>0,${bookNtm}>0,${bvps}>0),${pbNtm}*${bookNtm}/${bvps},${spotPeer})`, 'times');
+    const historical = pad.entry('P/B · ' + t.historicalMedian, pb.historic || null, 'times', 'data');
+    const pbPeer = pad.entry('P/B · ' + t.peerAdjusted + ' (80/20)', f`IF(AND(${historical}>0,${comparable}>0),0.8*${comparable}+0.2*${historical},${comparable})`, 'times');
     const pbRoe = pad.entry(`P/B: ${t.roeUsed}`, pb.roe, 'rate', 'input');
     const pbBlend = pad.entry(`P/B: ${t.blendFlag}`, pb.blended ? 1 : 0, 'whole', 'input');
     pad.gap();
@@ -119,7 +125,7 @@ function assumptionsSheet(book: ExcelJS.Workbook, report: Report, t: ReportText)
 
     return {
         price, shares, eps, bvps, ke, wacc, tax, growth, terminal, stable, years, operating, capex, depreciation, interest, profit,
-        cash, investments, minority, debt, epsUsed, pePeer, peForward, peRoe, peBlend, pbPeer, pbRoe, pbBlend, weights, weightTotal, dcfOn,
+        cash, investments, minority, debt, epsUsed, pePeer, peRoe, peBlend, pbPeer, pbRoe, pbBlend, weights, weightTotal, dcfOn,
     };
 }
 
@@ -228,7 +234,7 @@ function multiplesSheet(book: ExcelJS.Workbook, report: Report, t: ReportText, a
     const blend = (justified: Ref, peer: Ref) => f`IF(${justified}>0,IF(${peer}>0,0.6*${justified}+0.4*${peer},${justified}),${peer})`;
 
     pad.section('P/E');
-    const peerPe = pad.entry(t.peerForward, f`IF(${a.peForward}=1,${a.pePeer}/(1+MAX(0,${a.growth})),${a.pePeer})`, 'times');
+    const peerPe = pad.entry(t.peerAdjusted, f`${a.pePeer}`, 'times');
     // Payout in each stage is 1 − g/ROE; g₁ for the projection years, then the stable rate.
     const ratio = f`((1+${a.growth})/(1+${a.ke}))`.formula;
     const stage1 = f`MAX(0,MIN(1,1-${a.growth}/${a.peRoe}))/(1+${a.ke})*IF(ABS(${ratio}-1)<0.000000001,${a.years},(1-${ratio}^${a.years})/(1-${ratio}))`.formula;
@@ -369,14 +375,16 @@ function summarySheet(pad: Pad, report: Report, t: ReportText, a: Assumptions, d
     pad.section(t.scenarios);
     pad.heads([t.units.perShare, ...CASES.map(name => t.cases[name])]);
     const multipleRow = pad.row;
-    pad.label(t.caseMultiple);
-    [0.9, 1, 1.1].forEach((factor, i) => pad.set(multipleRow, i + 2, factor, 'times', 'input'));
-    pad.row++;
+    for (const field of ['peFactor', 'pbFactor'] as const) {
+        pad.label(`${field === 'peFactor' ? 'P/E' : 'P/B'} · ${t.caseMultiple}`);
+        report.cases.forEach((entry, i) => pad.set(pad.row, i + 2, entry[field], 'times', 'input'));
+        pad.row++;
+    }
     const caseStart = pad.row;
     for (const line of report.lines) {
         pad.label(t.models[line.key]);
         CASES.forEach((name, i) => {
-            const factor = `${letter(i + 2)}${multipleRow}`;
+            const factor = `${letter(i + 2)}${multipleRow + (line.key === 'justified_pb' ? 1 : 0)}`;
             const value = line.key === 'fcfe' || line.key === 'fcff' ? f`${dcf.scenario[line.key][name]}`
                 : line.key === 'graham' ? f`${values.graham}` : f`${values[line.key]}*${factor}`;
             pad.set(pad.row, i + 2, value);

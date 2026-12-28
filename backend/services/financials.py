@@ -6,6 +6,7 @@ Mapping is handled in frontend via config/vci_field_codes.json.
 """
 
 import sqlite3
+from statistics import median
 import logging
 from typing import Optional
 
@@ -140,6 +141,11 @@ def _financial_components(income: list[dict], cashflow: list[dict], source: str)
     repayments = -abs(total(cashflow, 'cfa30'))
     return {
         'net_income': net_income,
+        'operating_ebitda': (
+            total(income, 'isa5') - abs(total(income, 'isa9')) - abs(total(income, 'isa10')) + depreciation
+            if income and cashflow and all(r.get('cfa2') is not None for r in cashflow)
+            and all(r.get(k) is not None for r in income for k in ('isa5', 'isa9', 'isa10')) else None
+        ),
         # Whole group, before minority owners: the basis operating cash flow uses.
         'group_net_income': total(income, 'isa20') or net_income,
         'period_year': income[0]['year_report'] if income else None,
@@ -157,7 +163,7 @@ def _financial_components(income: list[dict], cashflow: list[dict], source: str)
     }
 
 
-_INCOME_COMPONENTS = 'isa20, isa22, isa8'
+_INCOME_COMPONENTS = 'isa20, isa22, isa8, isa5, isa9, isa10'
 _CASHFLOW_COMPONENTS = 'cfa2, cfa18, cfa19, cfa20, cfa29, cfa30'
 
 
@@ -262,7 +268,7 @@ def load_parent_equity(symbol: str) -> float | None:
 
 
 def load_normalized_roe(symbol: str, trailing_income: float, parent_equity: float | None, years: int = 4) -> float | None:
-    """Through-cycle ROE: total parent profit over total parent equity.
+    """Through-cycle ROE: median attributable return on equity across periods.
 
     Covers the trailing year and up to ``years`` fiscal years, so one peak or
     trough does not set the earning power. None with fewer than three periods.
@@ -290,7 +296,7 @@ def load_normalized_roe(symbol: str, trailing_income: float, parent_equity: floa
     periods.append((float(trailing_income), float(parent_equity)))
     if len(periods) < 3:
         return None
-    return sum(profit for profit, _ in periods) / sum(equity for _, equity in periods)
+    return median(profit / equity for profit, equity in periods)
 
 
 def load_latest_balance_sheet_components(symbol: str) -> dict:

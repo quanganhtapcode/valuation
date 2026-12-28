@@ -123,7 +123,8 @@ export function valuationBridge(report: Report) {
         const amount = earnings ? pe.eps : bvps;
         const multiple = earnings ? pe.used : pb.used;
         if (!(amount > 0 && multiple > 0) || Math.abs(amount * multiple - value) > 1) continue;
-        const metric = earnings ? 'EPS' : 'BVPS';
+        const metric = earnings ? (pe.basis === 'eps_cycle_ntm' || pe.basis === 'eps_mid_cycle' ? reportText[lang].epsBasis[pe.basis]
+            : pe.forward ? 'EPS NTM' : 'EPS TTM') : 'BVPS';
         notes.push(fill(copy.multiple, {
             name: earnings ? 'P/E' : 'P/B', metric, weight: n.percent(share),
             amount: n.money(amount), multiple: n.exact(multiple), value: n.money(value),

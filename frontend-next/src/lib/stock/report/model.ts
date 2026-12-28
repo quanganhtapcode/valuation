@@ -103,7 +103,8 @@ export function buildReport({ symbol, name, lang, result, weights, history, date
         return {
             key, value, upside: change(value), values: caseValues,
             growth: num(a.growth), terminal: num(a.terminal_growth), ke: num(a.required_return),
-            wacc: num(a.wacc), multiple: num(a.multiple_factor, 1),
+            wacc: num(a.wacc), peFactor: num(a.pe_factor, num(a.multiple_factor, 1)),
+            pbFactor: num(a.pb_factor, num(a.multiple_factor, 1)),
         };
     });
 
@@ -182,10 +183,15 @@ export function buildReport({ symbol, name, lang, result, weights, history, date
         dcf: { fcfe: dcfOf('fcfe'), fcff: dcfOf('fcff') },
         pe: {
             eps: num(pe.eps_metric_used), basis: String(pe.eps_metric_label ?? 'eps_ttm'), peer: num(pe.peer_median_pe),
+            ntm: num(pe.eps_ntm, pe.eps_metric_label === 'eps_ntm_proxy' ? num(pe.eps_metric_used) : 0),
+            estimated: pe.eps_metric_label === 'eps_ntm_proxy' || !!pe.partial_forecast_weight,
+            peerUsed: num(pe.peer_pe_used, num(pe.peer_median_pe)),
             forward: pe.peer_pe_is_forward === true, roe: num(pe.roe_used_pct) / 100, justified: num(pe.fundamental_pe),
             blended: pe.fundamental_applies === true, used: num(pe.pe_used), count: num(pePeers.count),
         },
         pb: {
+            peerUsed: num(pb.peer_pb_used, num(pb.peer_median_pb)),
+            historic: num(pb.historical_pb), bookNtm: num(pb.bvps_ntm), peerNtm: num(pb.peer_pb_ntm),
             peer: num(pb.peer_median_pb), roe: num(pb.roe_used), justified: num(pb.fundamental_pb),
             blended: pb.fundamental_applies === true, used: num(pb.pb_used), count: num(pbPeers.count),
         },

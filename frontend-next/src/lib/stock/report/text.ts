@@ -45,9 +45,9 @@ const vi = {
     plusInvestments: 'Cộng: đầu tư dài hạn', lessMinority: 'Trừ: lợi ích cổ đông thiểu số', lessDebt: 'Trừ: nợ vay', equityValue: 'Giá trị vốn cổ phần', fades: 'Giảm dần từ g₁ về gₙ', support: 'Bảng tính phụ cho kịch bản và độ nhạy', rate: 'Lãi suất',
     terminalShare: 'Tỷ trọng giá trị cuối kỳ',
 
-    epsUsed: 'EPS dùng định giá', epsBasis: { vci_analyst_eps_ntm: 'EPS 12 tháng tới theo ước tính bên ngoài', eps_ntm_proxy: 'EPS 4 quý gần nhất × (1 + g₁)', eps_ttm: 'EPS 4 quý gần nhất' },
+    epsUsed: 'EPS dùng định giá', historicalMedian: 'Trung vị lịch sử', peerAdjusted: 'Hệ số ngành đã điều chỉnh', epsBasis: { eps_ntm_partial: 'EPS dự phóng một phần và ước tính', eps_mid_cycle: 'EPS giữa chu kỳ', eps_cycle_ntm: 'EPS chu kỳ và dự phóng', vci_analyst_eps_ntm: 'EPS 12 tháng tới theo ước tính bên ngoài', eps_ntm_proxy: 'EPS 4 quý gần nhất × (1 + g₁)', eps_ttm: 'EPS 4 quý gần nhất' },
     peerMedian: 'Trung vị ngành', peerForward: 'Trung vị ngành quy về EPS 12 tháng tới', forwardFlag: 'Dùng EPS 12 tháng tới (1 = có)', roe: 'ROE', roeUsed: 'ROE dùng tính', justified: 'Bội số hợp lý theo ROE',
-    blendFlag: 'Kết hợp bội số theo ROE (1 = có)', multipleUsed: 'Bội số dùng', multipleNote: '60% theo ROE + 40% trung vị ngành', peNote: 'Hai giai đoạn, tỷ lệ chi trả = 1 − g/ROE, tối đa 40 lần', pbNote: '(ROE − g)/(Ke − g), tối đa 8 lần',
+    blendFlag: 'Kết hợp bội số theo ROE (1 = có)', multipleUsed: 'Bội số dùng', multipleNote: '60% theo ROE + 40% hệ số tham chiếu nếu đủ dữ liệu', peNote: 'Hai giai đoạn, tỷ lệ chi trả = 1 − g/ROE, tối đa 40 lần', pbNote: '(ROE − g)/(Ke − g), tối đa 8 lần',
     grahamNote: '√(22,5 × EPS × giá trị sổ sách)', peers: 'Doanh nghiệp cùng ngành', peersCut: 'Danh sách rút gọn. Mô hình dùng trung vị của toàn bộ nhóm so sánh.', symbol: 'Mã', peerCount: 'Số doanh nghiệp so sánh', median: 'Trung vị danh sách',
     peerNote: 'Trung vị nhóm cùng quy mô, kéo về trung vị toàn ngành', caseMultiple: 'Hệ số bội số',
 
@@ -146,9 +146,9 @@ const en: ReportText = {
     plusInvestments: 'Plus: long-term investments', lessMinority: 'Less: minority interest', lessDebt: 'Less: borrowings', equityValue: 'Equity value', fades: 'Fades from g₁ to gₙ', support: 'Workings for scenarios and sensitivity', rate: 'Rate',
     terminalShare: 'Terminal value share',
 
-    epsUsed: 'EPS used', epsBasis: { vci_analyst_eps_ntm: 'Next-12-month EPS from external forecasts', eps_ntm_proxy: 'EPS of last four quarters × (1 + g₁)', eps_ttm: 'EPS of last four quarters' },
+    epsUsed: 'EPS used', historicalMedian: 'Historical median', peerAdjusted: 'Adjusted peer multiple', epsBasis: { eps_ntm_partial: 'Partial forecast and estimated EPS', eps_mid_cycle: 'Mid-cycle EPS', eps_cycle_ntm: 'Cycle and forecast EPS', vci_analyst_eps_ntm: 'Next-12-month EPS from external forecasts', eps_ntm_proxy: 'EPS of last four quarters × (1 + g₁)', eps_ttm: 'EPS of last four quarters' },
     peerMedian: 'Industry median', peerForward: 'Industry median on next-12-month EPS', forwardFlag: 'Use next-12-month EPS (1 = yes)', roe: 'ROE', roeUsed: 'ROE used', justified: 'Multiple justified by ROE',
-    blendFlag: 'Blend in ROE-based multiple (1 = yes)', multipleUsed: 'Multiple used', multipleNote: '60% ROE-based + 40% industry median', peNote: 'Two stages, payout = 1 − g/ROE, at most 40x', pbNote: '(ROE − g)/(Ke − g), at most 8x',
+    blendFlag: 'Blend in ROE-based multiple (1 = yes)', multipleUsed: 'Multiple used', multipleNote: '60% ROE-based + 40% reference when both available', peNote: 'Two stages, payout = 1 − g/ROE, at most 40x', pbNote: '(ROE − g)/(Ke − g), at most 8x',
     grahamNote: '√(22.5 × EPS × book value)', peers: 'Industry peers', peersCut: 'Shortened list. The model uses the median of the whole peer group.', symbol: 'Ticker', peerCount: 'Companies compared', median: 'Median of this list',
     peerNote: 'Median of similar-sized peers, pulled toward the full industry', caseMultiple: 'Multiple factor',
 
@@ -245,9 +245,9 @@ const cn: ReportText = {
     plusInvestments: '加：长期投资', lessMinority: '减：少数股东权益', lessDebt: '减：借款', equityValue: '股权价值', fades: '由 g₁ 逐步降至 gₙ', support: '情景与敏感性的辅助计算', rate: '利率',
     terminalShare: '终值占比',
 
-    epsUsed: '估值所用 EPS', epsBasis: { vci_analyst_eps_ntm: '外部预测的未来 12 个月 EPS', eps_ntm_proxy: '最近四季 EPS × (1 + g₁)', eps_ttm: '最近四季 EPS' },
+    epsUsed: '估值所用 EPS', historicalMedian: '历史中位数', peerAdjusted: '调整后行业倍数', epsBasis: { eps_ntm_partial: '部分预测和估算 EPS', eps_mid_cycle: '周期中值 EPS', eps_cycle_ntm: '周期与预测 EPS', vci_analyst_eps_ntm: '外部预测的未来 12 个月 EPS', eps_ntm_proxy: '最近四季 EPS × (1 + g₁)', eps_ttm: '最近四季 EPS' },
     peerMedian: '行业中位数', peerForward: '按未来 12 个月 EPS 换算的行业中位数', forwardFlag: '使用未来 12 个月 EPS（1 = 是）', roe: 'ROE', roeUsed: '所用 ROE', justified: '由 ROE 推算的倍数',
-    blendFlag: '结合 ROE 倍数（1 = 是）', multipleUsed: '所用倍数', multipleNote: '60% ROE 推算 + 40% 行业中位数', peNote: '两阶段，派息率 = 1 − g/ROE，最高 40 倍', pbNote: '(ROE − g)/(Ke − g)，最高 8 倍',
+    blendFlag: '结合 ROE 倍数（1 = 是）', multipleUsed: '所用倍数', multipleNote: '60% ROE 推算 + 40% 参考倍数', peNote: '两阶段，派息率 = 1 − g/ROE，最高 40 倍', pbNote: '(ROE − g)/(Ke − g)，最高 8 倍',
     grahamNote: '√(22.5 × EPS × 每股净资产)', peers: '同行公司', peersCut: '列表已缩短。模型使用整个对比组的中位数。', symbol: '代码', peerCount: '对比公司数', median: '列表中位数',
     peerNote: '规模相近同行的中位数，并向全行业中位数靠拢', caseMultiple: '倍数系数',
 

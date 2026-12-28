@@ -1,10 +1,15 @@
 import logging
+from datetime import date
+from statistics import median
 from typing import Dict, Any
+
+from backend.services.valuation_reference import matched_peers
 from backend.db import db_file
 from backend.services.beta import suggest_wacc as _suggest_wacc
 from backend.services.valuation_validation import validate_valuation_request
 from backend.services.valuation_policy import (
     NO_CASHFLOW_MODELS,
+    GROWTH_POLICY,
     build_valuation_policy,
     sector_archetype,
     suggest_growth,
@@ -69,9 +74,18 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     is_bank = bool(inputs.get('is_bank', False))
     analyst_forecast = inputs.get('analyst_forecast') or {}
     selected_forecast = analyst_forecast.get('selected') or {}
+    # If coverage ends this year, retain its remaining months and use the
+    # sector baseline for the uncovered months. Never call this full coverage.
+    partial = selected_forecast.get('remaining_weight')
+    if not selected_forecast.get('blend') and not partial:
+        selected_forecast = {}
     forecast_eps = _to_float(selected_forecast.get('eps'))
     forecast_roe_pct = _to_float(selected_forecast.get('roe'))
     forecast_profit_growth_pct = _to_float(selected_forecast.get('profit_growth'), float('nan'))
+    if partial:
+        # A partial-year forecast cannot stand in for full-year ROE or growth.
+        forecast_roe_pct = 0.0
+        forecast_profit_growth_pct = float('nan')
 
     # Assumptions
     projection_years = int(_to_float(request_data.get('projectionYears'), 5))
@@ -201,8 +215,21 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     # Peer P/E is on trailing profit. Companies valued on next-year EPS need
     # the forward equivalent, or a year of growth is counted twice.
     use_forward_eps = archetype in {'technology', 'general', 'utility'} | NO_CASHFLOW_MODELS
+    if partial:
+        proxy = eps * (1 + growth)
+        forecast_eps = (partial * forecast_eps + (1 - partial) * proxy
+                        if forecast_eps > 0 and proxy > 0 else 0.0)
     peer_pe = float(industry_median_pe or 0.0)
-    peer_pe_used = peer_pe / (1.0 + max(0.0, growth)) if use_forward_eps else peer_pe
+    references = matched_peers(comparable_rows, date.today()) if use_forward_eps or forecast_eps > 0 else {}
+    pe_factor = references.get('pe', {}).get('factor')
+    if use_forward_eps:
+        # A sparse sector uses its own long-run assumption, independent of the
+        # issuer's growth override. Otherwise the EPS growth cancels exactly.
+        peer_pe_used = peer_pe * (pe_factor or 1 / (1 + GROWTH_POLICY[archetype][0]))
+        peer_basis = 'matched_ntm' if pe_factor else 'sector_growth_proxy'
+    else:
+        peer_pe_used = peer_pe
+        peer_basis = 'trailing'
     pe_used = peer_pe_used
     pb_used = float(industry_median_pb) if industry_median_pb is not None else 0.0
 
@@ -235,13 +262,22 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     else:
         pe_method = 'icb_peer_median' if pe_used > 0 else 'unavailable'
 
-    # Operating businesses are valued on next-twelve-month earnings. Property
-    # and cyclical forecasts are unreliable, so those keep trailing EPS with
-    # trailing peer multiples; their through-cycle ROE enters through P/B.
+    # For lumpy earnings, give equal weight to sustainable and recent earnings.
+    # Translate forward EPS to the trailing peer basis before combining them.
     normalized_roe = inputs.get('normalized_roe')
-    if use_forward_eps and forecast_eps > 0:
+    cycle_forecast = False
+    if (archetype in {'cyclical', 'real_estate'} and eps > 0 and bvps > 0
+            and normalized_roe is not None and normalized_roe > 0):
+        # Avoid capitalising a single project handover or a peak year forever.
+        cycle_forecast = bool(not partial and forecast_eps > 0 and pe_factor)
+        if cycle_forecast:
+            peer_basis = 'cycle_matched_ntm'
+        recent = forecast_eps * pe_factor if cycle_forecast else eps
+        eps_for_pe = 0.5 * (bvps * normalized_roe + recent)
+        pe_metric_label = 'eps_cycle_ntm' if cycle_forecast else 'eps_mid_cycle'
+    elif use_forward_eps and forecast_eps > 0:
         eps_for_pe = float(forecast_eps)
-        pe_metric_label = 'vci_analyst_eps_ntm'
+        pe_metric_label = 'eps_ntm_partial' if partial else 'vci_analyst_eps_ntm'
     elif use_forward_eps and eps > 0:
         eps_for_pe = float(eps * (1.0 + growth))
         pe_metric_label = 'eps_ntm_proxy'
@@ -255,6 +291,19 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     # through-cycle ROE. ROE at or below g gives zero, which is a real result
     # and still blended; falling back to the peer median there would value a
     # weak company above a slightly better one.
+    # The Gordon multiple applies to current book. Match forward book only
+    # with a forward peer multiple, then express that leg per unit of book today.
+    forecast_book = 0.0 if partial else _to_float(selected_forecast.get('bvps'))
+    pb_factor = references.get('pb', {}).get('factor')
+    forward_pb = bool(archetype in NO_CASHFLOW_MODELS and pb_factor and forecast_book > 0 and bvps > 0)
+    if forward_pb:
+        pb_used *= pb_factor * forecast_book / bvps
+    history = inputs.get('ratio_history') or {}
+    book_history = history.get('pb', {})
+    historic_pb = book_history.get('median') if book_history.get('count', 0) >= 12 else None
+    if historic_pb and pb_used > 0:
+        pb_used = 0.8 * pb_used + 0.2 * historic_pb
+    peer_pb_used = pb_used
     pb_roe = roe_decimal if archetype in NO_CASHFLOW_MODELS else float(normalized_roe or 0.0)
     pb_roe_known = pb_roe != 0.0
     pb_fundamental_applies = pb_roe_known and required_return > stable_growth
@@ -264,7 +313,7 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         justified_pb_fundamental = max(0.0, min(justified_pb_fundamental, 8.0))
     if pb_fundamental_applies and pb_used > 0:
         pb_used = 0.60 * justified_pb_fundamental + 0.40 * pb_used
-        pb_method = '60% justified_pb_roe + 40% icb_peer_median'
+        pb_method = '60% justified_pb_roe + 40% adjusted_pb_reference'
     elif justified_pb_fundamental > 0:
         pb_used = justified_pb_fundamental
         pb_method = 'justified_pb_roe'
@@ -383,6 +432,17 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
     debt_per_share = per_share('total_debt')
     fcfe_bridge = cash_per_share + investments_per_share - minority_per_share
     fcff_bridge = fcfe_bridge - debt_per_share
+    # Independent cross-check only. A negative cash-flow base is not evidence
+    # that expansion capex can be removed from future cash flows.
+    ev_check = None
+    ev_history = history.get('ev_to_ebitda', {})
+    ebitda = [period['operating_ebitda'] for period in base_periods if period.get('operating_ebitda') is not None]
+    if (archetype == 'cyclical' and ev_history.get('count', 0) >= 12
+            and len(ebitda) >= 2 and median(ebitda) > 0 and shares_outstanding > 0):
+        multiple = ev_history['median']
+        ev_check = {'multiple': multiple, 'normalized_ebitda': median(ebitda),
+                    'value': max(0.0, multiple * median(ebitda) / shares_outstanding + fcff_bridge),
+                    'weight': 0}
     fcfe_operating_value = fcfe_value
     fcfe_value = max(0.0, fcfe_operating_value + fcfe_bridge) if fcfe_base_per_share > 0 else 0.0
     fcff_value = max(0.0, fcff_enterprise_value + fcff_bridge) if fcff_base_per_share > 0 else 0.0
@@ -486,6 +546,8 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
         required_return=float(required_return),
         wacc=float(wacc),
         current_price=float(current_price),
+        pb_roe=pb_roe if pb_fundamental_applies else None,
+        pb_peer=peer_pb_used,
     )
 
     quality = None
@@ -634,6 +696,9 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
             'justified_pe': {
                 'eps_ttm': float(eps),
                 'eps_metric_used': float(eps_for_pe),
+                'eps_ntm': forecast_eps if forecast_eps > 0 else None,
+                'partial_forecast_weight': partial,
+                'cycle_eps': bvps * normalized_roe if pe_metric_label in {'eps_mid_cycle', 'eps_cycle_ntm'} else None,
                 'eps_metric_label': pe_metric_label,
                 'eps_source': inputs['eps_source'],
                 'roe_used_pct': float(roe_pct_used),
@@ -641,6 +706,8 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'pe_used': float(pe_used),
                 'peer_median_pe': float(peer_pe),
                 'peer_pe_used': float(peer_pe_used),
+                'peer_basis': peer_basis,
+                'matched_peers': references.get('pe', {}),
                 'peer_pe_is_forward': bool(use_forward_eps),
                 'normalized_roe': float(normalized_roe) if normalized_roe is not None else None,
                 'fundamental_applies': archetype in {'technology', 'general', 'utility'},
@@ -655,6 +722,12 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
                 'bvps_source': inputs['bvps_source'],
                 'pb_used': float(pb_used),
                 'peer_median_pb': float(industry_median_pb or 0.0),
+                'peer_pb_used': peer_pb_used,
+                'historical_pb': historic_pb if peer_pb_used > 0 else None,
+                'peer_pb_ntm': (industry_median_pb or 0) * pb_factor if forward_pb else None,
+                'bvps_ntm': forecast_book or None,
+                'peer_basis': 'matched_ntm' if forward_pb else 'current',
+                'matched_peers': references.get('pb', {}),
                 'fundamental_applies': bool(pb_fundamental_applies),
                 'roe_used': float(pb_roe),
                 'fundamental_pb': float(justified_pb_fundamental),
@@ -752,7 +825,9 @@ def calculate_valuation(symbol: str, request_data: dict) -> dict:
             'eps_growth_suggestion': inputs.get('eps_growth_suggestion'),
             'growth_suggestion': growth_suggestion,
             'analyst_forecast': analyst_forecast,
-            'forecast_eps_used_for_pe': float(forecast_eps) if forecast_eps > 0 else None,
+            'ratio_history': history,
+            'ev_ebitda_check': ev_check,
+            'forecast_eps_used_for_pe': float(forecast_eps) if cycle_forecast or pe_metric_label in {'vci_analyst_eps_ntm', 'eps_ntm_partial'} else None,
             'forecast_roe_used': float(forecast_roe_pct) if forecast_roe_pct > 0 else None,
             'growth_used': float(round(growth * 100, 2)),
             'wacc_used': float(round(wacc * 100, 2)),

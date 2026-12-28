@@ -334,17 +334,17 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
     }
     const closes = extras.prices.map(row => row.close);
     const forecast = extras.forecasts.filter(row => row.forecast);
-    const nextEps = forecast.length && report.pe.basis !== 'eps_ttm' ? report.pe.eps : forecast[0]?.eps ?? 0;
+    const nextEps = report.pe.ntm;
     const keyData: [string, string][] = [
         [`${t.marketCap} (${t.units.billion})`, n.money(report.marketCap / 1e9)],
         [p.trailingPe, report.eps > 0 ? n.times(price / report.eps) : '—'],
-        [p.forwardPe, nextEps > 0 ? n.times(price / nextEps) : '—'],
+        [report.pe.estimated ? { vi: 'P/E NTM ước tính', en: 'Est. P/E NTM', cn: '预期 P/E NTM' }[lang] : 'P/E NTM', nextEps > 0 ? n.times(price / nextEps) : '—'],
         [p.priceBook, report.bvps > 0 ? n.exact(price / report.bvps) : '—'],
         [t.eps, n.money(report.eps)],
         [t.bvps, n.money(report.bvps)],
         ['ROE', report.eps && report.bvps > 0 ? n.percent(report.eps / report.bvps) : '—'],
     ];
-    const dividend = forecast[0]?.dividendYield;
+    const dividend = forecast.find(row => row.year === report.date.getFullYear())?.dividendYield;
     if (dividend) keyData.push([p.dividend, n.percent(dividend)]);
     if (closes.length > 20) keyData.push(
         [p.yearRange, `${n.money(Math.max(...closes))} / ${n.money(Math.min(...closes))}`],
@@ -436,6 +436,7 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
             { cells: [p.profitGrowth, ...profitGrowth.map(value => show(value, n.signed))], colors: signedColors(profitGrowth) },
             ...(revenueGrowth.some(value => value !== null) ? [{ cells: [p.revenueGrowth, ...revenueGrowth.map(value => show(value, n.signed))], colors: signedColors(revenueGrowth) }] : []),
             { cells: ['ROE', ...years.map(row => show(row.roe, n.percent))] },
+            { cells: ['P/B', ...years.map(row => (row.bvps && row.bvps > 0 && price > 0 ? n.exact(price / row.bvps) : '—'))] },
             { cells: [p.peAtPrice, ...years.map(row => (row.eps > 0 && price > 0 ? n.times(price / row.eps) : '—'))] },
         ]);
         paper.paragraph(p.forecastNote, { size: 7.5, color: SOFT, width: INNER - chartWidth - 20 });
@@ -549,7 +550,8 @@ export function buildPdf(report: Report, extras: Extras, fonts: Fonts): jsPDF {
             row(t.growthTerminal.replace(/ ?\(.*\)/, ''), entry => n.percent(entry.terminal)),
             row(t.ke, entry => n.percent(entry.ke)),
             ...(report.dcf.fcff.applicable ? [row(t.wacc, entry => n.percent(entry.wacc))] : []),
-            row(t.caseMultiple, entry => n.exact(entry.multiple)),
+            row(`P/E · ${t.caseMultiple}`, entry => n.exact(entry.peFactor)),
+            row(`P/B · ${t.caseMultiple}`, entry => n.exact(entry.pbFactor)),
             row(`${t.fair} (${t.units.vnd})`, entry => (entry.value > 0 ? n.money(entry.value) : '—'), true),
             row(t.upside, entry => (entry.value > 0 ? n.signed(entry.upside) : '—')),
         ]);

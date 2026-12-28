@@ -212,10 +212,27 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
 
     const finalUpside = getUpside(weightedAvg);
 
+    const calc = result?.export?.calculation;
+    const pe = calc?.justified_pe as { eps_metric_label: string; eps_metric_used: number; pe_used: number } | undefined;
+    const pb = calc?.justified_pb as { bvps: number; pb_used: number; bvps_ntm?: number } | undefined;
+    const ev = result?.inputs?.ev_ebitda_check as { multiple: number; value: number } | undefined;
+    const ratios = result?.inputs?.ratio_history as {
+        start?: string; end?: string; pe?: { median?: number }; pb?: { median?: number };
+    } | undefined;
+    const labels = {
+        vi: { reference: 'Tham khảo, trọng số 0%', cycle: 'EPS giữa chu kỳ', mix: 'EPS chu kỳ và dự phóng', history: 'Trung vị lịch sử', proxy: 'EPS NTM ước tính' },
+        en: { reference: 'Reference only, 0% weight', cycle: 'Mid-cycle EPS', mix: 'Cycle and forecast EPS', history: 'Historical median', proxy: 'Estimated NTM EPS' },
+        cn: { reference: '仅供参考，权重 0%', cycle: '周期中值 EPS', mix: '周期与预测 EPS', history: '历史中位数', proxy: '估算 NTM EPS' },
+    }[lang];
+    const epsName = pe?.eps_metric_label === 'eps_mid_cycle' ? labels.cycle
+        : pe?.eps_metric_label === 'eps_cycle_ntm' ? labels.mix
+            : (pe?.eps_metric_label === 'eps_ntm_proxy' || pe?.eps_metric_label === 'eps_ntm_partial') ? labels.proxy
+                : pe?.eps_metric_label === 'eps_ttm' ? 'EPS TTM' : 'EPS NTM';
+    const times = (v?: number) => v && v > 0 ? v.toFixed(2) + '×' : '—';
     const scenarios = result?.scenarios || null;
 
     const calcScenarioWeightedAvg = (scenario: NonNullable<ValuationResult['scenarios']>['base']) =>
-        weightedValuation(scenario?.valuations, getModelWeights());
+        weightedValuation(scenario?.valuations, getModelWeights(), true);
 
     const scenarioRows = scenarios
         ? [
@@ -365,7 +382,11 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                                 {(Object.keys(models) as ModelKey[]).map(key => {
                                     const model = models[key];
-                                    const formula = text.formulas[key];
+                                    const formula = key === 'justified_pe' && pe?.pe_used && pe.eps_metric_used > 0
+                                        ? `${epsName} ${fmt(pe.eps_metric_used)} × ${pe.pe_used.toFixed(2)}`
+                                        : key === 'justified_pb' && pb?.pb_used && pb.bvps > 0
+                                            ? `BVPS ${fmt(pb.bvps)} × ${pb.pb_used.toFixed(2)}`
+                                            : text.formulas[key];
                                     const available = isModelAvailable(key, result, isBank);
                                     const value = available ? Number(result.valuations?.[key] || 0) : 0;
                                     return (
@@ -391,6 +412,16 @@ const ValuationTab: React.FC<ValuationTabProps> = ({ symbol, currentPrice, isBan
                                 })}
                             </tbody>
                         </DataTable>
+                        {ev && ev.value > 0 && (
+                            <p className={`mt-3 px-4 text-xs tabular-nums sm:px-5 ${mutedClass}`}>
+                                EV/EBITDA {times(ev.multiple)} · {fmt(ev.value)} VND ({labels.reference})
+                            </p>
+                        )}
+                        {ratios?.start && ratios.end && (
+                            <p className={`mt-3 px-4 text-xs tabular-nums sm:px-5 ${mutedClass}`}>
+                                {labels.history} ({ratios.start} – {ratios.end}) · P/E {times(ratios.pe?.median)} · P/B {times(ratios.pb?.median)}
+                            </p>
+                        )}
                     </section>
                 )}
 

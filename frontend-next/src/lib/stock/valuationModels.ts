@@ -33,13 +33,14 @@ export function reconcileModelSelection<T extends Selection>(
 
 export function weightedValuation(
     values: Partial<Record<ModelKey, number>> | undefined, weights: Partial<Record<ModelKey, number>>,
+    keepZeroValues = false,
 ): number {
     let sum = 0;
     let total = 0;
     for (const key of VALUATION_MODEL_KEYS) {
         const value = Number(values?.[key]);
         const weight = Number(weights[key]);
-        if (Number.isFinite(value) && value > 0 && Number.isFinite(weight) && weight > 0) {
+        if (Number.isFinite(value) && (value > 0 || (keepZeroValues && value === 0)) && Number.isFinite(weight) && weight > 0) {
             sum += value * weight;
             total += weight;
         }

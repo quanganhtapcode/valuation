@@ -193,7 +193,7 @@ def build_valuation_policy(
     is_leader = bool(percentile is not None and percentile >= 0.75 and cohort_count >= 4)
 
     return {
-        "version": "icb-size-v2",
+        "version": "icb-matched-v3",
         "archetype": archetype,
         "market_cap": float(market_cap),
         "market_cap_tier": tier,
