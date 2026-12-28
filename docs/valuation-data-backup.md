@@ -13,9 +13,12 @@ which files are SQLite snapshots.
 - `runtime/`: operational state files, excluding temporary/lock files.
 
 Nested backup folders, WAL/SHM files and locks are excluded. Empty placeholder
-databases are preserved; nonempty invalid SQLite files fail the backup. Symlinks
-and unexpected secrets in data directories require manual review, never silent
-omission. Source, `.env`, keys, logs and dependencies are not uploaded in these
+databases are preserved; nonempty invalid SQLite files fail the backup. Relative
+symlinks that stay inside their data root, such as `data/stock-reports/current`,
+are listed in the manifest and recreated on restore. Symlinks pointing elsewhere
+and unexpected secrets in data directories fail the backup for manual review.
+Python virtual environments (directories with `pyvenv.cfg`), such as
+`data/stock-reports/tools`, are skipped and must be reinstalled after a restore. Source, `.env`, keys, logs and dependencies are not uploaded in these
 data archives. Private configuration is retained by the separate cross-VPS backup.
 
 ## Daily operation

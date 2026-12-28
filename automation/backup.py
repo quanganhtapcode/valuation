@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import posixpath
 import re
 import shutil
 import sqlite3
@@ -53,13 +54,24 @@ def snapshot_file(source: Path, destination: Path) -> bool:
     return is_sqlite
 
 
+def internal_link_target(path: str, target: str) -> str:
+    """Resolve a relative link lexically; refuse any target outside its data root."""
+    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
+    root = next((s for s in SOURCES if path.startswith(s + '/')), None)
+    if posixpath.isabs(target) or root is None or not resolved.startswith(root + '/'):
+        raise RuntimeError(f'Review data symlink before backing it up: {path} -> {target}')
+    return resolved
+
+
 def collect_files(root: Path):
-    """Only include selected data roots, never source code or environment files."""
+    """Yield files and internal symlinks from the data roots, never source code or secrets."""
     def visit(path: Path):
         if path.is_symlink():
-            raise RuntimeError(f'Review data symlink before backing it up: {path}')
-        if path.is_dir():
-            if path.name in EXCLUDED_DIRS:
+            internal_link_target(path.relative_to(root).as_posix(), os.readlink(path))
+            yield path
+        elif path.is_dir():
+            # Virtual environments are reinstallable and link to the system Python.
+            if path.name in EXCLUDED_DIRS or (path / 'pyvenv.cfg').is_file():
                 return
             for child in sorted(path.iterdir()):
                 yield from visit(child)
@@ -77,12 +89,15 @@ def collect_files(root: Path):
 
 def create_archive(root: Path, archive: Path, stage: Path) -> dict:
     manifest = {'format': 1, 'created_utc': datetime.now(timezone.utc).isoformat(),
-                'sources': list(SOURCES), 'files': []}
+                'sources': list(SOURCES), 'files': [], 'symlinks': []}
     result = subprocess.run(['git', '-C', str(root), 'rev-parse', 'HEAD'],
                             capture_output=True, text=True)
     manifest['source_commit'] = result.stdout.strip() if result.returncode == 0 else None
     for source in collect_files(root):
         relative = source.relative_to(root).as_posix()
+        if source.is_symlink():
+            manifest['symlinks'].append({'path': relative, 'target': os.readlink(source)})
+            continue
         destination = stage / 'payload' / relative
         sqlite = snapshot_file(source, destination)
         manifest['files'].append({'path': relative, 'sha256': sha256(destination),
@@ -138,6 +153,21 @@ def verify_archive(archive: Path, restore: Path) -> dict:
             seen.add(member.name)
         if seen != set(expected):
             raise RuntimeError('Backup is missing files')
+    # Links live in the manifest and are created last, so no file is written through one.
+    # Archives made before links were supported have no such list.
+    payload = restore / 'payload'
+    for link in manifest.get('symlinks', []):
+        pure = PurePosixPath(link['path'])
+        if pure.is_absolute() or '..' in pure.parts:
+            raise RuntimeError('Unsafe archive symlink')
+        internal_link_target(link['path'], link['target'])
+        path = payload.joinpath(*pure.parts)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.symlink_to(link['target'])
+    for link in manifest.get('symlinks', []):
+        path = payload / link['path']
+        if not path.exists() or not path.resolve().is_relative_to(payload.resolve()):
+            raise RuntimeError(f'Restored symlink has no valid target: {link["path"]}')
     return manifest
 
 
