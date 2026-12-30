@@ -41,6 +41,7 @@ export interface MarketTakeawaysData {
         url: string;
         source?: string;
         published_at: string;
+        coverage?: number;
     }>;
     headline: string;
     headline_vi?: string;

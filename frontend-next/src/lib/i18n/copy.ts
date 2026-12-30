@@ -142,7 +142,8 @@ const vi = {
         "readTheOriginalArticleForDetails": "Xem bài gốc để đọc chi tiết.",
         "readOriginalArticle": "Đọc bài gốc",
         "sources": "Nguồn",
-        "newsUpdate": "Tin nổi bật {index}"
+        "relatedArticle": "+{count} bài liên quan",
+        "relatedArticles": "+{count} bài liên quan"
     },
     "components_Funds_FundsComparison": {
         "fundComparisonChart": "Biểu đồ so sánh quỹ",
@@ -642,7 +643,8 @@ const en = {
         "readTheOriginalArticleForDetails": "Read the original article for details.",
         "readOriginalArticle": "Read original article",
         "sources": "Sources",
-        "newsUpdate": "News update {index}"
+        "relatedArticle": "+{count} related article",
+        "relatedArticles": "+{count} related articles"
     },
     "components_Funds_FundsComparison": {
         "fundComparisonChart": "Fund comparison chart",
@@ -1142,7 +1144,8 @@ const cn = {
         "readTheOriginalArticleForDetails": "详情请阅读原文。",
         "readOriginalArticle": "阅读原文",
         "sources": "来源",
-        "newsUpdate": "新闻 {index}"
+        "relatedArticle": "另有 {count} 篇相关报道",
+        "relatedArticles": "另有 {count} 篇相关报道"
     },
     "components_Funds_FundsComparison": {
         "fundComparisonChart": "基金对比图",

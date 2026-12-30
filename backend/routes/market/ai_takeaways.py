@@ -23,7 +23,7 @@ def register(market_bp: Blueprint) -> None:
         if request.args.get("compact") == "1":
             # Preserve the full snapshot contract; cards only need source links
             # and the five selected stories, not all 100 article excerpts.
-            source_keys = {"title", "title_en", "title_vi", "url", "source", "published_at", "symbol"}
+            source_keys = {"title", "title_en", "title_vi", "url", "source", "published_at", "symbol", "coverage"}
             news_keys = {"url", "source", "symbol"}
             data = {**{key: value for key, value in data.items() if key != "input_snapshot"},
                     "news_sources": [{key: value for key, value in item.items() if key in source_keys}
