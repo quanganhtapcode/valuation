@@ -150,7 +150,7 @@ Không xóa alias trong cùng đợt chuyển đổi. Trước khi bỏ một UR
 | `from`, `to` | Ngày ISO `YYYY-MM-DD`, bao gồm cả ngày cuối; chỉ dùng cho dữ liệu lịch sử |
 | `symbols` | Tối đa 50 mã, cách nhau bằng dấu phẩy; bắt buộc cho `stock-prices` |
 
-Các ID: `index-valuations`, `index-prices`, `stock-prices`, `daily-ratios`, `companies`, `screener`, `foreign-flow`, `macro-prices`, `news-events`, `fund-nav`, `market-breadth`. `companies` và `screener` là bản mới nhất; không nhận bộ lọc ngày. `foreign-flow` là giao dịch toàn thị trường theo phút, không phải từng cổ phiếu. `macro-prices` chứa chuỗi Yahoo Finance và các mã `ECONOMICS:...` từ TradingView. Độ phủ phụ thuộc dữ liệu đã thu thập; không tự gọi nguồn ngoài hoặc nội suy để lấp ô trống.
+Các ID: `index-valuations`, `index-prices`, `stock-prices`, `daily-ratios`, `companies`, `hose-boards`, `screener`, `foreign-flow`, `macro-prices`, `news-events`, `fund-nav`, `market-breadth`. `companies`, `hose-boards` và `screener` là bản mới nhất; không nhận bộ lọc ngày. `foreign-flow` là giao dịch toàn thị trường theo phút, không phải từng cổ phiếu. `macro-prices` chứa chuỗi Yahoo Finance và các mã `ECONOMICS:...` từ TradingView. Độ phủ phụ thuộc dữ liệu đã thu thập; không tự gọi nguồn ngoài hoặc nội suy để lấp ô trống.
 
 Ví dụ: `/api/exports/market?dataset=stock-prices&symbols=FPT,VCB&from=2026-01-01&to=2026-10-23&format=xlsx`.
 

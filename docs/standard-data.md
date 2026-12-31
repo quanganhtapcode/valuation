@@ -13,7 +13,7 @@ Chạy từ thư mục gốc sau khi các tác vụ nạp dữ liệu hoàn tấ
 
 Lệnh đầu đọc từng SQLite nguồn ở chế độ chỉ đọc. Mỗi nguồn có giao dịch đọc riêng nên thời điểm giữa các nguồn có thể khác nhau. `inventory.copied_at_utc` ghi thời điểm sao chép. Xem ngày giao dịch, kỳ báo cáo và thời điểm lấy dữ liệu để biết độ mới của từng bảng. Bản phân tích được thay thế sau khi kiểm tra số dòng, kiểu dữ liệu, các khóa nghiệp vụ đã khai báo, kỳ báo cáo, ngày, mã sàn và SQLite quick_check. Nếu bước tạo SQLite thất bại, bản trước vẫn còn. Bản Excel được xuất ở bước riêng.
 
-Bộ này gồm 11 nhóm dữ liệu thị trường có trong danh mục tải xuống, báo cáo tài chính, chỉ tiêu, cổ đông và nguồn gốc số liệu. Các bảng quản trị, nhật ký, cache AI, bản sao dự phòng và JSON gốc không thuộc bộ phân tích. Các ứng dụng đang đọc kho gốc tiếp tục dùng kho đó.
+Bộ này gồm 12 nhóm dữ liệu thị trường có trong danh mục tải xuống, báo cáo tài chính, chỉ tiêu, cổ đông và nguồn gốc số liệu. Các bảng quản trị, nhật ký, cache AI, bản sao dự phòng và JSON gốc không thuộc bộ phân tích. Các ứng dụng đang đọc kho gốc tiếp tục dùng kho đó.
 
 ## Quy ước
 

@@ -111,6 +111,16 @@ DATASETS = {
         'ticker,organ_name,en_organ_name,floor,icb_code1,icb_name1,icb_code2,icb_name2,icb_code3,icb_name3,icb_code4,icb_name4,fetched_at',
         symbol_column='ticker',
     ),
+    'hose-boards': Dataset(
+        'Phân bảng HOSE (Prime / Standard)',
+        'HOSE boards (Prime / Standard)',
+        partial(db_file, "company"),
+        'hose_board_list',
+        'ticker,board,organ_name,en_organ_name,icb_name3,fetched_at',
+        symbol_column='ticker',
+        note_vi='Mọi cổ phiếu niêm yết trên HOSE; lọc cột board = PRIME để lấy Bảng Chính.',
+        note_en='Every share listed on HOSE; filter board = PRIME for the Prime Board.',
+    ),
     'screener': Dataset(
         'Bộ lọc cổ phiếu — bản mới nhất',
         'Latest stock screener snapshot',

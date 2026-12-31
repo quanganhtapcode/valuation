@@ -71,6 +71,7 @@ _NAMES = {
     "name organ_name": ("Tên doanh nghiệp tiếng Việt", "Company name in Vietnamese"),
     "name_en en_organ_name": ("Tên doanh nghiệp tiếng Anh", "Company name in English"),
     "exchange": ("Sàn giao dịch", "Stock exchange"),
+    "board": ("Bảng niêm yết HOSE", "HOSE listing board"),
     "floor source_listing_code": ("Mã niêm yết gốc", "Source listing code"),
     "fetched_at fetched_at_utc": ("Thời gian lấy dữ liệu (UTC)", "Retrieval time (UTC)"),
     "marketPrice price_vnd": ("Giá thị trường", "Market price"),

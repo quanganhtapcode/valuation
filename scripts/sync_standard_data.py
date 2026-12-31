@@ -28,8 +28,10 @@ def refresh(conn, path, tables):
         with conn:
             started = datetime.now(timezone.utc).isoformat()
             conn.execute("BEGIN")
+            built = {row[0] for row in conn.execute("SELECT name FROM main.sqlite_master WHERE type='table'")}
             for name, table, fields in tables:
-                count = copy_table(conn, name, table, fields, refresh=True)
+                # A dataset registered after the last full build has no table yet.
+                count = copy_table(conn, name, table, fields, refresh=name in built)
                 if name == "statement_metrics":
                     enrich_labels(conn)
                 conn.execute("INSERT OR REPLACE INTO inventory VALUES (?,?,?,?)",

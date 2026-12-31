@@ -464,6 +464,7 @@ def fetch_and_store(db_path: Path, *, dry_run: bool = False) -> None:
         conn.close()
 
     _refresh_security_master(db_path)
+    _refresh_hose_boards(db_path)
 
     # Regenerate ticker_data.json from the updated canonical universe
     _regenerate_ticker_data(db_path)
@@ -487,6 +488,22 @@ def _refresh_security_master(company_db: Path) -> None:
             f"{(result.stderr or result.stdout).strip()}"
         )
     log.info(result.stdout.strip())
+
+
+def _refresh_hose_boards(company_db: Path) -> None:
+    """Update the Prime / Standard list; on failure the previous one stays."""
+    import subprocess
+    import sys
+
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("hose_boards.py")), "--db", str(company_db)],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode == 0:
+        log.info("HOSE boards refreshed: %s", result.stdout.strip())
+    else:
+        log.warning("HOSE boards not refreshed, keeping the previous list:\n%s", result.stderr)
 
 
 def _regenerate_ticker_data(company_db: Path) -> None:
