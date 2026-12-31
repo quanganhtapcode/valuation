@@ -40,6 +40,16 @@ def current_exchange(value: Any) -> str | None:
     return "HOSE" if exchange == "HNX" and hnx_merged() else exchange
 
 
+# Filled by scripts/fetch/hose_boards.py; empty until its first run.
+HOSE_BOARDS_DDL = """
+    CREATE TABLE IF NOT EXISTS hose_boards (
+        ticker     TEXT PRIMARY KEY,
+        board      TEXT NOT NULL CHECK (board IN ('PRIME', 'STANDARD')),
+        fetched_at TEXT NOT NULL
+    );
+"""
+
+
 def _load_active_exchanges(screening_db_path: str) -> dict[str, str]:
     if not os.path.exists(screening_db_path):
         raise FileNotFoundError(f"Screening DB not found: {screening_db_path}")
@@ -65,6 +75,7 @@ def _load_active_exchanges(screening_db_path: str) -> dict[str, str]:
 
 
 def _ensure_schema(conn: sqlite3.Connection) -> None:
+    conn.executescript(HOSE_BOARDS_DDL)
     conn.executescript(
         """
         CREATE TABLE IF NOT EXISTS security_master (

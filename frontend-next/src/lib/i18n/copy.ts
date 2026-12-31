@@ -580,7 +580,7 @@ const en = {
         "compare": "Compare",
         "selected": "Selected",
         "marketCap": "Market cap",
-        "revenueYoY": "Revenue YoY",
+        "revenueYoY": "Rev. YoY",
         "profitYoY": "Profit YoY",
         "dataSourcesTimestampsMetricGuide": "Data sources, timestamps & metric guide",
         "sourceLocallyStoredVietcapVCIData": "Source: locally stored Vietcap/VCI data; ratios and margins may be supplemented from ratio and financial datasets. Intrinsic values come from the valuation cache.",

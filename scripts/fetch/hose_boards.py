@@ -15,10 +15,14 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import sqlite3
+import sys
 from contextlib import closing
 from pathlib import Path
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from backend.security_master import HOSE_BOARDS_DDL
 
 URL = "https://trading.vietcap.com.vn/api/price/v1/w/priceboard/tickers/price/group"
 BOARDS = ("PRIME", "STANDARD")
@@ -48,14 +52,8 @@ def store_boards(conn: sqlite3.Connection, boards: dict[str, set[str]], fetched_
         raise ValueError("A board came back empty")
     if boards["PRIME"] & boards["STANDARD"]:
         raise ValueError("A share is on both boards")
+    conn.executescript(HOSE_BOARDS_DDL)
     with conn:
-        conn.execute(
-            """CREATE TABLE IF NOT EXISTS hose_boards (
-                   ticker     TEXT PRIMARY KEY,
-                   board      TEXT NOT NULL CHECK (board IN ('PRIME', 'STANDARD')),
-                   fetched_at TEXT NOT NULL
-               )"""
-        )
         stored = dict(conn.execute("SELECT board, COUNT(*) FROM hose_boards GROUP BY board"))
         for board in BOARDS:
             if len(boards[board]) < stored.get(board, 0) * (1 - MAX_DROP):

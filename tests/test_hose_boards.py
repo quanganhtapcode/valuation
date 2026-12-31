@@ -1,3 +1,4 @@
+import contextlib
 import sqlite3
 import tempfile
 import unittest
@@ -5,9 +6,10 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
-from flask import Flask
+from flask import Blueprint, Flask
 
 from backend.routes.market_exports import DATASETS, export_market
+from scripts.fetch import vci_company, vci_screener
 from scripts.fetch.hose_boards import store_boards
 
 
@@ -49,6 +51,43 @@ class HoseBoardTests(unittest.TestCase):
         self.assertEqual(lines[0], "symbol,board,name,name_en,icb_name3,fetched_at_utc")
         self.assertEqual([line.split(",")[:2] for line in lines[1:]],
                          [["FPT", "PRIME"], ["KSV", "STANDARD"], ["VCB", "PRIME"]])
+
+    def test_screener_filters_by_board(self):
+        from backend.routes.market import valuation_chart
+        from backend.security_master import refresh_security_master
+
+        folder = self.path.parent
+        with contextlib.closing(sqlite3.connect(folder / "screening.sqlite")) as db:
+            vci_screener.ensure_schema(db)
+            vci_screener.upsert_items(db, [
+                {"ticker": "FPT", "exchange": "HSX"}, {"ticker": "KSV", "exchange": "HSX"},
+                {"ticker": "BSR", "exchange": "UPCOM"},
+            ], "2026-12-31T00:00:00Z")
+        company = folder / "directory.sqlite"
+        with contextlib.closing(sqlite3.connect(company)) as db:
+            db.executescript(vci_company._COMPANIES_DDL)
+            db.executemany("INSERT INTO companies(ticker, fetched_at) VALUES (?, 'x')", [("FPT",), ("KSV",), ("BSR",)])
+            db.commit()
+        refresh_security_master(str(company), str(folder / "screening.sqlite"))
+        paths = {"screening": folder / "screening.sqlite", "company": company}
+        app, bp = Flask(__name__), Blueprint("market", __name__)
+        with (patch.object(valuation_chart, "db_file", lambda name: str(paths.get(name, folder / "none"))),
+              patch.object(valuation_chart, "cache_func", lambda: lambda key, ttl, run: (run(), False))):
+            valuation_chart.register(bp)
+            app.register_blueprint(bp)
+
+            def boards(query):
+                body = app.test_client().get("/screener?" + query).get_json()
+                return {item["ticker"]: item["board"] for item in body["items"]}
+
+            # The board list may not have been fetched yet.
+            self.assertEqual(boards(""), {"FPT": None, "KSV": None, "BSR": None})
+            with contextlib.closing(sqlite3.connect(company)) as db:
+                store_boards(db, {"PRIME": {"FPT"}, "STANDARD": {"KSV"}}, "x")
+            self.assertEqual(boards(""), {"FPT": "PRIME", "KSV": "STANDARD", "BSR": None})
+            self.assertEqual(boards("board=prime"), {"FPT": "PRIME"})
+            self.assertEqual(boards("board=STANDARD"), {"KSV": "STANDARD"})
+            self.assertEqual(app.test_client().get("/screener?board=x").status_code, 400)
 
 
 if __name__ == "__main__":

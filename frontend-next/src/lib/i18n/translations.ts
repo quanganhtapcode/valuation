@@ -104,7 +104,7 @@ export const translations = {
         units: { millionVnd: "triệu VND", billionVnd: "tỷ VND", trillionVnd: "nghìn tỷ VND", billion: "tỷ", millionShares: "triệu cổ phiếu", billionUsd: "tỷ USD", millionPeople: "triệu người" },
         screenerPage: {
             custom: "Tùy chỉnh", from: "Từ", to: "Đến", filtering: "Đang lọc", all: "Tất cả", negative: "Âm",
-            valuation: "Định giá", quality: "Chất lượng", growth: "Tăng trưởng", filters: "Bộ lọc", industry: "Ngành", icbLevel2: "ICB cấp 2",
+            valuation: "Định giá", quality: "Chất lượng", growth: "Tăng trưởng", filters: "Bộ lọc", industry: "Ngành", hoseBoard: "Bảng HOSE", icbLevel2: "ICB cấp 2",
             industryHint: "Lọc theo ngành chi tiết; ICB cấp 1 chỉ dùng để phân nhóm.", allIndustries: "Tất cả ngành", searchIndustry: "Tìm ngành ICB cấp 2…",
             noIndustries: "Không tìm thấy ngành phù hợp.", clearIndustry: "Xóa ngành đã chọn", clearFilters: "Xóa bộ lọc", title: "Bộ lọc", titleAccent: "cổ phiếu",
             subtitle: "Lọc cổ phiếu đang giao dịch trên HOSE và UPCOM theo định giá, chất lượng và tăng trưởng.", loading: "Đang tải…",
@@ -112,7 +112,7 @@ export const translations = {
             marketCap: "Vốn hóa (tỷ VND)", upside: "Tiềm năng tăng giá", upsidePending: "Tiềm năng tăng giá có sau khi pipeline hoàn tất",
             netMargin: "Biên lợi nhuận ròng", grossMargin: "Biên lợi nhuận gộp", revenueGrowth: "Tăng trưởng doanh thu", profitGrowth: "Tăng trưởng lợi nhuận",
             done: "Xong", results: "Kết quả", ticker: "Mã CK", intrinsic: "Giá trị nội tại", grade: "xếp hạng", intrinsicHint: "Giá trị nội tại ước tính. Xếp hạng A–F phản ánh chất lượng dữ liệu.",
-            marketCapShort: "Vốn hóa", netMarginShort: "Biên ròng", revenueGrowthShort: "Tăng DT", profitGrowthShort: "Tăng LN", noResults: "Không có kết quả", previous: "Trước", next: "Sau",
+            marketCapShort: "Vốn hóa", upsideShort: "Tiềm năng", grossMarginShort: "Biên gộp", netMarginShort: "Biên ròng", revenueGrowthShort: "Tăng DT", profitGrowthShort: "Tăng LN", noResults: "Không có kết quả", previous: "Trước", next: "Sau",
         },
         downloads: {
             packs: {
@@ -401,7 +401,7 @@ export const translations = {
         units: { millionVnd: "million VND", billionVnd: "billion VND", trillionVnd: "trillion VND", billion: "billion", millionShares: "million shares", billionUsd: "billion USD", millionPeople: "million people" },
         screenerPage: {
             custom: "Custom", from: "From", to: "To", filtering: "Filtering", all: "All", negative: "Negative",
-            valuation: "Valuation", quality: "Quality", growth: "Growth", filters: "Filters", industry: "Industry", icbLevel2: "ICB level 2",
+            valuation: "Valuation", quality: "Quality", growth: "Growth", filters: "Filters", industry: "Industry", hoseBoard: "HOSE board", icbLevel2: "ICB level 2",
             industryHint: "Filters use detailed ICB level 2 industries; level 1 is used only for grouping.", allIndustries: "All industries", searchIndustry: "Search ICB level 2 industries…",
             noIndustries: "No matching industries found.", clearIndustry: "Clear industry", clearFilters: "Clear filters", title: "Stock", titleAccent: "Screener",
             subtitle: "Screen the active HOSE and UPCOM universe by valuation, quality, and growth.", loading: "Loading…",
@@ -409,7 +409,7 @@ export const translations = {
             marketCap: "Market cap (billion VND)", upside: "Upside potential", upsidePending: "Upside is available after the pipeline completes",
             netMargin: "Net profit margin", grossMargin: "Gross profit margin", revenueGrowth: "Revenue growth", profitGrowth: "Profit growth",
             done: "Done", results: "Results", ticker: "Ticker", intrinsic: "Intrinsic value", grade: "grade", intrinsicHint: "Estimated intrinsic value. Grade A–F indicates data quality.",
-            marketCapShort: "MCap", netMarginShort: "Net margin", revenueGrowthShort: "Revenue growth", profitGrowthShort: "Profit growth", noResults: "No results", previous: "Prev", next: "Next",
+            marketCapShort: "MCap", upsideShort: "Upside", grossMarginShort: "Gross mgn", netMarginShort: "Net margin", revenueGrowthShort: "Revenue growth", profitGrowthShort: "Profit growth", noResults: "No results", previous: "Prev", next: "Next",
         },
         downloads: {
             packs: {
@@ -698,7 +698,7 @@ export const translations = {
         units: { millionVnd: "百万越南盾", billionVnd: "十亿越南盾", trillionVnd: "万亿越南盾", billion: "十亿", millionShares: "百万股", billionUsd: "十亿美元", millionPeople: "百万人" },
         screenerPage: {
             custom: "自定义", from: "从", to: "至", filtering: "已筛选", all: "全部", negative: "负值",
-            valuation: "估值", quality: "质量", growth: "成长", filters: "筛选条件", industry: "行业", icbLevel2: "ICB 二级行业",
+            valuation: "估值", quality: "质量", growth: "成长", filters: "筛选条件", industry: "行业", hoseBoard: "HOSE 板块", icbLevel2: "ICB 二级行业",
             industryHint: "筛选使用 ICB 二级行业，一级行业仅用于分组。", allIndustries: "全部行业", searchIndustry: "搜索 ICB 二级行业…",
             noIndustries: "未找到匹配的行业。", clearIndustry: "清除行业", clearFilters: "清除筛选", title: "股票", titleAccent: "选股器",
             subtitle: "按估值、质量和成长性筛选 HOSE 与 UPCOM 正在交易的股票。", loading: "加载中…",
@@ -706,7 +706,7 @@ export const translations = {
             marketCap: "市值（十亿越南盾）", upside: "上涨空间", upsidePending: "估值计算完成后即可显示上涨空间",
             netMargin: "净利率", grossMargin: "毛利率", revenueGrowth: "营收增长", profitGrowth: "利润增长",
             done: "完成", results: "结果", ticker: "代码", intrinsic: "内在价值", grade: "评级", intrinsicHint: "估算的内在价值。A–F 评级表示数据质量。",
-            marketCapShort: "市值", netMarginShort: "净利率", revenueGrowthShort: "营收增长", profitGrowthShort: "利润增长", noResults: "无结果", previous: "上一页", next: "下一页",
+            marketCapShort: "市值", upsideShort: "上涨空间", grossMarginShort: "毛利率", netMarginShort: "净利率", revenueGrowthShort: "营收增长", profitGrowthShort: "利润增长", noResults: "无结果", previous: "上一页", next: "下一页",
         },
         downloads: {
             packs: {

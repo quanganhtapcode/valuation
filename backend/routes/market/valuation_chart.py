@@ -744,6 +744,13 @@ def register(market_bp: Blueprint) -> None:
                 where_clauses.append(f"UPPER(s.exchange) IN ({placeholders})")
                 params.extend(exchanges)
 
+        board = (request.args.get("board", "") or "").strip().upper()
+        if board:
+            if board not in ("PRIME", "STANDARD"):
+                return jsonify({"success": False, "error": "board must be PRIME or STANDARD"}), 400
+            where_clauses.append("b.board = ?")
+            params.append(board)
+
         sector = (request.args.get("sector", "") or "").strip()
         if sector:
             where_clauses.append("c.icb_name2 = ?")
@@ -803,7 +810,12 @@ def register(market_bp: Blueprint) -> None:
             if has_company_db
             else "LEFT JOIN (SELECT NULL AS ticker, NULL AS icb_name1, NULL AS icb_name2, NULL AS icb_name3, NULL AS icb_name4, NULL AS icb_code1, NULL AS icb_code2, NULL AS icb_code3, NULL AS icb_code4 WHERE 0) c ON 0"
         )
-        from_clause = f"FROM screening_data s {valuation_join} {ratio_join} {stats_join} {company_join}"
+        board_join = (
+            "LEFT JOIN co.hose_boards b ON s.ticker = b.ticker"
+            if has_company_db
+            else "LEFT JOIN (SELECT NULL AS ticker, NULL AS board WHERE 0) b ON 0"
+        )
+        from_clause = f"FROM screening_data s {valuation_join} {ratio_join} {stats_join} {company_join} {board_join}"
 
         # Cache key based on all request params (120s TTL)
         cache_params = {k: v for k, v in request.args.items()}
@@ -826,6 +838,7 @@ def register(market_bp: Blueprint) -> None:
                         SELECT
                             s.ticker,
                             s.exchange,
+                            b.board,
                             s.marketPrice,
                             {_SCREENER_MCAP_EXPR} AS marketCap,
                             s.dailyPriceChangePercent,
@@ -875,6 +888,7 @@ def register(market_bp: Blueprint) -> None:
                         "ticker": row["ticker"],
                         "name": row["viOrganShortName"] or row["enOrganShortName"] or row["ticker"],
                         "exchange": row["exchange"],
+                        "board": row["board"],
                         "sector": row["sector"] or row["enSector"],
                         "icbName1": row["icb_name1"],
                         "icbName2": row["icb_name2"],

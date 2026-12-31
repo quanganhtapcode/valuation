@@ -18,9 +18,12 @@ export type ScreenerSortKey =
     | 'sector'
     | 'upside_pct';
 
+export type HoseBoard = 'PRIME' | 'STANDARD';
+
 export interface ScreenerFilters {
     q?: string;
     exchange?: string;
+    board?: HoseBoard;
     sector?: string;
     price_min?: number;
     price_max?: number;
@@ -55,6 +58,7 @@ export interface ScreenerItem {
     ticker: string;
     name: string;
     exchange: string | null;
+    board?: HoseBoard | null;
     sector: string | null;
     icbName1: string | null;
     icbName2: string | null;

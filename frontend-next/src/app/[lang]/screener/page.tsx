@@ -10,9 +10,11 @@ import { useEffect, useMemo, useState } from 'react';
 import StockLink from '@/components/StockLink';
 import StockComparison from '@/components/Screener/StockComparison';
 import Pagination from '@/components/ui/Pagination';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import {
   fetchScreener,
   fetchScreenerIcbSectors,
+  HoseBoard,
   IcbSector,
   ScreenerFilters,
   ScreenerItem,
@@ -22,6 +24,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
 import { localizedPath } from '@/lib/i18n/localePath';
+import { currentExchange } from '@/lib/market/exchange';
 import { useHnxPhase } from '@/lib/market/useHnxPhase';
 
 const EXCHANGES = [['HSX', 'HOSE'], ['HNX', 'HNX'], ['UPCOM', 'UPCOM']] as const;
@@ -74,6 +77,22 @@ function isActive(value: SliderRange, range: { min: number; max: number }) {
   return value.min > range.min || value.max < range.max;
 }
 
+function fmtSignedPct(v: number | null | undefined) {
+  // Drop the decimal on very large moves so they fit a phone column.
+  const text = v != null && Math.abs(v) >= 1000 ? `${v.toFixed(0)}%` : fmtPct(v);
+  return v != null && v > 0 ? `+${text}` : text;
+}
+function changeColor(v: number | null | undefined) {
+  if (!v) return 'text-slate-500 dark:text-slate-400';
+  return v > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-500 dark:text-red-400';
+}
+function upsideColor(v: number | null | undefined) {
+  if (v == null) return '';
+  if (v >= 20) return 'text-emerald-600 dark:text-emerald-400 font-semibold';
+  if (v >= 0) return 'text-emerald-500 dark:text-emerald-500';
+  return v >= -20 ? 'text-amber-600 dark:text-amber-400' : 'text-red-500 dark:text-red-400';
+}
+
 type RangePreset = { label: string; min: number; max: number };
 
 function translatePreset(label: string, lang: Lang) {
@@ -99,17 +118,17 @@ function QuickRangeFilter({
   const copy = translations[lang].screenerPage;
 
   return (
-    <section className={`rounded-xl border p-3 ${isActive(value, range) ? 'border-indigo-300 bg-indigo-50/40 dark:border-indigo-800 dark:bg-indigo-950/20' : 'border-slate-200 bg-slate-50/60 dark:border-slate-800 dark:bg-slate-900/50'}`}>
+    <section className={`py-3 md:rounded-xl md:border md:p-3 ${isActive(value, range) ? 'md:border-indigo-300 md:bg-indigo-50/40 md:dark:border-indigo-800 md:dark:bg-indigo-950/20' : 'md:border-slate-200 md:bg-slate-50/60 md:dark:border-slate-800 md:dark:bg-slate-900/50'}`}>
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{label}</h3>
         {isActive(value, range) && <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">{selectedPreset ? translatePreset(selectedPreset, lang) : copy.custom}</span>}
       </div>
-      <div className="mt-2 flex flex-wrap gap-1.5">
+      <div className="mt-2 flex gap-1.5 md:flex-wrap">
         {presets.map((preset) => {
           const active = preset.min === value.min && preset.max === value.max;
-          return <button key={preset.label} type="button" onClick={() => onChange({ min: preset.min, max: preset.max })} className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-colors ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:border-indigo-300 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'}`}>{translatePreset(preset.label, lang)}</button>;
+          return <button key={preset.label} type="button" onClick={() => onChange({ min: preset.min, max: preset.max })} className={`h-9 flex-auto whitespace-nowrap rounded-lg px-1.5 text-xs font-medium transition-colors md:h-auto md:flex-none md:px-2 md:py-1 md:text-[11px] ${active ? 'bg-indigo-600 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:border-indigo-300 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'}`}>{translatePreset(preset.label, lang)}</button>;
         })}
-        <button type="button" onClick={() => setAdvanced((open) => !open)} className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-colors ${advanced || isCustom ? 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'}`}>{copy.custom}</button>
+        <button type="button" onClick={() => setAdvanced((open) => !open)} className={`h-9 flex-auto whitespace-nowrap rounded-lg px-1.5 text-xs font-medium transition-colors md:h-auto md:flex-none md:px-2 md:py-1 md:text-[11px] ${advanced || isCustom ? 'bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-100' : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100'}`}>{copy.custom}</button>
       </div>
       {advanced && (
         <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 dark:border-slate-700">
@@ -139,7 +158,10 @@ export default function ScreenerPage() {
   const [activeTab, setActiveTab]             = useState<FilterTab>('valuation');
   const [filtersOpen, setFiltersOpen]         = useState(false);
   const [exchanges, setExchanges]             = useState<Set<string>>(new Set(['HSX', 'HNX', 'UPCOM']));
-  const hnxMerged = useHnxPhase() === 'merged';
+  // A board only exists on HOSE, so choosing one overrides the exchange pills.
+  const [board, setBoard]                     = useState<HoseBoard | ''>('');
+  const hnxPhase = useHnxPhase();
+  const hnxMerged = hnxPhase === 'merged';
   const exchangeOptions = EXCHANGES.filter(([value]) => !hnxMerged || value !== 'HNX');
   const exchangeFilter = useMemo(() => {
     const options = EXCHANGES.map(([value]) => value).filter(value => !hnxMerged || value !== 'HNX');
@@ -194,7 +216,8 @@ export default function ScreenerPage() {
     market_cap_max:       mcapRange.max < MARKET_CAP_BN_RANGE.max ? mcapRange.max * 1e9    : undefined,
     upside_pct_min:       upsideRange.min > UPSIDE_PCT_RANGE.min ? upsideRange.min         : undefined,
     upside_pct_max:       upsideRange.max < UPSIDE_PCT_RANGE.max ? upsideRange.max         : undefined,
-    exchange:             exchangeFilter,
+    exchange:             board ? undefined : exchangeFilter,
+    board:                board || undefined,
     sector:               selectedSector || undefined,
     roe_min:              roeRange.min > ROE_RANGE.min           ? roeRange.min            : undefined,
     roe_max:              roeRange.max < ROE_RANGE.max           ? roeRange.max            : undefined,
@@ -206,7 +229,7 @@ export default function ScreenerPage() {
     revenue_growth_max:   revGrowthRange.max < REVENUE_GROWTH_RANGE.max    ? revGrowthRange.max    : undefined,
     net_profit_growth_min: npGrowthRange.min > NET_PROFIT_GROWTH_RANGE.min ? npGrowthRange.min     : undefined,
     net_profit_growth_max: npGrowthRange.max < NET_PROFIT_GROWTH_RANGE.max ? npGrowthRange.max     : undefined,
-  }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, exchangeFilter, selectedSector]);
+  }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, exchangeFilter, board, selectedSector]);
 
   const [selectedSymbols, setSelectedSymbols] = useState<string[]>([]);
   const [receivedAt, setReceivedAt] = useState('');
@@ -229,7 +252,7 @@ export default function ScreenerPage() {
     ).length,
   }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, hasValuationData]);
 
-  const totalActiveFilters = tabCounts.valuation + tabCounts.quality + tabCounts.growth + (selectedSector ? 1 : 0);
+  const totalActiveFilters = tabCounts.valuation + tabCounts.quality + tabCounts.growth + (selectedSector ? 1 : 0) + (board ? 1 : 0);
 
   // Load ICB sectors from VCI company DB
   useEffect(() => {
@@ -268,6 +291,13 @@ export default function ScreenerPage() {
   }, [debouncedFilters, page, sortBy, sortOrder, t.loadFailed, lang]);
 
   const toggleExchange = (ex: string) => {
+    if (board) {
+      // Leave the board view; the clicked exchange is always shown.
+      setBoard('');
+      setExchanges((prev) => new Set([...prev, 'HSX', ex]));
+      setPage(1);
+      return;
+    }
     setExchanges((prev) => {
       const next = new Set(prev);
       if (hnxMerged) next.delete('HNX');
@@ -280,6 +310,7 @@ export default function ScreenerPage() {
 
   const resetAll = () => {
     setExchanges(new Set(['HSX', 'HNX', 'UPCOM']));
+    setBoard('');
     setSelectedSector('');
     setPeRange({ min: PE_RANGE.min, max: PE_RANGE.max });
     setPbRange({ min: PB_RANGE.min, max: PB_RANGE.max });
@@ -307,6 +338,21 @@ export default function ScreenerPage() {
     { id: 'growth',    label: t.growth },
   ];
 
+  const exchangeLabel = (row: ScreenerItem) => {
+    const code = currentExchange(row.exchange ?? undefined, hnxPhase);
+    return `${code === 'HSX' ? 'HOSE' : code || '—'}${row.board === 'PRIME' ? ' Prime' : ''}`;
+  };
+
+  // Phones show four figures per stock, following the selected tab.
+  const phoneMetrics = (row: ScreenerItem): Array<[label: string, value: string, color?: string]> => {
+    const copy = localizedCopy[lang].app_lang_screener_page;
+    const marketCap: [string, string] = [t.marketCapShort, fmtMCap(row.marketCap)];
+    if (activeTab === 'quality') return [['ROE', fmtPct(row.ttmRoe)], [t.netMarginShort, fmtPct(row.netMargin)], [t.grossMarginShort, fmtPct(row.grossMargin)], marketCap];
+    if (activeTab === 'growth') return [[copy.revenueYoY, fmtSignedPct(row.revenueGrowthYoy), changeColor(row.revenueGrowthYoy)], [copy.profitYoY, fmtSignedPct(row.npatmiGrowthYoyQm1), changeColor(row.npatmiGrowthYoyQm1)], ['P/E', fmtNum(row.ttmPe, 1)], marketCap];
+    return [marketCap, ['P/E', fmtNum(row.ttmPe, 1)], ['P/B', fmtNum(row.ttmPb, 1)],
+      hasValuationData ? [t.upsideShort, fmtSignedPct(row.upsidePct), upsideColor(row.upsidePct)] : ['ROE', fmtPct(row.ttmRoe)]];
+  };
+
   return (
     <div className="min-h-screen text-slate-900 dark:text-slate-100">
       <div className="page-shell space-y-4">
@@ -317,7 +363,7 @@ export default function ScreenerPage() {
             {/* Exchange pills — always visible */}
             <div className="flex gap-1">
               {exchangeOptions.map(([value, label]) => {
-                const on = exchanges.has(value);
+                const on = board ? value === 'HSX' : exchanges.has(value);
                 return (
                   <button
                     key={value}
@@ -355,8 +401,9 @@ export default function ScreenerPage() {
         {/* Filter panel */}
         <div className={`rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${filtersOpen ? 'block' : 'hidden md:block'}`}>
           {/* Industry filter — the dataset exposes ICB levels 1 and 2; filtering uses level 2. */}
+          <div className="relative z-10 flex flex-col gap-3 border-b border-slate-200 px-3 py-3 md:flex-row md:items-center md:justify-between md:px-4 dark:border-slate-800">
           {icbSectors.length > 0 && (
-          <div className="relative z-10 flex items-center gap-3 border-b border-slate-200 px-3 py-3 md:px-4 dark:border-slate-800">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
               <span className="shrink-0 text-sm font-semibold text-slate-800 dark:text-slate-100">{t.industry}</span>
               <div className="relative min-w-0 flex-1 md:max-w-[330px]">
                 <button
@@ -399,6 +446,16 @@ export default function ScreenerPage() {
               {selectedSector && <button type="button" onClick={() => { setSelectedSector(''); setPage(1); }} className="shrink-0 text-xs font-medium text-slate-400 hover:text-rose-500 dark:hover:text-rose-400">{t.clearIndustry}</button>}
             </div>
           )}
+            <div className="flex items-center gap-3">
+              <span className="shrink-0 text-sm font-semibold text-slate-800 dark:text-slate-100">{t.hoseBoard}</span>
+              <SegmentedControl
+                ariaLabel={t.hoseBoard}
+                value={board}
+                onChange={(value) => { setBoard(value); setPage(1); }}
+                options={[{ id: '', label: t.all }, { id: 'PRIME', label: 'Prime' }, { id: 'STANDARD', label: 'Standard' }]}
+              />
+            </div>
+          </div>
 
           {/* Tab bar */}
           <div className="flex border-b border-slate-200 dark:border-slate-800">
@@ -435,9 +492,9 @@ export default function ScreenerPage() {
           </div>
 
           {/* Tab content */}
-          <div className="p-3 md:p-4">
+          <div className="px-3 md:p-4">
             {activeTab === 'valuation' && (
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-3">
+              <div className="grid max-md:divide-y max-md:divide-slate-100 max-md:dark:divide-slate-800 md:grid-cols-3 lg:grid-cols-5 md:gap-3">
                 <QuickRangeFilter label="P/E" range={PE_RANGE} value={peRange} onChange={setPeRange} presets={[{ label: 'Tất cả', ...PE_RANGE }, { label: '< 10', min: 0, max: 10 }, { label: '10–20', min: 10, max: 20 }, { label: '> 20', min: 20, max: 60 }]} />
                 <QuickRangeFilter label="P/B" range={PB_RANGE} value={pbRange} onChange={setPbRange} valueFormatter={(n) => n.toFixed(1)} presets={[{ label: 'Tất cả', ...PB_RANGE }, { label: '< 1', min: 0, max: 1 }, { label: '1–3', min: 1, max: 3 }, { label: '> 3', min: 3, max: 10 }]} />
                 <QuickRangeFilter label={t.price} range={PRICE_RANGE} value={priceRange} onChange={setPriceRange} valueFormatter={(n) => n >= 1000 ? `${(n / 1000).toFixed(0)}k` : String(n)} presets={[{ label: 'Tất cả', ...PRICE_RANGE }, { label: '< 20k', min: 0, max: 20000 }, { label: '20–50k', min: 20000, max: 50000 }, { label: '> 50k', min: 50000, max: 200000 }]} />
@@ -446,14 +503,14 @@ export default function ScreenerPage() {
               </div>
             )}
             {activeTab === 'quality' && (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
+              <div className="grid max-md:divide-y max-md:divide-slate-100 max-md:dark:divide-slate-800 md:grid-cols-3 md:gap-3">
                 <QuickRangeFilter label="ROE" range={ROE_RANGE} value={roeRange} onChange={setRoeRange} valueFormatter={(n) => `${n}%`} presets={[{ label: 'Tất cả', ...ROE_RANGE }, { label: '< 10%', min: -20, max: 10 }, { label: '10–20%', min: 10, max: 20 }, { label: '> 20%', min: 20, max: 40 }]} />
                 <QuickRangeFilter label={t.netMargin} range={NET_MARGIN_RANGE} value={netMarginRange} onChange={setNetMarginRange} valueFormatter={(n) => `${n}%`} presets={[{ label: 'Tất cả', ...NET_MARGIN_RANGE }, { label: 'Âm', min: -30, max: 0 }, { label: '0–15%', min: 0, max: 15 }, { label: '> 15%', min: 15, max: 50 }]} />
                 <QuickRangeFilter label={t.grossMargin} range={GROSS_MARGIN_RANGE} value={grossMarginRange} onChange={setGrossMarginRange} valueFormatter={(n) => `${n}%`} presets={[{ label: 'Tất cả', ...GROSS_MARGIN_RANGE }, { label: '< 20%', min: -10, max: 20 }, { label: '20–40%', min: 20, max: 40 }, { label: '> 40%', min: 40, max: 80 }]} />
               </div>
             )}
             {activeTab === 'growth' && (
-              <div className="grid grid-cols-2 md:grid-cols-2 gap-2 md:gap-3 md:max-w-lg">
+              <div className="grid max-md:divide-y max-md:divide-slate-100 max-md:dark:divide-slate-800 md:grid-cols-2 md:gap-3 md:max-w-lg">
                 <QuickRangeFilter label={t.revenueGrowth} range={REVENUE_GROWTH_RANGE} value={revGrowthRange} onChange={setRevGrowthRange} valueFormatter={(n) => `${n}%`} presets={[{ label: 'Tất cả', ...REVENUE_GROWTH_RANGE }, { label: 'Âm', min: -100, max: 0 }, { label: '0–20%', min: 0, max: 20 }, { label: '> 20%', min: 20, max: 300 }]} />
                 <QuickRangeFilter label={t.profitGrowth} range={NET_PROFIT_GROWTH_RANGE} value={npGrowthRange} onChange={setNpGrowthRange} valueFormatter={(n) => `${n}%`} presets={[{ label: 'Tất cả', ...NET_PROFIT_GROWTH_RANGE }, { label: 'Âm', min: -100, max: 0 }, { label: '0–20%', min: 0, max: 20 }, { label: '> 20%', min: 20, max: 300 }]} />
               </div>
@@ -461,9 +518,9 @@ export default function ScreenerPage() {
           </div>
 
           {/* Mobile done button */}
-          <div className="px-3 pb-3 flex md:hidden">
-            <button onClick={() => setFiltersOpen(false)} className="ml-auto rounded-lg bg-indigo-600 text-white px-5 py-1.5 text-sm font-medium">
-              {t.done}
+          <div className="sticky bottom-0 rounded-b-xl border-t border-slate-200 bg-white p-3 md:hidden dark:border-slate-800 dark:bg-slate-900">
+            <button onClick={() => setFiltersOpen(false)} className="h-11 w-full rounded-lg bg-indigo-600 text-sm font-semibold text-white">
+              {t.done} · {summary}
             </button>
           </div>
         </div>
@@ -473,37 +530,42 @@ export default function ScreenerPage() {
           <div className="flex items-center justify-between gap-2 mb-3">
             <p className="text-sm font-semibold text-slate-600 tabular-nums dark:text-slate-300">{summary}</p>
             <div className="flex gap-2">
-              <select aria-label={localizedCopy[lang].app_lang_screener_page.sortBy} className="input" value={sortBy} onChange={(e) => setSortBy(e.target.value as ScreenerSortKey)}>
+              <select aria-label={localizedCopy[lang].app_lang_screener_page.sortBy} className="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" value={sortBy} onChange={(e) => setSortBy(e.target.value as ScreenerSortKey)}>
                 {SORT_OPTIONS.map((x) => <option key={x.value} value={x.value}>{(localizedCopy[lang].app_lang_screener_page.sortLabels as Partial<Record<ScreenerSortKey, string>>)[x.value] ?? x.label}</option>)}
               </select>
-              <select aria-label={localizedCopy[lang].app_lang_screener_page.sortOrder} className="input" value={sortOrder} onChange={(e) => setSortOrder(e.target.value as 'asc' | 'desc')}>
+              <select aria-label={localizedCopy[lang].app_lang_screener_page.sortOrder} className="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100" value={sortOrder} onChange={(e) => setSortOrder(e.target.value as 'asc' | 'desc')}>
                 <option value="desc">↓</option>
                 <option value="asc">↑</option>
               </select>
             </div>
           </div>
 
-          <div className="divide-y divide-slate-200 dark:divide-slate-800 sm:hidden">
+          <SegmentedControl className="mb-1 sm:hidden" ariaLabel={t.results} value={activeTab} onChange={setActiveTab} options={TABS} />
+          <div className="divide-y divide-slate-100 dark:divide-slate-800 sm:hidden">
             {items.map(row => {
               const selected = selectedSymbols.includes(row.ticker);
-              return <article key={row.ticker} className="py-4 first:pt-1">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="text-lg font-bold text-indigo-700 dark:text-indigo-400">{row.ticker}</StockLink>
-                    <p className="mt-0.5 truncate text-sm text-slate-600 dark:text-slate-300">{(lang !== 'vi' && englishNames[row.ticker]) || row.name || row.ticker}</p>
-                    <p className="mt-1 truncate text-xs text-slate-500">{row.exchange || '—'} · {sectorName(row.sector || '—', lang)}</p>
-                  </div>
-                  <div className="shrink-0 text-right">
-                    <p className="text-lg font-semibold tabular-nums">{fmtNum(row.marketPrice, 0)}<span className="ml-1 text-xs font-normal text-slate-500">₫</span></p>
-                    <label className={`mt-1 flex min-h-11 cursor-pointer items-center justify-end gap-2 rounded-lg px-2 text-sm ${selected ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300' : 'text-slate-600 dark:text-slate-300'}`}>
-                      <input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={selected} disabled={!selected && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} />{selected ? (localizedCopy[lang].app_lang_screener_page.selected) : (localizedCopy[lang].app_lang_screener_page.compare)}
-                    </label>
-                  </div>
+              return <article key={row.ticker} className="py-3">
+                <div className="flex items-start gap-1">
+                  <label className="-ml-2 -mt-2.5 flex h-11 w-9 shrink-0 cursor-pointer items-center justify-center">
+                    <input type="checkbox" className="h-4 w-4 accent-indigo-600" checked={selected} disabled={!selected && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} />
+                  </label>
+                  <StockLink symbol={row.ticker} href={localizedPath(`/stock/${row.ticker}`, lang)} className="flex min-w-0 flex-1 justify-between gap-3">
+                    <span className="min-w-0">
+                      <span className="flex items-baseline gap-2">
+                        <span className="text-base font-bold text-indigo-700 dark:text-indigo-400">{row.ticker}</span>
+                        <span className="text-xs text-slate-500">{exchangeLabel(row)}</span>
+                      </span>
+                      <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{(lang !== 'vi' && englishNames[row.ticker]) || row.name || row.ticker} · {sectorName(row.sector || '—', lang)}</span>
+                    </span>
+                    <span className="shrink-0 text-right tabular-nums">
+                      <span className="block text-base font-semibold">{fmtNum(row.marketPrice, 0)}</span>
+                      <span className={`block text-xs font-medium ${changeColor(row.dailyPriceChangePercent)}`}>{fmtSignedPct(row.dailyPriceChangePercent)}</span>
+                    </span>
+                  </StockLink>
                 </div>
-                <dl className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
-                  {[['P/E', fmtNum(row.ttmPe, 1)], ['P/B', fmtNum(row.ttmPb, 1)], ['ROE', fmtPct(row.ttmRoe)], [localizedCopy[lang].app_lang_screener_page.marketCap, fmtMCap(row.marketCap)], [localizedCopy[lang].app_lang_screener_page.revenueYoY, fmtPct(row.revenueGrowthYoy)], [localizedCopy[lang].app_lang_screener_page.profitYoY, fmtPct(row.npatmiGrowthYoyQm1)]].map(([label, value]) => <div key={label}><dt className="text-xs text-slate-500 dark:text-slate-400">{label}</dt><dd className="mt-1 text-sm font-semibold tabular-nums">{value}</dd></div>)}
+                <dl className="mt-2 grid grid-cols-4 gap-2 pl-8">
+                  {phoneMetrics(row).map(([label, value, color]) => <div key={label} className="min-w-0"><dt className="truncate text-[11px] text-slate-500">{label}</dt><dd className={`text-sm tabular-nums ${color ?? ''}`}>{value}</dd></div>)}
                 </dl>
-                {hasValuationData && <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t.intrinsic}: {fmtNum(row.intrinsicValue, 0)} ₫ · {t.upside}: {fmtPct(row.upsidePct)}</p>}
               </article>;
             })}
           </div>
@@ -532,12 +594,6 @@ export default function ScreenerPage() {
               <tbody>
                 {items.map((row) => {
                   const upside = row.upsidePct;
-                  const upsideColor =
-                    upside == null    ? '' :
-                    upside >= 20      ? 'text-emerald-600 dark:text-emerald-400 font-semibold' :
-                    upside >= 0       ? 'text-emerald-500 dark:text-emerald-500' :
-                    upside >= -20     ? 'text-amber-600 dark:text-amber-400' :
-                                        'text-red-500 dark:text-red-400';
                   return (
                     <tr key={row.ticker} className="border-b border-slate-100 dark:border-slate-800/60">
                       <td><input type="checkbox" checked={selectedSymbols.includes(row.ticker)} disabled={!selectedSymbols.includes(row.ticker) && selectedSymbols.length >= 5} onChange={() => toggleComparison(row.ticker)} aria-label={`${localizedCopy[lang].app_lang_screener_page.compare} ${row.ticker}`} /></td>
@@ -546,7 +602,7 @@ export default function ScreenerPage() {
                           {row.ticker}
                         </StockLink>
                         <div className="text-xs text-slate-400 truncate max-w-[90px] sm:max-w-none">
-                          {row.exchange || '-'} · {sectorName(row.sector || '-', lang)}
+                          {exchangeLabel(row)} · {sectorName(row.sector || '-', lang)}
                         </div>
                       </td>
                       <td className="text-right">{fmtNum(row.marketPrice, 0)}</td>
@@ -556,7 +612,7 @@ export default function ScreenerPage() {
                         </td>
                       )}
                       {hasValuationData && (
-                        <td className={`text-right ${upsideColor}`}>
+                        <td className={`text-right ${upsideColor(upside)}`}>
                           {upside != null ? `${upside >= 0 ? '+' : ''}${upside.toFixed(1)}%` : '—'}
                         </td>
                       )}
@@ -588,22 +644,6 @@ export default function ScreenerPage() {
           {receivedAt && <p className="mt-2">{localizedCopy[lang].app_lang_screener_page.screenResponseReceivedAt}: {receivedAt}{loading ? (localizedCopy[lang].app_lang_screener_page.refreshing) : error ? (localizedCopy[lang].app_lang_screener_page.refreshFailedPreviousDataMayRemain) : ''}</p>}
         </details>
       </div>
-
-      <style jsx>{`
-        .input {
-          border: 1px solid rgb(203 213 225);
-          background: white;
-          color: rgb(15 23 42);
-          border-radius: 0.5rem;
-          padding: 0.5rem;
-          min-height: 40px;
-          font-size: 0.8rem;
-          min-width: 0;
-        }
-        @media (prefers-color-scheme: dark) {
-          .input { border-color: rgb(51 65 85); background: rgb(15 23 42); color: rgb(241 245 249); }
-        }
-      `}</style>
     </div>
   );
 }
