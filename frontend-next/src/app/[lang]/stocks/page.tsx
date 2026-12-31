@@ -11,7 +11,7 @@ import { currentExchange } from '@/lib/market/exchange';
 import { groupBySector, shortName } from '@/lib/stock/list';
 
 // The exchange shown depends on the date of the HNX move.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 const seo = (lang: Lang) => {
     const copy = localizedCopy[lang].components_StockList;

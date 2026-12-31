@@ -8,7 +8,7 @@ import { getOverviewSnapshots } from '@/lib/market/snapshot.server';
 import { createLocalizedMetadata, getRequestLang, type LocalizedPageProps } from '@/lib/i18n/routing';
 
 // Live updates remain client-side; a bounded snapshot supplies the initial HTML.
-export const revalidate = 15;
+export const revalidate = 900;
 
 export const generateMetadata = ({ params }: LocalizedPageProps) => createLocalizedMetadata(params, '/', {
   vi: { title: 'Thị Trường Chứng Khoán Việt Nam Hôm Nay | VNINDEX, VN30', description: 'Theo dõi VNINDEX, VN30, top tăng giảm, heatmap, dòng tiền ngoại, tin tức và định giá cổ phiếu Việt Nam.' },

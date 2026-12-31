@@ -23,7 +23,7 @@ async function getJson(path: string): Promise<any> {
     try {
         const response = await apiFetch(`${BACKEND_API}/${path}`, {
             headers: backendRequestHeaders,
-            next: { revalidate: 300 },
+            next: { revalidate: 3600 },
             signal: AbortSignal.timeout(1500),
         });
         return response.ok ? await response.json() : null;

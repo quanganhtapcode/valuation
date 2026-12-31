@@ -22,7 +22,7 @@ export function generateStaticParams() {
 }
 export const dynamic = 'force-static';
 export const dynamicParams = true;
-export const revalidate = 300;
+export const revalidate = 3600;
 
 type StockSeoData = {
   symbol: string;

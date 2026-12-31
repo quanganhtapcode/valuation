@@ -61,7 +61,7 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
         } catch { setError(true); }
         finally { setLoading(false); }
     }, []);
-    useVisiblePolling(load, fundRefreshDelay, !initial);
+    useVisiblePolling(load, fundRefreshDelay, !initial, Date.parse(initial?.fetched_at ?? ''));
     const types = useMemo(() => [...new Set((snapshot?.data ?? []).map(row => row.fund_type).filter(Boolean))].sort(), [snapshot]);
     const managers = useMemo(() => [...new Set((snapshot?.data ?? []).map(row => row.fund_owner_name).filter(Boolean))]
         .sort((a, b) => (fundIssuers[a]?.shortName || formatFundDisplayName(a)).localeCompare(fundIssuers[b]?.shortName || formatFundDisplayName(b), locale)), [snapshot, locale]);

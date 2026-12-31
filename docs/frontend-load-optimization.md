@@ -3,7 +3,7 @@
 ## Changes
 
 - Configure Vercel Functions in Singapore (`frontend-next/vercel.json`, `sin1`). The production measurement previously showed `iad1`. Region changes take effect only on the next deployment; verify the deployed `x-vercel-id` and timings.
-- Use real `/[lang]` routes and explicit locale parameters instead of reading request headers. `/vi` and `/en` can be prerendered independently. The overview snapshot revalidates every 15 seconds; stock shells revalidate every 300 seconds. Live prices continue through the existing browser fetch/WebSocket paths.
+- Use real `/[lang]` routes and explicit locale parameters instead of reading request headers. `/vi` and `/en` can be prerendered independently. The overview snapshot revalidates every 15 minutes, stock shells and the fund list every hour, and the stock list daily. Live prices continue through the existing browser fetch/WebSocket paths.
 - The homepage entry URL (`/`) temporarily redirects to the preferred locale with a private, non-cacheable response. As of the Search Console fixes on 2026-10-26, legacy paths such as `/stock/VCB` permanently redirect to Vietnamese URLs; explicit `/en/...` links retain English. Localized page responses no longer set a cookie; LanguageProvider remembers the language in the browser.
 - `/api/market/polymarket-events?compact=1` performs the existing selection on the server and returns only the three displayed events. The original endpoint remains compatible with already-open clients. The panel loads near the viewport.
 - The stock shell renders without waiting for the optional company profile. The existing client profile endpoint supplies it independently. Identity and stock SEO metadata remain server-rendered.
