@@ -64,9 +64,36 @@ class NewsSummaryTests(unittest.TestCase):
                 'summary': 'VND 20,000 trillion' if i['source_id'] == '1' * 16 else 'VND 20 trillion',
                 'summary_vi': '20.000 tỷ đồng'} for i in batch]}), 'test'
 
-        with patch.object(takeaways, 'generate', fake):
+        with patch.object(takeaways, 'generate', fake), \
+                patch.object(takeaways, '_review_news', return_value={}):
             stories, _ = takeaways._summarize_news({'recent_news_24h': items}, now)
         self.assertEqual([s[2]['source_id'] for s in stories], [c * 16 for c in '02345'])
+
+    def test_review_feedback_reaches_the_retry(self):
+        now = datetime(2026, 12, 30, 6, tzinfo=timezone.utc)
+        item = {'source_id': 'a' * 16, 'symbol': 'VNM', 'title': 'Xin từ nhiệm', 'excerpt': 'Đề nghị từ nhiệm'}
+        prompts = []
+
+        def fake(prompt, groq_models=()):
+            prompts.append(prompt)
+            if groq_models:
+                bad = 'resigned' in prompt.split('INPUT_JSON:\n')[1]
+                return takeaways.json.dumps({'reviews': [
+                    {'source_id': 'a' * 16, 'ok': not bad, 'issue': 'only requested' if bad else ''}]}), 'reviewer'
+            summary = 'CEO asked to resign' if 'only requested' in prompt else 'CEO resigned'
+            return takeaways.json.dumps({'news': [{
+                'source_id': 'a' * 16, 'title': 'CEO news', 'summary': summary,
+                'summary_vi': 'Đề nghị từ nhiệm'}]}), 'writer'
+
+        with patch.object(takeaways, 'generate', fake):
+            stories, model = takeaways._summarize_news({'recent_news_24h': [item]}, now)
+        self.assertEqual((stories[0][0], model, len(prompts)), ('CEO asked to resign', 'writer', 4))
+        self.assertNotIn('previous_issue', stories[0][2])
+
+    def test_unavailable_reviewer_does_not_block_news(self):
+        story = ('en', 'vi', {'source_id': 'a' * 16, 'title': 't', 'excerpt': 'e', 'title_en': 'en'})
+        with patch.object(takeaways, 'generate', side_effect=RuntimeError('down')):
+            self.assertEqual(takeaways._review_news([story]), {})
 
 
 if __name__ == '__main__':
