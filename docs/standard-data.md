@@ -52,4 +52,4 @@ Trang tải dữ liệu thị trường cho chọn cấu trúc chuẩn hóa ho�
 
 ## Đồng bộ trên VPS
 
-Cron chạy `python -m scripts.sync_standard_data` vào phút 12 và 42 mỗi giờ, dùng flock để tránh chạy chồng. Tác vụ kiểm tra thời gian sửa tệp SQLite và WAL, cập nhật các bảng của từng nguồn đã thay đổi trong cùng một giao dịch và xuất lại Excel khi cần. Nếu kiểm tra thất bại, giao dịch của nguồn đó được hoàn tác. Khi đổi cấu trúc cột hoặc quy tắc chuyển đổi, chạy lại hai lệnh tạo bản đầy đủ ở trên. Trang tải dữ liệu áp dụng quy tắc ngay khi đọc nguồn.
+Cron chạy `python -m scripts.sync_standard_data` vào phút 12 và 42 mỗi giờ, dùng flock để tránh chạy chồng. Tác vụ kiểm tra thời gian sửa tệp SQLite và WAL, cập nhật các bảng của từng nguồn đã thay đổi trong cùng một giao dịch (công ty và screener đi chung một giao dịch vì được đối chiếu sàn với nhau) và xuất lại Excel khi cần. Nếu kiểm tra thất bại, giao dịch của nguồn đó được hoàn tác. Khi đổi cấu trúc cột hoặc quy tắc chuyển đổi, chạy lại hai lệnh tạo bản đầy đủ ở trên. Trang tải dữ liệu áp dụng quy tắc ngay khi đọc nguồn.

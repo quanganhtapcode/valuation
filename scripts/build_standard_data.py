@@ -36,8 +36,8 @@ def sources():
         yield table, db_file("financials"), table, None
 
 
-def copy_table(conn, name, table, fields, *, refresh=False):
-    available = {row[1]: row[2].upper() for row in conn.execute(f'PRAGMA src.table_info("{table}")')}
+def copy_table(conn, name, table, fields, *, refresh=False, schema="src"):
+    available = {row[1]: row[2].upper() for row in conn.execute(f'PRAGMA {schema}.table_info("{table}")')}
     if not available:
         raise ValueError(f"Missing source table {table}")
     if fields is None:
@@ -69,9 +69,9 @@ def copy_table(conn, name, table, fields, *, refresh=False):
     else:
         conn.execute(f'CREATE TABLE "{name}" ({columns}) STRICT')
     names = ", ".join(f'"{field}"' for field in mapping)
-    conn.execute(f'INSERT INTO "{name}" ({names}) SELECT {select_columns(mapping)} FROM src."{table}"')
+    conn.execute(f'INSERT INTO "{name}" ({names}) SELECT {select_columns(mapping)} FROM {schema}."{table}"')
     count = conn.execute(f'SELECT COUNT(*) FROM "{name}"').fetchone()[0]
-    if not count or count != conn.execute(f'SELECT COUNT(*) FROM src."{table}"').fetchone()[0]:
+    if not count or count != conn.execute(f'SELECT COUNT(*) FROM {schema}."{table}"').fetchone()[0]:
         raise ValueError(f"Empty or incomplete snapshot: {name}")
     if not refresh and name in KEYS:
         # SQLite allows multiple NULLs in a unique index. Collapse missing annual quarters.

@@ -1,5 +1,6 @@
 import csv
 import io
+import contextlib
 import sqlite3
 import tempfile
 import unittest
@@ -104,6 +105,36 @@ class StandardDataTests(unittest.TestCase):
                 build(out)
         self.assertEqual(out.read_bytes(), b"previous")
 
+    def test_exchange_move_refreshes_companies_and_screener_together(self):
+        from scripts.sync_standard_data import refresh, source_groups
+
+        linked = [group for group in source_groups()
+                  if {"companies", "screener"} & {name for tables in group.values() for name, _, _ in tables}]
+        self.assertEqual(len(linked), 1)
+        screening, company = self.path.with_name("s.sqlite"), self.path.with_name("c.sqlite")
+        for path, table in ((screening, "screener_src"), (company, "companies_src")):
+            with contextlib.closing(sqlite3.connect(path)) as db, db:
+                db.execute(f"CREATE TABLE {table}(ticker TEXT, exchange TEXT)")
+                db.execute(f"INSERT INTO {table} VALUES ('CEO','HSX')")
+        out = sqlite3.connect(":memory:", uri=True)
+        self.addCleanup(out.close)
+        out.executescript("""
+            CREATE TABLE inventory(dataset TEXT PRIMARY KEY, source_file, row_count, copied_at_utc);
+            CREATE TABLE field_dictionary(dataset, field, source_table, source_expression, data_type);
+            CREATE TABLE stock_metrics_provenance(field);
+            CREATE TABLE screener(symbol TEXT, exchange TEXT) STRICT;
+            CREATE TABLE companies(symbol TEXT, exchange TEXT) STRICT;
+            INSERT INTO screener VALUES ('CEO','HNX');
+            INSERT INTO companies VALUES ('CEO','HNX');
+        """)
+        group = {company: [("companies", "companies_src", None)], screening: [("screener", "screener_src", None)]}
+        with self.assertRaises(ValueError):
+            refresh(out, {company: group[company]})
+        self.assertEqual(out.execute("SELECT exchange FROM companies").fetchone(), ("HNX",))
+        refresh(out, group)
+        for table in ("companies", "screener"):
+            self.assertEqual(out.execute(f"SELECT exchange FROM {table}").fetchone(), ("HOSE",))
+
     def test_refresh_is_atomic_and_skips_unchanged_sources(self):
         from scripts.sync_standard_data import refresh
 
@@ -122,10 +153,10 @@ class StandardDataTests(unittest.TestCase):
         tables = [("sample", "sample", None)]
         with patch("scripts.sync_standard_data.validate_snapshot", side_effect=ValueError):
             with self.assertRaises(ValueError):
-                refresh(out, self.path, tables)
+                refresh(out, {self.path: tables})
         self.assertEqual(out.execute("SELECT symbol FROM sample").fetchone(), ("OLD",))
         with patch("scripts.sync_standard_data.validate_snapshot") as check:
-            refresh(out, self.path, tables)
-            refresh(out, self.path, tables)
+            refresh(out, {self.path: tables})
+            refresh(out, {self.path: tables})
             check.assert_called_once()
         self.assertEqual(out.execute("SELECT * FROM sample").fetchall(), [("FPT", "2026-01-01")])
