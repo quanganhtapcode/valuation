@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import LabelLanguage from '@/components/Downloads/LabelLanguage';
-import { columnLabel, type Dataset, datasetGroups, datasetNote, datasetShortName, datasetSummary, symbolGroups } from '@/components/Downloads/marketDatasets';
+import { columnLabel, type Dataset, datasetGroups, datasetNote, datasetShortName, datasetSummary, symbolGroups, symbolSections } from '@/components/Downloads/marketDatasets';
 import SymbolPicker, { splitSymbols } from '@/components/Downloads/SymbolPicker';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import { apiUrl } from '@/lib/api/core';
@@ -98,14 +98,18 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const columns = dataset.standard_columns;
     const examples = dataset.examples.standard ?? {};
     const example = (column: string) => typeof examples[column] === 'number' ? examples[column].toLocaleString(locale, { maximumFractionDigits: 2 }) : examples[column] ?? '–';
-    const chosen = columns.filter(column => !skipped.includes(column));
+    // Macro workbooks are laid out by indicator and period, without columns to choose.
+    const asTable = format === 'xlsx' && dataset.id === 'macro-prices';
+    const chosen = asTable ? columns : columns.filter(column => !skipped.includes(column));
     const symbols = splitSymbols(query);
     const all = everySymbol && !dataset.require_symbols;
     const picked = groups.find(group => group.symbols.join(', ') === query);
     const byYear = format === 'xlsx' && dataset.dated;
     const lastYear = Number(dataset.last_date?.slice(0, 4));
     const firstYear = Number(dataset.first_date?.slice(0, 4));
-    const excelYear = Math.min(Math.max(year || lastYear, firstYear), lastYear);
+    // A year that has just begun holds almost nothing yet, so the one before is the better start.
+    const usualYear = new Date(Date.parse(dataset.last_date ?? '') - 60 * 86_400_000).getFullYear();
+    const excelYear = Math.min(Math.max(year || usualYear, firstYear), lastYear);
     const period = byYear ? String(excelYear) : !dataset.dated ? copy.snapshot
         : !from && !to ? copy.allDates : `${from ? showDate(from) : '…'} – ${to ? showDate(to) : '…'}`;
     const missingSymbols = dataset.symbols && !all && !symbols.length;
@@ -209,7 +213,9 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                 {dataset.symbols && <Row title={copy.symbols}>
                     <div className="flex flex-wrap items-start gap-3">
                         {groups.length > 0 ? <select aria-label={copy.symbols} className={`${field} w-full max-w-md`} value={all ? 'all' : picked?.id ?? 'pick'} onChange={event => chooseGroup(event.target.value)}>
-                            {groups.map(group => <option key={group.id} value={group.id}>{group.name} ({group.symbols.length})</option>)}
+                            {symbolSections(groups, lang).map(section => <optgroup key={section.name} label={section.name}>
+                                {section.groups.map(group => <option key={group.id} value={group.id}>{group.name} ({group.symbols.length})</option>)}
+                            </optgroup>)}
                             <option value="pick">{copy.pick}</option>
                             <option value="all">{copy.everything}</option>
                         </select> : !dataset.require_symbols && <SegmentedControl ariaLabel={copy.symbols} value={all ? 'all' : 'pick'} onChange={value => setEverySymbol(value === 'all')}
@@ -217,7 +223,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                         {!all && !picked && <div className="min-w-[240px] max-w-xl flex-1"><SymbolPicker value={query} onChange={setQuery} options={options} label={copy.symbols} hint={copy.symbolHint} unknownText={copy.unknown} /></div>}
                     </div>
                 </Row>}
-                <Row title={copy.variables}>
+                {!asTable && <Row title={copy.variables}>
                     <div className="grid gap-x-5 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
                         {columns.map(column => (
                             <label key={column} title={`${column} · ${copy.example}: ${example(column)}`} className="flex min-w-0 cursor-pointer items-start gap-2 text-sm">
@@ -230,7 +236,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                         <button type="button" className={linkButton} onClick={() => setSkipped(chosen.length === columns.length ? columns : [])}>{chosen.length === columns.length ? copy.clear : copy.selectAll}</button>
                         {copy.units}
                     </p>
-                </Row>
+                </Row>}
                 <Row title={copy.output}>
                     <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
                         <SegmentedControl ariaLabel={copy.output} value={format} onChange={setFormat}

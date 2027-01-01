@@ -9,8 +9,12 @@ import math
 from pathlib import Path
 import re
 import sqlite3
+import sys
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from backend.services.macro_detail import PAGES  # noqa: E402
 
 FIREANT_DB = Path(__file__).resolve().parents[2] / 'data/sqlite/fireant_macro.sqlite'
 START = date(2007, 1, 1)
@@ -43,8 +47,6 @@ ARISTOCK = {'ARISTOCK:VN-' + page.upper(): 'vn-' + page for page in """
     bud-rev-total bud-rev-tax bud-exp-total bud-exp-current bud-exp-invest bud-exp-interest debt-gg-out
     debt-ext-out
     xnk-x-total xnk-m-total xnk-b-total xnk-x-fdi xnk-x-dom xnk-m-fdi xnk-m-dom
-    xkm-hoa-ky xkm-trung-quoc xkm-eu27 xkm-nhat-ban xkm-han-quoc xkm-asean nkm-hoa-ky nkm-trung-quoc
-    nkm-eu27 nkm-nhat-ban nkm-han-quoc nkm-asean
     bop-ca bop-goods bop-serv bop-di bop-pi bop-fa bop-eo bop-overall res-total res-gold reserves-cover
     accounts-total accounts-new margin-loans foreign-net-m hose-mcap
 """.split()}
@@ -54,17 +56,7 @@ ARISTOCK.update({
     'ARISTOCK:US-UST5Y': 'us-ust5y', 'ARISTOCK:US-EFFR': 'us-effr', 'ARISTOCK:WD-GB-JP-10Y': 'wd-gb-jp-10y',
     'ARISTOCK:WD-GB-CN-10Y': 'wd-gb-cn-10y', 'ARISTOCK:WD-IDX-DAX': 'wd-idx-dax', 'ARISTOCK:WD-IDX-FTSE': 'wd-idx-ftse',
     'ARISTOCK:WD-IDX-SX5E': 'wd-idx-sx5e', 'ARISTOCK:WD-USD-NEER': 'wd-usd-neer', 'ARISTOCK:WD-CPI-YOY': 'wd-cpi-yoy',
-    # Long page names of traded goods.
-    **{f'ARISTOCK:VN-XK-{code}': f'vn-xk-{page}' for code, page in {
-        'PHONES': 'dien-thoai-cac-loai-va-linh-kien', 'ELECTRONICS': 'may-vi-tinh-san-pham-dien-tu-va-linh-kien',
-        'MACHINERY': 'may-moc-thiet-bi-dung-cu-phu-tung-khac', 'TEXTILES': 'hang-det-may', 'FOOTWEAR': 'giay-dep-cac-loai',
-        'RICE': 'gao', 'COFFEE': 'ca-phe', 'SEAFOOD': 'hang-thuy-san', 'FRUIT': 'hang-rau-qua', 'WOOD': 'go-va-san-pham-go',
-        'STEEL': 'sat-thep-cac-loai',
-    }.items()},
-    **{f'ARISTOCK:VN-NK-{code}': f'vn-nk-{page}' for code, page in {
-        'ELECTRONICS': 'may-vi-tinh-san-pham-dien-tu-va-linh-kien', 'MACHINERY': 'may-moc-thiet-bi-dung-cu-phu-tung-khac',
-        'STEEL': 'sat-thep-cac-loai', 'FUEL': 'xang-dau-cac-loai', 'FABRIC': 'vai-cac-loai', 'CARS': 'o-to-nguyen-chiec-cac-loai',
-    }.items()},
+    **PAGES,
 })
 
 # FireAnt indicators no other source here covers. Its GDP levels by sector are left out:
@@ -89,6 +81,8 @@ FIREANT = {
 # Consumer spending before 1998 is in another unit.
 FIREANT_START = {'FIREANT:CONSUMER_SPENDING': '1998-01-01'}
 
+# Monthly and quarterly details, asked for every few days rather than daily.
+SLOW = frozenset(PAGES)
 SYMBOLS = (*ALGOLAB, *ARISTOCK, *FIREANT)
 
 

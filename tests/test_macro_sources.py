@@ -3,7 +3,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/fetch"))
@@ -12,7 +12,9 @@ import macro_bulk
 import macro_history
 import macro_sources
 import macro_standard
+import ssi_history
 import vietnam_macro
+from backend.services.macro_detail import PAGES, SSI, Cells
 from backend.services.macro_names import CROSS_CURRENCIES, MACRO_SERIES
 from backend.services.macro_series import GROUPS, SERIES
 
@@ -22,7 +24,7 @@ class MacroSourceTests(unittest.TestCase):
         derived = {"CNYVND=X", "JPYVND=X"}
         symbols = {*vietnam_macro.ALL_SYMBOLS, *macro_bulk.SYMBOLS, *(f"CROSS:{code}VND" for code in CROSS_CURRENCIES),
                    *macro_history._DIRECT_SYMBOLS, *derived}
-        self.assertEqual(symbols, set(MACRO_SERIES))
+        self.assertEqual(symbols - set(PAGES), set(MACRO_SERIES))  # details are named in macro_detail
 
     def test_standard_series(self):
         sizes = Counter(series.group for series in SERIES.values())
@@ -32,13 +34,20 @@ class MacroSourceTests(unittest.TestCase):
             self.assertRegex(code, r"^[A-Z0-9_]{3,40}$")
             self.assertTrue(series.vi and series.en, code)
             for symbol, _ in series.sources:
-                self.assertIn(symbol, MACRO_SERIES, code)
+                self.assertTrue(symbol in MACRO_SERIES or symbol in PAGES or symbol.removeprefix("SSI:") in SSI, symbol)
 
     def test_trading_day_of_an_evening_open(self):
         evening = 1798754400  # 31 December 2026, 22:00
         bars = [{"v": [evening, 1, 1, 1, 26005.0]}]
         self.assertEqual(vietnam_macro.normalize_bars(bars)[0][0], "2026-12-31")
         self.assertEqual(vietnam_macro.normalize_bars(bars, True)[0][0], "2027-01-01")
+
+    def test_workbook_cells(self):
+        grid = [(None, datetime(2024, 1, 1), datetime(2024, 2, 1), "Q3-2024"), ("Chè", 5, 0, 7.5)]
+        self.assertEqual(ssi_history.read_series(grid, Cells("s", 1, 2)), [("2024-01-01", 5.0), ("2024-09-01", 7.5)])
+        adding_up = [("Q1-2024", 10), ("Q2-2024", 25), ("Q4-2024", 70), ("Q1-2025", 12)]
+        self.assertEqual(ssi_history.read_series(adding_up, Cells("s", "A", "B", True)),
+                         [("2024-03-01", 10.0), ("2024-06-01", 15.0), ("2025-03-01", 12.0)])
 
     def test_periods(self):
         rows = [("1990-12-01", 2404.0), ("2026-10-01", 1.0), ("2026-11-01", 2.0)]

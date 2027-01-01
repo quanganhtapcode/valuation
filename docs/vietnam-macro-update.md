@@ -23,7 +23,7 @@ A full run (no `--symbols`) also refreshes the sources in `scripts/fetch/macro_b
 
 `CROSS:...VND` rates are then computed from `FX_IDC:USDVND` (cleaner than Yahoo's `USDVND=X`, which jumps by over 2% on many days before 2012 and runs a day late) and the rate of each currency against the US dollar.
 
-AriStock charts hold at most about 360 points, so daily series start around 2024 and grow with each run. Trade by partner country has no figures from 2023 to mid-2026. Vietcombank's rate history (`/api/exchangerates`) is not used: the bank blocked this server after a bulk download on 1 January 2027.
+AriStock charts hold at most about 360 points, so daily series start around 2024 and grow with each run. Trade by partner country has no AriStock figures from 2023 to mid-2026. Vietcombank's rate history (`/api/exchangerates`) is not used: the bank blocked this server after a bulk download on 1 January 2027.
 
 A source that answers with data older than the saved rows is logged as "kept as it is" and does not count as a failure.
 
@@ -43,5 +43,15 @@ The 08:00 job copies 36 FireAnt indicators that no other source covers into `mac
 - Dong amounts are in VND billion and dollar amounts in USD million, except per-person figures and prices.
 - Left out: the quarterly GDP levels (three price bases and cumulative values until Q1/2024), FireAnt's GDP in dollars (494 billion for 2025 against 514.7 at the World Bank) and GDP per person, TradingView's current account (disagrees with the balance of payments) and FireAnt's capital flows.
 - `ECONOMICS:VNINBR` is the 3-month interbank rate (it equals Algolab's 3-month series), not the overnight one.
+
+`backend/services/macro_detail.py` lists the detailed Vietnam series: trade by product and partner, GDP and industrial output by sector, CPI items and weights, visitors, transport, investment and budget lines. Their history comes from SSI Research's macro workbook of October 2024, kept as `SSI:...` symbols. Where AriStock has the same figure (trade, budget, FDI, retail) it is the main source and goes on after 2024; all such pages matched the workbook on the months both have. GDP and output by sector, CPI items, visitors by country and transport end in September or October 2024. The 08:00 job asks for these AriStock pages every 4 days. Load the workbook again, or a newer one with the same layout, with:
+
+```bash
+.venv/bin/python scripts/fetch/ssi_history.py <workbook.xlsx>
+```
+
+Not taken from it: stock indexes, sector indexes and other Bloomberg columns, EU trade (SSI counts the UK in), and tables that stopped in 2018 or 2019.
+
+Excel downloads of macro series are laid out by `backend/services/macro_workbook.py`: an overview with the change against last year, one table a frequency (periods across, days down), charts, and the source of each span.
 
 To add an indicator, name its source symbol in `macro_names.py` and add a line to `macro_series.py`. A group holds at most 50 codes, the export limit.

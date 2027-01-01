@@ -19,6 +19,7 @@ from flask import Blueprint, jsonify, request, send_file
 from backend.db import db_file
 from backend.services.export_labels import LABELS, language, localized
 from backend.services.macro_series import SERIES as MACRO_SERIES
+from backend.services.macro_workbook import write_macro_workbook
 from backend.services.market_workbook import write_market_workbook
 from backend.services.stata_export import write_stata
 from backend.market_standard import projection, select_columns
@@ -160,9 +161,9 @@ DATASETS = {
         'symbol,date,close,source',
         'date',
         'symbol',
-        source='World Bank, ECB, TradingView, Yahoo Finance, FireAnt, Algolab, AriStock',
-        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị, gom từ nhiều nguồn; cột Nguồn dữ liệu cho biết từng số lấy từ đâu. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc. Xuất nhập khẩu theo từng nước thiếu số từ 2023 đến giữa 2026.',
-        note_en='Each indicator has one code and one unit, merged from several sources; the Data source column says where each value comes from. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times. Trade by partner country has no figures from 2023 to mid-2026.',
+        source='World Bank, ECB, TradingView, Yahoo Finance, FireAnt, Algolab, AriStock, SSI Research',
+        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị, gom từ nhiều nguồn; cột Nguồn dữ liệu cho biết từng số lấy từ đâu. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc. GDP theo ngành, IIP theo ngành, CPI theo nhóm hàng, khách du lịch theo nước và vận tải dừng ở tháng 9-10/2024. Xuất nhập khẩu theo từng nước thiếu số từ tháng 10/2024 đến giữa 2026.',
+        note_en='Each indicator has one code and one unit, merged from several sources; the Data source column says where each value comes from. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times. GDP and industrial output by industry, CPI by item, visitors by country and transport end in September or October 2024. Trade by partner country has no figures from October 2024 to mid-2026.',
     ),
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
@@ -397,6 +398,15 @@ def series_names(dataset_id: str, dataset: Dataset) -> dict[str, tuple[str, str]
     return None
 
 
+def macro_rows(dataset: Dataset, args) -> tuple[list, list]:
+    """All four columns in the chosen period, and the 13 months before it for comparing with last year."""
+    chosen = {key: args[key] for key in ('from', 'to', 'symbols') if args.get(key)} | {'layout': 'raw'}
+    start = date.fromisoformat(chosen['from'])
+    before = chosen | {'from': (start - timedelta(days=400)).isoformat(), 'to': (start - timedelta(days=1)).isoformat()}
+    with read_connection(dataset.path()) as conn:
+        return tuple([tuple(row) for row in conn.execute(*export_query(dataset, part))] for part in (chosen, before))
+
+
 def export_market():
     dataset_id = request.args.get('dataset', '')
     dataset = DATASETS.get(dataset_id)
@@ -439,6 +449,14 @@ def export_market():
         writer.writerows(tuple(round(v, 6) if standard and isinstance(v, float) else safe_cell(v) for v in row) for row in rows)
         output.write(text.getvalue().encode('utf-8-sig'))
         mimetype = 'text/csv'
+    elif dataset_id == 'macro-prices':
+        # Laid out by indicator and period, so the choice of columns does not apply.
+        table, history = macro_rows(dataset, request.args)
+        write_macro_workbook(output, title=localized(dataset.vi, dataset.en), source=dataset.source,
+                             note=localized(dataset.note_vi.replace('cột Nguồn dữ liệu', 'trang Nguồn'),
+                                            dataset.note_en.replace('the Data source column', 'the Sources sheet')),
+                             rows=table, history=history)
+        mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     else:
         write_market_workbook(
             output, title=localized(dataset.vi, dataset.en), source=dataset.source,

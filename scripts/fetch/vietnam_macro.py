@@ -41,6 +41,7 @@ SYMBOLS = tuple('ECONOMICS:' + code for code in (
 ))
 DAILY_SYMBOLS = ('TVC:VN05Y', 'TVC:VN10Y', 'FX_IDC:USDVND')
 ALL_SYMBOLS = (*SYMBOLS, *DAILY_SYMBOLS, *macro_sources.SYMBOLS)
+SLOW_DAYS = 4  # between two looks at a page of monthly or quarterly details
 LOGGER = logging.getLogger(__name__)
 
 
@@ -235,7 +236,9 @@ def main() -> int:
     if fresh:
         # A retry after a partial run asks only for what is still missing.
         hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
-        done = {row[0] for row in db.execute('SELECT symbol FROM macro_fetch_status WHERE fetched_at > ?', (hour_ago,))} if db else set()
+        days_ago = (datetime.now(timezone.utc) - timedelta(days=SLOW_DAYS)).isoformat()
+        done = {symbol for symbol, fetched in db.execute('SELECT symbol, fetched_at FROM macro_fetch_status')
+                if fetched > (days_ago if symbol in macro_sources.SLOW else hour_ago)} if db else set()
         args.symbols = [symbol for symbol in fresh if symbol not in done]
     failed = []
     try:

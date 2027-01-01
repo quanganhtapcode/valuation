@@ -16,16 +16,18 @@ from __future__ import annotations
 import re
 from typing import NamedTuple
 
+from backend.services.macro_detail import LINES
 from backend.services.macro_names import CROSS_CURRENCIES, ECB_CURRENCIES, MACRO_SERIES
 
 PREFIXES = {'E': 'ECONOMICS:', 'F': 'FIREANT:', 'V': 'ARISTOCK:VN-', 'R': 'ARISTOCK:', 'A': 'ALGO:VN_', 'W': 'WB:', 'P': 'PINK:',
-            'C': 'CROSS:', 'B': 'ECB:', 'Y': ''}
+            'C': 'CROSS:', 'B': 'ECB:', 'S': 'SSI:', 'Y': ''}
 PROVIDERS = {'ECONOMICS': 'TradingView', 'TVC': 'TradingView', 'FX_IDC': 'TradingView', 'FIREANT': 'FireAnt', 'ARISTOCK': 'AriStock',
-             'ALGO': 'Algolab', 'WB': 'World Bank', 'PINK': 'World Bank', 'ECB': 'ECB'}
+             'ALGO': 'Algolab', 'WB': 'World Bank', 'PINK': 'World Bank', 'ECB': 'ECB', 'SSI': 'SSI Research'}
 UNITS = {
     'BN': ('tỷ VND', 'VND billion'), 'MU': ('triệu USD', 'USD million'), 'USD': ('USD', 'USD'), 'VND': ('VND', 'VND'),
     'PCT': ('%', '%'), 'RATE': ('%/năm', '% a year'), 'MP': ('triệu người', 'million people'), 'KP': ('nghìn người', 'thousand people'),
-    'GDP': ('% GDP', '% of GDP'), 'PT': ('điểm', 'points'),
+    'PKM': ('triệu lượt khách.km', 'million passenger-km'), 'TKM': ('triệu tấn.km', 'million tonne-km'),
+    'PROJECTS': ('dự án', 'projects'), 'GDP': ('% GDP', '% of GDP'), 'PT': ('điểm', 'points'),
 }
 FREQUENCIES = {'D': ('', ''), 'M': ('tháng', 'monthly'), 'Q': ('quý', 'quarterly'), 'Y': ('năm', 'yearly')}
 
@@ -39,7 +41,7 @@ GROUPS = {
     'growth': '''
 VN_GDP_GROWTH Y W:NY_GDP_MKTP_KD_ZG+F:GDP_GROWTH_FULL_YEAR+V:GDP-YTD | Tăng trưởng GDP cả năm | Full-year GDP growth | PCT
 VN_GDP_YOY Q E:VNGDPYY
-VN_GDP_YTD Q V:GDP-YTD
+VN_GDP_YTD Q V:GDP-YTD+S:VN_GDP_YTD
 VN_GDP_USD Y W:NY_GDP_MKTP_CD*1e-6 | GDP theo USD | GDP in US dollars | MU
 VN_GDP_VND Y W:NY_GDP_MKTP_CN*1e-9 | GDP theo VND | GDP in dong | BN
 VN_GDP_CAPITA Y W:NY_GDP_PCAP_CD | GDP bình quân đầu người | GDP per capita | USD
@@ -67,7 +69,7 @@ VN_PRODUCTIVITY Y W:SL_GDP_PCAP_EM_KD
 VN_PMI M V:PMI+F:PMI
 VN_IIP_YOY M E:VNIPYY+A:IIP_IIP_YOY
 VN_IIP_MOM M A:IIP_IIP_MOM
-VN_IIP_YTD M V:IIP-YTD
+VN_IIP_YTD M V:IIP-YTD+S:VN_IIP_YTD
 VN_MANUF_YOY M F:MANUFACTURING_YOY
 VN_MINING_YOY M F:MINING_YOY
 VN_STEEL_YOY M V:STEEL-YOY
@@ -84,7 +86,7 @@ VN_RETAIL_GOODS M V:RETAIL-GOODS*1000 |||BN
 VN_RETAIL_HOTEL_FOOD M V:RETAIL-ACCOM*1000 |||BN
 VN_RETAIL_TRAVEL M V:RETAIL-TRAVEL*1000 |||BN
 VN_TOURISTS M E:VNTA
-VN_INVEST_YTD Q V:INV-TOTAL-YTD*1000 |||BN
+VN_INVEST_YTD Q V:INV-TOTAL-YTD*1000+S:VN_INVEST_YTD*1000 |||BN
 VN_INVEST_YOY Q V:INV-TOTAL-YOY
 VN_STATE_INVEST_YTD M V:INV-STATE-YTD*1000 |||BN
 VN_FIRMS_NEW M V:DN-MOI
@@ -93,7 +95,7 @@ VN_FIRMS_LEFT M V:DN-RUTLUI
 VN_FIRMS_DISSOLVED M V:DN-GIAITHE
 ''',
     'prices': '''
-VN_CPI_YOY M E:VNIRYY+A:CPI_YOY_HEADLINE_CPI_YOY | CPI so với cùng kỳ (lạm phát) | CPI, year over year (inflation)
+VN_CPI_YOY M E:VNIRYY+S:VN_CPI_YOY+A:CPI_YOY_HEADLINE_CPI_YOY | CPI so với cùng kỳ (lạm phát) | CPI, year over year (inflation)
 VN_CPI_MOM M A:CPI_MOM_HEADLINE_CPI
 VN_CPI_YTD M V:CPI-YTD
 VN_CPI_AVG M V:CPI-AVG
@@ -206,7 +208,7 @@ USDVND_CENTRAL D A:FX_RATE_TY_GIA_SBV_TRUNG_TAM
 USDVND_INTERBANK D A:FX_RATE_TY_GIA_LIEN_NGAN_HANG
 USDVND_VCB_SELL D A:FX_RATE_GIA_BAN_NHTM_VCB
 USDVND_FREE_SELL D A:FX_RATE_TY_GIA_TU_DO+V:USDVND-FREE | Tỷ giá USD tự do, bán ra | Free-market USD rate, selling
-USDVND_FREE_BUY D V:USDVND-FREE-BUY
+USDVND_FREE_BUY D V:USDVND-FREE-BUY+S:USDVND_FREE_BUY
 USDVND_Y Y W:PA_NUS_FCRF
 USDVND_PPP Y W:PA_NUS_PPP
 ''',
@@ -228,10 +230,10 @@ USDSGD D Y:USDSGD=X
 VN_EXPORTS M V:XNK-X-TOTAL+E:VNEXP*1e-6 | Xuất khẩu | Exports
 VN_IMPORTS M V:XNK-M-TOTAL+E:VNIMP*1e-6 | Nhập khẩu | Imports
 VN_TRADE_BALANCE M V:XNK-B-TOTAL+E:VNBOT*1e-6 | Cán cân thương mại | Trade balance
-VN_EXPORTS_FDI M V:XNK-X-FDI
-VN_EXPORTS_DOMESTIC M V:XNK-X-DOM
-VN_IMPORTS_FDI M V:XNK-M-FDI
-VN_IMPORTS_DOMESTIC M V:XNK-M-DOM
+VN_EXPORTS_FDI M V:XNK-X-FDI+S:VN_EXPORTS_FDI
+VN_EXPORTS_DOMESTIC M V:XNK-X-DOM+S:VN_EXPORTS_DOMESTIC
+VN_IMPORTS_FDI M V:XNK-M-FDI+S:VN_IMPORTS_FDI
+VN_IMPORTS_DOMESTIC M V:XNK-M-DOM+S:VN_IMPORTS_DOMESTIC
 VN_EXPORTS_GDP Y W:NE_EXP_GNFS_ZS | Xuất khẩu hàng hóa và dịch vụ so với GDP | Exports of goods and services to GDP
 VN_IMPORTS_GDP Y W:NE_IMP_GNFS_ZS | Nhập khẩu hàng hóa và dịch vụ so với GDP | Imports of goods and services to GDP
 VN_TRADE_GDP Y W:NE_TRD_GNFS_ZS | Độ mở thương mại so với GDP | Trade openness to GDP
@@ -240,7 +242,7 @@ VN_HITECH_SHARE Y W:TX_VAL_TECH_MF_ZS
 VN_TERMS_OF_TRADE Y E:VNTOT | Tỷ số giá xuất khẩu trên giá nhập khẩu | Terms of trade (export to import prices)
 VN_FDI_YTD M E:VNFDI*1e-6+V:FDI-REAL-YTD*1000 | FDI thực hiện từ đầu năm | FDI disbursed, year to date | MU
 VN_FDI_REG_YTD M V:FDI-REG-YTD*1000 |||MU
-VN_FDI M V:FDI-M-REAL
+VN_FDI M V:FDI-M-REAL+S:VN_FDI
 VN_FDI_REG M V:FDI-M-REG
 VN_FDI_NET_Y Y W:BX_KLT_DINV_CD_WD*1e-6 |||MU
 VN_FDI_GDP Y W:BX_KLT_DINV_WD_GD_ZS
@@ -254,23 +256,13 @@ VN_BOP_PORTFOLIO Q V:BOP-PI
 VN_BOP_ERRORS Q V:BOP-EO
 VN_BOP_OVERALL Q V:BOP-OVERALL
 ''',
-    'goods': ''.join(
-        f'VN_{way}_{code} M V:{source}-{code}\n'
-        for way, source, codes in (('EXP', 'XK', 'PHONES ELECTRONICS MACHINERY TEXTILES FOOTWEAR RICE COFFEE SEAFOOD FRUIT WOOD STEEL'),
-                                   ('IMP', 'NK', 'ELECTRONICS MACHINERY STEEL FUEL FABRIC CARS'))
-        for code in codes.split()
-    ) + ''.join(
-        f'VN_{way}_{code} M V:{source}-{page}\n'
-        for way, source in (('EXP', 'XKM'), ('IMP', 'NKM'))
-        for code, page in (('US', 'HOA-KY'), ('CN', 'TRUNG-QUOC'), ('EU', 'EU27'), ('JP', 'NHAT-BAN'), ('KR', 'HAN-QUOC'), ('ASEAN', 'ASEAN'))
-    ),
     'fiscal': '''
-VN_BUDGET_REVENUE Q V:BUD-REV-TOTAL
-VN_BUDGET_TAX Q V:BUD-REV-TAX
-VN_BUDGET_SPENDING Q V:BUD-EXP-TOTAL
-VN_BUDGET_CURRENT Q V:BUD-EXP-CURRENT
-VN_BUDGET_INVEST Q V:BUD-EXP-INVEST
-VN_BUDGET_INTEREST Q V:BUD-EXP-INTEREST
+VN_BUDGET_REVENUE Q V:BUD-REV-TOTAL+S:VN_BUDGET_REVENUE
+VN_BUDGET_TAX Q V:BUD-REV-TAX+S:VN_BUDGET_TAX
+VN_BUDGET_SPENDING Q V:BUD-EXP-TOTAL+S:VN_BUDGET_SPENDING
+VN_BUDGET_CURRENT Q V:BUD-EXP-CURRENT+S:VN_BUDGET_CURRENT
+VN_BUDGET_INVEST Q V:BUD-EXP-INVEST+S:VN_BUDGET_INVEST
+VN_BUDGET_INTEREST Q V:BUD-EXP-INTEREST+S:VN_BUDGET_INTEREST
 VN_GOV_CONSUMPTION Y E:VNGSP*1e-9 | Chi tiêu dùng của chính phủ | Government consumption spending | BN
 VN_GOV_DEBT_GDP Y E:VNGDG
 VN_GUARANTEED_DEBT Y V:DEBT-GG-OUT
@@ -396,6 +388,8 @@ GB_FTSE100 D R:WD-IDX-FTSE
 EU_STOXX50 D R:WD-IDX-SX5E
 ''',
 }
+for _group, _detail in LINES.items():
+    GROUPS[_group] = GROUPS.get(_group, '\n') + '\n'.join(_detail) + '\n'
 
 
 class Series(NamedTuple):
