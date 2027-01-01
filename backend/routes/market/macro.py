@@ -8,7 +8,6 @@ import os
 import sqlite3
 import threading
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -74,15 +73,6 @@ _YAHOO_HEADERS = {
     'Accept': 'application/json',
 }
 
-_INVESTING_API_HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-    'Accept': 'application/json, text/plain, */*',
-    'Accept-Language': 'en-US,en;q=0.9',
-    'domain-id': 'www',
-    'Referer': 'https://www.investing.com/',
-    'Origin': 'https://www.investing.com',
-}
-
 # VND exchange rate pairs (price = VND per 1 foreign currency unit)
 _FX_SYMBOLS: dict[str, str] = {
     'USDVND=X': 'USD/VND',
@@ -101,11 +91,6 @@ _COMMODITY_SYMBOLS: dict[str, dict] = {
     'ZR=F': {'name': 'Lúa gạo (Rice)', 'unit': 'USD/cwt'},
     'GC=F': {'name': 'Vàng (Gold)',    'unit': 'USD/oz'},
 }
-
-# investing.com sbcharts event IDs for Vietnam
-_INVESTING_CPI_ID   = 1851  # Vietnamese CPI YoY (monthly)
-_INVESTING_GDP_ID   = 1853  # Vietnamese GDP YoY (quarterly)
-_INVESTING_VN10Y_ID = 1860  # Vietnam 10-Year Government Bond Yield (monthly)
 
 _RATES_CACHE_TTL_SEC = 300
 _rates_cache: dict | None = None
@@ -151,63 +136,6 @@ def _fetch_yahoo(sym: str) -> dict | None:
     except Exception as exc:
         logger.warning('macro: yahoo %s: %s', sym, exc)
         return None
-
-
-def _date_to_quarter(year: int, month: int) -> str:
-    """Convert publication month to Vietnam GDP quarter label.
-
-    Vietnam GSO releases:
-      Q1 data ≈ March/April   → month 3-4
-      Q2 data ≈ June/July     → month 5-7
-      Q3 data ≈ October       → month 8-10
-      Q4 data ≈ January(+1yr) → month 1
-    """
-    if month == 1:
-        return f'Q4/{year - 1}'
-    elif month <= 4:
-        return f'Q1/{year}'
-    elif month <= 7:
-        return f'Q2/{year}'
-    elif month <= 10:
-        return f'Q3/{year}'
-    else:
-        return f'Q4/{year}'
-
-
-def _fetch_investing(event_id: int, limit: int) -> list[dict]:
-    """Generic fetch from investing.com sbcharts API."""
-    try:
-        url = f'https://sbcharts.investing.com/events_charts/eu/{event_id}.json'
-        response = http_requests.get(url, timeout=8, headers=_YAHOO_HEADERS)
-        if response.status_code != 200:
-            logger.warning('macro: investing.com event %s status %s', event_id, response.status_code)
-            return []
-        raw = response.json().get('data', [])
-        results = []
-        for entry in raw:
-            try:
-                ts, val = entry[0], entry[1]
-                dt = datetime.fromtimestamp(ts / 1000, tz=timezone.utc)
-                results.append({
-                    'date': dt.strftime('%Y-%m'),
-                    'value': round(float(val), 2),
-                })
-            except Exception:
-                continue
-        results.sort(key=lambda x: x['date'])
-        return results[-limit:]
-    except Exception as exc:
-        logger.warning('macro: investing.com event %s: %s', event_id, exc)
-        return []
-
-
-def _add_quarter_labels(points: list[dict]) -> list[dict]:
-    """Enrich GDP points with a human-readable quarter label."""
-    out = []
-    for point in points:
-        year, month = int(point['date'][:4]), int(point['date'][5:7])
-        out.append({**point, 'quarter': _date_to_quarter(year, month)})
-    return out
 
 
 def _fetch_rates_data() -> dict:
@@ -343,46 +271,6 @@ def _get_rates_stale_while_revalidate() -> dict:
         return _rates_cache
 
 
-def _fetch_vn10y() -> list[dict]:
-    """Fetch Vietnam 10Y bond yield from investing.com financial data API (monthly, instrument 29379)."""
-    import json as _json
-    try:
-        url = 'https://api.investing.com/api/financialdata/29379/historical/chart/?interval=P1M&pointscount=160'
-        req = urllib.request.Request(url, headers=_INVESTING_API_HEADERS)
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            raw = _json.loads(resp.read()).get('data', [])
-        results = []
-        for item in raw:
-            try:
-                ts, close = item[0], item[4]
-                dt = datetime.fromtimestamp(ts / 1000, tz=timezone.utc)
-                results.append({'date': dt.strftime('%Y-%m'), 'value': round(float(close), 3)})
-            except Exception:
-                continue
-        results.sort(key=lambda x: x['date'])
-        return results
-    except Exception as exc:
-        logger.warning('macro: vn10y fetch error: %s', exc)
-        return []
-
-
-def _fetch_economic_data(full: bool = False) -> dict:
-    """Fetch CPI, GDP, VN10Y from investing.com. Cache 1 hour.
-
-    full=True returns all available historical data (no truncation).
-    """
-    cpi_limit = 9999 if full else 36
-    gdp_limit = 9999 if full else 32
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        cpi_f   = pool.submit(_fetch_investing, _INVESTING_CPI_ID, cpi_limit)
-        gdp_f   = pool.submit(_fetch_investing, _INVESTING_GDP_ID, gdp_limit)
-        vn10y_f = pool.submit(_fetch_vn10y)
-        cpi   = cpi_f.result()
-        gdp   = _add_quarter_labels(gdp_f.result())
-        vn10y = vn10y_f.result()
-    return {'cpi': cpi, 'gdp': gdp, 'vn10y': vn10y}
-
-
 def _read_fireant_type(macro_type: str) -> list[dict]:
     """Read all indicators + their data for a macro type from SQLite."""
     try:
@@ -494,34 +382,6 @@ def register(market_bp: Blueprint) -> None:
         except Exception as exc:
             logger.error('macro/rates error: %s', exc)
             return jsonify({'exchange_rates': [], 'commodities': []})
-
-    @market_bp.route('/macro/economic', methods=['GET'])
-    def api_macro_economic():
-        """CPI, GDP, VN 10Y bond yield from investing.com. Cache 1 hour.
-        ?full=1 returns all available history (no truncation)."""
-        full = request.args.get('full', '0') == '1'
-        cache_key = 'market_macro_economic_full' if full else 'market_macro_economic'
-        try:
-            data, _ = cache_func()(cache_key, 3600, lambda: _fetch_economic_data(full))
-            return jsonify(data)
-        except Exception as exc:
-            logger.error('macro/economic error: %s', exc)
-            return jsonify({'cpi': [], 'gdp': [], 'vn10y': []})
-
-    @market_bp.route('/macro', methods=['GET'])
-    def api_macro():
-        """Combined macro endpoint (backward compat). Merges rates + economic."""
-        try:
-            rates_data, _    = cache_func()('market_macro_rates',    300,  _fetch_rates_data)
-            eco_data, _      = cache_func()('market_macro_economic', 3600, _fetch_economic_data)
-            return jsonify({**rates_data, 'economic': eco_data})
-        except Exception as exc:
-            logger.error('macro route error: %s', exc)
-            return jsonify({
-                'exchange_rates': [],
-                'commodities':    [],
-                'economic':       {'cpi': [], 'gdp': [], 'vn10y': []},
-            })
 
     @market_bp.route('/macro/fireant-gdp', methods=['GET'])
     def api_macro_fireant_gdp():

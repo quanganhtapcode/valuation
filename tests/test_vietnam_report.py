@@ -21,11 +21,15 @@ class VietnamReportTest(unittest.TestCase):
                 CREATE TABLE macro_series (symbol, date, close, source);
                 INSERT INTO macro_catalog VALUES
                     ('VN_GDP_YOY','growth','Q','GDP','GDP','%','%'),
-                    ('VN_INTERBANK_ON','rates','D','Qua đêm','Overnight','%','%');
+                    ('VN_INTERBANK_ON','rates','D','Qua đêm','Overnight','%','%'),
+                    ('USDVND_CENTRAL','fx','D','Trung tâm','Central','VND','VND'),
+                    ('EURUSD','fx-world','D','EUR/USD','EUR/USD','USD','USD');
                 INSERT INTO macro_series VALUES
                     ('VN_GDP_YOY','2024-03-31',0,'internal'),
                     ('VN_GDP_YOY','2024-09-30',5,'internal'),
-                    ('VN_INTERBANK_ON','2024-03-15',1,'internal');
+                    ('VN_INTERBANK_ON','2024-03-15',1,'internal'),
+                    ('USDVND_CENTRAL','2024-03-15',24000,'internal'),
+                    ('EURUSD','2024-03-15',1.1,'internal');
             """)
             db.close()
             app = Flask(__name__)
@@ -42,6 +46,9 @@ class VietnamReportTest(unittest.TestCase):
                 self.assertCountEqual(overview, growth + rates)
                 self.assertEqual(growth[0]['values'], {'2024-03-31': 0, '2024-09-30': 5})
                 self.assertEqual(rates[0]['values'], {'2024-03-15': 1})
+                fx = client.get('/macro/report?group=fx').get_json()['items']
+                self.assertEqual([item['code'] for item in fx], ['USDVND_CENTRAL'])
+                self.assertEqual(client.get('/macro/report?group=fx-world').status_code, 400)
                 self.assertNotIn('internal', str(overview))
                 self.assertFalse(growth[0]['ended'])
                 self.assertEqual(client.get('/macro/report?group=unknown').status_code, 400)

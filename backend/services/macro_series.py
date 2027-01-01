@@ -99,7 +99,7 @@ VN_FIRMS_DISSOLVED M V:DN-GIAITHE
     'prices': '''
 VN_CPI_YOY M E:VNIRYY+S:VN_CPI_YOY+A:CPI_YOY_HEADLINE_CPI_YOY | CPI so với cùng kỳ (lạm phát) | CPI, year over year (inflation)
 VN_CPI_MOM M A:CPI_MOM_HEADLINE_CPI
-VN_CPI_YTD M V:CPI-YTD
+VN_CPI_YTD M V:CPI-YTD+K:VN_CPI_YTD
 VN_CPI_AVG M V:CPI-AVG
 VN_CPI_Y Y W:FP_CPI_TOTL_ZG+V:CPI-AVG
 VN_CPI_CORE_YOY M E:VNCIR | Lạm phát cơ bản so với cùng kỳ | Core inflation, year over year

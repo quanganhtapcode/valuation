@@ -136,6 +136,12 @@ class MacroSourceTests(unittest.TestCase):
         merged = macro_standard.merge("VN_REDISCOUNT_RATE", SERIES["VN_REDISCOUNT_RATE"], lambda symbol: rows[symbol])
         self.assertEqual((min(merged), max(merged), len(merged)), ("2023-06-30", "2026-01-31", 32))
 
+    def test_december_inflation_fills_the_year_to_date_gap(self):
+        rows = {"ARISTOCK:VN-CPI-YTD": [(f"{year}-{month:02}-28", 2.0) for year in range(2020, 2026) for month in (10, 11, 12) if (year, month) != (2025, 12)],
+                "CALC:VN_CPI_YTD": [(f"{year}-12-31", 3.48 if year == 2025 else 2.0) for year in range(2018, 2026)]}
+        merged = macro_standard.merge("VN_CPI_YTD", SERIES["VN_CPI_YTD"], lambda symbol: rows[symbol])
+        self.assertEqual(merged["2025-12-31"][0], 3.48)
+
     def test_calculated_series(self):
         import vietnam_macro
 
@@ -145,11 +151,12 @@ class MacroSourceTests(unittest.TestCase):
         central, deposits = "ALGO:VN_FX_RATE_TY_GIA_SBV_TRUNG_TAM", "ARISTOCK:VN-DEPOSITS"
         db.executemany("INSERT INTO macro_prices VALUES (?,?,?)", [
             (central, "2022-10-14", 23500), (central, "2024-10-31", 24243),
-            (deposits, "2024-12-31", 200.0), (deposits, "2025-03-31", 205.0)])
+            (deposits, "2024-12-31", 200.0), (deposits, "2025-03-31", 205.0),
+            ("ARISTOCK:VN-CPI-YTD", "2024-01-31", 0.3), ("ECONOMICS:VNIRYY", "2020-12-01", 0.19), ("ECONOMICS:VNIRYY", "2025-11-01", 3.58), ("ECONOMICS:VNIRYY", "2025-12-01", 3.48)])
         for _ in range(2):
             vietnam_macro.refresh_calculated(db)
         self.assertEqual(db.execute("SELECT * FROM macro_prices WHERE symbol LIKE 'CALC:%' ORDER BY symbol").fetchall(),
-                         [("CALC:USDVND_CEILING", "2024-10-31", 25455.15), ("CALC:VN_DEPOSIT_GROWTH_YTD", "2025-03-31", 2.5)])
+                         [("CALC:USDVND_CEILING", "2024-10-31", 25455.15), ("CALC:VN_CPI_YTD", "2025-12-31", 3.48), ("CALC:VN_DEPOSIT_GROWTH_YTD", "2025-03-31", 2.5)])
 
     def test_aristock_chart(self):
         page = '<div data-chart="{&quot;x&quot;:[&quot;10/2026&quot;,&quot;11/2026&quot;],&quot;s&quot;:[{&quot;y&quot;:[0,5.5]}]}">'

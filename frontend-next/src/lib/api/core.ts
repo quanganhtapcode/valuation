@@ -23,11 +23,6 @@ export const API = {
     STOCK_AI_ANALYSIS: (symbol: string) => `${API_BASE}/stocks/${stockSymbol(symbol)}/ai-analysis`,
     MACRO_REPORT: (group: string) => `${API_BASE}/market/macro/report?group=${encodeURIComponent(group)}`,
     MACRO_RATES: `${API_BASE}/market/macro/rates`,
-    MACRO_ECONOMIC: `${API_BASE}/market/macro/economic`,
-    GDP: `${API_BASE}/market/macro/gdp`,
-    MACRO_INDICATORS: (types?: string) => types
-        ? `${API_BASE}/market/macro/indicators?types=${types}`
-        : `${API_BASE}/market/macro/indicators`,
     ECONOMIC_EVENTS: (fromDate: string, toDate: string) =>
         `${API_BASE}/market/events/economic?fromDate=${fromDate}&toDate=${toDate}`,
     MARKET_EVENTS: (date: string) => `${API_BASE}/market/events?date=${date}`,
@@ -35,12 +30,8 @@ export const API = {
         `${API_BASE}/market/events?fromDate=${fromDate}&toDate=${toDate}`,
     MARKET_EVENTS_EXPORT: (fromDate: string, toDate: string) =>
         `${API_BASE}/market/events/export?fromDate=${fromDate}&toDate=${toDate}`,
-    MACRO_HISTORY: (symbol: string, days: number) =>
-        `${API_BASE}/market/macro/history?symbol=${encodeURIComponent(symbol)}&days=${days}`,
     MACRO_HISTORY_FULL: (symbol: string) =>
         `${API_BASE}/market/macro/history?symbol=${encodeURIComponent(symbol)}&full=1`,
-    MACRO_HISTORY_BATCH: (symbols: string[], days: number) =>
-        `${API_BASE}/market/macro/history/batch?symbols=${symbols.map(encodeURIComponent).join(',')}&days=${days}`,
 
     // Stock resources
     STOCK: (symbol: string) => `${API_BASE}/stocks/${stockSymbol(symbol)}?fetch_price=true`,

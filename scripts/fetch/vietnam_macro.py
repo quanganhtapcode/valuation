@@ -193,6 +193,11 @@ def refresh_calculated(db: sqlite3.Connection) -> None:
                       FROM macro_prices AS month JOIN macro_prices AS december ON december.symbol = month.symbol
                        AND december.date = (substr(month.date, 1, 4) - 1) || '-12-31'
                       WHERE month.symbol = 'ARISTOCK:VN-DEPOSITS' AND december.close > 0""")
+        # In December, prices since last December are prices over the year. Only inside the monthly history.
+        db.execute("""INSERT INTO macro_prices (symbol, date, close)
+                      SELECT 'CALC:VN_CPI_YTD', date(date, 'start of month', '+1 month', '-1 day'), close FROM macro_prices
+                      WHERE symbol = 'ECONOMICS:VNIRYY' AND substr(date, 6, 2) = '12'
+                       AND date > (SELECT min(date) FROM macro_prices WHERE symbol = 'ARISTOCK:VN-CPI-YTD')""")
 
 
 def saved_range(db: sqlite3.Connection, symbols: tuple[str, ...]) -> tuple[date, date] | None:

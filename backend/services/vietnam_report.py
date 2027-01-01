@@ -11,9 +11,10 @@ HIGHLIGHTS = OVERVIEW + (
     'VN_GDP_GROWTH', 'VN_GDP_CAPITA', 'VN_GNI_VND', 'VN_POPULATION', 'VN_MIN_WAGE',
     'VN_INTERBANK_ON', 'VN_INTERBANK_3M', 'VN_BOND_10Y', 'VN_GOLD_SJC_SELL',
 )
+PREFIXES = ('VN_', 'USDVND')
 GROUPS = {'overview': ('Tổng quan', 'Overview')}
 GROUPS.update({key: label for key, label in GROUP_NAMES.items()
-               if any(code.startswith('VN_') and s.group == key for code, s in SERIES.items())})
+               if any(code.startswith(PREFIXES) and s.group == key for code, s in SERIES.items())})
 
 
 def vietnam_report(path: str, group: str) -> dict:
@@ -23,7 +24,8 @@ def vietnam_report(path: str, group: str) -> dict:
             code: (group_id, frequency, vi, en, unit_vi, unit_en)
             for code, group_id, frequency, vi, en, unit_vi, unit_en in db.execute(
                 """SELECT symbol, group_id, frequency, name_vi, name_en, unit_vi, unit_en
-                   FROM macro_catalog WHERE symbol GLOB 'VN_*'""")
+                   FROM macro_catalog""")
+            if code.startswith(PREFIXES)
         }
         codes = HIGHLIGHTS if group == 'overview' else SERIES
         items = []

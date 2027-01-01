@@ -44,7 +44,7 @@
       "mode": "short"
     },
     {
-      "pattern": "^market/(?:world-indices|macro/(?:economic|gdp|indicators|history(?:/batch)?))$",
+      "pattern": "^market/(?:world-indices|macro/(?:gdp|indicators|history(?:/batch)?))$",
       "mode": "medium"
     },
     {

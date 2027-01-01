@@ -101,9 +101,9 @@ def merge(code: str, series: Series, read) -> dict[str, tuple[float, str]]:
     merged: dict[str, tuple[float, str]] = {}
     primary: Points = {}
     for symbol, factor in series.sources:
-        # Even the early December-only readings are quarterly reporting cutoffs.
+        # Readings for December alone are real in these two.
         points = to_periods(read(symbol), series.frequency, factor,
-                            trim_annual_prefix=symbol != 'ARISTOCK:VN-CREDIT-YTD')
+                            trim_annual_prefix=symbol not in ('ARISTOCK:VN-CREDIT-YTD', 'CALC:VN_CPI_YTD'))
         if series.unit[0] == '%/năm':
             points = {day: value for day, value in points.items() if value <= MAX_RATE}
         if code in HELD:
