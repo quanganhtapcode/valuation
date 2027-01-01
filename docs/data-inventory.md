@@ -12,7 +12,8 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 | `vci_ratio_daily.sqlite` | Tỷ số thị trường theo ngày, bản hiện tại và lịch sử |
 | `vci_screening.sqlite` | Snapshot phục vụ bộ lọc: giá, vốn hóa, thanh khoản, tỷ số, tăng trưởng |
 | `vci_company.sqlite` | Tên/hồ sơ công ty, sàn, ICB; security_master và view active_stocks; `hose_boards` là phân bảng Prime/Standard của HOSE, `scripts/fetch/hose_boards.py` cập nhật cùng tác vụ công ty lúc 02:00 hằng ngày |
-| `vci_price_history.sqlite` | OHLCV lịch sử từng cổ phiếu |
+| `vci_price_history.sqlite` | OHLCV lịch sử từng cổ phiếu, giá chưa điều chỉnh |
+| `vci_adjusted_prices.sqlite` | OHLCV lịch sử từng cổ phiếu, giá đã điều chỉnh. Tạo lại bằng `python -m backend.updater.adjusted_prices --full` |
 | `vci_index_history.sqlite` | Lịch sử chỉ số thị trường |
 | `vci_technical.sqlite` | Snapshot chỉ báo kỹ thuật |
 | `vci_foreign.sqlite` | Snapshot mua/bán ròng và dữ liệu khối ngoại theo phút |

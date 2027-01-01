@@ -139,7 +139,7 @@ calc_metrics() {
       total="$(sql_scalar "$db" "SELECT COUNT(*) FROM companies;")"
       quality="$(sql_scalar "$db" "SELECT SUM(CASE WHEN (icb_code4 IS NOT NULL AND TRIM(icb_code4) <> '' AND logo_url IS NOT NULL AND TRIM(logo_url) <> '') THEN 1 ELSE 0 END) FROM companies;")"
       ;;
-    vci_price_history.sqlite)
+    vci_price_history.sqlite|vci_adjusted_prices.sqlite)
       total="$(sql_scalar "$db" "SELECT COUNT(*) FROM stock_price_history;")"
       quality="$(sql_scalar "$db" "SELECT SUM(CASE WHEN close IS NOT NULL THEN 1 ELSE 0 END) FROM stock_price_history;")"
       ;;

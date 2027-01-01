@@ -49,6 +49,13 @@ class PriceHistoryPageTests(unittest.TestCase):
             self.assertEqual(full.insert_price_records("VEA", [row]), 1)
             with self.assertRaises(ValueError):
                 full.insert_price_records("VEA", [{**row, "closePrice": -1}])
+            full.insert_price_records("FPT", [{**row, "closePrice": 11}])
+            full.insert_price_records("FPT", [row])
+            self.assertEqual(full.get_latest_date("FPT"), "2018-07-23")
+            with closing(sqlite3.connect(full.price_db_path)) as conn:
+                self.assertEqual(conn.execute("SELECT close FROM stock_price_history WHERE symbol='FPT'").fetchone(), (11,))
+                conn.execute("DELETE FROM stock_price_history WHERE symbol='FPT'")
+                conn.commit()
             with closing(sqlite3.connect(full.price_db_path)) as conn:
                 self.assertEqual(conn.execute("SELECT open, close, volume FROM stock_price_history").fetchall(),
                                  [(10, None, 5)])

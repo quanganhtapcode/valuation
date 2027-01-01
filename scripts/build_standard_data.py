@@ -17,6 +17,7 @@ OUTPUT = Path(__file__).resolve().parents[1] / "data" / "standard" / "market.sql
 STATEMENTS = ("balance_sheet", "income_statement", "cash_flow", "note")
 KEYS = {
     "companies": "symbol", "hose_boards": "symbol", "screener": "symbol", "stock_prices": "symbol,date",
+    "adjusted_prices": "symbol,date",
     "index_prices": "symbol,date", "index_valuations": "date",
     "daily_ratios": "symbol,date", "market_breadth": "date",
     "foreign_flow": "date,minute", "macro_prices": "symbol,date", "fund_nav": "symbol,date",

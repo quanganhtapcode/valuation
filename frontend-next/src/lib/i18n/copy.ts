@@ -14,6 +14,11 @@ const vi = {
         "reviewed": "Rà soát",
         "disclosure": "Công bố doanh nghiệp",
     },
+    "components_Downloads_UsageNotice": {
+        "title": "Dữ liệu dành cho mọi người",
+        "note": "Dữ liệu miễn phí cho mọi người. Bạn không cần trích dẫn hay ghi nguồn, cứ thoải mái chia sẻ và sử dụng một cách có trách nhiệm.",
+        "ok": "Đã hiểu",
+    },
     "components_Downloads_LabelLanguage": {
         "csvMarket": "Nhãn được thêm cạnh mã cột trong hàng tiêu đề.",
         "csv": "Nhãn nằm trong README.md của tệp ZIP. Mã cột CSV được giữ nguyên.",
@@ -514,6 +519,11 @@ const en = {
         "reviewed": "Reviewed",
         "disclosure": "Company disclosure",
     },
+    "components_Downloads_UsageNotice": {
+        "title": "Data for everyone",
+        "note": "This data is free for everyone. No citation or credit needed: feel free to share it, and please use it responsibly.",
+        "ok": "Got it",
+    },
     "components_Downloads_LabelLanguage": {
         "csvMarket": "Labels appear next to field codes in the header.",
         "csv": "Labels are in README.md inside the ZIP. CSV field codes stay unchanged.",
@@ -1013,6 +1023,11 @@ const cn = {
         "stale": "超过 30 天",
         "reviewed": "复核于",
         "disclosure": "公司公告",
+    },
+    "components_Downloads_UsageNotice": {
+        "title": "数据向所有人开放",
+        "note": "数据免费向所有人开放。无需引用或注明出处，欢迎分享，请负责任地使用。",
+        "ok": "知道了",
     },
     "components_Downloads_LabelLanguage": {
         "csvMarket": "标签显示在标题行的字段代码旁。",

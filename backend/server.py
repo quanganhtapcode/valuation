@@ -26,6 +26,7 @@ from backend.routes.market import market_bp, init_market_routes
 from backend.routes.downloads import download_bp
 from backend.routes.market_exports import market_exports_bp
 from backend.routes.health import health_bp
+from backend.routes.master import master_bp
 from backend.routes.public_resources import public_resources_bp
 from backend.routes.aliases import register_api_aliases
 from backend.routes.stock import stock_bp
@@ -130,6 +131,7 @@ app.register_blueprint(market_bp)
 app.register_blueprint(download_bp)
 app.register_blueprint(market_exports_bp)
 app.register_blueprint(health_bp)
+app.register_blueprint(master_bp)
 app.register_blueprint(public_resources_bp)
 register_api_aliases(app)
 app.after_request(export_log.record)

@@ -39,7 +39,7 @@ backend/
   routes/               Flask route registration và HTTP handlers
   services/             Nghiệp vụ và dịch vụ dữ liệu (không phụ thuộc Flask)
   data_sources/         Các client thị trường
-  updater/              Batch jobs: price_history, news, valuations, market_ai_takeaways
+  updater/              Batch jobs: price_history, adjusted_prices, news, valuations, market_ai_takeaways
 scripts/
   fetch/                Crawler theo nguồn: vci_<dữ liệu>.py, fireant_<dữ liệu>.py
   ai_analysis.py        Sinh phân tích AI cho báo cáo mới

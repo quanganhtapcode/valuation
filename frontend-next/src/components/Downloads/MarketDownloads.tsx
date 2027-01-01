@@ -28,13 +28,14 @@ type Dataset = {
 
 // The catalogue API names its datasets in Vietnamese and English only.
 const NAMES_CN: Record<string, string> = {
-    'index-valuations': 'VNINDEX 估值与价格', 'index-prices': '市场指数历史', 'stock-prices': '股票价格历史', 'daily-ratios': '股票每日 P/E、P/B',
+    'index-valuations': 'VNINDEX 估值与价格', 'index-prices': '市场指数历史', 'stock-prices': '股票价格（未复权）', 'adjusted-prices': '股票价格（复权）', 'daily-ratios': '股票每日 P/E、P/B',
     companies: '公司与行业名录', 'hose-boards': 'HOSE 板块分类（PRIME / STANDARD）', screener: '选股器最新快照', 'foreign-flow': '外资分钟级交易', 'macro-prices': '越南宏观与国际价格',
     'news-events': '公司新闻与事件', 'fund-nav': '基金净值历史', 'market-breadth': 'EMA50 以上市场广度',
 };
 const NOTES_CN: Record<string, string> = {
     'hose-boards': '所有在 HOSE 上市的股票；筛选 board = PRIME 即为主板（Prime Board）。',
     'stock-prices': 'Vietcap 原始 OHLC，可能与图表上的复权价格不同。保留来源单位；空白单元格表示数据缺失。',
+    'adjusted-prices': '已按拆股和分红复权，与图表一致。每周六早上更新。每次新的复权都会改变历史价格，请重新下载完整序列，不要与旧文件拼接。',
     'macro-prices': 'ECONOMICS:... 代码为 TradingView 经济指标；其他代码为 Yahoo Finance 价格/汇率。单位因代码而异。',
 };
 const datasetName = (item: Dataset, lang: Lang) => (lang === 'cn' && NAMES_CN[item.id]) || item.name[dataLang(lang)];
@@ -141,7 +142,7 @@ export default function MarketDownloads({ lang }: { lang: Lang }) {
                     {useStandard && dataset.id === 'stock-prices' && <p className="mt-1">
                         {copy.unadjusted}
                     </p>}
-                    {useStandard && ['macro-prices', 'hose-boards'].includes(dataset.id) && <p>{datasetNote(dataset, lang)}</p>}
+                    {useStandard && ['macro-prices', 'hose-boards', 'adjusted-prices'].includes(dataset.id) && <p>{datasetNote(dataset, lang)}</p>}
                     <details className="mt-3"><summary className="cursor-pointer font-medium">{copy.exportedColumns}</summary><p className="mt-2 break-words font-mono text-xs text-slate-500">{columns?.join(', ')}</p></details>
                 </div>}
                 <div className="flex flex-wrap items-center gap-4">

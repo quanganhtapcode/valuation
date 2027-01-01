@@ -58,6 +58,7 @@ def _ensure_schema(db_path: str) -> None:
 
 
 class PriceHistoryUpdater:
+    database = "prices"
     """Fetches and updates historical price data for all stocks."""
 
     def __init__(
@@ -74,7 +75,7 @@ class PriceHistoryUpdater:
             raise ValueError("Workers/pages must be positive; delay/retries non-negative")
         self._request_lock = threading.Lock()
         self._next_request_at = 0.0
-        self.price_db_path = db_file("prices")
+        self.price_db_path = db_file(self.database)
         self.screening_db_path = db_file("screening")
         self.max_workers = max_workers
         self.delay = delay
@@ -96,19 +97,22 @@ class PriceHistoryUpdater:
             'retried_ok': 0,
         }
 
+    def _wait_turn(self) -> None:
+        # Reserve request starts globally, including retries and new symbols.
+        # Release the lock before network I/O so workers can overlap latency.
+        with self._request_lock:
+            remaining = self._next_request_at - time.monotonic()
+            if remaining > 0:
+                time.sleep(remaining)
+            self._next_request_at = time.monotonic() + self.delay
+
     def _fetch_recent_with_retry(self, symbol: str, page: int = 0) -> list[dict] | None:
         """
         Fetch one history page with retry/backoff for transient 403/5xx or network issues.
         """
         max_attempts = self.retries + 1
         for attempt in range(1, max_attempts + 1):
-            # Reserve request starts globally, including retries and new symbols.
-            # Release the lock before network I/O so workers can overlap latency.
-            with self._request_lock:
-                remaining = self._next_request_at - time.monotonic()
-                if remaining > 0:
-                    time.sleep(remaining)
-                self._next_request_at = time.monotonic() + self.delay
+            self._wait_turn()
             result = VCIClient.fetch_price_history_page(
                 symbol=symbol,
                 page=page,
@@ -140,11 +144,12 @@ class PriceHistoryUpdater:
         logger.info("Found %d symbols to update", len(symbols))
         return symbols
 
-    def insert_price_records(self, symbol: str, records: List[Dict]) -> int:
-        """Upsert OHLCV records into vci_price_history.sqlite. Returns inserted count."""
+    def insert_price_records(self, symbol: str, records: List[Dict], *, replace: bool = False) -> int:
+        """Upsert OHLCV records, or swap the whole symbol with ``replace``. Returns inserted count."""
         if not records:
             return 0
 
+        unknown_ok = replace or not self.incremental
         rows = []
         for record in records:
             if not isinstance(record, dict):
@@ -157,10 +162,10 @@ class PriceHistoryUpdater:
 
             values = [first_value('openPrice', 'open'), first_value('highestPrice', 'high'),
                       first_value('lowestPrice', 'low'), first_value('closePrice', 'matchPrice', 'close')]
-            if not self.incremental:
+            if unknown_ok:
                 # A few old sessions have 0 for a price the source does not know.
                 values = [None if v is None or float(v) == 0 else v for v in values]
-            if not all(math.isfinite(float(v)) and float(v) > 0 for v in values if v is not None or self.incremental):
+            if not all(math.isfinite(float(v)) and float(v) > 0 for v in values if v is not None or not unknown_ok):
                 raise ValueError('OHLC values must be finite and positive')
             volume = float(first_value('totalVolume', 'totalMatchVolume', 'volume', default=0))
             if not math.isfinite(volume) or volume < 0 or not volume.is_integer():
@@ -171,13 +176,16 @@ class PriceHistoryUpdater:
         # prevents a bad later candle from committing an incomplete backfill.
         with closing(sqlite3.connect(self.price_db_path, timeout=30)) as conn:
             with conn:
+                if replace:
+                    conn.execute("DELETE FROM stock_price_history WHERE symbol = ?", (symbol,))
                 conn.executemany(
                     """
                     INSERT INTO stock_price_history (symbol, time, open, high, low, close, volume)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(symbol, time) DO UPDATE SET
-                        open=excluded.open, high=excluded.high, low=excluded.low,
-                        close=excluded.close, volume=excluded.volume
+                        open=coalesce(excluded.open, open), high=coalesce(excluded.high, high),
+                        low=coalesce(excluded.low, low), close=coalesce(excluded.close, close),
+                        volume=excluded.volume
                     WHERE stock_price_history.open IS NOT excluded.open
                        OR stock_price_history.high IS NOT excluded.high
                        OR stock_price_history.low IS NOT excluded.low

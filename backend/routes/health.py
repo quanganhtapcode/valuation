@@ -350,6 +350,9 @@ def health() -> tuple:
         "price_history_ingestion": _check_ingestion(
             fetch_dir / "vci_price_history.sqlite", finished_key="last_run_finished",
             max_age_minutes=_weekday_job_max_age(6, 25, 60, days=MORNINGS)),
+        "adjusted_prices_ingestion": _check_ingestion(
+            fetch_dir / "vci_adjusted_prices.sqlite", finished_key="last_run_finished",
+            max_age_minutes=_weekday_job_max_age(6, 50, 60, days={5})),
         "price_session": _check_session(
             fetch_dir / "vci_price_history.sqlite", "SELECT MAX(time) FROM stock_price_history",
             fetch_dir / "vci_foreign.sqlite"),

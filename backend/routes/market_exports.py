@@ -83,8 +83,8 @@ DATASETS = {
         'symbol',
     ),
     'stock-prices': Dataset(
-        'Lịch sử giá cổ phiếu',
-        'Stock price history',
+        'Giá cổ phiếu (chưa điều chỉnh)',
+        'Stock prices (unadjusted)',
         partial(db_file, "prices"),
         'stock_price_history',
         'symbol,time,open,high,low,close,volume',
@@ -93,6 +93,18 @@ DATASETS = {
         True,
         note_vi='OHLC gốc từ kho Vietcap; có thể khác giá đã điều chỉnh trên biểu đồ. Giữ nguyên đơn vị nguồn; ô trống là dữ liệu chưa có.',
         note_en='Raw Vietcap OHLC may differ from adjusted chart prices. Original source units; blank cells indicate missing data.',
+    ),
+    'adjusted-prices': Dataset(
+        'Giá cổ phiếu (đã điều chỉnh)',
+        'Stock prices (adjusted)',
+        partial(db_file, "adjusted_prices"),
+        'stock_price_history',
+        'symbol,time,open,high,low,close,volume',
+        'time',
+        'symbol',
+        True,
+        note_vi='Giá đã điều chỉnh theo chia tách và cổ tức, giống biểu đồ. Cập nhật mỗi sáng thứ Bảy. Giá cũ thay đổi sau mỗi lần điều chỉnh mới, nên hãy tải lại cả chuỗi thay vì ghép với tệp cũ.',
+        note_en='Adjusted for splits and dividends, as on the chart. Updated every Saturday morning. Past prices change after each new adjustment, so download the whole series again instead of joining it to an older file.',
     ),
     'daily-ratios': Dataset(
         'P/E, P/B cổ phiếu theo ngày',
@@ -298,6 +310,8 @@ def export_market():
                 "VND values use dong. Symbols are uppercase. HSX is HOSE.")
         if dataset_id == 'stock-prices':
             note += " Unadjusted OHLC. Filter quality_status = ok for validated rows."
+        elif dataset_id == 'adjusted-prices':
+            note += " Adjusted OHLC; past prices change after each new adjustment. Filter quality_status = ok for validated rows."
         elif dataset_id == 'macro-prices':
             note += " Units vary by instrument."
     output = io.BytesIO()
