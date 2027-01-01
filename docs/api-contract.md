@@ -65,9 +65,9 @@ Các tài nguyên cổ phiếu khác dùng cùng cấu trúc tên: `/shareholder
 | `/api/market/funds/{symbol}` | `{ success, fund, history, yearly_returns, … }` |
 | `/api/financials/years` | `{ first_year, last_year }` |
 | `/api/financials/fields` | Bảng mã trường tài chính từ backend; `section`, `fields`, `compact=1` lọc đúng dữ liệu cần |
-| `/api/exports/financials` | File báo cáo theo phạm vi lựa chọn; giữ `Content-Type` và `Content-Disposition` |
+| `/api/exports/financials` | File báo cáo theo phạm vi lựa chọn; Excel tối đa 100 mã (HTTP 413 khi vượt); giữ `Content-Type` và `Content-Disposition` |
 | `/api/exports/jobs` | `kind=financials\|market\|archive` cùng tham số của file cần tải. Gọi lặp lại đến khi `state` là `ready` để nhận `url`; trong lúc chờ có `done`, `total` |
-| `/api/exports/packs` | Các gói toàn thị trường dựng sẵn: `kind` và `query` dùng cho `/api/exports/jobs`, `ready`, `size`, `updated` |
+| `/api/exports/packs` | Gói CSV toàn thị trường dựng sẵn: `kind` và `query` dùng cho `/api/exports/jobs`, `ready`, `size`, `updated` |
 | `/api/workbooks` | `{ success, files: […], count, missing }`, URL tải workbook gốc |
 | `/api/workbooks/archive` | File ZIP chứa workbook gốc |
 | `/api/stocks/{symbol}/workbook` | Object chứa URL workbook gốc |
@@ -147,13 +147,13 @@ Không xóa alias trong cùng đợt chuyển đổi. Trước khi bỏ một UR
 | --- | --- |
 | `dataset` | Một ID trong danh mục bên dưới |
 | `format` | `csv` (mặc định) hoặc `xlsx` |
-| `from`, `to` | Ngày ISO `YYYY-MM-DD`, bao gồm cả ngày cuối; chỉ dùng cho dữ liệu lịch sử |
+| `from`, `to` | Ngày ISO `YYYY-MM-DD`, bao gồm cả ngày cuối; chỉ dùng cho dữ liệu lịch sử. Với `format=xlsx`, bắt buộc có cả hai và khoảng ngày tối đa một năm |
 | `symbols` | Tối đa 50 mã, cách nhau bằng dấu phẩy; bắt buộc cho `stock-prices` |
 
 Các ID: `index-valuations`, `index-prices`, `stock-prices`, `daily-ratios`, `companies`, `hose-boards`, `screener`, `foreign-flow`, `macro-prices`, `news-events`, `fund-nav`, `market-breadth`. `companies`, `hose-boards` và `screener` là bản mới nhất; không nhận bộ lọc ngày. `foreign-flow` là giao dịch toàn thị trường theo phút, không phải từng cổ phiếu. `macro-prices` chứa chuỗi Yahoo Finance và các mã `ECONOMICS:...` từ TradingView. Độ phủ phụ thuộc dữ liệu đã thu thập; không tự gọi nguồn ngoài hoặc nội suy để lấp ô trống.
 
 Ví dụ: `/api/exports/market?dataset=stock-prices&symbols=FPT,VCB&from=2026-01-01&to=2026-10-23&format=xlsx`.
 
-Giới hạn 100.000 dòng/tệp và giới hạn lượt tải hiện hành. Vượt số dòng trả HTTP 413 và yêu cầu thu hẹp bộ lọc; không trả file bị cắt. HTTP 404 khi không có dòng phù hợp, 400 khi bộ lọc sai và 503 khi kho dữ liệu chưa sẵn sàng. Thành công có `X-Export-Rows`, `Content-Disposition` và `Cache-Control: no-store`. Excel có sheet `Data` và `About` (nguồn, bộ lọc, số dòng, thời điểm xuất). Các chuỗi có thể bị hiểu là công thức bảng tính được bảo vệ; giá trị số giữ nguyên.
+Giới hạn 100.000 dòng/tệp và giới hạn lượt tải hiện hành. Vượt số dòng, hoặc tải Excel quá một năm, trả HTTP 413 và yêu cầu thu hẹp bộ lọc; không trả file bị cắt. HTTP 404 khi không có dòng phù hợp, 400 khi bộ lọc sai và 503 khi kho dữ liệu chưa sẵn sàng. Thành công có `X-Export-Rows`, `Content-Disposition` và `Cache-Control: no-store`. Excel có sheet `Data` và `About` (nguồn, bộ lọc, số dòng, thời điểm xuất). Các chuỗi có thể bị hiểu là công thức bảng tính được bảo vệ; giá trị số giữ nguyên.
 
 `GET /api/market/index-valuations?snapshot=1&compact=1&timeFrame=1Y` đọc trực tiếp lịch sử VNINDEX trong SQLite, không chờ upstream khi thiếu phiên gần nhất. Response giữ thống kê và độ chính xác, thêm `data_as_of` và `stale`. Lịch sử được cập nhật bởi pipeline định kỳ; giá hiện tại tiếp tục qua quote stream. Snapshot có TTL CDN 5 giây, browser không giữ cache; không có dữ liệu trả 503 `no-store`. Các lời gọi không có `snapshot=1` giữ cơ chế bổ sung OHLC hiện hành.

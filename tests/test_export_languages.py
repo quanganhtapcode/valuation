@@ -47,7 +47,7 @@ class ExportLanguageTests(unittest.TestCase):
             with patch.dict(DATASETS, {"stock-prices": dataset}):
                 for lang, label in [("vi", "Giá đóng cửa"), ("en", "Closing price")]:
                     for fmt in ("dta", "csv", "xlsx"):
-                        url = f"/?dataset=stock-prices&symbols=FPT&layout=standard&format={fmt}&label_lang={lang}"
+                        url = f"/?dataset=stock-prices&symbols=FPT&from=2025-01-01&to=2025-12-31&layout=standard&format={fmt}&label_lang={lang}"
                         with self.app.test_request_context(url), export_market() as response:
                             response.direct_passthrough = False
                             content = io.BytesIO(response.get_data())

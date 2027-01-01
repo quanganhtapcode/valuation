@@ -58,11 +58,9 @@ class ExportJobTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/exports/files/" + "a" * 32).status_code, 404)
         self.assertEqual(self.client.get("/api/exports/jobs?kind=x").status_code, 400)
 
-    def test_vietcap_pack_follows_the_refresh_and_never_skips_a_failed_file(self):
-        vi, en = jobs.packs("vi")[0], jobs.packs("en")[0]
-        self.assertEqual((vi["kind"], en["kind"]), ("archive", "financials"))
+    def test_vietcap_archive_follows_the_refresh_and_never_skips_a_failed_file(self):
         with patch.object(jobs, "vietcap_updated", side_effect=[1.0, 1.0, 2.0]):
-            first, same, refreshed = (jobs.job_key("archive", vi["query"]) for _ in range(3))
+            first, same, refreshed = (jobs.job_key("archive", "scope=market") for _ in range(3))
         self.assertEqual(first, same)
         self.assertNotEqual(first, refreshed)
 

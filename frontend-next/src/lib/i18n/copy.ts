@@ -42,6 +42,8 @@ const vi = {
         "quangAnhProfile": "Hồ sơ Quang Anh"
     },
     "app_lang_downloads_page": {
+        "excelLimit": "Excel chỉ hỗ trợ tối đa {limit} mã mỗi lần tải, bạn đang chọn {count} mã. Hãy chọn CSV hoặc Stata, hoặc bớt mã.",
+        "useCsv": "Chuyển sang CSV",
         "stata": "Mỗi bảng là một tệp .dta chứa tất cả mã có dữ liệu. Chọn nhiều bảng để tải chung trong ZIP.",
         "schemaTitle": "Cấu trúc dữ liệu tải xuống",
         "schemaHeaders": ["Dataset / sheet", "Tên cột", "Kiểu dữ liệu", "Ý nghĩa", "Đơn vị & kỳ"],
@@ -107,6 +109,8 @@ const vi = {
         }
     },
     "components_Downloads_MarketDownloads": {
+        "excelYear": "Năm",
+        "excelYearNote": "Excel chỉ tải được từng năm một. Để lấy nhiều năm, hãy chọn CSV hoặc Stata.",
         "layout": "Cấu trúc dữ liệu",
         "standard": "Chuẩn hóa",
         "raw": "Dữ liệu gốc",
@@ -547,6 +551,8 @@ const en = {
         "quangAnhProfile": "Quang Anh profile"
     },
     "app_lang_downloads_page": {
+        "excelLimit": "Excel is limited to {limit} tickers per download and you selected {count}. Choose CSV or Stata, or select fewer tickers.",
+        "useCsv": "Switch to CSV",
         "stata": "One .dta file per table with all tickers that have data. Multiple tables download together in a ZIP.",
         "schemaTitle": "Download data schema",
         "schemaHeaders": ["Dataset / sheet", "Columns", "Data type", "Meaning", "Unit & period"],
@@ -612,6 +618,8 @@ const en = {
         }
     },
     "components_Downloads_MarketDownloads": {
+        "excelYear": "Year",
+        "excelYearNote": "Excel downloads cover one year at a time. Choose CSV or Stata for several years.",
         "layout": "Data layout",
         "standard": "Standardized",
         "raw": "Original data",
@@ -1052,6 +1060,8 @@ const cn = {
         "quangAnhProfile": "Quang Anh 的个人资料"
     },
     "app_lang_downloads_page": {
+        "excelLimit": "Excel 每次最多下载 {limit} 只股票，您已选择 {count} 只。请改用 CSV 或 Stata，或减少股票数量。",
+        "useCsv": "改用 CSV",
         "stata": "每张表对应一个 .dta 文件，包含所有有数据的股票。选择多张表时将一并打包为 ZIP。",
         "schemaTitle": "下载数据结构",
         "schemaHeaders": ["数据集 / 工作表", "列", "数据类型", "含义", "单位与期间"],
@@ -1117,6 +1127,8 @@ const cn = {
         }
     },
     "components_Downloads_MarketDownloads": {
+        "excelYear": "年份",
+        "excelYearNote": "Excel 每次只能下载一年的数据。如需多年数据，请选择 CSV 或 Stata。",
         "layout": "数据结构",
         "standard": "标准化",
         "raw": "原始数据",

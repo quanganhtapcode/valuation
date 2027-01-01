@@ -28,7 +28,7 @@ export default function UsageNotice({ lang }: { lang: Lang }) {
         <p className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-900 dark:border-teal-900 dark:bg-teal-950/30 dark:text-teal-100">{copy.note}</p>
         <dialog ref={dialogRef} onClose={markSeen} aria-labelledby="usage-title" aria-describedby="usage-note"
             onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
-            className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xl backdrop:bg-slate-950/50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
+            className="!m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-slate-200 bg-white text-slate-900 shadow-xl backdrop:bg-slate-950/50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
             <div className="p-6">
                 <h2 id="usage-title" className="text-lg font-bold">{copy.title}</h2>
                 <p id="usage-note" className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{copy.note}</p>

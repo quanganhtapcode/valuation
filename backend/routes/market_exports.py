@@ -26,6 +26,7 @@ from backend.routes.downloads import deliver_export, rate_limit_download
 logger = logging.getLogger(__name__)
 market_exports_bp = Blueprint("market_exports", __name__, url_prefix="/api/exports")
 MAX_ROWS = 100_000
+MAX_EXCEL_DAYS = 366
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -260,6 +261,15 @@ def export_query(dataset: Dataset, args) -> tuple[str, list]:
     return sql + ' LIMIT ?', params + [MAX_ROWS + 1]
 
 
+def excel_range_ok(dataset: Dataset, args) -> bool:
+    """Excel takes far more CPU than CSV, so history is exported one year at a time."""
+    if not dataset.date_column:
+        return True
+    if not args.get('from') or not args.get('to'):
+        return False
+    return (date.fromisoformat(args['to']) - date.fromisoformat(args['from'])).days < MAX_EXCEL_DAYS
+
+
 def safe_cell(value):
     # Spreadsheet formula injection protection applies to text, not negative numbers.
     if isinstance(value, str) and value.lstrip().startswith(('=', '+', '-', '@', '\t', '\r', '\n')):
@@ -291,6 +301,8 @@ def export_market():
         sql, params = export_query(dataset, request.args)
     except (ValueError, OverflowError):
         return jsonify({'error': 'Invalid filters. Use YYYY-MM-DD, an ordered date range and up to 50 valid symbols; stock prices require symbols.'}), 400
+    if fmt == 'xlsx' and not excel_range_ok(dataset, request.args):
+        return jsonify({'error': 'Excel is limited to one year per file: set from and to. Use CSV or Stata for more.'}), 413
     try:
         with read_connection(dataset.path()) as conn:
             rows = conn.execute(sql, params).fetchall()

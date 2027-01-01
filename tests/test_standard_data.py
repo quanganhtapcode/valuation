@@ -43,7 +43,7 @@ class StandardDataTests(unittest.TestCase):
         app = Flask(__name__)
         with patch.dict(DATASETS, {"stock-prices": dataset}):
             for fmt in ("csv", "xlsx"):
-                with app.test_request_context(f"/?dataset=stock-prices&symbols=fpt&layout=standard&format={fmt}"):
+                with app.test_request_context(f"/?dataset=stock-prices&symbols=fpt&from=2026-01-01&to=2026-12-31&layout=standard&format={fmt}"):
                     response = export_market()
                     response.direct_passthrough = False
                     data = response.get_data()

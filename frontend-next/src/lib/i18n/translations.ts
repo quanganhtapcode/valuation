@@ -115,13 +115,7 @@ export const translations = {
             marketCapShort: "Vốn hóa", upsideShort: "Tiềm năng", grossMarginShort: "Biên gộp", netMarginShort: "Biên ròng", revenueGrowthShort: "Tăng DT", profitGrowthShort: "Tăng LN", noResults: "Không có kết quả", previous: "Trước", next: "Sau",
         },
         downloads: {
-            packs: {
-                title: "Tải nhanh toàn bộ thị trường", download: "Tải xuống", updated: "cập nhật", waiting: "Đang chờ tới lượt…",
-                notReady: "Chưa dựng sẵn, có thể mất vài phút",
-                excel: ["Excel từng công ty", "Mỗi mã một file theo mẫu Vietcap, đủ 4 báo cáo, năm và quý từ 2018."],
-                vietcap: "File gốc của Vietcap, mỗi mã một file, đủ 4 báo cáo, năm và quý từ 2018.",
-                csv: ["CSV toàn bộ dữ liệu", "Mọi báo cáo và chỉ số từ năm 2000, hợp để phân tích bằng Python, R hoặc Stata."],
-            },
+            waiting: "Đang chờ tới lượt…",
             lastYears: "{count} năm gần nhất", allYears: "Tất cả", sinceYear: "Từ {year}",
             sourceVietcap: "Nguồn: file Excel gốc của Vietcap", sourceOwn: "Nguồn: bộ dữ liệu Quang Anh Stocks",
             keepOpen: "File đang được chuẩn bị, bạn giữ trang này mở nhé. Tải lại cùng lựa chọn sẽ tiếp tục từ chỗ đang làm.",
@@ -412,13 +406,7 @@ export const translations = {
             marketCapShort: "MCap", upsideShort: "Upside", grossMarginShort: "Gross mgn", netMarginShort: "Net margin", revenueGrowthShort: "Revenue growth", profitGrowthShort: "Profit growth", noResults: "No results", previous: "Prev", next: "Next",
         },
         downloads: {
-            packs: {
-                title: "Download the whole market", download: "Download", updated: "updated", waiting: "Waiting for its turn…",
-                notReady: "Not prepared yet, may take a few minutes",
-                excel: ["Excel by company", "One Vietcap-style file per ticker with all 4 statements, annual and quarterly from 2018."],
-                vietcap: "Vietcap’s original files, one per ticker, with all 4 statements, annual and quarterly from 2018.",
-                csv: ["All data as CSV", "Every statement and metric since 2000, suited to Python, R or Stata."],
-            },
+            waiting: "Waiting for its turn…",
             lastYears: "Last {count} years", allYears: "All", sinceYear: "Since {year}",
             sourceVietcap: "Source: Vietcap’s original Excel files", sourceOwn: "Source: Quang Anh Stocks dataset",
             keepOpen: "Your file is being prepared. Please keep this page open. Repeating the same request picks up where it is.",
@@ -709,13 +697,7 @@ export const translations = {
             marketCapShort: "市值", upsideShort: "上涨空间", grossMarginShort: "毛利率", netMarginShort: "净利率", revenueGrowthShort: "营收增长", profitGrowthShort: "利润增长", noResults: "无结果", previous: "上一页", next: "下一页",
         },
         downloads: {
-            packs: {
-                title: "下载全市场数据", download: "下载", updated: "更新于", waiting: "排队中…",
-                notReady: "尚未生成，可能需要几分钟",
-                excel: ["按公司整理的 Excel", "每只股票一个 Vietcap 格式文件，含全部 4 张报表，2018 年起的年度和季度数据。"],
-                vietcap: "Vietcap 原始文件，每只股票一个，含全部 4 张报表，2018 年起的年度和季度数据。",
-                csv: ["全部数据 CSV", "2000 年以来的所有报表和指标，适合 Python、R 或 Stata。"],
-            },
+            waiting: "排队中…",
             lastYears: "近 {count} 年", allYears: "全部", sinceYear: "{year} 年起",
             sourceVietcap: "来源：Vietcap 原始 Excel 文件", sourceOwn: "来源：Quang Anh Stocks 数据集",
             keepOpen: "正在准备文件，请保持页面打开。重复提交相同请求会从当前进度继续。",

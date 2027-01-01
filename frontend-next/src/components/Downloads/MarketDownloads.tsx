@@ -42,6 +42,10 @@ const datasetName = (item: Dataset, lang: Lang) => (lang === 'cn' && NAMES_CN[it
 const datasetNote = (item: Dataset, lang: Lang) => lang !== 'cn' ? item.note[lang]
     : NOTES_CN[item.id] ?? (NAMES_CN[item.id] ? '保留来源的原始数值和单位；空白单元格表示数据缺失。' : item.note.en);
 
+// Excel history is exported one year at a time; the oldest series starts in 1960.
+const CURRENT_YEAR = new Date().getFullYear();
+const EXCEL_YEARS = Array.from({ length: CURRENT_YEAR - 1960 + 1 }, (_, index) => CURRENT_YEAR - index);
+
 export default function MarketDownloads({ lang }: { lang: Lang }) {
     const copy = localizedCopy[lang].components_Downloads_MarketDownloads;
     const [catalog, setCatalog] = useState<Dataset[]>([]);
@@ -52,6 +56,7 @@ export default function MarketDownloads({ lang }: { lang: Lang }) {
     const [labelLang, setLabelLang] = useState<string>(dataLang(lang));
     const [format, setFormat] = useState('csv');
     const [csvLabels, setCsvLabels] = useState('');
+    const [excelYear, setExcelYear] = useState(() => new Date(Date.now() - 14 * 86_400_000).getFullYear()); // early January still has no data
     const [standard, setStandard] = useState(true);
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState('');
@@ -59,6 +64,7 @@ export default function MarketDownloads({ lang }: { lang: Lang }) {
     const [retry, setRetry] = useState(0);
     const requestRef = useRef<AbortController | null>(null);
     const dataset = catalog.find(item => item.id === datasetId);
+    const byYear = format === 'xlsx' && Boolean(dataset?.dated);
     const useStandard = standard && Boolean(dataset?.standard_columns);
     const columns = useStandard ? dataset?.standard_columns : dataset?.columns;
     const inputClass = 'mt-2 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950';
@@ -90,7 +96,10 @@ export default function MarketDownloads({ lang }: { lang: Lang }) {
         const labels = format === 'csv' ? csvLabels : labelLang;
         if (labels) params.set('label_lang', labels);
         if (useStandard) params.set('layout', 'standard');
-        if (dataset.dated) {
+        if (byYear) {
+            params.set('from', `${excelYear}-01-01`);
+            params.set('to', `${excelYear}-12-31`);
+        } else if (dataset.dated) {
             if (from) params.set('from', from);
             if (to) params.set('to', to);
         }
@@ -127,7 +136,13 @@ export default function MarketDownloads({ lang }: { lang: Lang }) {
                         <option value="raw">{copy.raw}</option>
                     </select>
                 </label>}
-                {dataset?.dated && <div className="grid gap-4 sm:grid-cols-2">
+                {byYear && <label className="block text-sm font-medium">{copy.excelYear}
+                    <select className={inputClass} value={excelYear} onChange={event => { setExcelYear(+event.target.value); setMessage(''); }}>
+                        {EXCEL_YEARS.map(year => <option key={year} value={year}>{year}</option>)}
+                    </select>
+                    <span className="mt-2 block text-xs font-normal text-slate-500">{copy.excelYearNote}</span>
+                </label>}
+                {dataset?.dated && !byYear && <div className="grid gap-4 sm:grid-cols-2">
                     <label className="text-sm font-medium">{copy.from}<input type="date" className={inputClass} value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} /></label>
                     <label className="text-sm font-medium">{copy.to}<input type="date" className={inputClass} value={to} min={from || undefined} onChange={event => setTo(event.target.value)} /></label>
                 </div>}
@@ -138,7 +153,7 @@ export default function MarketDownloads({ lang }: { lang: Lang }) {
                     <p><b>{copy.source}</b>{dataset.source}</p>
                     <p className="mt-1 text-slate-500">{useStandard
                         ? copy.standardNote
-                        : datasetNote(dataset, lang)} {dataset.dated ? (copy.leaveDatesBlankForAllAvailable) : (copy.latestSnapshotNotAHistoricalSeries)}</p>
+                        : datasetNote(dataset, lang)} {byYear ? '' : dataset.dated ? (copy.leaveDatesBlankForAllAvailable) : (copy.latestSnapshotNotAHistoricalSeries)}</p>
                     {useStandard && dataset.id === 'stock-prices' && <p className="mt-1">
                         {copy.unadjusted}
                     </p>}

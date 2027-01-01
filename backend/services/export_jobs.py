@@ -50,20 +50,11 @@ class TooBusy(Exception):
 
 
 def packs(lang: str = "vi") -> list[dict]:
-    """Ready-made downloads of everything; ``--warm`` prepares them after each data refresh.
-
-    The Vietnamese Excel pack holds Vietcap's own files, which exist only with Vietnamese labels.
-    """
-    year = time.localtime().tm_year
-    market = "scope=market&exchanges=HOSE,HNX,UPCOM"
-    common = f"{market}&period_kind=all&to_year={year}&label_lang={lang}"
-    statements = "income_statement,balance_sheet,cash_flow,note"
-    own_excel = f"{common}&format=xlsx&delivery=zip&from_year=2018&tables={statements}"
-    return [
-        {"id": "excel", "kind": "archive", "query": market} if lang == "vi"
-        else {"id": "excel", "kind": "financials", "query": own_excel},
-        {"id": "csv", "kind": "financials", "query": f"{common}&format=csv&from_year=2000&tables={statements},stock_metrics,stock_metrics_history"},
-    ]
+    """Ready-made downloads of everything; ``--warm`` prepares them after each data refresh."""
+    query = (f"scope=market&exchanges=HOSE,HNX,UPCOM&period_kind=all&to_year={time.localtime().tm_year}"
+             f"&label_lang={lang}&format=csv&from_year=2000"
+             "&tables=income_statement,balance_sheet,cash_flow,note,stock_metrics,stock_metrics_history")
+    return [{"id": "csv", "kind": "financials", "query": query}]
 
 
 def _clean(query: str) -> list[tuple[str, str]]:
@@ -337,7 +328,7 @@ def run(key: str) -> None:
 
 def warm() -> int:
     failed = 0
-    for pack in packs("vi") + packs("en")[:1]:
+    for pack in packs("vi"):
         key, current = start(pack["kind"], pack["query"])
         current = wait(key, 60 * 60) if current["state"] != "ready" else current
         logger.info("%s: %s", pack["id"], current)

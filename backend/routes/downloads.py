@@ -60,6 +60,10 @@ logger = logging.getLogger(__name__)
 EXPORT_ZIP_COMPRESSLEVEL = 1
 
 
+# Excel files take far more CPU to write than CSV or Stata files.
+MAX_EXCEL_TICKERS = 100
+
+
 # Bulk exports are built in their own folder so files that outlive a request
 # (worker killed mid-export, direct calls from scripts) can be swept later.
 EXPORT_TEMP_DIR = ROOT / "data" / "export-tmp"
@@ -117,6 +121,16 @@ def _selected_market_tickers() -> list[str]:
     return sorted(set(result))
 
 
+
+
+def _excel_limit(tickers: list[str]):
+    """Refuse Excel for more companies than allowed."""
+    if len(tickers) <= MAX_EXCEL_TICKERS:
+        return None
+    return jsonify({
+        "success": False,
+        "error": f"Excel is limited to {MAX_EXCEL_TICKERS} tickers per file. Use CSV or Stata for more.",
+    }), 413
 
 
 @download_bp.route("/api/financial-year-range")
@@ -217,6 +231,8 @@ def financial_bulk_export():
         tickers = _selected_market_tickers()
         if not tickers:
             return jsonify({"success": False, "error": "No tickers matched the selected scope"}), 400
+        if (request.args.get("format") or "csv").lower() == "xlsx" and (refused := _excel_limit(tickers)):
+            return refused
         period_clause, period_params = _period_sql()
         db_path = db_file("financials")
         connection = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
@@ -563,8 +579,7 @@ def export_packs():
     for pack in export_jobs.packs(language()):
         current = export_jobs.status(export_jobs.job_key(pack["kind"], pack["query"])) or {}
         ready = current.get("state") == "ready"
-        updated = export_jobs.vietcap_updated() if pack["kind"] == "archive" else current.get("at")
-        result.append({**pack, "ready": ready, "updated": updated, **({"size": current["size"]} if ready else {})})
+        result.append({**pack, "ready": ready, "updated": current.get("at"), **({"size": current["size"]} if ready else {})})
     response = jsonify(result)
     response.headers["Cache-Control"] = "no-store"
     return response
@@ -646,6 +661,8 @@ def stock_excel_bulk():
         tickers = _selected_market_tickers()
         if not tickers:
             return jsonify({"success": False, "error": "No tickers matched the selected scope"}), 400
+        if refused := _excel_limit(tickers):
+            return refused
         r2_client = get_r2_client()
         if not r2_client.is_configured:
             return jsonify({"success": False, "error": "R2 is not configured"}), 503
