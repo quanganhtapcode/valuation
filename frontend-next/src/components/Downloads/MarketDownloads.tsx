@@ -103,6 +103,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const chosen = columns.filter(column => !skipped.includes(column));
     const symbols = splitSymbols(query);
     const all = everySymbol && !dataset.require_symbols;
+    const picked = groups.find(group => group.symbols.join(', ') === query);
     const byYear = format === 'xlsx' && dataset.dated;
     const lastYear = Number(dataset.last_date?.slice(0, 4));
     const firstYear = Number(dataset.first_date?.slice(0, 4));
@@ -118,10 +119,16 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const ready = dataset.available && !missingSymbols && symbols.length <= 50 && chosen.length > 0 && !tooMany && !(from && to && from > to);
 
     const choose = (id: string) => {
-        setDatasetId(id); setFrom(''); setTo(''); setYear(0); setQuery('');
+        setDatasetId(id); setFrom(''); setTo(''); setYear(0);
+        const next = catalog.find(item => item.id === id);
+        setQuery(next ? symbolGroups(next, lang)[0]?.symbols.join(', ') ?? '' : '');
         // Small datasets fit in one file, so nobody has to list symbols first.
-        setEverySymbol((catalog.find(item => item.id === id)?.rows ?? Infinity) <= MAX_ROWS);
+        setEverySymbol((next?.rows ?? Infinity) <= MAX_ROWS);
         setSkipped([]); setMessage('');
+    };
+    const chooseGroup = (id: string) => {
+        setEverySymbol(id === 'all');
+        setQuery(groups.find(group => group.id === id)?.symbols.join(', ') ?? '');
     };
     const toggle = (column: string) => setSkipped(value => value.includes(column) ? value.filter(item => item !== column) : [...value, column]);
 
@@ -159,26 +166,19 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
         [copy.allDates, ''], [copy.lastYear, yearsBefore(dataset.last_date, 1)],
         ...[3, 5].map((count): [string, string] => [copy.lastYears.replace('{count}', String(count)), yearsBefore(dataset.last_date!, count)]),
     ] : [];
-    const symbolText = all ? copy.everything : symbols.length > 3 ? `${symbols.length} ${copy.symbolCount}` : symbols.join(', ');
+    const symbolText = all ? copy.everything : picked ? picked.name : symbols.length > 3 ? `${symbols.length} ${copy.symbolCount}` : symbols.join(', ');
     const problem = tooMany ? copy.tooMany.replace('{count}', estimate.toLocaleString(locale)) : missingSymbols ? copy.noSymbols : !chosen.length ? copy.noVariables : '';
     return (
         <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
             <fieldset disabled={busy} onChange={() => setMessage('')} onClick={() => setMessage('')} className="min-w-0 divide-y divide-slate-200 dark:divide-slate-800">
                 <Row title={copy.dataset}>
-                    <div className="space-y-2">
+                    <select aria-label={copy.dataset} className={`${field} w-full max-w-md`} value={datasetId} onChange={event => choose(event.target.value)}>
                         {datasetGroups(catalog, lang).map(group => (
-                            <div key={group.name} role="group" aria-label={group.name} className="gap-3 sm:flex">
-                                <span className="block w-24 shrink-0 pb-1 text-xs text-slate-500 sm:pt-2">{group.name}</span>
-                                <div className="flex flex-wrap gap-2">
-                                    {group.items.map(item => (
-                                        <button key={item.id} type="button" aria-pressed={item.id === datasetId} disabled={!item.available}
-                                            title={item.available ? undefined : copy.unavailable} onClick={() => choose(item.id)}
-                                            className={`${pill(item.id === datasetId)} disabled:opacity-40`}>{datasetShortName(item, lang)}</button>
-                                    ))}
-                                </div>
-                            </div>
+                            <optgroup key={group.name} label={group.name}>
+                                {group.items.map(item => <option key={item.id} value={item.id} disabled={!item.available}>{datasetShortName(item, lang)}{item.available ? '' : ` (${copy.unavailable})`}</option>)}
+                            </optgroup>
                         ))}
-                    </div>
+                    </select>
                     <p className="mt-3 text-sm text-slate-500">{datasetSummary(dataset, lang)} {datasetNote(dataset, lang)}</p>
                 </Row>
                 {dataset.dated && <Row title={copy.dates}>
@@ -202,20 +202,14 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                 </Row>}
                 {dataset.symbols && <Row title={copy.symbols}>
                     <div className="flex flex-wrap items-start gap-3">
-                        {!dataset.require_symbols && <SegmentedControl ariaLabel={copy.symbols} value={all ? 'all' : 'pick'} onChange={value => setEverySymbol(value === 'all')}
+                        {groups.length > 0 ? <select aria-label={copy.symbols} className={`${field} w-full max-w-md`} value={all ? 'all' : picked?.id ?? 'pick'} onChange={event => chooseGroup(event.target.value)}>
+                            {groups.map(group => <option key={group.id} value={group.id}>{group.name} ({group.symbols.length})</option>)}
+                            <option value="pick">{copy.pick}</option>
+                            <option value="all">{copy.everything}</option>
+                        </select> : !dataset.require_symbols && <SegmentedControl ariaLabel={copy.symbols} value={all ? 'all' : 'pick'} onChange={value => setEverySymbol(value === 'all')}
                             options={[{ id: 'pick', label: copy.pick }, { id: 'all', label: copy.everything }]} />}
-                        {!all && <div className="min-w-[240px] max-w-xl flex-1"><SymbolPicker value={query} onChange={setQuery} options={options} label={copy.symbols} hint={copy.symbolHint} unknownText={copy.unknown} /></div>}
+                        {!all && !picked && <div className="min-w-[240px] max-w-xl flex-1"><SymbolPicker value={query} onChange={setQuery} options={options} label={copy.symbols} hint={copy.symbolHint} unknownText={copy.unknown} /></div>}
                     </div>
-                    {!all && groups.length > 0 && <div role="group" aria-label={copy.quickPick} className="mt-3 flex flex-wrap items-center gap-1.5">
-                        <span className="mr-1 text-xs text-slate-500">{copy.quickPick}</span>
-                        {groups.map(group => {
-                            const text = group.symbols.join(', ');
-                            return <button key={group.id} type="button" aria-pressed={query === text} onClick={() => setQuery(query === text ? '' : text)}
-                                className={`rounded-lg border px-2.5 py-1 text-xs ${query === text ? 'border-teal-500 bg-teal-50 font-semibold text-teal-900 dark:bg-teal-950 dark:text-teal-100' : 'border-slate-200 text-slate-600 hover:border-teal-400 dark:border-slate-700 dark:text-slate-300'}`}>
-                                {group.name} <span className="text-slate-400">{group.symbols.length}</span>
-                            </button>;
-                        })}
-                    </div>}
                 </Row>}
                 <Row title={copy.variables}>
                     <div className="grid gap-x-5 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
