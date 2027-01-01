@@ -9,6 +9,7 @@ import argparse
 from calendar import monthrange
 from datetime import date
 import logging
+import math
 from pathlib import Path
 import sqlite3
 from statistics import median
@@ -38,9 +39,13 @@ def period_end(day: str, frequency: str) -> str:
     return date(year, month, monthrange(year, month)[1]).isoformat()
 
 
-def to_periods(rows: list[tuple[str, float]], frequency: str, factor: float) -> Points:
+def to_periods(rows: list[tuple[str, float]], frequency: str, factor: float, *,
+               trim_annual_prefix: bool = True) -> Points:
     """Last value of each period that is over. ``rows`` are in date order."""
-    if frequency in 'MQ':
+    for day, value in rows:
+        if date.fromisoformat(day).isoformat() != day or not math.isfinite(value):
+            raise ValueError(f'Invalid observation: {day!r}, {value!r}')
+    if trim_annual_prefix and frequency in 'MQ':
         # TradingView starts some monthly series with yearly figures, which are not comparable.
         while len(rows) > 1 and (date.fromisoformat(rows[1][0]) - date.fromisoformat(rows[0][0])).days > 300:
             rows = rows[1:]
@@ -79,17 +84,27 @@ def merge(code: str, series: Series, read) -> dict[str, tuple[float, str]]:
     Daily series take other sources only before the first and after the last date.
     """
     merged: dict[str, tuple[float, str]] = {}
+    primary: Points = {}
     for symbol, factor in series.sources:
-        points = to_periods(read(symbol), series.frequency, factor)
+        # Even the early December-only readings are quarterly reporting cutoffs.
+        points = to_periods(read(symbol), series.frequency, factor,
+                            trim_annual_prefix=symbol != 'ARISTOCK:VN-CREDIT-YTD')
         if series.unit[0] == '%/năm':
             points = {day: value for day, value in points.items() if value <= MAX_RATE}
         if series.group.startswith('fx'):
-            points = drop_spikes(points)
+            points = drop_spikes({day: value for day, value in points.items() if value > 0})
+        if not points:
+            continue
         if merged:
-            difference = agree({day: value for day, (value, _) in merged.items()}, points)
-            if difference is not None and difference > LOOSER.get(code, MAX_DIFFERENCE):
+            difference = agree(primary, points)
+            if difference is None:
+                LOGGER.warning('%s: %s lacks comparable overlap with primary, left out', code, symbol)
+                continue
+            if difference > LOOSER.get(code, MAX_DIFFERENCE):
                 LOGGER.warning('%s: %s differs by %.1f%%, left out', code, symbol, difference * 100)
                 continue
+        else:
+            primary = points
         # Two daily quotes differ a little, so mixing them day by day would look like movement.
         first, last = (min(merged), max(merged)) if merged and series.frequency == 'D' else ('', '')
         added = {day: (value, provider(symbol)) for day, value in points.items()
@@ -105,14 +120,34 @@ def build(db: sqlite3.Connection) -> int:
         return db.execute('SELECT date, close FROM macro_prices WHERE symbol = ? ORDER BY date', (symbol,)).fetchall()
 
     rows = []
+    catalog = []
     for code, series in SERIES.items():
+        if not all(series.unit) or not series.vi or not series.en:
+            raise ValueError(f'{code}: missing unit or name')
         merged = merge(code, series, read)
         if not merged:
             LOGGER.warning('%s: no data', code)
+            continue
+        catalog.append((code, series.group, series.frequency, series.vi, series.en,
+                        *series.unit, min(merged), max(merged), len(merged)))
         rows += [(code, day, value, source) for day, (value, source) in sorted(merged.items())]
+    if not rows:
+        raise ValueError('No macro observations to publish')
     with db:  # readers keep the old table until this commits
         db.execute('CREATE TABLE IF NOT EXISTS macro_series (symbol TEXT NOT NULL, date TEXT NOT NULL, close REAL NOT NULL,'
                    ' source TEXT NOT NULL, PRIMARY KEY (symbol, date)) WITHOUT ROWID')
+        db.execute('''CREATE TABLE IF NOT EXISTS macro_catalog (
+            symbol TEXT PRIMARY KEY, group_id TEXT NOT NULL,
+            frequency TEXT NOT NULL CHECK(frequency IN ('D','M','Q','Y')),
+            name_vi TEXT NOT NULL, name_en TEXT NOT NULL, unit_vi TEXT NOT NULL, unit_en TEXT NOT NULL,
+            first_date TEXT NOT NULL, last_date TEXT NOT NULL, point_count INTEGER NOT NULL
+        ) WITHOUT ROWID''')
+        previous = {row[0] for row in db.execute('SELECT DISTINCT symbol FROM macro_series')}
+        missing = previous.intersection(SERIES) - {row[0] for row in catalog}
+        if missing:
+            raise ValueError(f'Refusing to remove existing macro series: {sorted(missing)}')
+        db.execute('DELETE FROM macro_catalog')
+        db.executemany('INSERT INTO macro_catalog VALUES (?,?,?,?,?,?,?,?,?,?)', catalog)
         db.execute('DELETE FROM macro_series')
         db.executemany('INSERT INTO macro_series VALUES (?, ?, ?, ?)', rows)
     LOGGER.info('macro_series: %d series, %d rows', len({row[0] for row in rows}), len(rows))

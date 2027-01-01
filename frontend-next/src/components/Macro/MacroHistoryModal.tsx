@@ -5,7 +5,7 @@ import { DataTable, TableTitle } from '@/components/ui/DataTable';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { apiFetch } from '@/lib/api/fetch';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Dialog, DialogPanel } from '@tremor/react';
 import { RiCloseLine, RiDownloadLine, RiLineChartLine, RiTableLine } from '@remixicon/react';
 import { API } from '@/lib/api';
@@ -19,7 +19,8 @@ export interface MacroSeries {
     symbol: string;
     title: string;
     unit: string;
-    source: string;
+    source?: string;
+    observations?: MacroPoint[];
     formatValue: (value: number) => string;
     formatAxis?: (value: number) => string;
     // Express raw observations in the unit shown in the table and CSV.
@@ -44,7 +45,7 @@ function rangeStart(end: string, days: number) {
 
 function csvCell(value: string | number) { return `"${String(value).replaceAll('"', '""')}"`; }
 
-export default function MacroHistoryModal({ series, onClose }: { series: MacroSeries; onClose: () => void }) {
+export default function MacroHistoryModal({ series, onClose, preview }: { series: MacroSeries; onClose: () => void; preview?: ReactNode }) {
     const { lang } = useLanguage();
     const c = COPY[lang];
     const [opener] = useState(() => document.activeElement instanceof HTMLElement ? document.activeElement : null);
@@ -52,15 +53,16 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
         onClose();
         requestAnimationFrame(() => { if (opener?.isConnected) opener.focus({ preventScroll: true }); });
     }
-    const [points, setPoints] = useState<MacroPoint[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [points, setPoints] = useState<MacroPoint[]>(() => normalizeMacroPoints(series.observations ?? []));
+    const [loading, setLoading] = useState(!series.observations);
     const [error, setError] = useState(false);
     const [attempt, setAttempt] = useState(0);
-    const [range, setRange] = useState(() => (series.defaultDays ?? 1825) <= 365 ? 365 : 1825);
-    const [view, setView] = useState<'chart' | 'table'>('chart');
+    const [range, setRange] = useState(() => preview ? 0 : (series.defaultDays ?? 1825) <= 365 ? 365 : 1825);
+    const [view, setView] = useState<'preview' | 'chart' | 'table'>(preview ? 'preview' : 'chart');
     const [page, setPage] = useState(1);
 
     useEffect(() => {
+        if (series.observations) return;
         const controller = new AbortController();
         async function load() {
             try {
@@ -79,7 +81,7 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
         }
         load();
         return () => controller.abort();
-    }, [series.symbol, attempt]);
+    }, [series.symbol, series.observations, attempt]);
 
     const filtered = useMemo(() => {
         const end = points.at(-1)?.date;
@@ -106,9 +108,9 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
     }
 
     function download() {
-        const header = [c.date, c.value, localizedCopy[lang].components_Macro_MacroHistoryModal.unit, localizedCopy[lang].components_Macro_MacroHistoryModal.indicator, c.source];
+        const header = [c.date, c.value, localizedCopy[lang].components_Macro_MacroHistoryModal.unit, localizedCopy[lang].components_Macro_MacroHistoryModal.indicator, ...(series.source ? [c.source] : [])];
         const csv = '\uFEFF' + [header.map(csvCell).join(','), ...filtered.map(point =>
-            [point.date, point.close / (series.valueScale ?? 1), series.unit, series.title, series.source].map(csvCell).join(','))].join('\r\n');
+            [point.date, point.close / (series.valueScale ?? 1), series.unit, series.title, ...(series.source ? [series.source] : [])].map(csvCell).join(','))].join('\r\n');
         const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
         const link = document.createElement('a');
         link.href = url; link.download = `${series.symbol.replace(/[^a-zA-Z0-9_-]/g, '_')}_${filtered[0].date}_${filtered.at(-1)!.date}.csv`;
@@ -132,7 +134,7 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
                 </div>
             </div>
             <div className="max-h-[78dvh] space-y-3 overflow-y-auto p-4 sm:space-y-4 sm:p-6">
-                {stats && <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+                {view !== 'preview' && stats && <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
                     <div>
                         <p className="text-2xl font-bold tabular-nums tracking-tight sm:text-3xl">{series.formatValue(stats.latest.close)}</p>
                         <p className="text-xs text-slate-500 dark:text-slate-400">{c.latest} · {macroDate(stats.latest.date, lang)}</p>
@@ -143,18 +145,19 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
                         {c.highest} <span className="font-semibold text-slate-700 dark:text-slate-200">{series.formatValue(stats.high)}</span>
                     </p>
                 </div>}
-                <div className={`flex items-center justify-between gap-2 ${controlsDisabled ? 'pointer-events-none opacity-40' : ''}`}>
-                    <SegmentedControl<RangeId>
+                <div className={`flex flex-wrap items-center justify-between gap-2 ${controlsDisabled ? 'pointer-events-none opacity-40' : ''}`}>
+                    {view !== 'preview' && <SegmentedControl<RangeId>
                         ariaLabel={c.range}
                         value={String(range) as RangeId}
                         onChange={id => selectRange(Number(id))}
                         options={RANGES.map(id => ({ id, label: rangeLabel(Number(id)) }))}
-                    />
-                    <SegmentedControl<'chart' | 'table'>
+                    />}
+                    <SegmentedControl<'preview' | 'chart' | 'table'>
                         ariaLabel={c.detail}
                         value={view}
                         onChange={setView}
                         options={[
+                            ...(preview ? [{ id: 'preview' as const, label: lang === 'vi' ? 'Tổng quan' : lang === 'cn' ? '概览' : 'Overview' }] : []),
                             { id: 'chart', label: <RiLineChartLine className="h-4 w-4" aria-hidden="true" />, ariaLabel: c.chart },
                             { id: 'table', label: <RiTableLine className="h-4 w-4" aria-hidden="true" />, ariaLabel: c.table },
                         ]}
@@ -165,7 +168,7 @@ export default function MacroHistoryModal({ series, onClose }: { series: MacroSe
                     : <>
                         <div id="macro-history-content">
                             {!filtered.length ? <div className="flex h-64 items-center justify-center text-center text-sm text-slate-500 dark:text-slate-400">{c.empty}</div>
-                                : view === 'chart' ? <MacroSeriesChart points={filtered} label={series.title} formatValue={series.formatValue} formatAxis={series.formatAxis} />
+                                : view === 'preview' ? preview : view === 'chart' ? <MacroSeriesChart points={filtered} label={series.title} formatValue={series.formatValue} formatAxis={series.formatAxis} />
                                     : <div className="space-y-4"><div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"><DataTable variant="compact"><thead><tr><th className="text-left">{c.date}</th><th className="text-right">{c.value} ({series.unit})</th><th className="text-right">{c.change}</th></tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">{rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map(point => <tr key={point.date}><td className="whitespace-nowrap text-slate-500 dark:text-slate-400">{macroDate(point.date, lang)}</td><td className="text-right font-medium">{series.formatValue(point.close)}</td><td className="text-right text-slate-500 dark:text-slate-400">{point.change === null ? '—' : `${point.change > 0 ? '+' : ''}${series.formatValue(point.change)}`}</td></tr>)}</tbody></DataTable></div><Pagination page={currentPage} totalPages={totalPages} onPageChange={setPage} /></div>}
                         </div>
                         {points.length > 0 && <p className="text-xs text-slate-400 dark:text-slate-500">{c.available}: {macroDate(points[0].date, lang)} – {macroDate(points.at(-1)!.date, lang)}</p>}

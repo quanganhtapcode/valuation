@@ -168,8 +168,8 @@ VN_M2_GDP Y W:FM_LBL_BMNY_GD_ZS
 VN_M1_Y Y E:VNM1*1e-9 | Cung tiền M1, cuối năm | Money supply M1, year end | BN
 VN_M0_Y Y E:VNM0*1e-9 | Cung tiền M0, cuối năm | Money supply M0, year end | BN
 VN_CREDIT M V:CREDIT-M*1000 |||BN
-VN_CREDIT_YTD M V:CREDIT-YTD | Tăng trưởng tín dụng từ đầu năm (NHNN công bố) | Credit growth, year to date (State Bank announcements)
-VN_CREDIT_CALC_YTD M V:CREDIT-M-YTD | Tăng trưởng tín dụng từ đầu năm (tính từ dư nợ) | Credit growth, year to date (from outstanding loans)
+VN_CREDIT_YTD Q V:CREDIT-YTD | Tăng trưởng tín dụng từ đầu năm tại ngày chốt báo cáo quý | Credit growth, year to date at the quarterly reporting cutoff
+VN_CREDIT_CALC_YTD M V:CREDIT-M-YTD+S:VN_CREDIT_GROWTH_YTD | Tăng trưởng tín dụng từ đầu năm đến cuối tháng | Credit growth, year to date at month end
 VN_CREDIT_PRIVATE_GDP Y W:FS_AST_PRVT_GD_ZS | Tín dụng khu vực tư nhân so với GDP | Credit to the private sector to GDP
 VN_DEPOSITS M V:DEPOSITS*1000 |||BN
 VN_DEPOSITS_HOUSEHOLD M V:DEP-DANCU*1000 |||BN
@@ -467,6 +467,9 @@ def _parse(line: str, group: str) -> tuple[str, Series]:
         en = en if re.search(r'(in the month|monthly change|annual average|year end)$', en) else f'{en} · {word_en}'
     return code, Series(frequency, tuple(parsed), group, vi, en, UNITS[given[2]] if given[2] else unit)
 
+
+# Retired download codes map to one canonical series, never to duplicate rows.
+ALIASES = {'VN_CREDIT_GROWTH_YTD': 'VN_CREDIT_CALC_YTD'}
 
 SERIES: dict[str, Series] = {}
 for _group, _lines in GROUPS.items():

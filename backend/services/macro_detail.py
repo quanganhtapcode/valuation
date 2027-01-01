@@ -393,7 +393,6 @@ SCIENCE 70 bud-exp-sci | Chi khoa học, công nghệ | Spending on science and 
 ''', BUDGET, 57, code='VN_BUDGET_{}', frequency='Q', unit='BN', per_quarter=True)
 
 _add('money', '''
-CREDIT_GROWTH_YTD CB | Tăng trưởng tín dụng từ đầu năm, từng tháng | Credit growth, year to date, by month
 DEPOSIT_GROWTH_YTD CC | Tăng trưởng huy động từ đầu năm, từng tháng | Deposit growth, year to date, by month
 ''', MONEY, 'BZ')
 _add('rates', 'INTERBANK_USD_ON H | Lãi suất liên ngân hàng USD qua đêm | US dollar interbank rate, overnight', MONEY, 'A', frequency='D', unit='RATE')
@@ -417,6 +416,7 @@ BANK_BUY AP | Tỷ giá USD ngân hàng thương mại mua vào | Commercial ban
 
 # More history for codes that macro_series defines itself.
 for _code, _cells in {
+    'VN_CREDIT_GROWTH_YTD': Cells(MONEY, 'BZ', 'CB'),
     'USDVND_FREE_BUY': Cells(MONEY, 'AK', 'AR'), 'VN_FDI': Cells(CAPITAL, 'A', 'B'),
     'VN_GDP_YTD': Cells(OUTPUT, 15, 16), 'VN_IIP_YTD': Cells(OUTPUT, 129, 130),
     'VN_INVEST_YTD': Cells(CAPITAL, 'AT', 'AU'), 'VN_CPI_YOY': Cells(SPENDING, 23, 24),

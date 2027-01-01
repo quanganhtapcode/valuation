@@ -156,8 +156,8 @@ MACRO_SERIES = {
     "ALGO:VN_VNIBOR_VND_VNIBOR_VND_1_MONTH": ("VNIBOR 1 tháng", "VNIBOR, 1 month", _RATE),
     "ALGO:VN_VNIBOR_VND_VNIBOR_VND_3_MONTH": ("VNIBOR 3 tháng", "VNIBOR, 3 months", _RATE),
     # The source does not state a unit for the two bond series.
-    "ALGO:VN_GRP_CORP_BOND_ISSUANCE": ("Trái phiếu doanh nghiệp phát hành", "Corporate bonds issued", ("", "")),
-    "ALGO:VN_GRP_CORP_BOND_MATURITY": ("Trái phiếu doanh nghiệp đáo hạn", "Corporate bonds maturing", ("", "")),
+    "ALGO:VN_GRP_CORP_BOND_ISSUANCE": ("Trái phiếu doanh nghiệp phát hành riêng lẻ", "Privately placed corporate bonds issued", _VND_BN),
+    "ALGO:VN_GRP_CORP_BOND_MATURITY": ("Trái phiếu doanh nghiệp đáo hạn", "Corporate bonds maturing", _VND_BN),
     "ARISTOCK:VN-CREDIT-M-YTD": ("Tăng trưởng tín dụng từ đầu năm (theo tháng)", "Credit growth, year to date (monthly)", _PERCENT),
     "ARISTOCK:VN-CREDIT-YTD": ("Tăng trưởng tín dụng từ đầu năm", "Credit growth, year to date", _PERCENT),
     "ARISTOCK:VN-DEP12-BIG4": ("Lãi suất tiền gửi 12 tháng nhóm Big 4", "12-month deposit rate, Big 4 banks", _RATE),

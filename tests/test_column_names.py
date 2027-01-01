@@ -62,6 +62,13 @@ class MacroShapeTests(unittest.TestCase):
             response.direct_passthrough = False
             return io.BytesIO(response.get_data())
 
+    def test_old_credit_code_selects_one_month_end_history(self):
+        with sqlite3.connect(DATASETS["macro-prices"].path()) as db:
+            db.execute("INSERT INTO macro_series VALUES ('VN_CREDIT_CALC_YTD','2024-02-29',0)")
+        data = pd.read_csv(self.get("format=csv&symbols=VN_CREDIT_GROWTH_YTD,VN_CREDIT_CALC_YTD"))
+        self.assertEqual(data.symbol.tolist(), ["VN_CREDIT_CALC_YTD"])
+        self.assertEqual(data.value.tolist(), [0])
+
     def test_long_rows_carry_the_unit(self):
         data = pd.read_csv(self.get("format=csv"))
         self.assertEqual(list(data.columns), ["symbol", "date", "value", "unit"])

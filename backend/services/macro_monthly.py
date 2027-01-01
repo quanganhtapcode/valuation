@@ -9,7 +9,7 @@ from backend.services.macro_series import GROUP_NAMES, SERIES
 OVERVIEW = (
     'VN_CPI_YOY', 'VN_CPI_CORE_YOY', 'VN_PMI', 'VN_IIP_YOY', 'VN_RETAIL',
     'VN_TOURISTS', 'VN_EXPORTS', 'VN_IMPORTS', 'VN_TRADE_BALANCE', 'VN_FDI',
-    'VN_FDI_REG', 'VN_CREDIT_YTD', 'VN_M2', 'VN_REFI_RATE',
+    'VN_FDI_REG', 'VN_CREDIT_CALC_YTD', 'VN_M2', 'VN_REFI_RATE',
 )
 GROUPS = {'overview': ('Tổng quan', 'Overview')}
 BY_GROUP = {'overview': OVERVIEW}

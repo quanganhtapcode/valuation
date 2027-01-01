@@ -55,6 +55,14 @@ def main():
         ])
         sheet(book, "Từ điển cột", ["Bảng chuẩn", "Tên cột", "Kiểu", "Bảng nguồn", "Biểu thức SQLite"],
               [32, 38, 14, 32, 86], db.execute("SELECT dataset, field, data_type, source_table, source_expression FROM field_dictionary ORDER BY dataset, rowid"))
+        sheet(book, "Vĩ mô", ["Mã", "Nhóm", "Tần suất", "Tên tiếng Việt", "Tên tiếng Anh",
+                               "Đơn vị", "Đơn vị tiếng Anh", "Kỳ đầu", "Kỳ cuối", "Số quan sát"],
+              [34, 22, 23, 72, 72, 24, 28, 16, 16, 17], db.execute("""
+                  SELECT symbol, group_id,
+                         CASE frequency WHEN 'D' THEN 'Ngày hoặc bất kỳ' WHEN 'M' THEN 'Tháng'
+                              WHEN 'Q' THEN 'Quý' WHEN 'Y' THEN 'Năm' END,
+                         name_vi, name_en, unit_vi, unit_en, first_date, last_date, point_count
+                  FROM macro_catalog ORDER BY group_id, symbol"""))
         sheet(book, "Chỉ tiêu", ["Nhóm báo cáo", "Mã", "Tên tiếng Việt", "Tên tiếng Anh", "Nguồn nhãn"],
               [24, 16, 72, 70, 27], db.execute("""
                   SELECT section, field, title_vi, title_en, label_source

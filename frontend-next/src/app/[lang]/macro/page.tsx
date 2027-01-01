@@ -10,7 +10,6 @@ import { apiFetch } from '@/lib/api/fetch';
 import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { API } from '@/lib/api';
-import type { MacroSeries } from '@/components/Macro/MacroHistoryModal';
 import { macroDate } from '@/components/Macro/macroData';
 import { getFFWS, FFPrice } from '@/lib/market/ffWS';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -25,89 +24,24 @@ import {
     FF_EUROPE_CHANNELS,
     FF_FOREX_CHANNELS,
     RATES_REFRESH_MS,
-    TV_CONFIGS,
-    VIETNAM_SUBTABS,
-    VIETNAM_TAB_TV,
     fmtUsdChange,
     fmtUsdPrice,
     fmtVndChange,
     fmtVndPrice,
     type FFCardDef,
-    type PricePoint,
     type RateItem,
     type RatesData,
-    type VietnamSubTabId,
 } from './config';
 
-const SPARKLINE_POINTS = 24;
 
 const MacroHistoryModal = dynamic(() => import('@/components/Macro/MacroHistoryModal'), { ssr: false });
 
-const MACRO_LABELS_EN: Record<string, string> = {
-    'ECONOMICS:VNINBR': '3-month interbank rate', 'ECONOMICS:VNINTR': 'Policy interest rate', 'ECONOMICS:VNDIR': 'Deposit interest rate',
-    'ECONOMICS:VNGDPYY': 'GDP growth (YoY)', 'ECONOMICS:VNGDPCP': 'Real GDP (quarterly)', 'ECONOMICS:VNGDPS': 'GDP – services',
-    'ECONOMICS:VNGDPMAN': 'GDP – industry', 'ECONOMICS:VNGDPA': 'GDP – agriculture', 'ECONOMICS:VNGDPPC': 'GDP per capita',
-    'ECONOMICS:VNGNP': 'GNP', 'ECONOMICS:VNGFCF': 'Fixed asset investment', 'ECONOMICS:VNIRYY': 'Inflation (YoY)',
-    'ECONOMICS:VNCPI': 'Consumer price index (CPI)', 'ECONOMICS:VNFI': 'Food inflation', 'ECONOMICS:VNCIR': 'Core inflation',
-    'ECONOMICS:VNGASP': 'Fuel price', 'ECONOMICS:VNFER': 'Foreign exchange reserves', 'ECONOMICS:VNM2': 'Money supply M2',
-    'ECONOMICS:VNEXP': 'Exports', 'ECONOMICS:VNIMP': 'Imports', 'ECONOMICS:VNBOT': 'Trade balance',
-    'ECONOMICS:VNFDI': 'Foreign direct investment (FDI)', 'ECONOMICS:VNUR': 'Unemployment rate', 'ECONOMICS:VNWAG': 'Average wage',
-    'ECONOMICS:VNMW': 'Minimum wage', 'ECONOMICS:VNPOP': 'Population', 'ECONOMICS:VNIPYY': 'Industrial production (YoY)',
-    'ECONOMICS:VNRSYY': 'Retail sales (YoY)',
-};
-
-const MACRO_LABELS_CN: Record<string, string> = {
-    'ECONOMICS:VNINBR': '3 个月银行间利率', 'ECONOMICS:VNINTR': '政策利率', 'ECONOMICS:VNDIR': '存款利率',
-    'ECONOMICS:VNGDPYY': 'GDP 增长（同比）', 'ECONOMICS:VNGDPCP': '实际 GDP（季度）', 'ECONOMICS:VNGDPS': 'GDP – 服务业',
-    'ECONOMICS:VNGDPMAN': 'GDP – 工业', 'ECONOMICS:VNGDPA': 'GDP – 农业', 'ECONOMICS:VNGDPPC': '人均 GDP',
-    'ECONOMICS:VNGNP': 'GNP', 'ECONOMICS:VNGFCF': '固定资产投资', 'ECONOMICS:VNIRYY': '通胀（同比）',
-    'ECONOMICS:VNCPI': '消费者价格指数（CPI）', 'ECONOMICS:VNFI': '食品通胀', 'ECONOMICS:VNCIR': '核心通胀',
-    'ECONOMICS:VNGASP': '燃油价格', 'ECONOMICS:VNFER': '外汇储备', 'ECONOMICS:VNM2': 'M2 货币供应量',
-    'ECONOMICS:VNEXP': '出口', 'ECONOMICS:VNIMP': '进口', 'ECONOMICS:VNBOT': '贸易差额',
-    'ECONOMICS:VNFDI': '外国直接投资（FDI）', 'ECONOMICS:VNUR': '失业率', 'ECONOMICS:VNWAG': '平均工资',
-    'ECONOMICS:VNMW': '最低工资', 'ECONOMICS:VNPOP': '人口', 'ECONOMICS:VNIPYY': '工业生产（同比）',
-    'ECONOMICS:VNRSYY': '零售销售（同比）',
-};
 const COMMODITIES_CN: Record<string, string> = { 'BZ=F': '布伦特原油', 'SI=F': '白银', 'ZR=F': '稻米', 'GC=F': '黄金' };
-
-function macroLabel(symbol: string, vietnamese: string, lang: Lang) {
-    return { vi: vietnamese, en: MACRO_LABELS_EN[symbol], cn: MACRO_LABELS_CN[symbol] }[lang] ?? vietnamese;
-}
 
 // The API writes "Vàng (Gold)".
 function commodityName(item: RateItem, lang: Lang) {
     if (lang === 'vi') return item.name;
     return (lang === 'cn' && COMMODITIES_CN[item.symbol]) || /\(([^)]+)\)/.exec(item.name)?.[1] || item.name;
-}
-
-// The Vietnamese units in config.ts; the longer phrases come first.
-const UNITS: [vi: string, en: string, cn: string][] = [
-    ['nghìn tỷ ₫', 'trillion VND', '万亿越南盾'],
-    ['triệu ₫/tháng', 'million VND/month', '百万越南盾/月'],
-    ['triệu ₫', 'million VND', '百万越南盾'],
-    ['triệu người', 'million people', '百万人'],
-    ['M người', 'million people', ' 百万人'],
-    ['tỷ $', 'billion USD', '十亿美元'],
-    ['%/năm', '%/year', '%/年'],
-    ['USD/lít', 'USD/litre', '美元/升'],
-    ['chỉ số', 'index', '指数'],
-];
-
-function macroUnit(unit: string, lang: Lang) {
-    if (lang === 'vi') return unit;
-    return UNITS.reduce((text, [vi, en, cn]) => text.replaceAll(vi, lang === 'cn' ? cn : en), unit);
-}
-
-function macroValue(value: number, sym: string, lang: Lang) {
-    return macroUnit(TV_CONFIGS[sym].fmt(value), lang);
-}
-
-function loadMacroHistoryBatch(symbols: string[]): Promise<Record<string, PricePoint[]>> {
-    if (!symbols.length) return Promise.resolve({});
-    const days = Math.max(...symbols.map((symbol) => TV_CONFIGS[symbol].defaultDays));
-    return apiFetch(API.MACRO_HISTORY_BATCH(symbols, days))
-        .then((response) => response.ok ? response.json() : {})
-        .catch(() => ({} as Record<string, PricePoint[]>));
 }
 
 // ── Shared UI ─────────────────────────────────────────────────────────────────
@@ -213,202 +147,7 @@ function CardGrid({ items, isVnd }: { items: RateItem[]; isVnd: boolean }) {
     );
 }
 
-function getDeltaDirection(delta: number | null) {
-    if (delta === null) return 'flat';
-    if (delta > 0) return 'up';
-    if (delta < 0) return 'down';
-    return 'flat';
-}
-
-function formatComparisonText(delta: number | null, label: string, unitLabel: string, formatter: (v: number) => string, lang: Lang) {
-    const copy = translations[lang].macro;
-    if (delta === null) return copy.insufficient;
-    const abs = Math.abs(delta);
-    if (unitLabel.includes('%')) return `${delta >= 0 ? '+' : '-'}${abs.toFixed(2)} ${copy.percentagePointsVs} ${label}`;
-    return `${delta >= 0 ? '+' : '-'}${formatter(abs)} ${copy.versus} ${label}`;
-}
-
-function buildTvSummary(sym: string, points: PricePoint[], lang: Lang) {
-    const cfg = TV_CONFIGS[sym];
-    const copy = translations[lang].macro;
-    const latest = points.at(-1)?.close ?? null;
-    const compareLag = cfg.compareLag ?? (cfg.freq === 'annual' ? 1 : cfg.freq === 'daily' ? 1 : 12);
-    const comparePoint = points.length > compareLag ? points.at(-(compareLag + 1))?.close ?? null : null;
-    const delta = latest !== null && comparePoint !== null ? latest - comparePoint : null;
-    const comparisonLabel = cfg.compareLabel === 'cùng kỳ' ? copy.samePeriod : cfg.compareLabel === 'năm trước' ? copy.previousYear : copy.previousPeriod;
-    return {
-        latest,
-        updatedAt: points.at(-1)?.date ?? null,
-        delta,
-        comparisonText: formatComparisonText(delta, comparisonLabel, cfg.unitLabel, (value) => macroValue(value, sym, lang), lang),
-        comparisonLabel,
-    };
-}
-
-function splitMacroValue(text: string) {
-    const match = text.match(/^([+-]?\$?[\d.,]+%?)(.*)$/);
-    return match ? { value: match[1], suffix: match[2].trim() } : { value: text, suffix: '' };
-}
-
-function Sparkline({ points, tone }: { points: PricePoint[]; tone: 'up' | 'down' | 'flat' }) {
-    const values = points.slice(-SPARKLINE_POINTS).map(point => point.close).filter(Number.isFinite);
-    if (values.length < 2) return null;
-    const width = 112;
-    const height = 40;
-    const min = Math.min(...values);
-    const max = Math.max(...values);
-    const range = max - min || 1;
-    const coords = values.map((value, index) => [
-        (index / (values.length - 1)) * width,
-        min === max ? height / 2 : height - 3 - ((value - min) / range) * (height - 6),
-    ]);
-    const line = coords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
-    const lineColor = tone === "up" ? "text-emerald-600 dark:text-emerald-400" : tone === "down" ? "text-rose-600 dark:text-rose-400" : "text-slate-500 dark:text-slate-400";
-    const [lastX, lastY] = coords[coords.length - 1];
-    return (
-        <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className={`h-8 w-20 shrink-0 overflow-visible sm:h-10 sm:w-28 ${lineColor}`} aria-hidden="true">
-            <polygon points={`0,${height} ${line} ${width},${height}`} fill="currentColor" opacity={0.08} />
-            <polyline points={line} fill="none" stroke="currentColor" vectorEffect="non-scaling-stroke" strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
-            <circle cx={lastX} cy={lastY} r={2.75} fill="currentColor" />
-        </svg>
-    );
-}
-
-function VietnamIndicatorSkeleton() {
-    return (
-        <div className="rounded-xl border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-800 dark:bg-slate-900">
-            <div className="h-4 w-2/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
-            <div className="mt-2 h-3 w-1/3 animate-pulse rounded bg-slate-100 dark:bg-slate-800" />
-            <div className="mt-3 h-7 w-1/2 animate-pulse sm:mt-6 sm:h-8 rounded bg-slate-100 dark:bg-slate-800" />
-            <div className="mt-4 hidden h-3 w-1/4 animate-pulse rounded bg-slate-100 sm:block dark:bg-slate-800" />
-        </div>
-    );
-}
-
-function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: PricePoint[] | null; onOpen: () => void }) {
-    const { lang } = useLanguage();
-    const copy = translations[lang].macro;
-    const cfg = TV_CONFIGS[sym];
-    const label = macroLabel(sym, cfg.titleVN, lang);
-    if (!points) return <VietnamIndicatorSkeleton />;
-    const summary = buildTvSummary(sym, points, lang);
-    const tone = getDeltaDirection(summary.delta);
-    const chipClass = tone === 'up'
-        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400'
-        : tone === 'down'
-            ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-400'
-            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
-    const latest = summary.latest === null ? null : splitMacroValue(macroValue(summary.latest, sym, lang));
-    const deltaText = summary.delta === null ? null : `${summary.delta >= 0 ? '+' : '-'}${macroValue(Math.abs(summary.delta), sym, lang)}`;
-    return (
-        <button
-            type="button"
-            onClick={onOpen}
-            aria-haspopup="dialog"
-            aria-label={`${label}: ${localizedCopy[lang].app_lang_macro_page.viewChartAndDownloadData}`}
-            className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-3 text-left shadow-sm sm:p-4 outline-none transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-md focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-cyan-700"
-        >
-            <div className="flex w-full items-start justify-between gap-3">
-                <div className="min-w-0">
-                    <p className="text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-cyan-700 dark:text-slate-100 dark:group-hover:text-cyan-400">{label}</p>
-                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{macroUnit(cfg.unitLabel, lang)}<span className="sm:hidden"> · {summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span></p>
-                </div>
-                <span aria-hidden="true" className="hidden shrink-0 text-sm text-slate-300 sm:inline transition-colors group-hover:text-cyan-700 dark:text-slate-600 dark:group-hover:text-cyan-400">↗</span>
-            </div>
-            <div className="mt-2 flex w-full items-end justify-between gap-3 sm:mt-5">
-                <div className="min-w-0">
-                    <p className="flex flex-wrap items-baseline gap-x-1.5 text-slate-900 dark:text-slate-50">
-                        <span className="text-xl font-bold tabular-nums tracking-tight sm:text-2xl">{latest?.value ?? '—'}</span>
-                        {latest?.suffix && <span className="text-xs font-medium text-slate-500 dark:text-slate-400">{latest.suffix}</span>}
-                    </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 sm:mt-2" title={summary.comparisonText}>
-                        <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums ${chipClass}`}>{deltaText ?? '—'}</span>
-                        <span className="text-xs text-slate-500 dark:text-slate-400">{deltaText ? `${copy.versus} ${summary.comparisonLabel}` : copy.insufficient}</span>
-                    </div>
-                </div>
-                <Sparkline points={points} tone={tone} />
-            </div>
-            <div className="mt-auto hidden w-full pt-4 sm:block">
-                <p className="border-t border-slate-100 pt-2.5 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                    {copy.date}: <span className="tabular-nums">{summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span>
-                </p>
-            </div>
-        </button>
-    );
-}
-
-function formatMacroAxisValue(value: number, sym: string) {
-    const unit = TV_CONFIGS[sym].unitLabel;
-    if (unit.includes('%')) return `${(Math.abs(value) < 0.05 ? 0 : value).toFixed(1)}%`;
-    if (unit.includes('nghìn tỷ')) return (value / 1e12).toLocaleString('en-US', { maximumFractionDigits: 0 });
-    if (unit.includes('tỷ $')) return (value / 1e9).toLocaleString('en-US', { maximumFractionDigits: 1 });
-    if (unit.includes('triệu ₫')) return (value / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 });
-    if (unit.includes('triệu người')) return (value / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 });
-    if (unit === 'USD') return `$${value.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
-    if (unit.includes('USD/lít')) return `$${value.toFixed(2)}`;
-    return value.toLocaleString('en-US', { maximumFractionDigits: 2 });
-}
-
-function macroValueScale(sym: string) {
-    const unit = TV_CONFIGS[sym].unitLabel;
-    if (unit.includes('nghìn tỷ')) return 1e12;
-    if (unit.includes('tỷ $')) return 1e9;
-    if (unit.includes('triệu')) return 1e6;
-    return 1;
-}
-
-const MonthlyReport = dynamic(() => import('@/components/Macro/MonthlyReport'));
-
-type VietnamView = VietnamSubTabId | 'monthly';
-
-function VietnamMacroTab() {
-    const { lang } = useLanguage();
-    const copy = translations[lang].macro;
-    const [activeSubTab, setActiveSubTab] = useState<VietnamView>('monthly');
-    const [selected, setSelected] = useState<string | null>(null);
-    const [history, setHistory] = useState<{ tab: VietnamSubTabId; data: Record<string, PricePoint[]> } | null>(null);
-    const monthly = lang === 'vi' ? 'Báo cáo tháng' : lang === 'cn' ? '月度报告' : 'Monthly report';
-    const activeSymbols = activeSubTab === 'monthly' ? [] : VIETNAM_TAB_TV[activeSubTab];
-
-    useEffect(() => {
-        let active = true;
-        if (activeSubTab === 'monthly') return;
-        loadMacroHistoryBatch(VIETNAM_TAB_TV[activeSubTab]).then((data) => {
-            if (active) setHistory({ tab: activeSubTab, data });
-        });
-        return () => { active = false; };
-    }, [activeSubTab]);
-
-    return (
-        <div className="space-y-5">
-            <section>
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                    <SegmentedControl
-                        ariaLabel={copy.vietnamIndicators}
-                        value={activeSubTab}
-                        onChange={setActiveSubTab}
-                        options={[{ id: 'monthly' as const, label: monthly }, ...VIETNAM_SUBTABS.map(tab => ({ id: tab.id, label: copy.tabs[tab.id], hint: copy.subtitles[tab.id] }))]}
-                    />
-                    <p className="hidden shrink-0 text-xs text-slate-500 sm:block dark:text-slate-400">{activeSubTab !== 'monthly' && copy.subtitles[activeSubTab]}</p>
-                </div>
-                {activeSubTab === 'monthly' ? <MonthlyReport /> : <div className="mt-3 grid grid-cols-1 gap-2 sm:mt-4 sm:gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-                    {activeSymbols.map(sym => <VietnamIndicatorCard key={sym} sym={sym} onOpen={() => setSelected(sym)} points={history?.tab === activeSubTab ? history.data[sym] ?? [] : null} />)}
-                </div>}
-            </section>
-            {selected && <MacroHistoryModal key={selected} series={vietnamSeries(selected, lang)} onClose={() => setSelected(null)} />}
-        </div>
-    );
-}
-
-function vietnamSeries(sym: string, lang: Lang): MacroSeries {
-    const cfg = TV_CONFIGS[sym];
-    return {
-        symbol: sym, title: macroLabel(sym, cfg.titleVN, lang), unit: macroUnit(cfg.unitLabel, lang),
-        source: cfg.source.split(' · ')[0], formatValue: value => macroValue(value, sym, lang),
-        formatAxis: value => formatMacroAxisValue(value, sym), valueScale: macroValueScale(sym),
-        defaultDays: 1825,
-    };
-}
+const VietnamMacroTab = dynamic(() => import('@/components/Macro/VietnamReport'));
 
 // ── World Tab — isolated component so WS subs don't affect Vietnam tab ────────
 

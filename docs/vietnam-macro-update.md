@@ -35,9 +35,9 @@ The 08:00 job copies 36 FireAnt indicators that no other source covers into `mac
 
 ## Standard series
 
-`macro_prices` keeps every source series under the source's own symbol; the Macro page reads it. The downloads use `macro_series(symbol, date, close, source)`, which holds one code per indicator, such as `VN_GDP_GROWTH`, `VN_CPI_YOY` or `USDVND`. `scripts/fetch/macro_standard.py` rebuilds it at the end of both macro jobs (about 2 seconds) from the list in `backend/services/macro_series.py`; names and units of the source symbols are in `backend/services/macro_names.py`.
+`macro_prices` keeps every source series under the source's own symbol. The Vietnam tab and downloads use `macro_series(symbol, date, close, source)`, which holds one code per indicator, such as `VN_GDP_GROWTH`, `VN_CPI_YOY` or `USDVND`. `scripts/fetch/macro_standard.py` rebuilds it at the end of both macro jobs (about 2 seconds) from the list in `backend/services/macro_series.py`; names and units of the source symbols are in `backend/services/macro_names.py`.
 
-- The first source of a code is the main one. Others only fill dates it lacks, and only if the median difference where they overlap is at most 3% of the usual size. A source that fails is logged and left out.
+- The first usable source is the reference. Each additional source must share at least four periods with that reference and pass the median difference test (normally 3% of the typical absolute value). Dates added by another fallback do not count toward overlap. A failed comparison leaves the input intact in macro_prices and logs a warning.
 - Daily series use a second source only before the first and after the last date of the main one.
 - Monthly, quarterly and yearly values are dated at the end of the period and appear once it is over. Yearly figures at the start of a monthly TradingView series are dropped. Interest rates above 60% are dropped as typing errors.
 - Dong amounts are in VND billion and dollar amounts in USD million, except per-person figures and prices.
@@ -55,3 +55,16 @@ Not taken from it: stock indexes, sector indexes and other Bloomberg columns, EU
 Excel downloads of macro series are laid out by `backend/services/macro_workbook.py`: an overview with the change against last year, one table a frequency (periods across, days down) and charts. The look (blue information block, two-row header, bold groups with indented lines) is that of the financial statements and lives in `backend/services/workbook_style.py`. No download names its sources; `macro_series.source` stays in the database only.
 
 To add an indicator, name its source symbol in `macro_names.py` and add a line to `macro_series.py`. A group holds at most 50 codes, the export limit.
+
+
+## Canonical macro catalog
+
+The Vietnam tab uses `GET /api/market/macro/report?group=overview` for highlights and the same endpoint with a group ID for details. The chart grid, comparison table, history and CSV share the observations in each response. The overview references standard codes from the same groups. The report reads the catalog and observations in one SQLite snapshot and is cached for up to an hour.
+
+The two scheduled jobs publish `macro_series` and `macro_catalog` together in `data/sqlite/macro_history.sqlite`. Keep the original observations in `macro_prices` there, including disagreements. Never join raw provider identifiers directly to standard indicator codes.
+
+In `data/standard/market.sqlite`, `macro_prices(symbol, date, value)` contains standardized observations. Join `macro_catalog` on `symbol` for group, frequency, labels, units, first and last dates and counts. The **Vĩ mô** sheet in `data/standard/data_dictionary.xlsx` lists the same catalog. D covers daily or irregular observations. M, Q and Y denote month, quarter and year ends. Missing periods stay missing. Rebuild the macro database before the first snapshot refresh on an older installation.
+
+- `VN_CREDIT_CALC_YTD` tracks growth at month end. The older workbook series `SSI:VN_CREDIT_GROWTH_YTD` fills earlier months. Download requests for the retired code `VN_CREDIT_GROWTH_YTD` resolve to this history.
+- `VN_CREDIT_YTD` measures growth at the quarterly reporting cutoff. Its date identifies the quarter, even when the cutoff differs from month end. Never splice these numbers into month-end credit growth.
+- `VN_CORP_BOND_ISSUED` covers private placements. Both it and `VN_CORP_BOND_MATURING` are in VND billions.

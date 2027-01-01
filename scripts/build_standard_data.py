@@ -22,7 +22,7 @@ KEYS = {
     "daily_ratios": "symbol,date", "market_breadth": "date",
     "foreign_flow": "date,minute", "macro_prices": "symbol,date", "fund_nav": "symbol,date",
     "stats_financial": "symbol", "stats_financial_history": "symbol,year,period,quarter",
-    "statement_metrics": "section,field",
+    "statement_metrics": "section,field", "macro_catalog": "symbol",
     **{table: "symbol,year,period,quarter" for table in STATEMENTS},
 }
 
@@ -30,6 +30,8 @@ KEYS = {
 def sources():
     for key, dataset in DATASETS.items():
         yield key.replace("-", "_"), dataset.path(), dataset.table, dataset.fields
+        if key == "macro-prices":
+            yield "macro_catalog", dataset.path(), "macro_catalog", None
     for table in ("stats_financial", "stats_financial_history", "stock_metrics_provenance"):
         yield table, db_file("stats_financial"), table, None
     yield "shareholders", db_file("shareholders"), "shareholders", None

@@ -18,7 +18,7 @@ from flask import Blueprint, jsonify, request, send_file
 
 from backend.db import db_file
 from backend.services.export_labels import LABELS, language, localized
-from backend.services.macro_series import SERIES as MACRO_SERIES
+from backend.services.macro_series import ALIASES as MACRO_ALIASES, SERIES as MACRO_SERIES
 from backend.services.macro_workbook import write_macro_workbook
 from backend.services.market_workbook import write_market_workbook
 from backend.services.stata_export import write_stata
@@ -372,6 +372,8 @@ def export_query(dataset: Dataset, args, unlimited: bool = False) -> tuple[str, 
             raise ValueError('Symbol filters are unsupported for this dataset.')
         if (len(symbols) > 50 and not unlimited) or any(not re.fullmatch(r'[A-Z0-9^][A-Z0-9.^=:_-]{0,39}', symbol) for symbol in symbols):
             raise ValueError('Invalid symbols; select up to 50 symbols.')
+        if dataset.table == 'macro_series':
+            symbols = list(dict.fromkeys(MACRO_ALIASES.get(code, code) for code in symbols))
         # NOCASE permits provider-specific index spelling (e.g. HNXIndex).
         where.append(f'{dataset.symbol_column} COLLATE NOCASE IN ({",".join("?" for _ in symbols)})')
         params.extend(symbols)

@@ -21,7 +21,7 @@ export const API = {
     EARNINGS_SEASON: `${API_BASE}/market/earnings-season`,
     AI_TAKEAWAYS: `${API_BASE}/market/ai-takeaways`,
     STOCK_AI_ANALYSIS: (symbol: string) => `${API_BASE}/stocks/${stockSymbol(symbol)}/ai-analysis`,
-    MACRO_MONTHLY: (group: string) => `${API_BASE}/market/macro/monthly?group=${encodeURIComponent(group)}`,
+    MACRO_REPORT: (group: string) => `${API_BASE}/market/macro/report?group=${encodeURIComponent(group)}`,
     MACRO_RATES: `${API_BASE}/market/macro/rates`,
     MACRO_ECONOMIC: `${API_BASE}/market/macro/economic`,
     GDP: `${API_BASE}/market/macro/gdp`,

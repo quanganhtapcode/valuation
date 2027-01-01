@@ -33,7 +33,7 @@ class MacroSourceTests(unittest.TestCase):
         self.assertLessEqual(max(sizes.values()), 50, sizes)  # one download takes at most 50 symbols
         for code, series in SERIES.items():
             self.assertRegex(code, r"^[A-Z0-9_]{3,40}$")
-            self.assertTrue(series.vi and series.en, code)
+            self.assertTrue(series.vi and series.en and all(series.unit), code)
             for symbol, _ in series.sources:
                 self.assertTrue(symbol in MACRO_SERIES or symbol in PAGES or symbol.removeprefix("SSI:") in SSI
                                 or symbol in nso.SYMBOLS, symbol)
@@ -71,9 +71,62 @@ class MacroSourceTests(unittest.TestCase):
         self.assertEqual([value for value, _ in merged.values()], [100.0, 101.0, 102.0, 103.0, 104.0, 200.0])
 
     def test_daily_sources_do_not_alternate(self):
-        data = {"main": [("2026-01-05", 1.0), ("2026-01-07", 1.0)], "other": [(f"2026-01-0{day}", 2.0) for day in range(4, 9)]}
+        data = {"main": [(f"2026-01-{day:02}", 1.0) for day in (5, 7, 8, 9)],
+                "other": [(f"2026-01-{day:02}", 1.01) for day in range(4, 11)]}
         series = next(iter(SERIES.values()))._replace(frequency="D", group="test", sources=(("main", 1), ("other", 1)))
-        self.assertEqual(sorted(macro_standard.merge("X", series, data.__getitem__)), ["2026-01-04", "2026-01-05", "2026-01-07", "2026-01-08"])
+        merged = macro_standard.merge("X", series, data.__getitem__)
+        self.assertEqual(sorted(merged), [f"2026-01-{day:02}" for day in (4, 5, 7, 8, 9, 10)])
+        self.assertEqual(merged["2026-01-05"][0], 1.0)
+
+    def test_secondary_sources_cannot_validate_each_other(self):
+        days = [f"2024-{month:02}-01" for month in range(1, 12)]
+        data = {"a": [(day, 10) for day in days[:4]], "b": [(day, 10) for day in days[:9]],
+                "c": [(day, 10) for day in days[3:]]}
+        series = SERIES["VN_CPI_YOY"]._replace(sources=tuple((key, 1) for key in data))
+        with self.assertLogs(macro_standard.LOGGER, "WARNING"):
+            merged = macro_standard.merge("X", series, data.__getitem__)
+        self.assertEqual(len(merged), 9)
+        self.assertNotIn("2024-10-31", merged)
+
+    def test_bad_observations_are_not_published(self):
+        for day, value in [("2024-02-30", 1), ("2024-02-01", float("inf")), ("2024-02-01", float("nan"))]:
+            with self.assertRaises(ValueError):
+                macro_standard.to_periods([(day, value)], "M", 1)
+
+    def test_credit_frequency_and_history(self):
+        monthly = SERIES["VN_CREDIT_CALC_YTD"]
+        quarterly = SERIES["VN_CREDIT_YTD"]
+        self.assertEqual((monthly.frequency, quarterly.frequency), ("M", "Q"))
+        self.assertNotIn("VN_CREDIT_GROWTH_YTD", SERIES)
+        self.assertIn(("SSI:VN_CREDIT_GROWTH_YTD", 1), monthly.sources)
+        merged = macro_standard.merge("VN_CREDIT_YTD", quarterly,
+                                      lambda _: [("2013-12-31", 8.83), ("2014-12-31", 12.62)])
+        self.assertEqual(len(merged), 2)
+
+    def test_catalog_matches_observations_and_survives_bad_rebuild(self):
+        from unittest.mock import patch
+
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE macro_prices(symbol, date, close)")
+        db.executemany("INSERT INTO macro_prices VALUES (?,?,?)", [
+            ("ECONOMICS:VNGDPYY", "2024-03-01", 5.0),
+            ("ARISTOCK:VN-CREDIT-M-YTD", "2024-02-01", 0.0),
+        ])
+        subset = {key: SERIES[key] for key in ("VN_GDP_YOY", "VN_CREDIT_CALC_YTD")}
+        with patch.object(macro_standard, "SERIES", subset):
+            self.assertEqual(macro_standard.build(db), 2)
+            self.assertEqual(macro_standard.build(db), 2)
+            self.assertEqual(db.execute(
+                "SELECT frequency, unit_vi, first_date, last_date, point_count FROM macro_catalog ORDER BY symbol"
+            ).fetchall(), [("M", "%", "2024-02-29", "2024-02-29", 1),
+                           ("Q", "%", "2024-03-31", "2024-03-31", 1)])
+            db.execute("DELETE FROM macro_prices WHERE symbol='ECONOMICS:VNGDPYY'")
+            db.commit()
+            with self.assertLogs(macro_standard.LOGGER, "WARNING"), self.assertRaises(ValueError):
+                macro_standard.build(db)
+            self.assertEqual(db.execute("SELECT count(*) FROM macro_catalog").fetchone()[0], 2)
+            self.assertEqual(db.execute("SELECT count(*) FROM macro_series").fetchone()[0], 2)
 
     def test_aristock_chart(self):
         page = '<div data-chart="{&quot;x&quot;:[&quot;10/2026&quot;,&quot;11/2026&quot;],&quot;s&quot;:[{&quot;y&quot;:[0,5.5]}]}">'
