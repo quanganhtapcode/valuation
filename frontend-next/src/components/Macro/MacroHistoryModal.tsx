@@ -7,7 +7,7 @@ import { apiFetch } from '@/lib/api/fetch';
 
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Dialog, DialogPanel } from '@tremor/react';
-import { RiCloseLine, RiDownloadLine, RiLineChartLine, RiTableLine } from '@remixicon/react';
+import { RiCloseLine, RiDownloadLine } from '@remixicon/react';
 import { API } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Pagination from '@/components/ui/Pagination';
@@ -134,6 +134,25 @@ export default function MacroHistoryModal({ series, onClose, preview }: { series
                 </div>
             </div>
             <div className="max-h-[78dvh] space-y-3 overflow-y-auto p-4 sm:space-y-4 sm:p-6">
+                <div className={`flex flex-wrap items-center justify-between gap-2 ${controlsDisabled ? 'pointer-events-none opacity-40' : ''}`}>
+                    <SegmentedControl<'preview' | 'chart' | 'table'>
+                        className="[&_button]:max-sm:px-2 [&_button]:max-sm:text-xs"
+                        ariaLabel={c.detail}
+                        value={view}
+                        onChange={setView}
+                        options={[
+                            ...(preview ? [{ id: 'preview' as const, label: lang === 'vi' ? 'Tổng quan' : lang === 'cn' ? '概览' : 'Overview' }] : []),
+                            { id: 'chart', label: c.chart },
+                            { id: 'table', label: c.table },
+                        ]}
+                    />
+                    {view !== 'preview' && <SegmentedControl<RangeId>
+                        ariaLabel={c.range}
+                        value={String(range) as RangeId}
+                        onChange={id => selectRange(Number(id))}
+                        options={RANGES.map(id => ({ id, label: rangeLabel(Number(id)) }))}
+                    />}
+                </div>
                 {view !== 'preview' && stats && <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
                     <div>
                         <p className="text-2xl font-bold tabular-nums tracking-tight sm:text-3xl">{series.formatValue(stats.latest.close)}</p>
@@ -145,24 +164,6 @@ export default function MacroHistoryModal({ series, onClose, preview }: { series
                         {c.highest} <span className="font-semibold text-slate-700 dark:text-slate-200">{series.formatValue(stats.high)}</span>
                     </p>
                 </div>}
-                <div className={`flex flex-wrap items-center justify-between gap-2 ${controlsDisabled ? 'pointer-events-none opacity-40' : ''}`}>
-                    {view !== 'preview' && <SegmentedControl<RangeId>
-                        ariaLabel={c.range}
-                        value={String(range) as RangeId}
-                        onChange={id => selectRange(Number(id))}
-                        options={RANGES.map(id => ({ id, label: rangeLabel(Number(id)) }))}
-                    />}
-                    <SegmentedControl<'preview' | 'chart' | 'table'>
-                        ariaLabel={c.detail}
-                        value={view}
-                        onChange={setView}
-                        options={[
-                            ...(preview ? [{ id: 'preview' as const, label: lang === 'vi' ? 'Tổng quan' : lang === 'cn' ? '概览' : 'Overview' }] : []),
-                            { id: 'chart', label: <RiLineChartLine className="h-4 w-4" aria-hidden="true" />, ariaLabel: c.chart },
-                            { id: 'table', label: <RiTableLine className="h-4 w-4" aria-hidden="true" />, ariaLabel: c.table },
-                        ]}
-                    />
-                </div>
                 {loading ? <div role="status" className="flex h-72 items-center justify-center text-sm text-slate-500"><span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600" />{c.loading}</div>
                     : error ? <div role="alert" className="py-12 text-center"><p className="text-sm text-rose-600 dark:text-rose-400">{c.failed}</p><button type="button" onClick={() => { setLoading(true); setError(false); setAttempt(value => value + 1); }} className="mt-3 rounded-lg border border-slate-200 px-4 py-2 text-sm dark:border-slate-700">{c.retry}</button></div>
                     : <>
