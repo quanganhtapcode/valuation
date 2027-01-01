@@ -164,6 +164,7 @@ MACRO_SERIES = {
     "ARISTOCK:VN-REFI-RATE": ("Lãi suất tái cấp vốn (AriStock)", "Refinancing rate (AriStock)", _RATE),
     "ARISTOCK:VN-REDISCOUNT-RATE": ("Lãi suất tái chiết khấu (AriStock)", "Rediscount rate (AriStock)", _RATE),
     "ARISTOCK:VN-USDVND-FREE": ("Tỷ giá USD tự do, bán ra", "Free-market USD rate, selling", _VND),
+    "ARISTOCK:VN-USDVND-VCB-BUY": ("Tỷ giá USD Vietcombank mua vào", "USD buying rate at Vietcombank", _VND),
     "ARISTOCK:VN-USDVND-FREE-BUY": ("Tỷ giá USD tự do, mua vào", "Free-market USD rate, buying", _VND),
     **{
         f"ALGO:VN_DEPOSIT_{code}_12M": (f"Lãi suất tiền gửi 12 tháng {bank}", f"12-month deposit rate, {bank}", _RATE)

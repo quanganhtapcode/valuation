@@ -180,6 +180,21 @@ def refresh_crosses(db: sqlite3.Connection) -> None:
                        (f'CROSS:{code}VND', quote))
 
 
+def refresh_calculated(db: sqlite3.Connection) -> None:
+    """Series their source stopped giving, worked out from others in the same way."""
+    with db:
+        db.execute("DELETE FROM macro_prices WHERE symbol LIKE 'CALC:%'")
+        # Banks may trade up to 5% above the central rate since 17 October 2022 (3% before). Change here if the band does.
+        db.execute("""INSERT INTO macro_prices (symbol, date, close)
+                      SELECT 'CALC:USDVND_CEILING', date, round(close * 1.05, 2) FROM macro_prices
+                      WHERE symbol = 'ALGO:VN_FX_RATE_TY_GIA_SBV_TRUNG_TAM' AND date >= '2022-10-17'""")
+        db.execute("""INSERT INTO macro_prices (symbol, date, close)
+                      SELECT 'CALC:VN_DEPOSIT_GROWTH_YTD', month.date, round((month.close / december.close - 1) * 100, 4)
+                      FROM macro_prices AS month JOIN macro_prices AS december ON december.symbol = month.symbol
+                       AND december.date = (substr(month.date, 1, 4) - 1) || '-12-31'
+                      WHERE month.symbol = 'ARISTOCK:VN-DEPOSITS' AND december.close > 0""")
+
+
 def saved_range(db: sqlite3.Connection, symbols: tuple[str, ...]) -> tuple[date, date] | None:
     marks = ','.join('?' * len(symbols))
     first, last = db.execute(f'SELECT min(date), max(date) FROM macro_prices WHERE symbol IN ({marks})', symbols).fetchone()
@@ -260,6 +275,7 @@ def main() -> int:
         failed += [name for name in bulk if not refresh_bulk(db, name)]
         if bulk:
             refresh_crosses(db)
+            refresh_calculated(db)
             macro_standard.build(db)
     finally:
         if db:

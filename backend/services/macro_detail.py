@@ -342,6 +342,8 @@ _add('transport', _MODES.format(345, 347, 348, *range(350, 355)), SPENDING, 331,
 
 _add('activity', '''
 RETAIL_REAL_YTD 65 | Bán lẻ và dịch vụ, lũy kế so với cùng kỳ, đã trừ tăng giá | Retail sales, year to date against last year, without price rises
+''', SPENDING, 64, nso=True)
+_add('activity', '''
 RETAIL_YTD 66 retail-ytd | Bán lẻ và dịch vụ, lũy kế so với cùng kỳ | Retail sales, year to date against last year
 RETAIL_GOODS_YTD 67 retail-goods-ytd | Bán lẻ hàng hóa, lũy kế so với cùng kỳ | Retail sales of goods, year to date against last year
 RETAIL_HOTEL_FOOD_YTD 68 retail-accom-ytd | Lưu trú và ăn uống, lũy kế so với cùng kỳ | Accommodation and food services, year to date against last year
@@ -392,9 +394,6 @@ EDUCATION 65 bud-exp-edu | Chi giáo dục, đào tạo, dạy nghề | Spending
 SCIENCE 70 bud-exp-sci | Chi khoa học, công nghệ | Spending on science and technology
 ''', BUDGET, 57, code='VN_BUDGET_{}', frequency='Q', unit='BN', per_quarter=True)
 
-_add('money', '''
-DEPOSIT_GROWTH_YTD CC | Tăng trưởng huy động từ đầu năm, từng tháng | Deposit growth, year to date, by month
-''', MONEY, 'BZ')
 _add('rates', 'INTERBANK_USD_ON H | Lãi suất liên ngân hàng USD qua đêm | US dollar interbank rate, overnight', MONEY, 'A', frequency='D', unit='RATE')
 _add('rates', '''
 BIG4_6M P | Lãi suất tiền gửi 6 tháng, nhóm ngân hàng quốc doanh | 6-month deposit rate, state-owned banks
@@ -408,15 +407,15 @@ _add('rates', '\n'.join(f'{years}Y {column} | Lợi suất trái phiếu chính 
                         for years, column in ((1, 'AD'), (2, 'AE'), (3, 'AF'), (5, 'AH'), (7, 'AI'), (10, 'AJ'), (15, 'AK'))),
      MARKET, 'T', code='VN_BOND_WEEK_{}', frequency='D', unit='RATE', ssi_factor='*100')
 _add('fx', '''
-CEILING AM | Tỷ giá USD trần | USD rate, upper limit
 SBV_BUY AN | Tỷ giá USD Ngân hàng Nhà nước mua vào | State Bank USD rate, buying
 SBV_SELL AO | Tỷ giá USD Ngân hàng Nhà nước bán ra | State Bank USD rate, selling
-BANK_BUY AP | Tỷ giá USD ngân hàng thương mại mua vào | Commercial bank USD rate, buying
 ''', MONEY, 'AK', code='USDVND_{}', frequency='D', unit='VND')
 
 # More history for codes that macro_series defines itself.
 for _code, _cells in {
     'VN_CREDIT_GROWTH_YTD': Cells(MONEY, 'BZ', 'CB'),
+    'VN_DEPOSIT_GROWTH_YTD': Cells(MONEY, 'BZ', 'CC'),
+    'USDVND_CEILING': Cells(MONEY, 'AK', 'AM'), 'USDVND_BANK_BUY': Cells(MONEY, 'AK', 'AP'),
     'USDVND_FREE_BUY': Cells(MONEY, 'AK', 'AR'), 'VN_FDI': Cells(CAPITAL, 'A', 'B'),
     'VN_GDP_YTD': Cells(OUTPUT, 15, 16), 'VN_IIP_YTD': Cells(OUTPUT, 129, 130),
     'VN_INVEST_YTD': Cells(CAPITAL, 'AT', 'AU'), 'VN_CPI_YOY': Cells(SPENDING, 23, 24),

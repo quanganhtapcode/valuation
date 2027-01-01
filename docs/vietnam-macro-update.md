@@ -47,6 +47,10 @@ The macro, FireAnt and economic calendar jobs run with `--notify-telegram fail`,
 
 ## Standard series
 
+Since January 2027 the reports of the statistics office also give electricity and crude oil output (oil turned into barrels at 7.33 a tonne), investment from the state budget, the unemployed (labour force less those with work) and, from the text of the report, retail growth without price rises. A change in one of these tables is logged and does not hold back the others. New, added and share-purchase FDI by month stop in September 2026: the later reports leave the totals blank.
+
+`CALC:` symbols are worked out from other series at the end of the 08:00 job: the upper limit of the USD rate (central rate plus 5%, to be changed in `refresh_calculated` when the State Bank moves the band) and deposit growth since December. Rates listed in `HELD` keep their value in months without a decision, but never after the last reading.
+
 `macro_prices` keeps every source series under the source's own symbol. The Vietnam tab and downloads use `macro_series(symbol, date, close, source)`, which holds one code per indicator, such as `VN_GDP_GROWTH`, `VN_CPI_YOY` or `USDVND`. `scripts/fetch/macro_standard.py` rebuilds it at the end of both macro jobs (about 2 seconds) from the list in `backend/services/macro_series.py`; names and units of the source symbols are in `backend/services/macro_names.py`.
 
 - The first usable source is the reference. Each additional source must share at least four periods with that reference and pass the median difference test (normally 3% of the typical absolute value). Dates added by another fallback do not count toward overlap. A failed comparison leaves the input intact in macro_prices and logs a warning.

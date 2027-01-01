@@ -36,7 +36,7 @@ class MacroSourceTests(unittest.TestCase):
             self.assertTrue(series.vi and series.en and all(series.unit), code)
             for symbol, _ in series.sources:
                 self.assertTrue(symbol in MACRO_SERIES or symbol in PAGES or symbol.removeprefix("SSI:") in SSI
-                                or symbol in nso.SYMBOLS, symbol)
+                                or symbol in nso.SYMBOLS or symbol.startswith("CALC:"), symbol)
 
     def test_trading_day_of_an_evening_open(self):
         evening = 1798754400  # 31 December 2026, 22:00
@@ -127,6 +127,29 @@ class MacroSourceTests(unittest.TestCase):
                 macro_standard.build(db)
             self.assertEqual(db.execute("SELECT count(*) FROM macro_catalog").fetchone()[0], 2)
             self.assertEqual(db.execute("SELECT count(*) FROM macro_series").fetchone()[0], 2)
+
+    def test_policy_rates_hold_between_decisions_but_not_after_the_last(self):
+        self.assertEqual(macro_standard.hold({"2026-11-30": 3.0, "2027-02-28": 2.5}),
+                         {"2026-11-30": 3.0, "2026-12-31": 3.0, "2027-01-31": 3.0, "2027-02-28": 2.5})
+        rows = {"ALGO:VN_KEY_RATES_LAI_SUAT_TAI_CHIET_KHAU": [("2023-06-19", 3.0), ("2023-07-19", 3.0), ("2025-12-04", 3.0)],
+                "ARISTOCK:VN-REDISCOUNT-RATE": [(f"2025-{month:02}-15", 3.0) for month in range(6, 13)] + [("2026-01-31", 3.0)]}
+        merged = macro_standard.merge("VN_REDISCOUNT_RATE", SERIES["VN_REDISCOUNT_RATE"], lambda symbol: rows[symbol])
+        self.assertEqual((min(merged), max(merged), len(merged)), ("2023-06-30", "2026-01-31", 32))
+
+    def test_calculated_series(self):
+        import vietnam_macro
+
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE macro_prices(symbol, date, close)")
+        central, deposits = "ALGO:VN_FX_RATE_TY_GIA_SBV_TRUNG_TAM", "ARISTOCK:VN-DEPOSITS"
+        db.executemany("INSERT INTO macro_prices VALUES (?,?,?)", [
+            (central, "2022-10-14", 23500), (central, "2024-10-31", 24243),
+            (deposits, "2024-12-31", 200.0), (deposits, "2025-03-31", 205.0)])
+        for _ in range(2):
+            vietnam_macro.refresh_calculated(db)
+        self.assertEqual(db.execute("SELECT * FROM macro_prices WHERE symbol LIKE 'CALC:%' ORDER BY symbol").fetchall(),
+                         [("CALC:USDVND_CEILING", "2024-10-31", 25455.15), ("CALC:VN_DEPOSIT_GROWTH_YTD", "2025-03-31", 2.5)])
 
     def test_aristock_chart(self):
         page = '<div data-chart="{&quot;x&quot;:[&quot;10/2026&quot;,&quot;11/2026&quot;],&quot;s&quot;:[{&quot;y&quot;:[0,5.5]}]}">'

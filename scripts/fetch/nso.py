@@ -9,11 +9,13 @@ from calendar import monthrange
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+from html import unescape
 import io
 import logging
 from pathlib import Path
 import re
 import sys
+import unicodedata
 import warnings
 
 from openpyxl import load_workbook
@@ -79,6 +81,7 @@ SYMBOLS = tuple('NSO:VN_' + name for name in (
     *(f'{kind}_{code}' for kind in ('PASSENGERS', 'FREIGHT') for code, _ in MODE_ROWS),
     *(f'INVEST_{code}' for code, _ in CAPITAL_ROWS),
     *(f'{kind}_{code}' for kind in ('EXP', 'IMP') for code in PARTNERS),
+    'ELEC_OUTPUT', 'OIL_OUTPUT', 'STATE_INVEST_YTD', 'UNEMPLOYED', 'RETAIL_REAL_YTD',
 ))
 
 Table = list[tuple[str, dict[int, float]]]
@@ -295,11 +298,80 @@ def read_partners(rows: list[list], year: int) -> Points:
     return points
 
 
+BARRELS = 7.33  # in a tonne of crude oil
+
+
+def read_products(rows: list[tuple]) -> Points:
+    """Electricity in GWh and crude oil in thousand barrels a day."""
+    heads, _ = read_table(rows, 'than-')
+    columns = month_columns(heads)
+    named = {slug(str(row[0])): row for row in rows if row and row[0]}
+    if not columns:
+        raise ValueError('Product columns changed')
+    points: Points = {}
+    for code, name, unit in (('ELEC', 'dien-san-xuat', 'ty-kwh'), ('OIL', 'dau-mo-tho-khai-thac', None)):
+        if name not in named or (unit and slug(str(named[name][1])) != unit):
+            raise ValueError(f'No row {name} in the usual unit')
+        for column, day in columns.items():
+            if _number(value := named[name][column]):
+                points[f'NSO:VN_{code}_OUTPUT', day] = round(value * 1000 if code == 'ELEC' else value * BARRELS / int(day[8:]), 6)
+    return points
+
+
+def read_state_budget(rows: list[tuple]) -> Points:
+    """Billion dong invested from the state budget since January."""
+    heads, table = read_table(rows, 'tong-so')
+    totals = {}
+    for column, head in heads.items():
+        if 'so-voi' in head or 'ke-hoach' in head or column not in table[0][1]:
+            continue
+        so_far = re.search(r'(?<!\d)(\d+)-thang(?:-dau)?-nam-(\d{4})$', head)
+        quarter = re.search(r'quy-i-nam-(\d{4})$', head)
+        january = re.search(r'thang-0?1-nam-(\d{4})$', head)
+        year = re.search(r'^-?(?:uoc-tinh-)?(?:ca-)?nam-(\d{4})$', head)
+        found = (so_far and (int(so_far[2]), int(so_far[1]))) or (quarter and (int(quarter[1]), 3)) \
+            or (january and (int(january[1]), 1)) or (year and (int(year[1]), 12))
+        if found:
+            totals[_end(*found)] = table[0][1][column]
+    if not totals:
+        raise ValueError('State budget columns changed')
+    # The February report also has January, by itself.
+    return {('NSO:VN_STATE_INVEST_YTD', max(totals)): totals[max(totals)]}
+
+
+def read_unemployed(rows: list[tuple]) -> Points:
+    """Million people: the labour force less those with work."""
+    heads, table = read_table(rows, 'luc-luong-lao-dong')
+    working = next((figures for name, figures in table if name.startswith('lao-dong-co-viec-lam')), None)
+    quarters = {column: _end(int(quarter[2]), QUARTERS[quarter[1]]) for column, head in heads.items()
+                if (quarter := re.search(r'quy-(iv|i{1,3})-nam-(\d{4})$', head))}
+    if not quarters or not working:
+        raise ValueError('Labour table changed')
+    return {('NSO:VN_UNEMPLOYED', day): round((table[0][1][column] - working[column]) / 1000, 6)
+            for column, day in quarters.items() if column in working and column in table[0][1]}
+
+
+def read_real_retail(page: str, day: str) -> Points:
+    """Growth of retail sales since January without price rises, which only the text of the report gives."""
+    text = unicodedata.normalize('NFC', unescape(re.sub(r'<[^>]+>', ' ', page)))
+    text = re.sub(r'\s+', ' ', text.replace('\xad', ''))
+    found = re.findall(r'dịch vụ tiêu dùng(?:(?!dịch vụ tiêu dùng).){0,260}?loại trừ yếu tố giá (tăng|giảm) (\d+(?:,\d+)?)%', text)
+    if not found:
+        raise ValueError('No retail growth without price rises')
+    direction, value = found[-1]  # the month comes before the total since January
+    return {('NSO:VN_RETAIL_REAL_YTD', day): float(value.replace(',', '.')) * (1 if direction == 'tăng' else -1)}
+
+
 TITLES = {'visitors': 'khach-quoc-te-den-viet-nam', 'PASSENGERS': 'van-tai-hanh-khach', 'FREIGHT': 'van-tai-hang-hoa',
+          'products': 'mot-so-san-pham-chu-yeu', 'budget': 'von-dau-tu-thuc-hien-tu-nguon-ngan-sach', 'labour': 'mot-so-chi-tieu-(ve-)?lao-dong',
           'investment': 'von-dau-tu-(phat-trien-toan-xa-hoi|thuc-hien-toan-xa-hoi)'}
 
 
-def read_report(content: bytes) -> Points:
+# Their absence does not hold back the rest of a report.
+EXTRA = {'products': read_products, 'budget': read_state_budget, 'labour': read_unemployed}
+
+
+def read_report(content: bytes, page: str = '') -> Points:
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')
         book = load_workbook(io.BytesIO(content), read_only=True, data_only=True)
@@ -317,9 +389,20 @@ def read_report(content: bytes) -> Points:
     if len(found['iip']) != 1 or len(found['cpi']) != 1:
         raise ValueError('No sheet for industrial output or CPI')
     # Like GDP, investment comes once a quarter.
-    if missing := TITLES.keys() - titled.keys() - (set() if found['gdp'] else {'investment'}):
+    if missing := TITLES.keys() - EXTRA.keys() - titled.keys() - (set() if found['gdp'] else {'investment'}):
         raise ValueError(f'No sheet for {sorted(missing)}')
-    return {**read_gdp(found['gdp']), **read_iip(found['iip'][0]), **read_cpi(found['cpi'][0]), **read_visitors(titled['visitors']),
+    extra: Points = {}
+    iip = read_iip(found['iip'][0])
+    month = max(day for symbol, day in iip if symbol.endswith('_YOY'))
+    jobs = [(key, lambda key=key: EXTRA[key](titled[key])) for key in EXTRA if key in titled]
+    if page:
+        jobs.append(('real retail growth', lambda: read_real_retail(page, month)))
+    for name, job in jobs:
+        try:
+            extra.update(job())
+        except (ValueError, KeyError, IndexError) as exc:
+            LOGGER.warning('%s of %s left out: %r', name, month, exc)
+    return {**extra, **read_gdp(found['gdp']), **iip, **read_cpi(found['cpi'][0]), **read_visitors(titled['visitors']),
             **(read_investment(titled['investment']) if 'investment' in titled else {}),
             **{point: value for kind in ('PASSENGERS', 'FREIGHT') for point, value in read_transport(titled[kind], kind).items()}}
 
@@ -338,11 +421,12 @@ def report_links(get, since: tuple[int, int]) -> list[str]:
     return list(reversed(links))
 
 
-def _download(link: str, get) -> bytes:
-    files = list(dict.fromkeys(re.findall(r'href="(https://www\.nso\.gov\.vn/[^"]+\.xlsx)"', get(link).text)))
+def _download(link: str, get) -> tuple[bytes, str]:
+    page = get(link).text
+    files = list(dict.fromkeys(re.findall(r'href="(https://www\.nso\.gov\.vn/[^"]+\.xlsx)"', page)))
     if len(files) != 1:
         raise ValueError(f'{len(files)} workbooks on the page')
-    return get(files[0], timeout=60).content
+    return get(files[0], timeout=60).content, page
 
 
 def fetch_trade(first: int, get) -> Points:
@@ -378,7 +462,7 @@ def fetch(saved: tuple[date, date] | None, get) -> dict[str, list[tuple[str, flo
         jobs = [(link, pool.submit(_download, link, get)) for link in reports]
         for link, job in jobs:
             try:
-                points.update(read_report(job.result()))
+                points.update(read_report(*job.result()))
                 read += 1
             except (ValueError, KeyError, StopIteration) as exc:
                 LOGGER.warning('%s left out: %r', link, exc)

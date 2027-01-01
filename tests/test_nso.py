@@ -88,6 +88,22 @@ def book(**sheets):
     return target.getvalue()
 
 
+PRODUCTS = [["10. Một số sản phẩm chủ yếu của ngành công nghiệp"], [None, "Đơn vị", "Sơ bộ", "Ước tính", "Ước tính", "So với cùng kỳ năm trước (%)"],
+            [None, "tính", "tháng 8", "tháng 9", "9 tháng", "Tháng 9", "9 tháng"], [None, None, *["năm 2026"] * 5],
+            ["Than đá (than sạch)", "Nghìn tấn", 3000.0, 3100.0, 30000.0, 101.0, 102.0], ["Dầu mỏ thô khai thác", '"', 721.0, 707.0, 6663.0, 101.0, 102.0],
+            ["Điện sản xuất", "Tỷ kwh", 30.5, 29.5, 253.0, 101.0, 102.0]]
+LABOUR = [["44. Một số chỉ tiêu về lao động, việc làm"], [None, "Sơ bộ", "Ước tính", "Ước tính"], [None, "Quý II", "quý III", "9 tháng"], [None, *["năm"] * 3],
+          [None, *[2026] * 3], ["Lực lượng lao động từ 15 tuổi trở lên \n(Nghìn người)", 53787.5, 54065.9, 53821.8], ["Lao động có việc làm (Nghìn người)", 52682.0, 52974.3, 52722.7]]
+RETAIL = """<p>Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng theo giá hiện hành tháng Chín ước đạt 700,1 nghìn tỷ đồng, tăng 13,0%.
+Tính chung chín tháng, tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng theo giá hiện hành ước đạt 5.925,7 nghìn tỷ đồng, tăng 13,4%&nbsp;so với
+cùng kỳ năm trước, nếu loại trừ yếu tố giá tăng 7,8% (năm 2025 tăng 7,2%).</p><p>Doanh thu hoạt động viễn thông tăng 6,8%, nếu loại trừ yếu tố giá tăng 6,9%.</p>"""
+
+
+def budget(columns):
+    """The table of investment from the state budget, with (wording, figure) for each column."""
+    return [["21. Vốn đầu tư thực hiện từ nguồn ngân sách Nhà nước"], [None, *[head for head, _ in columns]], ["TỔNG SỐ", *[value for _, value in columns]]]
+
+
 class ReportTests(unittest.TestCase):
     def setUp(self):
         self.sheets = {
@@ -96,11 +112,18 @@ class ReportTests(unittest.TestCase):
             "8.IIPthang": IIP_HEAD + industries(95.0), "9.IIPquy": [["not read"]], "31.CPI": [list(row) for row in CPI_HEAD] + items(),
             "38.Van tai HK": transport("38. Vận tải hành khách"), "39.Van tai HK quy": [["39. Vận tải hành khách các quý năm 2026"]],
             "40. VT HH": transport("40. Vận tải hàng hoá"), "42.Du lich ": VISITORS, "43.Du lich quý": [["43. Khách quốc tế đến Việt Nam các quý năm 2026"]],
-            "20.VĐT": INVESTMENT, "21.VĐT": [["21. Vốn đầu tư thực hiện từ nguồn ngân sách Nhà nước"]],
+            "20.VĐT": INVESTMENT, "21.VĐT": budget([("Sơ bộ tháng 8 năm 2026", 105.0), ("Ước tính tháng 9 năm 2026", 114.0), ("Ước tính 9 tháng năm 2026", 662.0), ("9 tháng năm 2026 so với kế hoạch", 59.9)]),
+            "22.VĐT quý": [["22. Vốn đầu tư thực hiện từ nguồn ngân sách Nhà nước các quý"]],
+            "10.SPCNthang": PRODUCTS, "11.SPCNquy": [["11. Một số sản phẩm chủ yếu của ngành công nghiệp các quý năm 2026"]], "44. LĐ, VL": LABOUR,
         }
 
     def test_quarter_report(self):
-        points = nso.read_report(book(**self.sheets))
+        points = nso.read_report(book(**self.sheets), RETAIL)
+        self.assertEqual(points["NSO:VN_ELEC_OUTPUT", "2026-08-31"], 30500.0)
+        self.assertAlmostEqual(points["NSO:VN_OIL_OUTPUT", "2026-09-30"], 172.743667)
+        self.assertEqual(points["NSO:VN_STATE_INVEST_YTD", "2026-09-30"], 662.0)
+        self.assertAlmostEqual(points["NSO:VN_UNEMPLOYED", "2026-09-30"], 1.0916)
+        self.assertEqual(points["NSO:VN_RETAIL_REAL_YTD", "2026-09-30"], 7.8)
         self.assertEqual(points["NSO:VN_GDP_TOTAL_VND", "2026-09-30"], 1000.0)
         self.assertEqual(points["NSO:VN_GDP_AGRI_VND", "2026-06-30"], 10.0)
         self.assertEqual(points["NSO:VN_GDP_TAX_YOY", "2026-06-30"], 4.0)
@@ -122,6 +145,22 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(points["NSO:VN_INVEST_FDI", "2026-09-30"], 11000.0)
         points |= nso.read_partners(PARTNERS, 2026)
         self.assertEqual({symbol for symbol, _ in points}, set(nso.SYMBOLS))
+
+    def test_state_budget_since_january(self):
+        for columns, day, value in (
+            ([("Kế hoạch năm 2026", 890.0), ("Ước tính tháng 01 năm 2026", 43.0)], "2026-01-31", 43.0),
+            ([("Thực hiện tháng 01 năm 2026", 44.0), ("Ước tính tháng 02 năm 2026", 40.0), ("Ước tính 2 tháng năm 2026", 84.0)], "2026-02-28", 84.0),
+            ([("Ước tính tháng 3 năm 2026", 48.0), ("Ước tính quý I năm 2026", 133.0)], "2026-03-31", 133.0),
+            ([("Ước tính tháng 12 năm 2025", 111.0), ("Năm 2025", 850.0), ("Năm 2025 so với năm 2024", 126.0)], "2025-12-31", 850.0),
+        ):
+            self.assertEqual(nso.read_state_budget(budget(columns)), {("NSO:VN_STATE_INVEST_YTD", day): value})
+
+    def test_a_changed_extra_table_does_not_hold_back_the_report(self):
+        self.sheets["10.SPCNthang"] = PRODUCTS[:-1] + [["Điện sản xuất", "Triệu kwh", 30500.0, 29500.0]]
+        with self.assertLogs(nso.LOGGER, "WARNING"):
+            points = nso.read_report(book(**self.sheets), "<p>no figure</p>")
+        self.assertNotIn(("NSO:VN_ELEC_OUTPUT", "2026-09-30"), points)
+        self.assertIn(("NSO:VN_IIP_COAL_YOY", "2026-09-30"), points)
 
     def test_partners(self):
         points = nso.read_partners(PARTNERS, 2026)

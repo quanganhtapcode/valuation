@@ -18,7 +18,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from backend.services.macro_series import SERIES, Series, provider  # noqa: E402
+from backend.services.macro_series import HELD, SERIES, Series, provider  # noqa: E402
 
 LOGGER = logging.getLogger(__name__)
 MAX_DIFFERENCE = 0.03  # between two sources of one series, as a share of its usual size
@@ -68,6 +68,21 @@ def agree(main: Points, other: Points) -> float | None:
     return median(abs(main[day] - other[day]) for day in shared) / size if size else None
 
 
+def hold(points: Points) -> Points:
+    """With the months between two readings of a rate that only changes by decision; nothing after the last."""
+    filled: Points = {}
+    for day in sorted(points):
+        while filled and (following := _next_month(max(filled))) < day:
+            filled[following] = filled[max(filled)]
+        filled[day] = points[day]
+    return filled
+
+
+def _next_month(day: str) -> str:
+    year, month = divmod(int(day[:4]) * 12 + int(day[5:7]), 12)
+    return period_end(f'{year}-{month + 1:02}-01', 'M')
+
+
 def drop_spikes(points: Points) -> Points:
     """Without single days far from both neighbours, which exchange rates do not have."""
     days = sorted(points)
@@ -91,6 +106,8 @@ def merge(code: str, series: Series, read) -> dict[str, tuple[float, str]]:
                             trim_annual_prefix=symbol != 'ARISTOCK:VN-CREDIT-YTD')
         if series.unit[0] == '%/năm':
             points = {day: value for day, value in points.items() if value <= MAX_RATE}
+        if code in HELD:
+            points = hold(points)
         if series.group.startswith('fx'):
             points = drop_spikes({day: value for day, value in points.items() if value > 0})
         if not points:

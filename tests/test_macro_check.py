@@ -26,9 +26,9 @@ class MacroCheckTest(unittest.TestCase):
             return macro_check.problems(db, NOW)
 
     def test_late_series_are_found_and_ended_ones_are_not(self):
-        self.assertIn('USDVND_CEILING', ENDED)
+        self.assertIn('USDVND_SBV_BUY', ENDED)
         found = self.find({'VN_CPI_YOY': '2026-11-30', 'VN_ELEC_OUTPUT': '2026-09-30', 'VN_CREDIT': '2026-08-31',
-                           'USDVND_CEILING': '2024-10-31'}, {'X': NOW})
+                           'USDVND_SBV_BUY': '2024-10-31'}, {'X': NOW})
         self.assertEqual(list(found), ['VN_ELEC_OUTPUT'])
 
     def test_silent_source_and_silent_job(self):

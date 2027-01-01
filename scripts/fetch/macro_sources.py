@@ -34,7 +34,7 @@ ALGOLAB = tuple('ALGO:VN_' + code for code in (
 
 # AriStock page names; only a selection of what the site holds, one page a series.
 ARISTOCK = {'ARISTOCK:VN-' + page.upper(): 'vn-' + page for page in """
-    credit-m-ytd credit-ytd refi-rate rediscount-rate dep12-big4 usdvnd-free-buy usdvnd-free
+    credit-m-ytd credit-ytd refi-rate rediscount-rate dep12-big4 usdvnd-vcb-buy usdvnd-free-buy usdvnd-free
     gold-sjc gold-sjc-buy gold-ring gold-ring-buy gold-premium ron95 e5ron92 do005 elec-price paddy rice-vn5
     coffee-dl pepper hog-all steel-hpg-d10 shrimp-white pangasius
     gb-3m gb-1y gb-2y gb-3y gb-7y gb-15y gb-20y dep1-big4 dep3-big4 dep6-big4 rrr-vnd-lt12

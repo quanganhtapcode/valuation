@@ -25,8 +25,10 @@ WORLD_BANK_LIMIT = 1900  # surveys come out years apart
 # Published later than others of their frequency.
 SLOW = {
     **dict.fromkeys(('USD_NEER', 'VN_PADDY', 'VN_SHRIMP', 'VN_PANGASIUS'), 45),
-    **dict.fromkeys(('VN_CREDIT', 'VN_CREDIT_CALC_YTD', 'VN_DEPOSITS', 'VN_DEPOSITS_BUSINESS', 'VN_DEPOSITS_HOUSEHOLD',
+    **dict.fromkeys(('VN_CREDIT', 'VN_CREDIT_CALC_YTD', 'VN_DEPOSITS', 'VN_DEPOSIT_GROWTH_YTD', 'VN_DEPOSITS_BUSINESS', 'VN_DEPOSITS_HOUSEHOLD',
                      'VN_M2', 'VN_M2_YTD', 'VN_FX_RESERVES', 'VN_RESERVES', 'VN_RESERVES_GOLD', 'VN_RESERVES_MONTHS'), 200),
+    # Only in the statistics office's workbook of trade by partner, which comes out late.
+    **dict.fromkeys(('VN_EXP_HK', 'VN_IMP_HK', 'VN_EXP_IN', 'VN_IMP_IN'), 130),
     **{code: 230 for code, series in SERIES.items() if code.startswith('VN_BOP_') and series.frequency == 'Q'},
 }
 SOURCE_DAYS = 14  # the slowest source is asked every 7 days

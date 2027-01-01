@@ -20,15 +20,16 @@ from backend.services.macro_detail import LINES
 from backend.services.macro_names import CROSS_CURRENCIES, ECB_CURRENCIES, MACRO_SERIES
 
 PREFIXES = {'E': 'ECONOMICS:', 'F': 'FIREANT:', 'V': 'ARISTOCK:VN-', 'R': 'ARISTOCK:', 'A': 'ALGO:VN_', 'W': 'WB:', 'P': 'PINK:',
-            'C': 'CROSS:', 'B': 'ECB:', 'S': 'SSI:', 'N': 'NSO:', 'Y': ''}
+            'C': 'CROSS:', 'B': 'ECB:', 'S': 'SSI:', 'N': 'NSO:', 'K': 'CALC:', 'Y': ''}
 PROVIDERS = {'ECONOMICS': 'TradingView', 'TVC': 'TradingView', 'FX_IDC': 'TradingView', 'FIREANT': 'FireAnt', 'ARISTOCK': 'AriStock',
              'ALGO': 'Algolab', 'WB': 'World Bank', 'PINK': 'World Bank', 'ECB': 'ECB', 'SSI': 'SSI Research',
-             'NSO': 'Cục Thống kê (NSO)'}
+             'NSO': 'Cục Thống kê (NSO)', 'CALC': 'Tính từ số liệu gốc'}
 UNITS = {
     'BN': ('tỷ VND', 'VND billion'), 'MU': ('triệu USD', 'USD million'), 'USD': ('USD', 'USD'), 'VND': ('VND', 'VND'),
     'PCT': ('%', '%'), 'RATE': ('%/năm', '% a year'), 'MP': ('triệu người', 'million people'), 'KP': ('nghìn người', 'thousand people'),
     'PKM': ('triệu lượt khách.km', 'million passenger-km'), 'TKM': ('triệu tấn.km', 'million tonne-km'),
     'PROJECTS': ('dự án', 'projects'), 'GDP': ('% GDP', '% of GDP'), 'PT': ('điểm', 'points'),
+    'GWH': ('GWh', 'GWh'), 'BPD': ('nghìn thùng/ngày', 'thousand bbl/day'),
 }
 FREQUENCIES = {'D': ('', ''), 'M': ('tháng', 'monthly'), 'Q': ('quý', 'quarterly'), 'Y': ('năm', 'yearly')}
 
@@ -71,15 +72,15 @@ VN_PMI M V:PMI+F:PMI
 VN_IIP_YOY M E:VNIPYY+A:IIP_IIP_YOY
 VN_IIP_MOM M A:IIP_IIP_MOM
 VN_IIP_YTD M V:IIP-YTD+S:VN_IIP_YTD
-VN_MANUF_YOY M F:MANUFACTURING_YOY
-VN_MINING_YOY M F:MINING_YOY
+VN_MANUF_YOY M N:VN_IIP_MANUF_YOY+S:VN_IIP_MANUF_YOY+F:MANUFACTURING_YOY | Công nghiệp chế biến, chế tạo so với cùng kỳ | Manufacturing output, year over year | PCT
+VN_MINING_YOY M N:VN_IIP_MINING_YOY+S:VN_IIP_MINING_YOY+F:MINING_YOY | Khai khoáng so với cùng kỳ | Mining output, year over year | PCT
 VN_STEEL_YOY M V:STEEL-YOY
 VN_CEMENT_YOY M V:CEMENT-YOY
 VN_ELEC_YOY M V:ELEC-YOY
-VN_ELEC_OUTPUT M F:ELECTRICITY
+VN_ELEC_OUTPUT M N:VN_ELEC_OUTPUT+F:ELECTRICITY | Sản lượng điện | Electricity production | GWH
 VN_ELEC_CAPITA Y W:EG_USE_ELEC_KH_PC
 VN_ELEC_RENEWABLE Y W:EG_ELC_RNEW_ZS
-VN_OIL_OUTPUT M F:CRUDE_OIL_OUTPUT
+VN_OIL_OUTPUT M N:VN_OIL_OUTPUT+F:CRUDE_OIL_OUTPUT | Sản lượng dầu thô | Crude oil production | BPD
 VN_CAR_SALES M F:CAR_REGISTRATIONS
 VN_RETAIL M V:RETAIL*1000 |||BN
 VN_RETAIL_YOY M E:VNRSYY
@@ -89,7 +90,7 @@ VN_RETAIL_TRAVEL M V:RETAIL-TRAVEL*1000 |||BN
 VN_TOURISTS M E:VNTA
 VN_INVEST_YTD Q V:INV-TOTAL-YTD*1000+S:VN_INVEST_YTD*1000 |||BN
 VN_INVEST_YOY Q V:INV-TOTAL-YOY
-VN_STATE_INVEST_YTD M V:INV-STATE-YTD*1000 |||BN
+VN_STATE_INVEST_YTD M N:VN_STATE_INVEST_YTD+V:INV-STATE-YTD*1000 | Vốn đầu tư từ ngân sách từ đầu năm | State budget investment, year to date | BN
 VN_FIRMS_NEW M V:DN-MOI
 VN_FIRMS_BACK M V:DN-QUAYLAI
 VN_FIRMS_LEFT M V:DN-RUTLUI
@@ -171,6 +172,7 @@ VN_CREDIT M V:CREDIT-M*1000 |||BN
 VN_CREDIT_YTD Q V:CREDIT-YTD | Tăng trưởng tín dụng từ đầu năm tại ngày chốt báo cáo quý | Credit growth, year to date at the quarterly reporting cutoff
 VN_CREDIT_CALC_YTD M V:CREDIT-M-YTD+S:VN_CREDIT_GROWTH_YTD | Tăng trưởng tín dụng từ đầu năm đến cuối tháng | Credit growth, year to date at month end
 VN_CREDIT_PRIVATE_GDP Y W:FS_AST_PRVT_GD_ZS | Tín dụng khu vực tư nhân so với GDP | Credit to the private sector to GDP
+VN_DEPOSIT_GROWTH_YTD M K:VN_DEPOSIT_GROWTH_YTD+S:VN_DEPOSIT_GROWTH_YTD | Tăng trưởng huy động từ đầu năm, từng tháng | Deposit growth, year to date, by month | PCT
 VN_DEPOSITS M V:DEPOSITS*1000 |||BN
 VN_DEPOSITS_HOUSEHOLD M V:DEP-DANCU*1000 |||BN
 VN_DEPOSITS_BUSINESS M V:DEP-TCKT*1000 |||BN
@@ -209,6 +211,8 @@ USDVND_CENTRAL D A:FX_RATE_TY_GIA_SBV_TRUNG_TAM
 USDVND_INTERBANK D A:FX_RATE_TY_GIA_LIEN_NGAN_HANG
 USDVND_VCB_SELL D A:FX_RATE_GIA_BAN_NHTM_VCB
 USDVND_FREE_SELL D A:FX_RATE_TY_GIA_TU_DO+V:USDVND-FREE | Tỷ giá USD tự do, bán ra | Free-market USD rate, selling
+USDVND_BANK_BUY D S:USDVND_BANK_BUY+V:USDVND-VCB-BUY | Tỷ giá USD ngân hàng thương mại mua vào | Commercial bank USD rate, buying | VND
+USDVND_CEILING D S:USDVND_CEILING+K:USDVND_CEILING | Tỷ giá USD trần | USD rate, upper limit | VND
 USDVND_FREE_BUY D V:USDVND-FREE-BUY+S:USDVND_FREE_BUY
 USDVND_Y Y W:PA_NUS_FCRF
 USDVND_PPP Y W:PA_NUS_PPP
@@ -290,7 +294,7 @@ VN_LIFE_EXPECTANCY Y W:SP_DYN_LE00_IN
 VN_LABOUR_FORCE Q V:LF-Q
 VN_LABOUR_PARTICIPATION Q F:LABOUR_PARTICIPATION
 VN_EMPLOYED Q F:EMPLOYED
-VN_UNEMPLOYED Q F:UNEMPLOYED
+VN_UNEMPLOYED Q N:VN_UNEMPLOYED+F:UNEMPLOYED | Số người thất nghiệp | Unemployed people | MP
 VN_UNEMPLOYMENT Q E:VNUR
 VN_UNEMPLOYMENT_YOUTH Q F:YOUTH_UNEMPLOYMENT
 VN_UNDEREMPLOYMENT Q V:UNDEREMP-Q
@@ -478,6 +482,9 @@ for _group, _lines in GROUPS.items():
         if _code in SERIES:
             raise ValueError(f'Duplicate macro code {_code}')
         SERIES[_code] = _series
+
+# Rates that hold until the next decision. Some sources list only the months with a meeting.
+HELD = frozenset(code for code in SERIES if code.endswith('_POLICY_RATE')) | {'US_FED_RATE', 'VN_REFI_RATE', 'VN_REDISCOUNT_RATE'}
 
 # Live sources that gave no new figure for over two years; the 2024 workbook (SSI:) never gets any.
 _STOPPED = {'VN_BUDGET_EDUCATION', 'VN_BUDGET_SCIENCE', 'VN_DEPOSIT_Y'}
