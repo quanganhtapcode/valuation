@@ -34,6 +34,7 @@ from urllib3.util.retry import Retry
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from automation import bot_menu
 from backend.r2 import get_r2_client
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -781,14 +782,48 @@ def listen_mode() -> int:
         return 1
 
     print("👂 Listen mode started — paste a bearer token in Telegram anytime to trigger update.")
-    send_telegram_message(
-        bot_token,
-        chat_id,
-        "👂 Excel updater đang chờ lệnh.\nPaste bearer token VCI vào đây bất kỳ lúc nào để bắt đầu cập nhật.",
-    )
-
     offset = 0
     job_running = False
+
+    def status_text() -> str:
+        state = load_state()
+        last_ok = parse_utc(state.get("last_success_at"))
+        return (
+            f"📊 Trạng thái: {'🔄 Đang chạy' if job_running else '💤 Chờ token'}\n"
+            f"✅ Lần chạy cuối: {f'{last_ok.astimezone():%H:%M %d/%m/%Y}' if last_ok else 'chưa có'}\n"
+            f"📁 Files upload: {state.get('last_success_count', 0)}"
+        )
+
+    def ask_for_token() -> None:
+        send_telegram_message(
+            bot_token,
+            chat_id,
+            "👇 Dán Bearer token VCI vào đây:",
+            reply_markup={"force_reply": True, "input_field_placeholder": "eyJ0eXAiOiJKV1QiLCJhbGciOi..."},
+        )
+
+    def handle_button(callback: dict[str, Any]) -> None:
+        message = callback.get("message") or {}
+        if str((message.get("chat") or {}).get("id", "")) != str(chat_id):
+            return
+        try:
+            # Stops the button's spinner. Fails harmlessly when the press is old.
+            answer_callback_query(bot_token, str(callback.get("id") or ""))
+        except requests.RequestException:
+            pass
+        pressed = str(callback.get("data") or "")
+        if pressed == "send_token":
+            ask_for_token()
+            return
+        view = (status_text(), bot_menu.back_home()) if pressed == "status" else bot_menu.screen(pressed)
+        if view:
+            bot_menu.show(bot_token, chat_id, *view, message_id=message.get("message_id"))
+
+    try:
+        bot_menu.register(bot_token, chat_id)
+        bot_menu.show(bot_token, chat_id, *bot_menu.home())
+    except RuntimeError as exc:
+        print(f"[TG] {exc}")
 
     while True:
         try:
@@ -809,6 +844,10 @@ def listen_mode() -> int:
                 if isinstance(update_id, int):
                     offset = max(offset, update_id + 1)
 
+                if isinstance(update.get("callback_query"), dict):
+                    handle_button(update["callback_query"])
+                    continue
+
                 message = update.get("message") or update.get("edited_message")
                 if not isinstance(message, dict):
                     continue
@@ -820,28 +859,20 @@ def listen_mode() -> int:
                 text = str(message.get("text") or "")
                 normalized_text = text.strip().lower()
 
-                # /status command
+                if normalized_text in {"/start", "/menu", "menu"}:
+                    bot_menu.show(bot_token, chat_id, *bot_menu.home())
+                    continue
+
+                if normalized_text == "/downloads":
+                    bot_menu.show(bot_token, chat_id, *bot_menu.downloads("sum", 7))
+                    continue
+
                 if normalized_text == "/status":
-                    state = load_state()
-                    last_ok = state.get("last_success_at", "chưa có")
-                    last_count = state.get("last_success_count", 0)
-                    status = "🔄 Đang chạy" if job_running else "💤 Chờ token"
-                    send_telegram_message(
-                        bot_token, chat_id,
-                        f"📊 Trạng thái: {status}\n✅ Lần chạy cuối: {last_ok}\n📁 Files upload: {last_count}",
-                    )
+                    bot_menu.show(bot_token, chat_id, status_text(), bot_menu.back_home())
                     continue
 
                 if normalized_text in {"/update", "bearer update"}:
-                    send_telegram_message(
-                        bot_token,
-                        chat_id,
-                        (
-                            "⚠️ Bạn chưa gửi token.\n"
-                            "Vui lòng gửi theo mẫu: Bearer <token>\n"
-                            "hoặc /token <token> để bắt đầu cập nhật."
-                        ),
-                    )
+                    ask_for_token()
                     continue
 
                 token = extract_bearer_token(text)
@@ -921,7 +952,7 @@ def listen_mode() -> int:
             print("\n👋 Listen mode stopped.")
             return 0
         except Exception as exc:
-            print(f"[TG] Error in listen loop: {exc}")
+            print(f"[TG] Error in listen loop: {str(exc).replace(bot_token, '***')}")
             time.sleep(10)
 
 
