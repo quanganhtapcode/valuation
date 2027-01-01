@@ -6,6 +6,9 @@ export type SymbolOption = { symbol: string; name: string };
 
 export const splitSymbols = (text: string) => [...new Set(text.toUpperCase().split(/[\s,;]+/).filter(Boolean))];
 
+/** Upper case without Vietnamese marks, so "lai suat" finds "lãi suất". */
+const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toUpperCase();
+
 /** A text field for several symbols, with suggestions by symbol or name for the one being typed. */
 export default function SymbolPicker({ value, onChange, options, label, hint, unknownText }: {
     value: string; onChange: (value: string) => void; options: SymbolOption[]; label: string; hint: string; unknownText: string;
@@ -21,7 +24,7 @@ export default function SymbolPicker({ value, onChange, options, label, hint, un
         const free = options.filter(item => !chosen.has(item.symbol.toUpperCase()));
         if (!typed) return options.length <= 100 ? free : [];
         const starts = free.filter(item => item.symbol.toUpperCase().startsWith(typed));
-        const contains = free.filter(item => !starts.includes(item) && `${item.symbol} ${item.name}`.toUpperCase().includes(typed));
+        const contains = free.filter(item => !starts.includes(item) && plain(`${item.symbol} ${item.name}`).includes(plain(typed)));
         return [...starts, ...contains].slice(0, 20);
     }, [open, options, typed, value]);
     const unknown = open || !options.length ? [] : symbols.filter(symbol => !codes.has(symbol));
@@ -34,7 +37,7 @@ export default function SymbolPicker({ value, onChange, options, label, hint, un
     return (
         <div onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
             <div className="relative">
-                <input aria-label={label} value={value} maxLength={1300} autoComplete="off" spellCheck={false}
+                <input aria-label={label} value={value} maxLength={2200} autoComplete="off" spellCheck={false}
                     placeholder={options.slice(0, 3).map(item => item.symbol).join(', ')}
                     onFocus={() => setOpen(true)} onKeyDown={event => { if (event.key === 'Escape') setOpen(false); }}
                     onChange={event => { onChange(event.target.value); setOpen(true); }}

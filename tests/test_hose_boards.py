@@ -48,7 +48,7 @@ class HoseBoardTests(unittest.TestCase):
             response = export_market()
             response.direct_passthrough = False
             lines = response.get_data(as_text=True).lstrip("\ufeff").splitlines()
-        self.assertEqual(lines[0], "symbol,board,name,name_en,icb_name3,fetched_at_utc")
+        self.assertEqual(lines[0], "symbol,board,name,name_en,icb_name3")
         self.assertEqual([line.split(",")[:2] for line in lines[1:]],
                          [["FPT", "PRIME"], ["KSV", "STANDARD"], ["VCB", "PRIME"]])
 

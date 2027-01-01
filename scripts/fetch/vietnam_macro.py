@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 import logging
 import math
@@ -13,11 +13,17 @@ import re
 import secrets
 import sqlite3
 import statistics
+import sys
 import time
 
 import websocket
 
-import macro_sources
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from backend.services.macro_names import CROSS_CURRENCIES  # noqa: E402
+import macro_bulk  # noqa: E402
+import macro_sources  # noqa: E402
+import macro_standard  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB = ROOT / 'data/sqlite/macro_history.sqlite'
@@ -28,7 +34,10 @@ SYMBOLS = tuple('ECONOMICS:' + code for code in (
     'VNBOT', 'VNFDI', 'VNUR', 'VNWAG', 'VNMW', 'VNPOP', 'VNIPYY', 'VNRSYY',
     'VNGDG', 'VNCA', 'VNCAG', 'VNM0', 'VNM1', 'VNTA', 'VNED', 'VNPPI', 'VNTOT', 'VNGSP',
     'USINTR', 'USIRYY', 'USCIR', 'USUR', 'USNFP', 'USGDPQQ',
-    'CNGDPYY', 'CNIRYY', 'CNINTR', 'EUINTR', 'JPINTR', 'KRINTR',
+    'USGDPYY', 'USPPIYY', 'USRSYY', 'USIPYY', 'USBCOI', 'USCCI', 'USIJC', 'USM2',
+    'CNGDPYY', 'CNIRYY', 'CNINTR', 'CNBOT', 'CNEXPYY', 'CNIPYY', 'CNRSYY', 'CNFER', 'EUUR', 'JPUR',
+    *(country + code for country in ('EU', 'GB', 'JP', 'KR', 'TW', 'TH', 'ID', 'MY', 'PH', 'SG', 'IN', 'AU')
+      for code in ('INTR', 'IRYY', 'GDPYY')),
 ))
 DAILY_SYMBOLS = ('TVC:VN05Y', 'TVC:VN10Y', 'FX_IDC:USDVND')
 ALL_SYMBOLS = (*SYMBOLS, *DAILY_SYMBOLS, *macro_sources.SYMBOLS)
@@ -115,6 +124,10 @@ def fetch_series(symbol: str, timeout: float = 30) -> list[tuple[str, float]]:
         socket.close()
 
 
+class OldSource(ValueError):
+    """The answer lacks the newest saved value; nothing to save, and asking again would not help."""
+
+
 def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float]]) -> int:
     if not rows or len(dict(rows)) != len(rows) or any(not math.isfinite(value) for _, value in rows):
         raise ValueError('Invalid or duplicate economic observations')
@@ -125,7 +138,7 @@ def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float
     if ratios and not 0.1 <= statistics.median(ratios) <= 10:
         raise ValueError('Possible unit change; refusing to mix incompatible values')
     if existing and rows[-1][0] < max(existing):
-        raise ValueError('Source is older than the saved observations')
+        raise OldSource('Source is older than the saved observations')
     with db:
         db.executemany('INSERT OR REPLACE INTO macro_prices (symbol,date,close) VALUES (?,?,?)', [(symbol, date, close) for date, close in rows])
         db.execute('''INSERT OR REPLACE INTO macro_fetch_status
@@ -147,21 +160,81 @@ def fetch_one(symbol: str, timeout: float, retries: int) -> list[tuple[str, floa
             time.sleep(2 * (attempt + 1))
 
 
+def refresh_crosses(db: sqlite3.Connection) -> None:
+    """VND per unit of other currencies, from one USD/VND series and their rates against the dollar."""
+    with db:
+        db.execute("DELETE FROM macro_prices WHERE symbol LIKE 'CROSS:%'")
+        for code in CROSS_CURRENCIES:
+            quote, rate = f'USD{code}=X', 'vnd.close / quote.close'
+            if code == 'EUR':
+                quote, rate = 'EURUSD=X', 'vnd.close * quote.close'
+            elif f'ECB:USD{code}' in macro_bulk.ECB:
+                quote = f'ECB:USD{code}'
+            db.execute(f'''INSERT INTO macro_prices (symbol, date, close)
+                           SELECT ?, vnd.date, round({rate}, 6)
+                           FROM macro_prices AS vnd JOIN macro_prices AS quote ON quote.date = vnd.date
+                           WHERE vnd.symbol = 'FX_IDC:USDVND' AND quote.symbol = ? AND quote.close > 0''',
+                       (f'CROSS:{code}VND', quote))
+
+
+def saved_range(db: sqlite3.Connection, symbols: tuple[str, ...]) -> tuple[date, date] | None:
+    marks = ','.join('?' * len(symbols))
+    first, last = db.execute(f'SELECT min(date), max(date) FROM macro_prices WHERE symbol IN ({marks})', symbols).fetchone()
+    return (date.fromisoformat(first), date.fromisoformat(last)) if first else None
+
+
+def refresh_bulk(db: sqlite3.Connection, name: str) -> bool:
+    """Save every series of one macro_bulk source; False when any of it failed."""
+    symbols, fetch, wait_days = macro_bulk.SOURCES[name]
+    marks = ','.join('?' * len(symbols))
+    oldest, known = db.execute(
+        f'SELECT min(fetched_at), count(*) FROM macro_fetch_status WHERE symbol IN ({marks})', symbols).fetchone()
+    if wait_days and known == len(symbols) and datetime.now(timezone.utc) - datetime.fromisoformat(oldest) < timedelta(days=wait_days):
+        LOGGER.info('%s is recent, skipped', name)
+        return True
+    try:
+        series = fetch(saved_range(db, symbols))
+    except Exception as exc:
+        LOGGER.warning('%s not updated: %s', name, exc)
+        return False
+    ok = True
+    if not series:
+        LOGGER.warning('%s not updated: no data', name)
+        return False
+    for symbol, rows in series.items():
+        try:
+            save_series(db, symbol, rows)
+        except OldSource:
+            pass
+        except ValueError as exc:
+            LOGGER.warning('%s not updated: %s', symbol, exc)
+            ok = False
+    LOGGER.info('%s series=%d points=%d', name, len(series), sum(map(len, series.values())))
+    return ok
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', type=Path, default=DEFAULT_DB)
-    parser.add_argument('--symbols', nargs='+', choices=ALL_SYMBOLS, default=ALL_SYMBOLS)
+    parser.add_argument('--symbols', nargs='+', choices=ALL_SYMBOLS, help='default: every series, and the macro_bulk sources')
     parser.add_argument('--timeout', type=float, default=30)
     parser.add_argument('--retries', type=int, default=3)
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
+    bulk = () if args.symbols or args.dry_run else tuple(macro_bulk.SOURCES)
+    fresh = () if args.symbols else ALL_SYMBOLS
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
-    db = sqlite3.connect(args.db) if not args.dry_run else None
+    db = sqlite3.connect(args.db, timeout=30) if not args.dry_run else None
     if db:
         db.execute('CREATE TABLE IF NOT EXISTS macro_prices (symbol TEXT NOT NULL,date TEXT NOT NULL,close REAL NOT NULL,PRIMARY KEY(symbol,date))')
         db.execute('CREATE TABLE IF NOT EXISTS macro_fetch_status (symbol TEXT PRIMARY KEY,fetched_at TEXT NOT NULL,last_date TEXT NOT NULL,point_count INTEGER NOT NULL)')
         db.commit()
+    if fresh:
+        # A retry after a partial run asks only for what is still missing.
+        hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+        done = {row[0] for row in db.execute('SELECT symbol FROM macro_fetch_status WHERE fetched_at > ?', (hour_ago,))} if db else set()
+        args.symbols = [symbol for symbol in fresh if symbol not in done]
     failed = []
     try:
         with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
@@ -172,14 +245,20 @@ def main() -> int:
                     rows = job.result()
                     added = save_series(db, symbol, rows) if db else 0
                     LOGGER.info('%s points=%d latest=%s new=%d dry_run=%s', symbol, len(rows), rows[-1][0], added, args.dry_run)
+                except OldSource as exc:
+                    LOGGER.info('%s kept as it is: %s', symbol, exc)
                 except Exception as exc:
                     LOGGER.warning('%s not updated: %s', symbol, exc)
                     failed.append(symbol)
+        failed += [name for name in bulk if not refresh_bulk(db, name)]
+        if bulk:
+            refresh_crosses(db)
+            macro_standard.build(db)
     finally:
         if db:
             db.close()
-    LOGGER.info('Finished: success=%d failed=%d %s', len(args.symbols) - len(failed), len(failed), ','.join(failed))
-    return (75 if len(failed) < len(args.symbols) else 1) if failed else 0
+    LOGGER.info('Finished: success=%d failed=%d %s', len(args.symbols) + len(bulk) - len(failed), len(failed), ','.join(failed))
+    return (75 if len(failed) < len(args.symbols) + len(bulk) else 1) if failed else 0
 
 
 if __name__ == '__main__':

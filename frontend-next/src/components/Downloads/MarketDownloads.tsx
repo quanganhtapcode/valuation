@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import LabelLanguage from '@/components/Downloads/LabelLanguage';
-import { columnLabel, type Dataset, datasetGroups, datasetNote, datasetShortName, datasetSummary } from '@/components/Downloads/marketDatasets';
+import { columnLabel, type Dataset, datasetGroups, datasetNote, datasetShortName, datasetSummary, symbolGroups } from '@/components/Downloads/marketDatasets';
 import SymbolPicker, { splitSymbols } from '@/components/Downloads/SymbolPicker';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import { apiUrl } from '@/lib/api/core';
@@ -85,6 +85,8 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
         if (!dataset.options.length) return tickers.map(item => ({ symbol: item.symbol, name: (lang !== 'vi' && item.en_name) || item.name }));
         return dataset.options.map(({ symbol, name }) => ({ symbol, name: name[dataLang(lang)] }));
     }, [dataset, lang, tickers]);
+
+    const groups = useMemo(() => dataset ? symbolGroups(dataset, lang) : [], [dataset, lang]);
 
     if (!dataset) {
         return <section className="rounded-xl border border-slate-200 bg-white p-5 text-sm dark:border-slate-800 dark:bg-slate-900">
@@ -204,6 +206,16 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                             options={[{ id: 'pick', label: copy.pick }, { id: 'all', label: copy.everything }]} />}
                         {!all && <div className="min-w-[240px] max-w-xl flex-1"><SymbolPicker value={query} onChange={setQuery} options={options} label={copy.symbols} hint={copy.symbolHint} unknownText={copy.unknown} /></div>}
                     </div>
+                    {!all && groups.length > 0 && <div role="group" aria-label={copy.quickPick} className="mt-3 flex flex-wrap items-center gap-1.5">
+                        <span className="mr-1 text-xs text-slate-500">{copy.quickPick}</span>
+                        {groups.map(group => {
+                            const text = group.symbols.join(', ');
+                            return <button key={group.id} type="button" aria-pressed={query === text} onClick={() => setQuery(query === text ? '' : text)}
+                                className={`rounded-lg border px-2.5 py-1 text-xs ${query === text ? 'border-teal-500 bg-teal-50 font-semibold text-teal-900 dark:bg-teal-950 dark:text-teal-100' : 'border-slate-200 text-slate-600 hover:border-teal-400 dark:border-slate-700 dark:text-slate-300'}`}>
+                                {group.name} <span className="text-slate-400">{group.symbols.length}</span>
+                            </button>;
+                        })}
+                    </div>}
                 </Row>}
                 <Row title={copy.variables}>
                     <div className="grid gap-x-5 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">

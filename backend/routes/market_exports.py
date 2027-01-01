@@ -18,7 +18,7 @@ from flask import Blueprint, jsonify, request, send_file
 
 from backend.db import db_file
 from backend.services.export_labels import LABELS, language, localized
-from backend.services.macro_names import MACRO_SERIES
+from backend.services.macro_series import SERIES as MACRO_SERIES
 from backend.services.market_workbook import write_market_workbook
 from backend.services.stata_export import write_stata
 from backend.market_standard import projection, select_columns
@@ -156,13 +156,13 @@ DATASETS = {
         'Vĩ mô Việt Nam và giá quốc tế',
         'Vietnam macro and world prices',
         local_db('macro_history.sqlite'),
-        'macro_prices',
-        'symbol,date,close',
+        'macro_series',
+        'symbol,date,close,source',
         'date',
         'symbol',
-        source='TradingView, Yahoo Finance, FireAnt, Algolab, AriStock',
-        note_vi='Mỗi mã có đơn vị riêng. Các chuỗi GDP theo quý đổi cách tính và gốc giá vào 2021, 2024 và 2026, nên đừng so sánh giá trị qua các mốc đó. Chỉ số giá (CPI, PPI) cũng có lúc đổi năm gốc.',
-        note_en='Each symbol has its own unit. The quarterly GDP series change method and price base in 2021, 2024 and 2026, so do not compare levels across those years. Price indexes (CPI, PPI) are also rebased at times.',
+        source='World Bank, ECB, TradingView, Yahoo Finance, FireAnt, Algolab, AriStock',
+        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị, gom từ nhiều nguồn; cột Nguồn dữ liệu cho biết từng số lấy từ đâu. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc. Xuất nhập khẩu theo từng nước thiếu số từ 2023 đến giữa 2026.',
+        note_en='Each indicator has one code and one unit, merged from several sources; the Data source column says where each value comes from. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times. Trade by partner country has no figures from 2023 to mid-2026.',
     ),
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
@@ -196,12 +196,12 @@ DATASETS = {
 
 # The row shown as an example of each column; other datasets show their latest row.
 EXAMPLE_SYMBOLS = {
-    'index-prices': 'VNINDEX', 'macro-prices': 'ECONOMICS:VNCPI', 'fund-nav': 'DCDS',
+    'index-prices': 'VNINDEX', 'macro-prices': 'VN_CPI_YOY', 'fund-nav': 'DCDS',
 }
 # Codes people cannot be expected to know, so the page lists them.
 LISTED_SYMBOLS = {
     'index-prices': "SELECT DISTINCT symbol, '' FROM market_index_history",
-    'macro-prices': "SELECT DISTINCT symbol, '' FROM macro_prices",
+    'macro-prices': "SELECT DISTINCT symbol, '' FROM macro_series",
     'fund-nav': "SELECT symbol, coalesce(json_extract(metadata, '$.name'), '') FROM funds"
                 " WHERE symbol IN (SELECT symbol FROM fund_nav)",
 }
@@ -227,8 +227,10 @@ def standard_columns(ds: Dataset) -> dict[str, str]:
 def column_labels(ds: Dataset, fields) -> dict[str, tuple[str, str]]:
     """{field: (Vietnamese, English)}; a macro series has values rather than closing prices."""
     labels = {field: LABELS[field] for field in fields}
-    if ds.table == 'macro_prices' and 'close' in labels:
+    if ds.table == 'macro_series' and 'close' in labels:
         labels['close'] = ('Giá trị', 'Value')
+        if 'symbol' in labels:
+            labels['symbol'] = ('Mã', 'Symbol')
     return labels
 
 
@@ -263,11 +265,15 @@ def _details(key: str, ds: Dataset) -> dict:
                         f'SELECT count(*) FROM {ds.table} WHERE {ds.date_column} > ?', [start.isoformat()]).fetchone()[0]
             if key in LISTED_SYMBOLS:
                 result['options'] = [
-                    {'symbol': symbol, 'name': dict(zip(('vi', 'en'), MACRO_SERIES.get(symbol, (name, name))))}
+                    {'symbol': symbol, 'name': {'vi': name, 'en': name}}
                     for symbol, name in conn.execute(LISTED_SYMBOLS[key])
                 ]
                 if key == 'macro-prices':  # Vietnam first, as listed in MACRO_SERIES
                     order = {symbol: place for place, symbol in enumerate(MACRO_SERIES)}
+                    for option in result['options']:
+                        series = MACRO_SERIES.get(option['symbol'])
+                        if series:
+                            option |= {'group': series.group, 'name': {'vi': series.vi, 'en': series.en}}
                     result['options'].sort(key=lambda option: order.get(option['symbol'], len(order)))
             result['available'] = True
     except (sqlite3.Error, OSError):
@@ -384,7 +390,7 @@ def export_market_route():
 def series_names(dataset_id: str, dataset: Dataset) -> dict[str, tuple[str, str]] | None:
     """Name and unit of symbols that mean little by themselves."""
     if dataset_id == 'macro-prices':
-        return {symbol: (localized(vi, en), localized(*unit)) for symbol, (vi, en, unit) in MACRO_SERIES.items()}
+        return {symbol: (localized(vi, en), localized(*unit)) for symbol, (*_, vi, en, unit) in MACRO_SERIES.items()}
     if dataset_id == 'fund-nav':
         with read_connection(dataset.path()) as conn:
             return {symbol: (name, '') for symbol, name in conn.execute(LISTED_SYMBOLS[dataset_id])}

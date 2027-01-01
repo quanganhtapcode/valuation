@@ -1,3 +1,4 @@
+from collections import Counter
 import sqlite3
 import sys
 import tempfile
@@ -7,20 +8,63 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/fetch"))
 
+import macro_bulk
 import macro_history
 import macro_sources
+import macro_standard
 import vietnam_macro
-from backend.services.macro_names import MACRO_SERIES
+from backend.services.macro_names import CROSS_CURRENCIES, MACRO_SERIES
+from backend.services.macro_series import GROUPS, SERIES
 
 
 class MacroSourceTests(unittest.TestCase):
     def test_every_series_has_a_name(self):
         derived = {"CNYVND=X", "JPYVND=X"}
-        symbols = {*vietnam_macro.ALL_SYMBOLS, *macro_history._DIRECT_SYMBOLS, *derived}
+        symbols = {*vietnam_macro.ALL_SYMBOLS, *macro_bulk.SYMBOLS, *(f"CROSS:{code}VND" for code in CROSS_CURRENCIES),
+                   *macro_history._DIRECT_SYMBOLS, *derived}
         self.assertEqual(symbols, set(MACRO_SERIES))
 
+    def test_standard_series(self):
+        sizes = Counter(series.group for series in SERIES.values())
+        self.assertEqual(set(sizes), set(GROUPS))
+        self.assertLessEqual(max(sizes.values()), 50, sizes)  # one download takes at most 50 symbols
+        for code, series in SERIES.items():
+            self.assertRegex(code, r"^[A-Z0-9_]{3,40}$")
+            self.assertTrue(series.vi and series.en, code)
+            for symbol, _ in series.sources:
+                self.assertIn(symbol, MACRO_SERIES, code)
+
+    def test_periods(self):
+        rows = [("1990-12-01", 2404.0), ("2026-10-01", 1.0), ("2026-11-01", 2.0)]
+        self.assertEqual(macro_standard.to_periods(rows, "M", 10), {"2026-10-31": 10.0, "2026-11-30": 20.0})
+        self.assertEqual(macro_standard.to_periods([(date.today().isoformat(), 1.0)], "Y", 1), {})
+        # A year that is not over yet has no yearly value.
+        quarters = [("2025-09-30", 7.8), ("2025-12-31", 8.0), ("2026-03-31", 8.2), ("2026-06-30", 8.2)]
+        self.assertEqual(macro_standard.to_periods(quarters, "Y", 1), {"2025-12-31": 8.0})
+
+    def test_sources_merge_only_when_they_agree(self):
+        days = [f"2026-0{month}-28" for month in range(1, 8)]
+        main = [(day, 100.0 + index) for index, day in enumerate(days[:5])]
+        data = {"main": main, "close": [(day, value + 0.1) for day, value in main] + [(days[5], 200.0)],
+                "far": [(day, value * 1.2) for day, value in main] + [(days[6], 300.0)]}
+        series = next(iter(SERIES.values()))._replace(frequency="M", group="test", sources=(("main", 1), ("close", 1), ("far", 1)))
+        with self.assertLogs(macro_standard.LOGGER, "WARNING"):
+            merged = macro_standard.merge("X", series, data.__getitem__)
+        self.assertEqual(list(merged), ["2026-01-31", "2026-02-28", "2026-03-31", "2026-04-30", "2026-05-31", "2026-06-30"])
+        self.assertEqual([value for value, _ in merged.values()], [100.0, 101.0, 102.0, 103.0, 104.0, 200.0])
+
+    def test_daily_sources_do_not_alternate(self):
+        data = {"main": [("2026-01-05", 1.0), ("2026-01-07", 1.0)], "other": [(f"2026-01-0{day}", 2.0) for day in range(4, 9)]}
+        series = next(iter(SERIES.values()))._replace(frequency="D", group="test", sources=(("main", 1), ("other", 1)))
+        self.assertEqual(sorted(macro_standard.merge("X", series, data.__getitem__)), ["2026-01-04", "2026-01-05", "2026-01-07", "2026-01-08"])
+
+    def test_aristock_chart(self):
+        page = '<div data-chart="{&quot;x&quot;:[&quot;10/2026&quot;,&quot;11/2026&quot;],&quot;s&quot;:[{&quot;y&quot;:[0,5.5]}]}">'
+        self.assertEqual(macro_sources.parse_aristock(page), [("2026-10-31", 0.0), ("2026-11-30", 5.5)])
+        self.assertEqual(macro_sources.parse_aristock(page, zero_is_missing=True), [("2026-11-30", 5.5)])
+
     def test_period_end(self):
-        for label, day in {"2024": date(2024, 12, 31), "Q3/26": date(2026, 9, 30), "2/24": date(2024, 2, 29),
+        for label, day in {"2024": date(2024, 12, 31), "Q3/26": date(2026, 9, 30), "2/24": date(2024, 2, 29), "Q2/2013": date(2013, 6, 30), "31/12/2026": date(2026, 12, 31),
                            "Q4/84": date(1984, 12, 31), "1/90": date(1990, 1, 31), "2026-12-25": date(2026, 12, 25)}.items():
             self.assertEqual(macro_sources.period_end(label), day)
         with self.assertRaises(ValueError):

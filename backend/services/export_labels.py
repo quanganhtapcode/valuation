@@ -13,6 +13,7 @@ def localized(vi, en):
 # Aliases cover both source columns and normalized projections.
 _NAMES = {
     "ticker symbol": ("Mã chứng khoán", "Ticker symbol"),
+    "source": ("Nguồn dữ liệu", "Data source"),
     "period_kind": ("Loại kỳ báo cáo", "Reporting period type"),
     "year year_report": ("Năm báo cáo", "Reporting year"),
     "quarter quarter_report": ("Quý báo cáo", "Reporting quarter"),

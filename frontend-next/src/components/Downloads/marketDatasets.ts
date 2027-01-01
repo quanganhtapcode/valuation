@@ -21,7 +21,7 @@ export type Dataset = {
     last_date: string | null;
     rows: number | null;
     rows_last_year: number | null;
-    options: { symbol: string; name: { vi: string; en: string } }[];
+    options: { symbol: string; name: { vi: string; en: string }; group?: string }[];
 };
 
 const GROUPS: { name: Text; ids: string[] }[] = [
@@ -30,6 +30,34 @@ const GROUPS: { name: Text; ids: string[] }[] = [
     { name: { vi: 'Doanh nghiệp', en: 'Companies', cn: '公司' }, ids: ['companies', 'hose-boards', 'news-events'] },
     { name: { vi: 'Khác', en: 'Other', cn: '其他' }, ids: ['foreign-flow', 'market-breadth', 'fund-nav', 'macro-prices'] },
 ];
+
+const SYMBOL_GROUPS: Record<string, Text> = {
+    growth: { vi: 'GDP', en: 'GDP', cn: 'GDP' },
+    activity: { vi: 'Sản xuất, bán lẻ, đầu tư', en: 'Output, retail, investment', cn: '生产、零售、投资' },
+    prices: { vi: 'CPI, xăng, vàng, nông sản', en: 'CPI, fuel, gold, farm prices', cn: 'CPI、燃油、黄金、农产品' },
+    rates: { vi: 'Lãi suất, trái phiếu', en: 'Interest rates, bonds', cn: '利率与债券' },
+    money: { vi: 'Tiền tệ, tín dụng, OMO', en: 'Money, credit, OMO', cn: '货币、信贷、公开市场' },
+    fx: { vi: 'Tỷ giá USD/VND', en: 'USD/VND rates', cn: '美元兑越南盾' },
+    'fx-cross': { vi: 'Tỷ giá ngoại tệ khác ra VND', en: 'Other currencies to VND', cn: '其他货币兑越南盾' },
+    'fx-world': { vi: 'USD với các đồng tiền lớn', en: 'USD against major currencies', cn: '美元兑主要货币' },
+    'fx-asia': { vi: 'USD với tiền châu Á', en: 'USD against Asian currencies', cn: '美元兑亚洲货币' },
+    'fx-other': { vi: 'USD với tiền các nước khác', en: 'USD against other currencies', cn: '美元兑其他货币' },
+    trade: { vi: 'Thương mại, FDI, BOP', en: 'Trade, FDI, BOP', cn: '贸易、FDI、国际收支' },
+    goods: { vi: 'Xuất nhập khẩu theo mặt hàng, nước', en: 'Trade by product and partner', cn: '按商品和国家进出口' },
+    fiscal: { vi: 'Ngân sách, nợ, thuế', en: 'Budget, debt, taxes', cn: '财政、债务、税收' },
+    jobs: { vi: 'Dân số, lao động', en: 'Population and jobs', cn: '人口与就业' },
+    commodities: { vi: 'Năng lượng, kim loại', en: 'Energy and metals', cn: '能源与金属' },
+    farm: { vi: 'Nông sản thế giới', en: 'World farm products', cn: '全球农产品' },
+    'commodities-month': { vi: 'Hàng hóa theo tháng từ 1960', en: 'Commodities, monthly since 1960', cn: '大宗商品（1960 年起每月）' },
+    'us-china': { vi: 'Mỹ, Trung Quốc', en: 'US and China', cn: '美国与中国' },
+    countries: { vi: 'Các nước khác', en: 'Other countries', cn: '其他国家' },
+    stocks: { vi: 'Chứng khoán thế giới', en: 'World stock indexes', cn: '全球股指' },
+};
+
+/** Ready-made lists of symbols, for datasets too varied to pick from one by one. */
+export const symbolGroups = (dataset: Dataset, lang: Lang) => Object.entries(SYMBOL_GROUPS)
+    .map(([id, name]) => ({ id, name: name[lang], symbols: dataset.options.filter(item => item.group === id).map(item => item.symbol) }))
+    .filter(group => group.symbols.length);
 
 /** The datasets by group; one the page does not know yet joins the last group. */
 export function datasetGroups(catalog: Dataset[], lang: Lang) {
@@ -57,7 +85,7 @@ const SUMMARIES: Record<string, Text> = {
     'foreign-flow': { vi: 'Khối ngoại mua bán toàn thị trường theo từng phút.', en: 'Foreign buying and selling across the market, minute by minute.', cn: '全市场外资买卖，按分钟统计。' },
     'market-breadth': { vi: 'Mỗi ngày có bao nhiêu mã nằm trên đường EMA50.', en: 'How many stocks are above their EMA50 each day.', cn: '每日有多少股票高于 EMA50。' },
     'fund-nav': { vi: 'Giá trị tài sản ròng theo ngày của các quỹ mở.', en: 'Daily net asset value of open-end funds.', cn: '开放式基金的每日净值。' },
-    'macro-prices': { vi: 'GDP, CPI, lãi suất, tiền tệ, thương mại, lao động; thêm Fed, hàng hóa, tỷ giá và chứng khoán thế giới.', en: 'GDP, CPI, interest rates, money, trade and jobs, plus the Fed, commodities, exchange rates and world stock indexes.', cn: 'GDP、CPI、利率、货币、贸易、就业，以及美联储利率、大宗商品、汇率和全球股指。' },
+    'macro-prices': { vi: 'GDP, CPI, lãi suất, tiền tệ, thương mại, lao động; thêm tỷ giá hơn 30 đồng tiền, hàng hóa, Fed và kinh tế các nước.', en: 'GDP, CPI, interest rates, money, trade and jobs, plus exchange rates for over 30 currencies, commodities, the Fed and other economies.', cn: 'GDP、CPI、利率、货币、贸易、就业，以及 30 多种货币的汇率、大宗商品、美联储和各国经济。' },
 };
 // Short names for the buttons, where the group already gives the context.
 const SHORT_NAMES: Record<string, Text> = {
@@ -91,12 +119,12 @@ export const datasetName = (item: Dataset, lang: Lang) => (lang === 'cn' && NAME
 const NOTES_CN: Record<string, string> = {
     'hose-boards': '所有在 HOSE 上市的股票；筛选 board = PRIME 即为主板（Prime Board）。',
     'adjusted-prices': '已按拆股和分红复权，与图表一致。每周六早上更新。每次新的复权都会改变历史价格，请重新下载完整序列，不要与旧文件拼接。',
-    'macro-prices': '每个代码的单位不同。季度 GDP 数据在 2021、2024 和 2026 年更改了计算方法和价格基准，请勿跨这些年份比较数值。',
+    'macro-prices': '每个指标只有一个代码和一个单位，由多个来源合并而成；“来源”列说明每个数值的出处。月度、季度和年度数据记在期末日期。CPI、PPI 等价格指数有时会更换基期。按国家划分的进出口缺少 2023 年至 2026 年中的数据。',
 };
 export const datasetNote = (item: Dataset, lang: Lang) => !NOTES_CN[item.id] ? '' : lang === 'cn' ? NOTES_CN[item.id] : item.note[lang];
 
 const COLUMNS_CN: Record<string, string> = {
-    symbol: '股票代码', date: '日期', pe: '市盈率（P/E）', pb: '市净率（P/B）',
+    symbol: '股票代码', date: '日期', source: '来源', pe: '市盈率（P/E）', pb: '市净率（P/B）',
     open_vnd: '开盘价', high_vnd: '最高价', low_vnd: '最低价', close_vnd: '收盘价', close: '收盘值',
     open_points: '开盘点位', high_points: '最高点位', low_points: '最低点位', close_points: '收盘点位',
     ema50_points: '50 日指数移动平均', change_points: '点位变动', change_pct: '当日涨跌幅',
@@ -112,4 +140,4 @@ const COLUMNS_CN: Record<string, string> = {
     ...Object.fromEntries([1, 2, 3, 4].flatMap(level => [[`icb_code${level}`, `ICB ${level} 级行业代码`], [`icb_name${level}`, `ICB ${level} 级行业名称`]])),
 };
 export const columnLabel = (item: Dataset, column: string, lang: Lang) =>
-    (lang === 'cn' && COLUMNS_CN[column]) || item.labels[column]?.[dataLang(lang)] || column;
+    (lang === 'cn' && (item.id === 'macro-prices' && column === 'symbol' ? '代码' : COLUMNS_CN[column])) || item.labels[column]?.[dataLang(lang)] || column;

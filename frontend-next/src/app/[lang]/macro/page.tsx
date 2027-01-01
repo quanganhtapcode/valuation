@@ -44,7 +44,7 @@ const SPARKLINE_POINTS = 24;
 const MacroHistoryModal = dynamic(() => import('@/components/Macro/MacroHistoryModal'), { ssr: false });
 
 const MACRO_LABELS_EN: Record<string, string> = {
-    'ECONOMICS:VNINBR': 'Overnight interbank rate', 'ECONOMICS:VNINTR': 'Policy interest rate', 'ECONOMICS:VNDIR': 'Deposit interest rate',
+    'ECONOMICS:VNINBR': '3-month interbank rate', 'ECONOMICS:VNINTR': 'Policy interest rate', 'ECONOMICS:VNDIR': 'Deposit interest rate',
     'ECONOMICS:VNGDPYY': 'GDP growth (YoY)', 'ECONOMICS:VNGDPCP': 'Real GDP (quarterly)', 'ECONOMICS:VNGDPS': 'GDP – services',
     'ECONOMICS:VNGDPMAN': 'GDP – industry', 'ECONOMICS:VNGDPA': 'GDP – agriculture', 'ECONOMICS:VNGDPPC': 'GDP per capita',
     'ECONOMICS:VNGNP': 'GNP', 'ECONOMICS:VNGFCF': 'Fixed asset investment', 'ECONOMICS:VNIRYY': 'Inflation (YoY)',
@@ -57,7 +57,7 @@ const MACRO_LABELS_EN: Record<string, string> = {
 };
 
 const MACRO_LABELS_CN: Record<string, string> = {
-    'ECONOMICS:VNINBR': '隔夜银行间利率', 'ECONOMICS:VNINTR': '政策利率', 'ECONOMICS:VNDIR': '存款利率',
+    'ECONOMICS:VNINBR': '3 个月银行间利率', 'ECONOMICS:VNINTR': '政策利率', 'ECONOMICS:VNDIR': '存款利率',
     'ECONOMICS:VNGDPYY': 'GDP 增长（同比）', 'ECONOMICS:VNGDPCP': '实际 GDP（季度）', 'ECONOMICS:VNGDPS': 'GDP – 服务业',
     'ECONOMICS:VNGDPMAN': 'GDP – 工业', 'ECONOMICS:VNGDPA': 'GDP – 农业', 'ECONOMICS:VNGDPPC': '人均 GDP',
     'ECONOMICS:VNGNP': 'GNP', 'ECONOMICS:VNGFCF': '固定资产投资', 'ECONOMICS:VNIRYY': '通胀（同比）',

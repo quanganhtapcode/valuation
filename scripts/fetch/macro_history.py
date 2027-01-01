@@ -23,6 +23,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+import macro_standard
+
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
 logger = logging.getLogger(__name__)
 
@@ -211,6 +213,7 @@ def main() -> None:
         n = upsert(conn, derived_sym, derived, replace_window=True)
         logger.info('  %-12s  %d rows upserted (derived)', derived_sym, n)
 
+    macro_standard.build(conn)
     conn.close()
     logger.info('Done.')
 
