@@ -20,10 +20,13 @@ from pathlib import Path
 
 from backend.db import ROOT
 from backend.master import auth
+from backend.services.capped import capped
 
 # The site's proxies give up on a silent request after 60 seconds.
 ROWS_SECONDS = 45
 KEEP_SECONDS = 24 * 60 * 60
+# For one file, however long it takes. Questions on the page only need the worker's own 2 GB limit.
+FILE_LIMITS = {"memory": "2G", "cores": 3}
 ID = re.compile(r"[0-9a-f]{32}")
 
 
@@ -38,8 +41,9 @@ def _spawn(request: dict, **options) -> subprocess.Popen:
     moved = {name: value for name, value in os.environ.items() if name.endswith("_DB_PATH")}
     scratch = Path(request["folder"]) / "tmp"
     scratch.mkdir(exist_ok=True)
+    command = [sys.executable, "-m", "backend.master.worker"]
     process = subprocess.Popen(
-        [sys.executable, "-m", "backend.master.worker"], cwd=ROOT, stdin=subprocess.PIPE, start_new_session=True,
+        capped(command, **FILE_LIMITS) if request["action"] == "file" else command, cwd=ROOT, stdin=subprocess.PIPE, start_new_session=True,
         # Temporary files belong on the disk: /tmp is held in memory. More number threads only reserve memory.
         env={**moved, "PYTHONPATH": str(ROOT), "PATH": os.environ.get("PATH", ""), "OPENBLAS_NUM_THREADS": "1",
              "SQLITE_TMPDIR": request["folder"], "TMPDIR": str(scratch)}, **options)
@@ -119,7 +123,7 @@ def remove_file(job_id: str) -> None:
         shutil.rmtree(folder, ignore_errors=True)
 
 
-def _sweep() -> None:
+def sweep() -> None:
     for kind in ("rows", "files"):
         folder = auth.HOME / kind
         for path in folder.iterdir() if folder.is_dir() else []:
@@ -132,7 +136,7 @@ def _sweep() -> None:
 
 def start_file(request: dict, about: dict) -> dict:
     """Build a file in the background and return its first status."""
-    _sweep()
+    sweep()
     job_id = secrets.token_hex(16)
     folder = _folder("files", job_id)
     folder.mkdir(mode=0o700, parents=True)

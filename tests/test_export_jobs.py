@@ -1,4 +1,6 @@
 import io
+import subprocess
+import sys
 import tempfile
 import time
 import unittest
@@ -9,6 +11,7 @@ from unittest.mock import MagicMock, patch
 from flask import Flask
 
 from backend.routes import downloads, market_exports
+from backend.services import capped
 from backend.services import export_jobs as jobs
 
 
@@ -100,6 +103,26 @@ class ExportJobTests(unittest.TestCase):
         jobs.os.utime(old / "result.json", (0, time.time() - jobs.KEEP_SECONDS - 5))
         jobs.sweep()
         self.assertFalse(old.exists())
+        with patch.object(jobs, "disk_full", return_value=True):
+            self.assertEqual(self.client.get("/api/exports/jobs?kind=archive").status_code, 503)
+
+    def test_a_file_stopped_by_its_limits_is_not_built_again_at_once(self):
+        query = "dataset=market-breadth&format=csv"
+        folder = jobs.EXPORT_DIR / jobs.job_key("market", query)
+        folder.mkdir()
+        jobs._write(folder / "progress.json", {"state": "building"})
+        with patch.object(jobs.subprocess, "Popen") as popen:
+            self.assertEqual(self.client.get(f"/api/exports/jobs?kind=market&{query}").status_code, 500)
+            popen.assert_not_called()
+            jobs.os.utime(folder / "progress.json", (0, time.time() - jobs.RETRY_FAILED_SECONDS - 5))
+            jobs.start("market", query)
+            popen.assert_called_once()
+
+    @unittest.skipUnless(capped._has_systemd(), "needs systemd and root")
+    def test_memory_limit_ends_only_the_building_process(self):
+        for size, ended_well in ((1, True), (300_000_000, False)):
+            command = capped.capped([sys.executable, "-c", f"bytearray({size})"], memory="100M", cores=1, seconds=60)
+            self.assertEqual(subprocess.run(command).returncode == 0, ended_well)
 
 
 if __name__ == "__main__":

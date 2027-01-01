@@ -76,6 +76,9 @@ CRON_ECON_RESULTS="*/10 * * * * cd /var/www/valuation && bash automation/safe_ru
 # Whole-market download packs, after each financial refresh. Does nothing when the data is unchanged.
 CRON_EXPORT_PACKS="20 3,19 * * * cd /var/www/valuation && mkdir -p data/export-jobs && flock -n data/export-jobs/warm.lock .venv/bin/python -m backend.services.export_jobs --warm >> logs/cron_export_packs.log 2>&1"
 
+# Drops download files past their keeping time, also on days nobody makes a new one.
+CRON_EXPORT_CLEAN="40 * * * * cd /var/www/valuation && .venv/bin/python -m backend.services.export_jobs --clean >> logs/cron_export_packs.log 2>&1"
+
 # The week's downloads, sent to Telegram on Sunday evening.
 CRON_EXPORT_REPORT="0 20 * * 0 cd /var/www/valuation && .venv/bin/python automation/export_report.py >> logs/cron_export_report.log 2>&1"
 
@@ -105,7 +108,7 @@ render_crontab() {
     "$CRON_PRICE_HISTORY" "$CRON_ADJUSTED_PRICES" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_VALUATION_MORNING" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
     "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_ECON_CALENDAR" "$CRON_ECON_FIGURES" "$CRON_ECON_RESULTS" \
-    "$CRON_COMPANY" "$CRON_FIREANT_BETA" "$CRON_EXPORT_PACKS" "$CRON_EXPORT_REPORT"; do
+    "$CRON_COMPANY" "$CRON_FIREANT_BETA" "$CRON_EXPORT_PACKS" "$CRON_EXPORT_CLEAN" "$CRON_EXPORT_REPORT"; do
     read -r minute hour day month weekday command <<< "$line"
     printf '%s %s %s %s %s systemd-run --scope --quiet --collect --slice=valuation.slice /bin/bash -lc %q\n' \
       "$minute" "$hour" "$day" "$month" "$weekday" "$command"

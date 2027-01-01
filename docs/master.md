@@ -40,3 +40,18 @@ hiệu lực ngay, không cần khởi động lại, và đăng xuất mọi ph
 | Số dòng | 200 mỗi trang | không giới hạn |
 
 Tạo tệp sẽ dừng khi ổ đĩa còn dưới 5 GB. Tệp được giữ 24 giờ.
+
+## Giới hạn của trang Downloads công khai
+
+| | Downloads | Master |
+|---|---|---|
+| RAM mỗi tệp | 1 GB | 2 GB |
+| CPU mỗi tệp | 1 nhân | 3 nhân |
+| Thời gian tạo | 30 phút | không giới hạn |
+| Tạo cùng lúc | 2 (1 tệp lớn, 1 tệp nhỏ), chờ tối đa 8 | 2 |
+| Lượt tải | 20 tệp mới mỗi giờ mỗi địa chỉ | không giới hạn |
+| Giữ tệp | 36 giờ từ lần dùng cuối | 24 giờ |
+
+Mọi tệp và các việc chạy nền khác dùng chung tối đa 3 trên 6 nhân (`valuation.slice`). Tệp vượt mức RAM bị dừng riêng, không ảnh
+hưởng tới web. Mức nằm ở `LIMITS` trong `backend/services/export_jobs.py` và `FILE_LIMITS` trong `backend/master/jobs.py`.
+Tệp cũ được dọn mỗi giờ (`python -m backend.services.export_jobs --clean`).

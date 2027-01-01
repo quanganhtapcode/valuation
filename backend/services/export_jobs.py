@@ -24,6 +24,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode
 
 from backend.db import ROOT, db_file
+from backend.services.capped import capped, disk_full
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +36,8 @@ KEEP_SECONDS = 36 * 60 * 60
 KEEP_LOCAL_BYTES = 30 * 1024 * 1024  # larger files stay only in R2
 RETRY_FAILED_SECONDS = 30
 MAX_WAITING = 8
+# For one file. The largest public one needs 420 MB and 40 seconds.
+LIMITS = {"memory": "1G", "cores": 1, "seconds": 30 * 60}
 # Request details that do not change the file.
 IGNORED_PARAMS = {"schema", "nocache", "cache", "kind"}
 CODE_FILES = (
@@ -136,14 +139,19 @@ def _running(folder: Path) -> bool:
 
 
 def status(key: str) -> dict | None:
-    """Ready, failed, building or waiting; None when nobody is making this file."""
+    """Ready, failed, building or waiting; None when nobody has asked for this file."""
     folder = EXPORT_DIR / key
     result = _read(folder / "result.json")
     if result:
         return result
     if folder.is_dir() and _running(folder):
         return {"state": "waiting", **(_read(folder / "progress.json") or {})}
-    return None
+    # Ended without an answer: stopped by its limits. Asking again at once would only repeat that.
+    try:
+        ended = (folder / "progress.json").stat().st_mtime
+    except OSError:
+        return None
+    return {"state": "failed", "status": 500, "error": "The export needed too much memory or time.", "at": ended}
 
 
 def start(kind: str, query: str) -> tuple[str, dict]:
@@ -157,7 +165,7 @@ def start(kind: str, query: str) -> tuple[str, dict]:
     if current and (current["state"] != "failed" or time.time() - current["at"] < RETRY_FAILED_SECONDS):
         return key, current
     sweep()
-    if sum(_running(path) for path in EXPORT_DIR.iterdir() if path.is_dir()) >= MAX_WAITING:
+    if sum(_running(path) for path in EXPORT_DIR.iterdir() if path.is_dir()) >= MAX_WAITING or disk_full(EXPORT_DIR):
         raise TooBusy
     folder.mkdir(mode=0o700, exist_ok=True)
     handle = _lock(folder / "lock")
@@ -169,7 +177,7 @@ def start(kind: str, query: str) -> tuple[str, dict]:
         _write(folder / "request.json", {"kind": kind, "query": urlencode(_clean(query))})
         # The child inherits the lock, so the job counts as running from this moment.
         subprocess.Popen(
-            [sys.executable, "-m", "backend.services.export_jobs", key],
+            capped([sys.executable, "-m", "backend.services.export_jobs", key], **LIMITS),
             cwd=ROOT, pass_fds=[handle], start_new_session=True, stdin=subprocess.DEVNULL,
             env={**os.environ, "PYTHONPATH": str(ROOT)},
         )
@@ -329,6 +337,15 @@ def run(key: str) -> None:
     _write(folder / "result.json", {**result, "at": time.time()})
 
 
+def clean() -> int:
+    """Every hour: drop old files, also when nobody asks for new ones."""
+    from backend.master.jobs import sweep as sweep_master
+
+    sweep()
+    sweep_master()
+    return 0
+
+
 def warm() -> int:
     failed = 0
     for pack in packs("vi"):
@@ -347,4 +364,5 @@ if __name__ == "__main__":
     # The export code imports this module by name; run that copy so report() sees the progress file.
     from backend.services import export_jobs
 
-    sys.exit(export_jobs.warm() if sys.argv[1] == "--warm" else export_jobs.run(sys.argv[1]))
+    task = {"--warm": export_jobs.warm, "--clean": export_jobs.clean}.get(sys.argv[1])
+    sys.exit(task() if task else export_jobs.run(sys.argv[1]))
