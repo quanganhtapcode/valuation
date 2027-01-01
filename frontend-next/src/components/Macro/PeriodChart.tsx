@@ -40,7 +40,7 @@ export function PeriodChart({ values, frequency, seasonal, years, dates, compari
     const quarterly = frequency === 'Q';
     const axes = <>
         <CartesianGrid vertical={false} stroke="var(--chart-grid)" strokeDasharray="3 4" />
-        <YAxis hide={small} width={55} tickCount={5} tick={chartAxisTick} tickFormatter={compact} axisLine={false} tickLine={false}
+        <YAxis hide={small} width={enlarged ? 'auto' : 55} tickCount={5} tick={chartAxisTick} tickFormatter={compact} axisLine={false} tickLine={false}
             domain={seasonal || daily ? ['auto', 'auto'] : [0, 'auto']} />
         {!small && <Tooltip cursor={chartCursor} contentStyle={chartTooltipStyle} formatter={value => format(Number(value))}
             labelFormatter={label => seasonal ? String(label) : periodLabel(String(label), frequency)} />}

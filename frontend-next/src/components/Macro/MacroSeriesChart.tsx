@@ -45,7 +45,7 @@ export default function MacroSeriesChart({ points, label, formatValue, formatAxi
                 <XAxis dataKey="time" type="number" scale="time" domain={['dataMin', 'dataMax']} ticks={ticks} tickFormatter={dateTick}
                     axisLine={false} tickLine={false} minTickGap={32} tick={chartAxisTick} tickMargin={10} height={32} />
                 <YAxis hide={compact} domain={[min - padding, max + padding]} tickFormatter={formatAxis} axisLine={false} tickLine={false}
-                    width={64} tick={chartAxisTick} tickCount={4} tickMargin={8} />
+                    width="auto" tick={chartAxisTick} tickCount={4} tickMargin={4} />
                 {min < 0 && max > 0 && <ReferenceLine y={0} stroke="var(--chart-muted)" strokeDasharray="4 4" />}
                 {!compact && <Tooltip cursor={chartCursor} content={({ active, payload }) => {
                     const point = payload?.[0]?.payload as MacroPoint | undefined;
