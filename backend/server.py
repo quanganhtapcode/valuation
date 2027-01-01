@@ -31,7 +31,7 @@ from backend.routes.public_resources import public_resources_bp
 from backend.routes.aliases import register_api_aliases
 from backend.routes.stock import stock_bp
 from backend.data_sources.vci import VCIClient
-from backend.data_sources.ff_ws import ensure_started as ff_ensure_started, get_prices as ff_get_prices, register_client as ff_register, unregister_client as ff_unregister
+from backend.data_sources import world_prices
 from backend.telemetry import record_request_latency
 from backend.services.api_http import register_api_http
 from backend.services.api_contract import register_api_contract
@@ -123,7 +123,7 @@ init_market_routes(get_cached_market_data, MARKET_CACHE_TTL, GoldService)
 # Warm-up: start background price refresh thread immediately so RAM cache is
 # populated before the first HTTP request arrives (avoids cold-start latency).
 VCIClient.ensure_background_refresh()
-ff_ensure_started()
+world_prices.ensure_started()
 
 # Register Blueprints
 app.register_blueprint(stock_bp, url_prefix='/api')
@@ -396,17 +396,17 @@ def ws_market_prices_api(ws):
 
 @sock.route('/ws/market/ff-prices')
 def ws_ff_prices(ws):
-    """Stream Forex Factory prices to browser clients."""
+    """Stream world market prices. The path and message names date from the former source."""
     logger.info("WS client connected: /ws/market/ff-prices")
     # Send current snapshot immediately
     try:
-        snapshot = ff_get_prices()
+        snapshot = world_prices.get_prices()
         if snapshot:
             ws.send(json.dumps({"type": "ff_snapshot", "data": snapshot}, ensure_ascii=False, separators=(",", ":")))
     except Exception:
         pass
 
-    q = ff_register()
+    q = world_prices.register_client()
     try:
         while True:
             try:
@@ -417,7 +417,7 @@ def ws_ff_prices(ws):
     except Exception as exc:
         logger.info("WS client disconnected: /ws/market/ff-prices (%s)", exc)
     finally:
-        ff_unregister(q)
+        world_prices.unregister_client(q)
 
 
 if __name__ == "__main__":
