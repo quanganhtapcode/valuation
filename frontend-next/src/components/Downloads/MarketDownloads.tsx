@@ -19,9 +19,6 @@ const MAX_ROWS = 100_000;
 // The default dataset: what most people come for.
 const FIRST_DATASET = 'adjusted-prices';
 const field = 'h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950';
-const pill = (active: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${active
-    ? 'border-teal-500 bg-teal-50 font-semibold text-teal-800 dark:bg-teal-950/40 dark:text-teal-200'
-    : 'border-slate-200 text-slate-600 hover:border-teal-500 dark:border-slate-700 dark:text-slate-300'}`;
 const linkButton = 'text-xs font-semibold text-teal-700 dark:text-teal-400';
 
 const yearsBefore = (day: string, years: number) => {
@@ -48,6 +45,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const [datasetId, setDatasetId] = useState(FIRST_DATASET);
     const [from, setFrom] = useState('');
     const [to, setTo] = useState('');
+    const [customDates, setCustomDates] = useState(false);
     const [year, setYear] = useState(0);
     const [query, setQuery] = useState('');
     const [everySymbol, setEverySymbol] = useState(false);
@@ -119,7 +117,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const ready = dataset.available && !missingSymbols && symbols.length <= 50 && chosen.length > 0 && !tooMany && !(from && to && from > to);
 
     const choose = (id: string) => {
-        setDatasetId(id); setFrom(''); setTo(''); setYear(0);
+        setDatasetId(id); setFrom(''); setTo(''); setCustomDates(false); setYear(0);
         const next = catalog.find(item => item.id === id);
         setQuery(next ? symbolGroups(next, lang)[0]?.symbols.join(', ') ?? '' : '');
         // Small datasets fit in one file, so nobody has to list symbols first.
@@ -192,15 +190,19 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                         </select>
                         <span className="text-xs text-slate-500">{copy.excelYearNote}</span>
                     </div> : <div className="flex flex-wrap items-center gap-2">
-                        {ranges.map(([label, start]) => {
-                            const active = from === start && !to;
-                            return <button key={label} type="button" aria-pressed={active} onClick={() => { setFrom(start); setTo(''); }} className={pill(active)}>{label}</button>;
-                        })}
-                        <span className="flex items-center gap-2">
+                        <select aria-label={copy.dates} className={`${field} w-full max-w-md`} value={customDates ? 'custom' : from} onChange={event => {
+                            const custom = event.target.value === 'custom';
+                            setCustomDates(custom); setTo('');
+                            if (!custom) setFrom(event.target.value);
+                        }}>
+                            {ranges.map(([label, start]) => <option key={label} value={start}>{label}</option>)}
+                            <option value="custom">{copy.customDates}</option>
+                        </select>
+                        {customDates && <span className="flex items-center gap-2">
                             <input type="date" aria-label={copy.from} className={field} value={from} min={dataset.first_date ?? undefined} max={to || dataset.last_date || undefined} onChange={event => setFrom(event.target.value)} />
                             –
                             <input type="date" aria-label={copy.to} className={field} value={to} min={from || dataset.first_date || undefined} max={dataset.last_date ?? undefined} onChange={event => setTo(event.target.value)} />
-                        </span>
+                        </span>}
                     </div>}
                     {!byYear && dataset.first_date && dataset.last_date && <p className="mt-2 text-xs text-slate-500">{copy.available.replace('{first}', showDate(dataset.first_date)).replace('{last}', showDate(dataset.last_date))}</p>}
                 </Row>}
