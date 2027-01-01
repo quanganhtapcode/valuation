@@ -363,8 +363,11 @@ def export_query(dataset: Dataset, args) -> tuple[str, list]:
 
 
 def excel_range_ok(dataset: Dataset, args) -> bool:
-    """Excel takes far more CPU than CSV, so history is exported one year at a time."""
-    if not dataset.date_column:
+    """Excel takes far more CPU than CSV, so history is exported one year at a time.
+
+    Macro tables hold a period a column, which is light: 100,000 values take about two seconds.
+    """
+    if not dataset.date_column or dataset.table == 'macro_series':
         return True
     if not args.get('from') or not args.get('to'):
         return False
@@ -401,10 +404,13 @@ def series_names(dataset_id: str, dataset: Dataset) -> dict[str, tuple[str, str]
 def macro_rows(dataset: Dataset, args) -> tuple[list, list]:
     """All four columns in the chosen period, and the 13 months before it for comparing with last year."""
     chosen = {key: args[key] for key in ('from', 'to', 'symbols') if args.get(key)} | {'layout': 'raw'}
-    start = date.fromisoformat(chosen['from'])
-    before = chosen | {'from': (start - timedelta(days=400)).isoformat(), 'to': (start - timedelta(days=1)).isoformat()}
+    parts = [chosen]
+    if 'from' in chosen:
+        start = date.fromisoformat(chosen['from'])
+        parts.append(chosen | {'from': (start - timedelta(days=400)).isoformat(), 'to': (start - timedelta(days=1)).isoformat()})
     with read_connection(dataset.path()) as conn:
-        return tuple([tuple(row) for row in conn.execute(*export_query(dataset, part))] for part in (chosen, before))
+        table, *history = [[tuple(row) for row in conn.execute(*export_query(dataset, part))] for part in parts]
+    return table, history[0] if history else []
 
 
 def export_market():

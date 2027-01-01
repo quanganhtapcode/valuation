@@ -104,7 +104,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const symbols = splitSymbols(query);
     const all = everySymbol && !dataset.require_symbols;
     const picked = groups.find(group => group.symbols.join(', ') === query);
-    const byYear = format === 'xlsx' && dataset.dated;
+    const byYear = format === 'xlsx' && dataset.dated && !asTable;
     const lastYear = Number(dataset.last_date?.slice(0, 4));
     const firstYear = Number(dataset.first_date?.slice(0, 4));
     // A year that has just begun holds almost nothing yet, so the one before is the better start.
@@ -240,7 +240,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                 <Row title={copy.output}>
                     <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
                         <SegmentedControl ariaLabel={copy.output} value={format} onChange={setFormat}
-                            options={[{ id: 'csv', label: 'CSV', hint: copy.csv }, { id: 'xlsx', label: 'Excel', hint: copy.xlsx }, { id: 'dta', label: 'Stata', hint: copy.dta }]} />
+                            options={[{ id: 'csv', label: 'CSV', hint: copy.csv }, { id: 'xlsx', label: 'Excel', hint: dataset.id === 'macro-prices' ? copy.xlsxTable : copy.xlsx }, { id: 'dta', label: 'Stata', hint: copy.dta }]} />
                         <LabelLanguage market lang={lang} format={format} value={format === 'csv' ? csvLabels : labelLang} onChange={format === 'csv' ? setCsvLabels : setLabelLang} />
                     </div>
                 </Row>

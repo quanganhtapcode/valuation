@@ -40,6 +40,11 @@ class ExcelLimitTests(unittest.TestCase):
                     status = self.status(market_exports.export_market, f"dataset=fund-nav&format={fmt}&{dates}")
                 self.assertEqual(status, 503 if allowed or fmt == "csv" else 413, (dates, fmt))
 
+    def test_macro_excel_covers_any_period(self):
+        for dates in ("", "from=2009-01-01", "to=2024-12-31"):
+            with patch.object(market_exports, "read_connection", side_effect=OSError):
+                self.assertEqual(self.status(market_exports.export_market, f"dataset=macro-prices&format=xlsx&{dates}"), 503)
+
     def test_snapshots_need_no_dates(self):
         self.assertTrue(market_exports.excel_range_ok(market_exports.DATASETS["companies"], {}))
 
