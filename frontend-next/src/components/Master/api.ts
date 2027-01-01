@@ -6,13 +6,14 @@ export type Table = { name: string; view: boolean; columns: Column[] };
 export type Value = string | number | null;
 export type Page = { columns: string[]; rows: Value[][]; more: boolean; seconds: number };
 export type Filter = { column: string; operator: keyof Copy['operators']; value: string };
-/** Which rows are wanted: a table with filters, or the owner's own SQL. */
-export type Query = { db: string; sql: string } | {
+export type Format = 'csv' | 'xlsx' | 'dta';
+/** What is wanted: a table with filters, the owner's own SQL, or a ready-made dataset. */
+export type Query = { db: string; sql: string } | { export: 'market' | 'financials'; params: Record<string, string> } | {
     db: string; table: string; filters: Filter[]; columns: string[]; sort?: string; descending?: boolean;
 };
 export type FileJob = {
     id: string; name: string; state: 'waiting' | 'building' | 'ready' | 'failed'; db: string;
-    rows?: number; size?: number; sheets?: number; cut?: number; error?: string; message?: string;
+    rows?: number; done?: number; total?: number; size?: number; sheets?: number; cut?: number; error?: string; message?: string;
 };
 
 export class MasterError extends Error {

@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import os
 import shutil
 import sqlite3
 import tempfile
@@ -8,9 +9,11 @@ import threading
 import time
 import unittest
 from contextlib import closing
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
+import pandas
 from flask import Flask
 from openpyxl import load_workbook
 
@@ -147,11 +150,33 @@ class SignInTests(MasterCase):
         self.assertEqual(outside.status_code, 404)
 
 
-class DataTests(MasterCase):
+class FileCase(MasterCase):
     def setUp(self):
         super().setUp()
         self.sign_in()
 
+    def wait(self, job_id):
+        for _ in range(300):
+            status = next(item for item in self.get("files").json["files"] if item["id"] == job_id)
+            if status["state"] in {"ready", "failed"}:
+                return status
+            time.sleep(0.1)
+        self.fail("The file was never finished")
+
+    def file(self, **body):
+        response = self.post("files", {"db": "test", **body})
+        self.assertEqual(response.status_code, 202)
+        status = self.wait(response.json["id"])
+        self.assertEqual(status["state"], "ready", status)
+        download = self.get(f"files/{status['id']}/download")
+        self.assertIn(status["name"], download.headers["Content-Disposition"])
+        self.assertIn("no-store", download.headers["Cache-Control"])
+        data = download.data
+        download.close()
+        return status, data
+
+
+class DataTests(FileCase):
     def table(self, path="rows", **more):
         return self.post(path, {"db": "test", "table": "prices", **more})
 
@@ -235,26 +260,6 @@ class DataTests(MasterCase):
         self.post(f"cancel/{job['id']}")
         self.assertEqual(self.wait(job["id"])["error"], "CANCELLED")
 
-    def wait(self, job_id):
-        for _ in range(300):
-            status = next(item for item in self.get("files").json["files"] if item["id"] == job_id)
-            if status["state"] in {"ready", "failed"}:
-                return status
-            time.sleep(0.1)
-        self.fail("The file was never finished")
-
-    def file(self, **body):
-        response = self.post("files", {"db": "test", **body})
-        self.assertEqual(response.status_code, 202)
-        status = self.wait(response.json["id"])
-        self.assertEqual(status["state"], "ready", status)
-        download = self.get(f"files/{status['id']}/download")
-        self.assertIn(status["name"], download.headers["Content-Disposition"])
-        self.assertIn("no-store", download.headers["Cache-Control"])
-        data = download.data
-        download.close()
-        return status, data
-
     def test_files_hold_the_filtered_rows(self):
         wanted = {"table": "prices", "filters": [{"column": "close", "operator": ">=", "value": "90"}], "sort": "day"}
         status, data = self.file(format="csv", **wanted)
@@ -285,6 +290,57 @@ class DataTests(MasterCase):
         self.assertEqual(self.get("files").json["files"][0]["state"], "failed")
 
 
+class DatasetTests(FileCase):
+    """The Downloads page's datasets, without its limits."""
+
+    def setUp(self):
+        super().setUp()
+        prices = self.folder / "prices.sqlite"
+        days = [(date(2024, 1, 1) + timedelta(days=number)).isoformat() for number in range(1_050)]
+        with closing(sqlite3.connect(prices)) as connection, connection:
+            connection.execute("CREATE TABLE stock_price_history (symbol, time, open, high, low, close, volume)")
+            connection.executemany("INSERT INTO stock_price_history VALUES (?, ?, 10, 12, 9, 11, 5000)",
+                                   ((f"S{number:02}", day) for number in range(100) for day in days))
+        patcher = patch.dict(os.environ, {"ADJUSTED_PRICES_DB_PATH": str(prices)})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def dataset(self, **params):
+        return self.file(export="market", params={"dataset": "adjusted-prices", "layout": "standard", **params})
+
+    def test_every_symbol_and_year_in_one_file(self):
+        header = ["symbol", "date", "open_vnd", "high_vnd", "low_vnd", "close_vnd", "volume", "quality_status"]
+        status, data = self.dataset(format="csv")
+        rows = list(csv.reader(io.StringIO(data.decode("utf-8-sig"))))
+        self.assertEqual((status["rows"], status["name"], len(rows)), (105_000, "adjusted-prices_all.csv", 105_001))
+        self.assertEqual(rows[:2], [header, ["S00", "2024-01-01", "10", "12", "9", "11", "5000", "ok"]])
+
+        status, data = self.dataset(format="dta", label_lang="vi")
+        table = pandas.read_stata(io.BytesIO(data))
+        self.assertEqual((list(table.columns), len(table)), (header, 105_000))
+        self.assertEqual((table["symbol"].iloc[-1], str(table["date"].iloc[-1])[:10], table["close_vnd"].sum()), ("S99", "2026-11-15", 1_155_000))
+
+    def test_excel_of_several_years_and_more_than_fifty_symbols(self):
+        wanted = ",".join(f"S{number:02}" for number in range(60))
+        status, data = self.dataset(format="xlsx", label_lang="vi", symbols=wanted)
+        self.assertEqual((status["rows"], status["sheets"]), (63_000, 1))
+        book = load_workbook(io.BytesIO(data), read_only=True)
+        self.assertEqual(book.sheetnames, ["Dữ liệu", "Mô tả cột"])
+        rows = book["Dữ liệu"].iter_rows(min_row=6, max_row=7, values_only=True)
+        self.assertEqual(next(rows)[1], "Ngày")
+        self.assertEqual(next(rows), ("S00", datetime(2024, 1, 1), 10, 12, 9, 11, 5000, "Hợp lệ"))
+
+    def test_choices_are_checked(self):
+        for body in ({"export": "archive", "params": {}}, {"export": "market", "params": {"dataset": "nope", "format": "csv"}},
+                     {"export": "market", "params": {"dataset": "adjusted-prices", "format": "exe"}},
+                     {"export": "market", "params": {"dataset": "adjusted-prices", "format": "csv", "columns": "1; DROP"}},
+                     {"export": "market", "params": {"dataset": "adjusted-prices", "format": "csv", "symbols": "' OR 1"}},
+                     {"export": "financials", "params": {"format": "csv", "tables": "sqlite_master", "scope": "market"}}):
+            self.assertEqual(self.post("files", body).status_code, 400, body)
+        job = self.post("files", {"export": "market", "params": {"dataset": "adjusted-prices", "format": "csv", "symbols": "NONE"}}).json
+        self.assertEqual(self.wait(job["id"])["error"], "NO_DATA")
+
+
 class BookTests(unittest.TestCase):
     def test_long_tables_continue_on_a_new_sheet(self):
         output = io.BytesIO()
@@ -297,6 +353,7 @@ class BookTests(unittest.TestCase):
         sheets = [list(sheet.values) for sheet in load_workbook(output).worksheets]
         self.assertEqual([len(rows) for rows in sheets], [3, 3, 2])
         self.assertEqual({rows[0] for rows in sheets}, {("a & b", "text")})
+        self.assertEqual(load_workbook(output).sheetnames, ["Data", "Data 2", "Data 3"])
         self.assertEqual(sheets[1][1], (2, "<x>"))
 
     def test_numbers_keep_their_digits(self):

@@ -10,8 +10,8 @@ export const splitSymbols = (text: string) => [...new Set(text.toUpperCase().spl
 const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toUpperCase();
 
 /** A text field for several symbols, with suggestions by symbol or name for the one being typed. */
-export default function SymbolPicker({ value, onChange, options, label, hint, unknownText }: {
-    value: string; onChange: (value: string) => void; options: SymbolOption[]; label: string; hint: string; unknownText: string;
+export default function SymbolPicker({ value, onChange, options, label, hint, unknownText, unlimited }: {
+    value: string; onChange: (value: string) => void; options: SymbolOption[]; label: string; hint: string; unknownText: string; unlimited?: boolean;
 }) {
     const [open, setOpen] = useState(false);
     // Commas end a symbol, so a name such as "lãi suất" can be searched with its spaces.
@@ -37,7 +37,7 @@ export default function SymbolPicker({ value, onChange, options, label, hint, un
     return (
         <div onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
             <div className="relative">
-                <input aria-label={label} value={value} maxLength={2200} autoComplete="off" spellCheck={false}
+                <input aria-label={label} value={value} maxLength={unlimited ? undefined : 2200} autoComplete="off" spellCheck={false}
                     placeholder={options.slice(0, 3).map(item => item.symbol).join(', ')}
                     onFocus={() => setOpen(true)} onKeyDown={event => { if (event.key === 'Escape') setOpen(false); }}
                     onChange={event => { onChange(event.target.value); setOpen(true); }}

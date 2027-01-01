@@ -9,10 +9,11 @@ export const isActive = (job: FileJob) => job.state === 'waiting' || job.state =
 function describe(job: FileJob, copy: Copy, locale: string): string {
     const count = (job.rows ?? 0).toLocaleString(locale);
     if (job.state === 'waiting') return copy.waiting;
-    if (job.state === 'building') return fill(copy.building, { count });
+    if (job.state === 'building') return job.total ? fill(copy.buildingPart, { done: job.done ?? 0, total: job.total })
+        : job.rows ? fill(copy.building, { count }) : copy.preparing;
     if (job.state === 'failed') return errorText(new MasterError(job.error ?? 'OTHER', job.message), copy);
     return [
-        fill(copy.ready, { count, size: fileSize(job.size ?? 0, locale) }),
+        job.rows === undefined ? fileSize(job.size ?? 0, locale) : fill(copy.ready, { count, size: fileSize(job.size ?? 0, locale) }),
         (job.sheets ?? 1) > 1 ? fill(copy.sheets, { count: job.sheets ?? 1 }) : '',
         job.cut ? fill(copy.cut, { count: job.cut.toLocaleString(locale) }) : '',
     ].filter(Boolean).join(' · ');

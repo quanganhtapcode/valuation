@@ -174,8 +174,49 @@ def file_list():
     return jsonify({"files": jobs.files()})
 
 
+DATASET_PARAMS = {
+    "market": {"dataset", "format", "layout", "label_lang", "shape", "columns", "from", "to", "symbols"},
+    "financials": {"format", "tables", "scope", "tickers", "exchanges", "sectors", "from_year", "to_year",
+                   "period_kind", "label_lang", "delivery"},
+}
+
+
+def dataset_params(kind: str, params) -> dict[str, str]:
+    """The checked choices for a ready-made dataset, whose own code checks them again."""
+    if kind not in DATASET_PARAMS or not isinstance(params, dict) or set(params) - DATASET_PARAMS[kind]:
+        raise ValueError("Unknown choices")
+    if not all(isinstance(value, str) for value in params.values()) or params.get("label_lang", "vi") not in {"vi", "en"}:
+        raise ValueError("Invalid choices")
+    if kind == "market":
+        from backend.routes.market_exports import DATASETS, export_query
+
+        if params.get("dataset") not in DATASETS:
+            raise ValueError("No such dataset")
+        export_query(DATASETS[params["dataset"]], params, unlimited=True)
+    else:
+        tables = {"income_statement", "balance_sheet", "cash_flow", "note", "stock_metrics", "stock_metrics_history"}
+        if (not set(params.get("tables", "").split(",")) <= tables or params.get("scope") not in {"ticker", "industry", "market"}
+                or params.get("period_kind") not in {"all", "year", "quarter"}
+                or not all(re.fullmatch(r"\d{4}", params.get(name, "")) for name in ("from_year", "to_year"))):
+            raise ValueError("Invalid choices")
+    return params
+
+
+def new_dataset(kind: str):
+    try:
+        params = dataset_params(kind, request.json.get("params"))
+    except (ValueError, OverflowError) as error:
+        return fail("BAD_REQUEST", 400, str(error))
+    if params.get("format") not in {"csv", "xlsx", "dta"}:
+        return fail("BAD_REQUEST", 400)
+    about = {"name": params.get("dataset", kind), "db": "", "table": "", "sql": ""}
+    return jsonify(jobs.start_file({"export": kind, "params": params}, about)), 202
+
+
 @master_bp.post("/files")
 def new_file():
+    if request.json.get("export") is not None:
+        return new_dataset(str(request.json["export"]))
     kind = request.json.get("format")
     if kind not in {"csv", "xlsx"}:
         return fail("BAD_REQUEST", 400)
@@ -204,5 +245,6 @@ def download(job_id: str):
     if path is None:
         return fail("NOT_FOUND", 404)
     name = jobs.file_status(job_id)["name"]
-    kind = "text/csv" if name.endswith(".csv") else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    kind = {".csv": "text/csv", ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            ".zip": "application/zip"}.get(name[name.rfind("."):], "application/octet-stream")
     return send_file(path, mimetype=kind, as_attachment=True, download_name=name)

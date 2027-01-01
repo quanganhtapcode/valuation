@@ -1,7 +1,8 @@
 """Run one read-only query in a process of its own. Started by ``backend.master.jobs``.
 
 A heavy query would freeze the web worker that ran it, so it runs here at low priority,
-with a memory limit and a deadline, and stops when a file named ``cancel`` appears.
+with a memory limit, and stops when a file named ``cancel`` appears. Only questions shown
+on the page have a deadline; a download may take as long as it needs.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from backend.master.xlsx import Book
 MEMORY = 2 * 1024 ** 3
 KEEP_FREE = 5 * 1024 ** 3  # stop before the disk the website needs fills up
 CELL_BYTES = 100_000_000
-ROWS_AT_ONCE, FILES_AT_ONCE = 3, 1
+ROWS_AT_ONCE, FILES_AT_ONCE = 3, 2
 PATIENCE = 5  # seconds a short question waits for its turn
 SHOWN_CHARS, SHORT_CHARS, FULL_CELLS = 2000, 100, 4_000_000
 EXACT_INTEGER = 2 ** 53  # browsers round larger numbers
@@ -39,6 +40,10 @@ class Stop(Exception):
     def __init__(self, code: str, message: str = ""):
         super().__init__(message or code)
         self.code = code
+
+
+class Halt(BaseException):
+    """Ends a dataset from the timer; not an Exception, so no export code mistakes it for an error."""
 
 
 def authorize(action, first, second, _database, _trigger):
@@ -65,9 +70,10 @@ class Job:
     def __init__(self, request: dict):
         self.request = request
         self.folder = Path(request["folder"])
-        self.deadline = time.monotonic() + request["seconds"]
+        self.deadline = float("inf")
         self.checked = 0.0
         self.reason: Stop | None = None
+        self.saved = 0.0
 
     # ── limits ──────────────────────────────────────────────────────────────
 
@@ -101,6 +107,38 @@ class Job:
             if (self.folder / "cancel").exists():
                 raise Stop("CANCELLED")
             time.sleep(0.2)
+
+    def step(self, **progress) -> None:
+        """Report how far a file is, at most once a second."""
+        if time.monotonic() - self.saved > 1:
+            self.saved = time.monotonic()
+            self.save(state="building", **progress)
+
+    def dataset(self) -> dict:
+        """A ready-made dataset. Its code does not know about cancelling, so a timer looks after that."""
+        def look(*_):
+            if self.check():
+                raise Halt
+        signal.signal(signal.SIGALRM, look)
+        signal.setitimer(signal.ITIMER_REAL, 0.5, 0.5)
+        self.step()
+        try:
+            from backend.master import dataset
+
+            answer = dataset.build(self, self.request["export"], self.request["params"])
+        except Halt:
+            raise self.reason from None
+        except dataset.NoData:
+            raise Stop("NO_DATA") from None
+        except MemoryError:
+            raise Stop("TOO_LARGE") from None
+        except sqlite3.OperationalError:
+            if self.reason:
+                raise self.reason from None
+            raise
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+        return {"state": "ready", "size": (self.folder / "file").stat().st_size, **answer}
 
     # ── the query ───────────────────────────────────────────────────────────
 
@@ -229,19 +267,17 @@ class Job:
     def file(self, connection: sqlite3.Connection) -> dict:
         cursor = self.select(connection)
         header = [item[0] for item in cursor.description]
-        path, count, saved = self.folder / "file", 0, 0.0
+        path, count = self.folder / "file", 0
 
         def each_row():
-            nonlocal count, saved
+            nonlocal count
             for row in cursor:
                 yield row
                 count += 1
                 if count % 2000 == 0:
                     if self.check():
                         raise self.reason
-                    if time.monotonic() - saved > 1:
-                        saved = time.monotonic()
-                        self.save(state="building", rows=count)
+                    self.step(rows=count)
 
         extra = {}
         if self.request["format"] == "xlsx":
@@ -261,11 +297,14 @@ class Job:
         action = self.request["action"]
         is_file = action == "file"
         turn = self.take_turn("file" if is_file else "rows", FILES_AT_ONCE if is_file else ROWS_AT_ONCE, is_file)
-        self.deadline = time.monotonic() + self.request["seconds"]
-        # Ends the process even where SQLite does not call check().
-        signal.alarm(self.request["seconds"] + 20)
+        if not is_file:
+            self.deadline = time.monotonic() + self.request["seconds"]
+            # Ends the process even where SQLite does not call check().
+            signal.alarm(self.request["seconds"] + 20)
         connection = None
         try:
+            if self.request.get("export"):
+                return self.dataset()
             connection = self.open()
             if action == "tables":
                 return {"tables": self.tables(connection)}
@@ -311,8 +350,10 @@ def main() -> None:
         json.dump(answer, sys.stdout, ensure_ascii=False)
         return
     (job.folder / "copy.sqlite").unlink(missing_ok=True)
+    shutil.rmtree(job.folder / "tmp", ignore_errors=True)
     if "error" in answer:
-        (job.folder / "file").unlink(missing_ok=True)
+        for name in ("file", "packed"):
+            (job.folder / name).unlink(missing_ok=True)
         answer["state"] = "failed"
     job.save(**answer)
 

@@ -26,17 +26,17 @@ VALUES = {
 }
 
 
-def _unit(field: str) -> str:
+def unit_suffix(field: str) -> str:
     if field.endswith("_pct"):
         return " (%)"
     return " (VND)" if field.endswith("_vnd") else ""
 
 
-def _number_format(field: str) -> str:
+def number_format(field: str) -> str:
     return "#,##0.00" if field in TWO_DECIMALS or field.endswith(("_pct", "_points")) else "#,##0"
 
 
-def _width(field: str, header: str) -> float:
+def column_width(field: str, header: str) -> float:
     if field in WIDTHS:
         return WIDTHS[field]
     if field.startswith("icb_name"):
@@ -60,7 +60,7 @@ def write_market_workbook(target, *, title: str, note: str, fields: list[str], l
         labels.update(series=localized("Tên", "Name"), unit=localized("Đơn vị", "Unit"), symbol=localized("Mã", "Symbol"))
     if "date" in labels:
         labels["date"] = localized("Ngày", "Date")
-    headers = [labels[field] + _unit(field) for field in fields]
+    headers = [labels[field] + unit_suffix(field) for field in fields]
 
     book = Workbook(write_only=True)
     sheet = book.create_sheet(localized("Dữ liệu", "Data"))
@@ -68,7 +68,7 @@ def write_market_workbook(target, *, title: str, note: str, fields: list[str], l
     sheet.auto_filter.ref = f"A{HEADER_ROW}:{get_column_letter(len(fields))}{HEADER_ROW + len(rows)}"
     print_wide(sheet)
     sheet.print_title_rows = f"{HEADER_ROW}:{HEADER_ROW}"
-    widths = [_width(field, header) for field, header in zip(fields, headers)]
+    widths = [column_width(field, header) for field, header in zip(fields, headers)]
     if series:
         # Codes and names of series vary a lot in length; cut text would be unreadable.
         for index, field in enumerate(fields):
@@ -99,7 +99,7 @@ def write_market_workbook(target, *, title: str, note: str, fields: list[str], l
     cells = []
     for field in fields:
         cell = styled(sheet, None)
-        cell.number_format = "dd/mm/yyyy" if field in DATES else _number_format(field)
+        cell.number_format = "dd/mm/yyyy" if field in DATES else number_format(field)
         if field in DATES or field in ("minute", "exchange", "board", "unit"):
             cell.alignment = CENTER
         cells.append(cell)

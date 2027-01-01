@@ -14,11 +14,13 @@ import type { Lang } from '@/lib/i18n/translations';
 
 type Ticker = { symbol: string; name: string; en_name?: string };
 type Format = 'csv' | 'xlsx' | 'dta';
+/** The owner's page: no limits, and the file is made by its own private queue. */
+type Owner = { onExport: (params: Record<string, string>) => void; symbolHint: string; excelHint: string };
 
 const MAX_ROWS = 100_000;
 // The default dataset: what most people come for.
 const FIRST_DATASET = 'adjusted-prices';
-const field = 'h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950';
+export const field = 'h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950';
 const linkButton = 'text-xs font-semibold text-teal-700 dark:text-teal-400';
 
 const yearsBefore = (day: string, years: number) => {
@@ -28,7 +30,7 @@ const yearsBefore = (day: string, years: number) => {
     return date.toISOString().slice(0, 10);
 };
 
-function Row({ title, children }: { title: string; children: ReactNode }) {
+export function Row({ title, children }: { title: string; children: ReactNode }) {
     return (
         <div className="grid gap-2 px-4 py-4 sm:px-5 md:grid-cols-[130px_minmax(0,1fr)] md:gap-5">
             <h2 className="text-sm font-semibold md:pt-1.5">{title}</h2>
@@ -38,7 +40,7 @@ function Row({ title, children }: { title: string; children: ReactNode }) {
 }
 
 /** Market data as one compact query form: dataset, period, symbols, variables, file. */
-export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers: Ticker[] }) {
+export default function MarketDownloads({ lang, tickers, owner }: { lang: Lang; tickers: Ticker[]; owner?: Owner }) {
     const copy = localizedCopy[lang].components_Downloads_MarketDownloads;
     const locale = locales[lang];
     const [catalog, setCatalog] = useState<Dataset[]>([]);
@@ -48,7 +50,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const [customDates, setCustomDates] = useState(false);
     const [year, setYear] = useState(0);
     const [query, setQuery] = useState('');
-    const [everySymbol, setEverySymbol] = useState(false);
+    const [everySymbol, setEverySymbol] = useState(Boolean(owner));
     const [skipped, setSkipped] = useState<string[]>([]);
     const [format, setFormat] = useState<Format>('csv');
     const [labelLang, setLabelLang] = useState<string>(dataLang(lang));
@@ -105,9 +107,10 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const asTable = macro && (format === 'xlsx' || wide);
     const chosen = asTable ? columns : columns.filter(column => !skipped.includes(column));
     const symbols = splitSymbols(query);
-    const all = everySymbol && !dataset.require_symbols;
+    const needSymbols = dataset.require_symbols && !owner;
+    const all = everySymbol && !needSymbols;
     const picked = groups.find(group => group.symbols.join(', ') === query);
-    const byYear = format === 'xlsx' && dataset.dated && !macro;
+    const byYear = format === 'xlsx' && dataset.dated && !macro && !owner;
     const lastYear = Number(dataset.last_date?.slice(0, 4));
     const firstYear = Number(dataset.first_date?.slice(0, 4));
     // A year that has just begun holds almost nothing yet, so the one before is the better start.
@@ -120,15 +123,15 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const end = to || dataset.last_date || '';
     const years = byYear ? 1 : from ? Math.max(0, (Date.parse(end) - Date.parse(from)) / 86_400_000 + 1) / 365 : Infinity;
     const estimate = !dataset.symbols || all ? Math.min(dataset.rows ?? 0, years === Infinity ? Infinity : Math.round((dataset.rows_last_year ?? 0) * years)) : 0;
-    const tooMany = estimate > MAX_ROWS;
-    const ready = dataset.available && !missingSymbols && symbols.length <= 50 && chosen.length > 0 && !tooMany && !(from && to && from > to);
+    const tooMany = !owner && estimate > MAX_ROWS;
+    const ready = dataset.available && !missingSymbols && (owner || symbols.length <= 50) && chosen.length > 0 && !tooMany && !(from && to && from > to);
 
     const choose = (id: string) => {
         setDatasetId(id); setFrom(''); setTo(''); setCustomDates(false); setYear(0);
         const next = catalog.find(item => item.id === id);
         setQuery(next ? symbolGroups(next, lang)[0]?.symbols.join(', ') ?? '' : '');
         // Small datasets fit in one file, so nobody has to list symbols first.
-        setEverySymbol((next?.rows ?? Infinity) <= MAX_ROWS);
+        setEverySymbol(Boolean(owner) || (next?.rows ?? Infinity) <= MAX_ROWS);
         setSkipped([]); setMessage('');
     };
     const chooseGroup = (id: string) => {
@@ -139,10 +142,6 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
 
     async function download() {
         if (!dataset || !ready || busy) return;
-        const controller = new AbortController();
-        request.current = controller;
-        setBusy(true);
-        setMessage('');
         const params = new URLSearchParams({ dataset: dataset.id, format, layout: 'standard' });
         const labels = format === 'csv' ? csvLabels : labelLang;
         if (labels) params.set('label_lang', labels);
@@ -156,6 +155,11 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
             if (to) params.set('to', to);
         }
         if (dataset.symbols && !all) params.set('symbols', symbols.join(','));
+        if (owner) return owner.onExport(Object.fromEntries(params));
+        const controller = new AbortController();
+        request.current = controller;
+        setBusy(true);
+        setMessage('');
         try {
             const { rows } = await downloadExport('market', params, controller.signal);
             setMessage(rows ? copy.rows.replace('{count}', rows.toLocaleString(locale)) : copy.done);
@@ -222,9 +226,9 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                             </optgroup>)}
                             <option value="pick">{copy.pick}</option>
                             <option value="all">{copy.everything}</option>
-                        </select> : !dataset.require_symbols && <SegmentedControl ariaLabel={copy.symbols} value={all ? 'all' : 'pick'} onChange={value => setEverySymbol(value === 'all')}
+                        </select> : !needSymbols && <SegmentedControl ariaLabel={copy.symbols} value={all ? 'all' : 'pick'} onChange={value => setEverySymbol(value === 'all')}
                             options={[{ id: 'pick', label: copy.pick }, { id: 'all', label: copy.everything }]} />}
-                        {!all && !picked && <div className="min-w-[240px] max-w-xl flex-1"><SymbolPicker value={query} onChange={setQuery} options={options} label={copy.symbols} hint={copy.symbolHint} unknownText={copy.unknown} /></div>}
+                        {!all && !picked && <div className="min-w-[240px] max-w-xl flex-1"><SymbolPicker value={query} onChange={setQuery} options={options} label={copy.symbols} hint={owner?.symbolHint ?? copy.symbolHint} unlimited={Boolean(owner)} unknownText={copy.unknown} /></div>}
                     </div>
                 </Row>}
                 {!asTable && <Row title={copy.variables}>
@@ -244,7 +248,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                 <Row title={copy.output}>
                     <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
                         <SegmentedControl ariaLabel={copy.output} value={format} onChange={setFormat}
-                            options={[{ id: 'csv', label: 'CSV', hint: copy.csv }, { id: 'xlsx', label: 'Excel', hint: macro ? copy.xlsxTable : copy.xlsx }, { id: 'dta', label: 'Stata', hint: copy.dta }]} />
+                            options={[{ id: 'csv', label: 'CSV', hint: copy.csv }, { id: 'xlsx', label: 'Excel', hint: macro ? copy.xlsxTable : owner?.excelHint ?? copy.xlsx }, { id: 'dta', label: 'Stata', hint: copy.dta }]} />
                         {macro && format !== 'xlsx' && <label className="flex flex-wrap items-center gap-2 text-sm font-medium">
                             {copy.shape}
                             <select className={field} value={shape} onChange={event => setShape(event.target.value)}>

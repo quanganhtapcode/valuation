@@ -5,8 +5,9 @@ import PageHeader from '@/components/layout/PageHeader';
 import PageTabs from '@/components/ui/PageTabs';
 import { locales } from '@/lib/i18n/localePath';
 import type { Lang } from '@/lib/i18n/translations';
-import { ask, errorText, type FileJob, fileSize, MasterError, type Query, save, type Source, type Table } from './api';
+import { ask, errorText, type FileJob, fileSize, type Format, MasterError, type Query, save, type Source, type Table } from './api';
 import Browse from './Browse';
+import Datasets from './Datasets';
 import { copies, fill, type Copy } from './copy';
 import Files, { isActive } from './Files';
 import SignIn from './SignIn';
@@ -14,8 +15,9 @@ import Sql from './Sql';
 import { alert, card, faint, input, label, secondary } from './styles';
 
 export type Session = { configured: boolean; signed_in: boolean; csrf?: string };
+type View = 'financials' | 'market' | 'browse' | 'sql';
 type Call = <T>(path: string, body?: object) => Promise<T>;
-export type Workspace = { copy: Copy; locale: string; call: Call; onFile: (query: Query, format: 'csv' | 'xlsx') => void };
+export type Workspace = { copy: Copy; locale: string; call: Call; onFile: (query: Query, format: Format) => void };
 
 const SET_PASSWORD = 'cd /var/www/valuation && .venv/bin/python -m backend.master.password';
 
@@ -28,7 +30,7 @@ export default function Master({ lang, session }: { lang: Lang; session: Session
     const [note, setNote] = useState('');
     const end = useCallback((text: string) => { setNote(text); setCsrf(''); }, []);
 
-    if (csrf) return <Data copy={copy} locale={locales[lang]} csrf={csrf} onEnd={end} />;
+    if (csrf) return <Data lang={lang} copy={copy} locale={locales[lang]} csrf={csrf} onEnd={end} />;
     return <div className="page-shell">
         <PageHeader title={copy.title} accent={copy.accent} color="blue" subtitle={copy.signInSubtitle} showSubtitle />
         {!session ? <p role="alert" className={alert}>{copy.offline}</p>
@@ -40,9 +42,11 @@ export default function Master({ lang, session }: { lang: Lang; session: Session
     </div>;
 }
 
-function Data({ copy, locale, csrf, onEnd }: { copy: Copy; locale: string; csrf: string; onEnd: (note: string) => void }) {
-    const [view, setView] = useState<'browse' | 'sql'>('browse');
+function Data({ lang, copy, locale, csrf, onEnd }: { lang: Lang; copy: Copy; locale: string; csrf: string; onEnd: (note: string) => void }) {
+    const [view, setView] = useState<View>('financials');
     const [sqlOpened, setSqlOpened] = useState(false);
+    const raw = view === 'browse' || view === 'sql';
+    const [rawOpened, setRawOpened] = useState(false);
     const [sources, setSources] = useState<Source[]>([]);
     const [db, setDb] = useState('');
     const [loaded, setLoaded] = useState<{ db: string; tables: Table[] } | null>(null);
@@ -71,7 +75,7 @@ function Data({ copy, locale, csrf, onEnd }: { copy: Copy; locale: string; csrf:
     }, [call, show, copy, locale]);
 
     useEffect(() => {
-        if (!db) return;
+        if (!db || !rawOpened) return;
         let current = true;
         setError('');
         call<{ tables: Table[] }>('tables', { db }).then(answer => {
@@ -81,7 +85,7 @@ function Data({ copy, locale, csrf, onEnd }: { copy: Copy; locale: string; csrf:
             setTableName((answer.tables.find(item => !/meta|log$/.test(item.name)) ?? answer.tables[0])?.name ?? '');
         }).catch(problem => { if (current) show(problem); });
         return () => { current = false; };
-    }, [db, call, show]);
+    }, [db, rawOpened, call, show]);
 
     const active = files.some(isActive);
     useEffect(() => {
@@ -97,7 +101,7 @@ function Data({ copy, locale, csrf, onEnd }: { copy: Copy; locale: string; csrf:
         return () => clearInterval(timer);
     }, [active, call]);
 
-    const onFile = useCallback((query: Query, format: 'csv' | 'xlsx') => {
+    const onFile = useCallback((query: Query, format: Format) => {
         setError('');
         call<FileJob>('files', { ...query, format }).then(job => {
             wanted.current.add(job.id);
@@ -114,13 +118,18 @@ function Data({ copy, locale, csrf, onEnd }: { copy: Copy; locale: string; csrf:
         <PageHeader title={copy.title} accent={copy.accent} color="blue" subtitle={copy.subtitle}
             actions={<button type="button" className={`${secondary} self-start`} onClick={() => { call('logout', {}).then(() => onEnd('')).catch(show); }}>{copy.signOut}</button>}>
             <PageTabs name="master" color="blue" ariaLabel={copy.views} value={view}
-                onChange={value => { setView(value); if (value === 'sql') setSqlOpened(true); }}
-                tabs={[{ id: 'browse', label: copy.browse }, { id: 'sql', label: copy.sql }]} />
+                onChange={value => {
+                    setView(value);
+                    if (value === 'sql') setSqlOpened(true);
+                    if (value === 'browse' || value === 'sql') setRawOpened(true);
+                }}
+                tabs={[{ id: 'financials', label: copy.financials }, { id: 'market', label: copy.market }, { id: 'browse', label: copy.browse }, { id: 'sql', label: copy.sql }]} />
         </PageHeader>
         <Files files={files} copy={copy} locale={locale} onCancel={id => { call(`cancel/${id}`, {}).catch(show); }}
             onRemove={id => { call<{ files: FileJob[] }>(`files/${id}/remove`, {}).then(answer => setFiles(answer.files)).catch(show); }} />
         {error && <p role="alert" className={`mb-4 ${alert}`}>{error}</p>}
-        <div className="mb-4 grid gap-4 sm:grid-cols-2">
+        <Datasets view={view} lang={lang} copy={copy} onFile={onFile} />
+        {raw && <div className="mb-4 grid gap-4 sm:grid-cols-2">
             <label className={label}>{copy.database}
                 <select className={input} value={db} onChange={event => setDb(event.target.value)}>
                     {sources.map(item => <option key={item.id} value={item.id}>{`${sourceName(item, copy)} · ${fileSize(item.size, locale)}`}</option>)}
@@ -132,9 +141,9 @@ function Data({ copy, locale, csrf, onEnd }: { copy: Copy; locale: string; csrf:
                     {tables?.map(item => <option key={item.name} value={item.name}>{item.name}{item.view ? ` (${copy.view})` : ''}</option>)}
                 </select>
             </label>}
-        </div>
-        {!tables && !error && <p role="status" className={faint}>{copy.loading}</p>}
-        {tables?.length === 0 && <p className={faint}>{copy.noTables}</p>}
+        </div>}
+        {raw && !tables && !error && <p role="status" className={faint}>{copy.loading}</p>}
+        {raw && tables?.length === 0 && <p className={faint}>{copy.noTables}</p>}
         <div role="tabpanel" id="master-panel-browse" aria-labelledby="master-tab-browse" hidden={view !== 'browse'}>
             {table && <Browse key={`${db}/${table.name}`} db={db} table={table} {...workspace} />}
         </div>

@@ -342,8 +342,8 @@ def export_columns(dataset: Dataset, args) -> dict[str, str]:
     return {name: sql for name, sql in columns.items() if not wanted or name in wanted}
 
 
-def export_query(dataset: Dataset, args) -> tuple[str, list]:
-    """Only identifiers from the fixed dataset registry can enter SQL."""
+def export_query(dataset: Dataset, args, unlimited: bool = False) -> tuple[str, list]:
+    """Only identifiers from the fixed dataset registry can enter SQL. ``unlimited`` is for the owner's page."""
     where, params = [], []
     dates = []
     for key, operator in [('from', '>='), ('to', '<')]:
@@ -365,23 +365,24 @@ def export_query(dataset: Dataset, args) -> tuple[str, list]:
     if all(dates) and dates[0] > dates[1]:
         raise ValueError('The start date must not exceed the end date.')
     symbols = [symbol.strip().upper() for symbol in args.get('symbols', '').split(',') if symbol.strip()]
-    if dataset.require_symbols and not symbols:
+    if dataset.require_symbols and not symbols and not unlimited:
         raise ValueError('Select at least one symbol (up to 50).')
     if symbols:
         if not dataset.symbol_column:
             raise ValueError('Symbol filters are unsupported for this dataset.')
-        if len(symbols) > 50 or any(not re.fullmatch(r'[A-Z0-9^][A-Z0-9.^=:_-]{0,39}', symbol) for symbol in symbols):
+        if (len(symbols) > 50 and not unlimited) or any(not re.fullmatch(r'[A-Z0-9^][A-Z0-9.^=:_-]{0,39}', symbol) for symbol in symbols):
             raise ValueError('Invalid symbols; select up to 50 symbols.')
         # NOCASE permits provider-specific index spelling (e.g. HNXIndex).
         where.append(f'{dataset.symbol_column} COLLATE NOCASE IN ({",".join("?" for _ in symbols)})')
         params.extend(symbols)
-    order = ','.join(column for column in (dataset.symbol_column, dataset.date_column) if column)
+    # With the table's name these are the stored columns, whose index already has this order.
+    order = ','.join(f'{dataset.table}.{column}' for column in (dataset.symbol_column, dataset.date_column) if column)
     sql = f'SELECT {select_columns(export_columns(dataset, args))} FROM {dataset.table}'
     if where:
         sql += ' WHERE ' + ' AND '.join(where)
     if order:
         sql += ' ORDER BY ' + order
-    return sql + ' LIMIT ?', params + [MAX_ROWS + 1]
+    return (sql, params) if unlimited else (sql + ' LIMIT ?', params + [MAX_ROWS + 1])
 
 
 def excel_range_ok(dataset: Dataset, args) -> bool:
@@ -423,7 +424,7 @@ def series_names(dataset_id: str, dataset: Dataset) -> dict[str, tuple[str, str]
     return None
 
 
-def macro_rows(dataset: Dataset, args) -> tuple[list, list]:
+def macro_rows(dataset: Dataset, args, unlimited: bool = False) -> tuple[list, list]:
     """Every column in the chosen period, and the 13 months before it for comparing with last year."""
     chosen = {key: args[key] for key in ('from', 'to', 'symbols') if args.get(key)} | {'layout': 'raw'}
     parts = [chosen]
@@ -431,7 +432,7 @@ def macro_rows(dataset: Dataset, args) -> tuple[list, list]:
         start = date.fromisoformat(chosen['from'])
         parts.append(chosen | {'from': (start - timedelta(days=400)).isoformat(), 'to': (start - timedelta(days=1)).isoformat()})
     with read_connection(dataset.path()) as conn:
-        table, *history = [[tuple(row) for row in conn.execute(*export_query(dataset, part))] for part in parts]
+        table, *history = [[tuple(row) for row in conn.execute(*export_query(dataset, part, unlimited))] for part in parts]
     return table, history[0] if history else []
 
 
@@ -500,15 +501,21 @@ def export_market():
         )
         mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     output.seek(0)
+    response = send_file(output, mimetype=mimetype, as_attachment=True,
+                         download_name=f"{file_stem(dataset_id, dataset, request.args)}.{fmt}")
+    response.headers['Cache-Control'] = 'no-store'
+    response.headers['X-Export-Rows'] = str(len(rows))
+    return response
+
+
+def file_stem(dataset_id: str, dataset: Dataset, args) -> str:
+    """``adjusted-prices_FPT-VCB_2024-01-01_2024-12-31``: what is inside, without the extension."""
+    symbols = [item.strip().upper() for item in args.get('symbols', '').split(',') if item.strip()]
     parts = [dataset_id]
     if symbols:
         parts.append('-'.join(re.sub(r'[^A-Z0-9]+', '', symbol) for symbol in symbols) if len(symbols) <= 5 else f'{len(symbols)}-symbols')
     if dataset.date_column:
-        parts.append('_'.join(request.args[key] for key in ('from', 'to') if request.args.get(key)) or 'all')
+        parts.append('_'.join(args[key] for key in ('from', 'to') if args.get(key)) or 'all')
     else:
         parts.append(date.today().isoformat())
-    response = send_file(output, mimetype=mimetype, as_attachment=True,
-                         download_name=f"{'_'.join(parts)}.{fmt}")
-    response.headers['Cache-Control'] = 'no-store'
-    response.headers['X-Export-Rows'] = str(len(rows))
-    return response
+    return '_'.join(parts)

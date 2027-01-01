@@ -23,7 +23,6 @@ from backend.master import auth
 
 # The site's proxies give up on a silent request after 60 seconds.
 ROWS_SECONDS = 45
-FILE_SECONDS = 60 * 60
 KEEP_SECONDS = 24 * 60 * 60
 ID = re.compile(r"[0-9a-f]{32}")
 
@@ -35,9 +34,15 @@ def _folder(kind: str, job_id: str) -> Path:
 
 
 def _spawn(request: dict, **options) -> subprocess.Popen:
+    # Where a database was moved to; no other setting of the site reaches the worker.
+    moved = {name: value for name, value in os.environ.items() if name.endswith("_DB_PATH")}
+    scratch = Path(request["folder"]) / "tmp"
+    scratch.mkdir(exist_ok=True)
     process = subprocess.Popen(
         [sys.executable, "-m", "backend.master.worker"], cwd=ROOT, stdin=subprocess.PIPE, start_new_session=True,
-        env={"PYTHONPATH": str(ROOT), "PATH": os.environ.get("PATH", ""), "SQLITE_TMPDIR": request["folder"]}, **options)
+        # Temporary files belong on the disk: /tmp is held in memory. More number threads only reserve memory.
+        env={**moved, "PYTHONPATH": str(ROOT), "PATH": os.environ.get("PATH", ""), "OPENBLAS_NUM_THREADS": "1",
+             "SQLITE_TMPDIR": request["folder"], "TMPDIR": str(scratch)}, **options)
     return process
 
 
@@ -132,7 +137,7 @@ def start_file(request: dict, about: dict) -> dict:
     folder = _folder("files", job_id)
     folder.mkdir(mode=0o700, parents=True)
     about = {**about, "at": time.time()}
-    request = {**request, "action": "file", "folder": str(folder), "seconds": FILE_SECONDS, "about": about}
+    request = {**request, "action": "file", "folder": str(folder), "about": about}
     (folder / "status.json").write_text(json.dumps({**about, "state": "waiting"}), encoding="utf-8")
     handle = os.open(folder / "lock", os.O_RDWR | os.O_CREAT, 0o600)
     try:
