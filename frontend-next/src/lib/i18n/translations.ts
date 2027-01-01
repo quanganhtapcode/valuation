@@ -104,7 +104,7 @@ export const translations = {
         units: { millionVnd: "triệu VND", billionVnd: "tỷ VND", trillionVnd: "nghìn tỷ VND", billion: "tỷ", millionShares: "triệu cổ phiếu", billionUsd: "tỷ USD", millionPeople: "triệu người" },
         screenerPage: {
             custom: "Tùy chỉnh", from: "Từ", to: "Đến", filtering: "Đang lọc", all: "Tất cả", negative: "Âm",
-            valuation: "Định giá", quality: "Chất lượng", growth: "Tăng trưởng", filters: "Bộ lọc", industry: "Ngành", hoseBoard: "Bảng HOSE", icbLevel2: "ICB cấp 2",
+            valuation: "Định giá", quality: "Chất lượng", growth: "Tăng trưởng", filters: "Bộ lọc", industry: "Ngành", exchange: "Sàn giao dịch", allExchanges: "Tất cả sàn", icbLevel2: "ICB cấp 2",
             industryHint: "Lọc theo ngành chi tiết; ICB cấp 1 chỉ dùng để phân nhóm.", allIndustries: "Tất cả ngành", searchIndustry: "Tìm ngành ICB cấp 2…",
             noIndustries: "Không tìm thấy ngành phù hợp.", clearIndustry: "Xóa ngành đã chọn", clearFilters: "Xóa bộ lọc", title: "Bộ lọc", titleAccent: "cổ phiếu",
             subtitle: "Lọc cổ phiếu đang giao dịch trên HOSE và UPCOM theo định giá, chất lượng và tăng trưởng.", loading: "Đang tải…",
@@ -401,7 +401,7 @@ export const translations = {
         units: { millionVnd: "million VND", billionVnd: "billion VND", trillionVnd: "trillion VND", billion: "billion", millionShares: "million shares", billionUsd: "billion USD", millionPeople: "million people" },
         screenerPage: {
             custom: "Custom", from: "From", to: "To", filtering: "Filtering", all: "All", negative: "Negative",
-            valuation: "Valuation", quality: "Quality", growth: "Growth", filters: "Filters", industry: "Industry", hoseBoard: "HOSE board", icbLevel2: "ICB level 2",
+            valuation: "Valuation", quality: "Quality", growth: "Growth", filters: "Filters", industry: "Industry", exchange: "Exchange", allExchanges: "All exchanges", icbLevel2: "ICB level 2",
             industryHint: "Filters use detailed ICB level 2 industries; level 1 is used only for grouping.", allIndustries: "All industries", searchIndustry: "Search ICB level 2 industries…",
             noIndustries: "No matching industries found.", clearIndustry: "Clear industry", clearFilters: "Clear filters", title: "Stock", titleAccent: "Screener",
             subtitle: "Screen the active HOSE and UPCOM universe by valuation, quality, and growth.", loading: "Loading…",
@@ -698,7 +698,7 @@ export const translations = {
         units: { millionVnd: "百万越南盾", billionVnd: "十亿越南盾", trillionVnd: "万亿越南盾", billion: "十亿", millionShares: "百万股", billionUsd: "十亿美元", millionPeople: "百万人" },
         screenerPage: {
             custom: "自定义", from: "从", to: "至", filtering: "已筛选", all: "全部", negative: "负值",
-            valuation: "估值", quality: "质量", growth: "成长", filters: "筛选条件", industry: "行业", hoseBoard: "HOSE 板块", icbLevel2: "ICB 二级行业",
+            valuation: "估值", quality: "质量", growth: "成长", filters: "筛选条件", industry: "行业", exchange: "交易所", allExchanges: "全部交易所", icbLevel2: "ICB 二级行业",
             industryHint: "筛选使用 ICB 二级行业，一级行业仅用于分组。", allIndustries: "全部行业", searchIndustry: "搜索 ICB 二级行业…",
             noIndustries: "未找到匹配的行业。", clearIndustry: "清除行业", clearFilters: "清除筛选", title: "股票", titleAccent: "选股器",
             subtitle: "按估值、质量和成长性筛选 HOSE 与 UPCOM 正在交易的股票。", loading: "加载中…",

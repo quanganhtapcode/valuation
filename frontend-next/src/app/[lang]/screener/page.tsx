@@ -27,7 +27,8 @@ import { localizedPath } from '@/lib/i18n/localePath';
 import { currentExchange } from '@/lib/market/exchange';
 import { useHnxPhase } from '@/lib/market/useHnxPhase';
 
-const EXCHANGES = [['HSX', 'HOSE'], ['HNX', 'HNX'], ['UPCOM', 'UPCOM']] as const;
+// One choice at a time: Prime and Standard are boards inside HOSE.
+type Market = '' | 'HSX' | HoseBoard | 'UPCOM';
 
 const PAGE_SIZE = 50;
 
@@ -157,17 +158,8 @@ export default function ScreenerPage() {
   const [hasValuationData, setHasValuationData] = useState(false);
   const [activeTab, setActiveTab]             = useState<FilterTab>('valuation');
   const [filtersOpen, setFiltersOpen]         = useState(false);
-  const [exchanges, setExchanges]             = useState<Set<string>>(new Set(['HSX', 'HNX', 'UPCOM']));
-  // A board only exists on HOSE, so choosing one overrides the exchange pills.
-  const [board, setBoard]                     = useState<HoseBoard | ''>('');
+  const [market, setMarket]                   = useState<Market>('');
   const hnxPhase = useHnxPhase();
-  const hnxMerged = hnxPhase === 'merged';
-  const exchangeOptions = EXCHANGES.filter(([value]) => !hnxMerged || value !== 'HNX');
-  const exchangeFilter = useMemo(() => {
-    const options = EXCHANGES.map(([value]) => value).filter(value => !hnxMerged || value !== 'HNX');
-    const active = options.filter(value => exchanges.has(value));
-    return active.length && active.length < options.length ? active.join(',') : undefined;
-  }, [exchanges, hnxMerged]);
   const [sortBy, setSortBy]                   = useState<ScreenerSortKey>('market_cap');
   const [sortOrder, setSortOrder]             = useState<'asc' | 'desc'>('desc');
   const [selectedSector, setSelectedSector]   = useState('');
@@ -216,8 +208,8 @@ export default function ScreenerPage() {
     market_cap_max:       mcapRange.max < MARKET_CAP_BN_RANGE.max ? mcapRange.max * 1e9    : undefined,
     upside_pct_min:       upsideRange.min > UPSIDE_PCT_RANGE.min ? upsideRange.min         : undefined,
     upside_pct_max:       upsideRange.max < UPSIDE_PCT_RANGE.max ? upsideRange.max         : undefined,
-    exchange:             board ? undefined : exchangeFilter,
-    board:                board || undefined,
+    exchange:             market === 'HSX' || market === 'UPCOM' ? market : undefined,
+    board:                market === 'PRIME' || market === 'STANDARD' ? market : undefined,
     sector:               selectedSector || undefined,
     roe_min:              roeRange.min > ROE_RANGE.min           ? roeRange.min            : undefined,
     roe_max:              roeRange.max < ROE_RANGE.max           ? roeRange.max            : undefined,
@@ -229,7 +221,7 @@ export default function ScreenerPage() {
     revenue_growth_max:   revGrowthRange.max < REVENUE_GROWTH_RANGE.max    ? revGrowthRange.max    : undefined,
     net_profit_growth_min: npGrowthRange.min > NET_PROFIT_GROWTH_RANGE.min ? npGrowthRange.min     : undefined,
     net_profit_growth_max: npGrowthRange.max < NET_PROFIT_GROWTH_RANGE.max ? npGrowthRange.max     : undefined,
-  }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, exchangeFilter, board, selectedSector]);
+  }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, market, selectedSector]);
 
   const [selectedSymbols, setSelectedSymbols] = useState<string[]>([]);
   const [receivedAt, setReceivedAt] = useState('');
@@ -252,7 +244,7 @@ export default function ScreenerPage() {
     ).length,
   }), [peRange, pbRange, priceRange, mcapRange, upsideRange, roeRange, netMarginRange, grossMarginRange, revGrowthRange, npGrowthRange, hasValuationData]);
 
-  const totalActiveFilters = tabCounts.valuation + tabCounts.quality + tabCounts.growth + (selectedSector ? 1 : 0) + (board ? 1 : 0);
+  const totalActiveFilters = tabCounts.valuation + tabCounts.quality + tabCounts.growth + (selectedSector ? 1 : 0) + (market ? 1 : 0);
 
   // Load ICB sectors from VCI company DB
   useEffect(() => {
@@ -290,27 +282,17 @@ export default function ScreenerPage() {
     return () => { active = false; };
   }, [debouncedFilters, page, sortBy, sortOrder, t.loadFailed, lang]);
 
-  const toggleExchange = (ex: string) => {
-    if (board) {
-      // Leave the board view; the clicked exchange is always shown.
-      setBoard('');
-      setExchanges((prev) => new Set([...prev, 'HSX', ex]));
-      setPage(1);
-      return;
-    }
-    setExchanges((prev) => {
-      const next = new Set(prev);
-      if (hnxMerged) next.delete('HNX');
-      if (next.has(ex) && next.size > 1) next.delete(ex);
-      else next.add(ex);
-      return next;
-    });
-    setPage(1);
-  };
+  const marketOptions: Array<{ id: Market; label: string; hint?: string }> = [
+    { id: '', label: t.all, hint: t.allExchanges },
+    { id: 'HSX', label: 'HOSE' },
+    { id: 'PRIME', label: 'Prime', hint: 'HOSE Prime' },
+    { id: 'STANDARD', label: 'Standard', hint: 'HOSE Standard' },
+    { id: 'UPCOM', label: 'UPCOM' },
+  ];
+  const changeMarket = (value: Market) => { setMarket(value); setPage(1); };
 
   const resetAll = () => {
-    setExchanges(new Set(['HSX', 'HNX', 'UPCOM']));
-    setBoard('');
+    setMarket('');
     setSelectedSector('');
     setPeRange({ min: PE_RANGE.min, max: PE_RANGE.max });
     setPbRange({ min: PB_RANGE.min, max: PB_RANGE.max });
@@ -359,32 +341,17 @@ export default function ScreenerPage() {
 
         {/* Header */}
         <PageHeader title={t.title} accent={t.titleAccent} color="indigo" subtitle={t.subtitle} actions={(
-          <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:shrink-0 sm:justify-end">
-            {/* Exchange pills — always visible */}
-            <div className="flex gap-1">
-              {exchangeOptions.map(([value, label]) => {
-                const on = board ? value === 'HSX' : exchanges.has(value);
-                return (
-                  <button
-                    key={value}
-                    onClick={() => toggleExchange(value)}
-                    aria-pressed={on}
-                    className={`h-10 rounded-lg border px-3 text-sm font-semibold transition-colors ${
-                      on
-                        ? 'border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300'
-                        : 'border-slate-200 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex w-full items-center gap-2 sm:w-auto sm:shrink-0 sm:justify-end">
+            {/* Phones get one dropdown so it shares a row with the filter button. */}
+            <select aria-label={t.exchange} value={market} onChange={(event) => changeMarket(event.target.value as Market)} className="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-900 sm:hidden dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+              {marketOptions.map(({ id, label, hint }) => <option key={id} value={id}>{hint ?? label}</option>)}
+            </select>
+            <SegmentedControl className="hidden sm:block" ariaLabel={t.exchange} value={market} onChange={changeMarket} options={marketOptions} />
 
             {/* Mobile filter toggle */}
             <button
               onClick={() => setFiltersOpen((o) => !o)}
-              className="flex h-10 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium md:hidden dark:border-slate-700 dark:bg-slate-900"
+              className="flex h-10 shrink-0 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium md:hidden dark:border-slate-700 dark:bg-slate-900"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 4h18M7 12h10M11 20h2" />
@@ -401,9 +368,8 @@ export default function ScreenerPage() {
         {/* Filter panel */}
         <div className={`rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${filtersOpen ? 'block' : 'hidden md:block'}`}>
           {/* Industry filter — the dataset exposes ICB levels 1 and 2; filtering uses level 2. */}
-          <div className="relative z-10 flex flex-col gap-3 border-b border-slate-200 px-3 py-3 md:flex-row md:items-center md:justify-between md:px-4 dark:border-slate-800">
           {icbSectors.length > 0 && (
-          <div className="flex min-w-0 flex-1 items-center gap-3">
+            <div className="relative z-10 flex items-center gap-3 border-b border-slate-200 px-3 py-3 md:px-4 dark:border-slate-800">
               <span className="shrink-0 text-sm font-semibold text-slate-800 dark:text-slate-100">{t.industry}</span>
               <div className="relative min-w-0 flex-1 md:max-w-[330px]">
                 <button
@@ -446,16 +412,6 @@ export default function ScreenerPage() {
               {selectedSector && <button type="button" onClick={() => { setSelectedSector(''); setPage(1); }} className="shrink-0 text-xs font-medium text-slate-400 hover:text-rose-500 dark:hover:text-rose-400">{t.clearIndustry}</button>}
             </div>
           )}
-            <div className="flex items-center gap-3">
-              <span className="shrink-0 text-sm font-semibold text-slate-800 dark:text-slate-100">{t.hoseBoard}</span>
-              <SegmentedControl
-                ariaLabel={t.hoseBoard}
-                value={board}
-                onChange={(value) => { setBoard(value); setPage(1); }}
-                options={[{ id: '', label: t.all }, { id: 'PRIME', label: 'Prime' }, { id: 'STANDARD', label: 'Standard' }]}
-              />
-            </div>
-          </div>
 
           {/* Tab bar */}
           <div className="flex border-b border-slate-200 dark:border-slate-800">
