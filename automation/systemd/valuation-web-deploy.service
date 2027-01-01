@@ -1,0 +1,11 @@
+[Unit]
+Description=Publish new frontend commits from origin/main
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/var/www/valuation/automation/deploy_frontend.sh --if-changed
+Nice=10
+CPUQuota=300%
+MemoryMax=5G
+TimeoutStartSec=30min

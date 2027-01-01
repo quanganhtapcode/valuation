@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Publish the generated ticker catalogue so the GitHub-connected Vercel app
-# serves the same symbol universe as this VPS.
+# Publish the generated ticker catalogue so the website, which is built
+# from origin/main, serves the same symbol universe as the backend.
 
 set -euo pipefail
 
@@ -32,4 +32,4 @@ git add -- "$CATALOG_PATH"
 git commit --only -m "chore(frontend): refresh ticker catalogue" -- "$CATALOG_PATH"
 git push origin main
 
-echo "Ticker catalogue published to GitHub; Vercel deployment will follow."
+echo "Ticker catalogue published to GitHub; valuation-web-deploy.timer will publish it."

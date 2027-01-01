@@ -23,6 +23,7 @@ sudo cp "$UNIT_DIR/vps-storage-monitor.service" "$UNIT_DIR/vps-storage-monitor.t
 sudo cp "$UNIT_DIR/valuation-data-backup.service" "$UNIT_DIR/valuation-data-backup.timer" /etc/systemd/system/
 sudo cp "$UNIT_DIR/valuation-backup-health.service" "$UNIT_DIR/valuation-backup-health.timer" /etc/systemd/system/
 sudo cp "$UNIT_DIR/p2p-history.service" "$UNIT_DIR/p2p-history.timer" /etc/systemd/system/
+sudo cp "$UNIT_DIR"/valuation-web*.service "$UNIT_DIR/valuation-web-deploy.timer" /etc/systemd/system/
 
 # 2. Reload systemd
 echo "2. Reloading systemd daemon..."
@@ -43,6 +44,9 @@ sudo systemctl enable --now vps-storage-clean.timer vps-storage-monitor.timer
 sudo systemctl enable --now valuation-data-backup.timer
 sudo systemctl enable --now valuation-backup-health.timer
 sudo systemctl enable --now p2p-history.timer
+# First deployment builds the release valuation-web.service runs from.
+sudo systemctl enable valuation-web.service
+sudo systemctl enable --now valuation-web-deploy.timer
 
 # 5. Check status
 echo ""

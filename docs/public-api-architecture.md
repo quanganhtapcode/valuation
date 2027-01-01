@@ -1,6 +1,6 @@
 # Central public API
 
-The frontend is served by Vercel at `stock.quanganh.org`. All first-party public
+The frontend is served from the VPS at `stock.quanganh.org` ([hosting](frontend-hosting.md)). All first-party public
 REST data and exports use `https://trading-api.quanganh.org/v1/valuation` through Cloudflare
 and the VPS Nginx gateway. WebSockets use the same backend. Images, fonts, signed
 storage downloads and vendor-operated streams are separate asset/feed transports.

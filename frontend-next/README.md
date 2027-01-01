@@ -61,5 +61,5 @@ npm run build
 Nếu môi trường sandbox chặn tạo cổng loopback, Turbopack có thể báo `binding to a port: Operation not permitted` khi xử lý CSS. Có thể dùng `npm run build:webpack` để kiểm tra production build; lệnh này vẫn cần quyền tạo các tiến trình con. Đây là tùy chọn dự phòng, không thay đổi build mặc định.
 
 Để kiểm tra kết nối local, mở `/api/health` qua frontend khi backend local đang chạy.
-Frontend production được triển khai riêng trên Vercel; sửa source trên VPS không
-tự cập nhật website. Không đưa secret phía server vào biến `NEXT_PUBLIC_*`.
+Frontend production chạy trên VPS và tự cập nhật từ `origin/main`; source chưa commit
+không lên website. Xem [cách triển khai](../docs/frontend-hosting.md). Không đưa secret phía server vào biến `NEXT_PUBLIC_*`.

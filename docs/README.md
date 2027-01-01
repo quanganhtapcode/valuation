@@ -12,6 +12,7 @@ Các báo cáo kiểm tra theo ngày đã được đưa vào archive bảo trì
 - [Quy ước và cấu trúc code](code-organization.md)
 - [Các bộ dữ liệu SQLite](data-inventory.md)
 - [Frontend data and sidebar structure](frontend-data-structure.md)
+- [Frontend hosting on the VPS](frontend-hosting.md)
 - [Frontend load optimization (2026-09-29)](frontend-load-optimization.md)
 - [Fund NAV history](fund-history.md)
 - [Fund logo caching](fund-logo-cache.md)

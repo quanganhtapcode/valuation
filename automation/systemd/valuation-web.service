@@ -1,0 +1,18 @@
+[Unit]
+Description=Stock Valuation Frontend (Next.js)
+After=network.target valuation.service
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/valuation-web/current
+EnvironmentFile=/var/www/valuation/automation/systemd/valuation-web.env
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3100
+Restart=always
+RestartSec=2
+MemoryMax=2G
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

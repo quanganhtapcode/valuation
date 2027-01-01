@@ -79,7 +79,7 @@ CRON_EXPORT_REPORT="0 20 * * 0 cd /var/www/valuation && .venv/bin/python automat
 # ── Weekly jobs ───────────────────────────────────────────────────────────────
 
 # Daily 02:00. Refresh metadata; after the health check passes, regenerate and
-# publish the frontend ticker catalogue to GitHub for the Vercel deployment.
+# publish the frontend ticker catalogue to GitHub for the website build.
 CRON_COMPANY="0 2 * * * cd /var/www/valuation && bash automation/safe_run.sh --name company --db data/sqlite/vci_company.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.20 --keep-ratio 0.80 $RCLONE --command \".venv/bin/python scripts/fetch/vci_company.py --db data/sqlite/vci_company.sqlite\" >> logs/cron_vci_company.log 2>&1 && .venv/bin/python scripts/ticker_catalog.py >> logs/cron_vci_company.log 2>&1 && bash automation/publish_ticker_catalog.sh >> logs/cron_vci_company.log 2>&1"
 
 # Sunday 03:00
