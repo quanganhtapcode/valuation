@@ -24,6 +24,7 @@ MEMORY = 2 * 1024 ** 3
 KEEP_FREE = 5 * 1024 ** 3  # stop before the disk the website needs fills up
 CELL_BYTES = 100_000_000
 ROWS_AT_ONCE, FILES_AT_ONCE = 3, 1
+PATIENCE = 5  # seconds a short question waits for its turn
 SHOWN_CHARS, SHORT_CHARS, FULL_CELLS = 2000, 100, 4_000_000
 EXACT_INTEGER = 2 ** 53  # browsers round larger numbers
 
@@ -86,6 +87,7 @@ class Job:
 
     def take_turn(self, kind: str, places: int, wait: bool) -> int:
         """Hold one of a few places, released when this process ends."""
+        started = time.monotonic()
         while True:
             for place in range(places):
                 handle = os.open(self.folder.parent.parent / f"{kind}-{place}.lock", os.O_RDWR | os.O_CREAT, 0o600)
@@ -94,11 +96,11 @@ class Job:
                     return handle
                 except BlockingIOError:
                     os.close(handle)
-            if not wait:
+            if not wait and time.monotonic() - started > PATIENCE:
                 raise Stop("BUSY")
             if (self.folder / "cancel").exists():
                 raise Stop("CANCELLED")
-            time.sleep(0.5)
+            time.sleep(0.2)
 
     # ── the query ───────────────────────────────────────────────────────────
 

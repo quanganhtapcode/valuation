@@ -50,13 +50,23 @@ const nextConfig = {
   async rewrites() {
     if (process.env.NODE_ENV !== 'development') return [];
     const backend = (process.env.BACKEND_API_URL_LOCAL || 'http://127.0.0.1:8000/api').replace(/\/+$/, '');
-    return [{ source: '/api/:path*', destination: `${backend}/:path*` }];
+    // /api/master has a route of its own, which also serves production.
+    return [{ source: '/api/:path((?!master/).*)', destination: `${backend}/:path*` }];
   },
   async headers() {
     return [
       {
         source: '/:path*',
         headers: securityHeaders,
+      },
+      {
+        // The owner's private page.
+        source: '/:lang(vi|en|cn)/master',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Cloudflare-CDN-Cache-Control', value: 'no-store' },
+        ],
       },
       {
         source: '/ticker_data.json',
