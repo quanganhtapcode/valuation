@@ -179,7 +179,11 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                             </optgroup>
                         ))}
                     </select>
-                    <p className="mt-3 text-sm text-slate-500">{datasetSummary(dataset, lang)} {datasetNote(dataset, lang)}</p>
+                    <p className="mt-2 text-sm text-slate-500">{datasetSummary(dataset, lang)}</p>
+                    {datasetNote(dataset, lang) && <details key={datasetId} className="mt-1 max-w-3xl text-xs text-slate-500">
+                        <summary className={`w-fit cursor-pointer ${linkButton}`}>{copy.note}</summary>
+                        <p className="mt-1">{datasetNote(dataset, lang)}</p>
+                    </details>}
                 </Row>
                 {dataset.dated && <Row title={copy.dates}>
                     {byYear ? <div className="flex flex-wrap items-center gap-3">

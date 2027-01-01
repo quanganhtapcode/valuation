@@ -85,7 +85,7 @@ const SUMMARIES: Record<string, Text> = {
     'foreign-flow': { vi: 'Khối ngoại mua bán toàn thị trường theo từng phút.', en: 'Foreign buying and selling across the market, minute by minute.', cn: '全市场外资买卖，按分钟统计。' },
     'market-breadth': { vi: 'Mỗi ngày có bao nhiêu mã nằm trên đường EMA50.', en: 'How many stocks are above their EMA50 each day.', cn: '每日有多少股票高于 EMA50。' },
     'fund-nav': { vi: 'Giá trị tài sản ròng theo ngày của các quỹ mở.', en: 'Daily net asset value of open-end funds.', cn: '开放式基金的每日净值。' },
-    'macro-prices': { vi: 'GDP, CPI, lãi suất, tiền tệ, thương mại, lao động; thêm tỷ giá hơn 30 đồng tiền, hàng hóa, Fed và kinh tế các nước.', en: 'GDP, CPI, interest rates, money, trade and jobs, plus exchange rates for over 30 currencies, commodities, the Fed and other economies.', cn: 'GDP、CPI、利率、货币、贸易、就业，以及 30 多种货币的汇率、大宗商品、美联储和各国经济。' },
+    'macro-prices': { vi: 'GDP, CPI, lãi suất, tiền tệ, thương mại, tỷ giá, hàng hóa.', en: 'GDP, CPI, interest rates, money, trade, exchange rates, commodities.', cn: 'GDP、CPI、利率、货币、贸易、汇率、大宗商品。' },
 };
 // Short names for the buttons, where the group already gives the context.
 const SHORT_NAMES: Record<string, Text> = {
