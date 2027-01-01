@@ -64,3 +64,10 @@ NIM, CIR, CAR, CASA, NPL, LDR, loans growth and deposit growth are exported only
 ## Simplified yearly exports
 
 Annual-only Stock Metrics History exports contain `ticker`, `year_report` and metrics; `quarter_report` and `period_date` are omitted from both CSV and Excel. Quarterly and mixed exports retain those period fields. Excel no longer contains a README worksheet; source attribution is placed below the data in each metric worksheet. CSV ZIP packages retain README.md.
+
+## Column names in downloads (2027-01-01)
+
+- Statement and metric files start with `symbol`, `period` (`year`/`quarter`), `year`, `quarter`, `published_date`, like the market files. This replaces `ticker`, `period_kind`, `year_report`, `quarter_report`, `period_months` and `period_date`.
+- Income statement, balance sheet and cash flow columns have readable names from `backend/services/financial_export/names.py` (`isa3` is `revenue`). Notes keep their codes. `variables.csv` in each CSV ZIP lists label, unit and former code.
+- CSV and Stata metrics use percentage points and a `_pct` suffix (`roe` 0.26 is `roe_pct` 26). Ratios a bank does not have, and multiples of exactly 0, are blank. Excel metric sheets still hold fractions shown as percentages.
+- Macro files call the number `value` and add its `unit`; `shape=wide` gives one column per series.

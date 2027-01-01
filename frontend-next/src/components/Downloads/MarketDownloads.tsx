@@ -53,6 +53,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const [format, setFormat] = useState<Format>('csv');
     const [labelLang, setLabelLang] = useState<string>(dataLang(lang));
     const [csvLabels, setCsvLabels] = useState('');
+    const [shape, setShape] = useState('wide');
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState('');
     const [failed, setFailed] = useState(false);
@@ -98,13 +99,15 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
     const columns = dataset.standard_columns;
     const examples = dataset.examples.standard ?? {};
     const example = (column: string) => typeof examples[column] === 'number' ? examples[column].toLocaleString(locale, { maximumFractionDigits: 2 }) : examples[column] ?? '–';
-    // Macro workbooks are laid out by indicator and period, without columns to choose.
-    const asTable = format === 'xlsx' && dataset.id === 'macro-prices';
+    const macro = dataset.id === 'macro-prices';
+    const wide = macro && format !== 'xlsx' && shape === 'wide';
+    // Macro tables have a column per indicator or period, so there are no variables to choose.
+    const asTable = macro && (format === 'xlsx' || wide);
     const chosen = asTable ? columns : columns.filter(column => !skipped.includes(column));
     const symbols = splitSymbols(query);
     const all = everySymbol && !dataset.require_symbols;
     const picked = groups.find(group => group.symbols.join(', ') === query);
-    const byYear = format === 'xlsx' && dataset.dated && !asTable;
+    const byYear = format === 'xlsx' && dataset.dated && !macro;
     const lastYear = Number(dataset.last_date?.slice(0, 4));
     const firstYear = Number(dataset.first_date?.slice(0, 4));
     // A year that has just begun holds almost nothing yet, so the one before is the better start.
@@ -143,6 +146,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
         const params = new URLSearchParams({ dataset: dataset.id, format, layout: 'standard' });
         const labels = format === 'csv' ? csvLabels : labelLang;
         if (labels) params.set('label_lang', labels);
+        if (wide) params.set('shape', 'wide');
         if (chosen.length < columns.length) params.set('columns', chosen.join(','));
         if (byYear) {
             params.set('from', `${excelYear}-01-01`);
@@ -240,7 +244,14 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
                 <Row title={copy.output}>
                     <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
                         <SegmentedControl ariaLabel={copy.output} value={format} onChange={setFormat}
-                            options={[{ id: 'csv', label: 'CSV', hint: copy.csv }, { id: 'xlsx', label: 'Excel', hint: dataset.id === 'macro-prices' ? copy.xlsxTable : copy.xlsx }, { id: 'dta', label: 'Stata', hint: copy.dta }]} />
+                            options={[{ id: 'csv', label: 'CSV', hint: copy.csv }, { id: 'xlsx', label: 'Excel', hint: macro ? copy.xlsxTable : copy.xlsx }, { id: 'dta', label: 'Stata', hint: copy.dta }]} />
+                        {macro && format !== 'xlsx' && <label className="flex flex-wrap items-center gap-2 text-sm font-medium">
+                            {copy.shape}
+                            <select className={field} value={shape} onChange={event => setShape(event.target.value)}>
+                                <option value="wide">{copy.wide}</option>
+                                <option value="long">{copy.long}</option>
+                            </select>
+                        </label>}
                         <LabelLanguage market lang={lang} format={format} value={format === 'csv' ? csvLabels : labelLang} onChange={format === 'csv' ? setCsvLabels : setLabelLang} />
                     </div>
                 </Row>

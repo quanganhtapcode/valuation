@@ -8,6 +8,7 @@ import csv
 import sqlite3
 from datetime import datetime
 from backend.db import db_file
+from backend.market_standard import FRACTIONS, metric_name
 from backend.services.financial_export.fields import (
     BANK_ONLY_METRICS,
     STOCK_METRIC_COLUMNS,
@@ -118,17 +119,6 @@ def write_stock_metrics_worksheet(worksheet, tickers: list[str], single_ticker: 
 
     worksheet.freeze_panes = "B2"
     append_stock_metric_rows(worksheet, fields, rows, ["ticker"], labels)
-
-
-
-
-def write_stock_metrics_csv(handle, tickers: list[str]) -> int:
-    fields, rows = stats_financial_rows(tickers)
-    writer = csv.writer(handle)
-    writer.writerow(["ticker"] + fields)
-    for row in rows:
-        writer.writerow([row["ticker"]] + [row[field] for field in fields])
-    return len(rows)
 
 
 
@@ -252,11 +242,52 @@ def write_stock_metrics_history_worksheet(worksheet, tickers: list[str]) -> None
 
 
 
-def write_stock_metrics_history_csv(handle, tickers: list[str]) -> int:
-    fields, rows = stats_financial_history_rows(tickers)
+# A price multiple or capital ratio of exactly 0 is how the source writes a missing one.
+ZERO_IS_MISSING = {"pe", "pb", "pe_ssi", "pe_vietcap", "pb_ssi", "pb_vietcap", "ps", "price_to_cash_flow",
+                   "ev_to_ebitda", "car", "ldr", "casa_ratio"}
+
+
+def metric_value(field: str, value, bank: bool = False):
+    """As in the market files: percentages in points, costs to income as a positive share.
+
+    Banks have no inventories, current assets and so on, which the source also writes as 0.
+    """
+    if not isinstance(value, (int, float)) or (
+            value == 0 and (field in ZERO_IS_MISSING or (bank and field != "dividend_yield"))):
+        return None
+    if field == "cir":
+        return round(abs(value) * 100, 6)
+    return round(value * 100, 6) if field in FRACTIONS else value
+
+
+def metric_unit(field: str) -> str:
+    if metric_name(field).endswith("_pct"):
+        return "%"
+    kind = {name: kind for name, _, kind in STOCK_METRIC_COLUMNS}[field]
+    return {"market_cap": "VND", "shares": "shares"}.get(field, {"multiple": "x", "number": "days"}.get(kind, ""))
+
+
+def metric_table(table: str, tickers: list[str]) -> tuple[list[str], list[str], list[tuple]]:
+    """(source fields, column names, rows) for analysis; ``period_date`` repeats the year and quarter."""
+    history = table == "stock_metrics_history"
+    fields, rows = (stats_financial_history_rows if history else stats_financial_rows)(tickers)
+    fields = [field for field in fields if field != "period_date"]
+    banks = selected_bank_tickers(tickers)
+    identifiers = ["symbol", "period", "year", "quarter"] if history else ["symbol"]
+
+    def period(row) -> tuple:
+        quarter = row["quarter_report"]
+        return ("year", row["year_report"], None) if quarter == 5 else ("quarter", row["year_report"], quarter)
+
+    return fields, identifiers + [metric_name(field) for field in fields], [
+        (row["ticker"], *(period(row) if history else ()), *(metric_value(field, row[field], row["ticker"].upper() in banks) for field in fields))
+        for row in rows
+    ]
+
+
+def write_metrics_csv(handle, table: str, tickers: list[str]) -> list[str]:
+    fields, columns, rows = metric_table(table, tickers)
     writer = csv.writer(handle)
-    identifiers = history_identifier_fields()
-    writer.writerow(identifiers + fields)
-    for row in rows:
-        writer.writerow([row[field] for field in identifiers + fields])
-    return len(rows)
+    writer.writerow(columns)
+    writer.writerows(rows)
+    return fields

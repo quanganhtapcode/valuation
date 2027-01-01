@@ -29,16 +29,16 @@ from backend.services.financial_export.fields import (
     financial_labels,
 )
 from backend.services.financial_export.metrics import (
-    write_stock_metrics_csv,
-    write_stock_metrics_history_csv,
+    write_metrics_csv,
     write_stock_metrics_history_worksheet,
     write_stock_metrics_worksheet,
 )
 from backend.services.financial_export.statements import (
     append_financial_worksheet_rows,
     csv_readme,
-    csv_readme_section,
-    csv_variable_names,
+    metric_variable_rows,
+    variable_rows,
+    write_dictionary,
     style_single_ticker_worksheet,
     write_financial_csv,
     write_financial_stata,
@@ -308,18 +308,17 @@ def financial_bulk_export():
                     append_financial_worksheet_rows(
                         worksheet, connection, table, fields, period_clause, period_params,
                     )
-                    dictionary_rows.extend((sheet_name, key, value)
+                    dictionary_rows.extend((sheet_name, key, value, "", "")
                                            for key, value in variable_labels(CSV_METADATA_HEADERS).items())
                     dictionary_rows.extend(
-                        (sheet_name, name, labels.get(field, field))
-                        for name, field in zip(csv_variable_names(fields), fields)
+                        (sheet_name, *row) for row in variable_rows(fields, labels)
                     )
                 if dictionary_rows:
                     dictionary = workbook.create_sheet("Field Dictionary")
                     dictionary.column_dimensions["A"].width = 24
-                    dictionary.column_dimensions["B"].width = 20
+                    dictionary.column_dimensions["B"].width = 34
                     dictionary.column_dimensions["C"].width = 80
-                    dictionary.append(["Sheet", "Field code", "Display label"])
+                    dictionary.append(["Sheet", "Variable", "Label", "Unit", "Vietcap code"])
                     for row in dictionary_rows:
                         dictionary.append(row)
                 workbook.save(output_path)
@@ -332,18 +331,13 @@ def financial_bulk_export():
                     output_path, "w", compression=zipfile.ZIP_DEFLATED,
                     compresslevel=EXPORT_ZIP_COMPRESSLEVEL,
                 ) as archive:
-                    statement_sections: list[str] = []
-                    metric_tables: list[str] = []
-                    for _, table, filename in selected_tables:
-                        member_name = f"{filename}.csv"
+                    variables: list[tuple[str, ...]] = []
+                    for _, table, _ in selected_tables:
+                        member_name = f"{table}.csv"
                         with archive.open(member_name, "w") as binary_handle:
                             with io.TextIOWrapper(binary_handle, encoding="utf-8-sig", newline="") as handle:
-                                if table == "stock_metrics":
-                                    write_stock_metrics_csv(handle, tickers)
-                                    metric_tables.append(table)
-                                elif table == "stock_metrics_history":
-                                    write_stock_metrics_history_csv(handle, tickers)
-                                    metric_tables.append(table)
+                                if table in ("stock_metrics", "stock_metrics_history"):
+                                    described = metric_variable_rows(write_metrics_csv(handle, table, tickers))
                                 else:
                                     labels = {
                                         **database_financial_labels(connection, table),
@@ -351,8 +345,12 @@ def financial_bulk_export():
                                     }
                                     fields = export_fields(connection, table, period_clause, period_params)
                                     write_financial_csv(connection, table, fields, labels, period_clause, period_params, handle)
-                                    statement_sections.append(csv_readme_section(filename, fields, labels))
-                    archive.writestr("README.md", csv_readme(metric_tables, statement_sections).encode("utf-8"))
+                                    described = variable_rows(fields, labels)
+                                variables.extend((member_name, *row) for row in described)
+                    dictionary_text = io.StringIO(newline="")
+                    write_dictionary(dictionary_text, variables)
+                    archive.writestr("variables.csv", dictionary_text.getvalue().encode("utf-8-sig"))
+                    archive.writestr("README.md", csv_readme([table for _, table, _ in selected_tables]).encode("utf-8"))
                 download_name = "financial-statements.zip"
                 mimetype = "application/zip"
         finally:

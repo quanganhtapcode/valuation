@@ -86,16 +86,17 @@ class FinancialDownloadLabelTests(unittest.TestCase):
 
     def test_csv_and_multi_ticker_xlsx_include_matching_dictionary_labels(self):
         with zipfile.ZipFile(self.export("csv", ["FPT", "GEX"])) as archive:
-            data = list(csv.DictReader(io.StringIO(archive.read("Note.csv").decode("utf-8-sig"))))
+            data = list(csv.DictReader(io.StringIO(archive.read("note.csv").decode("utf-8-sig"))))
             self.assertEqual([row["noc159"] for row in data], ["12.0", "12.0"])
-            self.assertIn(
-                f"| `noc159` | {self.labels['noc159']} |",
-                archive.read("README.md").decode("utf-8"),
-            )
+            self.assertEqual([(row["symbol"], row["period"], row["quarter"]) for row in data],
+                             [("FPT", "year", ""), ("GEX", "year", "")])
+            variables = list(csv.reader(io.StringIO(archive.read("variables.csv").decode("utf-8-sig"))))
+            self.assertIn(["note.csv", "noc159", self.labels["noc159"], "", "noc159"], variables)
+            self.assertIn("variables.csv", archive.read("README.md").decode("utf-8"))
         workbook = load_workbook(self.export("xlsx", ["FPT", "GEX"]), read_only=True)
         try:
             self.assertIn(
-                ("Note", "noc159", self.labels["noc159"]),
+                ("Note", "noc159", self.labels["noc159"], None, "noc159"),
                 list(workbook["Field Dictionary"].values),
             )
         finally:

@@ -219,17 +219,41 @@ def standard_columns(ds: Dataset) -> dict[str, str]:
     if ds.table == 'valuation_history':
         # Both hold the same index level.
         columns['close_points'] = f"coalesce({columns['close_points']}, {columns.pop('vnindex_points')})"
+    if ds.table == 'macro_series':
+        columns['unit'] = 'symbol'  # replaced with the unit of the series, see with_units
     return columns
 
 
 def column_labels(ds: Dataset, fields) -> dict[str, tuple[str, str]]:
-    """{field: (Vietnamese, English)}; a macro series has values rather than closing prices."""
+    """{field: (Vietnamese, English)}; macro symbols are not ticker codes."""
     labels = {field: LABELS[field] for field in fields}
-    if ds.table == 'macro_series' and 'close' in labels:
-        labels['close'] = ('Giá trị', 'Value')
-        if 'symbol' in labels:
-            labels['symbol'] = ('Mã', 'Symbol')
+    if ds.table == 'macro_series':
+        names = {'symbol': ('Mã chỉ tiêu', 'Series code'), 'close': ('Giá trị', 'Value')}
+        labels |= {field: names[field] for field in names if field in labels}
     return labels
+
+
+def with_units(fields: list[str], rows, lang: str) -> list[tuple]:
+    """Macro rows with the unit of their series in the ``unit`` column."""
+    place = fields.index('unit')
+    units = {symbol: series.unit[lang == 'en'] for symbol, series in MACRO_SERIES.items()}
+    return [(*row[:place], units.get(row[place], ''), *row[place + 1:]) for row in map(tuple, rows)]
+
+
+def wide_table(rows) -> tuple[list[str], list[list], dict[str, str]]:
+    """(columns, rows, labels) with one row a date and one column a macro series."""
+    symbols = sorted({symbol for symbol, _, _ in rows}, key=list(MACRO_SERIES).index)
+    place = {symbol: index for index, symbol in enumerate(symbols, 1)}
+    table: dict[str, list] = {}
+    for symbol, day, value in rows:
+        table.setdefault(day, [day] + [None] * len(symbols))[place[symbol]] = value
+    labels = {'date': localized(*LABELS['date'])}
+    for symbol in symbols:
+        series = MACRO_SERIES[symbol]
+        name, unit = localized(series.vi, series.en), f' ({localized(*series.unit)})'
+        # Stata allows 80 characters, and the unit must survive.
+        labels[symbol] = (name if len(name + unit) <= 80 else name[:79 - len(unit)].rstrip() + '…') + unit
+    return ['date', *symbols], [table[day] for day in sorted(table)], labels
 
 
 def _details(key: str, ds: Dataset) -> dict:
@@ -249,7 +273,8 @@ def _details(key: str, ds: Dataset) -> dict:
                        or conn.execute(f'{query} LIMIT 1').fetchone())
                 if row is None:
                     return result
-                result['examples'][layout] = dict(zip(names, tuple(row)))
+                example = with_units(names, [row], 'en')[0] if 'unit' in names else tuple(row)
+                result['examples'][layout] = dict(zip(names, example))
             if ds.date_column:
                 # Two queries, so each can use the index.
                 for name, function in (('first_date', 'min'), ('last_date', 'max')):
@@ -420,8 +445,12 @@ def export_market():
     fmt = request.args.get('format', 'csv')
     if fmt not in {'csv', 'xlsx', 'dta'}:
         return jsonify({'error': 'Format must be csv, xlsx or dta.'}), 400
+    wide = request.args.get('shape') == 'wide' and fmt != 'xlsx'
+    if wide and dataset_id != 'macro-prices':
+        return jsonify({'error': 'Only macro data has a wide shape.'}), 400
+    args = {key: value for key, value in request.args.items() if key != 'columns'} if wide else request.args
     try:
-        sql, params = export_query(dataset, request.args)
+        sql, params = export_query(dataset, args)
     except (ValueError, OverflowError):
         return jsonify({'error': 'Invalid filters. Use YYYY-MM-DD, an ordered date range and up to 50 valid symbols; stock prices require symbols.'}), 400
     if fmt == 'xlsx' and not excel_range_ok(dataset, request.args):
@@ -437,9 +466,14 @@ def export_market():
     if len(rows) > MAX_ROWS:
         return jsonify({'error': f'The selection exceeds {MAX_ROWS:,} rows. Narrow the date range or symbols; no data was truncated.'}), 413
     standard = request.args.get('layout') == 'standard'
-    fields = list(export_columns(dataset, request.args))
+    fields = list(export_columns(dataset, args))
     symbols = [item.strip().upper() for item in request.args.get('symbols', '').split(',') if item.strip()]
     labels = {field: localized(*pair) for field, pair in column_labels(dataset, fields).items()}
+    if wide:
+        fields, rows, labels = wide_table([tuple(row)[:3] for row in rows])
+    elif 'unit' in fields:
+        # Units are English unless Vietnamese headers were asked for.
+        rows = with_units(fields, rows, 'vi' if request.args.get('label_lang') == 'vi' else 'en')
     output = io.BytesIO()
     if fmt == 'dta':
         write_stata(output, fields, rows, labels=labels)

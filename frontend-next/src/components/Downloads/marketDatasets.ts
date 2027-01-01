@@ -153,7 +153,7 @@ export const datasetNote = (item: Dataset, lang: Lang) => !NOTES_CN[item.id] ? '
 
 const COLUMNS_CN: Record<string, string> = {
     symbol: '股票代码', date: '日期', pe: '市盈率（P/E）', pb: '市净率（P/B）',
-    open_vnd: '开盘价', high_vnd: '最高价', low_vnd: '最低价', close_vnd: '收盘价', close: '收盘值',
+    open_vnd: '开盘价', high_vnd: '最高价', low_vnd: '最低价', close_vnd: '收盘价', value: '数值', unit: '单位',
     open_points: '开盘点位', high_points: '最高点位', low_points: '最低点位', close_points: '收盘点位',
     ema50_points: '50 日指数移动平均', change_points: '点位变动', change_pct: '当日涨跌幅',
     volume: '成交量', value_vnd: '成交额', quality_status: '数据质量状态',

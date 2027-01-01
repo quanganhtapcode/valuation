@@ -14,7 +14,7 @@ def localized(vi, en):
 _NAMES = {
     "ticker symbol": ("Mã chứng khoán", "Ticker symbol"),
     "source": ("Nguồn dữ liệu", "Data source"),
-    "period_kind": ("Loại kỳ báo cáo", "Reporting period type"),
+    "period period_kind": ("Loại kỳ báo cáo", "Reporting period type"),
     "year year_report": ("Năm báo cáo", "Reporting year"),
     "quarter quarter_report": ("Quý báo cáo", "Reporting quarter"),
     "period_months": ("Mã kỳ (1–4 là quý, 5 là năm)", "Period code (1–4 quarterly, 5 annual)"),
@@ -57,6 +57,8 @@ _NAMES = {
     "open open_vnd": ("Giá mở cửa", "Opening price"),
     "high high_vnd": ("Giá cao nhất", "High price"),
     "low low_vnd": ("Giá thấp nhất", "Low price"),
+    "value": ("Giá trị", "Observed value"),
+    "unit": ("Đơn vị", "Unit of measure"),
     "close close_vnd": ("Giá đóng cửa", "Closing price"),
     "openIndex open_points": ("Điểm mở cửa", "Opening index level"),
     "highestIndex high_points": ("Điểm cao nhất", "Highest index level"),

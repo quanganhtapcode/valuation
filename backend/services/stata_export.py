@@ -18,22 +18,17 @@ def write_stata(target, fields, rows, *, labels=None):
         series = frame[name]
         if name in {"date", "time", "tradingDate", "trading_date", "published_date", "public_date"}:
             days = series.astype("string").str[:10]
-            if name == "public_date" and "period_kind" in fields:
-                days = days.replace("1970-01-01", None)
             frame[name] = pd.to_datetime(days, format="%Y-%m-%d", errors="coerce")
             dates[name] = "td"
         elif series.isna().all():
-            if name in {"ticker", "symbol", "period_kind", "period_date", "title", "exchange", "floor",
+            if name in {"ticker", "symbol", "period", "title", "exchange", "floor",
                         "fetched_at", "fetched_at_utc", "viSector", "enSector", "sector", "sector_en",
                         "name", "name_en", "organ_name", "en_organ_name", "source_listing_code"} or name.startswith("icb_"):
                 frame[name] = ""
             else:
                 frame[name] = float("nan")
-    if "quarter" in fields and "period_kind" in fields:
-        frame.loc[frame["period_kind"] == "YEAR", "quarter"] = float("nan")
-    if "quarter_report" in fields:
-        frame["period_kind"] = frame["quarter_report"].map({5: "YEAR"}).fillna("QUARTER")
-        frame.loc[frame["quarter_report"] == 5, "quarter_report"] = float("nan")
+    if "quarter" in fields:
+        frame["quarter"] = frame["quarter"].astype(float)
     variable_labels = stata_labels(frame.columns, labels) if labels is not None else {}
     frame.to_stata(target, version=118, write_index=False, convert_dates=dates,
                    variable_labels=variable_labels)
@@ -50,7 +45,7 @@ def write_statement(target, fields, rows, labels):
     # A fixed schema keeps the representation identical across batches, including
     # sparse columns and ticker codes with leading zeroes. Pandas writes the DTA
     # metadata, Unicode labels, native daily date format and missing-value codes.
-    seed = pd.DataFrame([["X" * 16, "QUARTER", 2000, float("nan"), pd.NaT] +
+    seed = pd.DataFrame([["X" * 16, "quarter", 2000, float("nan"), pd.NaT] +
                          [float("nan")] * (len(fields) - 5)], columns=fields)
     epoch = date(1960, 1, 1)
 
@@ -64,17 +59,16 @@ def write_statement(target, fields, rows, labels):
                 raise ValueError("Unexpected Stata statement schema")
             count = 0
             buffer = bytearray()
-            for ticker, kind, year, quarter, _, published, *values in rows:
+            for ticker, kind, year, quarter, published, *values in rows:
                 symbol = ticker.encode("utf-8")
-                if len(symbol) > 16 or kind not in ("YEAR", "QUARTER"):
+                if len(symbol) > 16 or kind not in ("year", "quarter"):
                     raise ValueError("Invalid statement identifier")
-                day = str(published or "")[:10]
                 try:
-                    public_date = (date.fromisoformat(day) - epoch).days if day != "1970-01-01" else missing
+                    published_date = (date.fromisoformat(published or "") - epoch).days
                 except ValueError:
-                    public_date = missing
+                    published_date = missing
                 buffer.extend(packer.pack(symbol, kind.encode("ascii"), year,
-                                          missing if kind == "YEAR" else quarter, public_date,
+                                          missing if quarter is None else quarter, published_date,
                                           *(missing if v is None else float(v) for v in values)))
                 count += 1
                 if len(buffer) >= 1024 * 1024:
@@ -90,6 +84,5 @@ def write_statement(target, fields, rows, labels):
             self._write_header(data_label=self._data_label, time_stamp=self._time_stamp)
             stream.seek(end)
 
-    variable_labels = stata_labels(fields, labels)
-    StatementWriter(target, seed, version=118, write_index=False, convert_dates={"public_date": "td"},
-                    variable_labels=variable_labels).write_file()
+    StatementWriter(target, seed, version=118, write_index=False, convert_dates={"published_date": "td"},
+                    variable_labels=labels).write_file()

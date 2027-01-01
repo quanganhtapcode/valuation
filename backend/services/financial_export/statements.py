@@ -1,6 +1,7 @@
 """Financial statements written as CSV, Stata or styled worksheets."""
 
-from backend.services.export_labels import localized, variable_labels
+from backend.market_standard import metric_name
+from backend.services.export_labels import localized, stata_labels, variable_labels
 import io
 import csv
 import sqlite3
@@ -8,7 +9,6 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from backend.services.financial_export.fields import (
     CSV_METADATA_HEADERS,
-    STOCK_METRIC_COLUMNS,
     database_financial_labels,
     export_fields,
     financial_labels,
@@ -19,95 +19,64 @@ from backend.services.financial_export.fields import (
 from backend.services.financial_export.metrics import (
     STOCK_METRICS_NOTE_EN,
     STOCK_METRICS_NOTE_VI,
-    history_identifier_fields,
-    stats_financial_history_rows,
-    stats_financial_rows,
+    metric_table,
+    metric_unit,
 )
+from backend.services.financial_export.names import column_name, column_unit
 
 
 
 
-def csv_variable_names(fields: list[str]) -> list[str]:
-    """Return source-stable Vietcap codes for every statement variable.
-
-    CSV is intended for programmatic analysis, so it must not mix readable
-    aliases (such as ``rev``) with source codes (such as ``isb27``).
-    """
-    used: set[str] = set()
-    names: list[str] = []
-    for field in fields:
-        base = field.lower()
-        name = base
-        suffix = 2
-        while name in used:
-            name = f"{base}_{suffix}"
-            suffix += 1
-        names.append(name)
-        used.add(name)
-    return names
+def variable_rows(fields: list[str], labels: dict[str, str]) -> list[tuple[str, str, str, str]]:
+    """(name, label, unit, Vietcap code) of each statement column."""
+    return [(column_name(field), labels.get(field.lower(), field), column_unit(field), field.lower()) for field in fields]
 
 
+def metric_variable_rows(fields: list[str]) -> list[tuple[str, str, str, str]]:
+    labels = variable_labels(fields)
+    return [(metric_name(field), labels[field], metric_unit(field), "") for field in fields]
 
 
-def csv_readme_section(table: str, fields: list[str], labels: dict[str, str]) -> str:
-    """Describe a CSV file and map its source-stable headers to labels."""
-    variable_names = csv_variable_names(fields)
-    lines = [
-        f"## {table}.csv",
-        "",
-        "All financial data columns use the original field code exactly. "
-        "The table below maps each code to its display label.",
-        "",
-        "| Field code / CSV column | Display label |",
-        "| --- | --- |",
-    ]
-    for variable_name, field in zip(variable_names, fields):
-        original = labels.get(field.lower(), field).replace("|", "\\|")
-        lines.append(f"| `{variable_name}` | {original} |")
-    lines.extend(["", "Shared identifier columns: `ticker`, `period_kind`, `year`, `quarter`, `period_months`, `public_date`.", ""])
-    return "\n".join(lines)
+def write_dictionary(handle, rows: list[tuple[str, ...]]) -> None:
+    """One line per column of every file in the download."""
+    writer = csv.writer(handle)
+    writer.writerow(["file", "variable", "label", "unit", "vietcap_code"])
+    writer.writerows(("*", name, label, "", "") for name, label in variable_labels(CSV_METADATA_HEADERS).items())
+    writer.writerows(rows)
 
 
+README_VI = """# Dữ liệu tài chính
+
+- Mỗi dòng là một mã trong một kỳ, mỗi chỉ tiêu là một cột. Ghép các tệp theo `symbol`, `period`, `year`, `quarter`.
+- `period` là `year` (cả năm) hoặc `quarter` (một quý). Dòng cả năm để trống `quarter`.
+- `variables.csv` ghi tên đầy đủ, đơn vị và mã cũ của từng cột. Cột trong thuyết minh (`note.csv`) giữ nguyên mã.
+- Tiền tính bằng đồng. Chi phí mang dấu âm. Cột có đuôi `_pct` tính bằng %: 15 nghĩa là 15%.
+- Ô trống là chưa có dữ liệu. Số 0 trong báo cáo thường là khoản mục doanh nghiệp không có, như `revenue` của ngân hàng. Cột không có số nào trong phạm vi đã chọn được bỏ đi.
+"""
+README_EN = """# Financial data
+
+- One row per symbol and period, one column per item. Join the files on `symbol`, `period`, `year`, `quarter`.
+- `period` is `year` (full year) or `quarter` (a single quarter). Full-year rows leave `quarter` blank.
+- `variables.csv` gives the full name, unit and former code of every column. Columns in the notes (`note.csv`) keep their codes.
+- Money is in Vietnamese dong. Expenses are negative. Columns ending in `_pct` are in percent: 15 means 15%.
+- A blank cell means no data. A 0 in a statement usually means the company has no such item, like `revenue` for a bank. Columns without any value in your selection are left out.
+"""
 
 
-def csv_readme(metric_tables: list[str], statement_sections: list[str]) -> str:
-    lines = [
-        "# Financial data export", "",
-        "All statement CSV files use wide format: one row represents one ticker and reporting period; each financial item is a separate column.",
-        "Statement-variable columns are the original field codes (`isa*`, `isb*`, `bsa*`, `cfa*`, `cfb*`). Their human-readable labels are listed under each CSV section below.",
-        "Values are reported in VND unless otherwise noted. The rtq29 net profit margin, when present, is a decimal ratio. Blank values mean there is no value for that period.",
-        "For annual rows, `quarter` is empty. Annual-only Stock Metrics History exports omit `quarter_report` and `period_date`; in mixed history, annual observations use `quarter_report = 5`.",
-        "",
-        "## Stock metrics", "",
-        STOCK_METRICS_NOTE_VI, "",
-        STOCK_METRICS_NOTE_EN, "",
-        "`Stock Metrics.csv` contains the latest available snapshot. `Stock Metrics History.csv` contains the selected annual and/or quarterly history.",
-        "Multiples such as `pe` and `pb` are expressed in x. Rate fields such as `roe`, `roa`, margins, NIM, CIR, CAR, CASA, NPL and LDR are decimal ratios (for example `0.15` means 15%).",
-        "",
-    ]
-    metric_labels = variable_labels(field for field, _, _ in STOCK_METRIC_COLUMNS)
-    identifiers = variable_labels([*CSV_METADATA_HEADERS, "year_report", "quarter_report"])
-    lines.extend(["## " + localized("Cột định danh", "Identifiers"), "",
-                  "| Field | Label |", "| --- | --- |"])
-    lines.extend(f"| `{key}` | {value} |" for key, value in identifiers.items())
-    lines.append("")
+def csv_readme(metric_tables: list[str]) -> str:
+    text = localized(README_VI, README_EN)
     if "stock_metrics" in metric_tables:
-        lines.extend(["### Stock Metrics.csv", "", "Current snapshot fields include `ticker` and the following fields when available:", "", "| CSV column | Original name |", "| --- | --- |"])
-        lines.extend(f"| `{field}` | {label} |" for field, label in metric_labels.items() if field not in ("pe_ssi", "pe_vietcap", "pb_ssi", "pb_vietcap"))
-        lines.append("")
+        text += localized("- `stock_metrics.csv` là số mới nhất, mỗi mã một dòng, nên ghép theo `symbol`.\n",
+                          "- `stock_metrics.csv` holds the latest values, one row per symbol, so join it on `symbol`.\n")
     if "stock_metrics_history" in metric_tables:
-        lines.extend(["### Stock Metrics History.csv", "", "Historical fields include `ticker`, `year_report`, and metric columns. Quarterly/mixed exports also include `quarter_report` and `period_date`:", "", "| CSV column | Original name |", "| --- | --- |"])
-        lines.extend(f"| `{field}` | {label} |" for field, label in metric_labels.items() if field not in ("pe", "pb") and (field != "period_date" or len(history_identifier_fields()) == 3))
-        lines.append("")
-    return "\n".join(lines + statement_sections)
-
-
+        text += f"- {localized(STOCK_METRICS_NOTE_VI, STOCK_METRICS_NOTE_EN)}\n"
+    return text
 
 
 def write_financial_csv(connection: sqlite3.Connection, table: str, fields: list[str], labels: dict[str, str], period_clause: str, period_params: list[int | str], output: io.TextIOBase) -> int:
     """Write every financial dataset as one ticker-period observation per row."""
     writer = csv.writer(output)
-    writer.writerow(CSV_METADATA_HEADERS + csv_variable_names(fields))
+    writer.writerow(CSV_METADATA_HEADERS + [column_name(field) for field in fields])
     count = 0
     for row in financial_records(connection, table, fields, period_clause, period_params):
         writer.writerow(row)
@@ -118,17 +87,21 @@ def write_financial_csv(connection: sqlite3.Connection, table: str, fields: list
 
 
 def financial_records(connection, table, fields, period_clause, period_params):
+    """Rows with any value: symbol, year or quarter, year, quarter number, publication date, then the fields."""
     if not fields:
         return
-    params = list(period_params)
+    # Every other share is in percent, and the trailing margin is the only fraction in the statements.
+    values = ", ".join(f"f.{quote_identifier(field)}" + (" * 100" if field == "rtq29" else "") for field in fields)
     sql = (
-        f"SELECT f.ticker, f.period_kind, f.year_report, f.quarter_report, f.length_report, "
-        f"COALESCE(f.public_date, ''), {', '.join(f'f.{quote_identifier(field)}' for field in fields)} "
+        "SELECT f.ticker, lower(f.period_kind), f.year_report, "
+        "CASE WHEN f.period_kind != 'YEAR' THEN f.quarter_report END, "
+        f"NULLIF(NULLIF(substr(f.public_date, 1, 10), '1970-01-01'), ''), {values} "
         f"FROM {table} f JOIN selected_financial_tickers t ON t.ticker = f.ticker WHERE {period_clause} "
         "ORDER BY f.ticker, f.year_report, f.quarter_report"
     )
-    for row in connection.execute(sql, params):
-        if any(not is_empty_financial_value(value) for value in row[6:]):
+    first = len(CSV_METADATA_HEADERS)
+    for row in connection.execute(sql, list(period_params)):
+        if any(not is_empty_financial_value(value) for value in row[first:]):
             yield tuple(row)
 
 
@@ -138,18 +111,18 @@ def write_financial_stata(target, connection, table, tickers, clause, params):
     from backend.services.stata_export import write_stata, write_statement
 
     if table in {"stock_metrics", "stock_metrics_history"}:
-        history = table == "stock_metrics_history"
-        fields, rows = (stats_financial_history_rows if history else stats_financial_rows)(tickers)
-        columns = (history_identifier_fields() if history else ["ticker"]) + fields
-        write_stata(target, columns, (tuple(row[k] for k in columns) for row in rows),
-                    labels=variable_labels([*columns, "period_kind"]))
+        fields, columns, rows = metric_table(table, tickers)
+        labels = variable_labels(columns[:len(columns) - len(fields)])
+        labels |= {name: label for name, label, _, _ in metric_variable_rows(fields)}
+        write_stata(target, columns, rows, labels=labels)
     else:
         fields = export_fields(connection, table, clause, params)
         labels = {**database_financial_labels(connection, table), **financial_labels(table)}
-        # Vietcap length_report is a period code (5 = year), not a count of months.
-        columns = [field for field in CSV_METADATA_HEADERS if field != "period_months"]
         rows = financial_records(connection, table, fields, clause, params)
-        write_statement(target, columns + csv_variable_names(fields), rows, {**variable_labels(columns), **labels})
+        # The codes find the shortened labels, as Stata allows 80 characters.
+        titles = stata_labels([*CSV_METADATA_HEADERS, *fields], {**variable_labels(CSV_METADATA_HEADERS), **labels})
+        write_statement(target, [*CSV_METADATA_HEADERS, *map(column_name, fields)], rows,
+                        {column_name(field): title for field, title in titles.items()})
 
 
 
@@ -172,7 +145,7 @@ def append_financial_worksheet_rows(
 
     header_font, header_fill, _, header_alignment = generic_worksheet_styles(worksheet)
     header_cells = []
-    for value in CSV_METADATA_HEADERS + csv_variable_names(fields):
+    for value in CSV_METADATA_HEADERS + [column_name(field) for field in fields]:
         cell = WriteOnlyCell(worksheet, value=value)
         cell.font = header_font
         cell.fill = header_fill
@@ -180,17 +153,8 @@ def append_financial_worksheet_rows(
         header_cells.append(cell)
     worksheet.append(header_cells)
 
-    sql = (
-        f"SELECT f.ticker, f.period_kind, f.year_report, f.quarter_report, f.length_report, "
-        f"COALESCE(f.public_date, ''), {', '.join(f'f.{quote_identifier(field)}' for field in fields)} "
-        f"FROM {table} f JOIN selected_financial_tickers t ON t.ticker = f.ticker WHERE {period_clause} "
-        "ORDER BY f.ticker, f.year_report, f.quarter_report"
-    )
     count = 0
-    for row in connection.execute(sql, period_params):
-        values = row[6:]
-        if not any(not is_empty_financial_value(value) for value in values):
-            continue
+    for row in financial_records(connection, table, fields, period_clause, period_params):
         # The workbook's default font is already Calibri 11.
         worksheet.append(row)
         count += 1

@@ -84,9 +84,8 @@ FINANCIAL_METADATA_HEADERS = [
 ]
 
 
-CSV_METADATA_HEADERS = [
-    "ticker", "period_kind", "year", "quarter", "period_months", "public_date",
-]
+# The first columns of every statement file; the market files use the same names.
+CSV_METADATA_HEADERS = ["symbol", "period", "year", "quarter", "published_date"]
 
 
 BANK_SYMBOLS = {
@@ -262,6 +261,16 @@ def vietcap_field_order() -> dict[str, list[str]]:
 
 
 
+@lru_cache(maxsize=None)
+def report_order(table: str) -> tuple[str, ...]:
+    """Every field as a reader meets it: the company report, then lines only banks, brokers and insurers have."""
+    layouts = vietcap_layouts()
+    fields = [row[0] for kind in ("company", "bank", "broker", "insurer") for row in layouts[kind][table]]
+    return tuple(dict.fromkeys([*fields, *vietcap_field_order().get(table.upper(), [])]))
+
+
+
+
 def database_financial_labels(connection: sqlite3.Connection, section: str | None = None) -> dict[str, str]:
     """Use stored mapping labels for fields not covered by the static VCI map."""
     try:
@@ -390,4 +399,6 @@ def export_fields(connection: sqlite3.Connection, table: str, period_clause: str
         return list(dict.fromkeys(ordered + reconciled_financial_fields(
             connection, table, period_clause, period_params,
         )))
+    place = {field: index for index, field in enumerate(report_order(table))}
+    fields.sort(key=lambda field: place.get(field, len(place)))
     return visible_financial_fields(connection, table, fields, period_clause, period_params)

@@ -40,8 +40,8 @@ class StataExportTests(unittest.TestCase):
                   patch.object(downloads, "export_fields", return_value=["isb1"]),
                   patch.object(statements, "export_fields", return_value=["isb1"]),
                   patch.object(statements, "financial_records",
-                               return_value=[("FPT", "YEAR", 2025, 0, 5, "2026-01-31", 12),
-                                             ("VCB", "QUARTER", 2025, 4, 4, None, None)])):
+                               return_value=[("FPT", "year", 2025, None, "2026-01-31", 12),
+                                             ("VCB", "quarter", 2025, 4, None, None)])):
                 for tables in ["income_statement", "income_statement,balance_sheet"]:
                     with app.test_request_context("/?format=dta&tables=" + tables):
                         response = downloads.financial_bulk_export()
@@ -55,11 +55,11 @@ class StataExportTests(unittest.TestCase):
                             files = [content]
                         for file in files:
                             data = pd.read_stata(file)
-                            self.assertEqual(data.ticker.tolist(), ["FPT", "VCB"])
+                            self.assertEqual(data.symbol.tolist(), ["FPT", "VCB"])
                             self.assertEqual(data.isb1[0], 12)
                             self.assertTrue(pd.isna(data.isb1[1]))
                             self.assertTrue(pd.isna(data.quarter[0]))
                             self.assertEqual(data.quarter[1], 4)
-                            self.assertEqual(data.public_date[0], pd.Timestamp("2026-01-31"))
-                            self.assertTrue(pd.isna(data.public_date[1]))
-                            self.assertNotIn("period_months", data)
+                            self.assertEqual(data.published_date[0], pd.Timestamp("2026-01-31"))
+                            self.assertTrue(pd.isna(data.published_date[1]))
+                            self.assertEqual(data.period.tolist(), ["year", "quarter"])
