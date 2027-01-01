@@ -216,12 +216,11 @@ export default function VietnamReport() {
         {selected && <History key={selected.code} onClose={() => setSelected(null)} series={{
             symbol: selected.code, title: name(selected), unit: selected.unit[index], formatValue: fmt, formatAxis: compact.format,
             observations: Object.entries(selected.values).map(([date, close]) => ({ date, close })),
-        }} preview={<div className="space-y-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
-                <span>{display(current)} <strong className="text-xl">{fmt(selected.values[current])}</strong> {selected.unit[index]}</span>
-                <span>{compareLabel} {display(comparison)} {difference(selected, comparison)}</span>
-            </div>
-            {legend}{chart(selected, true)}
-        </div>} />}
+        }} preview={{
+            value: fmt(selected.values[current]),
+            period: t('Kỳ báo cáo', 'Report period', '报告期') + ' · ' + display(current),
+            comparison: <>{compareLabel} {display(comparison)} {difference(selected, comparison)}</>,
+            chart: <div className="space-y-3">{legend}{chart(selected, true)}</div>,
+        }} />}
     </div>;
 }

@@ -34,7 +34,12 @@ const COPY = {
     cn: { detail: '历史数据', chart: '图表', table: '数据表', range: '时间范围', all: '全部', csv: '下载 CSV', csvShort: 'CSV', date: '日期', value: '数值', change: '较上期变动', loading: '正在加载数据…', empty: '该时间范围内没有数据。', failed: '无法加载数据，请重试。', retry: '重试', latest: '期末值', lowest: '最低', highest: '最高', points: '个数据点', source: '来源', close: '关闭', year: '年', available: '可用数据' },
 };
 const RANGES = ['365', '1095', '1825', '0'] as const;
-type RangeId = typeof RANGES[number];
+type MacroPreview = {
+    value: string;
+    period: string;
+    comparison: ReactNode;
+    chart: ReactNode;
+};
 const PAGE_SIZE = 25;
 
 function rangeStart(end: string, days: number) {
@@ -45,7 +50,7 @@ function rangeStart(end: string, days: number) {
 
 function csvCell(value: string | number) { return `"${String(value).replaceAll('"', '""')}"`; }
 
-export default function MacroHistoryModal({ series, onClose, preview }: { series: MacroSeries; onClose: () => void; preview?: ReactNode }) {
+export default function MacroHistoryModal({ series, onClose, preview }: { series: MacroSeries; onClose: () => void; preview?: MacroPreview }) {
     const { lang } = useLanguage();
     const c = COPY[lang];
     const [opener] = useState(() => document.activeElement instanceof HTMLElement ? document.activeElement : null);
@@ -99,6 +104,7 @@ export default function MacroHistoryModal({ series, onClose, preview }: { series
         for (const point of filtered) { low = Math.min(low, point.close); high = Math.max(high, point.close); }
         return { latest: filtered.at(-1)!, low, high };
     }, [filtered]);
+    const overview = view === 'preview' ? preview : undefined;
     const rangeLabel = (days: number) => days === 0 ? c.all : `${days / 365}Y`;
     const controlsDisabled = loading || error || !points.length;
 
@@ -133,10 +139,10 @@ export default function MacroHistoryModal({ series, onClose, preview }: { series
                     <button type="button" onClick={close} aria-label={c.close} className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-slate-800"><RiCloseLine className="h-5 w-5" /></button>
                 </div>
             </div>
-            <div className="max-h-[78dvh] space-y-3 overflow-y-auto p-4 sm:space-y-4 sm:p-6">
-                <div className={`flex flex-wrap items-center justify-between gap-2 ${controlsDisabled ? 'pointer-events-none opacity-40' : ''}`}>
+            <div className="max-h-[78dvh] space-y-3 overflow-y-auto p-4 max-[360px]:px-2 sm:space-y-4 sm:p-6">
+                <div className={`flex flex-wrap items-center justify-between gap-1 ${controlsDisabled ? 'pointer-events-none opacity-40' : ''}`}>
                     <SegmentedControl<'preview' | 'chart' | 'table'>
-                        className="[&_button]:max-sm:px-2 [&_button]:max-sm:text-xs"
+                        className="[&_button]:max-[360px]:px-1 [&_button]:min-[360px]:max-sm:px-2 [&_button]:max-sm:text-xs"
                         ariaLabel={c.detail}
                         value={view}
                         onChange={setView}
@@ -146,22 +152,27 @@ export default function MacroHistoryModal({ series, onClose, preview }: { series
                             { id: 'table', label: c.table },
                         ]}
                     />
-                    {view !== 'preview' && <SegmentedControl<RangeId>
-                        ariaLabel={c.range}
-                        value={String(range) as RangeId}
-                        onChange={id => selectRange(Number(id))}
-                        options={RANGES.map(id => ({ id, label: rangeLabel(Number(id)) }))}
-                    />}
+                    {view !== 'preview' && <select
+                        className="ml-auto h-9 rounded-lg bg-slate-100 px-1 text-xs font-medium text-slate-700 sm:px-2 dark:bg-slate-800 dark:text-slate-200"
+                        aria-label={c.range}
+                        disabled={controlsDisabled}
+                        value={range}
+                        onChange={event => selectRange(Number(event.target.value))}
+                    >
+                        {RANGES.map(id => <option key={id} value={id}>{rangeLabel(Number(id))}</option>)}
+                    </select>}
                 </div>
-                {view !== 'preview' && stats && <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+                {stats && <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
                     <div>
-                        <p className="text-2xl font-bold tabular-nums tracking-tight sm:text-3xl">{series.formatValue(stats.latest.close)}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">{c.latest} · {macroDate(stats.latest.date, lang)}</p>
+                        <p className="text-2xl font-bold tabular-nums tracking-tight sm:text-3xl">{overview?.value ?? series.formatValue(stats.latest.close)}</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400">{overview?.period ?? `${c.latest} · ${macroDate(stats.latest.date, lang)}`}</p>
                     </div>
                     <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                        {c.lowest} <span className="font-semibold text-slate-700 dark:text-slate-200">{series.formatValue(stats.low)}</span>
-                        <span className="mx-1.5 text-slate-300 dark:text-slate-600">·</span>
-                        {c.highest} <span className="font-semibold text-slate-700 dark:text-slate-200">{series.formatValue(stats.high)}</span>
+                        {overview ? overview.comparison : <>
+                            {c.lowest} <span className="font-semibold text-slate-700 dark:text-slate-200">{series.formatValue(stats.low)}</span>
+                            <span className="mx-1.5 text-slate-300 dark:text-slate-600">·</span>
+                            {c.highest} <span className="font-semibold text-slate-700 dark:text-slate-200">{series.formatValue(stats.high)}</span>
+                        </>}
                     </p>
                 </div>}
                 {loading ? <div role="status" className="flex h-72 items-center justify-center text-sm text-slate-500"><span className="mr-2 h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-blue-600" />{c.loading}</div>
@@ -169,7 +180,7 @@ export default function MacroHistoryModal({ series, onClose, preview }: { series
                     : <>
                         <div id="macro-history-content">
                             {!filtered.length ? <div className="flex h-64 items-center justify-center text-center text-sm text-slate-500 dark:text-slate-400">{c.empty}</div>
-                                : view === 'preview' ? preview : view === 'chart' ? <MacroSeriesChart points={filtered} label={series.title} formatValue={series.formatValue} formatAxis={series.formatAxis} />
+                                : overview ? overview.chart : view === 'chart' ? <MacroSeriesChart points={filtered} label={series.title} formatValue={series.formatValue} formatAxis={series.formatAxis} />
                                     : <div className="space-y-4"><div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"><DataTable variant="compact"><thead><tr><th className="text-left">{c.date}</th><th className="text-right">{c.value} ({series.unit})</th><th className="text-right">{c.change}</th></tr></thead><tbody className="divide-y divide-slate-100 dark:divide-slate-800">{rows.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map(point => <tr key={point.date}><td className="whitespace-nowrap text-slate-500 dark:text-slate-400">{macroDate(point.date, lang)}</td><td className="text-right font-medium">{series.formatValue(point.close)}</td><td className="text-right text-slate-500 dark:text-slate-400">{point.change === null ? '—' : `${point.change > 0 ? '+' : ''}${series.formatValue(point.change)}`}</td></tr>)}</tbody></DataTable></div><Pagination page={currentPage} totalPages={totalPages} onPageChange={setPage} /></div>}
                         </div>
                         {points.length > 0 && <p className="text-xs text-slate-400 dark:text-slate-500">{c.available}: {macroDate(points[0].date, lang)} – {macroDate(points.at(-1)!.date, lang)}</p>}
