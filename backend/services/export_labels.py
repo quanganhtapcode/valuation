@@ -51,7 +51,7 @@ _NAMES = {
     "ldr": ("Tỷ lệ cho vay trên tiền gửi", "Loan-to-deposit ratio"),
     "loans_growth": ("Tăng trưởng tín dụng", "Loan growth"),
     "deposit_growth": ("Tăng trưởng tiền gửi", "Deposit growth"),
-    "date": ("Ngày quan sát", "Observation date"),
+    "date": ("Ngày", "Observation date"),
     "tradingDate trading_date time": ("Ngày giao dịch", "Trading date"),
     "open open_vnd": ("Giá mở cửa", "Opening price"),
     "high high_vnd": ("Giá cao nhất", "High price"),

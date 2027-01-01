@@ -1,0 +1,115 @@
+import type { Lang } from '@/lib/i18n/translations';
+import { dataLang } from '@/lib/i18n/localePath';
+
+type Text = Record<Lang, string>;
+type Example = Record<string, string | number | null>;
+
+/** One entry of /exports/catalog. */
+export type Dataset = {
+    id: string;
+    name: { vi: string; en: string };
+    note: { vi: string; en: string };
+    available: boolean;
+    dated: boolean;
+    symbols: boolean;
+    require_symbols: boolean;
+    source: string;
+    standard_columns: string[];
+    labels: Record<string, { vi: string; en: string }>;
+    examples: { standard?: Example };
+    first_date: string | null;
+    last_date: string | null;
+    rows: number | null;
+    rows_last_year: number | null;
+    options: { symbol: string; name: { vi: string; en: string } }[];
+};
+
+const GROUPS: { name: Text; ids: string[] }[] = [
+    { name: { vi: 'Giá', en: 'Prices', cn: '价格' }, ids: ['adjusted-prices', 'stock-prices', 'index-prices'] },
+    { name: { vi: 'Định giá', en: 'Valuation', cn: '估值' }, ids: ['daily-ratios', 'index-valuations', 'screener'] },
+    { name: { vi: 'Doanh nghiệp', en: 'Companies', cn: '公司' }, ids: ['companies', 'hose-boards', 'news-events'] },
+    { name: { vi: 'Khác', en: 'Other', cn: '其他' }, ids: ['foreign-flow', 'market-breadth', 'fund-nav', 'macro-prices'] },
+];
+
+/** The datasets by group; one the page does not know yet joins the last group. */
+export function datasetGroups(catalog: Dataset[], lang: Lang) {
+    const known = GROUPS.flatMap(group => group.ids);
+    const extra = catalog.filter(item => !known.includes(item.id));
+    return GROUPS.map((group, index) => ({
+        name: group.name[lang],
+        items: [
+            ...group.ids.flatMap(id => catalog.find(item => item.id === id) ?? []),
+            ...(index === GROUPS.length - 1 ? extra : []),
+        ],
+    })).filter(group => group.items.length);
+}
+
+const SUMMARIES: Record<string, Text> = {
+    'adjusted-prices': { vi: 'Giá mở, cao, thấp, đóng cửa và khối lượng theo ngày.', en: 'Daily open, high, low, close and volume.', cn: '每日开高低收和成交量。' },
+    'stock-prices': { vi: 'Giá đúng như đã khớp trên sàn ngày hôm đó, chưa tính chia tách và cổ tức.', en: 'Prices as traded on the day, before splits and dividends.', cn: '当日实际成交价格，未计入拆股和分红。' },
+    'index-prices': { vi: 'Điểm số và thanh khoản theo ngày của VN-Index, VN30, HNX và UPCoM.', en: 'Daily levels and turnover of VN-Index, VN30, HNX and UPCoM.', cn: 'VN-Index、VN30、HNX 和 UPCoM 的每日点位和成交。' },
+    'daily-ratios': { vi: 'P/E và P/B của từng cổ phiếu qua từng ngày.', en: 'P/E and P/B of each stock, day by day.', cn: '每只股票每日的 P/E 和 P/B。' },
+    'index-valuations': { vi: 'P/E, P/B và điểm số VN-Index theo ngày.', en: 'Daily P/E, P/B and level of VN-Index.', cn: 'VN-Index 每日的 P/E、P/B 和点位。' },
+    screener: { vi: 'Giá, vốn hóa, P/E, ROE và tăng trưởng mới nhất của mọi cổ phiếu.', en: 'Latest price, market cap, P/E, ROE and growth of every stock.', cn: '所有股票的最新价格、市值、P/E、ROE 和增长。' },
+    companies: { vi: 'Tên, sàn niêm yết và ngành ICB 4 cấp của từng doanh nghiệp.', en: 'Name, exchange and four-level ICB sector of each company.', cn: '每家公司的名称、交易所和四级 ICB 行业。' },
+    'hose-boards': { vi: 'Cổ phiếu HOSE thuộc bảng PRIME hay STANDARD.', en: 'Whether each HOSE stock is on the PRIME or STANDARD board.', cn: '每只 HOSE 股票属于 PRIME 还是 STANDARD 板块。' },
+    'news-events': { vi: 'Ngày và tiêu đề tin tức, cổ tức, sự kiện của từng mã.', en: 'Dates and headlines of news, dividends and events by stock.', cn: '每只股票的新闻、分红和事件的日期与标题。' },
+    'foreign-flow': { vi: 'Khối ngoại mua bán toàn thị trường theo từng phút.', en: 'Foreign buying and selling across the market, minute by minute.', cn: '全市场外资买卖，按分钟统计。' },
+    'market-breadth': { vi: 'Mỗi ngày có bao nhiêu mã nằm trên đường EMA50.', en: 'How many stocks are above their EMA50 each day.', cn: '每日有多少股票高于 EMA50。' },
+    'fund-nav': { vi: 'Giá trị tài sản ròng theo ngày của các quỹ mở.', en: 'Daily net asset value of open-end funds.', cn: '开放式基金的每日净值。' },
+    'macro-prices': { vi: 'GDP, CPI, lãi suất, tiền tệ, thương mại, lao động; thêm Fed, hàng hóa, tỷ giá và chứng khoán thế giới.', en: 'GDP, CPI, interest rates, money, trade and jobs, plus the Fed, commodities, exchange rates and world stock indexes.', cn: 'GDP、CPI、利率、货币、贸易、就业，以及美联储利率、大宗商品、汇率和全球股指。' },
+};
+// Short names for the buttons, where the group already gives the context.
+const SHORT_NAMES: Record<string, Text> = {
+    'adjusted-prices': { vi: 'Cổ phiếu (đã điều chỉnh)', en: 'Stocks (adjusted)', cn: '股票（复权）' },
+    'stock-prices': { vi: 'Cổ phiếu (chưa điều chỉnh)', en: 'Stocks (unadjusted)', cn: '股票（未复权）' },
+    'index-prices': { vi: 'Chỉ số', en: 'Indices', cn: '指数' },
+    'daily-ratios': { vi: 'P/E, P/B cổ phiếu', en: 'Stock P/E, P/B', cn: '股票 P/E、P/B' },
+    'index-valuations': { vi: 'P/E, P/B VN-Index', en: 'VN-Index P/E, P/B', cn: 'VN-Index P/E、P/B' },
+    screener: { vi: 'Bộ lọc cổ phiếu', en: 'Stock screener', cn: '选股器' },
+    companies: { vi: 'Danh mục và ngành', en: 'Directory and sectors', cn: '名录与行业' },
+    'hose-boards': { vi: 'Bảng PRIME / STANDARD', en: 'PRIME / STANDARD boards', cn: 'PRIME / STANDARD 板块' },
+    'news-events': { vi: 'Tin tức và sự kiện', en: 'News and events', cn: '新闻与事件' },
+    'foreign-flow': { vi: 'Khối ngoại', en: 'Foreign flow', cn: '外资' },
+    'market-breadth': { vi: 'Độ rộng EMA50', en: 'EMA50 breadth', cn: 'EMA50 广度' },
+    'fund-nav': { vi: 'NAV quỹ mở', en: 'Fund NAV', cn: '基金净值' },
+    'macro-prices': { vi: 'Vĩ mô, vàng, dầu, tỷ giá', en: 'Macro, gold, oil, FX', cn: '宏观、黄金、原油、汇率' },
+};
+export const datasetShortName = (item: Dataset, lang: Lang) => SHORT_NAMES[item.id]?.[lang] ?? datasetName(item, lang);
+
+export const datasetSummary = (item: Dataset, lang: Lang) => SUMMARIES[item.id]?.[lang] ?? '';
+
+// The API names datasets and columns in Vietnamese and English only.
+const NAMES_CN: Record<string, string> = {
+    'index-valuations': 'VNINDEX 估值与价格', 'index-prices': '市场指数历史', 'stock-prices': '股票价格（未复权）', 'adjusted-prices': '股票价格（复权）', 'daily-ratios': '股票每日 P/E、P/B',
+    companies: '公司与行业名录', 'hose-boards': 'HOSE 板块分类（PRIME / STANDARD）', screener: '选股器最新快照', 'foreign-flow': '外资分钟级交易', 'macro-prices': '越南宏观与国际价格',
+    'news-events': '公司新闻与事件', 'fund-nav': '基金净值历史', 'market-breadth': 'EMA50 以上市场广度',
+};
+export const datasetName = (item: Dataset, lang: Lang) => (lang === 'cn' && NAMES_CN[item.id]) || item.name[dataLang(lang)];
+
+// Only these notes say something the summary does not.
+const NOTES_CN: Record<string, string> = {
+    'hose-boards': '所有在 HOSE 上市的股票；筛选 board = PRIME 即为主板（Prime Board）。',
+    'adjusted-prices': '已按拆股和分红复权，与图表一致。每周六早上更新。每次新的复权都会改变历史价格，请重新下载完整序列，不要与旧文件拼接。',
+    'macro-prices': '每个代码的单位不同。季度 GDP 数据在 2021、2024 和 2026 年更改了计算方法和价格基准，请勿跨这些年份比较数值。',
+};
+export const datasetNote = (item: Dataset, lang: Lang) => !NOTES_CN[item.id] ? '' : lang === 'cn' ? NOTES_CN[item.id] : item.note[lang];
+
+const COLUMNS_CN: Record<string, string> = {
+    symbol: '股票代码', date: '日期', pe: '市盈率（P/E）', pb: '市净率（P/B）',
+    open_vnd: '开盘价', high_vnd: '最高价', low_vnd: '最低价', close_vnd: '收盘价', close: '收盘值',
+    open_points: '开盘点位', high_points: '最高点位', low_points: '最低点位', close_points: '收盘点位',
+    ema50_points: '50 日指数移动平均', change_points: '点位变动', change_pct: '当日涨跌幅',
+    volume: '成交量', value_vnd: '成交额', quality_status: '数据质量状态',
+    name: '公司越南语名称', name_en: '公司英文名称', exchange: '交易所', board: 'HOSE 上市板块',
+    price_vnd: '市场价格', market_cap_vnd: '市值',
+    pe_ttm: '过去 12 个月 P/E', pb_ttm: '过去 12 个月 P/B', roe_ttm_pct: '过去 12 个月 ROE',
+    net_margin_pct: '净利率', gross_margin_pct: '毛利率', revenue_yoy_pct: '营收同比增长',
+    npatmi_yoy_qm1_pct: '上一季度归母净利润同比增长', sector: '行业越南语名称', sector_en: '行业英文名称',
+    minute: '交易分钟', buy_volume: '外资买入量', sell_volume: '外资卖出量', buy_value_vnd: '外资买入额', sell_value_vnd: '外资卖出额',
+    event_type: '事件类型', published_date: '发布日期', title: '标题', nav: '基金净值',
+    above_count: '高于 EMA50 的股票数', total_count: '股票总数', above_pct: '高于 EMA50 的股票占比',
+    ...Object.fromEntries([1, 2, 3, 4].flatMap(level => [[`icb_code${level}`, `ICB ${level} 级行业代码`], [`icb_name${level}`, `ICB ${level} 级行业名称`]])),
+};
+export const columnLabel = (item: Dataset, column: string, lang: Lang) =>
+    (lang === 'cn' && COLUMNS_CN[column]) || item.labels[column]?.[dataLang(lang)] || column;

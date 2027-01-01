@@ -60,5 +60,5 @@ class ExportLanguageTests(unittest.TestCase):
                             self.assertIn(f"{label} [close_vnd]", header)
                         else:
                             book = load_workbook(content, read_only=True)
-                            self.assertIn(("close_vnd", label), list(book["Field Dictionary"].values))
+                            self.assertIn((f"{label} (VND)", "close_vnd"), list(book.worksheets[1].values))
                             book.close()

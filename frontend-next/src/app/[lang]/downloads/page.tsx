@@ -306,7 +306,9 @@ export default function DownloadsPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-xl bg-slate-50 p-4 dark:bg-slate-950"><span className="text-sm text-slate-500">{scopeText} · {fromYear}–{toYear} · {selectedTables.length} {c.tables}<small className="mt-1 block">{sourceText}</small></span><button onClick={download} disabled={!canDownload || excelBlocked || status === 'loading' || originalStatus === 'loading'} className="rounded-lg bg-teal-700 w-full px-6 py-3 text-sm font-bold text-white disabled:opacity-50 sm:w-auto">{status === 'loading' ? <ExportStatus lang={lang} progress={progress} /> : status === 'done' ? `✓ ${c.done}` : `↓ ${c.create}`}</button></div>{(status === 'loading' || originalStatus === 'loading') && progress && <p role="status" className="p-4 text-sm text-slate-500">{c.keepOpen}</p>}{message && <p role="alert" className="p-4 text-sm text-rose-600">{message}</p>}
             </section>
         </div><aside className="h-fit space-y-4 lg:sticky lg:top-28"><section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{c.summary}</p><dl className="mt-4 space-y-3 text-sm"><div className="flex justify-between gap-3"><dt className="text-slate-500">{c.scope}</dt><dd className="text-right font-semibold">{scopeText}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.period}</dt><dd>{fromYear}–{toYear}</dd></div><div className="flex justify-between"><dt className="text-slate-500">{c.tables}</dt><dd>{selectedTables.length}/{TABLES.length}</dd></div></dl></section>{!useVietcap && <section className="rounded-xl border border-slate-200 p-5 dark:border-slate-800"><b>{c.original}</b><p className="mt-2 text-xs leading-5 text-slate-500">{c.originalHint}</p><button onClick={downloadOriginal} disabled={!originalSymbols.length || overExcelLimit || originalStatus === 'loading' || status === 'loading'} className="mt-4 w-full rounded-lg border border-teal-500 px-3 py-2.5 text-sm font-semibold text-teal-700 disabled:opacity-50 dark:text-teal-300">{originalStatus === 'loading' ? <ExportStatus lang={lang} progress={progress} /> : originalSymbols.length > 1 ? c.many : c.one}</button></section>}</aside></div>}
-        {downloadKind === 'market' && <div role="tabpanel" id="downloads-panel-market" aria-labelledby="downloads-tab-market"><MarketDownloads lang={lang} /></div>}
+        {downloadKind === 'market' && <div role="tabpanel" id="downloads-panel-market" aria-labelledby="downloads-tab-market"><MarketDownloads lang={lang} tickers={tickers} /></div>}
+        {/* The reference describes the financial files; market data explains itself in its form. */}
+        {downloadKind === 'financials' && <>
         <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
             {TAB_IDS.map((id) => (
                 <div key={id}>
@@ -326,6 +328,7 @@ export default function DownloadsPage() {
             ))}
         </div>
         <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">{localizedCopy[lang].app_lang_downloads_page.stockMetricSourceVietcapWithSSI}</p>
+        </>}
     </div></div>;
 }
 

@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 """Fetch daily historical prices for FX pairs and commodities into SQLite.
 
-Direct Yahoo Finance symbols (have full history):
-  USDVND=X  EURVND=X  USDJPY=X  USDCNY=X
-  BZ=F  SI=F  ZR=F  GC=F
-
 Derived VND pairs (computed from USD crosses + USDVND):
   JPYVND=X  = USDVND / USDJPY
   CNYVND=X  = USDVND / USDCNY
@@ -21,6 +17,7 @@ import json
 import logging
 import sqlite3
 import time
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -31,18 +28,14 @@ logger = logging.getLogger(__name__)
 
 # Fetched directly from Yahoo Finance
 _DIRECT_SYMBOLS = [
-    'USDVND=X', 'EURVND=X',
-    'USDJPY=X', 'USDCNY=X',
-    'BZ=F', 'SI=F', 'ZR=F', 'GC=F',
+    'USDVND=X', 'EURVND=X', 'USDJPY=X', 'USDCNY=X', 'EURUSD=X', 'USDTHB=X', 'USDKRW=X', 'USDSGD=X', 'DX-Y.NYB',
+    'BZ=F', 'CL=F', 'NG=F', 'GC=F', 'SI=F', 'HG=F', 'ALI=F', 'HRC=F',
+    'ZR=F', 'ZC=F', 'ZS=F', 'ZW=F', 'KC=F', 'SB=F', 'CT=F',
+    '^TNX', '^IRX', '^VIX', '^GSPC', '^IXIC', '^DJI', '^N225', '^HSI', '000001.SS', '^KS11',
 ]
 
-# This database also holds long economic series owned by other fetchers.
-_STORED_SYMBOLS = (
-    'USDVND=X', 'EURVND=X', 'CNYVND=X', 'JPYVND=X',
-    'BZ=F', 'SI=F', 'ZR=F', 'GC=F',
-)
-
-PRUNE_DAYS = 3 * 365
+# ``--range all`` loads history from here; daily runs then only refresh the last years.
+HISTORY_START = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
 
 YAHOO_HEADERS = {
     'User-Agent': (
@@ -99,12 +92,25 @@ def _normalize_unit_change(rows: list[tuple[str, float]]) -> list[tuple[str, flo
     return rows
 
 
+def _drop_glitches(rows: list[tuple[str, float]]) -> list[tuple[str, float]]:
+    """Drop exchange rates off by over 10% from the days around them, such as USD/VND at 189."""
+    kept = []
+    for index, (date, close) in enumerate(rows):
+        around = sorted(value for _, value in rows[max(0, index - 3):index + 4])
+        middle = around[len(around) // 2]
+        if middle * 0.9 <= close <= middle * 1.1:
+            kept.append((date, close))
+        else:
+            logger.info('Dropped glitch %s %s', date, close)
+    return kept
+
+
 def fetch_history(symbol: str, range_str: str = '3y') -> dict[str, float]:
     """Return {date_str: close} for a symbol, with unit-change normalization."""
-    url = (
-        f'https://query1.finance.yahoo.com/v8/finance/chart/{symbol}'
-        f'?interval=1d&range={range_str}'
-    )
+    # Yahoo answers range=max with monthly bars, so the whole history is asked for by dates.
+    window = (f'period1={int(HISTORY_START.timestamp())}&period2={int(time.time())}'
+              if range_str == 'all' else f'range={range_str}')
+    url = f'https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(symbol)}?interval=1d&{window}'
     req = urllib.request.Request(url, headers=YAHOO_HEADERS)
     try:
         with urllib.request.urlopen(req, timeout=15) as resp:
@@ -123,8 +129,9 @@ def fetch_history(symbol: str, range_str: str = '3y') -> dict[str, float]:
             date_str = dt.datetime.fromtimestamp(ts, tz=market_tz).strftime('%Y-%m-%d')
             pairs.append((date_str, round(float(c), 6)))
         pairs = _normalize_unit_change(pairs)
-        out = dict(pairs)
-        return out
+        if symbol.endswith('=X'):
+            pairs = _drop_glitches(pairs)
+        return dict(pairs)
     except Exception as exc:
         logger.warning('fetch_history %s: %s', symbol, exc)
         return {}
@@ -143,7 +150,7 @@ def derive_vnd_cross(
     return result
 
 
-# ── Upsert / prune ───────────────────────────────────────────────────────────
+# ── Upsert ───────────────────────────────────────────────────────────
 
 def upsert(
     conn: sqlite3.Connection,
@@ -154,7 +161,7 @@ def upsert(
 ) -> int:
     if not rows:
         return 0
-    if replace_window and symbol in _STORED_SYMBOLS and len(rows) > 1:
+    if replace_window and len(rows) > 1:
         # FX dates used to be stored in UTC. Replace this source window so
         # shifted weekend observations do not remain beside corrected dates.
         conn.execute(
@@ -169,23 +176,12 @@ def upsert(
     return len(rows)
 
 
-def prune(conn: sqlite3.Connection) -> None:
-    """Prune only FX/commodity history managed by this job."""
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=PRUNE_DAYS)).strftime('%Y-%m-%d')
-    placeholders = ', '.join('?' for _ in _STORED_SYMBOLS)
-    conn.execute(
-        f'DELETE FROM macro_prices WHERE symbol IN ({placeholders}) AND date < ?',
-        (*_STORED_SYMBOLS, cutoff),
-    )
-    conn.commit()
-
-
 # ── Main ──────────────────────────────────────────────────────────────────────
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument('--db', default='data/sqlite/macro_history.sqlite')
-    parser.add_argument('--range', default='3y', dest='range_str')
+    parser.add_argument('--range', default='3y', dest='range_str', help="Yahoo range, or 'all' for the whole history")
     parser.add_argument('--workers', type=int, default=4)
     args = parser.parse_args()
 
@@ -204,8 +200,7 @@ def main() -> None:
             logger.info('  %-12s  %d rows', sym, len(rows))
             time.sleep(0.1)
 
-    # Upsert direct symbols (skip helper cross-rate symbols)
-    for sym in ('USDVND=X', 'EURVND=X', 'BZ=F', 'SI=F', 'ZR=F', 'GC=F'):
+    for sym in _DIRECT_SYMBOLS:
         n = upsert(conn, sym, fetched.get(sym, {}), replace_window=sym.endswith('VND=X'))
         logger.info('  %-12s  %d rows upserted', sym, n)
 
@@ -216,7 +211,6 @@ def main() -> None:
         n = upsert(conn, derived_sym, derived, replace_window=True)
         logger.info('  %-12s  %d rows upserted (derived)', derived_sym, n)
 
-    prune(conn)
     conn.close()
     logger.info('Done.')
 

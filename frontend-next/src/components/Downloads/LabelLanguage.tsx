@@ -13,15 +13,15 @@ export default function LabelLanguage({ lang, value, onChange, format, market }:
     const copy = localizedCopy[lang].components_Downloads_LabelLanguage;
     const hint = format === 'csv' ? (market ? copy.csvMarket : copy.csv) : format === 'xlsx' ? copy.xlsx : copy.dta;
     return (
-        <label className="block text-sm font-medium">
+        <label className={`text-sm font-medium ${market ? 'flex flex-wrap items-center gap-2' : 'block'}`}>
             {copy.title}
-            <select className="mt-2 block h-10 w-full rounded-lg border border-slate-300 bg-white px-3 dark:border-slate-700 dark:bg-slate-950"
+            <select className={`h-10 rounded-lg border border-slate-300 bg-white px-3 dark:border-slate-700 dark:bg-slate-950 ${market ? '' : 'mt-2 block w-full'}`}
                 value={value} onChange={event => onChange(event.target.value)}>
                 {market && format === 'csv' && <option value="">{copy.codesOnly}</option>}
                 <option value="vi">Tiếng Việt</option>
                 <option value="en">English</option>
             </select>
-            {value && <small className="mt-1 block text-slate-500">{hint}</small>}
+            {value && <small className={`block text-slate-500 ${market ? 'font-normal' : 'mt-1'}`}>{hint}</small>}
         </label>
     );
 }

@@ -1,101 +1,138 @@
 'use client';
 
-
-import { dataLang } from '@/lib/i18n/localePath';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import LabelLanguage from '@/components/Downloads/LabelLanguage';
-import { localizedCopy } from '@/lib/i18n/copy';
-import { apiFetch } from '@/lib/api/fetch';
-
+import { columnLabel, type Dataset, datasetGroups, datasetNote, datasetShortName, datasetSummary } from '@/components/Downloads/marketDatasets';
+import SymbolPicker, { splitSymbols } from '@/components/Downloads/SymbolPicker';
+import SegmentedControl from '@/components/ui/SegmentedControl';
 import { apiUrl } from '@/lib/api/core';
+import { apiFetch } from '@/lib/api/fetch';
 import { downloadExport, ExportError } from '@/lib/exportJob';
+import { localizedCopy } from '@/lib/i18n/copy';
+import { dataLang, locales } from '@/lib/i18n/localePath';
 import type { Lang } from '@/lib/i18n/translations';
-import { translations } from '@/lib/i18n/translations';
 
-import { FormEvent, useEffect, useRef, useState } from 'react';
+type Ticker = { symbol: string; name: string; en_name?: string };
+type Format = 'csv' | 'xlsx' | 'dta';
 
-type Dataset = {
-    id: string;
-    name: { vi: string; en: string };
-    note: { vi: string; en: string };
-    available: boolean;
-    dated: boolean;
-    symbols: boolean;
-    require_symbols: boolean;
-    source: string;
-    columns: string[];
-    standard_columns?: string[];
+const MAX_ROWS = 100_000;
+// The default dataset: what most people come for.
+const FIRST_DATASET = 'adjusted-prices';
+const field = 'h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950';
+const pill = (active: boolean) => `rounded-lg border px-3 py-1.5 text-sm ${active
+    ? 'border-teal-500 bg-teal-50 font-semibold text-teal-800 dark:bg-teal-950/40 dark:text-teal-200'
+    : 'border-slate-200 text-slate-600 hover:border-teal-500 dark:border-slate-700 dark:text-slate-300'}`;
+const linkButton = 'text-xs font-semibold text-teal-700 dark:text-teal-400';
+
+const yearsBefore = (day: string, years: number) => {
+    const date = new Date(`${day}T00:00:00Z`);
+    date.setUTCFullYear(date.getUTCFullYear() - years);
+    date.setUTCDate(date.getUTCDate() + 1);
+    return date.toISOString().slice(0, 10);
 };
 
-// The catalogue API names its datasets in Vietnamese and English only.
-const NAMES_CN: Record<string, string> = {
-    'index-valuations': 'VNINDEX 估值与价格', 'index-prices': '市场指数历史', 'stock-prices': '股票价格（未复权）', 'adjusted-prices': '股票价格（复权）', 'daily-ratios': '股票每日 P/E、P/B',
-    companies: '公司与行业名录', 'hose-boards': 'HOSE 板块分类（PRIME / STANDARD）', screener: '选股器最新快照', 'foreign-flow': '外资分钟级交易', 'macro-prices': '越南宏观与国际价格',
-    'news-events': '公司新闻与事件', 'fund-nav': '基金净值历史', 'market-breadth': 'EMA50 以上市场广度',
-};
-const NOTES_CN: Record<string, string> = {
-    'hose-boards': '所有在 HOSE 上市的股票；筛选 board = PRIME 即为主板（Prime Board）。',
-    'stock-prices': 'Vietcap 原始 OHLC，可能与图表上的复权价格不同。保留来源单位；空白单元格表示数据缺失。',
-    'adjusted-prices': '已按拆股和分红复权，与图表一致。每周六早上更新。每次新的复权都会改变历史价格，请重新下载完整序列，不要与旧文件拼接。',
-    'macro-prices': 'ECONOMICS:... 代码为 TradingView 经济指标；其他代码为 Yahoo Finance 价格/汇率。单位因代码而异。',
-};
-const datasetName = (item: Dataset, lang: Lang) => (lang === 'cn' && NAMES_CN[item.id]) || item.name[dataLang(lang)];
-const datasetNote = (item: Dataset, lang: Lang) => lang !== 'cn' ? item.note[lang]
-    : NOTES_CN[item.id] ?? (NAMES_CN[item.id] ? '保留来源的原始数值和单位；空白单元格表示数据缺失。' : item.note.en);
+function Row({ title, children }: { title: string; children: ReactNode }) {
+    return (
+        <div className="grid gap-2 px-4 py-4 sm:px-5 md:grid-cols-[130px_minmax(0,1fr)] md:gap-5">
+            <h2 className="text-sm font-semibold md:pt-1.5">{title}</h2>
+            <div className="min-w-0">{children}</div>
+        </div>
+    );
+}
 
-// Excel history is exported one year at a time; the oldest series starts in 1960.
-const CURRENT_YEAR = new Date().getFullYear();
-const EXCEL_YEARS = Array.from({ length: CURRENT_YEAR - 1960 + 1 }, (_, index) => CURRENT_YEAR - index);
-
-export default function MarketDownloads({ lang }: { lang: Lang }) {
+/** Market data as one compact query form: dataset, period, symbols, variables, file. */
+export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers: Ticker[] }) {
     const copy = localizedCopy[lang].components_Downloads_MarketDownloads;
+    const locale = locales[lang];
     const [catalog, setCatalog] = useState<Dataset[]>([]);
-    const [datasetId, setDatasetId] = useState('index-valuations');
+    const [datasetId, setDatasetId] = useState(FIRST_DATASET);
     const [from, setFrom] = useState('');
     const [to, setTo] = useState('');
-    const [symbols, setSymbols] = useState('');
+    const [year, setYear] = useState(0);
+    const [query, setQuery] = useState('');
+    const [everySymbol, setEverySymbol] = useState(false);
+    const [skipped, setSkipped] = useState<string[]>([]);
+    const [format, setFormat] = useState<Format>('csv');
     const [labelLang, setLabelLang] = useState<string>(dataLang(lang));
-    const [format, setFormat] = useState('csv');
     const [csvLabels, setCsvLabels] = useState('');
-    const [excelYear, setExcelYear] = useState(() => new Date(Date.now() - 14 * 86_400_000).getFullYear()); // early January still has no data
-    const [standard, setStandard] = useState(true);
     const [busy, setBusy] = useState(false);
     const [message, setMessage] = useState('');
     const [failed, setFailed] = useState(false);
     const [retry, setRetry] = useState(0);
-    const requestRef = useRef<AbortController | null>(null);
-    const dataset = catalog.find(item => item.id === datasetId);
-    const byYear = format === 'xlsx' && Boolean(dataset?.dated);
-    const useStandard = standard && Boolean(dataset?.standard_columns);
-    const columns = useStandard ? dataset?.standard_columns : dataset?.columns;
-    const inputClass = 'mt-2 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-950';
+    const request = useRef<AbortController | null>(null);
 
     useEffect(() => {
         const controller = new AbortController();
         apiFetch(apiUrl('/exports/catalog'), { signal: controller.signal, cache: 'no-store' })
             .then(async response => {
                 if (!response.ok) throw new Error();
-                const payload = await response.json() as { datasets: Dataset[] };
+                const { datasets } = await response.json() as { datasets: Dataset[] };
                 if (controller.signal.aborted) return;
-                setCatalog(payload.datasets);
-                setDatasetId(payload.datasets.find(item => item.available)?.id ?? 'index-valuations');
+                setCatalog(datasets);
+                if (!datasets.find(item => item.id === FIRST_DATASET)?.available) {
+                    setDatasetId(datasets.find(item => item.available)?.id ?? FIRST_DATASET);
+                }
                 setFailed(false);
             })
             .catch(() => { if (!controller.signal.aborted) setFailed(true); });
         return () => controller.abort();
     }, [retry]);
-    useEffect(() => () => requestRef.current?.abort(), []);
+    useEffect(() => () => request.current?.abort(), []);
 
-    async function download(event: FormEvent) {
-        event.preventDefault();
-        if (!dataset?.available || busy) return;
+    const dataset = catalog.find(item => item.id === datasetId);
+    const options = useMemo(() => {
+        if (!dataset?.symbols) return [];
+        if (!dataset.options.length) return tickers.map(item => ({ symbol: item.symbol, name: (lang !== 'vi' && item.en_name) || item.name }));
+        return dataset.options.map(({ symbol, name }) => ({ symbol, name: name[dataLang(lang)] }));
+    }, [dataset, lang, tickers]);
+
+    if (!dataset) {
+        return <section className="rounded-xl border border-slate-200 bg-white p-5 text-sm dark:border-slate-800 dark:bg-slate-900">
+            {failed
+                ? <p role="alert" className="text-rose-600">{copy.catalogError} <button type="button" className="underline" onClick={() => setRetry(value => value + 1)}>{copy.retry}</button></p>
+                : <p role="status" className="text-slate-500">{copy.loading}</p>}
+        </section>;
+    }
+
+    const showDate = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString(locale, { timeZone: 'UTC' });
+    const columns = dataset.standard_columns;
+    const examples = dataset.examples.standard ?? {};
+    const example = (column: string) => typeof examples[column] === 'number' ? examples[column].toLocaleString(locale, { maximumFractionDigits: 2 }) : examples[column] ?? '–';
+    const chosen = columns.filter(column => !skipped.includes(column));
+    const symbols = splitSymbols(query);
+    const all = everySymbol && !dataset.require_symbols;
+    const byYear = format === 'xlsx' && dataset.dated;
+    const lastYear = Number(dataset.last_date?.slice(0, 4));
+    const firstYear = Number(dataset.first_date?.slice(0, 4));
+    const excelYear = Math.min(Math.max(year || lastYear, firstYear), lastYear);
+    const period = byYear ? String(excelYear) : !dataset.dated ? copy.snapshot
+        : !from && !to ? copy.allDates : `${from ? showDate(from) : '…'} – ${to ? showDate(to) : '…'}`;
+    const missingSymbols = dataset.symbols && !all && !symbols.length;
+    // Every symbol: judge by the size of the last year, as earlier years hold fewer rows.
+    const end = to || dataset.last_date || '';
+    const years = byYear ? 1 : from ? Math.max(0, (Date.parse(end) - Date.parse(from)) / 86_400_000 + 1) / 365 : Infinity;
+    const estimate = !dataset.symbols || all ? Math.min(dataset.rows ?? 0, years === Infinity ? Infinity : Math.round((dataset.rows_last_year ?? 0) * years)) : 0;
+    const tooMany = estimate > MAX_ROWS;
+    const ready = dataset.available && !missingSymbols && symbols.length <= 50 && chosen.length > 0 && !tooMany && !(from && to && from > to);
+
+    const choose = (id: string) => {
+        setDatasetId(id); setFrom(''); setTo(''); setYear(0); setQuery('');
+        // Small datasets fit in one file, so nobody has to list symbols first.
+        setEverySymbol((catalog.find(item => item.id === id)?.rows ?? Infinity) <= MAX_ROWS);
+        setSkipped([]); setMessage('');
+    };
+    const toggle = (column: string) => setSkipped(value => value.includes(column) ? value.filter(item => item !== column) : [...value, column]);
+
+    async function download() {
+        if (!dataset || !ready || busy) return;
         const controller = new AbortController();
-        requestRef.current = controller;
+        request.current = controller;
         setBusy(true);
         setMessage('');
-        const params = new URLSearchParams({ dataset: dataset.id, format });
+        const params = new URLSearchParams({ dataset: dataset.id, format, layout: 'standard' });
         const labels = format === 'csv' ? csvLabels : labelLang;
         if (labels) params.set('label_lang', labels);
-        if (useStandard) params.set('layout', 'standard');
+        if (chosen.length < columns.length) params.set('columns', chosen.join(','));
         if (byYear) {
             params.set('from', `${excelYear}-01-01`);
             params.set('to', `${excelYear}-12-31`);
@@ -103,69 +140,102 @@ export default function MarketDownloads({ lang }: { lang: Lang }) {
             if (from) params.set('from', from);
             if (to) params.set('to', to);
         }
-        if (dataset.symbols && symbols.trim()) params.set('symbols', symbols.trim().toUpperCase());
+        if (dataset.symbols && !all) params.set('symbols', symbols.join(','));
         try {
-            const { rows: count } = await downloadExport('market', params, controller.signal);
-            setMessage(count ? copy.downloadedRows.replace('{count}', count.toLocaleString(translations[lang].overview.locale)) : copy.downloadedDataset);
+            const { rows } = await downloadExport('market', params, controller.signal);
+            setMessage(rows ? copy.rows.replace('{count}', rows.toLocaleString(locale)) : copy.done);
         } catch (error) {
             if (controller.signal.aborted) return;
             const errors: Record<number, string> = { 400: copy.badFilters, 404: copy.noMatch, 413: copy.tooLarge, 429: copy.limit };
-            setMessage(errors[error instanceof ExportError ? error.status : 0] ?? copy.downloadUnavailablePleaseTryAgain);
+            setMessage(errors[error instanceof ExportError ? error.status : 0] ?? copy.error);
         } finally {
             if (!controller.signal.aborted) setBusy(false);
         }
     }
 
-    return <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 md:p-7">
-        <h2 className="text-xl font-bold">{copy.marketData}</h2>
-        <p className="mt-2 text-sm text-slate-500">{copy.downloadPricesValuationsCompaniesFundsAnd}</p>
-        {failed ? <p role="alert" className="mt-4 text-sm text-rose-600">{copy.couldNotLoadTheCatalog} <button type="button" className="underline" onClick={() => setRetry(value => value + 1)}>{copy.retry}</button></p> : !catalog.length ? <p role="status" className="mt-4 text-sm text-slate-500">{copy.loadingDatasets}</p> : <form onSubmit={download} className="mt-5 space-y-5">
-            <fieldset disabled={busy} className="space-y-5 disabled:opacity-70">
-                <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_180px]">
-                    <label className="text-sm font-medium">{copy.dataset}<select className={inputClass} value={datasetId} onChange={event => { setDatasetId(event.target.value); setSymbols(''); setMessage(''); }}>
-                        {catalog.map(item => <option key={item.id} value={item.id} disabled={!item.available}>{datasetName(item, lang)}{item.available ? '' : (copy.unavailable)}</option>)}
-                    </select></label>
-                    <label className="text-sm font-medium">{copy.format}<select className={inputClass} value={format} onChange={event => setFormat(event.target.value)}><option value="csv">CSV (UTF-8)</option><option value="xlsx">Excel (.xlsx)</option><option value="dta">Stata (.dta)</option></select></label>
-                </div>
-                <LabelLanguage market lang={lang} format={format} value={format === 'csv' ? csvLabels : labelLang}
-                    onChange={value => { (format === 'csv' ? setCsvLabels : setLabelLang)(value); setMessage(''); }} />
-                {dataset?.standard_columns && <label className="block text-sm font-medium">
-                    {copy.layout}
-                    <select className={inputClass} value={standard ? 'standard' : 'raw'} onChange={event => { setStandard(event.target.value === 'standard'); setMessage(''); }}>
-                        <option value="standard">{copy.standard}</option>
-                        <option value="raw">{copy.raw}</option>
-                    </select>
-                </label>}
-                {byYear && <label className="block text-sm font-medium">{copy.excelYear}
-                    <select className={inputClass} value={excelYear} onChange={event => { setExcelYear(+event.target.value); setMessage(''); }}>
-                        {EXCEL_YEARS.map(year => <option key={year} value={year}>{year}</option>)}
-                    </select>
-                    <span className="mt-2 block text-xs font-normal text-slate-500">{copy.excelYearNote}</span>
-                </label>}
-                {dataset?.dated && !byYear && <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="text-sm font-medium">{copy.from}<input type="date" className={inputClass} value={from} max={to || undefined} onChange={event => setFrom(event.target.value)} /></label>
-                    <label className="text-sm font-medium">{copy.to}<input type="date" className={inputClass} value={to} min={from || undefined} onChange={event => setTo(event.target.value)} /></label>
-                </div>}
-                {dataset?.symbols && <label className="block text-sm font-medium">{copy.symbolsSeparatedByCommas}{dataset.require_symbols ? ' *' : (copy.blankForAll)}
-                    <input className={inputClass} value={symbols} required={dataset.require_symbols} maxLength={1300} placeholder={dataset.id === 'index-prices' ? 'VNINDEX, VN30, HNXIndex' : dataset.id === 'fund-nav' ? 'DCDS, VESAF' : dataset.id === 'macro-prices' ? '^GSPC, GC=F, CL=F' : 'FPT, VCB, HPG'} onChange={event => setSymbols(event.target.value)} />
-                </label>}
-                {dataset && <div className="rounded-lg bg-slate-50 p-4 text-sm dark:bg-slate-950">
-                    <p><b>{copy.source}</b>{dataset.source}</p>
-                    <p className="mt-1 text-slate-500">{useStandard
-                        ? copy.standardNote
-                        : datasetNote(dataset, lang)} {byYear ? '' : dataset.dated ? (copy.leaveDatesBlankForAllAvailable) : (copy.latestSnapshotNotAHistoricalSeries)}</p>
-                    {useStandard && dataset.id === 'stock-prices' && <p className="mt-1">
-                        {copy.unadjusted}
-                    </p>}
-                    {useStandard && ['macro-prices', 'hose-boards', 'adjusted-prices'].includes(dataset.id) && <p>{datasetNote(dataset, lang)}</p>}
-                    <details className="mt-3"><summary className="cursor-pointer font-medium">{copy.exportedColumns}</summary><p className="mt-2 break-words font-mono text-xs text-slate-500">{columns?.join(', ')}</p></details>
-                </div>}
-                <div className="flex flex-wrap items-center gap-4">
-                    <button type="submit" disabled={!dataset?.available} className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white disabled:opacity-50">{busy ? (copy.preparing) : (copy.downloadMarketData)}</button>
-                    <p className="text-xs text-slate-500">{copy.upTo100000RowsPer}</p>
-                </div>
+    const ranges: [string, string][] = dataset.last_date ? [
+        [copy.allDates, ''], [copy.lastYear, yearsBefore(dataset.last_date, 1)],
+        ...[3, 5].map((count): [string, string] => [copy.lastYears.replace('{count}', String(count)), yearsBefore(dataset.last_date!, count)]),
+    ] : [];
+    const symbolText = all ? copy.everything : symbols.length > 3 ? `${symbols.length} ${copy.symbolCount}` : symbols.join(', ');
+    const problem = tooMany ? copy.tooMany.replace('{count}', estimate.toLocaleString(locale)) : missingSymbols ? copy.noSymbols : !chosen.length ? copy.noVariables : '';
+    return (
+        <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+            <fieldset disabled={busy} onChange={() => setMessage('')} onClick={() => setMessage('')} className="min-w-0 divide-y divide-slate-200 dark:divide-slate-800">
+                <Row title={copy.dataset}>
+                    <div className="space-y-2">
+                        {datasetGroups(catalog, lang).map(group => (
+                            <div key={group.name} role="group" aria-label={group.name} className="gap-3 sm:flex">
+                                <span className="block w-24 shrink-0 pb-1 text-xs text-slate-500 sm:pt-2">{group.name}</span>
+                                <div className="flex flex-wrap gap-2">
+                                    {group.items.map(item => (
+                                        <button key={item.id} type="button" aria-pressed={item.id === datasetId} disabled={!item.available}
+                                            title={item.available ? undefined : copy.unavailable} onClick={() => choose(item.id)}
+                                            className={`${pill(item.id === datasetId)} disabled:opacity-40`}>{datasetShortName(item, lang)}</button>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                    <p className="mt-3 text-sm text-slate-500">{datasetSummary(dataset, lang)} {datasetNote(dataset, lang)}</p>
+                </Row>
+                {dataset.dated && <Row title={copy.dates}>
+                    {byYear ? <div className="flex flex-wrap items-center gap-3">
+                        <select aria-label={copy.excelYear} className={`${field} w-28`} value={excelYear} onChange={event => setYear(+event.target.value)}>
+                            {Array.from({ length: lastYear - firstYear + 1 }, (_, index) => lastYear - index).map(value => <option key={value}>{value}</option>)}
+                        </select>
+                        <span className="text-xs text-slate-500">{copy.excelYearNote}</span>
+                    </div> : <div className="flex flex-wrap items-center gap-2">
+                        {ranges.map(([label, start]) => {
+                            const active = from === start && !to;
+                            return <button key={label} type="button" aria-pressed={active} onClick={() => { setFrom(start); setTo(''); }} className={pill(active)}>{label}</button>;
+                        })}
+                        <span className="flex items-center gap-2">
+                            <input type="date" aria-label={copy.from} className={field} value={from} min={dataset.first_date ?? undefined} max={to || dataset.last_date || undefined} onChange={event => setFrom(event.target.value)} />
+                            –
+                            <input type="date" aria-label={copy.to} className={field} value={to} min={from || dataset.first_date || undefined} max={dataset.last_date ?? undefined} onChange={event => setTo(event.target.value)} />
+                        </span>
+                    </div>}
+                    {!byYear && dataset.first_date && dataset.last_date && <p className="mt-2 text-xs text-slate-500">{copy.available.replace('{first}', showDate(dataset.first_date)).replace('{last}', showDate(dataset.last_date))}</p>}
+                </Row>}
+                {dataset.symbols && <Row title={copy.symbols}>
+                    <div className="flex flex-wrap items-start gap-3">
+                        {!dataset.require_symbols && <SegmentedControl ariaLabel={copy.symbols} value={all ? 'all' : 'pick'} onChange={value => setEverySymbol(value === 'all')}
+                            options={[{ id: 'pick', label: copy.pick }, { id: 'all', label: copy.everything }]} />}
+                        {!all && <div className="min-w-[240px] max-w-xl flex-1"><SymbolPicker value={query} onChange={setQuery} options={options} label={copy.symbols} hint={copy.symbolHint} unknownText={copy.unknown} /></div>}
+                    </div>
+                </Row>}
+                <Row title={copy.variables}>
+                    <div className="grid gap-x-5 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
+                        {columns.map(column => (
+                            <label key={column} title={`${column} · ${copy.example}: ${example(column)}`} className="flex min-w-0 cursor-pointer items-start gap-2 text-sm">
+                                <input type="checkbox" className="mt-1 shrink-0 accent-teal-600" checked={!skipped.includes(column)} onChange={() => toggle(column)} />
+                                <span className="min-w-0">{columnLabel(dataset, column, lang)}</span>
+                            </label>
+                        ))}
+                    </div>
+                    <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                        <button type="button" className={linkButton} onClick={() => setSkipped(chosen.length === columns.length ? columns : [])}>{chosen.length === columns.length ? copy.clear : copy.selectAll}</button>
+                        {copy.units}
+                    </p>
+                </Row>
+                <Row title={copy.output}>
+                    <div className="flex flex-wrap items-start gap-x-5 gap-y-3">
+                        <SegmentedControl ariaLabel={copy.output} value={format} onChange={setFormat}
+                            options={[{ id: 'csv', label: 'CSV', hint: copy.csv }, { id: 'xlsx', label: 'Excel', hint: copy.xlsx }, { id: 'dta', label: 'Stata', hint: copy.dta }]} />
+                        <LabelLanguage market lang={lang} format={format} value={format === 'csv' ? csvLabels : labelLang} onChange={format === 'csv' ? setCsvLabels : setLabelLang} />
+                    </div>
+                </Row>
             </fieldset>
-            {message && <p role="status" className="text-sm" aria-live="polite">{message}</p>}
-        </form>}
-    </section>;
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-xl bg-slate-50 px-4 py-3 dark:bg-slate-950 sm:px-5">
+                <div className="min-w-0 flex-1 text-sm">
+                    {problem ? <p role="status" className="text-amber-700 dark:text-amber-300">{problem}</p>
+                        : <p className="text-slate-500">{[datasetShortName(dataset, lang), period, ...(dataset.symbols ? [symbolText] : []), `${copy.source}: ${dataset.source}`].join(' · ')}</p>}
+                    {message && <p role="status" aria-live="polite" className="mt-1 font-medium">{message}</p>}
+                </div>
+                <button type="button" onClick={download} disabled={!ready || busy}
+                    className="w-full rounded-lg bg-teal-700 px-6 py-2.5 text-sm font-bold text-white disabled:opacity-50 sm:w-auto">{busy ? copy.preparing : copy.download}</button>
+            </div>
+        </div>
+    );
 }

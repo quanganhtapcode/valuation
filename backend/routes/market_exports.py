@@ -7,17 +7,19 @@ import logging
 import os
 import re
 import sqlite3
+import time
 from dataclasses import dataclass
 from functools import partial
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
 from flask import Blueprint, jsonify, request, send_file
-from openpyxl import Workbook
 
 from backend.db import db_file
-from backend.services.export_labels import language, localized, variable_labels
+from backend.services.export_labels import LABELS, language, localized
+from backend.services.macro_names import MACRO_SERIES
+from backend.services.market_workbook import write_market_workbook
 from backend.services.stata_export import write_stata
 from backend.market_standard import projection, select_columns
 from backend.db import read_connection
@@ -92,8 +94,8 @@ DATASETS = {
         'time',
         'symbol',
         True,
-        note_vi='OHLC gốc từ kho Vietcap; có thể khác giá đã điều chỉnh trên biểu đồ. Giữ nguyên đơn vị nguồn; ô trống là dữ liệu chưa có.',
-        note_en='Raw Vietcap OHLC may differ from adjusted chart prices. Original source units; blank cells indicate missing data.',
+        note_vi='Giá khớp lệnh gốc, chưa tính chia tách và cổ tức nên có thể khác biểu đồ. Ô trống là chưa có dữ liệu.',
+        note_en='Prices as traded, before splits and dividends, so they may differ from the chart. A blank cell means no data.',
     ),
     'adjusted-prices': Dataset(
         'Giá cổ phiếu (đã điều chỉnh)',
@@ -121,7 +123,7 @@ DATASETS = {
         'Company and sector directory',
         partial(db_file, "company"),
         'companies',
-        'ticker,organ_name,en_organ_name,floor,icb_code1,icb_name1,icb_code2,icb_name2,icb_code3,icb_name3,icb_code4,icb_name4,fetched_at',
+        'ticker,organ_name,en_organ_name,floor,icb_code1,icb_name1,icb_code2,icb_name2,icb_code3,icb_name3,icb_code4,icb_name4',
         symbol_column='ticker',
     ),
     'hose-boards': Dataset(
@@ -129,7 +131,7 @@ DATASETS = {
         'HOSE boards (PRIME / STANDARD)',
         partial(db_file, "company"),
         'hose_board_list',
-        'ticker,board,organ_name,en_organ_name,icb_name3,fetched_at',
+        'ticker,board,organ_name,en_organ_name,icb_name3',
         symbol_column='ticker',
         note_vi='Mọi cổ phiếu niêm yết trên HOSE; lọc cột board = PRIME để lấy Bảng Chính.',
         note_en='Every share listed on HOSE; filter board = PRIME for the Prime Board.',
@@ -139,7 +141,7 @@ DATASETS = {
         'Latest stock screener snapshot',
         partial(db_file, "screening"),
         'screening_data',
-        'ticker,exchange,marketPrice,marketCap,accumulatedVolume,accumulatedValue,dailyPriceChangePercent,ttmPe,ttmPb,ttmRoe,netMargin,grossMargin,revenueGrowthYoy,npatmiGrowthYoyQm1,viSector,enSector,fetched_at',
+        'ticker,exchange,marketPrice,marketCap,accumulatedVolume,accumulatedValue,dailyPriceChangePercent,ttmPe,ttmPb,ttmRoe,netMargin,grossMargin,revenueGrowthYoy,npatmiGrowthYoyQm1,viSector,enSector',
         symbol_column='ticker',
     ),
     'foreign-flow': Dataset(
@@ -158,9 +160,9 @@ DATASETS = {
         'symbol,date,close',
         'date',
         'symbol',
-        source='Yahoo Finance / TradingView',
-        note_vi='Mã ECONOMICS:... là chỉ tiêu kinh tế từ TradingView; các mã khác là giá/FX từ Yahoo Finance. Đơn vị tùy từng mã.',
-        note_en='ECONOMICS:... symbols are TradingView economic indicators; other symbols are Yahoo Finance prices/FX. Units vary by symbol.',
+        source='TradingView, Yahoo Finance, FireAnt, Algolab, AriStock',
+        note_vi='Mỗi mã có đơn vị riêng. Các chuỗi GDP theo quý đổi cách tính và gốc giá vào 2021, 2024 và 2026, nên đừng so sánh giá trị qua các mốc đó. Chỉ số giá (CPI, PPI) cũng có lúc đổi năm gốc.',
+        note_en='Each symbol has its own unit. The quarterly GDP series change method and price base in 2021, 2024 and 2026, so do not compare levels across those years. Price indexes (CPI, PPI) are also rebased at times.',
     ),
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
@@ -192,25 +194,123 @@ DATASETS = {
 }
 
 
-def _available(dataset: Dataset) -> bool:
+# The row shown as an example of each column; other datasets show their latest row.
+EXAMPLE_SYMBOLS = {
+    'index-prices': 'VNINDEX', 'macro-prices': 'ECONOMICS:VNCPI', 'fund-nav': 'DCDS',
+}
+# Codes people cannot be expected to know, so the page lists them.
+LISTED_SYMBOLS = {
+    'index-prices': "SELECT DISTINCT symbol, '' FROM market_index_history",
+    'macro-prices': "SELECT DISTINCT symbol, '' FROM macro_prices",
+    'fund-nav': "SELECT symbol, coalesce(json_extract(metadata, '$.name'), '') FROM funds"
+                " WHERE symbol IN (SELECT symbol FROM fund_nav)",
+}
+# Datasets whose own note matters to someone reading the file.
+EXPLAINED = {'macro-prices', 'adjusted-prices', 'stock-prices', 'hose-boards'}
+CATALOG_SECONDS = 600
+_catalog: tuple[float, list[dict]] = (0.0, [])
+
+
+def standard_columns(ds: Dataset) -> dict[str, str]:
+    columns = projection(ds.table, ds.fields)
+    # The exchange column already says this in a cleaner form.
+    columns.pop('source_listing_code', None)
+    # The source writes 0 where a ratio is missing or earnings are negative.
+    for name in {'pe', 'pb', 'pe_ttm', 'pb_ttm'} & set(columns):
+        columns[name] = f'NULLIF({columns[name]}, 0)'
+    if ds.table == 'valuation_history':
+        # Both hold the same index level.
+        columns['close_points'] = f"coalesce({columns['close_points']}, {columns.pop('vnindex_points')})"
+    return columns
+
+
+def column_labels(ds: Dataset, fields) -> dict[str, tuple[str, str]]:
+    """{field: (Vietnamese, English)}; a macro series has values rather than closing prices."""
+    labels = {field: LABELS[field] for field in fields}
+    if ds.table == 'macro_prices' and 'close' in labels:
+        labels['close'] = ('Giá trị', 'Value')
+    return labels
+
+
+def _details(key: str, ds: Dataset) -> dict:
+    """What a dataset holds right now: coverage, size, one example row and its symbols."""
+    result = {'available': False, 'first_date': None, 'last_date': None, 'rows': None, 'rows_last_year': None, 'examples': {}, 'options': []}
     try:
-        with read_connection(dataset.path(), timeout=1) as conn:
-            # A dataset is offered only when the actual schema and rows exist.
-            return conn.execute(f'SELECT {dataset.columns} FROM {dataset.table} LIMIT 1').fetchone() is not None
+        with read_connection(ds.path(), timeout=1) as conn:
+            where, params = '', []
+            if ds.symbol_column:
+                where, params = f' WHERE {ds.symbol_column} = ?', [EXAMPLE_SYMBOLS.get(key, 'FPT')]
+            order = f' ORDER BY {ds.date_column} DESC' if ds.date_column else ''
+            standard = standard_columns(ds)
+            layouts = (('raw', ds.columns, ds.fields), ('standard', select_columns(standard), list(standard)))
+            for layout, columns, names in layouts:
+                query = f'SELECT {columns} FROM {ds.table}'
+                row = (conn.execute(f'{query}{where}{order} LIMIT 1', params).fetchone()
+                       or conn.execute(f'{query} LIMIT 1').fetchone())
+                if row is None:
+                    return result
+                result['examples'][layout] = dict(zip(names, tuple(row)))
+            if ds.date_column:
+                # Two queries, so each can use the index.
+                for name, function in (('first_date', 'min'), ('last_date', 'max')):
+                    value = conn.execute(f'SELECT {function}({ds.date_column}) FROM {ds.table}').fetchone()[0]
+                    result[name] = str(value)[:10]
+            if not ds.require_symbols:
+                result['rows'] = conn.execute(f'SELECT count(*) FROM {ds.table}').fetchone()[0]
+                if ds.date_column:
+                    start = date.fromisoformat(result['last_date']) - timedelta(days=365)
+                    result['rows_last_year'] = conn.execute(
+                        f'SELECT count(*) FROM {ds.table} WHERE {ds.date_column} > ?', [start.isoformat()]).fetchone()[0]
+            if key in LISTED_SYMBOLS:
+                result['options'] = [
+                    {'symbol': symbol, 'name': dict(zip(('vi', 'en'), MACRO_SERIES.get(symbol, (name, name))))}
+                    for symbol, name in conn.execute(LISTED_SYMBOLS[key])
+                ]
+                if key == 'macro-prices':  # Vietnam first, as listed in MACRO_SERIES
+                    order = {symbol: place for place, symbol in enumerate(MACRO_SERIES)}
+                    result['options'].sort(key=lambda option: order.get(option['symbol'], len(order)))
+            result['available'] = True
     except (sqlite3.Error, OSError):
-        return False
+        logger.warning('Market dataset unavailable: %s', key)
+    return result
+
+
+def _datasets() -> list[dict]:
+    global _catalog
+    built, datasets = _catalog
+    if datasets and time.monotonic() - built < CATALOG_SECONDS:
+        return datasets
+    datasets = []
+    for key, ds in DATASETS.items():
+        standard = list(standard_columns(ds))
+        datasets.append({
+            'id': key, 'name': {'vi': ds.vi, 'en': ds.en}, **_details(key, ds),
+            'standard_columns': standard, 'columns': ds.fields,
+            'labels': {field: dict(zip(('vi', 'en'), pair)) for field, pair in column_labels(ds, (*ds.fields, *standard)).items()},
+            'dated': bool(ds.date_column), 'symbols': bool(ds.symbol_column), 'require_symbols': ds.require_symbols,
+            'source': ds.source, 'note': {'vi': ds.note_vi, 'en': ds.note_en},
+        })
+    # A database being replaced should not hide its dataset for ten minutes.
+    if all(item['available'] for item in datasets):
+        _catalog = (time.monotonic(), datasets)
+    return datasets
 
 
 @market_exports_bp.get('/catalog')
 def catalog():
-    return jsonify({'max_rows': MAX_ROWS, 'datasets': [
-        {'id': key, 'name': {'vi': ds.vi, 'en': ds.en}, 'available': _available(ds),
-         'standard_columns': list(projection(ds.table, ds.fields)),
-         'columns': ds.fields, 'dated': bool(ds.date_column),
-         'symbols': bool(ds.symbol_column), 'require_symbols': ds.require_symbols,
-         'source': ds.source, 'note': {'vi': ds.note_vi, 'en': ds.note_en}}
-        for key, ds in DATASETS.items()
-    ]})
+    return jsonify({'max_rows': MAX_ROWS, 'datasets': _datasets()})
+
+
+def export_columns(dataset: Dataset, args) -> dict[str, str]:
+    """{column in the file: SQL expression}, limited to ``columns`` when given."""
+    layout = args.get('layout', 'raw')
+    if layout not in ('raw', 'standard'):
+        raise ValueError('Unknown export layout')
+    columns = standard_columns(dataset) if layout == 'standard' else {name: name for name in dataset.fields}
+    wanted = {name for name in args.get('columns', '').split(',') if name}
+    if wanted - set(columns):
+        raise ValueError('Unknown column')
+    return {name: sql for name, sql in columns.items() if not wanted or name in wanted}
 
 
 def export_query(dataset: Dataset, args) -> tuple[str, list]:
@@ -247,13 +347,7 @@ def export_query(dataset: Dataset, args) -> tuple[str, list]:
         where.append(f'{dataset.symbol_column} COLLATE NOCASE IN ({",".join("?" for _ in symbols)})')
         params.extend(symbols)
     order = ','.join(column for column in (dataset.symbol_column, dataset.date_column) if column)
-    layout = args.get('layout', 'raw')
-    if layout not in ('raw', 'standard'):
-        raise ValueError('Unknown export layout')
-    columns = dataset.columns
-    if layout == 'standard':
-        columns = select_columns(projection(dataset.table, dataset.fields))
-    sql = f'SELECT {columns} FROM {dataset.table}'
+    sql = f'SELECT {select_columns(export_columns(dataset, args))} FROM {dataset.table}'
     if where:
         sql += ' WHERE ' + ' AND '.join(where)
     if order:
@@ -287,6 +381,16 @@ def export_market_route():
     return deliver_export('market')
 
 
+def series_names(dataset_id: str, dataset: Dataset) -> dict[str, tuple[str, str]] | None:
+    """Name and unit of symbols that mean little by themselves."""
+    if dataset_id == 'macro-prices':
+        return {symbol: (localized(vi, en), localized(*unit)) for symbol, (vi, en, unit) in MACRO_SERIES.items()}
+    if dataset_id == 'fund-nav':
+        with read_connection(dataset.path()) as conn:
+            return {symbol: (name, '') for symbol, name in conn.execute(LISTED_SYMBOLS[dataset_id])}
+    return None
+
+
 def export_market():
     dataset_id = request.args.get('dataset', '')
     dataset = DATASETS.get(dataset_id)
@@ -314,18 +418,9 @@ def export_market():
     if len(rows) > MAX_ROWS:
         return jsonify({'error': f'The selection exceeds {MAX_ROWS:,} rows. Narrow the date range or symbols; no data was truncated.'}), 413
     standard = request.args.get('layout') == 'standard'
-    fields = list(projection(dataset.table, dataset.fields)) if standard else dataset.fields
-    labels = variable_labels(fields)
-    note = localized(dataset.note_vi, dataset.note_en)
-    if standard:
-        note = ("Percentages use percentage points (1 = 1%). Blank cells mean missing data. "
-                "VND values use dong. Symbols are uppercase. HSX is HOSE.")
-        if dataset_id == 'stock-prices':
-            note += " Unadjusted OHLC. Filter quality_status = ok for validated rows."
-        elif dataset_id == 'adjusted-prices':
-            note += " Adjusted OHLC; past prices change after each new adjustment. Filter quality_status = ok for validated rows."
-        elif dataset_id == 'macro-prices':
-            note += " Units vary by instrument."
+    fields = list(export_columns(dataset, request.args))
+    symbols = [item.strip().upper() for item in request.args.get('symbols', '').split(',') if item.strip()]
+    labels = {field: localized(*pair) for field, pair in column_labels(dataset, fields).items()}
     output = io.BytesIO()
     if fmt == 'dta':
         write_stata(output, fields, rows, labels=labels)
@@ -334,33 +429,28 @@ def export_market():
         text = io.StringIO(newline='')
         writer = csv.writer(text)
         writer.writerow([f'{labels[f]} [{f}]' for f in fields] if 'label_lang' in request.args else fields)
-        writer.writerows(tuple(safe_cell(v) for v in row) for row in rows)
+        # Six decimals drop floating-point noise such as 1701.950494448491.
+        writer.writerows(tuple(round(v, 6) if standard and isinstance(v, float) else safe_cell(v) for v in row) for row in rows)
         output.write(text.getvalue().encode('utf-8-sig'))
         mimetype = 'text/csv'
     else:
-        book = Workbook(write_only=True)
-        sheet = book.create_sheet('Data')
-        sheet.append(fields)
-        for row in rows:
-            sheet.append([safe_cell(v) for v in row])
-        dictionary = book.create_sheet('Field Dictionary')
-        dictionary.column_dimensions['A'].width = 32
-        dictionary.column_dimensions['B'].width = 85
-        dictionary.append([localized('Mã cột', 'Field code'), localized('Nhãn', 'Display label')])
-        for field in fields:
-            dictionary.append([field, labels[field]])
-        notes = book.create_sheet('About')
-        for row in [('Dataset', localized(dataset.vi, dataset.en)), ('Source', dataset.source),
-                    ('Exported at (UTC)', datetime.now(timezone.utc).isoformat()),
-                    ('Rows', len(rows)), ('Filters', request.query_string.decode('utf-8', errors='replace')),
-                    ('Note', note)]:
-            notes.append([safe_cell(v) for v in row])
-        book.save(output)
+        write_market_workbook(
+            output, title=localized(dataset.vi, dataset.en), source=dataset.source,
+            note=localized(dataset.note_vi, dataset.note_en) if dataset_id in EXPLAINED else localized(
+                'Ô trống là chưa có dữ liệu.', 'A blank cell means no data.'),
+            fields=fields, labels=labels, rows=rows, symbols=symbols, series=series_names(dataset_id, dataset),
+        )
         mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     output.seek(0)
-    prefix = dataset_id + ('-standard' if standard else '')
+    parts = [dataset_id]
+    if symbols:
+        parts.append('-'.join(re.sub(r'[^A-Z0-9]+', '', symbol) for symbol in symbols) if len(symbols) <= 5 else f'{len(symbols)}-symbols')
+    if dataset.date_column:
+        parts.append('_'.join(request.args[key] for key in ('from', 'to') if request.args.get(key)) or 'all')
+    else:
+        parts.append(date.today().isoformat())
     response = send_file(output, mimetype=mimetype, as_attachment=True,
-                         download_name=f'{prefix}-{date.today().isoformat()}.{fmt}')
+                         download_name=f"{'_'.join(parts)}.{fmt}")
     response.headers['Cache-Control'] = 'no-store'
     response.headers['X-Export-Rows'] = str(len(rows))
     return response

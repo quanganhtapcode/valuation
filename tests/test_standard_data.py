@@ -52,10 +52,11 @@ class StandardDataTests(unittest.TestCase):
                     rows = list(csv.reader(io.StringIO(data.decode("utf-8-sig"))))
                 else:
                     book = load_workbook(io.BytesIO(data), read_only=True)
-                    rows = list(book["Data"].values)
+                    rows = list(book.worksheets[0].values)[7:]
                     book.close()
-                self.assertEqual(rows[0][1], "date")
-                self.assertEqual([r[-1] for r in rows[1:]], ["ok", "missing_ohlc", "outside_range"])
+                statuses = ["ok", "missing_ohlc", "outside_range"] if fmt == "csv" else ["Hợp lệ", "Thiếu giá", "Giá ngoài biên độ"]
+                self.assertEqual(rows[0][1], "date" if fmt == "csv" else "Ngày")
+                self.assertEqual([r[-1] for r in rows[1:]], statuses)
                 self.assertIn(rows[2][5], (None, ""))
             sql, args = export_query(dataset, {"symbols": "FPT"})
             self.assertEqual([d[0] for d in self.db.execute(sql, args).description], dataset.fields)

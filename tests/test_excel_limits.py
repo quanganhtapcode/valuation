@@ -43,6 +43,16 @@ class ExcelLimitTests(unittest.TestCase):
     def test_snapshots_need_no_dates(self):
         self.assertTrue(market_exports.excel_range_ok(market_exports.DATASETS["companies"], {}))
 
+    def test_chosen_columns_only(self):
+        companies = market_exports.DATASETS["companies"]
+        args = {"layout": "standard", "columns": "exchange,symbol"}
+        self.assertEqual(list(market_exports.export_columns(companies, args)), ["symbol", "exchange"])
+        everything = market_exports.export_columns(companies, {"layout": "standard"})
+        self.assertFalse({"fetched_at_utc", "source_listing_code"} & set(everything))
+        for bad in ("fetched_at_utc", "symbol;drop"):
+            with self.assertRaises(ValueError):
+                market_exports.export_columns(companies, {"layout": "standard", "columns": bad})
+
 
 if __name__ == "__main__":
     unittest.main()

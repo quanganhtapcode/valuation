@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Refresh TradingView Vietnam economic observations without deleting history."""
+"""Refresh Vietnam and world economic observations without deleting history."""
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 import logging
@@ -16,6 +17,8 @@ import time
 
 import websocket
 
+import macro_sources
+
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DB = ROOT / 'data/sqlite/macro_history.sqlite'
 SYMBOLS = tuple('ECONOMICS:' + code for code in (
@@ -23,7 +26,12 @@ SYMBOLS = tuple('ECONOMICS:' + code for code in (
     'VNGDPA', 'VNGDPPC', 'VNGNP', 'VNGFCF', 'VNCPI', 'VNFI', 'VNCIR',
     'VNGASP', 'VNINTR', 'VNFER', 'VNM2', 'VNDIR', 'VNEXP', 'VNIMP',
     'VNBOT', 'VNFDI', 'VNUR', 'VNWAG', 'VNMW', 'VNPOP', 'VNIPYY', 'VNRSYY',
+    'VNGDG', 'VNCA', 'VNCAG', 'VNM0', 'VNM1', 'VNTA', 'VNED', 'VNPPI', 'VNTOT', 'VNGSP',
+    'USINTR', 'USIRYY', 'USCIR', 'USUR', 'USNFP', 'USGDPQQ',
+    'CNGDPYY', 'CNIRYY', 'CNINTR', 'EUINTR', 'JPINTR', 'KRINTR',
 ))
+DAILY_SYMBOLS = ('TVC:VN05Y', 'TVC:VN10Y', 'FX_IDC:USDVND')
+ALL_SYMBOLS = (*SYMBOLS, *DAILY_SYMBOLS, *macro_sources.SYMBOLS)
 LOGGER = logging.getLogger(__name__)
 
 
@@ -77,7 +85,9 @@ def fetch_series(symbol: str, timeout: float = 30) -> list[tuple[str, float]]:
         send('resolve_symbol', [session, 'sym1', definition])
         # Monthly resolution preserves the original observation dates for monthly,
         # quarterly and annual economics; 12M would shift annual observations.
-        send('create_series', [session, 's1', 's1', 'sym1', '1D' if symbol == 'ECONOMICS:VNINBR' else '1M', 600])
+        send('create_series', [session, 's1', 's1', 'sym1',
+                               '1D' if symbol in ('ECONOMICS:VNINBR', *DAILY_SYMBOLS) else '1M',
+                               6000 if symbol in DAILY_SYMBOLS else 600])
         deadline = time.monotonic() + timeout
         buffer = ''
         bars = []
@@ -124,13 +134,26 @@ def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float
     return sum(date not in existing for date, _ in rows)
 
 
+def fetch_one(symbol: str, timeout: float, retries: int) -> list[tuple[str, float]]:
+    for attempt in range(retries):
+        try:
+            if symbol in macro_sources.SYMBOLS:
+                return macro_sources.fetch(symbol, timeout)
+            return fetch_series(symbol, timeout)
+        except Exception as exc:
+            LOGGER.warning('%s attempt=%d: %s', symbol, attempt + 1, exc)
+            if attempt + 1 == retries:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--db', type=Path, default=DEFAULT_DB)
-    parser.add_argument('--symbols', nargs='+', choices=SYMBOLS, default=SYMBOLS)
+    parser.add_argument('--symbols', nargs='+', choices=ALL_SYMBOLS, default=ALL_SYMBOLS)
     parser.add_argument('--timeout', type=float, default=30)
     parser.add_argument('--retries', type=int, default=3)
-    parser.add_argument('--delay', type=float, default=1.0)
+    parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
@@ -141,20 +164,17 @@ def main() -> int:
         db.commit()
     failed = []
     try:
-        for symbol in args.symbols:
-            for attempt in range(max(1, args.retries)):
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+            jobs = {pool.submit(fetch_one, symbol, args.timeout, max(1, args.retries)): symbol for symbol in args.symbols}
+            for job in as_completed(jobs):
+                symbol = jobs[job]
                 try:
-                    rows = fetch_series(symbol, args.timeout)
+                    rows = job.result()
                     added = save_series(db, symbol, rows) if db else 0
                     LOGGER.info('%s points=%d latest=%s new=%d dry_run=%s', symbol, len(rows), rows[-1][0], added, args.dry_run)
-                    break
                 except Exception as exc:
-                    LOGGER.warning('%s attempt=%d: %s', symbol, attempt + 1, exc)
-                    if attempt + 1 >= max(1, args.retries):
-                        failed.append(symbol)
-                    else:
-                        time.sleep(2)
-            time.sleep(max(0, args.delay))
+                    LOGGER.warning('%s not updated: %s', symbol, exc)
+                    failed.append(symbol)
     finally:
         if db:
             db.close()

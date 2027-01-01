@@ -139,7 +139,7 @@ Không xóa alias trong cùng đợt chuyển đổi. Trước khi bỏ một UR
 
 ## Tải dữ liệu thị trường
 
-`GET /api/exports/catalog` trả danh mục bộ dữ liệu, cột, nguồn, khả năng lọc ngày/mã và `available` dựa trên dữ liệu thực tế. Không có đường dẫn database hoặc SQL trong response.
+`GET /api/exports/catalog` trả danh mục bộ dữ liệu, cột, nguồn, khả năng lọc ngày/mã và `available` dựa trên dữ liệu thực tế. Mỗi bộ có `labels` (ý nghĩa từng cột), `examples` (một dòng mẫu), `first_date`, `last_date`, `rows` và `options` (danh sách mã với chỉ số, quỹ, vĩ mô); các giá trị này được giữ 10 phút. Không có đường dẫn database hoặc SQL trong response.
 
 `GET /api/exports/market` xuất CSV UTF-8 có BOM hoặc Excel, với các query:
 
@@ -148,12 +148,13 @@ Không xóa alias trong cùng đợt chuyển đổi. Trước khi bỏ một UR
 | `dataset` | Một ID trong danh mục bên dưới |
 | `format` | `csv` (mặc định) hoặc `xlsx` |
 | `from`, `to` | Ngày ISO `YYYY-MM-DD`, bao gồm cả ngày cuối; chỉ dùng cho dữ liệu lịch sử. Với `format=xlsx`, bắt buộc có cả hai và khoảng ngày tối đa một năm |
+| `columns` | Các cột cần lấy, cách nhau bằng dấu phẩy; bỏ trống để lấy tất cả. Tên cột theo `layout` đang dùng |
 | `symbols` | Tối đa 50 mã, cách nhau bằng dấu phẩy; bắt buộc cho `stock-prices` |
 
 Các ID: `index-valuations`, `index-prices`, `stock-prices`, `daily-ratios`, `companies`, `hose-boards`, `screener`, `foreign-flow`, `macro-prices`, `news-events`, `fund-nav`, `market-breadth`. `companies`, `hose-boards` và `screener` là bản mới nhất; không nhận bộ lọc ngày. `foreign-flow` là giao dịch toàn thị trường theo phút, không phải từng cổ phiếu. `macro-prices` chứa chuỗi Yahoo Finance và các mã `ECONOMICS:...` từ TradingView. Độ phủ phụ thuộc dữ liệu đã thu thập; không tự gọi nguồn ngoài hoặc nội suy để lấp ô trống.
 
 Ví dụ: `/api/exports/market?dataset=stock-prices&symbols=FPT,VCB&from=2026-01-01&to=2026-10-23&format=xlsx`.
 
-Giới hạn 100.000 dòng/tệp và giới hạn lượt tải hiện hành. Vượt số dòng, hoặc tải Excel quá một năm, trả HTTP 413 và yêu cầu thu hẹp bộ lọc; không trả file bị cắt. HTTP 404 khi không có dòng phù hợp, 400 khi bộ lọc sai và 503 khi kho dữ liệu chưa sẵn sàng. Thành công có `X-Export-Rows`, `Content-Disposition` và `Cache-Control: no-store`. Excel có sheet `Data` và `About` (nguồn, bộ lọc, số dòng, thời điểm xuất). Các chuỗi có thể bị hiểu là công thức bảng tính được bảo vệ; giá trị số giữ nguyên.
+Giới hạn 100.000 dòng/tệp và giới hạn lượt tải hiện hành. Vượt số dòng, hoặc tải Excel quá một năm, trả HTTP 413 và yêu cầu thu hẹp bộ lọc; không trả file bị cắt. HTTP 404 khi không có dòng phù hợp, 400 khi bộ lọc sai và 503 khi kho dữ liệu chưa sẵn sàng. Thành công có `X-Export-Rows`, `Content-Disposition` và `Cache-Control: no-store`. Excel trình bày như file báo cáo tài chính: thông tin chung ở đầu sheet, tên cột ở hàng 8, và một sheet mô tả cột. Để đọc bằng chương trình, hãy dùng CSV hoặc Stata. Các chuỗi có thể bị hiểu là công thức bảng tính được bảo vệ; giá trị số giữ nguyên.
 
 `GET /api/market/index-valuations?snapshot=1&compact=1&timeFrame=1Y` đọc trực tiếp lịch sử VNINDEX trong SQLite, không chờ upstream khi thiếu phiên gần nhất. Response giữ thống kê và độ chính xác, thêm `data_as_of` và `stale`. Lịch sử được cập nhật bởi pipeline định kỳ; giá hiện tại tiếp tục qua quote stream. Snapshot có TTL CDN 5 giây, browser không giữ cache; không có dữ liệu trả 503 `no-store`. Các lời gọi không có `snapshot=1` giữ cơ chế bổ sung OHLC hiện hành.

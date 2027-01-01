@@ -1,6 +1,7 @@
 """Macro economic data route — exchange rates, commodities, and economic indicators."""
 from __future__ import annotations
 
+import json
 import logging
 import math
 import os
@@ -265,9 +266,10 @@ def _read_rates_seed() -> dict:
                        SELECT MAX(date) FROM macro_prices
                        WHERE symbol = current.symbol AND date < current.date
                    )
-               WHERE current.date = (
+               WHERE current.symbol IN (SELECT value FROM json_each(?)) AND current.date = (
                    SELECT MAX(date) FROM macro_prices WHERE symbol = current.symbol
-               )'''
+               )''',
+            (json.dumps([*_FX_SYMBOLS, *_COMMODITY_SYMBOLS]),),
         ).fetchall()
         conn.close()
     except Exception as exc:
