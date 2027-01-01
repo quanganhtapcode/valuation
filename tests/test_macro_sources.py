@@ -12,6 +12,7 @@ import macro_bulk
 import macro_history
 import macro_sources
 import macro_standard
+import nso
 import ssi_history
 import vietnam_macro
 from backend.services.macro_detail import PAGES, SSI, Cells
@@ -24,7 +25,7 @@ class MacroSourceTests(unittest.TestCase):
         derived = {"CNYVND=X", "JPYVND=X"}
         symbols = {*vietnam_macro.ALL_SYMBOLS, *macro_bulk.SYMBOLS, *(f"CROSS:{code}VND" for code in CROSS_CURRENCIES),
                    *macro_history._DIRECT_SYMBOLS, *derived}
-        self.assertEqual(symbols - set(PAGES), set(MACRO_SERIES))  # details are named in macro_detail
+        self.assertEqual(symbols - set(PAGES) - set(nso.SYMBOLS), set(MACRO_SERIES))  # details are named in macro_detail
 
     def test_standard_series(self):
         sizes = Counter(series.group for series in SERIES.values())
@@ -34,7 +35,8 @@ class MacroSourceTests(unittest.TestCase):
             self.assertRegex(code, r"^[A-Z0-9_]{3,40}$")
             self.assertTrue(series.vi and series.en, code)
             for symbol, _ in series.sources:
-                self.assertTrue(symbol in MACRO_SERIES or symbol in PAGES or symbol.removeprefix("SSI:") in SSI, symbol)
+                self.assertTrue(symbol in MACRO_SERIES or symbol in PAGES or symbol.removeprefix("SSI:") in SSI
+                                or symbol in nso.SYMBOLS, symbol)
 
     def test_trading_day_of_an_evening_open(self):
         evening = 1798754400  # 31 December 2026, 22:00

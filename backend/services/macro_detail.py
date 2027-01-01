@@ -2,7 +2,8 @@
 
 Their history comes from SSI Research's macro workbook (October 2024), loaded once by
 scripts/fetch/ssi_history.py under ``SSI:<code>``. Where AriStock has the same figure it is the
-main source and goes on after 2024; the rest ends in 2024. Every AriStock page here agreed with
+main source and goes on after 2024. GDP, industrial output and CPI items go on from the reports of the
+statistics office (scripts/fetch/nso.py, ``NSO:<code>``). The rest ends in 2024. Every AriStock page here agreed with
 the workbook on the months both have.
 
 Each line reads ``CODE row [page] | Vietnamese | English``: the row of the workbook sheet and the
@@ -31,7 +32,7 @@ PAGES: dict[str, str] = {}  # AriStock symbol -> page
 LINES: dict[str, list[str]] = {}  # group -> lines for macro_series.GROUPS
 
 
-def _slug(text: str) -> str:
+def slug(text: str) -> str:
     plain = unicodedata.normalize('NFD', text.replace('đ', 'd').replace('Đ', 'D'))
     return re.sub(r'[^a-z0-9]+', '-', ''.join(c for c in plain if not unicodedata.combining(c)).lower()).strip('-')
 
@@ -41,16 +42,16 @@ def _lower(text: str) -> str:
 
 
 def _add(group: str, text: str, sheet: str, dates: int | str, *, code: str = 'VN_{}', frequency: str = 'M', unit: str = 'PCT',
-         vi: str = '{}', en: str = '{}', page: str = '', symbol: str = '', factor: str = '', ssi_factor: str = '', per_quarter: bool = False) -> None:
+         vi: str = '{}', en: str = '{}', page: str = '', symbol: str = '', factor: str = '', ssi_factor: str = '', per_quarter: bool = False, nso: bool = False) -> None:
     for line in text.strip().splitlines():
         spec, name_vi, name_en = [part.strip() for part in line.split('|')]
         short, cell, *pages = spec.split()
         full = code.format(short)
-        sources = []
+        sources = [f'Y:NSO:{full}'] if nso else []
         if pages:
-            slug = _slug(name_vi) if pages[0] == '=' else pages[0]
-            source = f'ARISTOCK:VN-{symbol.format(short) if symbol else (page + slug).upper()}'
-            PAGES[source] = 'vn-' + page + slug
+            ending = slug(name_vi) if pages[0] == '=' else pages[0]
+            source = f'ARISTOCK:VN-{symbol.format(short) if symbol else (page + ending).upper()}'
+            PAGES[source] = 'vn-' + page + ending
             sources.append(f'Y:{source}{factor}')
         if cell != '-':
             SSI[full] = Cells(sheet, dates, int(cell) if cell.isdigit() else cell, per_quarter)
@@ -215,11 +216,11 @@ OTHER {24} | Dịch vụ khác | Other services
 HOUSEHOLDS {25} | Làm thuê trong hộ gia đình | Household employment
 TAX {26} | Thuế sản phẩm trừ trợ cấp | Product taxes less subsidies
 '''
-_add('gdp-growth', _SECTORS.format(*range(53, 80)), OUTPUT, 48, code='VN_GDP_{}_YOY', frequency='Q',
+_add('gdp-growth', _SECTORS.format(*range(53, 80)), OUTPUT, 48, nso=True, code='VN_GDP_{}_YOY', frequency='Q',
      vi='GDP {}, so với cùng kỳ', en='GDP, {}, year over year')
-_add('gdp-ytd', _SECTORS.format(*range(20, 47)), OUTPUT, 15, code='VN_GDP_{}_YTD', frequency='Q',
+_add('gdp-ytd', _SECTORS.format(*range(20, 47)), OUTPUT, 15, nso=True, code='VN_GDP_{}_YTD', frequency='Q',
      vi='GDP {}, lũy kế so với cùng kỳ', en='GDP, {}, year to date against last year')
-_add('gdp-value', 'TOTAL 83 | Tổng GDP | total\n' + _SECTORS.strip().format(*range(87, 114)), OUTPUT, 48, code='VN_GDP_{}_VND', frequency='Q', unit='BN',
+_add('gdp-value', 'TOTAL 83 | Tổng GDP | total\n' + _SECTORS.strip().format(*range(87, 114)), OUTPUT, 48, nso=True, code='VN_GDP_{}_VND', frequency='Q', unit='BN',
      vi='GDP {}, giá hiện hành, trong quý', en='GDP, {}, current prices, in the quarter', per_quarter=True)
 
 _INDUSTRIES = '''
@@ -260,8 +261,8 @@ WATER {33} | Khai thác và cung cấp nước | water supply
 SEWAGE {34} | Thoát nước, xử lý nước thải | sewage
 WASTE {35} | Thu gom, xử lý rác thải, tái chế | waste collection and recycling
 '''
-_add('iip', _INDUSTRIES.format(*range(170, 206)), OUTPUT, 168, code='VN_IIP_{}_YOY', vi='IIP {}, so với cùng kỳ', en='Industrial output, {}, year over year')
-_add('iip-ytd', _INDUSTRIES.format(*range(131, 167)), OUTPUT, 129, code='VN_IIP_{}_YTD', vi='IIP {}, lũy kế so với cùng kỳ',
+_add('iip', _INDUSTRIES.format(*range(170, 206)), OUTPUT, 168, nso=True, code='VN_IIP_{}_YOY', vi='IIP {}, so với cùng kỳ', en='Industrial output, {}, year over year')
+_add('iip-ytd', _INDUSTRIES.format(*range(131, 167)), OUTPUT, 129, nso=True, code='VN_IIP_{}_YTD', vi='IIP {}, lũy kế so với cùng kỳ',
      en='Industrial output, {}, year to date against last year')
 
 _ITEMS = '''
@@ -282,8 +283,8 @@ SCHOOLING {13} | Dịch vụ giáo dục | education services
 CULTURE {14} | Văn hóa, giải trí và du lịch | culture, entertainment and travel
 OTHER {15} | Hàng hóa và dịch vụ khác | other goods and services
 '''
-_add('cpi', _ITEMS.format(*range(25, 41)), SPENDING, 23, code='VN_CPI_{}_YOY', vi='CPI {}, so với cùng kỳ', en='CPI, {}, year over year')
-_add('cpi', _ITEMS.format(*range(45, 61)), SPENDING, 23, code='VN_CPI_{}_WEIGHT', vi='Quyền số CPI {}', en='CPI weight, {}')
+_add('cpi', _ITEMS.format(*range(25, 41)), SPENDING, 23, nso=True, code='VN_CPI_{}_YOY', vi='CPI {}, so với cùng kỳ', en='CPI, {}, year over year')
+_add('cpi', _ITEMS.format(*range(45, 61)), SPENDING, 23, nso=True, code='VN_CPI_{}_WEIGHT', vi='Quyền số CPI {}', en='CPI weight, {}')
 
 _add('tourists', '''
 AIR 109 | đến bằng đường không | by air

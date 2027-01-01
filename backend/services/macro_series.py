@@ -20,9 +20,10 @@ from backend.services.macro_detail import LINES
 from backend.services.macro_names import CROSS_CURRENCIES, ECB_CURRENCIES, MACRO_SERIES
 
 PREFIXES = {'E': 'ECONOMICS:', 'F': 'FIREANT:', 'V': 'ARISTOCK:VN-', 'R': 'ARISTOCK:', 'A': 'ALGO:VN_', 'W': 'WB:', 'P': 'PINK:',
-            'C': 'CROSS:', 'B': 'ECB:', 'S': 'SSI:', 'Y': ''}
+            'C': 'CROSS:', 'B': 'ECB:', 'S': 'SSI:', 'N': 'NSO:', 'Y': ''}
 PROVIDERS = {'ECONOMICS': 'TradingView', 'TVC': 'TradingView', 'FX_IDC': 'TradingView', 'FIREANT': 'FireAnt', 'ARISTOCK': 'AriStock',
-             'ALGO': 'Algolab', 'WB': 'World Bank', 'PINK': 'World Bank', 'ECB': 'ECB', 'SSI': 'SSI Research'}
+             'ALGO': 'Algolab', 'WB': 'World Bank', 'PINK': 'World Bank', 'ECB': 'ECB', 'SSI': 'SSI Research',
+             'NSO': 'Cục Thống kê (NSO)'}
 UNITS = {
     'BN': ('tỷ VND', 'VND billion'), 'MU': ('triệu USD', 'USD million'), 'USD': ('USD', 'USD'), 'VND': ('VND', 'VND'),
     'PCT': ('%', '%'), 'RATE': ('%/năm', '% a year'), 'MP': ('triệu người', 'million people'), 'KP': ('nghìn người', 'thousand people'),

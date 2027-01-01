@@ -21,8 +21,8 @@ from backend.services.macro_series import SERIES, Series, provider  # noqa: E402
 
 LOGGER = logging.getLogger(__name__)
 MAX_DIFFERENCE = 0.03  # between two sources of one series, as a share of its usual size
-# A balance is small next to the trade behind it, so rounding weighs more.
-LOOSER = {'VN_TRADE_BALANCE': 0.1}
+# A balance is small next to the trade behind it, so rounding weighs more. Small sectors are revised more.
+LOOSER = {'VN_TRADE_BALANCE': 0.1, **{f'VN_GDP_{sector}_VND': 0.05 for sector in ('FORESTRY', 'MINING', 'ARTS')}}
 MIN_OVERLAP = 4
 MAX_RATE = 60  # % a year; a source now and then drops the decimal point
 

@@ -131,14 +131,14 @@ class OldSource(ValueError):
     """The answer lacks the newest saved value; nothing to save, and asking again would not help."""
 
 
-def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float]]) -> int:
+def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float]], check_unit: bool = True) -> int:
     if not rows or len(dict(rows)) != len(rows) or any(not math.isfinite(value) for _, value in rows):
         raise ValueError('Invalid or duplicate economic observations')
     existing = dict(db.execute('SELECT date, close FROM macro_prices WHERE symbol=?', (symbol,)))
     ratios = [abs(value / existing[date]) for date, value in rows if date in existing and existing[date] and value]
     if existing and not any(date in existing for date, _ in rows):
         raise ValueError('No overlapping dates; refusing to join incompatible histories')
-    if ratios and not 0.1 <= statistics.median(ratios) <= 10:
+    if check_unit and ratios and not 0.1 <= statistics.median(ratios) <= 10:
         raise ValueError('Possible unit change; refusing to mix incompatible values')
     if existing and rows[-1][0] < max(existing):
         raise OldSource('Source is older than the saved observations')
@@ -206,7 +206,8 @@ def refresh_bulk(db: sqlite3.Connection, name: str) -> bool:
         return False
     for symbol, rows in series.items():
         try:
-            save_series(db, symbol, rows)
+            # A revised growth rate near zero can change tenfold; nso reads its units from the tables.
+            save_series(db, symbol, rows, check_unit=name != 'nso')
         except OldSource:
             pass
         except ValueError as exc:

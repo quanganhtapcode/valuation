@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from backend.services.macro_names import ECB_CURRENCIES  # noqa: E402
 from macro_sources import HEADERS  # noqa: E402
+import nso  # noqa: E402
 
 LOGGER = logging.getLogger(__name__)
 Series = dict[str, list[tuple[str, float]]]
@@ -129,10 +130,15 @@ def fetch_world_bank(saved: Saved) -> Series:
         return dict(pool.map(one, WORLD_BANK.items()))
 
 
+def fetch_nso(saved: Saved) -> Series:
+    return nso.fetch(saved, _get)
+
+
 # Name: (symbols, fetcher, days to wait between two fetches).
 SOURCES = {
     'ecb': (ECB, fetch_ecb, 0),
     'pink-sheet': (tuple(PINK), fetch_pink, 3),
     'world-bank': (tuple(WORLD_BANK), fetch_world_bank, 7),
+    'nso': (nso.SYMBOLS, fetch_nso, 2),
 }
 SYMBOLS = tuple(symbol for symbols, _, _ in SOURCES.values() for symbol in symbols)

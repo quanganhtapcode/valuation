@@ -1,0 +1,114 @@
+import io
+from pathlib import Path
+import sys
+import unittest
+
+from openpyxl import Workbook
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts/fetch")]
+
+import nso  # noqa: E402
+from backend.services.macro_series import SERIES  # noqa: E402
+
+
+def label(start):
+    """A row name that begins the way ``start`` says."""
+    return start.split("|")[0].replace("(", "").replace(")", "").replace("-", " ").strip() + " x"
+
+
+def industries(first):
+    return [["Toàn ngành công nghiệp", 101.0, 99.0, 102.0, 103.0]] + [
+        [label(start), first + index, 90.0, 110.0 + index, 105.0] for index, (_, start) in enumerate(nso.INDUSTRY_ROWS)]
+
+
+def items():
+    rows = [["CHỈ SỐ GIÁ TIÊU DÙNG", None, None, 108.0, 105.0, 104.0, 100.5]]
+    for index, (_, start, *_) in enumerate(nso.ITEM_ROWS):
+        name = "Hàng hóa và dịch vụ khác" if start.startswith("(hang") else label(start)
+        rows.append([None, name, None, 107.0, 101.0 + index, 102.0, 100.1])
+    return rows
+
+
+CPI_HEAD = [["31. Chỉ số giá tiêu dùng"], [None, None, None, "Tháng 9 năm 2026 so với:"],
+            [None, None, None, "Kỳ gốc", "Tháng 9", "Tháng 12", "Tháng 8"], [None, None, None, 2024, "năm ", "năm ", "năm "],
+            [None, None, None, None, 2025, 2025, 2026]]
+IIP_HEAD = [["8. Chỉ số sản xuất công nghiệp"], [None, "Sơ bộ tháng 8", "Ước tính tháng 9", "Ước tính tháng 9", "Ước tính 9 tháng"],
+            [None, *["năm 2026"] * 4], [None, *["so với"] * 4], [None, "cùng kỳ", "tháng ", "cùng kỳ", "cùng kỳ "],
+            [None, "năm trước", "trước", "năm trước", "năm trước"]]
+
+
+def gdp(title, percent, shares):
+    head = [[title], [None, None, "Sơ bộ", "Ước tính", "Cộng dồn", percent], [None, None, "quý II", "quý III ", "9 tháng", "Quý II", "Quý III", "9 tháng "],
+            [None, None, *["năm"] * 6], [None, None, *[2026] * 6]]
+    return head + [["TỔNG SỐ", None, 900.0, 1000.0, 2800.0, *shares]] + [
+        [None, label(start), 10.0 + index, 20.0 + index, 50.0, *shares] for index, (_, start) in enumerate(nso.SECTOR_ROWS)]
+
+
+def book(**sheets):
+    workbook = Workbook()
+    workbook.remove(workbook.active)
+    for title, rows in sheets.items():
+        sheet = workbook.create_sheet(title)
+        for row in rows:
+            sheet.append(row)
+    target = io.BytesIO()
+    workbook.save(target)
+    return target.getvalue()
+
+
+class ReportTests(unittest.TestCase):
+    def setUp(self):
+        self.sheets = {
+            "1.GDP-HH": gdp("1. Tổng sản phẩm trong nước theo giá hiện hành", "Cơ cấu (%)", (100, 100, 100)),
+            "2.GDP-SS": gdp("2. Tổng sản phẩm trong nước theo giá so sánh 2020", "So với cùng kỳ năm trước (%)", (104.0, 105.0, 106.0)),
+            "8.IIPthang": IIP_HEAD + industries(95.0), "9.IIPquy": [["not read"]], "31.CPI": [list(row) for row in CPI_HEAD] + items(),
+        }
+
+    def test_quarter_report(self):
+        points = nso.read_report(book(**self.sheets))
+        self.assertEqual(points["NSO:VN_GDP_TOTAL_VND", "2026-09-30"], 1000.0)
+        self.assertEqual(points["NSO:VN_GDP_AGRI_VND", "2026-06-30"], 10.0)
+        self.assertEqual(points["NSO:VN_GDP_TAX_YOY", "2026-06-30"], 4.0)
+        self.assertEqual(points["NSO:VN_GDP_TAX_YOY", "2026-09-30"], 5.0)
+        self.assertEqual(points["NSO:VN_GDP_TAX_YTD", "2026-09-30"], 6.0)
+        # The month before is revised; the change against the month before is not read.
+        self.assertEqual(points["NSO:VN_IIP_MINING_YOY", "2026-08-31"], -5.0)
+        self.assertEqual(points["NSO:VN_IIP_COAL_YOY", "2026-09-30"], 11.0)
+        self.assertEqual(points["NSO:VN_IIP_COAL_YTD", "2026-09-30"], 5.0)
+        self.assertEqual(points["NSO:VN_CPI_GRAINS_YOY", "2026-09-30"], 2.0)
+        self.assertEqual(points["NSO:VN_CPI_GRAINS_WEIGHT", "2026-09-30"], 4.15)
+        self.assertEqual({symbol for symbol, _ in points}, set(nso.SYMBOLS))
+
+    def test_first_quarter_report(self):
+        rows = [["1. Tổng sản phẩm trong nước ước tính quý I năm 2026"], [None, None, "Theo giá hiện hành", None, None, "Theo giá so sánh 2020"],
+                [None, None, "Tổng số", "Cơ cấu", None, "Tổng số", "Tốc độ tăng"], [None, None, "(Tỷ đồng)", "(%)", None, "(Tỷ đồng)", "so với quý I"],
+                [None, None, None, None, None, None, "năm 2025 (%)"], ["TỔNG SỐ", None, 300.0, 100, None, 250.0, 7.8]]
+        rows += [[None, label(start), 10.0, 1.0, None, 9.0, 3.5] for _, start in nso.SECTOR_ROWS]
+        points = nso.read_gdp([rows])
+        self.assertEqual(points["NSO:VN_GDP_AGRI_VND", "2026-03-31"], 10.0)
+        self.assertEqual(points["NSO:VN_GDP_AGRI_YOY", "2026-03-31"], 3.5)
+        self.assertEqual(points["NSO:VN_GDP_AGRI_YTD", "2026-03-31"], 3.5)
+
+    def test_changed_tables_are_refused(self):
+        del self.sheets["8.IIPthang"][10]
+        with self.assertRaises(ValueError):
+            nso.read_report(book(**self.sheets))
+
+    def test_unknown_basket_is_refused(self):
+        self.sheets["31.CPI"][3][3] = 2029
+        with self.assertRaises(ValueError):
+            nso.read_report(book(**self.sheets))
+
+    def test_weights_add_up(self):
+        parts = {"GRAINS", "FOODSTUFF", "EATING_OUT", "HEALTH_SERVICES", "SCHOOLING"}
+        for weights in nso.WEIGHTS.values():
+            self.assertAlmostEqual(sum(value for code, value in weights.items() if code not in parts), 100)
+
+    def test_every_series_is_used(self):
+        used = {symbol for series in SERIES.values() for symbol, _ in series.sources if symbol.startswith("NSO:")}
+        self.assertEqual(used, set(nso.SYMBOLS))
+
+
+if __name__ == "__main__":
+    unittest.main()
