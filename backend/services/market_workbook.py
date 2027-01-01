@@ -17,7 +17,7 @@ HEADER_ROW = 8
 DATES = {"date", "published_date", "time", "tradingDate", "trading_date", "public_date"}
 TWO_DECIMALS = {"pe", "pb", "pe_ttm", "pb_ttm", "ttmPe", "ttmPb", "nav", "close", "open", "high", "low", "vnindex", "ema50"}
 WIDTHS = {"title": 90, "name": 48, "name_en": 52, "organ_name": 48, "en_organ_name": 52, "series": 46,
-          "sector": 30, "sector_en": 30, "viSector": 30, "enSector": 30, "exchange": 12, "minute": 12}
+          "sector": 30, "sector_en": 30, "viSector": 30, "enSector": 30, "exchange": 12, "minute": 12, "source": 27}
 # Codes written out for readers; CSV and Stata keep the codes.
 VALUES = {
     "quality_status": {"ok": ("Hợp lệ", "Valid"), "missing_ohlc": ("Thiếu giá", "Missing price"),
@@ -74,9 +74,16 @@ def write_market_workbook(target, *, title: str, source: str, note: str, fields:
     sheet.sheet_properties.pageSetUpPr.fitToPage = True
     sheet.page_setup.fitToHeight = 0
     sheet.print_title_rows = f"{HEADER_ROW}:{HEADER_ROW}"
-    for index, (field, header) in enumerate(zip(fields, headers), start=1):
-        sheet.column_dimensions[get_column_letter(index)].width = _width(field, header)
-    lines = max(math.ceil(len(header) * 1.25 / _width(field, header)) for field, header in zip(fields, headers))
+    widths = [_width(field, header) for field, header in zip(fields, headers)]
+    if series:
+        # Codes and names of series vary a lot in length; cut text would be unreadable.
+        for index, field in enumerate(fields):
+            if field in ("symbol", "series"):
+                longest = max((len(str(row[index])) for row in rows), default=0)
+                widths[index] = max(16, min(70, longest * (1.35 if field == "symbol" else 1.1) + 2))
+    for index, width in enumerate(widths, start=1):
+        sheet.column_dimensions[get_column_letter(index)].width = width
+    lines = max(math.ceil(len(header) * 1.25 / width) for header, width in zip(headers, widths))
     sheet.row_dimensions[HEADER_ROW].height = 16 * max(2, lines) + 2
 
     def styled(owner, value, font, *, fill=None, alignment=None):

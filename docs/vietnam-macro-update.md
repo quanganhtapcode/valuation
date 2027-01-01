@@ -21,7 +21,7 @@ A full run (no `--symbols`) also refreshes the sources in `scripts/fetch/macro_b
 - `PINK:...`: 46 monthly commodity prices since 1960 from the World Bank Pink Sheet, asked for at most every 3 days. The file address changes each year, so it is read from the World Bank page.
 - `WB:...`: 49 yearly World Bank indicators for Vietnam, asked for at most every 7 days.
 
-`CROSS:...VND` rates are then computed from `FX_IDC:USDVND` (cleaner than Yahoo's `USDVND=X`, which jumps by over 2% on many days before 2012) and the rate of each currency against the US dollar.
+`CROSS:...VND` rates are then computed from `FX_IDC:USDVND` (cleaner than Yahoo's `USDVND=X`, which jumps by over 2% on many days before 2012 and runs a day late) and the rate of each currency against the US dollar.
 
 AriStock charts hold at most about 360 points, so daily series start around 2024 and grow with each run. Trade by partner country has no figures from 2023 to mid-2026. Vietcombank's rate history (`/api/exchangerates`) is not used: the bank blocked this server after a bulk download on 1 January 2027.
 

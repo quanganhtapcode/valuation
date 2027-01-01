@@ -34,6 +34,12 @@ class MacroSourceTests(unittest.TestCase):
             for symbol, _ in series.sources:
                 self.assertIn(symbol, MACRO_SERIES, code)
 
+    def test_trading_day_of_an_evening_open(self):
+        evening = 1798754400  # 31 December 2026, 22:00
+        bars = [{"v": [evening, 1, 1, 1, 26005.0]}]
+        self.assertEqual(vietnam_macro.normalize_bars(bars)[0][0], "2026-12-31")
+        self.assertEqual(vietnam_macro.normalize_bars(bars, True)[0][0], "2027-01-01")
+
     def test_periods(self):
         rows = [("1990-12-01", 2404.0), ("2026-10-01", 1.0), ("2026-11-01", 2.0)]
         self.assertEqual(macro_standard.to_periods(rows, "M", 10), {"2026-10-31": 10.0, "2026-11-30": 20.0})

@@ -60,7 +60,7 @@ def decode_messages(buffer: str) -> tuple[list[str], str]:
     return messages, buffer
 
 
-def normalize_bars(bars: list[dict]) -> list[tuple[str, float]]:
+def normalize_bars(bars: list[dict], opens_evening_before: bool = False) -> list[tuple[str, float]]:
     today = datetime.now(timezone.utc).date().isoformat()
     rows = {}
     for bar in bars:
@@ -70,7 +70,9 @@ def normalize_bars(bars: list[dict]) -> list[tuple[str, float]]:
         timestamp, close = float(values[0]), float(values[4])
         if not math.isfinite(timestamp) or not math.isfinite(close):
             continue
-        date = datetime.fromtimestamp(timestamp, timezone.utc).date().isoformat()
+        # Trading days of currencies and bonds open at 17:00 in New York, on the calendar day before.
+        opened = datetime.fromtimestamp(timestamp, timezone.utc) + timedelta(hours=12 if opens_evening_before else 0)
+        date = opened.date().isoformat()
         if date <= today:
             rows[date] = close
     if not rows:
@@ -118,7 +120,7 @@ def fetch_series(symbol: str, timeout: float = 30) -> list[tuple[str, float]]:
                 if method == 'timescale_update' and len(params) > 1:
                     bars.extend(params[1].get('s1', {}).get('s', []))
                 if method == 'series_completed':
-                    return normalize_bars(bars)
+                    return normalize_bars(bars, symbol in DAILY_SYMBOLS)
         raise TimeoutError('TradingView series did not complete')
     finally:
         socket.close()
