@@ -16,6 +16,7 @@ from openpyxl.utils import get_column_letter
 
 from backend.services.export_labels import localized
 from backend.services.macro_series import GROUP_NAMES, SERIES
+from backend.services.mark import mark_workbook
 from backend.services.workbook_style import (
     BODY, BOLD, CENTER, CHILD, LEFT, SUBHEADER, cell, header_cell, info_block, print_wide,
 )
@@ -89,6 +90,7 @@ def write_macro_workbook(target, *, title: str, rows: list[tuple[str, str, float
         write = _down if frequency == 'D' else _across
         places |= write(sheet, info, frequency, items, days, points, formats)
     _charts(book, places, points, formats)
+    mark_workbook(book)
     book.save(target)
 
 

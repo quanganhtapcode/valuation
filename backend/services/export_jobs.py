@@ -42,7 +42,7 @@ LIMITS = {"memory": "1G", "cores": 1, "seconds": 30 * 60}
 IGNORED_PARAMS = {"schema", "nocache", "cache", "kind"}
 CODE_FILES = (
     "backend/routes/downloads.py", "backend/routes/market_exports.py",
-    "backend/services/market_workbook.py", "backend/services/workbook_style.py", "backend/services/macro_workbook.py",
+    "backend/services/market_workbook.py", "backend/services/mark.py", "backend/services/stata_export.py", "backend/services/workbook_style.py", "backend/services/macro_workbook.py",
     "backend/services/financial_export/metrics.py", "backend/services/financial_export/statements.py", "backend/services/macro_names.py", "backend/services/macro_series.py", "backend/services/export_labels.py",
     "config/vietcap_layouts.json",
     "frontend-next/public/ticker_data.json",

@@ -2,6 +2,7 @@
 
 import logging
 from backend.services.export_labels import localized, variable_labels
+from backend.services.mark import banner
 from flask import request
 import os
 import csv
@@ -88,6 +89,7 @@ def write_stock_metrics_worksheet(worksheet, tickers: list[str], single_ticker: 
     body_font = Font(name="Calibri", size=11)
 
     if single_ticker:
+        banner(worksheet)
         ticker = tickers[0]
         metadata = (
             (localized("Ngày xuất", "Export date"), datetime.utcnow().strftime("%d/%m/%Y")),
@@ -95,14 +97,14 @@ def write_stock_metrics_worksheet(worksheet, tickers: list[str], single_ticker: 
             (localized("Kỳ", "Period"), localized("TTM / mới nhất", "TTM / latest")),
             (localized("Đơn vị", "Unit"), "VND"),
         )
-        for row_index, (label, value) in enumerate(metadata, start=1):
+        for row_index, (label, value) in enumerate(metadata, start=4):
             label_cell, value_cell = worksheet.cell(row_index, 1, label), worksheet.cell(row_index, 2, value)
             label_cell.font, label_cell.fill, label_cell.border = header_font, header_fill, border
             value_cell.font, value_cell.border = body_font, border
         worksheet.column_dimensions["A"].width = 34
         worksheet.column_dimensions["B"].width = 24
         value_by_field = dict(rows[0]) if rows else {}
-        for row_index, field in enumerate(fields, start=7):
+        for row_index, field in enumerate(fields, start=10):
             label, kind = labels[field]
             label_cell, value_cell = worksheet.cell(row_index, 1, label), worksheet.cell(row_index, 2, value_by_field.get(field))
             label_cell.font = Font(name="Calibri", size=11, bold=True)
@@ -114,10 +116,10 @@ def write_stock_metrics_worksheet(worksheet, tickers: list[str], single_ticker: 
                 value_cell.number_format = "#,##0"
             elif kind == "multiple":
                 value_cell.number_format = "0.00x"
-        worksheet.freeze_panes = "A7"
+        worksheet.freeze_panes = "A10"
         return
 
-    worksheet.freeze_panes = "B2"
+    worksheet.freeze_panes = "B5"
     append_stock_metric_rows(worksheet, fields, rows, ["ticker"], labels)
 
 
@@ -204,6 +206,7 @@ def append_stock_metric_rows(worksheet, fields, rows, identifiers, labels) -> No
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
 
+    banner(worksheet)
     identifier_labels = variable_labels(identifiers)
     header = [identifier_labels[field] for field in identifiers] + [labels[field][0] for field in fields]
     side = Side(style="thin", color="00308C")
@@ -236,7 +239,7 @@ def write_stock_metrics_history_worksheet(worksheet, tickers: list[str]) -> None
     names = variable_labels(fields)
     labels = {field: (names[field], kind) for field, _, kind in STOCK_METRIC_COLUMNS if field in names}
     identifiers = history_identifier_fields()
-    worksheet.freeze_panes = "C2" if len(identifiers) == 2 else "D2"
+    worksheet.freeze_panes = "C5" if len(identifiers) == 2 else "D5"
     append_stock_metric_rows(worksheet, fields, rows, identifiers, labels)
 
 

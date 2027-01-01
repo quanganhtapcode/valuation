@@ -49,8 +49,8 @@ class StataExportTests(unittest.TestCase):
                             content = io.BytesIO(response.get_data())
                         if "," in tables:
                             with zipfile.ZipFile(content) as archive:
-                                self.assertEqual(set(archive.namelist()), {"income_statement.dta", "balance_sheet.dta"})
-                                files = [io.BytesIO(archive.read(name)) for name in archive.namelist()]
+                                self.assertEqual(set(archive.namelist()), {"income_statement.dta", "balance_sheet.dta", "README.txt"})
+                                files = [io.BytesIO(archive.read(name)) for name in archive.namelist() if name.endswith(".dta")]
                         else:
                             files = [content]
                         for file in files:

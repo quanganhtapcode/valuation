@@ -27,15 +27,15 @@ class MacroWorkbookTests(unittest.TestCase):
     def test_periods_run_across_and_days_down(self):
         book = self.build()
         self.assertEqual(book.sheetnames, ["Tổng quan", "Theo tháng", "Theo quý", "Theo năm", "Theo ngày"])
-        months = [[cell.value for cell in row] for row in book["Theo tháng"]]
+        months = [[cell.value for cell in row] for row in book["Theo tháng"]][3:-4]  # without the banner and contact lines
         self.assertEqual(months[4], ["Chỉ tiêu", "Đơn vị", "Mã", 2025, None, 2026])  # years over their months
         self.assertEqual(months[5][3:], ["01/2025", "02/2025", "01/2026"])
         self.assertEqual(months[6], ["Xuất khẩu theo mặt hàng", *[None] * 5])
         self.assertEqual({row[2]: row[3:] for row in months[7:]},
                          {"VN_EXP_RICE": [None, 400, None], "VN_EXP_TEA": [10, 12.5, 11]})
-        self.assertEqual(book["Theo quý"]["D6"].value, "Q3 2025")
-        self.assertEqual(book["Theo năm"]["D6"].value, 2024)
-        days = [[cell.value for cell in row] for row in book["Theo ngày"]]
+        self.assertEqual(book["Theo quý"]["D9"].value, "Q3 2025")
+        self.assertEqual(book["Theo năm"]["D9"].value, 2024)
+        days = [[cell.value for cell in row] for row in book["Theo ngày"]][3:-4]
         self.assertEqual(days[6:], [["Mã", "USDVND", "USDVND_CENTRAL"], [datetime(2026, 1, 2), 26295, None], [datetime(2026, 1, 5), 26269, 25100]])
 
     def test_overview_compares_with_last_year(self):
@@ -55,7 +55,7 @@ class MacroWorkbookTests(unittest.TestCase):
         rows = [("VN_EXP_TEA", f"2025-{month:02d}-28", float(month)) for month in range(1, 9)]
         book = self.build(rows)
         self.assertEqual(len(book["Biểu đồ"]._charts), 1)
-        self.assertEqual(book["Biểu đồ"]._charts[0].series[0].val.numRef.f, "'Theo tháng'!$D$8:$K$8")
+        self.assertEqual(book["Biểu đồ"]._charts[0].series[0].val.numRef.f, "'Theo tháng'!$D$11:$K$11")
 
     def test_groups_have_names_and_files_name_no_source(self):
         self.assertEqual({series.group for series in SERIES.values()} - set(GROUP_NAMES), set())

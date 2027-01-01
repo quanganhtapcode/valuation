@@ -91,7 +91,7 @@ class ExportJobTests(unittest.TestCase):
                 if code == 200:
                     response.direct_passthrough = False
                     with zipfile.ZipFile(io.BytesIO(response.get_data())) as archive:
-                        self.assertEqual(archive.namelist(), ["FPT.xlsx", "MISSING.txt"])
+                        self.assertEqual(archive.namelist(), ["FPT.xlsx", "README.txt", "MISSING.txt"])
                     response.close()
 
     def test_queue_is_limited_and_old_files_are_removed(self):

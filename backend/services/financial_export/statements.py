@@ -2,6 +2,7 @@
 
 from backend.market_standard import metric_name
 from backend.services.export_labels import localized, stata_labels, variable_labels
+from backend.services.mark import banner, line
 import io
 import csv
 import sqlite3
@@ -70,7 +71,7 @@ def csv_readme(metric_tables: list[str]) -> str:
                           "- `stock_metrics.csv` holds the latest values, one row per symbol, so join it on `symbol`.\n")
     if "stock_metrics_history" in metric_tables:
         text += f"- {localized(STOCK_METRICS_NOTE_VI, STOCK_METRICS_NOTE_EN)}\n"
-    return text
+    return f"{text}\n{line()}\n"
 
 
 def write_financial_csv(connection: sqlite3.Connection, table: str, fields: list[str], labels: dict[str, str], period_clause: str, period_params: list[int | str], output: io.TextIOBase) -> int:
@@ -144,6 +145,7 @@ def append_financial_worksheet_rows(
     from openpyxl.cell import WriteOnlyCell
 
     header_font, header_fill, _, header_alignment = generic_worksheet_styles(worksheet)
+    banner(worksheet)
     header_cells = []
     for value in CSV_METADATA_HEADERS + [column_name(field) for field in fields]:
         cell = WriteOnlyCell(worksheet, value=value)
@@ -164,7 +166,7 @@ def append_financial_worksheet_rows(
 
 
 def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, ticker: str, table: str, period_clause: str, period_params: list[int | str]) -> None:
-    """Render one statement cell for cell like Vietcap's workbook, without its logo and contact lines."""
+    """Render one statement cell for cell like Vietcap's workbook, with our logo and contact lines in place of theirs."""
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
     from openpyxl.utils import get_column_letter
 
@@ -199,6 +201,7 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
     header_alignment = Alignment(horizontal="center", vertical="center")
     header_border = Border(left=thin_blue, right=thin_blue, top=thin_blue, bottom=thin_blue)
 
+    banner(worksheet)
     worksheet.freeze_panes = None
     worksheet.sheet_properties.pageSetUpPr.fitToPage = True
     worksheet.page_setup.orientation = "landscape"
@@ -206,7 +209,7 @@ def style_single_ticker_worksheet(connection: sqlite3.Connection, worksheet, tic
     worksheet.page_setup.fitToHeight = 0
     worksheet.print_title_rows = "10:11"
     worksheet.column_dimensions["A"].width = 50.83203125
-    for row_index, height in {1: 17.5, 2: 17.5, 3: 40, 10: 16, 11: 16}.items():
+    for row_index, height in {10: 16, 11: 16}.items():
         worksheet.row_dimensions[row_index].height = height
 
     metadata = (

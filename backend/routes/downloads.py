@@ -17,6 +17,7 @@ from backend.utils import get_client_ip, validate_stock_symbol
 from backend.r2 import get_r2_client
 from backend.db import ROOT, db_file
 from backend.services import export_jobs
+from backend.services.mark import line, mark_workbook
 from backend.market_standard import exchange_code
 from backend.services.financial_export.fields import (
     CSV_METADATA_HEADERS,
@@ -197,6 +198,7 @@ def _company_workbook(connection, ticker, selected_tables, period_clause, period
             write_stock_metrics_history_worksheet(worksheet, [ticker])
         else:
             style_single_ticker_worksheet(connection, worksheet, ticker, table, period_clause, period_params)
+    mark_workbook(workbook)
     return workbook
 
 
@@ -273,6 +275,7 @@ def financial_bulk_export():
                                 with archive.open(f"{table}.dta", "w") as member:
                                     while chunk := buffer.read(1024 * 1024):
                                         member.write(chunk)
+                        archive.writestr("README.txt", line() + "\n")
                     download_name = "financial-statements.zip"
                     mimetype = "application/zip"
             elif requested_format == "xlsx" and request.args.get("delivery") == "zip":
@@ -321,6 +324,8 @@ def financial_bulk_export():
                     dictionary.append(["Sheet", "Variable", "Label", "Unit", "Vietcap code"])
                     for row in dictionary_rows:
                         dictionary.append(row)
+                if not single_ticker:
+                    mark_workbook(workbook)
                 workbook.save(output_path)
                 download_name = "financial-statements.xlsx"
                 mimetype = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -680,6 +685,7 @@ def stock_excel_bulk():
                             missing.append(ticker)
                         else:
                             archive.writestr(f"{ticker}.xlsx", content)
+            archive.writestr("README.txt", line() + "\n")
             if missing:
                 archive.writestr("MISSING.txt", "No file yet:\n" + "\n".join(missing) + "\n")
         if len(missing) == len(tickers):

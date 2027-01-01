@@ -24,8 +24,8 @@ class MarketWorkbookTests(unittest.TestCase):
         self.assertEqual(row[1].value, datetime(2026, 1, 5))
         self.assertEqual([cell.number_format for cell in row[1:]], ["dd/mm/yyyy", "#,##0", "#,##0.00"])
         self.assertIsNone(sheet[HEADER_ROW + 2][2].value)
-        self.assertEqual((sheet.freeze_panes, sheet.auto_filter.ref), (f"A{HEADER_ROW + 1}", "A7:D9"))
-        self.assertEqual(sheet["B4"].value, "05/01/2026 – 06/01/2026")
+        self.assertEqual((sheet.freeze_panes, sheet.auto_filter.ref), (f"A{HEADER_ROW + 1}", "A10:D12"))
+        self.assertEqual(sheet["B7"].value, "05/01/2026 – 06/01/2026")
 
     def test_text_is_never_a_formula_and_series_get_names(self):
         sheet = self.build(["symbol", "title"], [("GC=F", "=1+1"), ("NEW", "-x")], series={"GC=F": ("Vàng", "USD/oz")})

@@ -56,7 +56,9 @@ class FinancialDownloadLabelTests(unittest.TestCase):
         self.assertEqual(workbook.sheetnames, ["Note"])
         sheet = workbook["Note"]
         layout = fields.vietcap_layouts()["company"]["note"]
-        self.assertEqual([cell.value for cell in sheet["A"][11:]], [row[1] for row in layout])
+        self.assertEqual([cell.value for cell in sheet["A"][11:-4]], [row[1] for row in layout])
+        self.assertEqual(sheet["A2"].value, "quanganh.org")
+        self.assertEqual([cell.value for cell in sheet["A"][-3:]], ["Liên hệ", "quanganh.org", "Website: https://stock.quanganh.org"])
         self.assertEqual((sheet["A5"].value, sheet["B5"].value, sheet["B10"].value, sheet["B11"].value), ("Mã", "FPT", "Năm", 2025))
         values = {row[0].value: row[1].value for row in sheet.iter_rows(min_row=12)}
         self.assertEqual(values["Nguyên giá TSCĐHH"], 20)
@@ -75,7 +77,7 @@ class FinancialDownloadLabelTests(unittest.TestCase):
             lines = client.test_client().get("/api/stocks/FPT/financials/layout?type=note").get_json()
             self.assertEqual(client.test_client().get("/api/stocks/FPT/financials/layout?type=x").status_code, 400)
         sheet = load_workbook(self.export("xlsx", ["FPT"]))["Note"]
-        self.assertEqual([line["label"] for line in lines], [cell.value.strip() for cell in sheet["A"][11:]])
+        self.assertEqual([line["label"] for line in lines], [cell.value.strip() for cell in sheet["A"][11:-4]])
 
     def test_layouts_only_use_known_fields_and_have_english_labels(self):
         for tables in fields.vietcap_layouts().values():

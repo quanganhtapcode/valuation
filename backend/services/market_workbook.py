@@ -8,9 +8,10 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 
 from backend.services.export_labels import localized
+from backend.services.mark import mark_workbook
 from backend.services.workbook_style import CENTER, cell as styled, header_cell, info_block, print_wide
 
-HEADER_ROW = 7
+HEADER_ROW = 10
 DATES = {"date", "published_date", "time", "tradingDate", "trading_date", "public_date"}
 TWO_DECIMALS = {"pe", "pb", "pe_ttm", "pb_ttm", "ttmPe", "ttmPb", "nav", "close", "open", "high", "low", "vnindex", "ema50"}
 WIDTHS = {"title": 90, "name": 48, "name_en": 52, "organ_name": 48, "en_organ_name": 52, "series": 46,
@@ -123,4 +124,5 @@ def write_market_workbook(target, *, title: str, note: str, fields: list[str], l
                   for text in (localized("Cột", "Column"), localized("Mã cột trong CSV và Stata", "Code in CSV and Stata"))])
     for field, header in zip(fields, headers):
         guide.append([styled(guide, header), styled(guide, "" if field in ("series", "unit") else field)])
+    mark_workbook(book)
     book.save(target)

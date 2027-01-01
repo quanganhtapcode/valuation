@@ -5,6 +5,7 @@ from datetime import date
 from itertools import islice
 
 from backend.services.export_labels import stata_labels
+from backend.services.mark import STATA_LABEL
 
 DATE_FIELDS = {"date", "time", "tradingDate", "trading_date", "published_date", "public_date"}
 EPOCH = date(1960, 1, 1).toordinal()
@@ -39,7 +40,7 @@ def write_stata(target, fields, rows, *, labels=None):
         frame["quarter"] = frame["quarter"].astype(float)
     variable_labels = stata_labels(frame.columns, labels) if labels is not None else {}
     frame.to_stata(target, version=118, write_index=False, convert_dates=dates,
-                   variable_labels=variable_labels)
+                   variable_labels=variable_labels, data_label=STATA_LABEL)
 
 
 def _stream(target, seed, packed, *, dates, labels):
@@ -69,7 +70,7 @@ def _stream(target, seed, packed, *, dates, labels):
             stream.seek(end)
 
     Writer(target, seed, version=118, write_index=False, convert_dates=dict.fromkeys(dates, "td"),
-           variable_labels=labels).write_file()
+           variable_labels=labels, data_label=STATA_LABEL).write_file()
 
 
 def _days(value) -> float:

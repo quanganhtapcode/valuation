@@ -52,7 +52,7 @@ class StandardDataTests(unittest.TestCase):
                     rows = list(csv.reader(io.StringIO(data.decode("utf-8-sig"))))
                 else:
                     book = load_workbook(io.BytesIO(data), read_only=True)
-                    rows = list(book.worksheets[0].values)[6:]
+                    rows = list(book.worksheets[0].values)[9:13]
                     book.close()
                 statuses = ["ok", "missing_ohlc", "outside_range"] if fmt == "csv" else ["Hợp lệ", "Thiếu giá", "Giá ngoài biên độ"]
                 self.assertEqual(rows[0][1], "date" if fmt == "csv" else "Ngày")
