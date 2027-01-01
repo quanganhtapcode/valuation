@@ -46,6 +46,7 @@ CODE_FILES = (
     "backend/services/financial_export/metrics.py", "backend/services/financial_export/statements.py", "backend/services/macro_names.py", "backend/services/macro_series.py", "backend/services/export_labels.py",
     "config/vietcap_layouts.json",
     "frontend-next/public/ticker_data.json",
+    "backend/assets/banner-vi.png", "backend/assets/banner-en.png",
 )
 
 _progress_file: Path | None = None
