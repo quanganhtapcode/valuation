@@ -815,6 +815,10 @@ def listen_mode() -> int:
         if pressed == "send_token":
             ask_for_token()
             return
+        if pressed == "find":
+            send_telegram_message(bot_token, chat_id, bot_menu.FIND,
+                                  reply_markup={"force_reply": True, "input_field_placeholder": "203.0.113.7"})
+            return
         view = (status_text(), bot_menu.back_home()) if pressed == "status" else bot_menu.screen(pressed)
         if view:
             bot_menu.show(bot_token, chat_id, *view, message_id=message.get("message_id"))
@@ -873,6 +877,11 @@ def listen_mode() -> int:
 
                 if normalized_text in {"/update", "bearer update"}:
                     ask_for_token()
+                    continue
+
+                address = bot_menu.find_address(text)
+                if address:
+                    bot_menu.show(bot_token, chat_id, *bot_menu.downloads("ip", 30, ip=address))
                     continue
 
                 token = extract_bearer_token(text)

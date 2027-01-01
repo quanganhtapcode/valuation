@@ -24,6 +24,13 @@ from automation.earnings_alert import TELEGRAM_SAFE_LENGTH, send_telegram, teleg
 from backend.services.export_log import LOG_FILE
 
 KINDS = {"vietcap": "Excel gốc Vietcap", "financials": "Báo cáo tài chính", "market": "Dữ liệu thị trường", "events": "Lịch sự kiện"}
+DATASETS = {
+    "stock-prices": "Giá cổ phiếu", "adjusted-prices": "Giá cổ phiếu điều chỉnh", "daily-ratios": "P/E, P/B hằng ngày",
+    "index-prices": "Giá chỉ số", "index-valuations": "Định giá VNINDEX", "market-breadth": "Độ rộng thị trường",
+    "companies": "Danh sách công ty", "hose-boards": "Bảng HOSE", "screener": "Bộ lọc cổ phiếu", "foreign-flow": "Khối ngoại",
+    "macro-prices": "Vĩ mô và giá quốc tế", "fund-nav": "NAV quỹ", "news-events": "Tin tức, sự kiện",
+}
+EXCHANGES = {"HOSE", "HNX", "UPCOM"}
 TOP_ITEMS, TOP_IPS, FILES_PER_IP = 5, 15, 4
 
 
@@ -48,17 +55,36 @@ def load(start: datetime, end: datetime) -> list[sqlite3.Row]:
 
 
 def subject(row) -> str:
-    items = (row["items"] or "").strip()
-    if "scope=market" in (row["query"] or "") and (not items or {"HOSE", "UPCOM"} <= set(items.split(","))):
-        return "Toàn thị trường"
-    items = items.replace(",", ", ")
-    return (items if len(items) <= 60 else f"{items[:57]}...") or KINDS.get(row["kind"], row["kind"])
+    """What was downloaded, such as "Báo cáo tài chính: 100 mã (AAA, ABT, ACB...)"."""
+    items, name = (row["items"] or "").strip(), KINDS.get(row["kind"], row["kind"])
+    if row["kind"] == "market" and items:
+        dataset, _, items = items.partition(" ")
+        name = DATASETS.get(dataset, dataset)
+    names = [item.strip() for item in items.split(",") if item.strip()]
+    if "scope=market" in (row["query"] or "") and (not names or {"HOSE", "UPCOM"} <= set(names)):
+        scope = "toàn thị trường"
+    elif names and set(names) <= EXCHANGES:
+        scope = f"sàn {', '.join(names)}"
+    elif len(names) > 4:
+        # The log keeps the first 500 characters, so a longer list has no exact count.
+        count = f"hơn {len(names) - 1}" if len(row["items"]) >= 500 else len(names)
+        scope = f"{count} mã ({', '.join(names[:3])}...)"
+    else:
+        scope = ", ".join(names)
+    text = f"{name}: {scope}" if scope else name
+    return text if len(text) <= 80 else f"{text[:77]}..."
+
+
+def period(years: str | None) -> str:
+    """ "2015-01-01 to 2026-12-27" as "01/2015-12/2026"; plain years stay as they are."""
+    parts = (years or "").split(" to ")
+    if len(parts) == 2 and all(len(part) == 10 for part in parts):
+        return "-".join(f"{part[5:7]}/{part[:4]}" for part in parts)
+    return (years or "")[:30]
 
 
 def describe(row) -> str:
-    name = subject(row)
-    kind = KINDS.get(row["kind"], row["kind"])
-    return " · ".join(dict.fromkeys(filter(None, (name, kind, (row["format"] or "").upper(), row["years"]))))
+    return " · ".join(filter(None, (subject(row), (row["format"] or "").upper()[:10], period(row["years"]))))
 
 
 def clock(at: str) -> str:

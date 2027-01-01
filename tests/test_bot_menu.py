@@ -28,7 +28,7 @@ class BotMenuTests(unittest.TestCase):
         _, keyboard = self.open("who:7", rows)
         press = next(data for data in presses(keyboard) if data.startswith("ip:") and IPV6 in data)
         text, keyboard = self.open(press, rows)
-        self.assertIn("14:05 26/12: FPT", text)
+        self.assertIn("14:05 · Báo cáo tài chính: FPT", text)
         self.assertNotIn("VCB", text)
         self.assertIn(f"ip:30:0:{IPV6}", presses(keyboard))
 
@@ -37,7 +37,7 @@ class BotMenuTests(unittest.TestCase):
         todo, seen = ["home"], set()
         while todo:
             data = todo.pop()
-            if data in seen or data in {"status", "send_token"}:
+            if data in seen or data in {"status", "send_token", "find"}:
                 continue
             seen.add(data)
             text, keyboard = self.open(data, rows)
@@ -51,6 +51,21 @@ class BotMenuTests(unittest.TestCase):
         self.assertLess(text.index("VCB"), text.index("FPT"))
         for view in ("sum", "new", "who", "ip"):
             self.assertTrue(self.open(f"{view}:1", [])[0])
+
+    def test_addresses_open_from_every_view(self):
+        rows = [row(), row("1.2.3.4", "VCB")]
+        for view in ("sum:7", "new:7", "who:7"):
+            self.assertIn("ip:7:0:1.2.3.4", presses(self.open(view, rows)[1]), view)
+
+    def test_typed_address(self):
+        rows = [row(), row("1.2.3.4", "VCB"), row("1.2.3.45", "HPG")]
+        self.assertIn("VCB", self.open("ip:30:0:1.2.3.4", rows)[0])
+        self.assertIn("FPT", self.open("ip:30:0:2402:800", rows)[0])
+        self.assertIn("2 IP khớp", self.open("ip:30:0:1.2.", rows)[0])
+        for text in ("1.2.3.4", " 1.2. ", IPV6, IPV6.upper(), "2402:800:6e1a::1"):
+            self.assertIsNotNone(bot_menu.find_address(text), text)
+        for text in ("/menu", "hello", "123", "eyJ0.abc.def", "a" * 90):
+            self.assertIsNone(bot_menu.find_address(text), text)
 
     def test_unknown_button_is_ignored(self):
         for data in ("", "send_token", "sum:999", "sum:x", "bad:7"):
