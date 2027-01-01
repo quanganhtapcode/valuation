@@ -29,7 +29,7 @@ type Dataset = {
 // The catalogue API names its datasets in Vietnamese and English only.
 const NAMES_CN: Record<string, string> = {
     'index-valuations': 'VNINDEX 估值与价格', 'index-prices': '市场指数历史', 'stock-prices': '股票价格历史', 'daily-ratios': '股票每日 P/E、P/B',
-    companies: '公司与行业名录', 'hose-boards': 'HOSE 板块分类（Prime / Standard）', screener: '选股器最新快照', 'foreign-flow': '外资分钟级交易', 'macro-prices': '越南宏观与国际价格',
+    companies: '公司与行业名录', 'hose-boards': 'HOSE 板块分类（PRIME / STANDARD）', screener: '选股器最新快照', 'foreign-flow': '外资分钟级交易', 'macro-prices': '越南宏观与国际价格',
     'news-events': '公司新闻与事件', 'fund-nav': '基金净值历史', 'market-breadth': 'EMA50 以上市场广度',
 };
 const NOTES_CN: Record<string, string> = {

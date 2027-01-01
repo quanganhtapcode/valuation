@@ -112,8 +112,8 @@ DATASETS = {
         symbol_column='ticker',
     ),
     'hose-boards': Dataset(
-        'Phân bảng HOSE (Prime / Standard)',
-        'HOSE boards (Prime / Standard)',
+        'Phân bảng HOSE (PRIME / STANDARD)',
+        'HOSE boards (PRIME / STANDARD)',
         partial(db_file, "company"),
         'hose_board_list',
         'ticker,board,organ_name,en_organ_name,icb_name3,fetched_at',

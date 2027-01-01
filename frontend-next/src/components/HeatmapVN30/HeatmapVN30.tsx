@@ -33,8 +33,8 @@ interface HeatmapSnapshot {
 }
 
 const MARKETS: { id: HeatmapMarket; label: string; hint?: string }[] = [
-  { id: 'PRIME', label: 'Prime', hint: 'HOSE Prime' },
-  { id: 'STANDARD', label: 'Standard', hint: 'HOSE Standard' },
+  { id: 'PRIME', label: 'PRIME', hint: 'HOSE PRIME' },
+  { id: 'STANDARD', label: 'STANDARD', hint: 'HOSE STANDARD' },
   { id: 'UPCOM', label: 'UPCOM' },
 ];
 

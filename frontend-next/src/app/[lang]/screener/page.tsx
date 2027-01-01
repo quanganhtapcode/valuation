@@ -285,8 +285,8 @@ export default function ScreenerPage() {
   const marketOptions: Array<{ id: Market; label: string; hint?: string }> = [
     { id: '', label: t.all, hint: t.allExchanges },
     { id: 'HSX', label: 'HOSE' },
-    { id: 'PRIME', label: 'Prime', hint: 'HOSE Prime' },
-    { id: 'STANDARD', label: 'Standard', hint: 'HOSE Standard' },
+    { id: 'PRIME', label: 'PRIME', hint: 'HOSE PRIME' },
+    { id: 'STANDARD', label: 'STANDARD', hint: 'HOSE STANDARD' },
     { id: 'UPCOM', label: 'UPCOM' },
   ];
   const changeMarket = (value: Market) => { setMarket(value); setPage(1); };
@@ -322,7 +322,7 @@ export default function ScreenerPage() {
 
   const exchangeLabel = (row: ScreenerItem) => {
     const code = currentExchange(row.exchange ?? undefined, hnxPhase);
-    return `${code === 'HSX' ? 'HOSE' : code || '—'}${row.board === 'PRIME' ? ' Prime' : ''}`;
+    return `${code === 'HSX' ? 'HOSE' : code || '—'}${row.board === 'PRIME' ? ' PRIME' : ''}`;
   };
 
   // Phones show four figures per stock, following the selected tab.
