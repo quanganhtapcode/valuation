@@ -478,3 +478,8 @@ for _group, _lines in GROUPS.items():
         if _code in SERIES:
             raise ValueError(f'Duplicate macro code {_code}')
         SERIES[_code] = _series
+
+# Live sources that gave no new figure for over two years; the 2024 workbook (SSI:) never gets any.
+_STOPPED = {'VN_BUDGET_EDUCATION', 'VN_BUDGET_SCIENCE', 'VN_DEPOSIT_Y'}
+ENDED = frozenset(code for code, series in SERIES.items()
+                  if code in _STOPPED or all(symbol.startswith('SSI:') for symbol, _ in series.sources))

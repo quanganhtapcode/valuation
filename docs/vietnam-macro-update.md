@@ -33,6 +33,18 @@ The 08:00 job copies 36 FireAnt indicators that no other source covers into `mac
 
 `scripts/fetch/macro_history.py` refreshes the last three years of Yahoo currencies, commodities, US yields and stock indexes each day and keeps older rows. Load the whole history since 2000 once with `--range all` (about two minutes).
 
+## Alerts and ended series
+
+The macro, FireAnt and economic calendar jobs run with `--notify-telegram fail`, which sends a message only when a run fails, is rolled back or stays partial. The ten-minute results job is left out, since it would repeat the same message.
+
+`automation/macro_check.py` runs daily at 09:30. It reports series whose last observation is older than `LIMITS` (or `SLOW` for figures published late), sources without a successful fetch for 14 days, an 08:00 job that saved nothing, and a late copy in `market.sqlite`. Each problem is sent once, and again when it is over. What was already sent is kept in `runtime/macro_check.json`. See the full list with:
+
+```bash
+.venv/bin/python automation/macro_check.py --dry-run
+```
+
+`ENDED` in `backend/services/macro_series.py` holds the series that get no more figures: those known only from the 2024 SSI workbook and a few whose source stopped. They are never reported as late, and are marked as ended on the Vietnam tab and in the data dictionary.
+
 ## Standard series
 
 `macro_prices` keeps every source series under the source's own symbol. The Vietnam tab and downloads use `macro_series(symbol, date, close, source)`, which holds one code per indicator, such as `VN_GDP_GROWTH`, `VN_CPI_YOY` or `USDVND`. `scripts/fetch/macro_standard.py` rebuilds it at the end of both macro jobs (about 2 seconds) from the list in `backend/services/macro_series.py`; names and units of the source symbols are in `backend/services/macro_names.py`.

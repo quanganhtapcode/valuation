@@ -18,6 +18,7 @@ type Item = {
     unit: Labels;
     frequency: Frequency;
     latest: string;
+    ended: boolean;
     values: Record<string, number>;
 };
 type Report = { groups: { id: string; label: Labels }[]; items: Item[] };
@@ -102,6 +103,7 @@ export default function VietnamReport() {
     const title = t('Chỉ tiêu', 'Indicator', '指标');
     const groupName = groups.find(g => g.id === group)?.label[index];
     const latestLabel = t('Kỳ cuối', 'Latest', '最新');
+    const endedLabel = t('Đã ngừng', 'Ended', '已停更');
     const difference = (row: Item, date: string) => {
         const a = row.values[current], b = row.values[date];
         if (a == null || b == null) return '—';
@@ -177,7 +179,7 @@ export default function VietnamReport() {
                 <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-2 text-[11px] tabular-nums text-slate-500 sm:text-xs dark:text-slate-400">
                     <span className="break-words"><strong className="mr-1 text-base text-slate-900 sm:text-xl dark:text-slate-100">{fmt(row.values[current])}</strong>{row.unit[index]}</span>
                     <span className="max-sm:w-full">{row.values[current] == null
-                        ? latestLabel + ' ' + display(row.latest)
+                        ? (row.ended ? endedLabel : latestLabel) + ' ' + display(row.latest)
                         : <><span className="hidden sm:inline">{compareLabel} {display(comparison)} </span>{difference(row, comparison)}</>}</span>
                 </div>
                 {!small && <div className="my-2 flex justify-between text-xs text-slate-500"><span>{display(current)}</span>{legend}</div>}
@@ -205,7 +207,7 @@ export default function VietnamReport() {
                         <td>{fmt(row.values[comparison])}</td>
                         <td>{difference(row, comparison)}</td>
                         {prior && <><td>{fmt(row.values[prior])}</td><td>{difference(row, prior)}</td></>}
-                        <td><button className="underline decoration-dotted" onClick={() => { setPeriod(row.latest); setBase(''); document.getElementById('chart-' + row.code)?.scrollIntoView(); }}>{display(row.latest)}</button></td>
+                        <td><button className="underline decoration-dotted" onClick={() => { setPeriod(row.latest); setBase(''); document.getElementById('chart-' + row.code)?.scrollIntoView(); }}>{display(row.latest)}</button>{row.ended && <span className="block text-[11px] text-slate-500 dark:text-slate-400">{endedLabel}</span>}</td>
                     </tr>)}</tbody>
                 </table>
             </div>

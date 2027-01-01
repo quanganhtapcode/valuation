@@ -4,7 +4,7 @@ from pathlib import Path
 import sqlite3
 
 from backend.services.macro_monthly import OVERVIEW
-from backend.services.macro_series import GROUP_NAMES, SERIES
+from backend.services.macro_series import ENDED, GROUP_NAMES, SERIES
 
 HIGHLIGHTS = OVERVIEW + (
     'VN_GDP_YOY', 'VN_GDP_YTD', 'VN_UNEMPLOYMENT', 'VN_WAGE', 'VN_PPI',
@@ -40,7 +40,7 @@ def vietnam_report(path: str, group: str) -> dict:
                     'code': code, 'frequency': frequency, 'values': values,
                     'name': [vi.split(' · ')[0].replace(' (S&P Global)', ''),
                              en.split(' · ')[0].replace(' (S&P Global)', '')],
-                    'unit': [unit_vi, unit_en], 'latest': max(values),
+                    'unit': [unit_vi, unit_en], 'latest': max(values), 'ended': code in ENDED,
                 })
     return {'groups': [{'id': key, 'label': label} for key, label in GROUPS.items()],
             'items': items}

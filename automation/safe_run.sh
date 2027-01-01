@@ -13,7 +13,7 @@ Options:
   --retry-sleep <seconds>   Base retry sleep seconds (default: 10)
   --drop-total-pct <float>  Max allowed total-row drop vs old run (default: 0.25)
   --keep-ratio <float>      Min allowed keep ratio for quality metric vs old run (default: 0.70)
-  --notify-telegram <0|1>   Send Telegram summary if script exists (default: 0)
+  --notify-telegram <0|1|fail>  Send a Telegram summary of every run, or only of runs that went wrong (default: 0)
   --notify-script <path>    Telegram sender script (default: scripts/send_telegram_message.sh)
   --keep-local <n>          Number of timestamped backups to keep locally (default: 1)
   --keep-remote <n>         Number of backups to keep on rclone remote (default: 30)
@@ -231,7 +231,7 @@ prune_backups() {
 send_telegram_summary() {
   local status="$1"
   local note="$2"
-  if [[ "$NOTIFY_TELEGRAM" != "1" ]]; then
+  if [[ "$NOTIFY_TELEGRAM" != "1" && ( "$NOTIFY_TELEGRAM" != "fail" || "$status" == "OK" ) ]]; then
     return 0
   fi
   if [[ ! -x "$NOTIFY_SCRIPT" ]]; then

@@ -59,18 +59,21 @@ CRON_FINANCIALS_CATCHUP="${CRON_FINANCIALS/15 18 \* \* 0 /15 1 * * 1-6 }"
 
 CRON_NEWS_EVENTS="37 * * * * cd /var/www/valuation && bash automation/safe_run.sh --name news_events --db data/sqlite/vci_news_events.sqlite --retries 0 --drop-total-pct 0.10 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python -m backend.updater.news --incremental --workers 1 --interval 4 --batch-size 360 --refresh-hours 23 --retries 1 --max-consecutive-errors 4 --max-runtime 2400\" >> logs/cron_news_events.log 2>&1"
 
-CRON_FIREANT_MACRO="0 7 * * * cd /var/www/valuation && bash automation/safe_run.sh --name fireant_macro --db data/sqlite/fireant_macro.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/fireant_macro.py --db data/sqlite/fireant_macro.sqlite --workers 1\" >> logs/cron_fireant_macro.log 2>&1"
+CRON_FIREANT_MACRO="0 7 * * * cd /var/www/valuation && bash automation/safe_run.sh --name fireant_macro --db data/sqlite/fireant_macro.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --notify-telegram fail --command \".venv/bin/python scripts/fetch/fireant_macro.py --db data/sqlite/fireant_macro.sqlite --workers 1\" >> logs/cron_fireant_macro.log 2>&1"
 
-CRON_MACRO_HISTORY="30 1 * * * cd /var/www/valuation && bash automation/safe_run.sh --name macro_history --db data/sqlite/macro_history.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/macro_history.py --db data/sqlite/macro_history.sqlite --workers 1\" >> logs/cron_macro_history.log 2>&1"
+CRON_MACRO_HISTORY="30 1 * * * cd /var/www/valuation && bash automation/safe_run.sh --name macro_history --db data/sqlite/macro_history.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --notify-telegram fail --command \".venv/bin/python scripts/fetch/macro_history.py --db data/sqlite/macro_history.sqlite --workers 1\" >> logs/cron_macro_history.log 2>&1"
 
 # Vietnam economic observations, separate from the Yahoo history job.
-CRON_VIETNAM_MACRO="0 8 * * * cd /var/www/valuation && bash automation/safe_run.sh --name vietnam_macro --db data/sqlite/macro_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --command \".venv/bin/python scripts/fetch/vietnam_macro.py --db data/sqlite/macro_history.sqlite\" >> logs/cron_vietnam_macro.log 2>&1"
+CRON_VIETNAM_MACRO="0 8 * * * cd /var/www/valuation && bash automation/safe_run.sh --name vietnam_macro --db data/sqlite/macro_history.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.05 --keep-ratio 0.90 $RCLONE --notify-telegram fail --command \".venv/bin/python scripts/fetch/vietnam_macro.py --db data/sqlite/macro_history.sqlite\" >> logs/cron_vietnam_macro.log 2>&1"
+
+# After the 08:00 job: one Telegram message when series fall behind or sources stop answering.
+CRON_MACRO_CHECK="30 9 * * * cd /var/www/valuation && .venv/bin/python automation/macro_check.py >> logs/cron_macro_check.log 2>&1"
 
 # Official Vietnam and US economic release dates.
 # Off the ten-minute marks: the results job below holds the same database lock.
-CRON_ECON_CALENDAR="33 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_calendar --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_calendar.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_calendar.log 2>&1"
+CRON_ECON_CALENDAR="33 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_calendar --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --notify-telegram fail --command \".venv/bin/python scripts/fetch/econ_calendar.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_calendar.log 2>&1"
 # Forecasts and results: once a day, then every 10 minutes while a published release has no result.
-CRON_ECON_FIGURES="45 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
+CRON_ECON_FIGURES="45 6 * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --notify-telegram fail --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
 CRON_ECON_RESULTS="*/10 * * * * cd /var/www/valuation && bash automation/safe_run.sh --name econ_figures --db data/sqlite/econ_calendar.sqlite --check-pending --retries 2 --retry-sleep 20 --drop-total-pct 0.50 $RCLONE --command \".venv/bin/python scripts/fetch/econ_figures.py --db data/sqlite/econ_calendar.sqlite\" >> logs/cron_econ_figures.log 2>&1"
 
 # Whole-market download packs, after each financial refresh. Does nothing when the data is unchanged.
@@ -99,7 +102,7 @@ CRON_FIREANT_BETA="0 3 * * 0 cd /var/www/valuation && bash automation/safe_run.s
 render_crontab() {
   # Preserve unrelated jobs, remove all previous forms of managed fetchers.
   { crontab -l 2>/dev/null || true; } \
-    | grep -v -E "scripts[.]sync_standard_data|services[.]export_jobs|automation/export_report\.py|vci_screener\.py|vci_stats_financial\.py|vci_shareholders\.py|vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|vci_valuation\.py|vci_foreign\.py|vci_company\.py|vci_financials\.py|fetch_vci\.py|vci_index_history\.py|fireant_macro\.py|fireant_beta\.py|macro_history\.py|vietnam_macro\.py|automation/safe_run\.sh|vci_safe_run\.sh|backend\.updater\.price_history|backend\.updater\.adjusted_prices|backend\.updater\.news" \
+    | grep -v -E "scripts[.]sync_standard_data|services[.]export_jobs|automation/export_report\.py|automation/macro_check\.py|vci_screener\.py|vci_stats_financial\.py|vci_shareholders\.py|vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|vci_valuation\.py|vci_foreign\.py|vci_company\.py|vci_financials\.py|fetch_vci\.py|vci_index_history\.py|fireant_macro\.py|fireant_beta\.py|macro_history\.py|vietnam_macro\.py|automation/safe_run\.sh|vci_safe_run\.sh|backend\.updater\.price_history|backend\.updater\.adjusted_prices|backend\.updater\.news" \
     | tr -d '\r' || true
 
   local line minute hour day month weekday command
@@ -107,7 +110,7 @@ render_crontab() {
     "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_NEWS_INTRADAY" "$CRON_STANDARD" "$CRON_STATS_FINANCIAL" \
     "$CRON_PRICE_HISTORY" "$CRON_ADJUSTED_PRICES" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_VALUATION_MORNING" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
-    "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_ECON_CALENDAR" "$CRON_ECON_FIGURES" "$CRON_ECON_RESULTS" \
+    "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_MACRO_CHECK" "$CRON_ECON_CALENDAR" "$CRON_ECON_FIGURES" "$CRON_ECON_RESULTS" \
     "$CRON_COMPANY" "$CRON_FIREANT_BETA" "$CRON_EXPORT_PACKS" "$CRON_EXPORT_CLEAN" "$CRON_EXPORT_REPORT"; do
     read -r minute hour day month weekday command <<< "$line"
     printf '%s %s %s %s %s systemd-run --scope --quiet --collect --slice=valuation.slice /bin/bash -lc %q\n' \

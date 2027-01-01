@@ -43,4 +43,5 @@ class VietnamReportTest(unittest.TestCase):
                 self.assertEqual(growth[0]['values'], {'2024-03-31': 0, '2024-09-30': 5})
                 self.assertEqual(rates[0]['values'], {'2024-03-15': 1})
                 self.assertNotIn('internal', str(overview))
+                self.assertFalse(growth[0]['ended'])
                 self.assertEqual(client.get('/macro/report?group=unknown').status_code, 400)
