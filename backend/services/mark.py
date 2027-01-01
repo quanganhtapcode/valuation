@@ -62,8 +62,8 @@ def _contact(sheet) -> None:
     blue = Font(name="Calibri", size=11, color="0563C1", underline="single")
     sheet.append([])
     sheet.append([])
-    for text, font, link in ((localized("Liên hệ", "Contact"), bold, None), (SITE, bold, None),
-                             (f"Website: {URL.removeprefix('https://')}", blue, URL),
+    for text, font, link in ((localized("Liên hệ", "Contact"), bold, None),
+                             (f"Website: {SITE}", blue, f"https://{SITE}"),
                              (f"Email: {EMAIL}", blue, f"mailto:{EMAIL}")):
         cell = WriteOnlyCell(sheet, text)
         cell.font = font

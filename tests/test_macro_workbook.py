@@ -27,7 +27,7 @@ class MacroWorkbookTests(unittest.TestCase):
     def test_periods_run_across_and_days_down(self):
         book = self.build()
         self.assertEqual(book.sheetnames, ["Tổng quan", "Theo tháng", "Theo quý", "Theo năm", "Theo ngày"])
-        months = [[cell.value for cell in row] for row in book["Theo tháng"]][3:-6]  # without the banner and contact lines
+        months = [[cell.value for cell in row] for row in book["Theo tháng"]][3:-5]  # without the banner and contact lines
         self.assertEqual(months[4], ["Chỉ tiêu", "Đơn vị", "Mã", 2025, None, 2026])  # years over their months
         self.assertEqual(months[5][3:], ["01/2025", "02/2025", "01/2026"])
         self.assertEqual(months[6], ["Xuất khẩu theo mặt hàng", *[None] * 5])
@@ -35,7 +35,7 @@ class MacroWorkbookTests(unittest.TestCase):
                          {"VN_EXP_RICE": [None, 400, None], "VN_EXP_TEA": [10, 12.5, 11]})
         self.assertEqual(book["Theo quý"]["D9"].value, "Q3 2025")
         self.assertEqual(book["Theo năm"]["D9"].value, 2024)
-        days = [[cell.value for cell in row] for row in book["Theo ngày"]][3:-6]
+        days = [[cell.value for cell in row] for row in book["Theo ngày"]][3:-5]
         self.assertEqual(days[6:], [["Mã", "USDVND", "USDVND_CENTRAL"], [datetime(2026, 1, 2), 26295, None], [datetime(2026, 1, 5), 26269, 25100]])
 
     def test_overview_compares_with_last_year(self):
