@@ -17,7 +17,7 @@ _NAMES = {
     "period_kind": ("Loại kỳ báo cáo", "Reporting period type"),
     "year year_report": ("Năm báo cáo", "Reporting year"),
     "quarter quarter_report": ("Quý báo cáo", "Reporting quarter"),
-    "period_months": ("Mã kỳ Vietcap (1–4 là quý, 5 là năm)", "Vietcap period code (1–4 quarterly, 5 annual)"),
+    "period_months": ("Mã kỳ (1–4 là quý, 5 là năm)", "Period code (1–4 quarterly, 5 annual)"),
     "public_date published_date": ("Ngày công bố", "Publication date"),
     "period_date": ("Kỳ dữ liệu", "Data period"),
     "pe": ("Hệ số giá trên thu nhập (P/E)", "Price-to-earnings ratio (P/E)"),

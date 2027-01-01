@@ -19,35 +19,17 @@ from backend.services.financial_export.fields import (
 logger = logging.getLogger(__name__)
 
 
-STOCK_METRICS_SOURCE_NOTE_VI = (
-    "Nguồn chỉ số cổ phiếu: Vietcap; lịch sử được bổ sung từ SSI tại các kỳ hoặc ô còn thiếu "
-    "sau khi đối chiếu chỉ số theo cùng mã và kỳ báo cáo. Ưu tiên giá trị Vietcap khi có. "
-    "PE/PB lịch sử được xuất riêng thành pe_ssi, pe_vietcap, pb_ssi, pb_vietcap; cách xác định giá giữa hai nguồn có thể khác nhau. "
+STOCK_METRICS_NOTE_VI = (
+    "P/E và P/B lịch sử có hai cột mỗi chỉ số vì hai cách xác định giá có thể khác nhau. "
     "Độ phủ tùy mã và chỉ số; dữ liệu sớm nhất hiện có là 2006, chưa bảo đảm đầy đủ từ IPO."
 )
 
 
-STOCK_METRICS_SOURCE_NOTE_EN = (
-    "Stock metric source: Vietcap, with SSI backfilling missing historical periods or values "
-    "after matching metrics for the same ticker and reporting period. Existing Vietcap values "
-    "take priority. Historical PE/PB are exported separately as pe_ssi, pe_vietcap, pb_ssi, pb_vietcap; source valuation price conventions may differ. "
+STOCK_METRICS_NOTE_EN = (
+    "Historical P/E and P/B have two columns each because the price conventions may differ. "
     "Coverage varies by ticker and metric; available history starts in 2006 "
     "and is not guaranteed to cover every ticker from IPO."
 )
-
-
-
-
-def append_metric_source_note(worksheet) -> None:
-    """Place source attribution below Excel metric data without a separate sheet."""
-    from openpyxl.cell import WriteOnlyCell
-    from openpyxl.styles import Alignment, Font
-
-    worksheet.append([])
-    cell = WriteOnlyCell(worksheet, value=localized("Nguồn P/E và P/B gồm SSI và Vietcap.", "P/E and P/B sources include SSI and Vietcap."))
-    cell.font = Font(name="Calibri", size=10, italic=True, color="666666")
-    cell.alignment = Alignment(vertical="top")
-    worksheet.append([cell])
 
 
 

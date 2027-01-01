@@ -52,6 +52,6 @@ The 08:00 job copies 36 FireAnt indicators that no other source covers into `mac
 
 Not taken from it: stock indexes, sector indexes and other Bloomberg columns, EU trade (SSI counts the UK in), and tables that stopped in 2018 or 2019.
 
-Excel downloads of macro series are laid out by `backend/services/macro_workbook.py`: an overview with the change against last year, one table a frequency (periods across, days down), charts, and the source of each span.
+Excel downloads of macro series are laid out by `backend/services/macro_workbook.py`: an overview with the change against last year, one table a frequency (periods across, days down) and charts. The look (blue information block, two-row header, bold groups with indented lines) is that of the financial statements and lives in `backend/services/workbook_style.py`. No download names its sources; `macro_series.source` stays in the database only.
 
 To add an indicator, name its source symbol in `macro_names.py` and add a line to `macro_series.py`. A group holds at most 50 codes, the export limit.

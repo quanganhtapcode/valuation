@@ -59,9 +59,8 @@ class Dataset:
     date_column: str = ""
     symbol_column: str = ""
     require_symbols: bool = False
-    source: str = "Vietcap"
-    note_vi: str = "Giữ nguyên giá trị và đơn vị của nguồn; ô trống là dữ liệu chưa có."
-    note_en: str = "Original source values and units; blank cells indicate missing data."
+    note_vi: str = "Ô trống là dữ liệu chưa có."
+    note_en: str = "A blank cell means no data."
 
     @property
     def fields(self) -> list[str]:
@@ -158,10 +157,9 @@ DATASETS = {
         'Vietnam macro and world prices',
         local_db('macro_history.sqlite'),
         'macro_series',
-        'symbol,date,close,source',
+        'symbol,date,close',
         'date',
         'symbol',
-        source='Cục Thống kê (NSO), World Bank, ECB, TradingView, Yahoo Finance, FireAnt, Algolab, AriStock, SSI Research',
         note_vi='Mỗi chỉ tiêu có một mã và một đơn vị. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc. Xuất nhập khẩu theo từng nước thiếu số từ tháng 10/2024 đến giữa 2026.',
         note_en='Each indicator has one code and one unit. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times. Trade by partner country has no figures from October 2024 to mid-2026.',
     ),
@@ -182,7 +180,6 @@ DATASETS = {
         'symbol,date,nav',
         'date',
         'symbol',
-        source='Nguồn quỹ / fund providers',
     ),
     'market-breadth': Dataset(
         'Độ rộng thị trường trên EMA50',
@@ -295,7 +292,7 @@ def _datasets() -> list[dict]:
             'standard_columns': standard, 'columns': ds.fields,
             'labels': {field: dict(zip(('vi', 'en'), pair)) for field, pair in column_labels(ds, (*ds.fields, *standard)).items()},
             'dated': bool(ds.date_column), 'symbols': bool(ds.symbol_column), 'require_symbols': ds.require_symbols,
-            'source': ds.source, 'note': {'vi': ds.note_vi, 'en': ds.note_en},
+            'note': {'vi': ds.note_vi, 'en': ds.note_en},
         })
     # A database being replaced should not hide its dataset for ten minutes.
     if all(item['available'] for item in datasets):
@@ -402,7 +399,7 @@ def series_names(dataset_id: str, dataset: Dataset) -> dict[str, tuple[str, str]
 
 
 def macro_rows(dataset: Dataset, args) -> tuple[list, list]:
-    """All four columns in the chosen period, and the 13 months before it for comparing with last year."""
+    """Every column in the chosen period, and the 13 months before it for comparing with last year."""
     chosen = {key: args[key] for key in ('from', 'to', 'symbols') if args.get(key)} | {'layout': 'raw'}
     parts = [chosen]
     if 'from' in chosen:
@@ -458,12 +455,11 @@ def export_market():
     elif dataset_id == 'macro-prices':
         # Laid out by indicator and period, so the choice of columns does not apply.
         table, history = macro_rows(dataset, request.args)
-        write_macro_workbook(output, title=localized(dataset.vi, dataset.en), source=dataset.source,
-                             note=localized(dataset.note_vi, dataset.note_en), rows=table, history=history)
+        write_macro_workbook(output, title=localized(dataset.vi, dataset.en), rows=table, history=history)
         mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     else:
         write_market_workbook(
-            output, title=localized(dataset.vi, dataset.en), source=dataset.source,
+            output, title=localized(dataset.vi, dataset.en),
             note=localized(dataset.note_vi, dataset.note_en) if dataset_id in EXPLAINED else localized(
                 'Ô trống là chưa có dữ liệu.', 'A blank cell means no data.'),
             fields=fields, labels=labels, rows=rows, symbols=symbols, series=series_names(dataset_id, dataset),

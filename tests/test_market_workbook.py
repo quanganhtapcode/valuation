@@ -12,7 +12,7 @@ class MarketWorkbookTests(unittest.TestCase):
     def build(self, fields, rows, **options):
         target = io.BytesIO()
         with Flask(__name__).test_request_context("/?label_lang=vi"):
-            write_market_workbook(target, title="Giá", source="Vietcap", note="", fields=fields, rows=rows,
+            write_market_workbook(target, title="Giá", note="", fields=fields, rows=rows,
                                   labels={field: field for field in fields}, symbols=["FPT"], **options)
         return load_workbook(io.BytesIO(target.getvalue())).worksheets[0]
 
@@ -24,7 +24,7 @@ class MarketWorkbookTests(unittest.TestCase):
         self.assertEqual(row[1].value, datetime(2026, 1, 5))
         self.assertEqual([cell.number_format for cell in row[1:]], ["dd/mm/yyyy", "#,##0", "#,##0.00"])
         self.assertIsNone(sheet[HEADER_ROW + 2][2].value)
-        self.assertEqual((sheet.freeze_panes, sheet.auto_filter.ref), (f"A{HEADER_ROW + 1}", "A8:D10"))
+        self.assertEqual((sheet.freeze_panes, sheet.auto_filter.ref), (f"A{HEADER_ROW + 1}", "A7:D9"))
         self.assertEqual(sheet["B4"].value, "05/01/2026 – 06/01/2026")
 
     def test_text_is_never_a_formula_and_series_get_names(self):

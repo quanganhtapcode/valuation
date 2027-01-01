@@ -1,50 +1,54 @@
-"""Macro series as a workbook laid out like a research desk's: an overview, one table a frequency, charts.
+"""Macro series as a workbook in the style of the financial statements: an overview, one table a frequency, charts.
 
 Months, quarters and years run across with one indicator a row; days run down with one a column.
 """
 from __future__ import annotations
 
-from datetime import date, datetime
-import re
-from zoneinfo import ZoneInfo
+from datetime import date
+from itertools import groupby
 
 from openpyxl import Workbook
-from openpyxl.cell import WriteOnlyCell
 from openpyxl.chart import LineChart, Reference, Series as ChartSeries
 from openpyxl.chart.data_source import AxDataSource, StrRef
 from openpyxl.chart.shapes import GraphicalProperties
-from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.styles import Alignment
 from openpyxl.utils import get_column_letter
 
 from backend.services.export_labels import localized
-from backend.services.macro_series import SERIES
+from backend.services.macro_series import GROUP_NAMES, SERIES
+from backend.services.workbook_style import (
+    BODY, BOLD, CENTER, CHILD, LEFT, SUBHEADER, cell, header_cell, info_block, print_wide,
+)
 
 SHEETS = {'D': ('Theo ngày', 'Daily'), 'M': ('Theo tháng', 'Monthly'), 'Q': ('Theo quý', 'Quarterly'), 'Y': ('Theo năm', 'Yearly')}
-FREQUENCIES = {'D': ('Ngày', 'Daily'), 'M': ('Tháng', 'Monthly'), 'Q': ('Quý', 'Quarterly'), 'Y': ('Năm', 'Yearly')}
 RATES = {'%', '%/năm', '% GDP', '% GNI'}  # compared by difference, not by growth
 MAX_CHARTS = 24
-Points = dict[str, tuple[float, str]]  # date -> (value, source)
+Points = dict[str, float]  # date -> value
 
-_WHITE = Font(name='Calibri', size=11, bold=True, color='FFFFFF')
-_BLUE = PatternFill('solid', fgColor='00308C')
-_PALE = PatternFill('solid', fgColor='DCE6F5')
-_BODY = Font(name='Calibri', size=11)
-_BOLD = Font(name='Calibri', size=11, bold=True)
-_MUTED = Font(name='Calibri', size=10, color='7F7F7F')
-_TITLE = Font(name='Calibri', size=16, bold=True, color='00308C')
-_LINE = Border(bottom=Side(style='hair', color='BFBFBF'))
-_LEFT, _RIGHT, _CENTER = (Alignment(horizontal=side, vertical='center') for side in ('left', 'right', 'center'))
-_WRAP = Alignment(horizontal='center', vertical='center', wrap_text=True)
+_RIGHT = Alignment(horizontal='right', vertical='center')
 
 
 def period_name(day: str, frequency: str) -> str:
     year, month = day[:4], int(day[5:7])
-    return {'D': f'{day[8:10]}/{day[5:7]}/{year}', 'M': f'{month:02d}/{year}', 'Q': f'Q{(month + 2) // 3}/{year}', 'Y': year}[frequency]
+    return {'D': f'{day[8:10]}/{day[5:7]}/{year}', 'M': f'{month:02d}/{year}', 'Q': f'Q{(month + 2) // 3} {year}', 'Y': year}[frequency]
 
 
-def short_name(name: str) -> str:
+def name(code: str) -> str:
     """Without the frequency, which the sheet already says."""
-    return name.rpartition(' · ')[0] or name
+    full = localized(SERIES[code].vi, SERIES[code].en)
+    return full.rpartition(' · ')[0] or full
+
+
+def unit(code: str) -> str:
+    return localized(*SERIES[code].unit)
+
+
+def _name_width(codes) -> float:
+    return max(50.83, min(72, max(len(name(code)) for code in codes) * 1.02 + 5))
+
+
+def _code_width(codes) -> float:
+    return max(len(code) for code in codes) * 1.3 + 2
 
 
 def number_format(values) -> str:
@@ -55,91 +59,81 @@ def number_format(values) -> str:
 def _year_before(points: Points, day: str, frequency: str) -> float | None:
     target = f'{int(day[:4]) - 1}{day[4:]}'
     if frequency != 'D':
-        return next((points[past][0] for past in points if past[:7] == target[:7]), None)
-    # Markets may be closed that day, so the last value up to a week before counts.
+        return next((points[past] for past in points if past[:7] == target[:7]), None)
     past = max((other for other in points if other <= target), default='')
-    return points[past][0] if past and (date.fromisoformat(day) - date.fromisoformat(past)).days <= 373 else None
+    return points[past] if past and (date.fromisoformat(day) - date.fromisoformat(past)).days <= 373 else None
 
 
-def write_macro_workbook(target, *, title: str, source: str, note: str, rows: list[tuple[str, str, float, str]],
-                         history: list[tuple[str, str, float, str]] = ()) -> None:
-    """``rows`` are (symbol, date, value, source); ``history`` has earlier ones, only for comparing with last year."""
+def write_macro_workbook(target, *, title: str, rows: list[tuple[str, str, float]],
+                         history: list[tuple[str, str, float]] = ()) -> None:
+    """``rows`` are (symbol, date, value); ``history`` has earlier ones, only for comparing with last year."""
     points: dict[str, Points] = {}
-    for symbol, day, value, origin in rows:
-        points.setdefault(symbol, {})[day[:10]] = (value, origin)
+    for symbol, day, value in rows:
+        points.setdefault(symbol, {})[day[:10]] = value
     earlier: dict[str, Points] = {}
-    for symbol, day, value, origin in (*history, *rows):
-        earlier.setdefault(symbol, {})[day[:10]] = (value, origin)
+    for symbol, day, value in (*history, *rows):
+        earlier.setdefault(symbol, {})[day[:10]] = value
     codes = [code for code in SERIES if code in points]
     groups = {frequency: [code for code in codes if SERIES[code].frequency == frequency] for frequency in 'MQYD'}
     groups = {frequency: items for frequency, items in groups.items() if items}
-    formats = {code: number_format(value for value, _ in points[code].values()) for code in codes}
+    formats = {code: number_format(points[code].values()) for code in codes}
 
     book = Workbook(write_only=True)
-
-    def cell(sheet, value, font=_BODY, *, fill=None, alignment=None, number=None, border=None):
-        made = WriteOnlyCell(sheet, value)
-        made.font = font
-        if fill:
-            made.fill = fill
-        if alignment:
-            made.alignment = alignment
-        if number:
-            made.number_format = number
-        if border:
-            made.border = border
-        return made
-
-    def name(code):
-        return localized(SERIES[code].vi, SERIES[code].en)
-
-    _overview(book, cell, name, title, source, note, points, earlier, groups, formats)
-    places = {}  # code -> (sheet, row or column, first and last position)
+    _overview(book, title, points, earlier, groups, formats)
+    places = {}  # code -> (sheet, row or column, first and last position, header row)
     for frequency, items in groups.items():
         sheet = book.create_sheet(localized(*SHEETS[frequency]))
         days = sorted({day for code in items for day in points[code]})
+        info = [(localized('Dữ liệu', 'Dataset'), f'{title} – {localized(*SHEETS[frequency]).lower()}'),
+                (localized('Thời gian', 'Period'), _span(days, frequency))]
         write = _down if frequency == 'D' else _across
-        places |= write(sheet, cell, name, frequency, items, days, points, formats)
-    _charts(book, cell, name, places, points, formats)
-    _sources(book, cell, name, codes, points)
+        places |= write(sheet, info, frequency, items, days, points, formats)
+    _charts(book, places, points, formats)
     book.save(target)
 
 
-def _print_wide(sheet) -> None:
-    sheet.page_setup.orientation = 'landscape'
-    sheet.sheet_properties.pageSetUpPr.fitToPage = True
-    sheet.page_setup.fitToHeight = 0
+def _span(days: list[str], frequency: str) -> str:
+    return ' – '.join(dict.fromkeys(period_name(day, frequency) for day in (days[0], days[-1])))
 
 
-def _overview(book, cell, name, title, source, note, points, earlier, groups, formats) -> None:
+def _notes(codes) -> list[str]:
+    """Only what matters to the indicators in the file."""
+    groups = {SERIES[code].group for code in codes}
+    notes = [localized('So với cùng kỳ năm trước: % với số lượng, điểm % với tỷ lệ và lãi suất.',
+                       'Against last year: % for amounts, percentage points for rates.'),
+             localized('Ô trống là chưa có dữ liệu.', 'A blank cell means no data.')]
+    if groups & {'prices', 'cpi'}:
+        notes.append(localized('Chỉ số giá (CPI, PPI) có lúc đổi năm gốc.', 'Price indexes (CPI, PPI) are rebased at times.'))
+    if 'partners' in groups:
+        notes.append(localized('Xuất nhập khẩu theo từng nước thiếu số từ tháng 10/2024 đến giữa 2026.',
+                               'Trade by partner country has no figures from October 2024 to mid-2026.'))
+    return notes
+
+
+def _overview(book, title, points, earlier, groups, formats) -> None:
     sheet = book.create_sheet(localized('Tổng quan', 'Overview'))
-    sheet.sheet_view.showGridLines = False
-    longest = max(len(code) for code in points)
-    for letter, width in zip('ABCDEFGHI', (longest * 1.3 + 2, 62, 18, 12, 16, 12, 16, 16, 24)):
+    codes = [code for items in groups.values() for code in items]
+    for letter, width in zip('ABCDEFGHI', (_name_width(codes), 17.5, _code_width(codes), 14, 17.5, 14, 17.5, 17.5, 14)):
         sheet.column_dimensions[letter].width = width
-    _print_wide(sheet)
-    today = datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).strftime('%d/%m/%Y')
-    sheet.append([cell(sheet, title, _TITLE)])
-    intro = (localized(f'Ngày xuất {today}. Nguồn: {source}.', f'Exported {today}. Source: {source}.'), *re.split(r'(?<=\.) ', note),
-                 localized('Thay đổi so với cùng kỳ năm trước: % với số lượng, điểm % với tỷ lệ và lãi suất.',
-                           'Change against the same period last year: % for amounts, percentage points for rates.'))
-    for text in intro:
-        sheet.append([cell(sheet, text, _MUTED)])
-    headers = [localized(*pair) for pair in (
-        ('Mã', 'Code'), ('Chỉ tiêu', 'Indicator'), ('Đơn vị', 'Unit'), ('Kỳ mới nhất', 'Latest period'), ('Giá trị', 'Value'),
-        ('Kỳ trước', 'Period before'), ('Giá trị kỳ trước', 'Value before'), ('So với cùng kỳ', 'Against last year'), ('Nguồn', 'Source'))]
-    row = 1 + len(intro)
+    print_wide(sheet)
+    days = [day for code in codes for day in points[code]]
+    info = [(localized('Dữ liệu', 'Dataset'), title),
+            (localized('Thời gian', 'Period'), _span([min(days), max(days)], 'D')),
+            (localized('Ghi chú', 'Notes'), _notes(codes))]
+    top = info_block(sheet, info, 9) + 1
+    sheet.freeze_panes = f'B{top + 1}'
+    sheet.print_title_rows = f'{top}:{top}'
+    sheet.row_dimensions[top].height = 34
+    sheet.append([header_cell(sheet, localized(*pair)) for pair in (
+        ('Chỉ tiêu', 'Indicator'), ('Đơn vị', 'Unit'), ('Mã', 'Code'), ('Kỳ mới nhất', 'Latest period'), ('Giá trị', 'Value'),
+        ('Kỳ trước', 'Period before'), ('Giá trị kỳ trước', 'Value before'), ('So với cùng kỳ', 'Against last year'), ('Dữ liệu từ', 'Data from'))])
     for frequency, items in groups.items():
-        sheet.append([])
-        sheet.append([cell(sheet, localized(*SHEETS[frequency]), Font(name='Calibri', size=13, bold=True, color='00308C'))])
-        sheet.append([cell(sheet, header, _WHITE, fill=_BLUE, alignment=_WRAP) for header in headers])
-        row += 3
-        sheet.row_dimensions[row].height = 32
+        sheet.append([cell(sheet, localized(*SHEETS[frequency]), BOLD, alignment=LEFT)])
         for code in items:
             days = sorted(points[code])
-            value, origin = points[code][days[-1]]
+            value = points[code][days[-1]]
             past = sorted(day for day in earlier[code] if day < days[-1])
-            before = earlier[code][past[-1]][0] if past else None
+            before = earlier[code][past[-1]] if past else None
             year_ago = _year_before(earlier[code], days[-1], frequency)
             change, change_format = None, '+0.00;-0.00;0.00'
             if year_ago is not None:
@@ -148,39 +142,53 @@ def _overview(book, cell, name, title, source, note, points, earlier, groups, fo
                 elif year_ago > 0 and value > 0:
                     change, change_format = value / year_ago - 1, '+0.0%;-0.0%;0.0%'
             sheet.append([
-                cell(sheet, code, _MUTED, border=_LINE), cell(sheet, short_name(name(code)), border=_LINE),
-                cell(sheet, localized(*SERIES[code].unit), _MUTED, alignment=_CENTER, border=_LINE),
-                cell(sheet, period_name(days[-1], frequency), alignment=_CENTER, border=_LINE),
-                cell(sheet, value, _BOLD, number=formats[code], border=_LINE),
-                cell(sheet, period_name(past[-1], frequency) if past else None, alignment=_CENTER, border=_LINE),
-                cell(sheet, before, number=formats[code], border=_LINE),
-                cell(sheet, change, number=change_format, alignment=_RIGHT, border=_LINE),
-                cell(sheet, origin, _MUTED, border=_LINE)])
+                cell(sheet, name(code), alignment=CHILD), cell(sheet, unit(code), alignment=CENTER), cell(sheet, code, alignment=LEFT),
+                cell(sheet, period_name(days[-1], frequency), alignment=CENTER), cell(sheet, value, BOLD, number=formats[code]),
+                cell(sheet, period_name(past[-1], frequency) if past else None, alignment=CENTER),
+                cell(sheet, before, number=formats[code]), cell(sheet, change, number=change_format, alignment=_RIGHT),
+                cell(sheet, period_name(days[0], frequency), alignment=CENTER)])
+
+
+def _across(sheet, info, frequency, items, days, points, formats) -> dict:
+    """One indicator a row under the name of its group, periods from left to right under their year."""
+    last = 3 + len(days)
+    for letter, width in zip('ABC', (_name_width(items), 17.5, _code_width(items))):
+        sheet.column_dimensions[letter].width = width
+    for index in range(4, last + 1):
+        sheet.column_dimensions[get_column_letter(index)].width = 14
+    print_wide(sheet)
+    band = info_block(sheet, info, 3) + 1
+    top = band + 1
+    sheet.freeze_panes = f'D{top + 1}'
+    sheet.print_title_cols, sheet.print_title_rows = 'A:C', f'{band}:{top}'
+    sheet.row_dimensions[band].height = sheet.row_dimensions[top].height = 18
+
+    # The upper row names the years, or just says that the columns are years.
+    bands = [localized('Năm', 'Annual')] * len(days) if frequency == 'Y' else [int(day[:4]) for day in days]
+    start = 4
+    for _, same in groupby(bands):
+        end = start + len(list(same)) - 1
+        if end > start:
+            sheet.merged_cells.add(f'{get_column_letter(start)}{band}:{get_column_letter(end)}{band}')
+        start = end + 1
+    headers = [localized(*pair) for pair in (('Chỉ tiêu', 'Indicator'), ('Đơn vị', 'Unit'), ('Mã', 'Code'))]
+    for letter in 'ABC':
+        sheet.merged_cells.add(f'{letter}{band}:{letter}{top}')
+    sheet.append([header_cell(sheet, text) for text in (*headers, *bands)])
+    sheet.append([header_cell(sheet, text) for text in (
+        None, None, None, *(int(day[:4]) if frequency == 'Y' else period_name(day, frequency) for day in days))])
+
+    places, row = {}, top
+    for group, codes in groupby(items, key=lambda code: SERIES[code].group):
+        sheet.append([cell(sheet, localized(*GROUP_NAMES[group]), BOLD, alignment=LEFT)])
+        row += 1
+        for code in codes:
             row += 1
-
-
-def _across(sheet, cell, name, frequency, items, days, points, formats) -> dict:
-    """One indicator a row, periods from left to right."""
-    sheet.freeze_panes = 'D2'
-    _print_wide(sheet)
-    sheet.print_title_cols, sheet.print_title_rows = 'A:C', '1:1'
-    widths = [max(len(code) for code in items) * 1.3 + 2, min(64, max(len(short_name(name(code))) for code in items) * 1.02 + 3), 17]
-    for index, width in enumerate(widths, start=1):
-        sheet.column_dimensions[get_column_letter(index)].width = width
-    for index in range(4, 4 + len(days)):
-        sheet.column_dimensions[get_column_letter(index)].width = 13
-    sheet.row_dimensions[1].height = 22
-    sheet.append([cell(sheet, text, _WHITE, fill=_BLUE, alignment=_CENTER) for text in (
-        localized('Mã', 'Code'), localized('Chỉ tiêu', 'Indicator'), localized('Đơn vị', 'Unit'),
-        *(period_name(day, frequency) for day in days))])
-    places = {}
-    for row, code in enumerate(items, start=2):
-        filled = [points[code][day][0] if day in points[code] else None for day in days]
-        sheet.append(_refill([cell(sheet, code, _MUTED), cell(sheet, short_name(name(code))),
-                              cell(sheet, localized(*SERIES[code].unit), _MUTED, alignment=_CENTER)],
-                             cell(sheet, None, number=formats[code]), filled))
-        own = [index for index, item in enumerate(filled, start=4) if item is not None]
-        places[code] = (sheet, row, own[0], own[-1], False)
+            filled = [points[code].get(day) for day in days]
+            sheet.append(_refill([cell(sheet, name(code), alignment=CHILD), cell(sheet, unit(code), alignment=CENTER),
+                                  cell(sheet, code, alignment=LEFT)], cell(sheet, None, number=formats[code]), filled))
+            own = [index for index, item in enumerate(filled, start=4) if item is not None]
+            places[code] = (sheet, row, own[0], own[-1], top)
     return places
 
 
@@ -198,22 +206,23 @@ def _refill(head, shared, values):
             yield shared
 
 
-def _down(sheet, cell, name, frequency, items, days, points, formats) -> dict:
+def _down(sheet, info, frequency, items, days, points, formats) -> dict:
     """One indicator a column, days from top to bottom."""
-    sheet.freeze_panes = 'B4'
-    _print_wide(sheet)
-    sheet.print_title_rows = '1:3'
-    sheet.column_dimensions['A'].width = 13
-    for index in range(2, 2 + len(items)):
-        sheet.column_dimensions[get_column_letter(index)].width = max(17, len(items[index - 2]) * 1.25 + 2)
-    sheet.row_dimensions[1].height = 64
-    sheet.append([cell(sheet, localized('Ngày', 'Date'), _WHITE, fill=_BLUE, alignment=_WRAP),
-                  *(cell(sheet, name(code), _WHITE, fill=_BLUE, alignment=_WRAP) for code in items)])
-    sheet.append([cell(sheet, localized('Đơn vị', 'Unit'), _MUTED, fill=_PALE, alignment=_CENTER),
-                  *(cell(sheet, localized(*SERIES[code].unit), _MUTED, fill=_PALE, alignment=_CENTER) for code in items)])
-    sheet.append([cell(sheet, localized('Mã', 'Code'), _MUTED, fill=_PALE, alignment=_CENTER),
-                  *(cell(sheet, code, _MUTED, fill=_PALE, alignment=_CENTER) for code in items)])
-    day_cell = cell(sheet, None, alignment=_CENTER, number='dd/mm/yyyy')
+    sheet.column_dimensions['A'].width = 16
+    for index, code in enumerate(items, start=2):
+        sheet.column_dimensions[get_column_letter(index)].width = max(17.5, len(code) * 1.25 + 2)
+    print_wide(sheet)
+    # Enough columns for the name of the dataset.
+    top = info_block(sheet, info, min(5, 1 + len(items))) + 1
+    sheet.freeze_panes = f'B{top + 3}'
+    sheet.print_title_rows = f'{top}:{top + 2}'
+    widths = [sheet.column_dimensions[get_column_letter(index)].width for index in range(2, 2 + len(items))]
+    lines = max(-(-len(name(code)) * 1.35 // width) for code, width in zip(items, widths))
+    sheet.row_dimensions[top].height = 16 * max(2, lines) + 2
+    sheet.append([header_cell(sheet, localized('Ngày', 'Date')), *(header_cell(sheet, name(code)) for code in items)])
+    sheet.append([header_cell(sheet, localized('Đơn vị', 'Unit'), SUBHEADER), *(header_cell(sheet, unit(code), SUBHEADER) for code in items)])
+    sheet.append([header_cell(sheet, localized('Mã', 'Code'), SUBHEADER), *(header_cell(sheet, code, SUBHEADER) for code in items)])
+    day_cell = cell(sheet, None, alignment=CENTER, number='dd/mm/yyyy')
     shared = [cell(sheet, None, number=formats[code]) for code in items]
     columns = [points[code] for code in items]
     for day in days:
@@ -221,16 +230,16 @@ def _down(sheet, cell, name, frequency, items, days, points, formats) -> dict:
         row = [day_cell]
         for made, values in zip(shared, columns):
             if day in values:
-                made.value = values[day][0]
+                made.value = values[day]
                 row.append(made)
             else:
                 row.append(None)
         sheet.append(row)
-    order = {day: row for row, day in enumerate(days, start=4)}
-    return {code: (sheet, column, order[min(points[code])], order[max(points[code])], True) for column, code in enumerate(items, start=2)}
+    order = {day: row for row, day in enumerate(days, start=top + 3)}
+    return {code: (sheet, column, order[min(points[code])], order[max(points[code])], None) for column, code in enumerate(items, start=2)}
 
 
-def _charts(book, cell, name, places, points, formats) -> None:
+def _charts(book, places, points, formats) -> None:
     """A line chart for each of the first indicators, reading the tables, so it follows edits there."""
     chosen = [code for code in places if len(points[code]) >= 6][:MAX_CHARTS]
     if not chosen:
@@ -238,17 +247,18 @@ def _charts(book, cell, name, places, points, formats) -> None:
     sheet = book.create_sheet(localized('Biểu đồ', 'Charts'))
     sheet.sheet_view.showGridLines = False
     if len(chosen) < sum(len(points[code]) >= 6 for code in places):
-        sheet.append([cell(sheet, localized(f'{MAX_CHARTS} chỉ tiêu đầu tiên.', f'The first {MAX_CHARTS} indicators.'), _MUTED)])
+        sheet.append([cell(sheet, localized(f'{MAX_CHARTS} chỉ tiêu đầu tiên.', f'The first {MAX_CHARTS} indicators.'), BODY)])
     for index, code in enumerate(chosen):
-        owner, line, first, last, down = places[code]
+        owner, line, first, last, header = places[code]
+        down = header is None
         if down:
             values = Reference(owner, min_col=line, min_row=first, max_row=last)
             labels = Reference(owner, min_col=1, min_row=first, max_row=last)
         else:
             values = Reference(owner, min_row=line, min_col=first, max_col=last)
-            labels = Reference(owner, min_row=1, min_col=first, max_col=last)
+            labels = Reference(owner, min_row=header, min_col=first, max_col=last)
         chart = LineChart()
-        chart.title = f'{short_name(name(code))} ({localized(*SERIES[code].unit)})'
+        chart.title = f'{name(code)} ({unit(code)})'
         chart.title.tx.rich.p[0].r[0].rPr = _small_title()
         chart.title.overlay = False
         chart.height, chart.width, chart.legend = 7.2, 15.5, None
@@ -257,7 +267,7 @@ def _charts(book, cell, name, places, points, formats) -> None:
         series.graphicalProperties.line.solidFill, series.graphicalProperties.line.width = '00308C', 19050
         series.smooth = False
         chart.series.append(series)
-        if down:
+        if down or SERIES[code].frequency == 'Y':
             chart.set_categories(labels)
         else:  # periods are text
             series.cat = AxDataSource(strRef=StrRef(f=str(labels)))
@@ -276,24 +286,3 @@ def _charts(book, cell, name, places, points, formats) -> None:
 def _small_title():
     from openpyxl.drawing.text import CharacterProperties
     return CharacterProperties(sz=1100, b=True)
-
-
-def _sources(book, cell, name, codes, points) -> None:
-    sheet = book.create_sheet(localized('Nguồn', 'Sources'))
-    sheet.freeze_panes = 'A2'
-    for letter, width in zip('ABCDEFG', (30, 66, 20, 12, 13, 13, 60)):
-        sheet.column_dimensions[letter].width = width
-    sheet.append([cell(sheet, localized(*pair), _WHITE, fill=_BLUE, alignment=_CENTER) for pair in (
-        ('Mã', 'Code'), ('Chỉ tiêu', 'Indicator'), ('Đơn vị', 'Unit'), ('Tần suất', 'Frequency'), ('Từ', 'From'), ('Đến', 'To'), ('Nguồn', 'Source'))])
-    for code in codes:
-        frequency = SERIES[code].frequency
-        spans: dict[str, list[str]] = {}
-        for day, (_, origin) in points[code].items():
-            spans.setdefault(origin, []).append(day)
-        days = sorted(points[code])
-        origins = '; '.join(
-            origin if len(spans) == 1 else f'{origin} ({period_name(min(own), frequency)} – {period_name(max(own), frequency)})'
-            for origin, own in sorted(spans.items(), key=lambda item: min(item[1])))
-        sheet.append([cell(sheet, code), cell(sheet, short_name(name(code))), cell(sheet, localized(*SERIES[code].unit)),
-                      cell(sheet, localized(*FREQUENCIES[frequency])), cell(sheet, period_name(days[0], frequency), alignment=_CENTER),
-                      cell(sheet, period_name(days[-1], frequency), alignment=_CENTER), cell(sheet, origins)])

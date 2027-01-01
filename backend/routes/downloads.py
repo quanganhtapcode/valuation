@@ -29,7 +29,6 @@ from backend.services.financial_export.fields import (
     financial_labels,
 )
 from backend.services.financial_export.metrics import (
-    append_metric_source_note,
     write_stock_metrics_csv,
     write_stock_metrics_history_csv,
     write_stock_metrics_history_worksheet,
@@ -194,10 +193,8 @@ def _company_workbook(connection, ticker, selected_tables, period_clause, period
         worksheet = workbook.create_sheet(sheet_name[:31])
         if table == "stock_metrics":
             write_stock_metrics_worksheet(worksheet, [ticker], True)
-            append_metric_source_note(worksheet)
         elif table == "stock_metrics_history":
             write_stock_metrics_history_worksheet(worksheet, [ticker])
-            append_metric_source_note(worksheet)
         else:
             style_single_ticker_worksheet(connection, worksheet, ticker, table, period_clause, period_params)
     return workbook
@@ -299,11 +296,9 @@ def financial_bulk_export():
                     worksheet = workbook.create_sheet(sheet_name[:31])
                     if table == "stock_metrics":
                         write_stock_metrics_worksheet(worksheet, tickers, False)
-                        append_metric_source_note(worksheet)
                         continue
                     if table == "stock_metrics_history":
                         write_stock_metrics_history_worksheet(worksheet, tickers)
-                        append_metric_source_note(worksheet)
                         continue
                     labels = {
                         **database_financial_labels(connection, table),
@@ -688,10 +683,10 @@ def stock_excel_bulk():
                         else:
                             archive.writestr(f"{ticker}.xlsx", content)
             if missing:
-                archive.writestr("MISSING.txt", "No Vietcap file yet:\n" + "\n".join(missing) + "\n")
+                archive.writestr("MISSING.txt", "No file yet:\n" + "\n".join(missing) + "\n")
         if len(missing) == len(tickers):
             raise FileNotFoundError("No original Vietcap Excel files found in R2")
-        response = send_file(temporary_path, as_attachment=True, download_name="vietcap-excel-original.zip", mimetype="application/zip")
+        response = send_file(temporary_path, as_attachment=True, download_name="excel-original.zip", mimetype="application/zip")
         def cleanup() -> None:
             try:
                 os.unlink(temporary_path)

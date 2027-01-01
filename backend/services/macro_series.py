@@ -393,6 +393,43 @@ for _group, _detail in LINES.items():
     GROUPS[_group] = GROUPS.get(_group, '\n') + '\n'.join(_detail) + '\n'
 
 
+# The page has the same names, with Chinese ones, in marketDatasets.ts.
+GROUP_NAMES = {
+    'growth': ('GDP, chỉ tiêu chung', 'GDP, main figures'),
+    'gdp-growth': ('GDP theo ngành: tăng trưởng từng quý', 'GDP by sector: quarterly growth'),
+    'gdp-ytd': ('GDP theo ngành: tăng trưởng lũy kế', 'GDP by sector: year-to-date growth'),
+    'gdp-value': ('GDP theo ngành: giá trị', 'GDP by sector: value'),
+    'activity': ('Sản xuất, bán lẻ, đầu tư', 'Output, retail, investment'),
+    'iip': ('Sản xuất công nghiệp theo ngành: từng tháng', 'Industrial output by industry: monthly'),
+    'iip-ytd': ('Sản xuất công nghiệp theo ngành: lũy kế', 'Industrial output by industry: year to date'),
+    'invest': ('Vốn đầu tư theo nguồn, FDI', 'Investment by source, FDI'),
+    'tourists': ('Khách quốc tế theo nước', 'Foreign visitors by country'),
+    'transport': ('Vận tải hành khách, hàng hóa', 'Passenger and freight transport'),
+    'prices': ('CPI, xăng, vàng, nông sản', 'CPI, fuel, gold, farm prices'),
+    'cpi': ('CPI theo nhóm hàng, quyền số', 'CPI by item, with weights'),
+    'rates': ('Lãi suất, trái phiếu', 'Interest rates, bonds'),
+    'money': ('Tiền tệ, tín dụng, OMO', 'Money, credit, OMO'),
+    'trade': ('Thương mại, FDI, BOP', 'Trade, FDI, BOP'),
+    'exports': ('Xuất khẩu theo mặt hàng', 'Exports by product'),
+    'imports': ('Nhập khẩu: nông sản, nhiên liệu, hóa chất', 'Imports: farm products, fuel, chemicals'),
+    'imports-industry': ('Nhập khẩu: vật liệu, máy móc, xe, điện tử', 'Imports: materials, machinery, vehicles, electronics'),
+    'partners': ('Xuất nhập khẩu theo nước', 'Trade by partner country'),
+    'fiscal': ('Ngân sách, nợ, thuế', 'Budget, debt, taxes'),
+    'jobs': ('Dân số, lao động', 'Population and jobs'),
+    'fx': ('Tỷ giá USD/VND', 'USD/VND rates'),
+    'fx-cross': ('Tỷ giá ngoại tệ khác ra VND', 'Other currencies to VND'),
+    'fx-world': ('USD với các đồng tiền lớn', 'USD against major currencies'),
+    'fx-asia': ('USD với tiền châu Á', 'USD against Asian currencies'),
+    'fx-other': ('USD với tiền các nước khác', 'USD against other currencies'),
+    'commodities': ('Năng lượng, kim loại', 'Energy and metals'),
+    'farm': ('Nông sản thế giới', 'World farm products'),
+    'commodities-month': ('Hàng hóa theo tháng từ 1960', 'Commodities, monthly since 1960'),
+    'us-china': ('Mỹ, Trung Quốc', 'US and China'),
+    'countries': ('Các nước khác', 'Other countries'),
+    'stocks': ('Chứng khoán thế giới', 'World stock indexes'),
+}
+
+
 class Series(NamedTuple):
     frequency: str
     sources: tuple[tuple[str, float], ...]  # (symbol in macro_prices, factor), main source first

@@ -17,8 +17,8 @@ from backend.services.financial_export.fields import (
     workbook_rows,
 )
 from backend.services.financial_export.metrics import (
-    STOCK_METRICS_SOURCE_NOTE_EN,
-    STOCK_METRICS_SOURCE_NOTE_VI,
+    STOCK_METRICS_NOTE_EN,
+    STOCK_METRICS_NOTE_VI,
     history_identifier_fields,
     stats_financial_history_rows,
     stats_financial_rows,
@@ -55,10 +55,10 @@ def csv_readme_section(table: str, fields: list[str], labels: dict[str, str]) ->
     lines = [
         f"## {table}.csv",
         "",
-        "All financial data columns use the original Vietcap field code exactly. "
+        "All financial data columns use the original field code exactly. "
         "The table below maps each code to its display label.",
         "",
-        "| Vietcap field code / CSV column | Display label |",
+        "| Field code / CSV column | Display label |",
         "| --- | --- |",
     ]
     for variable_name, field in zip(variable_names, fields):
@@ -74,13 +74,13 @@ def csv_readme(metric_tables: list[str], statement_sections: list[str]) -> str:
     lines = [
         "# Financial data export", "",
         "All statement CSV files use wide format: one row represents one ticker and reporting period; each financial item is a separate column.",
-        "Statement-variable columns are the original Vietcap codes (`isa*`, `isb*`, `bsa*`, `cfa*`, `cfb*`). Their human-readable labels are listed under each CSV section below.",
-        "Values are reported in VND unless otherwise noted. The rtq29 net profit margin, when present, is a decimal ratio. Blank values mean the source did not provide a value for that period.",
+        "Statement-variable columns are the original field codes (`isa*`, `isb*`, `bsa*`, `cfa*`, `cfb*`). Their human-readable labels are listed under each CSV section below.",
+        "Values are reported in VND unless otherwise noted. The rtq29 net profit margin, when present, is a decimal ratio. Blank values mean there is no value for that period.",
         "For annual rows, `quarter` is empty. Annual-only Stock Metrics History exports omit `quarter_report` and `period_date`; in mixed history, annual observations use `quarter_report = 5`.",
         "",
         "## Stock metrics", "",
-        STOCK_METRICS_SOURCE_NOTE_VI, "",
-        STOCK_METRICS_SOURCE_NOTE_EN, "",
+        STOCK_METRICS_NOTE_VI, "",
+        STOCK_METRICS_NOTE_EN, "",
         "`Stock Metrics.csv` contains the latest available snapshot. `Stock Metrics History.csv` contains the selected annual and/or quarterly history.",
         "Multiples such as `pe` and `pb` are expressed in x. Rate fields such as `roe`, `roa`, margins, NIM, CIR, CAR, CASA, NPL and LDR are decimal ratios (for example `0.15` means 15%).",
         "",

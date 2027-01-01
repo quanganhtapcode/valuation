@@ -47,7 +47,7 @@ Validation: new merge/refresh regression passed; existing ingestion regression s
 
 ## Source notes in downloads
 
-The Downloads page includes a source note in Vietnamese and English. CSV packages contain the same source attribution in `README.md`, and Excel exports include a `README` worksheet explaining source priority, reporting periods, units, and missing values. The history export includes all stored metric fields, including EBIT margin and days outstanding. Both single-ticker and streaming multi-ticker Excel exports are supported. Verified CSV and Excel through `/api/financial-bulk-export` for FPT and VCB, including 2006 data and the source note.
+Downloads carry no source notes (removed 2027-01-01 on request): not on the page, in Excel files or in the CSV `README.md`. Only the column names `pe_ssi`, `pe_vietcap`, `pb_ssi` and `pb_vietcap` still tell the two P/E and P/B histories apart.
 
 ## Annual PE/PB extension
 

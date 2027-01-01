@@ -2,22 +2,19 @@
 from __future__ import annotations
 
 import math
-from datetime import date, datetime
-from zoneinfo import ZoneInfo
+from datetime import date
 
 from openpyxl import Workbook
-from openpyxl.cell import WriteOnlyCell
-from openpyxl.styles import Alignment, Font
 from openpyxl.utils import get_column_letter
 
 from backend.services.export_labels import localized
-from backend.services.financial_export.statements import generic_worksheet_styles
+from backend.services.workbook_style import CENTER, cell as styled, header_cell, info_block, print_wide
 
-HEADER_ROW = 8
+HEADER_ROW = 7
 DATES = {"date", "published_date", "time", "tradingDate", "trading_date", "public_date"}
 TWO_DECIMALS = {"pe", "pb", "pe_ttm", "pb_ttm", "ttmPe", "ttmPb", "nav", "close", "open", "high", "low", "vnindex", "ema50"}
 WIDTHS = {"title": 90, "name": 48, "name_en": 52, "organ_name": 48, "en_organ_name": 52, "series": 46,
-          "sector": 30, "sector_en": 30, "viSector": 30, "enSector": 30, "exchange": 12, "minute": 12, "source": 27}
+          "sector": 30, "sector_en": 30, "viSector": 30, "enSector": 30, "exchange": 12, "minute": 12}
 # Codes written out for readers; CSV and Stata keep the codes.
 VALUES = {
     "quality_status": {"ok": ("Hợp lệ", "Valid"), "missing_ohlc": ("Thiếu giá", "Missing price"),
@@ -48,10 +45,9 @@ def _width(field: str, header: str) -> float:
     return max(16, min(24, len(header) * 0.75 + 4))
 
 
-def write_market_workbook(target, *, title: str, source: str, note: str, fields: list[str], labels: dict[str, str],
+def write_market_workbook(target, *, title: str, note: str, fields: list[str], labels: dict[str, str],
                           rows: list, symbols: list[str], series: dict[str, tuple[str, str]] | None = None) -> None:
     """``series`` maps a symbol to its name and unit, shown in two extra columns after the symbol."""
-    header_font, header_fill, body_font, header_alignment = generic_worksheet_styles(None)
     fields = list(fields)
     rows = [list(row) for row in rows]
     labels = dict(labels)
@@ -70,9 +66,7 @@ def write_market_workbook(target, *, title: str, source: str, note: str, fields:
     sheet = book.create_sheet(localized("Dữ liệu", "Data"))
     sheet.freeze_panes = f"A{HEADER_ROW + 1}"
     sheet.auto_filter.ref = f"A{HEADER_ROW}:{get_column_letter(len(fields))}{HEADER_ROW + len(rows)}"
-    sheet.page_setup.orientation = "landscape"
-    sheet.sheet_properties.pageSetUpPr.fitToPage = True
-    sheet.page_setup.fitToHeight = 0
+    print_wide(sheet)
     sheet.print_title_rows = f"{HEADER_ROW}:{HEADER_ROW}"
     widths = [_width(field, header) for field, header in zip(fields, headers)]
     if series:
@@ -86,40 +80,28 @@ def write_market_workbook(target, *, title: str, source: str, note: str, fields:
     lines = max(math.ceil(len(header) * 1.25 / width) for header, width in zip(headers, widths))
     sheet.row_dimensions[HEADER_ROW].height = 16 * max(2, lines) + 2
 
-    def styled(owner, value, font, *, fill=None, alignment=None):
-        cell = WriteOnlyCell(owner, value)
-        cell.font = font
-        if fill:
-            cell.fill = fill
-        if alignment:
-            cell.alignment = alignment
-        return cell
-
     day = next((index for index, field in enumerate(fields) if field in DATES), None)
     days = sorted({str(row[day])[:10] for row in rows if row[day]}) if day is not None else []
     shown = [date.fromisoformat(value).strftime("%d/%m/%Y") for value in (days[0], days[-1])] if days else []
-    metadata = [
-        (localized("Ngày xuất", "Export date"), datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).strftime("%d/%m/%Y")),
+    # The values span enough columns to hold the note.
+    wide, span = 0, 1
+    while span < len(widths) and (span < 2 or wide < max(60, len(note) * 1.05)):
+        wide, span = wide + widths[span], span + 1
+    info_block(sheet, [
         (localized("Dữ liệu", "Dataset"), title),
         (localized("Mã", "Symbols"), ", ".join(symbols) or localized("Tất cả", "All")),
         (localized("Thời gian", "Period"), " – ".join(dict.fromkeys(shown)) or localized("Bản mới nhất", "Latest snapshot")),
-        (localized("Nguồn", "Source"), source),
         (localized("Ghi chú", "Note"), note),
-    ]
-    left = Alignment(horizontal="left", vertical="center")
-    for label, value in metadata:
-        sheet.append([styled(sheet, label, header_font, fill=header_fill, alignment=left),
-                      styled(sheet, value, Font(name="Calibri", size=12), alignment=left)])
-    sheet.append([])
-    sheet.append([styled(sheet, header, header_font, fill=header_fill, alignment=header_alignment) for header in headers])
+    ], span)
+    sheet.append([header_cell(sheet, header) for header in headers])
 
     # Styling is the slow part of a large sheet, so each column styles one cell and refills it for every row.
     cells = []
     for field in fields:
-        cell = styled(sheet, None, body_font)
+        cell = styled(sheet, None)
         cell.number_format = "dd/mm/yyyy" if field in DATES else _number_format(field)
         if field in DATES or field in ("minute", "exchange", "board", "unit"):
-            cell.alignment = Alignment(horizontal="center")
+            cell.alignment = CENTER
         cells.append(cell)
     texts = {index: {code: localized(*pair) for code, pair in VALUES[field].items()}
              for index, field in enumerate(fields) if field in VALUES}
@@ -137,8 +119,8 @@ def write_market_workbook(target, *, title: str, source: str, note: str, fields:
 
     guide = book.create_sheet(localized("Mô tả cột", "Columns"))
     guide.column_dimensions["A"].width, guide.column_dimensions["B"].width = 60, 32
-    guide.append([styled(guide, text, header_font, fill=header_fill, alignment=header_alignment)
+    guide.append([header_cell(guide, text)
                   for text in (localized("Cột", "Column"), localized("Mã cột trong CSV và Stata", "Code in CSV and Stata"))])
     for field, header in zip(fields, headers):
-        guide.append([styled(guide, header, body_font), styled(guide, "" if field in ("series", "unit") else field, body_font)])
+        guide.append([styled(guide, header), styled(guide, "" if field in ("series", "unit") else field)])
     book.save(target)
