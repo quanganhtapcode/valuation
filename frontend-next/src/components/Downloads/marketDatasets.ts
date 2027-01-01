@@ -147,7 +147,7 @@ export const datasetName = (item: Dataset, lang: Lang) => (lang === 'cn' && NAME
 const NOTES_CN: Record<string, string> = {
     'hose-boards': '所有在 HOSE 上市的股票；筛选 board = PRIME 即为主板（Prime Board）。',
     'adjusted-prices': '已按拆股和分红复权，与图表一致。每周六早上更新。每次新的复权都会改变历史价格，请重新下载完整序列，不要与旧文件拼接。',
-    'macro-prices': '每个指标只有一个代码和一个单位。月度、季度和年度数据记在期末日期。CPI、PPI 等价格指数有时会更换基期。按国家划分的进出口缺少 2024 年 10 月至 2026 年中的数据。',
+    'macro-prices': '每个指标只有一个代码和一个单位。月度、季度和年度数据记在期末日期。CPI、PPI 等价格指数有时会更换基期。',
 };
 export const datasetNote = (item: Dataset, lang: Lang) => !NOTES_CN[item.id] ? '' : lang === 'cn' ? NOTES_CN[item.id] : item.note[lang];
 

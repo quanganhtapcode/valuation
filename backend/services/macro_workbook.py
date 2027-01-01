@@ -104,9 +104,6 @@ def _notes(codes) -> list[str]:
              localized('Ô trống là chưa có dữ liệu.', 'A blank cell means no data.')]
     if groups & {'prices', 'cpi'}:
         notes.append(localized('Chỉ số giá (CPI, PPI) có lúc đổi năm gốc.', 'Price indexes (CPI, PPI) are rebased at times.'))
-    if 'partners' in groups:
-        notes.append(localized('Xuất nhập khẩu theo từng nước thiếu số từ tháng 10/2024 đến giữa 2026.',
-                               'Trade by partner country has no figures from October 2024 to mid-2026.'))
     return notes
 
 

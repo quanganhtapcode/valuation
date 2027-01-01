@@ -63,6 +63,19 @@ def transport(title):
                    ["II. Luân chuyển (Triệu HK.km)", 70.0, 600.0, 101.0], *[[name, 10.0 + index, 90.0, 101.0] for index, name in enumerate(names)]]
 
 
+INVESTMENT = [["20. Vốn đầu tư thực hiện toàn xã hội theo giá hiện hành"], [None, "Sơ bộ", "Ước tính", "Ước tính", "So với cùng kỳ năm trước (%)"],
+              [None, "Quý II", "Quý III", "9 tháng", "Quý II", "Quý III", "9 tháng"], [None, *["năm"] * 6], [None, *[2026] * 6],
+              ["TỔNG SỐ", 70.0, 77.0, 210.0, 115.0, 116.0, 117.0], ["Phân theo nguồn vốn"], *[
+    [name, 10.0, 11.0, 30.0, 115.0, 116.0, 117.0] for name in (
+        "Vốn đầu tư thuộc ngân sách Nhà nước", "Vốn tín dụng đầu tư theo kế hoạch NN", "Vốn vay từ các nguồn khác \n(của khu vực Nhà nước)",
+        "Vốn đầu tư của doanh nghiệp Nhà nước\n(Vốn tự có)", "Vốn đầu tư của dân cư và tư nhân", "Vốn đầu tư trực tiếp nước ngoài", "Vốn huy động khác")]]
+PARTNERS = [["Kim ngạch xuất nhập khẩu"], ["Khối nước, nước", "", "Tháng 01", "", "Tháng 2", "", "2 Tháng", ""],
+            ["", "", *["Xuất khẩu", "Nhập khẩu"] * 3], ["EU", "", 5000.0, 1000.0, 4000.0, 900.0, 9000.0, 1900.0],
+            ["ASEAN", "", "", "", 3000.0, 800.0, 3000.0, 800.0], *[
+    ["", name, 2000.0, 700.0, 1000.0, 600.0, 3000.0, 1300.0] for name in (
+        "Mi-an-ma", "Ấn Độ", "Đài Loan", "Hàn Quốc", "Mỹ", "Đặc khu HC Hồng Công (TQ)", "Nhật Bản", "CHND Trung Hoa")]]
+
+
 def book(**sheets):
     workbook = Workbook()
     workbook.remove(workbook.active)
@@ -83,6 +96,7 @@ class ReportTests(unittest.TestCase):
             "8.IIPthang": IIP_HEAD + industries(95.0), "9.IIPquy": [["not read"]], "31.CPI": [list(row) for row in CPI_HEAD] + items(),
             "38.Van tai HK": transport("38. Vận tải hành khách"), "39.Van tai HK quy": [["39. Vận tải hành khách các quý năm 2026"]],
             "40. VT HH": transport("40. Vận tải hàng hoá"), "42.Du lich ": VISITORS, "43.Du lich quý": [["43. Khách quốc tế đến Việt Nam các quý năm 2026"]],
+            "20.VĐT": INVESTMENT, "21.VĐT": [["21. Vốn đầu tư thực hiện từ nguồn ngân sách Nhà nước"]],
         }
 
     def test_quarter_report(self):
@@ -104,7 +118,24 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(points["NSO:VN_TOURISTS_AU", "2026-09-30"], 2.035)
         self.assertEqual(points["NSO:VN_PASSENGERS_TOTAL", "2026-09-30"], 70.0)
         self.assertEqual(points["NSO:VN_FREIGHT_AIR", "2026-09-30"], 16.0)
+        self.assertEqual(points["NSO:VN_INVEST_FDI", "2026-06-30"], 10000.0)
+        self.assertEqual(points["NSO:VN_INVEST_FDI", "2026-09-30"], 11000.0)
+        points |= nso.read_partners(PARTNERS, 2026)
         self.assertEqual({symbol for symbol, _ in points}, set(nso.SYMBOLS))
+
+    def test_partners(self):
+        points = nso.read_partners(PARTNERS, 2026)
+        self.assertEqual((points["NSO:VN_EXP_US", "2026-01-31"], points["NSO:VN_IMP_US", "2026-02-28"]), (2.0, 0.6))
+        self.assertNotIn(("NSO:VN_EXP_ASEAN", "2026-01-31"), points)  # left empty in some years
+        self.assertEqual({day for _, day in points}, {"2026-01-31", "2026-02-28"})  # not the total since January
+        with self.assertRaises(ValueError):
+            nso.read_partners(PARTNERS[:-1], 2026)
+
+    def test_investment_must_add_up(self):
+        rows = [list(row) for row in INVESTMENT]
+        rows[-1][1] = 50.0
+        with self.assertRaises(ValueError):
+            nso.read_investment(rows)
 
     def test_first_quarter_report(self):
         rows = [["1. Tổng sản phẩm trong nước ước tính quý I năm 2026"], [None, None, "Theo giá hiện hành", None, None, "Theo giá so sánh 2020"],

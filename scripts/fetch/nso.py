@@ -1,4 +1,5 @@
-"""GDP, industrial output and CPI by item, visitors and transport, from the workbook with each monthly report of Vietnam's statistics office.
+"""Figures of Vietnam's statistics office: GDP, industrial output, CPI, visitors, transport and investment from the workbook
+with each monthly report, and trade by partner country from one workbook a year.
 
 Each report revises the month or quarter before, so later reports replace earlier figures.
 """
@@ -16,6 +17,8 @@ import sys
 import warnings
 
 from openpyxl import load_workbook
+import requests
+import xlrd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from backend.services.macro_detail import slug  # noqa: E402
@@ -24,6 +27,8 @@ LOGGER = logging.getLogger(__name__)
 REPORTS = 'https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/'
 FIRST = (2023, 9)  # month the first report used came out; SSI Research's workbook covers the time before
 MAX_PAGES = 12
+TRADE = 'https://www.nso.gov.vn/xuat-nhap-khau/'
+FIRST_TRADE_YEAR = 2021
 
 # Code and the start of its row name, in the order of the tables.
 SECTORS = '''AGRI nong-lam-nghiep | FARMING nong-nghiep | FORESTRY lam-nghiep | FISHERY thuy-san | INDUSTRY cong-nghiep-va-xay-dung
@@ -56,8 +61,15 @@ VISITORS = '''AIR duong-hang-khong|duong-khong | SEA duong-bien | ROAD duong-bo 
 MODES = '''TOTAL ii-luan-chuyen | DOMESTIC trong-nuoc | ABROAD ngoai-nuoc | RAIL duong-sat | SEA duong-bien | RIVER duong-thuy | ROAD duong-bo
 | AIR (duong-)?hang-khong'''
 
-SECTOR_ROWS, INDUSTRY_ROWS, ITEM_ROWS, VISITOR_ROWS, MODE_ROWS = (
-    [part.split() for part in re.split(r'\s\|\s', text)] for text in (SECTORS, INDUSTRIES, ITEMS, VISITORS, MODES))
+CAPITAL = '''STATE_BUDGET von-dau-tu-thuoc-ngan-sach | STATE_LOANS von-tin-dung | STATE_OTHER_LOANS von-vay
+| STATE_FIRMS von-dau-tu-cua-doanh-nghiep-nha-nuoc | PRIVATE von-dau-tu-cua-dan-cu | FDI von-dau-tu-truc-tiep-nuoc-ngoai
+| OTHER von-huy-dong-khac'''
+# Whole names here: many countries, and "My" begins others.
+PARTNERS = {'US': 'my|hoa-ky', 'CN': '(chnd-)?trung-(hoa|quoc)', 'EU': 'eu(27)?', 'JP': 'nhat-ban', 'KR': 'han-quoc', 'ASEAN': 'asean',
+            'TW': 'dai-loan', 'HK': '.*hong-cong.*', 'IN': 'an-do'}
+
+SECTOR_ROWS, INDUSTRY_ROWS, ITEM_ROWS, VISITOR_ROWS, MODE_ROWS, CAPITAL_ROWS = (
+    [part.split() for part in re.split(r'\s\|\s', text)] for text in (SECTORS, INDUSTRIES, ITEMS, VISITORS, MODES, CAPITAL))
 WEIGHTS = {year: {code: float(row[index]) for code, _, *row in ITEM_ROWS} for index, year in enumerate((2019, 2024))}
 SYMBOLS = tuple('NSO:VN_' + name for name in (
     'GDP_TOTAL_VND', *(f'GDP_{code}_{kind}' for code, _ in SECTOR_ROWS for kind in ('YOY', 'YTD', 'VND')),
@@ -65,6 +77,8 @@ SYMBOLS = tuple('NSO:VN_' + name for name in (
     *(f'CPI_{code}_{kind}' for code, *_ in ITEM_ROWS for kind in ('YOY', 'WEIGHT')),
     *(f'TOURISTS_{code}' for code, _ in VISITOR_ROWS),
     *(f'{kind}_{code}' for kind in ('PASSENGERS', 'FREIGHT') for code, _ in MODE_ROWS),
+    *(f'INVEST_{code}' for code, _ in CAPITAL_ROWS),
+    *(f'{kind}_{code}' for kind in ('EXP', 'IMP') for code in PARTNERS),
 ))
 
 Table = list[tuple[str, dict[int, float]]]
@@ -244,7 +258,45 @@ def read_transport(rows: list[tuple], kind: str) -> Points:
             for code, figures in pick(table, MODE_ROWS) for column, day in columns.items() if column in figures}
 
 
-TITLES = {'visitors': 'khach-quoc-te-den-viet-nam', 'PASSENGERS': 'van-tai-hanh-khach', 'FREIGHT': 'van-tai-hang-hoa'}
+def read_investment(rows: list[tuple]) -> Points:
+    """Billion dong in a quarter, by source of capital."""
+    heads, table = read_table(rows, 'tong-so')
+    amounts, _ = quarter_columns(heads)
+    if not amounts:
+        raise ValueError('Investment columns changed')
+    capital = dict(pick(table, CAPITAL_ROWS))
+    for column in amounts:
+        total = table[0][1][column]
+        if abs(sum(figures[column] for figures in capital.values()) - total) > total * 0.01:
+            raise ValueError('Investment by source does not add up to the total')
+    return {(f'NSO:VN_INVEST_{code}', day): round(figures[column] * 1000, 6) for code, figures in capital.items() for column, day in amounts.items()}
+
+
+def read_partners(rows: list[list], year: int) -> Points:
+    """Million dollars a month; the table is in thousands, with exports and imports side by side for each month."""
+    top = next((index for index, row in enumerate(rows) if slug(str(row[0])).startswith('khoi-nuoc')), None)
+    if top is None:
+        raise ValueError('No table of partners')
+    months = {column: int(month[1]) for column, value in enumerate(rows[top])
+              if (month := re.fullmatch(r'thang-0?(\d+)', slug(str(value))))}
+    kinds = [slug(str(value)) for value in rows[top + 1]]
+    if not months or any(kinds[column:column + 2] != ['xuat-khau', 'nhap-khau'] for column in months):
+        raise ValueError('Partner columns changed')
+    named = {slug(str(row[0] or row[1])): row for row in rows[top + 2:]}
+    points: Points = {}
+    for code, pattern in PARTNERS.items():
+        row = next((row for name, row in named.items() if re.fullmatch(pattern, name)), None)
+        if row is None:
+            raise ValueError(f'No row for partner {code}')
+        for column, month in months.items():
+            for shift, kind in enumerate(('EXP', 'IMP')):
+                if _number(row[column + shift]) and row[column + shift] > 0:
+                    points[f'NSO:VN_{kind}_{code}', _end(year, month)] = round(row[column + shift] / 1000, 6)
+    return points
+
+
+TITLES = {'visitors': 'khach-quoc-te-den-viet-nam', 'PASSENGERS': 'van-tai-hanh-khach', 'FREIGHT': 'van-tai-hang-hoa',
+          'investment': 'von-dau-tu-(phat-trien-toan-xa-hoi|thuc-hien-toan-xa-hoi)'}
 
 
 def read_report(content: bytes) -> Points:
@@ -264,9 +316,11 @@ def read_report(content: bytes) -> Points:
                     titled[key] = list(sheet.iter_rows(values_only=True))
     if len(found['iip']) != 1 or len(found['cpi']) != 1:
         raise ValueError('No sheet for industrial output or CPI')
-    if missing := TITLES.keys() - titled.keys():
+    # Like GDP, investment comes once a quarter.
+    if missing := TITLES.keys() - titled.keys() - (set() if found['gdp'] else {'investment'}):
         raise ValueError(f'No sheet for {sorted(missing)}')
     return {**read_gdp(found['gdp']), **read_iip(found['iip'][0]), **read_cpi(found['cpi'][0]), **read_visitors(titled['visitors']),
+            **(read_investment(titled['investment']) if 'investment' in titled else {}),
             **{point: value for kind in ('PASSENGERS', 'FREIGHT') for point, value in read_transport(titled[kind], kind).items()}}
 
 
@@ -291,6 +345,27 @@ def _download(link: str, get) -> bytes:
     return get(files[0], timeout=60).content
 
 
+def fetch_trade(first: int, get) -> Points:
+    """Trade by partner from ``first`` on; each year's workbook is replaced as months are added."""
+    links: dict[int, str] = {}
+    for page in range(1, MAX_PAGES + 1):
+        found = re.findall(r'(https://www\.nso\.gov\.vn/[^"\' ]*/so-lieu-xuat-nhap-khau-cac-thang-nam-(20\d\d)/)',
+                           get(TRADE, params={'paged': page}).text)
+        links.update({int(year): link for link, year in found if int(year) >= first})
+        if first in links or not found:
+            break
+    points: Points = {}
+    for year, link in sorted(links.items()):
+        files = list(dict.fromkeys(re.findall(r'href="(https://www\.nso\.gov\.vn/[^"]+/V03-[^"]+\.xls)"', get(link).text)))
+        if len(files) != 1:
+            raise ValueError(f'{len(files)} workbooks of trade by partner in {year}')
+        sheet = xlrd.open_workbook(file_contents=get(files[0], timeout=60).content).sheet_by_index(0)
+        points.update(read_partners([sheet.row_values(index) for index in range(sheet.nrows)], year))
+    if not points:
+        raise ValueError('No workbook of trade by partner')
+    return points
+
+
 def fetch(saved: tuple[date, date] | None, get) -> dict[str, list[tuple[str, float]]]:
     since = FIRST
     if saved:  # reaches back over a quarter, for the revisions
@@ -309,6 +384,10 @@ def fetch(saved: tuple[date, date] | None, get) -> dict[str, list[tuple[str, flo
                 LOGGER.warning('%s left out: %r', link, exc)
     if not read:
         raise ValueError(f'None of {len(reports)} reports could be read')
+    try:  # last year's figures are still revised this year
+        points.update(fetch_trade(max(FIRST_TRADE_YEAR, since[0] - 1) if saved else FIRST_TRADE_YEAR, get))
+    except (ValueError, KeyError, IndexError, xlrd.XLRDError, requests.RequestException) as exc:
+        LOGGER.warning('Trade by partner left out: %r', exc)
     series: dict[str, list[tuple[str, float]]] = {}
     for (symbol, day), value in sorted(points.items()):
         series.setdefault(symbol, []).append((day, value))

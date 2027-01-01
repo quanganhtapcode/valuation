@@ -182,9 +182,9 @@ HK {} | Hồng Kông | Hong Kong
 IN {} | Ấn Độ | India
 '''
 _add('partners', _PARTNERS.format(419, 420, 421, 422, 418, 424, 423, 425), TRADE, 416, code='VN_EXP_{}', unit='MU',
-     vi='Xuất khẩu sang {}', en='Exports to {}', page='xkm-', ssi_factor='*1e-6')
+     vi='Xuất khẩu sang {}', en='Exports to {}', page='xkm-', ssi_factor='*1e-6', nso=True)
 _add('partners', _PARTNERS.format(456, 457, 458, 459, 455, 461, 460, 462), TRADE, 453, code='VN_IMP_{}', unit='MU',
-     vi='Nhập khẩu từ {}', en='Imports from {}', page='nkm-', ssi_factor='*1e-6')
+     vi='Nhập khẩu từ {}', en='Imports from {}', page='nkm-', ssi_factor='*1e-6', nso=True)
 
 # {0} to {26}: rows of one block. The three blocks of the sheet list the sectors in the same order.
 _SECTORS = '''
@@ -357,7 +357,7 @@ PRIVATE BA | Vốn của dân cư và tư nhân | households and private firms
 FDI BB | Vốn FDI | foreign direct investment
 OTHER BC | Vốn huy động khác | other
 ''', CAPITAL, 'AT', code='VN_INVEST_{}', frequency='Q', unit='BN', vi='Đầu tư toàn xã hội: {}, trong quý',
-     en='Investment: {}, in the quarter', ssi_factor='*1000', per_quarter=True)
+     en='Investment: {}, in the quarter', ssi_factor='*1000', per_quarter=True, nso=True)
 _add('invest', '''
 NEW D fdi-m-new | Vốn FDI đăng ký cấp mới trong tháng | FDI registered by new projects, in the month
 ADDED E fdi-m-adj | Vốn FDI đăng ký tăng thêm trong tháng | FDI added to existing projects, in the month

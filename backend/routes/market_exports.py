@@ -160,8 +160,8 @@ DATASETS = {
         'symbol,date,close',
         'date',
         'symbol',
-        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc. Xuất nhập khẩu theo từng nước thiếu số từ tháng 10/2024 đến giữa 2026.',
-        note_en='Each indicator has one code and one unit. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times. Trade by partner country has no figures from October 2024 to mid-2026.',
+        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc.',
+        note_en='Each indicator has one code and one unit. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times.',
     ),
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
