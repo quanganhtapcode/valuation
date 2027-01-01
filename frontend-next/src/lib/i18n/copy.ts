@@ -56,7 +56,6 @@ const vi = {
         "downloadCategory": "Loại dữ liệu tải xuống",
         "financialReportsMetrics": "Báo cáo tài chính & chỉ số",
         "marketData": "Dữ liệu thị trường",
-        "stockMetricSourceVietcapWithSSI": "Nguồn chỉ số cổ phiếu: Vietcap; lịch sử bổ sung từ SSI cho các kỳ hoặc ô còn thiếu sau khi đối chiếu cùng mã và kỳ báo cáo. Ưu tiên Vietcap khi có. PE/PB lịch sử xuất riêng thành pe_ssi, pe_vietcap, pb_ssi, pb_vietcap; cách xác định giá giữa hai nguồn có thể khác nhau. Độ phủ tùy mã và chỉ số; dữ liệu sớm nhất hiện có là 2006, chưa bảo đảm đầy đủ từ IPO.",
         "loadingFieldCatalog": "Đang tải danh mục biến…",
         "theFieldCatalogIsUnavailable": "Chưa có danh mục biến.",
         "stockMetrics": [
@@ -149,7 +148,6 @@ const vi = {
         "dta": "Dùng ngay trong Stata, có sẵn nhãn biến.",
         "units": "Cột có đuôi _pct tính bằng %, _vnd tính bằng đồng. Ô trống là chưa có dữ liệu.",
         "symbolCount": "mã",
-        "source": "Nguồn",
         "tooMany": "Lựa chọn này có khoảng {count} dòng, vượt mức 100.000 dòng mỗi tệp. Hãy chọn mã hoặc rút ngắn thời gian.",
         "preparing": "Đang tạo tệp…",
         "download": "↓ Tải xuống",
@@ -577,7 +575,6 @@ const en = {
         "downloadCategory": "Download category",
         "financialReportsMetrics": "Financial reports & metrics",
         "marketData": "Market data",
-        "stockMetricSourceVietcapWithSSI": "Stock metric source: Vietcap, with SSI backfilling missing historical periods or values after matching the same ticker and reporting period. Vietcap takes priority. Historical PE/PB are exported separately as pe_ssi, pe_vietcap, pb_ssi, pb_vietcap; source valuation price conventions may differ. Coverage varies by ticker and metric; available history starts in 2006 and may not cover every ticker from IPO.",
         "loadingFieldCatalog": "Loading field catalog…",
         "theFieldCatalogIsUnavailable": "The field catalog is unavailable.",
         "stockMetrics": [
@@ -670,7 +667,6 @@ const en = {
         "dta": "Ready for Stata, with variable labels.",
         "units": "Columns ending in _pct are in percent, _vnd in dong. A blank cell means no data.",
         "symbolCount": "symbols",
-        "source": "Source",
         "tooMany": "This selection has about {count} rows, over the limit of 100,000 per file. Choose symbols or a shorter period.",
         "preparing": "Preparing…",
         "download": "↓ Download",
@@ -1098,7 +1094,6 @@ const cn = {
         "downloadCategory": "下载类别",
         "financialReportsMetrics": "财务报表与指标",
         "marketData": "市场数据",
-        "stockMetricSourceVietcapWithSSI": "股票指标来源：Vietcap；对于缺失的历史报告期或数值，在匹配相同股票和报告期后由 SSI 补充，以 Vietcap 为准。历史 PE/PB 分别导出为 pe_ssi、pe_vietcap、pb_ssi、pb_vietcap；各来源估值所用的价格口径可能不同。覆盖范围因股票和指标而异；可用历史始于 2006 年，不一定涵盖每只股票自上市以来的全部时期。",
         "loadingFieldCatalog": "正在加载字段目录…",
         "theFieldCatalogIsUnavailable": "字段目录暂不可用。",
         "stockMetrics": [
@@ -1191,7 +1186,6 @@ const cn = {
         "dta": "可直接用于 Stata，附带变量标签。",
         "units": "以 _pct 结尾的列为百分比，_vnd 为越南盾。空白单元格表示暂无数据。",
         "symbolCount": "个代码",
-        "source": "来源",
         "tooMany": "此选择约有 {count} 行，超过每个文件 100,000 行的上限。请选择代码或缩短时间范围。",
         "preparing": "准备中…",
         "download": "↓ 下载",

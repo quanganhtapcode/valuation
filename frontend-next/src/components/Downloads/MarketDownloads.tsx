@@ -248,7 +248,7 @@ export default function MarketDownloads({ lang, tickers }: { lang: Lang; tickers
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-b-xl bg-slate-50 px-4 py-3 dark:bg-slate-950 sm:px-5">
                 <div className="min-w-0 flex-1 text-sm">
                     {problem ? <p role="status" className="text-amber-700 dark:text-amber-300">{problem}</p>
-                        : <p className="text-slate-500">{[datasetShortName(dataset, lang), period, ...(dataset.symbols ? [symbolText] : []), `${copy.source}: ${dataset.source}`].join(' · ')}</p>}
+                        : <p className="text-slate-500">{[datasetShortName(dataset, lang), period, ...(dataset.symbols ? [symbolText] : [])].join(' · ')}</p>}
                     {message && <p role="status" aria-live="polite" className="mt-1 font-medium">{message}</p>}
                 </div>
                 <button type="button" onClick={download} disabled={!ready || busy}

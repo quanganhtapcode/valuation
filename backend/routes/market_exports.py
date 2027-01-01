@@ -162,8 +162,8 @@ DATASETS = {
         'date',
         'symbol',
         source='Cục Thống kê (NSO), World Bank, ECB, TradingView, Yahoo Finance, FireAnt, Algolab, AriStock, SSI Research',
-        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị, gom từ nhiều nguồn; cột Nguồn dữ liệu cho biết từng số lấy từ đâu. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc. Khách du lịch theo nước và vận tải dừng ở tháng 10/2024. Xuất nhập khẩu theo từng nước thiếu số từ tháng 10/2024 đến giữa 2026.',
-        note_en='Each indicator has one code and one unit, merged from several sources; the Data source column says where each value comes from. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times. Visitors by country and transport end in October 2024. Trade by partner country has no figures from October 2024 to mid-2026.',
+        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc. Xuất nhập khẩu theo từng nước thiếu số từ tháng 10/2024 đến giữa 2026.',
+        note_en='Each indicator has one code and one unit. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times. Trade by partner country has no figures from October 2024 to mid-2026.',
     ),
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
@@ -459,9 +459,7 @@ def export_market():
         # Laid out by indicator and period, so the choice of columns does not apply.
         table, history = macro_rows(dataset, request.args)
         write_macro_workbook(output, title=localized(dataset.vi, dataset.en), source=dataset.source,
-                             note=localized(dataset.note_vi.replace('cột Nguồn dữ liệu', 'trang Nguồn'),
-                                            dataset.note_en.replace('the Data source column', 'the Sources sheet')),
-                             rows=table, history=history)
+                             note=localized(dataset.note_vi, dataset.note_en), rows=table, history=history)
         mimetype = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     else:
         write_market_workbook(

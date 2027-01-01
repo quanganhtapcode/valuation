@@ -2,7 +2,7 @@
 
 Their history comes from SSI Research's macro workbook (October 2024), loaded once by
 scripts/fetch/ssi_history.py under ``SSI:<code>``. Where AriStock has the same figure it is the
-main source and goes on after 2024. GDP, industrial output and CPI items go on from the reports of the
+main source and goes on after 2024. GDP, industrial output, CPI items, visitors and transport go on from the reports of the
 statistics office (scripts/fetch/nso.py, ``NSO:<code>``). The rest ends in 2024. Every AriStock page here agreed with
 the workbook on the months both have.
 
@@ -302,6 +302,7 @@ PH 121 | từ Philippines | from the Philippines
 ID 122 | từ Indonesia | from Indonesia
 KH 123 | từ Campuchia | from Cambodia
 LA 124 | từ Lào | from Laos
+IN - | từ Ấn Độ | from India
 AMERICAS 128 | từ châu Mỹ | from the Americas
 US 129 | từ Mỹ | from the US
 CA 130 | từ Canada | from Canada
@@ -322,7 +323,7 @@ OCEANIA 148 | từ châu Úc | from Oceania
 AU 149 | từ Úc | from Australia
 NZ 150 | từ New Zealand | from New Zealand
 AFRICA 152 | từ châu Phi | from Africa
-''', SPENDING, 106, code='VN_TOURISTS_{}', unit='KP', vi='Khách quốc tế {}', en='Foreign visitors {}')
+''', SPENDING, 106, code='VN_TOURISTS_{}', unit='KP', nso=True, vi='Khách quốc tế {}', en='Foreign visitors {}')
 
 _MODES = '''
 TOTAL {0} | Tổng số | total
@@ -334,9 +335,9 @@ RIVER {5} | Đường sông | inland waterway
 ROAD {6} | Đường bộ | road
 AIR {7} | Đường không | air
 '''
-_add('transport', _MODES.format(333, 335, 336, *range(338, 343)), SPENDING, 331, code='VN_PASSENGERS_{}', unit='PKM',
+_add('transport', _MODES.format(333, 335, 336, *range(338, 343)), SPENDING, 331, code='VN_PASSENGERS_{}', unit='PKM', nso=True,
      vi='Vận chuyển hành khách: {}', en='Passenger transport, {}')
-_add('transport', _MODES.format(345, 347, 348, *range(350, 355)), SPENDING, 331, code='VN_FREIGHT_{}', unit='TKM',
+_add('transport', _MODES.format(345, 347, 348, *range(350, 355)), SPENDING, 331, code='VN_FREIGHT_{}', unit='TKM', nso=True,
      vi='Vận chuyển hàng hóa: {}', en='Freight transport, {}')
 
 _add('activity', '''

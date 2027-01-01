@@ -196,7 +196,8 @@ def refresh_bulk(db: sqlite3.Connection, name: str) -> bool:
         LOGGER.info('%s is recent, skipped', name)
         return True
     try:
-        series = fetch(saved_range(db, symbols))
+        # Series new to the list need their whole history.
+        series = fetch(None if name == 'nso' and known < len(symbols) else saved_range(db, symbols))
     except Exception as exc:
         LOGGER.warning('%s not updated: %s', name, exc)
         return False

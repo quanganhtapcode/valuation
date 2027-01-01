@@ -45,6 +45,24 @@ def gdp(title, percent, shares):
         [None, label(start), 10.0 + index, 20.0 + index, 50.0, *shares] for index, (_, start) in enumerate(nso.SECTOR_ROWS)]
 
 
+
+VISITORS = [["42. Khách quốc tế đến Việt Nam(*)"], [None, None, "Tháng 8", "Tháng 9", "9 tháng", "Tháng 9 năm"], [None, None, "năm", "năm", "năm", "2026 so với"],
+            [None, None, 2026, 2026, 2026, "cùng kỳ năm trước (%)"], ["TỔNG SỐ", None, 90000, 91000, 800000, 110.0]] + [
+    [None, name, 1000 + index, 2000 + index, 9000, 105.0] for index, name in enumerate((
+        "Đường không", "Đường biển", "Đường bộ", "Châu Á", "CHND Trung Hoa", "Hàn Quốc", "Nhật Bản", "Đài Loan", "Ma-lai-xi-a", "Thái Lan", "Xin-ga-po",
+        "Phi-li-pin", "Cam-pu-chia", "In-đô-nê-xi-a", "Lào", "Ấn Độ", "Một số nước khác ", "Châu Mỹ", "Hoa Kỳ", "Ca-na-đa",
+        "Một số nước khác thuộc châu Mỹ", "Châu Âu", "Liên bang Nga", "Vương quốc Anh", "Pháp", "Đức", "Tây Ban Nha", "Hà Lan", "I-ta-li-a",
+        "Thụy Điển", "Đan Mạch", "Thụy Sỹ", "Bỉ", "Na Uy", "Châu Úc", "Ôx-trây-li-a", "Niu-di-lân", "Châu Phi"))]
+
+
+def transport(title):
+    names = ["Trong nước", "Ngoài nước", "Đường sắt", "Đường biển", "Đường thủy nội địa", "Đường bộ", "Hàng không"]
+    head = [[title], [None, "Ước tính", "Ước tính", "Tháng 9 năm"], [None, "tháng 9", "9 tháng", "2026 so với"], [None, "năm", "năm", "tháng trước"],
+            [None, 2026, 2026, "(%)"]]
+    return head + [["I. Vận chuyển (Nghìn HK)", 1.0, 2.0, 101.0], *[[name, 1.0, 2.0, 101.0] for name in names],
+                   ["II. Luân chuyển (Triệu HK.km)", 70.0, 600.0, 101.0], *[[name, 10.0 + index, 90.0, 101.0] for index, name in enumerate(names)]]
+
+
 def book(**sheets):
     workbook = Workbook()
     workbook.remove(workbook.active)
@@ -63,6 +81,8 @@ class ReportTests(unittest.TestCase):
             "1.GDP-HH": gdp("1. Tổng sản phẩm trong nước theo giá hiện hành", "Cơ cấu (%)", (100, 100, 100)),
             "2.GDP-SS": gdp("2. Tổng sản phẩm trong nước theo giá so sánh 2020", "So với cùng kỳ năm trước (%)", (104.0, 105.0, 106.0)),
             "8.IIPthang": IIP_HEAD + industries(95.0), "9.IIPquy": [["not read"]], "31.CPI": [list(row) for row in CPI_HEAD] + items(),
+            "38.Van tai HK": transport("38. Vận tải hành khách"), "39.Van tai HK quy": [["39. Vận tải hành khách các quý năm 2026"]],
+            "40. VT HH": transport("40. Vận tải hàng hoá"), "42.Du lich ": VISITORS, "43.Du lich quý": [["43. Khách quốc tế đến Việt Nam các quý năm 2026"]],
         }
 
     def test_quarter_report(self):
@@ -78,6 +98,12 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(points["NSO:VN_IIP_COAL_YTD", "2026-09-30"], 5.0)
         self.assertEqual(points["NSO:VN_CPI_GRAINS_YOY", "2026-09-30"], 2.0)
         self.assertEqual(points["NSO:VN_CPI_GRAINS_WEIGHT", "2026-09-30"], 4.15)
+        # The month before comes with visitors; only ton- and passenger-kilometres are read of transport.
+        self.assertEqual(points["NSO:VN_TOURISTS_AIR", "2026-08-31"], 1.0)
+        self.assertEqual(points["NSO:VN_TOURISTS_LA", "2026-09-30"], 2.014)
+        self.assertEqual(points["NSO:VN_TOURISTS_AU", "2026-09-30"], 2.035)
+        self.assertEqual(points["NSO:VN_PASSENGERS_TOTAL", "2026-09-30"], 70.0)
+        self.assertEqual(points["NSO:VN_FREIGHT_AIR", "2026-09-30"], 16.0)
         self.assertEqual({symbol for symbol, _ in points}, set(nso.SYMBOLS))
 
     def test_first_quarter_report(self):
