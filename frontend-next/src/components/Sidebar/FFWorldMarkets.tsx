@@ -16,7 +16,7 @@ const ITEMS = [
     { channel: 'DXY/USD',    label: 'USD Index',  fmt: (p: number) => p.toFixed(2) },
     { channel: 'Gold/USD',   label: 'Gold',       fmt: (p: number) => p.toLocaleString('en', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) },
     { channel: 'WTI/USD',    label: 'WTI Oil',    fmt: (p: number) => p.toFixed(2) },
-    { channel: 'Nikkei/JPY', label: 'Nikkei 225', fmt: (p: number) => p.toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) },
+    { channel: 'Nikkei225/USD', label: 'Nikkei 225', fmt: (p: number) => p.toLocaleString('en', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) },
     { channel: 'KOSPI/USD',  label: 'KOSPI',      fmt: (p: number) => p.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) },
 ];
 
@@ -24,7 +24,7 @@ const MARKET_LOGOS: Record<string, string> = {
     'SPX/USD': '/market-logos/sp-global.v1.svg',
     'NDX/USD': '/market-logos/nasdaq.v1.svg',
     'Dow/USD': '/market-logos/dow-jones.v1.svg',
-    'Nikkei/JPY': '/market-logos/nikkei.v1.svg',
+    'Nikkei225/USD': '/market-logos/nikkei.v1.svg',
     'KOSPI/USD': '/market-logos/kospi.v1.svg',
 };
 
