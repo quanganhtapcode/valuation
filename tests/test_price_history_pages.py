@@ -37,3 +37,18 @@ class PriceHistoryPageTests(unittest.TestCase):
             self.assertEqual(job.stats["retried_ok"], 1)
             with closing(sqlite3.connect(job.price_db_path)) as conn:
                 self.assertEqual(conn.execute("SELECT close FROM stock_price_history").fetchall(), [(11,)])
+
+    def test_only_full_runs_store_unknown_prices_as_null(self):
+        row = dict(tradingDate="2018-07-23", openPrice=10, highestPrice=12, lowestPrice=9, closePrice=0, totalVolume=5)
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.object(updater, "db_file", return_value=str(Path(tmp) / "prices.db"))):
+            daily = updater.PriceHistoryUpdater(incremental=True)
+            with self.assertRaises(ValueError):
+                daily.insert_price_records("VEA", [row])
+            full = updater.PriceHistoryUpdater(incremental=False)
+            self.assertEqual(full.insert_price_records("VEA", [row]), 1)
+            with self.assertRaises(ValueError):
+                full.insert_price_records("VEA", [{**row, "closePrice": -1}])
+            with closing(sqlite3.connect(full.price_db_path)) as conn:
+                self.assertEqual(conn.execute("SELECT open, close, volume FROM stock_price_history").fetchall(),
+                                 [(10, None, 5)])

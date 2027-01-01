@@ -157,7 +157,10 @@ class PriceHistoryUpdater:
 
             values = [first_value('openPrice', 'open'), first_value('highestPrice', 'high'),
                       first_value('lowestPrice', 'low'), first_value('closePrice', 'matchPrice', 'close')]
-            if not all(math.isfinite(float(v)) and float(v) > 0 for v in values):
+            if not self.incremental:
+                # A few old sessions have 0 for a price the source does not know.
+                values = [None if v is None or float(v) == 0 else v for v in values]
+            if not all(math.isfinite(float(v)) and float(v) > 0 for v in values if v is not None or self.incremental):
                 raise ValueError('OHLC values must be finite and positive')
             volume = float(first_value('totalVolume', 'totalMatchVolume', 'volume', default=0))
             if not math.isfinite(volume) or volume < 0 or not volume.is_integer():
@@ -313,7 +316,7 @@ def _parse_args() -> argparse.Namespace:
         "--pages",
         type=int,
         default=None,
-        help="Pages per symbol (default: 1 incremental, 25 full)",
+        help="Pages per symbol (default: 1 incremental, 10 full)",
     )
     parser.add_argument("--workers", type=int, default=3, help="Concurrent fetch workers (default: 3)")
     parser.add_argument("--delay", type=float, default=0.3, help="Minimum seconds between request starts across all workers (default: 0.3)")
@@ -330,13 +333,15 @@ def main() -> int:
     args = _parse_args()
     symbols = [symbol.strip().upper() for symbol in args.symbols.split(',') if symbol.strip()] if args.symbols else None
     incremental = not args.full
-    pages_per_symbol = args.pages if args.pages is not None else (1 if incremental else 25)
+    pages_per_symbol = args.pages if args.pages is not None else (1 if incremental else 10)
 
     updater = PriceHistoryUpdater(
         max_workers=args.workers,
         delay=args.delay,
         pages_per_symbol=pages_per_symbol,
         incremental=incremental,
+        # 1,000 is the source's largest page; ten reach back to the first session in 2000.
+        recent_page_size=250 if incremental else 1000,
         retries=2,
         retry_backoff=1.5,
     )
