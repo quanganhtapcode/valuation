@@ -8,7 +8,7 @@ import { startStockNavigation } from "@/lib/stock/navigation"
 
 function ViIcon() { return <span className="text-[11px] font-bold leading-none">VI</span> }
 function EnIcon() { return <span className="text-[11px] font-bold leading-none">EN</span> }
-function CnIcon() { return <span className="text-[11px] font-bold leading-none">中</span> }
+function CnIcon() { return <span className="text-[11px] font-bold leading-none">CN</span> }
 
 export default function LanguageSwitch() {
     const { lang, setLanguage } = useLanguage()
