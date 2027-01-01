@@ -131,18 +131,19 @@ def downloads(view: str, days: int, page: int = 0, ip: str = "", now: datetime |
         text, keyboard = fit(lines), address_buttons(people[:TOP], days)
     elif view == "new":
         shown, page, pages = paged(view, rows, page)
-        lines, last, numbers = ["<b>🕒 Mới nhất</b>", total, *empty], "", []
-        for number, row in enumerate(shown, page * PAGE_SIZE[view] + 1):
+        lines, last = ["<b>🕒 Mới nhất</b>", total, *empty], ""
+        for row in shown:
             if day(row["at"], now) != last:
                 last = day(row["at"], now)
                 lines += ["", last]
-            lines.append(f"<b>{number}.</b> {row['at'][11:16]} · {html.escape(describe(row))}\n"
-                         f"      {flag([row])} <code>{html.escape(row['ip'])}</code>")
-            numbers.append(button(f"👤 {number}", f"ip:{days}:0:{row['ip']}"))
+            lines.append(f"• {row['at'][11:16]} · {html.escape(describe(row))}\n"
+                         f"   {flag([row])} <code>{html.escape(row['ip'])}</code>")
         if rows:
-            lines += ["", f"Trang {page + 1}/{pages}. Bấm số để xem IP của lượt đó:"]
+            lines += ["", f"Trang {page + 1}/{pages}. Bấm một IP để xem đã tải gì:"]
         text = fit(lines)
-        keyboard = [numbers[start:start + 4] for start in range(0, len(numbers), 4)] + pager(view, days, page, pages)
+        files = dict(people)
+        keyboard = address_buttons([(ip, files[ip]) for ip in dict.fromkeys(row["ip"] for row in shown)], days)
+        keyboard += pager(view, days, page, pages)
     elif view == "who":
         shown, page, pages = paged(view, people, page)
         text = fit(["<b>👥 Ai đã tải</b>", total, *empty,
