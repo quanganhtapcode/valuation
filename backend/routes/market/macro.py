@@ -456,6 +456,21 @@ def _fetch_fireant_macro_data(types: list[str] | None = None, full: bool = False
 
 
 def register(market_bp: Blueprint) -> None:
+    @market_bp.get('/macro/monthly')
+    def api_macro_monthly():
+        from backend.services.macro_monthly import GROUPS, monthly_report
+
+        group = request.args.get('group', 'overview')
+        if group not in GROUPS:
+            return jsonify({'error': 'unknown group'}), 400
+        try:
+            data, _ = cache_func()(f'macro_monthly_{group}', 3600,
+                                   lambda: monthly_report(_MACRO_HISTORY_DB, group))
+            return jsonify(data)
+        except sqlite3.Error:
+            logger.exception('Monthly macro report unavailable')
+            return jsonify({'error': 'monthly data unavailable'}), 503
+
     @market_bp.route('/macro/rates', methods=['GET'])
     def api_macro_rates():
         """Exchange rates + commodities, returned immediately from stale cache."""

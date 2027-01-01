@@ -343,12 +343,6 @@ export default function EventsPage() {
                     </div>
                 </div>
 
-                {/* Footer note */}
-                {!loading && events.length > 0 && (
-                    <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
-                        {copy.source}
-                    </p>
-                )}
                 </>}
                 </div>
             </div>

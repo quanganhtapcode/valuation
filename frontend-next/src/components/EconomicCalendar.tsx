@@ -31,13 +31,6 @@ interface Release {
 }
 
 const COUNTRIES: Country[] = ['all', 'vn', 'us', 'eu', 'cn', 'jp', 'gb', 'kr'];
-const SOURCES = [
-    ['NSO', 'https://www.nso.gov.vn/lich-pho-bien-thong-tin/'],
-    ['BLS', 'https://www.bls.gov/schedule/'],
-    ['BEA', 'https://www.bea.gov/news/schedule'],
-    ['Fed', 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],
-    ['TradingView', 'https://www.tradingview.com/economic-calendar/'],
-];
 /** Days with results that stay visible above today; earlier ones open on request. */
 const RECENT_DAYS = 2;
 
@@ -231,10 +224,7 @@ export default function EconomicCalendar() {
                 </div>
             )}
             <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-                {copy.note} {copy.sources}:{' '}
-                {SOURCES.map(([name, url], index) => (
-                    <span key={name}>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer" className="text-violet-600 hover:underline dark:text-violet-400">{name}</a></span>
-                ))}
+                {copy.note}
             </p>
         </section>
     );

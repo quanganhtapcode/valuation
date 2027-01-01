@@ -13,7 +13,7 @@ export function PanelSkeleton({ height = 'h-48' }: { height?: string }) {
     return <div aria-hidden="true" className={`rounded-lg border border-slate-200 bg-slate-100 animate-pulse motion-reduce:animate-none dark:border-slate-800 dark:bg-slate-800/60 ${height}`} />;
 }
 
-const TradingViewForexTable = dynamic(() => import('@/components/Macro/TradingViewForexTable'), {
+const ForexMatrix = dynamic(() => import('@/components/Macro/ForexMatrix'), {
     loading: () => <PanelSkeleton height="h-80" />,
 });
 const NewsSection = dynamic(() => import('@/components/NewsSection'), {
@@ -151,7 +151,7 @@ export function OverviewEarnings() {
 }
 
 export function OverviewForex() {
-    return <section className="mt-4" aria-label="TradingView forex rates"><DeferredPanel height={360}><TradingViewForexTable /></DeferredPanel></section>;
+    return <section className="mt-4" aria-label="Forex rates"><DeferredPanel height={360}><ForexMatrix /></DeferredPanel></section>;
 }
 
 export function OverviewPredictions() {

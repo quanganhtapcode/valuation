@@ -23,9 +23,9 @@ export default function GoldPrice({ prices, isLoading }: GoldPriceProps) {
     const { lang } = useLanguage();
     const t = translations[lang].dashboard;
     const labels = {
-        vi: { updated: 'Nguồn cập nhật: ', empty: 'Đang tải giá vàng, hệ thống sẽ tự thử lại.', locale: 'vi-VN' },
-        en: { updated: 'Source updated: ', empty: 'Loading gold quotes. Retrying automatically.', locale: 'en-US' },
-        cn: { updated: '来源更新时间：', empty: '正在加载金价，系统会自动重试。', locale: 'zh-CN' },
+        vi: { updated: 'Cập nhật: ', empty: 'Đang tải giá vàng, hệ thống sẽ tự thử lại.', locale: 'vi-VN' },
+        en: { updated: 'Updated: ', empty: 'Loading gold quotes. Retrying automatically.', locale: 'en-US' },
+        cn: { updated: '更新时间：', empty: '正在加载金价，系统会自动重试。', locale: 'zh-CN' },
     }[lang];
     // Show 3 gold classes + silver bar if available
     const displayPrices = prices?.filter(p =>

@@ -593,7 +593,6 @@ export default function ScreenerPage() {
         </div>
         <details className="rounded-xl border border-slate-200 p-3 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300">
           <summary className="cursor-pointer font-semibold">{localizedCopy[lang].app_lang_screener_page.dataSourcesTimestampsMetricGuide}</summary>
-          <p className="mt-2">{localizedCopy[lang].app_lang_screener_page.sourceLocallyStoredVietcapVCIData}</p>
           <p className="mt-2">{localizedCopy[lang].app_lang_screener_page.priceVNDShareGrowthAndMargins}</p>
           <p className="mt-2">{localizedCopy[lang].app_lang_screener_page.theAPIDoesNotExposeReporting}</p>
           <p className="mt-2">{localizedCopy[lang].app_lang_screener_page.guidePEPriceEarningsPer}</p>

@@ -16,7 +16,7 @@ import { getFFWS, FFPrice } from '@/lib/market/ffWS';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
-import TradingViewForexTable from '@/components/Macro/TradingViewForexTable';
+import ForexMatrix from '@/components/Macro/ForexMatrix';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import {
     FF_ALL_INDEX_CHANNELS,
@@ -311,7 +311,7 @@ function VietnamIndicatorCard({ sym, points, onOpen }: { sym: string; points: Pr
             <div className="flex w-full items-start justify-between gap-3">
                 <div className="min-w-0">
                     <p className="text-sm font-semibold leading-snug text-slate-900 transition-colors group-hover:text-cyan-700 dark:text-slate-100 dark:group-hover:text-cyan-400">{label}</p>
-                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{macroUnit(cfg.unitLabel, lang)} · {cfg.source.split(' · ')[0]}<span className="sm:hidden"> · {summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span></p>
+                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{macroUnit(cfg.unitLabel, lang)}<span className="sm:hidden"> · {summary.updatedAt ? macroDate(summary.updatedAt, lang) : '—'}</span></p>
                 </div>
                 <span aria-hidden="true" className="hidden shrink-0 text-sm text-slate-300 sm:inline transition-colors group-hover:text-cyan-700 dark:text-slate-600 dark:group-hover:text-cyan-400">↗</span>
             </div>
@@ -357,16 +357,22 @@ function macroValueScale(sym: string) {
     return 1;
 }
 
+const MonthlyReport = dynamic(() => import('@/components/Macro/MonthlyReport'));
+
+type VietnamView = VietnamSubTabId | 'monthly';
+
 function VietnamMacroTab() {
     const { lang } = useLanguage();
     const copy = translations[lang].macro;
-    const [activeSubTab, setActiveSubTab] = useState<VietnamSubTabId>('growth');
+    const [activeSubTab, setActiveSubTab] = useState<VietnamView>('monthly');
     const [selected, setSelected] = useState<string | null>(null);
     const [history, setHistory] = useState<{ tab: VietnamSubTabId; data: Record<string, PricePoint[]> } | null>(null);
-    const activeSymbols = VIETNAM_TAB_TV[activeSubTab];
+    const monthly = lang === 'vi' ? 'Báo cáo tháng' : lang === 'cn' ? '月度报告' : 'Monthly report';
+    const activeSymbols = activeSubTab === 'monthly' ? [] : VIETNAM_TAB_TV[activeSubTab];
 
     useEffect(() => {
         let active = true;
+        if (activeSubTab === 'monthly') return;
         loadMacroHistoryBatch(VIETNAM_TAB_TV[activeSubTab]).then((data) => {
             if (active) setHistory({ tab: activeSubTab, data });
         });
@@ -381,15 +387,13 @@ function VietnamMacroTab() {
                         ariaLabel={copy.vietnamIndicators}
                         value={activeSubTab}
                         onChange={setActiveSubTab}
-                        options={VIETNAM_SUBTABS.map(tab => ({ id: tab.id, label: copy.tabs[tab.id], hint: copy.subtitles[tab.id] }))}
+                        options={[{ id: 'monthly' as const, label: monthly }, ...VIETNAM_SUBTABS.map(tab => ({ id: tab.id, label: copy.tabs[tab.id], hint: copy.subtitles[tab.id] }))]}
                     />
-                    <p className="hidden shrink-0 text-xs text-slate-500 sm:block dark:text-slate-400">{copy.subtitles[activeSubTab]}</p>
+                    <p className="hidden shrink-0 text-xs text-slate-500 sm:block dark:text-slate-400">{activeSubTab !== 'monthly' && copy.subtitles[activeSubTab]}</p>
                 </div>
-                <div className="mt-3 grid grid-cols-1 gap-2 sm:mt-4 sm:gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                {activeSubTab === 'monthly' ? <MonthlyReport /> : <div className="mt-3 grid grid-cols-1 gap-2 sm:mt-4 sm:gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                     {activeSymbols.map(sym => <VietnamIndicatorCard key={sym} sym={sym} onOpen={() => setSelected(sym)} points={history?.tab === activeSubTab ? history.data[sym] ?? [] : null} />)}
-                </div>
-
-
+                </div>}
             </section>
             {selected && <MacroHistoryModal key={selected} series={vietnamSeries(selected, lang)} onClose={() => setSelected(null)} />}
         </div>
@@ -481,7 +485,7 @@ function WorldTab() {
             <section>
                 <SectionHeader title={copy.globalFx} subtitle={copy.globalFxSubtitle} />
                 <div className="space-y-4">
-                    <div className="hidden md:block"><TradingViewForexTable /></div>
+                    <div className="hidden md:block"><ForexMatrix snapshots={ffForex} /></div>
                     <MarketSnapshotTable groups={[{ items: FF_FOREX_CHANNELS }]} snapshots={ffForex} />
                 </div>
             </section></>}

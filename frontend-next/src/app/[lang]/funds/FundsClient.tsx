@@ -160,7 +160,6 @@ export default function FundsClient({ initial }: { initial: FundSnapshot | null 
                 {rows.length > mobileVisible && <button type="button" onClick={() => setMobileVisible(count => count + 12)} className="w-full py-3 text-sm font-medium text-blue-600 dark:text-blue-400">{localizedCopy[lang].app_lang_funds_FundsClient.showMoreFunds} ({Math.min(mobileVisible, rows.length)}/{rows.length})</button>}
             </div>
             {!rows.length && <p role="status" className="p-10 text-center text-sm text-slate-500">{loading ? t.loading : error ? t.error : t.empty}</p>}
-            <div className="flex flex-wrap justify-between gap-2 px-4 py-3 text-xs text-slate-500"><a href="https://fmarket.vn/" target="_blank" rel="noreferrer" className="hover:text-blue-600">{t.source}</a></div>
         </div>
         </section>
     </div>;

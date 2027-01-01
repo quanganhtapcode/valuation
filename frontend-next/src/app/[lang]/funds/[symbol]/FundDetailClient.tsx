@@ -76,7 +76,7 @@ export default function FundDetailClient({ detail }: { detail: FundDetail }) {
                         <Line type="monotone" dataKey="nav" stroke={chartColors.primary} strokeWidth={2} dot={false} isAnimationActive={false} />
                     </LineChart></ResponsiveContainer>
                 </div> : <p className="py-12 text-center text-sm text-slate-500">{t.noHistory}</p>}
-                {points.length > 0 && <p className="mt-2 text-xs text-slate-500">{points[0].date} — {points[points.length - 1].date} · {t.source}</p>}
+                {points.length > 0 && <p className="mt-2 text-xs text-slate-500">{points[0].date} — {points[points.length - 1].date}</p>}
             </section>
             </div>
         </div>
