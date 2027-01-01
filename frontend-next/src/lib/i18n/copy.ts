@@ -402,7 +402,6 @@ const vi = {
     },
     "components_HeroIndexCard_HeroIndexCard": {
         "referencePrice": "Giá tham chiếu",
-        "hnxDiscontinued": "Ngừng tính từ 28/12/2026, khi cổ phiếu niêm yết HNX chuyển sang HOSE. Biểu đồ chỉ còn dữ liệu lịch sử.",
         "indexHistory": "Lịch sử chỉ số",
         "trillion": "N.Tỷ",
         "billion": "Tỷ",
@@ -903,7 +902,6 @@ const en = {
     },
     "components_HeroIndexCard_HeroIndexCard": {
         "referencePrice": "Reference price",
-        "hnxDiscontinued": "Discontinued on 28 Dec 2026, when HNX-listed shares moved to HOSE. The chart shows historical data only.",
         "indexHistory": "Index history",
         "trillion": "tn",
         "billion": "bn",
@@ -1404,7 +1402,6 @@ const cn = {
     },
     "components_HeroIndexCard_HeroIndexCard": {
         "referencePrice": "参考价",
-        "hnxDiscontinued": "HNX 上市股票已转至 HOSE，该指数自 2026 年 12 月 28 日起停止编制。图表仅显示历史数据。",
         "indexHistory": "指数历史",
         "trillion": "万亿",
         "billion": "十亿",

@@ -35,7 +35,6 @@ export async function fetchAllIndices(): Promise<Record<string, MarketIndexData>
 
     const symbolMap: Record<string, string> = {
         '1': 'VNINDEX',
-        '2': 'HNXINDEX',
         '9': 'HNXUPCOMINDEX',
         '11': 'VN30',
     };

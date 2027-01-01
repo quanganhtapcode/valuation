@@ -25,7 +25,6 @@ import { API_BASE, INDEX_MAP, PEChartData, isTradingHours } from '@/lib/api';
 import { fetchPEChartPage, mergeValuationHistory, parseValuationPagination, parsePEChartPayload } from '@/lib/api/valuationChart';
 import { createFrameStore } from '@/lib/market/frameStore';
 import { cx } from '@/lib/utils';
-import { useHnxPhase } from '@/lib/market/useHnxPhase';
 import { RiHistoryLine } from '@remixicon/react';
 import dynamic from 'next/dynamic';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -67,7 +66,6 @@ interface SimpleBar { date: string; close: number; volume: number }
 const INDEX_TABS = [
     { id: 'vnindex', label: 'VN-Index' },
     { id: 'vn30',    label: 'VN30'     },
-    { id: 'hnx',     label: 'HNX'      },
     { id: 'upcom',   label: 'UPCOM'    },
 ];
 
@@ -143,14 +141,8 @@ function PctChip({ pct, large = false }: { pct: number; large?: boolean }) {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export default function HeroIndexCard({ indices: liveIndices, initialChart }: HeroIndexCardProps) {
+export default function HeroIndexCard({ indices, initialChart }: HeroIndexCardProps) {
     const { lang } = useLanguage();
-    // HNX-Index is discontinued: keep its history, never a frozen "live" quote.
-    const hnxMerged = useHnxPhase() === 'merged';
-    const indices = useMemo(() => hnxMerged
-        ? liveIndices.map(index => index.id === 'hnx' ? { id: index.id, name: index.name, value: 0, change: 0, percentChange: 0 } : index)
-        : liveIndices, [liveIndices, hnxMerged]);
-    const tabs = hnxMerged ? [...INDEX_TABS.filter(tab => tab.id !== 'hnx'), ...INDEX_TABS.filter(tab => tab.id === 'hnx')] : INDEX_TABS;
     const referenceLabel = localizedCopy[lang].components_HeroIndexCard_HeroIndexCard.referencePrice;
     const isDark = useDarkMode();
     const theme  = useMemo(() => buildTheme(isDark), [isDark]);
@@ -643,7 +635,7 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
         <>
             {/* ── Index sub-bar ── */}
             <div className="flex items-stretch overflow-x-auto rounded-xl border border-slate-200/80 bg-white/90 shadow-sm dark:border-slate-800/80 dark:bg-slate-900/90 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {tabs.map(tab => {
+                {INDEX_TABS.map(tab => {
                     const idx    = indices.find(i => i.id === tab.id);
                     const active = tab.id === selectedId;
                     const up     = (idx?.change ?? 0) >= 0;
@@ -740,10 +732,6 @@ export default function HeroIndexCard({ indices: liveIndices, initialChart }: He
                                     )}
                                 </div>
                             </>
-                        ) : hnxMerged && selectedId === 'hnx' ? (
-                            <p className="mt-6 text-sm text-slate-600 dark:text-slate-300">
-                                {localizedCopy[lang].components_HeroIndexCard_HeroIndexCard.hnxDiscontinued}
-                            </p>
                         ) : (
                             <SkeletonStats />
                         )}
