@@ -6,8 +6,7 @@ import { getChartTheme } from '@/lib/chartTheme';
 
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { API_BASE, isTradingHours, PRICE_SYNC_INTERVAL_MS } from '@/lib/api';
-import type { HeatmapData, HeatmapExchange } from '@/lib/heatmap/types';
-import { useHnxPhase } from '@/lib/market/useHnxPhase';
+import { heatmapPath, type HeatmapData, type HeatmapMarket } from '@/lib/heatmap/types';
 import { heatmapRefreshDelay, heatmapRetryDelay } from '@/lib/heatmap/refresh';
 import { heatmapSectorName } from '@/lib/heatmap/labels';
 import SegmentedControl from '@/components/ui/SegmentedControl';
@@ -28,15 +27,15 @@ interface HeatmapVN30Props {
 }
 
 interface HeatmapSnapshot {
-  exchange: HeatmapExchange;
+  market: HeatmapMarket;
   data: HeatmapData;
   fetchedAt: number;
 }
 
-const HEATMAP_EXCHANGES: { value: HeatmapExchange; label: string }[] = [
-  { value: 'HSX', label: 'HOSE' },
-  { value: 'HNX', label: 'HNX' },
-  { value: 'UPCOM', label: 'UPCOM' },
+const MARKETS: { id: HeatmapMarket; label: string; hint?: string }[] = [
+  { id: 'PRIME', label: 'Prime', hint: 'HOSE Prime' },
+  { id: 'STANDARD', label: 'Standard', hint: 'HOSE Standard' },
+  { id: 'UPCOM', label: 'UPCOM' },
 ];
 
 //  Squarify Treemap
@@ -136,15 +135,12 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
   const labels = translations[lang].dashboard;
   const [snapshot, setSnapshot] = useState<HeatmapSnapshot | null>(() => {
     const data = externalData ?? initialData;
-    return data ? { exchange: 'HSX', data, fetchedAt: initialFetchedAt } : null;
+    return data ? { market: 'PRIME', data, fetchedAt: initialFetchedAt } : null;
   });
   const snapshotRef = useRef(snapshot);
-  const [selectedExchange, setExchange] = useState<HeatmapExchange>('HSX');
-  const hnxMerged = useHnxPhase() === 'merged';
-  const exchange = hnxMerged && selectedExchange === 'HNX' ? 'HSX' : selectedExchange;
-  const exchangeTabs = HEATMAP_EXCHANGES.filter(item => !hnxMerged || item.value !== 'HNX');
-  const activeExchangeRef = useRef<HeatmapExchange>('HSX');
-  const polledExchangeRef = useRef<HeatmapExchange>('HSX');
+  const [market, setMarket] = useState<HeatmapMarket>('PRIME');
+  const activeMarketRef = useRef<HeatmapMarket>('PRIME');
+  const polledMarketRef = useRef<HeatmapMarket>('PRIME');
   const [cw, setCw] = useState(800);
   const [ch, setCh] = useState(600);
   const [isDark, setIsDark] = useState(false);
@@ -155,8 +151,8 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
   } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Never show the previous exchange beneath a newly selected exchange tab.
-  const data = snapshot?.exchange === exchange ? snapshot.data : null;
+  // Never show the previous market beneath a newly selected tab.
+  const data = snapshot?.market === market ? snapshot.data : null;
   // Derive loading from data being null — polling updates never trigger a spinner flash
   const loading = data === null;
 
@@ -185,15 +181,15 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
   }, []);
 
   useEffect(() => {
-    activeExchangeRef.current = exchange;
-  }, [exchange]);
+    activeMarketRef.current = market;
+  }, [market]);
 
   useEffect(() => {
     if (!externalData) return;
     let disposed = false;
     queueMicrotask(() => {
       if (disposed) return;
-      const next = { exchange: activeExchangeRef.current, data: externalData, fetchedAt: Date.now() };
+      const next = { market: activeMarketRef.current, data: externalData, fetchedAt: Date.now() };
       snapshotRef.current = next;
       setSnapshot(next);
     });
@@ -206,8 +202,8 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
     let timer: ReturnType<typeof setTimeout> | undefined;
     let running = false;
     let failures = 0;
-    const switched = polledExchangeRef.current !== exchange;
-    polledExchangeRef.current = exchange;
+    const switched = polledMarketRef.current !== market;
+    polledMarketRef.current = market;
     const regularDelay = () => isTradingHours() ? PRICE_SYNC_INTERVAL_MS : 300000;
     const schedule = (delay: number) => {
       clearTimeout(timer);
@@ -220,7 +216,7 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
       running = true;
       let delay = regularDelay();
       try {
-        const response = await apiFetch(`${API_BASE}/market/heatmap?exchange=${exchange}&limit=200`, {
+        const response = await apiFetch(`${API_BASE}/${heatmapPath(market)}`, {
           signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)]),
         });
         if (!response.ok) throw new Error(`Heatmap request failed: ${response.status}`);
@@ -229,7 +225,7 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
           throw new Error('Heatmap data is unavailable');
         }
         if (controller.signal.aborted) return;
-        const next = { exchange, data: nextData, fetchedAt: Date.now() };
+        const next = { market, data: nextData, fetchedAt: Date.now() };
         snapshotRef.current = next;
         setSnapshot(next);
         failures = 0;
@@ -247,7 +243,7 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
       if (document.visibilityState === 'visible') void refresh();
     };
     const seeded = snapshotRef.current;
-    const delay = !switched && seeded?.exchange === exchange
+    const delay = !switched && seeded?.market === market
       ? heatmapRefreshDelay(seeded.fetchedAt, regularDelay())
       : 0;
     if (delay > 0) schedule(delay);
@@ -258,7 +254,7 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [exchange, useExternalOnly]);
+  }, [market, useExternalOnly]);
 
   const theme = getChartTheme(isDark);
   const svgBg = 'var(--chart-surface)';
@@ -287,9 +283,9 @@ export default function HeatmapVN30({ initialData = null, initialFetchedAt = 0, 
       {!useExternalOnly && (
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
           <h2 className="min-w-0 text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">{labels.heatmap}</h2>
-          <SegmentedControl ariaLabel={labels.exchange} value={exchange} className="[&_button]:py-1 [&_button]:text-xs"
-            onChange={value => { setHover(null); setExchange(value); }}
-            options={exchangeTabs.map(item => ({ id: item.value, label: item.label }))} />
+          <SegmentedControl ariaLabel={labels.exchange} value={market} className="shrink-0 [&_button]:py-1 [&_button]:text-xs max-sm:[&_button]:px-2"
+            onChange={value => { setHover(null); setMarket(value); }}
+            options={MARKETS} />
         </div>
       )}
 

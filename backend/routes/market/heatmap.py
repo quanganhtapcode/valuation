@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import math
 import os
@@ -54,10 +55,21 @@ def resolve_quote(row, realtime):
     return float(row['marketPrice'] or 0), round(float(row['dailyPriceChangePercent'] or 0), 4)
 
 
-def fetch_heatmap(exchange: str, limit: int):
+def _board_tickers(board: str) -> list[str]:
+    with read_connection(db_file("company")) as conn:
+        return [row['ticker'] for row in conn.execute('SELECT ticker FROM hose_boards WHERE board = ?', (board,))]
+
+
+def fetch_heatmap(exchange: str, limit: int, board: str = ''):
+    """Largest stocks of an exchange, or of one HOSE board (PRIME or STANDARD)."""
     db = db_file("screening")
     if not db or not os.path.exists(db):
         return {'sectors': []}
+
+    board_filter, params = '', [exchange]
+    if board:
+        board_filter = 'AND ticker IN (SELECT value FROM json_each(?)) '
+        params.append(json.dumps(_board_tickers(board)))
 
     with read_connection(db) as conn:
         rows = conn.execute(
@@ -65,8 +77,9 @@ def fetch_heatmap(exchange: str, limit: int):
             'viOrganShortName, enOrganShortName '
             'FROM screening_data '
             'WHERE exchange = ? AND marketCap > 0 AND viSector IS NOT NULL '
+            f'{board_filter}'
             'ORDER BY marketCap DESC LIMIT ?',
-            (exchange, limit),
+            (*params, limit),
         ).fetchall()
 
     # Outside market hours retain the daily snapshot, including its daily change.
@@ -121,15 +134,20 @@ def register(market_bp: Blueprint) -> None:
             exchange = 'HSX'
         if exchange not in {'HSX', 'HNX', 'UPCOM'}:
             return jsonify({'error': 'Invalid exchange'}), 400
+        board = (request.args.get('board', '') or '').strip().upper()
+        if board not in {'', 'PRIME', 'STANDARD'}:
+            return jsonify({'error': 'board must be PRIME or STANDARD'}), 400
+        if board:
+            exchange = 'HSX'
         try:
             limit = max(1, min(int(request.args.get('limit', '150')), 300))
         except (TypeError, ValueError):
             return jsonify({'error': 'Invalid limit'}), 400
-        cache_key = f'heatmap_{exchange}_{limit}'
+        cache_key = f'heatmap_{exchange}_{board}_{limit}'
         try:
             data, _ = cache_func()(
                 cache_key, cache_ttl().get('realtime', 45),
-                lambda: fetch_heatmap(exchange, limit),
+                lambda: fetch_heatmap(exchange, limit, board),
             )
             return jsonify(data)
         except Exception as e:

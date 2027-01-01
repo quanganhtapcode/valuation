@@ -120,7 +120,7 @@ HTTP status giữ nguyên ý nghĩa: 400 dữ liệu đầu vào sai, 404 không
 | --- | --- |
 | Giá trực tiếp, orderbook, chỉ số hiện tại, overview có giá mới, lịch sử giá cập nhật, macro rates | `no-store` |
 | Lỗi, health, file export và manifest chứa URL tải | `no-store` |
-| `/market/heatmap` | Snapshot tại CDN 5 giây, `stale-while-revalidate=10`; browser `max-age=0` |
+| `/market/heatmap` | Lọc theo `exchange` hoặc `board=PRIME/STANDARD` (hai bảng của HOSE). Snapshot tại CDN 5 giây, `stale-while-revalidate=10`; browser `max-age=0` |
 | Tin tức, sự kiện, quỹ | 30 giây; cho phép phục vụ bản cũ trong lúc cập nhật theo header |
 | Báo cáo và chuỗi tài chính, summary với `realtime=0` | 120 giây |
 | Hồ sơ doanh nghiệp và danh mục ít thay đổi | 600 giây |

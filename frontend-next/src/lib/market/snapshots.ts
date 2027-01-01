@@ -3,7 +3,7 @@ import { backendApiPath } from '../api/routes';
 import { backendRequestHeaders } from '../api/headers';
 import { INDEX_MAP, type VciIndexItem } from './types';
 import { resolveMarketIndexQuote } from './indexQuote';
-import type { HeatmapData } from '../heatmap/types';
+import { heatmapPath, type HeatmapData } from '../heatmap/types';
 import type { NewsItem } from '../api/news';
 import type { TopMoverItem } from '../api/overview';
 import type { GoldPriceItem } from '../api/gold';
@@ -54,7 +54,7 @@ export function getOverviewPageSnapshots(backendApi: string) {
     // Cold origin connections need the same budget as the index quote. The
     // initial 800 ms budget frequently dropped this snapshot in production.
     const chart = resource<unknown>(backendApi, 'market/index-valuations?metric=both&limit=250&compact=1&snapshot=1');
-    const heatmap = resource<HeatmapData>(backendApi, 'market/heatmap?exchange=HSX&limit=200');
+    const heatmap = resource<HeatmapData>(backendApi, heatmapPath('PRIME'));
     const news = resource<{ data?: NewsItem[] }>(backendApi, 'market/news?page=1&size=30&compact=1', 800);
     const gainers = resource<{ Data?: TopMoverItem[] }>(backendApi, 'market/top-movers?centerID=HOSE&type=UP', 800);
     const losers = resource<{ Data?: TopMoverItem[] }>(backendApi, 'market/top-movers?centerID=HOSE&type=DOWN', 800);

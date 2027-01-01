@@ -1,4 +1,9 @@
-export type HeatmapExchange = 'HSX' | 'HNX' | 'UPCOM';
+/** Prime and Standard are the two HOSE boards. */
+export type HeatmapMarket = 'PRIME' | 'STANDARD' | 'UPCOM';
+
+export function heatmapPath(market: HeatmapMarket): string {
+    return `market/heatmap?${market === 'UPCOM' ? 'exchange' : 'board'}=${market}&limit=200`;
+}
 
 export interface HeatmapStock {
     ticker: string;

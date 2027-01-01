@@ -89,6 +89,34 @@ class HoseBoardTests(unittest.TestCase):
             self.assertEqual(boards("board=STANDARD"), {"KSV": "STANDARD"})
             self.assertEqual(app.test_client().get("/screener?board=x").status_code, 400)
 
+    def test_heatmap_filters_by_board(self):
+        from backend.routes.market import heatmap
+
+        screening = self.path.parent / "screening.sqlite"
+        with contextlib.closing(sqlite3.connect(screening)) as db:
+            vci_screener.ensure_schema(db)
+            vci_screener.upsert_items(db, [
+                {"ticker": ticker, "exchange": exchange, "marketCap": 1e12, "viSector": "Khác"}
+                for ticker, exchange in (("FPT", "HSX"), ("KSV", "HSX"), ("BSR", "UPCOM"))
+            ], "2026-12-31T00:00:00Z")
+        paths = {"screening": str(screening), "company": str(self.path)}
+        app, bp = Flask(__name__), Blueprint("market", __name__)
+        with (patch.object(heatmap, "db_file", paths.get), patch.object(heatmap, "VCIClient") as client,
+              patch.object(heatmap, "cache_func", lambda: lambda key, ttl, run: (run(), False))):
+            client._is_trading_hours.return_value = False
+            heatmap.register(bp)
+            app.register_blueprint(bp)
+
+            def tickers(query):
+                body = app.test_client().get("/heatmap?" + query).get_json()
+                return {stock["ticker"] for sector in body["sectors"] for stock in sector["stocks"]}
+
+            self.assertEqual(tickers("board=PRIME"), {"FPT"})
+            self.assertEqual(tickers("board=standard"), {"KSV"})
+            self.assertEqual(tickers("exchange=HSX"), {"FPT", "KSV"})
+            self.assertEqual(tickers("exchange=UPCOM"), {"BSR"})
+            self.assertEqual(app.test_client().get("/heatmap?board=x").status_code, 400)
+
 
 if __name__ == "__main__":
     unittest.main()
