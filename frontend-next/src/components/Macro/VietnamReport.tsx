@@ -7,6 +7,7 @@ import DeferredPanel from '@/components/ui/DeferredPanel';
 import { API } from '@/lib/api';
 import { apiFetch } from '@/lib/api/fetch';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { groupFolders } from './macroGroups';
 import { colors, PeriodChart, periodLabel, shift, type Frequency } from './PeriodChart';
 
 const History = dynamic(() => import('./MacroHistoryModal'), { ssr: false });
@@ -90,7 +91,9 @@ export default function VietnamReport() {
     const compareLabel = t('So với', 'vs', '对比');
     const tableLabel = t('Bảng số liệu', 'Data table', '数据表');
     const title = t('Chỉ tiêu', 'Indicator', '指标');
-    const groupName = groups.find(g => g.id === group)?.label[index];
+    const overviewLabel = t('Tổng quan', 'Overview', '概览');
+    const folders = groupFolders(groups, lang);
+    const groupName = folders.flatMap(folder => folder.groups).find(g => g.id === group)?.label ?? overviewLabel;
     const endedLabel = t('Đã ngừng', 'Ended', '已停更');
     const difference = (row: Item, date: string) => {
         const a = row.values[row.latest], b = row.values[date];
@@ -114,7 +117,10 @@ export default function VietnamReport() {
         <div id="macro-charts" className="grid scroll-mt-28 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
             <select aria-label={t('Nhóm chỉ tiêu', 'Category', '类别')} className={select} value={group}
                 onChange={e => setGroup(e.target.value)}>
-                {groups.map(g => <option key={g.id} value={g.id}>{g.label[index]}</option>)}
+                <option value="overview">{overviewLabel}</option>
+                {folders.map(folder => <optgroup key={folder.name} label={folder.name}>
+                    {folder.groups.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
+                </optgroup>)}
             </select>
             <select aria-label={t('Tần suất', 'Frequency', '频率')} className={select} value={frequency}
                 disabled={available.length === 1} onChange={e => setPreferred(e.target.value as Frequency)}>
