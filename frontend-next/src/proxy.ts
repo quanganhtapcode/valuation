@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import tickerData from '../public/ticker_data.json';
 const PUBLIC_FILE = /\.[^/]+$/;
 const isLang = (value: string): value is 'vi' | 'en' | 'cn' => value === 'vi' || value === 'en' || value === 'cn';
-const stockSymbols = new Set(tickerData.tickers.map(ticker => ticker.symbol.toUpperCase()));
+const stockSymbols = new Set([...tickerData.tickers, ...tickerData.etfs].map(ticker => ticker.symbol.toUpperCase()));
 
 export function proxy(request: NextRequest) {
     const { pathname } = request.nextUrl;

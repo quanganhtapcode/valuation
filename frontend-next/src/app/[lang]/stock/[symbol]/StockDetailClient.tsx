@@ -27,6 +27,9 @@ import { useHnxPhase } from '@/lib/market/useHnxPhase';
 
 type StockTabId = 'overview' | 'financials' | 'holders' | 'valuation' | 'priceHistory' | 'analysis' | 'news' | 'technical';
 
+/** Funds have no financial statements, sector peers, company news or valuation model. */
+const ETF_TABS: readonly StockTabId[] = ['overview', 'priceHistory', 'technical'];
+
 function TabLoading() {
     return (
         <div className="flex items-center justify-center p-10">
@@ -124,9 +127,10 @@ interface FinancialData {
     currentRatio?: number;
 }
 
-export default function StockDetailClient({ initialStockInfo, isBank, children }: {
+export default function StockDetailClient({ initialStockInfo, isBank, isEtf, children }: {
     initialStockInfo: StockInfo;
     isBank: boolean;
+    isEtf: boolean;
     /** Server-rendered summary. It stays in the first HTML for search engines and shows under Overview only. */
     children?: ReactNode;
 }) {
@@ -691,7 +695,7 @@ export default function StockDetailClient({ initialStockInfo, isBank, children }
                             { id: 'analysis', label: t.stock.tabs.peers },
                             { id: 'technical', label: t.stock.tabs.technical },
                             { id: 'valuation', label: t.stock.tabs.valuation },
-                        ].map(tab => (
+                        ].filter(tab => !isEtf || ETF_TABS.includes(tab.id as StockTabId)).map(tab => (
                             <button
                                 key={tab.id}
                                 type="button"
@@ -730,6 +734,7 @@ export default function StockDetailClient({ initialStockInfo, isBank, children }
                         dailyTechnical={dailyTechnical}
                         news={news}
                         isBank={isBank}
+                        isEtf={isEtf}
                     />
                 </div>
 

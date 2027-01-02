@@ -172,6 +172,8 @@ interface OverviewTabProps {
     dailyTechnical?: TechnicalApiResponse | null;
     news?: NewsItem[];
     isBank?: boolean;
+    /** Funds have no AI analysis or company figures, so the chart takes the full width. */
+    isEtf?: boolean;
 }
 
 export default function OverviewTab({
@@ -189,13 +191,14 @@ export default function OverviewTab({
     dailyTechnical,
     news = [],
     isBank = false,
+    isEtf = false,
 }: OverviewTabProps) {
     const { lang } = useLanguage()
     const tOv = translations[lang].overview
 
     const [aiData, setAiData] = useState<Awaited<ReturnType<typeof fetchAiAnalysis>> | null>(null);
     useEffect(() => {
-        if (!primaryReady) return;
+        if (!primaryReady || isEtf) return;
         let cancelled = false;
         let timer: ReturnType<typeof setTimeout> | undefined;
         const load = async () => {
@@ -212,14 +215,14 @@ export default function OverviewTab({
         };
         void load();
         return () => { cancelled = true; clearTimeout(timer); };
-    }, [_symbol, primaryReady]);
+    }, [_symbol, primaryReady, isEtf]);
 
     return (
         <div className={styles.mainContent}>
             {/* Left Column */}
             <div className={styles.leftColumn}>
                 {/* Price Chart */}
-                <section className={`${styles.section} ${styles.sectionChart} mt-2 sm:mt-0`}>
+                <section className={`${styles.section} ${styles.sectionChart} mt-2 sm:mt-0`} style={isEtf ? { gridColumn: '1 / -1' } : undefined}>
                     <div className="mb-3 flex items-center justify-between">
                         <h3 className="text-base font-semibold text-tremor-content-strong dark:text-dark-tremor-content-strong">
                             {tOv.priceChart}
@@ -324,7 +327,7 @@ export default function OverviewTab({
             </div>
 
             {/* Right Column */}
-            <aside className={styles.rightColumn}>
+            {!isEtf && <aside className={styles.rightColumn}>
                 <div className={styles.sectionAiInsight}>
                     {primaryReady ? <AiInsightCard
                         key={_symbol}
@@ -349,7 +352,7 @@ export default function OverviewTab({
                     />
                 )}
 
-            </aside>
+            </aside>}
         </div>
     );
 }

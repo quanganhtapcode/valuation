@@ -19,7 +19,7 @@ async function loadStockSymbols(): Promise<{ symbols: string[]; lastModified: Da
       stat(filePath),
     ]);
     const parsed = JSON.parse(raw);
-    const tickers = Array.isArray(parsed?.tickers) ? parsed.tickers : [];
+    const tickers = [...(parsed?.tickers ?? []), ...(parsed?.etfs ?? [])];
     const deduped = new Set<string>();
 
     for (const item of tickers) {

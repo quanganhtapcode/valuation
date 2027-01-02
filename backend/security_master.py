@@ -9,7 +9,7 @@ import sqlite3
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from backend.db import db_file
+from backend.db import db_file, read_connection
 
 
 _EXCHANGE_MAP = {
@@ -38,6 +38,11 @@ def current_exchange(value: Any) -> str | None:
     """Like normalize_exchange, but resolve HNX to HOSE once the move is effective."""
     exchange = normalize_exchange(value)
     return "HOSE" if exchange == "HNX" and hnx_merged() else exchange
+
+
+def is_etf(name: Any) -> bool:
+    """The source has no fund flag, but names every ETF "Quỹ ETF ..."."""
+    return str(name or "").strip().upper().startswith("QUỸ ETF")
 
 
 # Filled by scripts/fetch/hose_boards.py; empty until its first run.
@@ -154,7 +159,7 @@ def refresh_security_master(
         _ensure_schema(conn)
         companies = conn.execute(
             """
-            SELECT ticker, floor, isbank, is_index, company_id,
+            SELECT ticker, organ_name, floor, isbank, is_index, company_id,
                    icb_code1, icb_code2, icb_code3, icb_code4
             FROM companies
             WHERE ticker IS NOT NULL AND TRIM(ticker) <> ''
@@ -166,9 +171,11 @@ def refresh_security_master(
         for company in companies:
             ticker = str(company["ticker"]).strip().upper()
             is_index = bool(company["is_index"])
-            security_type = "index" if is_index else "stock"
+            etf = not is_index and is_etf(company["organ_name"])
+            security_type = "index" if is_index else "etf" if etf else "stock"
             exchange = active_exchanges.get(ticker) or normalize_exchange(company["floor"])
-            is_active = int(not is_index and ticker in active_exchanges)
+            # The stock screener never lists ETFs, so their exchange decides.
+            is_active = int(bool(exchange) if etf else not is_index and ticker in active_exchanges)
             if is_active:
                 listing_status = "active"
                 active_count += 1
@@ -246,6 +253,13 @@ def active_stock_symbols(company_db_path: str | None = None) -> list[str]:
                 "SELECT ticker FROM active_stocks ORDER BY ticker"
             ).fetchall()
         ]
+
+
+def etf_symbols(company_db_path: str | None = None) -> list[str]:
+    """Load the listed ETFs from the canonical security master."""
+    with read_connection(company_db_path or db_file("company")) as conn:
+        return [row[0] for row in conn.execute(
+            "SELECT ticker FROM security_master WHERE security_type = 'etf' AND is_active = 1 ORDER BY ticker")]
 
 
 def main() -> int:

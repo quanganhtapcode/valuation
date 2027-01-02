@@ -90,7 +90,7 @@ class StockLoadingTests(unittest.TestCase):
         rows = [dict(date=yesterday, open=1, close=1, high=1, low=1, volume=1)]
         with (tempfile.TemporaryDirectory() as tmp,
               patch.object(history, "db_file", return_value=Path(tmp) / "prices.db"),
-              patch.object(history, "cache_get_ns", lambda ns, key: rows if ns == "vietcapHistory" else True),
+              patch.object(history, "cache_get_ns", lambda ns, key: {"vietcapHistory": rows, "etfs": []}.get(ns, True)),
               patch.object(history, "_history_is_behind", return_value=False)):
             conn = sqlite3.connect(history.db_file("prices", ))
             try:
@@ -103,6 +103,28 @@ class StockLoadingTests(unittest.TestCase):
                     self.assertEqual(data["latest_date"], day)
             finally:
                 conn.close()
+
+    def test_etf_history_comes_from_the_stored_prices(self):
+        app = Flask(__name__)
+        bp = Blueprint("test", __name__)
+        history.register(bp)
+        app.register_blueprint(bp)
+        today = date.today().isoformat()
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch.object(history, "db_file", return_value=Path(tmp) / "prices.db"),
+              patch.object(history, "cache_get_ns", return_value=None),
+              patch.object(history, "cache_set_ns"),
+              patch.object(history, "etf_symbols", return_value=["E1VFVN30"]),
+              patch.object(history, "_fetch_gap_chart") as upstream):
+            conn = sqlite3.connect(history.db_file("prices"))
+            conn.execute("CREATE TABLE stock_price_history(symbol, time, open, high, low, close, volume)")
+            conn.execute("INSERT INTO stock_price_history VALUES ('E1VFVN30', ?, 2,2,2,2,0)", (today,))
+            conn.commit()
+            conn.close()
+            for path in ("/stock/history/E1VFVN30?snapshot=1", "/stock/history/E1VFVN30", "/history/E1VFVN30"):
+                data = app.test_client().get(path).json["data"]
+                self.assertEqual([(row["date"], row["close"]) for row in data], [(today, 2)])
+            upstream.assert_not_called()
 
     def test_chart_misses_share_one_fetch(self):
         app = Flask(__name__)

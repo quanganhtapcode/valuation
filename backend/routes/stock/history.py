@@ -23,6 +23,7 @@ from backend.utils import validate_stock_symbol
 from backend.db import db_file
 from backend.data_sources.vci import VCIClient
 from backend.cache import cache_get_ns, cache_set_ns
+from backend.security_master import etf_symbols
 
 
 logger = logging.getLogger(__name__)
@@ -36,6 +37,19 @@ _HISTORY_FAILURE_TTL = 30
 _REFRESH_LOCK = threading.Lock()
 _REFRESHING: set[str] = set()
 _REFRESH_SLOTS = threading.BoundedSemaphore(4)
+
+
+def _is_etf(symbol: str) -> bool:
+    """ETFs use the stored prices: the chart source skips their sessions without trades."""
+    etfs = cache_get_ns("etfs", "symbols")
+    if etfs is None:
+        try:
+            etfs = etf_symbols()
+        except (OSError, sqlite3.Error) as exc:
+            logger.warning("ETF list unavailable: %s", exc)
+            etfs = []
+        cache_set_ns("etfs", "symbols", etfs, ttl=3600)
+    return symbol.upper() in etfs
 
 
 def _fetch_gap_chart(url: str, headers: dict, payload: bytes) -> list:
@@ -365,13 +379,14 @@ def register(stock_bp: Blueprint) -> None:
 
                 # Primary: Vietcap gap-adjusted API (handles stock splits)
                 snapshot = request.args.get("snapshot") == "1"
-                history_data = get_price_history_from_vietcap(symbol, count_back, snapshot_only=snapshot)
+                etf = _is_etf(symbol)
+                history_data = [] if etf else get_price_history_from_vietcap(symbol, count_back, snapshot_only=snapshot)
                 data_source = "vietcap"
 
                 # A saved adjusted series must not hide a newer committed DB session.
-                failed = not history_data and snapshot and cache_get_ns(
+                failed = not history_data and snapshot and (etf or cache_get_ns(
                     'vietcapHistoryFailure', f'{symbol}:{count_back}:ONE_DAY'
-                ) is not None
+                ) is not None)
                 db_history = get_price_history_from_db(
                     symbol, start_date, end_date,
                     newer_than=history_data[-1]['date'] if history_data else "",
@@ -384,7 +399,8 @@ def register(stock_bp: Blueprint) -> None:
                 # provider failure is known; it never initiates blocking I/O.
                 # Fallback 1: SQLite DB
                 if not history_data and (not snapshot or failed):
-                    logger.info(f"Vietcap unavailable for {symbol}, falling back to DB")
+                    if not etf:
+                        logger.info(f"Vietcap unavailable for {symbol}, falling back to DB")
                     history_data = db_history
                     data_source = "sqlite"
 
@@ -394,7 +410,7 @@ def register(stock_bp: Blueprint) -> None:
                     history_data = get_price_history_from_vci(symbol, start_date, end_date)
                     data_source = "vci_api"
 
-                if data_source != 'vietcap' or _history_is_behind(history_data):
+                if not etf and (data_source != 'vietcap' or _history_is_behind(history_data)):
                     refresh_chart_in_background(symbol, count_back)
 
                 if not history_data:
@@ -433,7 +449,7 @@ def register(stock_bp: Blueprint) -> None:
             count_back = max(25, int(days_back * 252 / 365))
 
             # Primary: Vietcap gap-adjusted API
-            history_data = get_price_history_from_vietcap(symbol, count_back)
+            history_data = [] if _is_etf(symbol) else get_price_history_from_vietcap(symbol, count_back)
 
             # Filter to requested date range
             if history_data:

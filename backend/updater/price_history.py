@@ -20,6 +20,7 @@ from typing import List, Dict
 
 from backend.data_sources.vci import VCIClient
 from backend.db import db_file
+from backend.security_master import etf_symbols
 
 os.makedirs('logs', exist_ok=True)
 logging.basicConfig(
@@ -59,7 +60,8 @@ def _ensure_schema(db_path: str) -> None:
 
 class PriceHistoryUpdater:
     database = "prices"
-    """Fetches and updates historical price data for all stocks."""
+    include_etfs = True
+    """Fetches and updates historical price data for all stocks and ETFs."""
 
     def __init__(
         self,
@@ -137,10 +139,12 @@ class PriceHistoryUpdater:
             return str(latest) if latest else None
 
     def get_all_symbols(self) -> List[str]:
-        """Read the stock universe without creating a missing database."""
+        """Read the stock and ETF universe without creating a missing database."""
         with read_connection(self.screening_db_path) as conn:
             symbols = [row[0] for row in conn.execute(
                 "SELECT DISTINCT ticker FROM screening_data ORDER BY ticker") if row[0]]
+        if self.include_etfs:
+            symbols += etf_symbols()
         logger.info("Found %d symbols to update", len(symbols))
         return symbols
 

@@ -12,7 +12,9 @@ export async function getTickerData() {
         try {
             const response = await apiFetch(apiUrl('/tickers'));
             if (response.ok) {
-                cachedTickers = await response.json();
+                const data = await response.json();
+                // Names, search and the watchlist treat ETFs like any other ticker.
+                cachedTickers = { ...data, tickers: [...(data.tickers ?? []), ...(data.etfs ?? [])] };
                 return cachedTickers;
             }
         } catch (e) {

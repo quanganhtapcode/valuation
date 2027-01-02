@@ -27,7 +27,8 @@ export default function StockSearch({ lang, children }: { lang: Lang; children: 
         try {
             const response = await fetch('/ticker_data.json');
             if (!response.ok) throw new Error(String(response.status));
-            setTickers((await response.json()).tickers);
+            const data = await response.json();
+            setTickers([...data.tickers, ...(data.etfs ?? [])]);
         } catch {
             setFailed(true);
         } finally {
@@ -58,7 +59,7 @@ export default function StockSearch({ lang, children }: { lang: Lang; children: 
                         <li key={ticker.symbol}>
                             <StockLink symbol={ticker.symbol} href={localizedPath(`/stock/${ticker.symbol}`, lang)}
                                 className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-800/60">
-                                <b className="w-11 shrink-0 font-semibold text-slate-900 dark:text-slate-100">{ticker.symbol}</b>
+                                <b className="min-w-11 shrink-0 font-semibold text-slate-900 dark:text-slate-100">{ticker.symbol}</b>
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate text-slate-700 dark:text-slate-200">{tickerName(ticker, lang)}</span>
                                     <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{tickerSector(ticker, lang) || copy.other}</span>

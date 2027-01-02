@@ -2,7 +2,7 @@
 """Generate frontend-next/public/ticker_data.json from the canonical stock universe.
 
 Source:
-  vci_company.sqlite active_stocks view
+  vci_company.sqlite active_stocks view; ETFs from security_master
 
 Output fields per ticker:
   symbol    – ticker code
@@ -13,7 +13,8 @@ Output fields per ticker:
   exchange  – HOSE / HNX / UPCOM
   isbank    – true if bank (from vci_company isbank flag)
 
-Only HOSE, HNX, UPCOM listed tickers are included.
+Only HOSE, HNX, UPCOM listed tickers are included. `tickers` holds stocks only, since downloads and
+sector lists read it; `etfs` has the same fields with "ETF" as the sector.
 
 Usage:
   python scripts/ticker_catalog.py
@@ -36,7 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from backend.db import db_file
+from backend.db import db_file, read_connection
 from backend.security_master import refresh_security_master
 
 OUTPUT = ROOT / "frontend-next" / "public" / "ticker_data.json"
@@ -50,6 +51,18 @@ def _connect(path: str):
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def build_etfs() -> list[dict]:
+    """Listed ETFs, in the same shape as the stocks. Call after the master is refreshed."""
+    with read_connection(db_file("company")) as conn:
+        rows = conn.execute("""
+            SELECT sm.ticker, c.organ_name, c.en_organ_name, sm.exchange
+            FROM security_master sm JOIN companies c USING (ticker)
+            WHERE sm.security_type = 'etf' AND sm.is_active = 1 ORDER BY sm.ticker
+        """).fetchall()
+    return [{"symbol": ticker, "name": name, "en_name": en_name or name, "sector": "ETF", "en_sector": "ETF",
+             "exchange": exchange, "isbank": False} for ticker, name, en_name, exchange in rows]
 
 
 def build_ticker_data() -> list[dict]:
@@ -99,20 +112,23 @@ def main():
         log.error("No tickers generated — aborting")
         sys.exit(1)
 
+    etfs = build_etfs()
+
     # Stats
     banks = sum(1 for t in tickers if t["isbank"])
     by_exchange: dict[str, int] = {}
     for t in tickers:
         by_exchange[t["exchange"]] = by_exchange.get(t["exchange"], 0) + 1
 
-    log.info("Summary: %d total | %d banks | %s",
-             len(tickers), banks,
+    log.info("Summary: %d stocks | %d banks | %d ETFs | %s",
+             len(tickers), banks, len(etfs),
              " | ".join(f"{ex}:{cnt}" for ex, cnt in sorted(by_exchange.items())))
 
     payload = {
         "last_updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "count": len(tickers),
         "tickers": tickers,
+        "etfs": etfs,
     }
 
     if args.dry_run:

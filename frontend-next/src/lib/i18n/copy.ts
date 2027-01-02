@@ -33,6 +33,7 @@ const vi = {
     "app_lang_stock_layout": {
         "analysis": "Phân tích cổ phiếu",
         "valuation": "Phân tích & định giá cổ phiếu",
+        "etf": "Giá & phân tích kỹ thuật ETF",
         "home": "Trang chủ",
         "stocks": "Cổ phiếu",
     },
@@ -341,6 +342,7 @@ const vi = {
         "price": "Giá gần nhất", "marketCap": "Vốn hóa", "margin": "Biên lợi nhuận ròng",
         "priceUnit": "đồng", "capUnit": "tỷ đồng",
         "peers": "Cổ phiếu cùng ngành {sector}",
+        "etfs": "Các quỹ ETF khác",
         "all": "Xem tất cả mã theo ngành",
     },
     "components_EconomicCalendar": {
@@ -554,6 +556,7 @@ const en = {
     "app_lang_stock_layout": {
         "analysis": "Stock analysis",
         "valuation": "Stock analysis & valuation",
+        "etf": "ETF price & technical analysis",
         "home": "Home",
         "stocks": "Stocks",
     },
@@ -862,6 +865,7 @@ const en = {
         "price": "Latest price", "marketCap": "Market cap", "margin": "Net profit margin",
         "priceUnit": "VND", "capUnit": "billion VND",
         "peers": "Other {sector} stocks",
+        "etfs": "Other ETFs",
         "all": "See all tickers by sector",
     },
     "components_EconomicCalendar": {
@@ -1075,6 +1079,7 @@ const cn = {
     "app_lang_stock_layout": {
         "analysis": "股票分析",
         "valuation": "股票分析与估值",
+        "etf": "ETF 价格与技术分析",
         "home": "首页",
         "stocks": "股票",
     },
@@ -1383,6 +1388,7 @@ const cn = {
         "price": "最新价", "marketCap": "市值", "margin": "净利率",
         "priceUnit": "越南盾", "capUnit": "十亿越南盾",
         "peers": "{sector}行业的其他股票",
+        "etfs": "其他 ETF",
         "all": "按行业查看全部股票",
     },
     "components_EconomicCalendar": {

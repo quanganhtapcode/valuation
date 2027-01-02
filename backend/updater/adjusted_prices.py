@@ -52,6 +52,7 @@ def same_scale(stored: dict[str, tuple], bars: list[dict]) -> bool:
 
 class AdjustedPriceUpdater(PriceHistoryUpdater):
     database = "adjusted_prices"
+    include_etfs = False  # The source never adjusts ETF prices.
 
     def fetch(self, symbol: str, count: int) -> list[dict]:
         body = json.dumps({"symbols": [symbol], "timeFrame": "ONE_DAY",

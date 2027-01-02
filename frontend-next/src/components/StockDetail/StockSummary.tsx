@@ -1,7 +1,7 @@
 import StockLink from '@/components/StockLink';
 import Link from 'next/link';
 import styles from '@/app/[lang]/stock/[symbol]/page.module.css';
-import { tickers } from '@/app/[lang]/stock/[symbol]/tickerCatalog';
+import { etfs, tickers } from '@/app/[lang]/stock/[symbol]/tickerCatalog';
 import { localizedCopy } from '@/lib/i18n/copy';
 import { locales, localizedPath } from '@/lib/i18n/localePath';
 import type { Lang } from '@/lib/i18n/translations';
@@ -23,10 +23,11 @@ export default function StockSummary({ ticker, lang, snapshot }: { ticker: Liste
         ['ROA', percent(snapshot.roa)],
         [copy.margin, percent(snapshot.netMargin)],
     ].filter(([, value]) => value);
-    const peers = sectorPeers(tickers, ticker.symbol);
+    const isEtf = ticker.sector === 'ETF';
+    const peers = sectorPeers(isEtf ? etfs : tickers, ticker.symbol, isEtf ? etfs.length : undefined);
 
     const heading = 'text-base font-semibold text-slate-900 dark:text-slate-50';
-    const sector = tickerSector(ticker, lang);
+    const peersTitle = isEtf ? copy.etfs : copy.peers.replace('{sector}', tickerSector(ticker, lang));
 
     return (
         <div className={`${styles.container} space-y-4 !pt-0`}>
@@ -49,9 +50,9 @@ export default function StockSummary({ ticker, lang, snapshot }: { ticker: Liste
                     </dl>
                 </section>
             )}
-            <nav aria-label={copy.peers.replace('{sector}', sector)} className={styles.section}>
+            <nav aria-label={peersTitle} className={styles.section}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h2 className={heading}>{copy.peers.replace('{sector}', sector)}</h2>
+                    <h2 className={heading}>{peersTitle}</h2>
                     <Link href={localizedPath('/stocks', lang)} prefetch={false} className="text-xs font-medium text-blue-700 hover:underline dark:text-blue-400">{copy.all}</Link>
                 </div>
                 {peers.length > 0 && (

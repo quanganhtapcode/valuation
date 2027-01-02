@@ -36,6 +36,13 @@ function normalizeSymbol(symbol: string): string {
 }
 
 function buildDescription(data: StockSeoData, lang: Lang): string {
+  if (data.sector === 'ETF') {
+    return {
+      vi: `Giá ${data.symbol} (${data.companyName}), niêm yết trên ${data.exchange}. Theo dõi giá, khối lượng, lịch sử giao dịch và chỉ báo kỹ thuật của quỹ ETF.`,
+      en: `${data.symbol} (${data.companyName}) price, listed on ${data.exchange}. Follow this ETF's price, volume, trading history and technical indicators.`,
+      cn: `${data.symbol}（${data.companyName}）价格，在 ${data.exchange} 上市。查看该 ETF 的价格、成交量、历史行情和技术指标。`,
+    }[lang];
+  }
   if (lang === 'en') {
     const identity = data.companyName && data.companyName !== data.symbol ? `${data.symbol} (${data.companyName})` : data.symbol;
     return `Analysis and valuation of ${identity}, listed on ${data.exchange}. Explore price history, financial statements, P/E, P/B, ROE, holders, news, and valuation models.`;
@@ -88,17 +95,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!stock) notFound();
 
   const copy = localizedCopy[lang].app_lang_stock_layout;
+  const isEtf = stock.sector === 'ETF';
+  const heading = isEtf ? copy.etf : copy.valuation;
   const hasCompanyName = stock.companyName && stock.companyName !== sym;
   const pageTitle = hasCompanyName
-    ? `${sym} - ${stock.companyName} | ${copy.valuation}`
-    : `${sym} | ${copy.valuation}`;
+    ? `${sym} - ${stock.companyName} | ${heading}`
+    : `${sym} | ${heading}`;
   const description = buildDescription(stock, lang);
   const canonicalPath = localizedPath(`/stock/${sym}`, lang);
   const ogTitle = hasCompanyName
-    ? `${sym} (${stock.companyName}) | ${copy.analysis} - Quang Anh`
+    ? `${sym} (${stock.companyName}) | ${isEtf ? copy.etf : copy.analysis} - Quang Anh`
     : `${sym} | ${copy.analysis} - Quang Anh`;
 
-  const keywords = [
+  const keywords = isEtf ? [sym, `${sym} ETF`, `${sym} price`, 'vietnam ETF'] : [
     `${sym} cổ phiếu`,
     `${sym} giá cổ phiếu`,
     `${sym} định giá`,
@@ -121,7 +130,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   if (stock.sector && stock.sector !== 'N/A' && stock.sector.toLowerCase() !== 'unknown') {
-    keywords.push(`${stock.sector} vietnam stocks`);
+    if (!isEtf) keywords.push(`${stock.sector} vietnam stocks`);
   }
 
   const ogImagePath = localizedPath(`/stock/${sym}/opengraph-image`, lang);
@@ -178,7 +187,7 @@ export default async function StockLayout({
   const webPageJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: `${displayName} - ${copy.analysis}`,
+    name: `${displayName} - ${stock.sector === 'ETF' ? copy.etf : copy.analysis}`,
     description: buildDescription(stock, lang),
     url: pageUrl,
     inLanguage: lang === 'cn' ? 'zh-CN' : lang,
@@ -188,7 +197,7 @@ export default async function StockLayout({
       url: siteConfig.url,
     },
     mainEntity: {
-      '@type': 'Corporation',
+      '@type': stock.sector === 'ETF' ? 'InvestmentFund' : 'Corporation',
       name: companyName,
       tickerSymbol: sym,
       ...(stock.exchange && stock.exchange !== 'N/A' ? { stockExchange: stock.exchange } : {}),
