@@ -30,7 +30,7 @@ def write_stata(target, fields, rows, *, labels=None):
             frame[name] = pd.to_datetime(days, format="%Y-%m-%d", errors="coerce")
             dates[name] = "td"
         elif series.isna().all():
-            if name in {"ticker", "symbol", "period", "title", "exchange", "floor",
+            if name in {"ticker", "symbol", "period", "title", "exchange", "former_exchange", "floor",
                         "fetched_at", "fetched_at_utc", "viSector", "enSector", "sector", "sector_en",
                         "name", "name_en", "organ_name", "en_organ_name", "source_listing_code"} or name.startswith("icb_"):
                 frame[name] = ""

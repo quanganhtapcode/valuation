@@ -74,6 +74,7 @@ _NAMES = {
     "name organ_name": ("Tên doanh nghiệp tiếng Việt", "Company name in Vietnamese"),
     "name_en en_organ_name": ("Tên doanh nghiệp tiếng Anh", "Company name in English"),
     "exchange": ("Sàn giao dịch", "Stock exchange"),
+    "former_exchange": ("Sàn cũ (HNX đến phiên cuối 23/12/2026)", "Former exchange (HNX until 23 Dec 2026)"),
     "board": ("Bảng niêm yết HOSE", "HOSE listing board"),
     "floor source_listing_code": ("Mã niêm yết gốc", "Source listing code"),
     "fetched_at fetched_at_utc": ("Thời gian lấy dữ liệu (UTC)", "Retrieval time (UTC)"),

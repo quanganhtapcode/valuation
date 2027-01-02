@@ -207,6 +207,8 @@ LISTED_SYMBOLS = {
 # Datasets whose own note matters to someone reading the file.
 EXPLAINED = {'macro-prices', 'adjusted-prices', 'stock-prices', 'hose-boards'}
 CATALOG_SECONDS = 600
+# The shares still on HNX at its last session, 2026-12-23; all of them moved to HOSE on 2026-12-28.
+HNX_LAST = frozenset((ROOT / 'config/hnx_last.txt').read_text(encoding='utf-8').split())
 _catalog: tuple[float, list[dict]] = (0.0, [])
 
 
@@ -214,6 +216,11 @@ def standard_columns(ds: Dataset) -> dict[str, str]:
     columns = projection(ds.table, ds.fields)
     # The exchange column already says this in a cleaner form.
     columns.pop('source_listing_code', None)
+    if ds.table == 'companies':
+        listed = ', '.join(f"'{symbol}'" for symbol in sorted(HNX_LAST))
+        former = f"CASE WHEN {columns['symbol']} IN ({listed}) THEN 'HNX' END"
+        columns = {name: expr for field, source in columns.items()
+                   for name, expr in ((field, source), *([('former_exchange', former)] if field == 'exchange' else []))}
     # The source writes 0 where a ratio is missing or earnings are negative.
     for name in {'pe', 'pb', 'pe_ttm', 'pb_ttm'} & set(columns):
         columns[name] = f'NULLIF({columns[name]}, 0)'

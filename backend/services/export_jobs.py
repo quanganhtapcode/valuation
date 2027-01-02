@@ -45,7 +45,7 @@ CODE_FILES = (
     "backend/routes/downloads.py", "backend/routes/market_exports.py",
     "backend/services/file_name.py", "backend/services/market_workbook.py", "backend/services/mark.py", "backend/services/stata_export.py", "backend/services/workbook_style.py", "backend/services/macro_workbook.py",
     "backend/services/financial_export/metrics.py", "backend/services/financial_export/statements.py", "backend/services/macro_names.py", "backend/services/macro_series.py", "backend/services/export_labels.py",
-    "config/vietcap_layouts.json",
+    "config/vietcap_layouts.json", "config/hnx_last.txt",
     "frontend-next/public/ticker_data.json",
     "backend/assets/banner-vi.png", "backend/assets/banner-en.png",
 )

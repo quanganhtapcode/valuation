@@ -101,7 +101,7 @@ def write_market_workbook(target, *, title: str, note: str, fields: list[str], l
     for field in fields:
         cell = styled(sheet, None)
         cell.number_format = "dd/mm/yyyy" if field in DATES else number_format(field)
-        if field in DATES or field in ("minute", "exchange", "board", "unit"):
+        if field in DATES or field in ("minute", "exchange", "former_exchange", "board", "unit"):
             cell.alignment = CENTER
         cells.append(cell)
     texts = {index: {code: localized(*pair) for code, pair in VALUES[field].items()}

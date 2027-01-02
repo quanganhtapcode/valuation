@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from backend import security_master
 from backend.market_standard import exchange_code
+from backend.routes import market_exports
 from scripts.fetch import vci_index_history, vci_screener
 
 
@@ -29,6 +30,16 @@ class HnxMergerTest(unittest.TestCase):
                 rows = dict(conn.execute("SELECT ticker, exchange FROM screening_data"))
                 self.assertEqual(rows, {"SHS": expected, "BSR": "UPCOM"})
                 conn.close()
+
+    def test_directory_remembers_the_last_hnx_list(self):
+        self.assertEqual(len(market_exports.HNX_LAST), 299)
+        conn = sqlite3.connect(":memory:")
+        conn.execute("CREATE TABLE t (ticker)")
+        conn.executemany("INSERT INTO t VALUES (?)", [("SHS",), ("FPT",)])
+        columns = market_exports.standard_columns(market_exports.DATASETS["companies"])
+        self.assertEqual(list(columns)[3:5], ["exchange", "former_exchange"])
+        self.assertEqual(dict(conn.execute(f"SELECT ticker, {columns['former_exchange']} FROM t")), {"SHS": "HNX", "FPT": None})
+        conn.close()
 
     def test_discontinued_index_does_not_block_the_others(self):
         argv = ["x", "--incremental", "--indexes", "VNINDEX,HNXIndex,VN30", "--db", "unused"]
