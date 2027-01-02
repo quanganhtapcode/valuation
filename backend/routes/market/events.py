@@ -11,6 +11,7 @@ import requests as http_requests
 from flask import Blueprint, jsonify, request, Response
 
 from backend.db import db_file, read_connection
+from backend.services.file_name import file_name, period
 
 from .deps import cache_func
 
@@ -156,7 +157,8 @@ def register(market_bp: Blueprint) -> None:
                 r.close()
                 return jsonify({'error': 'export failed'}), 502
 
-            filename = f'events_{from_date}_{to_date}.xlsx'
+            days = (f'{day[:4]}-{day[4:6]}-{day[6:]}' for day in (from_date, to_date))
+            filename = f'{file_name("events", [], period(*days))}.xlsx'
             response = Response(
                 r.iter_content(chunk_size=8192),
                 status=200,

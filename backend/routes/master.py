@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import logging
 import re
-import time
 from urllib.parse import urlsplit
 
 from flask import Blueprint, g, jsonify, request, send_file
@@ -225,8 +224,8 @@ def new_file():
     except ValueError as error:
         return fail("BAD_REQUEST", 400, str(error))
     source = request.json["db"]
-    title = re.sub(r"[^A-Za-z0-9_-]+", "-", wanted.get("table") or "sql")
-    name = f"{source}-{title}-{time.strftime('%Y%m%d-%H%M%S')}.{kind}"
+    title = re.sub(r"[^A-Za-z0-9_-]+", "-", wanted.get("table") or f"{source}-sql")
+    name = f"{title}.{kind}"
     about = {"name": name, "db": source, "table": wanted.get("table") or "", "sql": (wanted.get("sql") or "")[:300]}
     return jsonify(jobs.start_file({**wanted, "format": kind}, about)), 202
 

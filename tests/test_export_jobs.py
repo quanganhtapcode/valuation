@@ -47,7 +47,7 @@ class ExportJobTests(unittest.TestCase):
         with patch.object(jobs, "_view", return_value=view), patch.object(jobs.subprocess, "Popen", side_effect=self.launch) as popen:
             self.client.get(url)
             job = self.client.get(url).get_json()
-            self.assertEqual((job["state"], job["name"]), ("ready", "financials-FPT-VCB-csv_2024-2025.zip"))
+            self.assertEqual((job["state"], job["name"]), ("ready", "financials_FPT-VCB_2024-2025.zip"))
             self.assertEqual(popen.call_count, 1)
         with self.client.get(job["url"]) as response:
             self.assertEqual(response.data, (jobs.ROOT / "requirements.txt").read_bytes())

@@ -184,7 +184,7 @@ function HoldersTab({ symbol }: HoldersTabProps) {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${symbol}_all_shareholders.csv`;
+        a.download = `${symbol}_holders.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);

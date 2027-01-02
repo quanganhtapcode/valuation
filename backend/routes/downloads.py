@@ -276,13 +276,13 @@ def financial_bulk_export():
                                     while chunk := buffer.read(1024 * 1024):
                                         member.write(chunk)
                         archive.writestr("README.txt", line() + "\n")
-                    download_name = "financial-statements.zip"
+                    download_name = "financials.zip"
                     mimetype = "application/zip"
             elif requested_format == "xlsx" and request.args.get("delivery") == "zip":
                 output_path = _new_export_temp_path("financial-export-", ".zip")
                 temporary_paths.append(output_path)
                 _write_company_workbooks(output_path, connection, tickers, selected_tables, period_clause, period_params)
-                download_name = "financial-statements-excel.zip"
+                download_name = "financials.zip"
                 mimetype = "application/zip"
             elif requested_format == "xlsx":
                 from openpyxl import Workbook
@@ -327,7 +327,7 @@ def financial_bulk_export():
                 if not single_ticker:
                     mark_workbook(workbook)
                 workbook.save(output_path)
-                download_name = "financial-statements.xlsx"
+                download_name = "financials.xlsx"
                 mimetype = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             else:
                 output_path = _new_export_temp_path("financial-export-", ".zip")
@@ -356,7 +356,7 @@ def financial_bulk_export():
                     write_dictionary(dictionary_text, variables)
                     archive.writestr("variables.csv", dictionary_text.getvalue().encode("utf-8-sig"))
                     archive.writestr("README.md", csv_readme([table for _, table, _ in selected_tables]).encode("utf-8"))
-                download_name = "financial-statements.zip"
+                download_name = "financials.zip"
                 mimetype = "application/zip"
         finally:
             connection.close()

@@ -19,8 +19,7 @@ export async function downloadReport(
     if (!weights) throw new Error('Missing valuation weights');
     const date = new Date();
     const report = buildReport({ symbol, name, lang, result, weights, history, date });
-    const stamp = [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, '0')).join('-');
-    const filename = `${symbol}-${reportText[lang].file[format]}-${stamp}`;
+    const filename = `${symbol}_${reportText[lang].file}`;
     if (format === 'pdf') {
         const [{ buildPdf, loadFonts }, { loadExtras }] = await Promise.all([import('./pdf'), import('./extras')]);
         const [fonts, extras] = await Promise.all([loadFonts(lang), loadExtras(symbol, result)]);

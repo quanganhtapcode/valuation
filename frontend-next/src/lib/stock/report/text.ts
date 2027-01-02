@@ -5,7 +5,7 @@ import type { Lang } from '@/lib/i18n/translations';
  * run scripts/report-fonts.py: the PDF font only holds the characters used.
  */
 const vi = {
-    file: { excel: 'Mo-hinh-dinh-gia', pdf: 'Bao-cao-dinh-gia' },
+    file: 'dinh-gia',
     units: { vnd: 'đồng', billion: 'tỷ đồng', perShare: 'đồng/cổ phiếu', times: 'lần', percent: '%' },
     sheets: { cover: 'Bìa', summary: 'Tổng hợp', assumptions: 'Giả định', dcf: 'DCF', multiples: 'P-E, P-B, Graham', financials: 'Tài chính' },
     sheetHints: {
@@ -106,7 +106,7 @@ const vi = {
 export type ReportText = typeof vi;
 
 const en: ReportText = {
-    file: { excel: 'Valuation-Model', pdf: 'Valuation-Report' },
+    file: 'valuation',
     units: { vnd: 'VND', billion: 'VND bn', perShare: 'VND/share', times: 'x', percent: '%' },
     sheets: { cover: 'Cover', summary: 'Summary', assumptions: 'Assumptions', dcf: 'DCF', multiples: 'Multiples', financials: 'Financials' },
     sheetHints: {
@@ -205,7 +205,7 @@ const en: ReportText = {
 };
 
 const cn: ReportText = {
-    file: { excel: 'Valuation-Model', pdf: 'Valuation-Report' },
+    file: 'valuation',
     units: { vnd: '越南盾', billion: '十亿越南盾', perShare: '越南盾/股', times: '倍', percent: '%' },
     sheets: { cover: '封面', summary: '汇总', assumptions: '假设', dcf: 'DCF', multiples: '估值倍数', financials: '财务' },
     sheetHints: {

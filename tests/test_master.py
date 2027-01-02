@@ -312,7 +312,7 @@ class DatasetTests(FileCase):
         header = ["symbol", "date", "open_vnd", "high_vnd", "low_vnd", "close_vnd", "volume", "quality_status"]
         status, data = self.dataset(format="csv")
         rows = list(csv.reader(io.StringIO(data.decode("utf-8-sig"))))
-        self.assertEqual((status["rows"], status["name"], len(rows)), (105_000, "adjusted-prices_all.csv", 105_001))
+        self.assertEqual((status["rows"], status["name"], len(rows)), (105_000, "adjusted.csv", 105_001))
         self.assertEqual(rows[:2], [header, ["S00", "2024-01-01", "10", "12", "9", "11", "5000", "ok"]])
 
         status, data = self.dataset(format="dta", label_lang="vi")

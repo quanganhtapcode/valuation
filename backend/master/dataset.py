@@ -22,6 +22,7 @@ from backend.master.xlsx import Book
 from backend.routes import downloads, market_exports
 from backend.services import export_jobs, market_workbook
 from backend.services.export_labels import localized, variable_labels
+from backend.services.file_name import file_name, years
 from backend.services.financial_export import fields as statement_fields
 from backend.services.financial_export import metrics, statements
 from backend.services.macro_series import SERIES as MACRO_SERIES
@@ -194,9 +195,8 @@ def financials(job, path: Path, scratch: Path) -> dict:
         response.close()
         result = {"ending": Path(name).suffix}
     ending = result.pop("ending", ".xlsx")
-    subject = ("-".join(tickers) if len(tickers) <= 5 else f"{len(tickers)}-tickers")
-    form = {"xlsx": "excel", "dta": "stata"}.get(args["format"], "csv")
-    return {"name": f"financials-{subject}-{form}_{args['from_year']}-{args['to_year']}{ending}", **result}
+    name = file_name("financials", tickers, years(args["from_year"], args["to_year"]))
+    return {"name": f"{name}{ending}", **result}
 
 
 _choices: tuple = ()

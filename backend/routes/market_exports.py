@@ -18,6 +18,7 @@ from flask import Blueprint, jsonify, request, send_file
 
 from backend.db import db_file
 from backend.services.export_labels import LABELS, language, localized
+from backend.services.file_name import file_name, period
 from backend.services.macro_series import ALIASES as MACRO_ALIASES, SERIES as MACRO_SERIES
 from backend.services.macro_workbook import write_macro_workbook
 from backend.services.market_workbook import write_market_workbook
@@ -509,14 +510,16 @@ def export_market():
     return response
 
 
+# Short names for the files; the other datasets use their id.
+FILE_NAMES = {
+    'index-valuations': 'valuations', 'index-prices': 'indices', 'stock-prices': 'prices', 'adjusted-prices': 'adjusted',
+    'daily-ratios': 'ratios', 'hose-boards': 'hose', 'foreign-flow': 'foreign', 'macro-prices': 'macro',
+    'news-events': 'news', 'fund-nav': 'funds', 'market-breadth': 'breadth',
+}
+
+
 def file_stem(dataset_id: str, dataset: Dataset, args) -> str:
-    """``adjusted-prices_FPT-VCB_2024-01-01_2024-12-31``: what is inside, without the extension."""
-    symbols = [item.strip().upper() for item in args.get('symbols', '').split(',') if item.strip()]
-    parts = [dataset_id]
-    if symbols:
-        parts.append('-'.join(re.sub(r'[^A-Z0-9]+', '', symbol) for symbol in symbols) if len(symbols) <= 5 else f'{len(symbols)}-symbols')
-    if dataset.date_column:
-        parts.append('_'.join(args[key] for key in ('from', 'to') if args.get(key)) or 'all')
-    else:
-        parts.append(date.today().isoformat())
-    return '_'.join(parts)
+    """``prices_FPT-VCB_2024-2026``: what is inside, without the extension."""
+    symbols = [item.strip() for item in args.get('symbols', '').split(',') if item.strip()]
+    when = period(args.get('from', ''), args.get('to', '')) if dataset.date_column else date.today().isoformat()
+    return file_name(FILE_NAMES.get(dataset_id, dataset_id), symbols, when)

@@ -25,6 +25,7 @@ from urllib.parse import parse_qsl, urlencode
 
 from backend.db import ROOT, db_file
 from backend.services.capped import capped, disk_full
+from backend.services.file_name import file_name, years
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +43,7 @@ LIMITS = {"memory": "1G", "cores": 1, "seconds": 30 * 60}
 IGNORED_PARAMS = {"schema", "nocache", "cache", "kind"}
 CODE_FILES = (
     "backend/routes/downloads.py", "backend/routes/market_exports.py",
-    "backend/services/market_workbook.py", "backend/services/mark.py", "backend/services/stata_export.py", "backend/services/workbook_style.py", "backend/services/macro_workbook.py",
+    "backend/services/file_name.py", "backend/services/market_workbook.py", "backend/services/mark.py", "backend/services/stata_export.py", "backend/services/workbook_style.py", "backend/services/macro_workbook.py",
     "backend/services/financial_export/metrics.py", "backend/services/financial_export/statements.py", "backend/services/macro_names.py", "backend/services/macro_series.py", "backend/services/export_labels.py",
     "config/vietcap_layouts.json",
     "frontend-next/public/ticker_data.json",
@@ -273,15 +274,12 @@ def _upload(path: Path, key: str, result: dict) -> str | None:
 
 
 def _file_name(params: dict[str, str], name: str) -> str:
-    """Say what is inside: ``FPT-VCB_2018-2026.zip`` rather than ``financial-statements.zip``."""
+    """Say what is inside: ``financials_FPT-VCB_2018-2026.zip`` rather than ``financials.zip``."""
     if name.endswith(".dta") or "from_year" not in params:
         return name
-    symbols = [item for item in re.split(r"[^A-Z0-9]+", params.get("tickers", "").upper()) if item]
-    scope = params.get("scope", "ticker")
-    subject = {"market": "market", "industry": "industry"}.get(scope) or ("-".join(symbols) if len(symbols) <= 5 else f"{len(symbols)}-tickers")
-    kind = {"xlsx": "excel", "dta": "stata"}.get(params.get("format", ""), "csv")
-    years = "-".join(re.sub(r"\D", "", params.get(field, "")) for field in ("from_year", "to_year"))
-    return f"financials-{subject}-{kind}_{years}{Path(name).suffix}"
+    symbols = re.findall(r"[A-Z0-9]+", params.get("tickers", "").upper()) if params.get("scope", "ticker") == "ticker" else []
+    when = years(*(re.sub(r"\D", "", params.get(field, "")) for field in ("from_year", "to_year")))
+    return file_name("financials", symbols, when) + Path(name).suffix
 
 
 def _build(key: str) -> dict:
