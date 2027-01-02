@@ -75,7 +75,7 @@ To add an indicator, name its source symbol in `macro_names.py` and add a line t
 
 ## Canonical macro catalog
 
-The Vietnam tab uses `GET /api/market/macro/report?group=overview` for highlights and the same endpoint with a group ID for details. The chart grid, comparison table, history and CSV share the observations in each response. The overview references standard codes from the same groups. Each indicator shows its own latest period, compared with the one before; the page lists monthly, quarterly, yearly and daily indicators in separate sections, with no period, frequency or comparison picker. The report reads the catalog and observations in one SQLite snapshot and is cached for up to an hour.
+The Vietnam tab uses `GET /api/market/macro/report?group=overview` for highlights and the same endpoint with a group ID for details. The chart grid, comparison table, history and CSV share the observations in each response. The overview references standard codes from the same groups. Each indicator shows its own latest period, compared with the one before; the page has no period or comparison picker. The report reads the catalog and observations in one SQLite snapshot and is cached for up to an hour.
 
 The two scheduled jobs publish `macro_series`, `macro_catalog` and `macro_sources` together in `data/sqlite/macro_history.sqlite`. Keep the original observations in `macro_raw` there, including disagreements. Never join raw provider identifiers directly to standard indicator codes.
 
