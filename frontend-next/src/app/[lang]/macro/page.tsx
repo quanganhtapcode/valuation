@@ -15,7 +15,7 @@ import { getFFWS, FFPrice } from '@/lib/market/ffWS';
 import { useLanguage } from '@/contexts/LanguageContext';
 import type { Lang } from '@/lib/i18n/translations';
 import { translations } from '@/lib/i18n/translations';
-import ForexMatrix from '@/components/Macro/ForexMatrix';
+import TradingViewForexTable from '@/components/Macro/TradingViewForexTable';
 import SegmentedControl from '@/components/ui/SegmentedControl';
 import {
     FF_ALL_INDEX_CHANNELS,
@@ -224,7 +224,7 @@ function WorldTab() {
             <section>
                 <SectionHeader title={copy.globalFx} subtitle={copy.globalFxSubtitle} />
                 <div className="space-y-4">
-                    <div className="hidden md:block"><ForexMatrix snapshots={ffForex} /></div>
+                    <div className="hidden md:block"><TradingViewForexTable /></div>
                     <MarketSnapshotTable groups={[{ items: FF_FOREX_CHANNELS }]} snapshots={ffForex} />
                 </div>
             </section></>}
