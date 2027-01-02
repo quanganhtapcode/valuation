@@ -127,3 +127,25 @@ export function sectorName(name: string, lang: Lang): string {
     if (lang === 'vi') return name;
     return sectors[name]?.[lang === 'cn' ? 1 : 0] ?? name;
 }
+
+/** ICB industries, as folders for a list of ICB level 3 sectors. Banks sit with the other financials. */
+const industries: Record<string, string[]> = {
+    'Tài chính': ['Ngân hàng', 'Dịch vụ tài chính', 'Bảo hiểm nhân thọ', 'Bảo hiểm phi nhân thọ', 'Bất động sản', 'Quỹ đầu tư'],
+    'Công nghiệp': ['Xây dựng và Vật liệu', 'Vận tải', 'Hàng công nghiệp', 'Công nghiệp nặng', 'Điện tử & Thiết bị điện', 'Tư vấn & Hỗ trợ Kinh doanh'],
+    'Hàng Tiêu dùng': ['Sản xuất thực phẩm', 'Bia và đồ uống', 'Thuốc lá', 'Hàng cá nhân', 'Hàng gia dụng', 'Hàng hóa giải trí', 'Ô tô và phụ tùng'],
+    'Dịch vụ Tiêu dùng': ['Bán lẻ', 'Phân phối thực phẩm & dược phẩm', 'Du lịch & Giải trí', 'Truyền thông'],
+    'Nguyên vật liệu': ['Kim loại', 'Hóa chất', 'Khai khoáng', 'Lâm nghiệp và Giấy'],
+    'Dầu khí': ['Sản xuất Dầu khí', 'Thiết bị, Dịch vụ và Phân phối Dầu khí'],
+    'Tiện ích Cộng đồng': ['Sản xuất & Phân phối Điện', 'Nước & Khí đốt'],
+    'Dược phẩm và Y tế': ['Dược phẩm', 'Thiết bị và Dịch vụ Y tế'],
+    'Công nghệ Thông tin': ['Phần mềm & Dịch vụ Máy tính', 'Thiết bị và Phần cứng'],
+    'Viễn thông': ['Viễn thông cố định', 'Viễn thông di động'],
+};
+
+/** The given sectors in folders. One missing from the table still shows, in the last folder. */
+export function sectorFolders(names: string[], lang: Lang) {
+    const left = new Set(names);
+    const folders = Object.entries(industries).map(([name, ids]) => ({ name, ids: ids.filter(id => left.delete(id)) }));
+    return [...folders, { name: 'Khác', ids: [...left] }].filter(folder => folder.ids.length)
+        .map(folder => ({ name: sectorName(folder.name, lang), sectors: folder.ids.map(id => ({ id, name: sectorName(id, lang) })) }));
+}

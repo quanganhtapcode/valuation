@@ -6,8 +6,8 @@ export type GroupFolder = { name: string; groups: { id: string; label: string }[
 
 const names = (vi: string, en: string, cn: string): Names => ({ vi, en, cn });
 
-/** Folders of the category picker. Labels stand alone, as a closed picker hides the folder name. */
-const folders: { name: Names; groups: Record<string, Names> }[] = [
+/** Folders of the Vietnam indicators. Labels stand alone, as a closed picker hides the folder name. */
+export const vietnamFolders: { name: Names; groups: Record<string, Names> }[] = [
     { name: names('GDP', 'GDP', 'GDP'), groups: {
         growth: names('GDP chung', 'GDP, main figures', 'GDP 主要指标'),
         'gdp-growth': names('GDP ngành: từng quý', 'GDP by sector: quarterly', 'GDP 分行业：单季'),
@@ -49,7 +49,7 @@ const folders: { name: Names; groups: Record<string, Names> }[] = [
 /** Groups the API offers, in folders. One it adds later still shows, in the last folder. */
 export function groupFolders(groups: ApiGroup[], lang: Lang): GroupFolder[] {
     const left = new Map(groups.filter(group => group.id !== 'overview').map(group => [group.id, group]));
-    const found = folders.map(folder => ({
+    const found = vietnamFolders.map(folder => ({
         name: folder.name[lang],
         groups: Object.entries(folder.groups).filter(([id]) => left.delete(id)).map(([id, label]) => ({ id, label: label[lang] })),
     }));

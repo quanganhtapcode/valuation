@@ -9,7 +9,7 @@ import { localizedCopy } from '@/lib/i18n/copy';
 import { dataLang } from '@/lib/i18n/localePath';
 import { type Lang, translations } from '@/lib/i18n/translations';
 import { useHnxPhase } from '@/lib/market/useHnxPhase';
-import { sectorName } from '@/lib/stock/sectors';
+import { sectorFolders } from '@/lib/stock/sectors';
 import type { Format } from './api';
 import type { Copy } from './copy';
 
@@ -38,7 +38,7 @@ export default function Financials({ lang, copy, tickers, onExport }: {
     const [layout, setLayout] = useState('table');
     const [labels, setLabels] = useState<string>(dataLang(lang));
     const exchanges = useHnxPhase() === 'merged' ? ['HOSE', 'UPCOM'] : ['HOSE', 'HNX', 'UPCOM'];
-    const sectors = useMemo(() => [...new Set(tickers.flatMap(item => item.sector || []))].sort((one, other) => one.localeCompare(other, 'vi')), [tickers]);
+    const sectors = useMemo(() => sectorFolders([...new Set(tickers.flatMap(item => item.sector || []))], lang), [tickers, lang]);
     const options = useMemo(() => tickers.map(item => ({ symbol: item.symbol, name: (lang !== 'vi' && item.en_name) || item.name })), [tickers, lang]);
 
     const title = (id: typeof TABLES[number]) => (id === 'stock_metrics' ? more.stockMetrics
@@ -64,7 +64,9 @@ export default function Financials({ lang, copy, tickers, onExport }: {
                 <option value="all">{copy.everyCompany}</option>
                 <option value="pick">{market.pick}</option>
                 <optgroup label={copy.exchange}>{exchanges.map(item => <option key={item}>{item}</option>)}</optgroup>
-                <optgroup label={words.sector}>{sectors.map(item => <option key={item} value={`sector:${item}`}>{sectorName(item, lang)}</option>)}</optgroup>
+                {sectors.map(folder => <optgroup key={folder.name} label={`${words.sector}: ${folder.name}`}>
+                    {folder.sectors.map(item => <option key={item.id} value={`sector:${item.id}`}>{item.name}</option>)}
+                </optgroup>)}
             </select>
             {scope === 'all' && <p className="mt-2 text-xs text-slate-500">{copy.everyCompanyNote}</p>}
             {scope === 'pick' && <div className="mt-3 max-w-xl"><SymbolPicker unlimited value={symbols} onChange={setSymbols} options={options}

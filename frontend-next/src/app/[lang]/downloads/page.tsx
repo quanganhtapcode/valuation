@@ -1,7 +1,7 @@
 'use client';
 
 
-import { sectorName } from '@/lib/stock/sectors';
+import { sectorFolders, sectorName } from '@/lib/stock/sectors';
 import { dataLang } from '@/lib/i18n/localePath';
 import PageHeader from '@/components/layout/PageHeader';
 import PageTabs from '@/components/ui/PageTabs';
@@ -143,7 +143,7 @@ export default function DownloadsPage() {
         return () => { cancelled = true; };
     }, [fieldCodesLoading, fieldSection]);
 
-    const sectors = useMemo(() => Array.from(new Set(tickers.map((ticker) => ticker.sector).filter(Boolean) as string[])).sort((a, b) => a.localeCompare(b, 'vi')), [tickers]);
+    const sectors = useMemo(() => sectorFolders([...new Set(tickers.flatMap((ticker) => ticker.sector || []))], lang), [tickers, lang]);
     const symbols = query.split(/[\s,]+/).map((value) => value.trim().toUpperCase()).filter(Boolean);
     const activeTickerQuery = query.split(/[\s,]+/).at(-1)?.trim().toUpperCase() ?? '';
     const suggestions = useMemo(() => {
@@ -263,7 +263,7 @@ export default function DownloadsPage() {
                 {scope === 'ticker' ? <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_220px]"><label className="relative block text-sm font-semibold text-slate-800 dark:text-slate-200"><span className="mb-2 block">{c.symbol}</span><span ref={tickerBox} className="block"><input value={query} onFocus={() => setShowSuggestions(!typedWhole)} onBlur={leaveTickers} onKeyDown={(event) => { if (event.key === 'Escape') setShowSuggestions(false); }} onChange={(event) => { setQuery(event.target.value.toUpperCase()); setShowSuggestions(true); }} placeholder={c.symbolHint} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm font-normal text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100" />{suggestions.length > 0 && <div className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">{suggestions.map((ticker) => <button key={ticker.symbol} type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => selectTicker(ticker)} className="flex w-full gap-3 px-3 py-2 text-left hover:bg-slate-50 dark:hover:bg-slate-800"><b>{ticker.symbol}</b><span className="truncate text-xs text-slate-500">{ticker.name}</span></button>)}</div>}</span></label><label className="flex cursor-pointer items-end"><span className="w-full rounded-lg border border-dashed border-slate-300 px-4 py-3 text-center text-sm font-semibold text-slate-600 transition hover:border-teal-500 hover:text-teal-700 dark:border-slate-700 dark:text-slate-300 dark:hover:text-teal-300">{c.upload}<input type="file" accept=".txt,text/plain" onChange={upload} className="sr-only" /></span></label></div> : <div className={`mt-5 grid gap-4 ${scope === 'industry' ? 'md:grid-cols-2' : ''}`}><fieldset><legend className="text-sm font-medium">{c.exchange}</legend><div className="mt-2 flex flex-wrap gap-2">{exchangeOptions.map((exchange) => <button key={exchange} type="button" aria-pressed={exchanges.includes(exchange)} onClick={() => setExchanges((value) => value.includes(exchange) ? value.filter((item) => item !== exchange) : [...value, exchange])} className={`rounded-lg border px-4 py-2 text-sm font-semibold transition ${exchanges.includes(exchange) ? 'border-teal-600 bg-teal-50 text-teal-700 dark:bg-teal-950/30 dark:text-teal-300' : 'border-slate-200 text-slate-600 hover:border-teal-400 dark:border-slate-700 dark:text-slate-300'}`}>{exchange}</button>)}</div></fieldset>{scope === 'industry' && <label className="flex min-w-0 flex-col gap-2 self-end text-sm font-medium">
                     {c.sector}
                     <select value={sector} onChange={(event) => setSector(event.target.value)}
-                        className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base font-normal text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"><option value="">{c.chooseSector}</option>{sectors.map((item) => <option key={item} value={item}>{sectorName(item, lang)}</option>)}</select></label>}</div>}
+                        className="h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-base font-normal text-slate-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 sm:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"><option value="">{c.chooseSector}</option>{sectors.map((folder) => <optgroup key={folder.name} label={folder.name}>{folder.sectors.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</optgroup>)}</select></label>}</div>}
             </Step>
             <section className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
                 <details className="px-4 sm:px-5">
