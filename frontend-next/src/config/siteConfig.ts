@@ -1,3 +1,5 @@
+import { etfLogos } from './etfLogos';
+
 export const siteConfig = {
     name: "Quang Anh",
     shortName: "Quang Anh Stocks",
@@ -52,7 +54,12 @@ export const siteConfig = {
         privacy: "/privacy",
         terms: "/terms",
     },
-    stockLogoUrl: (symbol: string) => `https://vietcap-documents.s3.ap-southeast-1.amazonaws.com/sentiment/logo/${symbol.toUpperCase()}.jpeg`,
+    stockLogoUrl: (symbol: string) => {
+        const ticker = symbol.toUpperCase();
+        return etfLogos[ticker]
+            ? `/etf-logos/${etfLogos[ticker]}.webp`
+            : `https://vietcap-documents.s3.ap-southeast-1.amazonaws.com/sentiment/logo/${ticker}.jpeg`;
+    },
 }
 
 export type SiteConfig = typeof siteConfig
