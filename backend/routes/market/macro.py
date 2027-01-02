@@ -362,7 +362,7 @@ def register(market_bp: Blueprint) -> None:
         if group not in SECTIONS:
             return jsonify({'error': 'unknown group'}), 400
         try:
-            data, _ = cache_func()(f'vietnam_page_{group}', 3600,
+            data, _ = cache_func()(f'vietnam_page3_{group}', 3600,
                                    lambda: vietnam_report(_MACRO_HISTORY_DB, group))
             return jsonify(data)
         except sqlite3.Error:

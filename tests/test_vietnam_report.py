@@ -8,6 +8,7 @@ from flask import Blueprint, Flask
 
 from backend.routes.market import macro
 from backend.services.macro_page import FOLDERS, SECTIONS
+from backend.services.macro_page_cn import NAMES, UNITS
 from backend.services.macro_series import ENDED, SERIES
 
 
@@ -19,6 +20,11 @@ class VietnamReportTest(unittest.TestCase):
             for code in codes:
                 self.assertIn(code, SERIES)
                 self.assertNotIn(code, ENDED)
+        # Every series on the page has a Chinese name and unit, and no two share a name.
+        shown = {code for codes in SECTIONS.values() for code in codes}
+        self.assertEqual(shown, set(NAMES))
+        self.assertEqual(len(shown), len(set(NAMES.values())))
+        self.assertLessEqual({SERIES[code].unit[1] for code in shown}, set(UNITS))
         self.assertEqual(sum(map(len, FOLDERS.values())) + 1, len(SECTIONS))
 
     def test_same_observations_across_groups_and_overview(self):

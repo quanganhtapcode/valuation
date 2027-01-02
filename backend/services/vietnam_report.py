@@ -4,6 +4,7 @@ from pathlib import Path
 import sqlite3
 
 from backend.services.macro_page import FOLDERS, SECTIONS
+from backend.services.macro_page_cn import NAMES, UNITS
 
 
 def vietnam_report(path: str, group: str) -> dict:
@@ -22,8 +23,8 @@ def vietnam_report(path: str, group: str) -> dict:
                 items.append({
                     'code': code, 'frequency': frequency, 'values': values,
                     'name': [vi.split(' · ')[0].replace(' (S&P Global)', ''),
-                             en.split(' · ')[0].replace(' (S&P Global)', '')],
-                    'unit': [unit_vi, unit_en], 'latest': max(values), 'ended': status == 'ended',
+                             en.split(' · ')[0].replace(' (S&P Global)', ''), NAMES[code]],
+                    'unit': [unit_vi, unit_en, UNITS[unit_en]], 'latest': max(values), 'ended': status == 'ended',
                 })
     return {'groups': [{'id': key, 'label': label, 'folder': folder}
                        for folder, sections in FOLDERS.items() for key, (label, _) in sections.items()],

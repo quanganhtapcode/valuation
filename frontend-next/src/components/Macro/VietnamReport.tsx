@@ -12,17 +12,16 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { colors, PeriodChart, periodLabel, shift, type Frequency } from './PeriodChart';
 
 const History = dynamic(() => import('./MacroHistoryModal'), { ssr: false });
-type Labels = [string, string];
+type Names = [string, string, string];
 type Item = {
     code: string;
-    name: Labels;
-    unit: Labels;
+    name: Names;
+    unit: Names;
     frequency: Frequency;
     latest: string;
     ended: boolean;
     values: Record<string, number>;
 };
-type Names = [string, string, string];
 type Report = { groups: { id: string; label: Names; folder: Names }[]; items: Item[] };
 const frequencies: Frequency[] = ['M', 'Q', 'Y', 'D'];
 const panel = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900';
@@ -37,7 +36,7 @@ function subscribe(resize: () => void) {
 export default function VietnamReport() {
     const { lang } = useLanguage();
     const t = (vi: string, en: string, cn: string) => lang === 'vi' ? vi : lang === 'cn' ? cn : en;
-    const index = lang === 'vi' ? 0 : 1;
+    const index = { vi: 0, en: 1, cn: 2 }[lang];
     const small = useSyncExternalStore(subscribe, smallScreen, () => false);
     const [group, setGroup] = useState('overview');
     const [request, setRequest] = useState<{ group: string; report?: Report }>();
