@@ -111,8 +111,6 @@ def projection(table: str, fields: list[str]) -> dict[str, str]:
             expr = "lower(period_kind)"
         elif table == "stock_price_history" and field in ("open", "high", "low", "close"):
             name += "_vnd"
-        elif table == "macro_series" and field == "close":
-            name = "value"
         elif table == "valuation_history":
             if field == "date":
                 name = "date"

@@ -22,7 +22,8 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 | `vci_news_events.sqlite` | Tin và sự kiện theo mã cổ phiếu |
 | `vci_valuation.sqlite` | Lịch sử định giá chỉ số, thống kê định giá và độ rộng EMA |
 | `valuation_cache.sqlite` | Kết quả mô hình định giá, phân tích AI và dữ liệu cache của ứng dụng |
-| `fireant_macro.sqlite`, `macro_history.sqlite` | Chỉ tiêu/dữ liệu vĩ mô và lịch sử giá các chuỗi vĩ mô |
+| `macro_history.sqlite` | Vĩ mô chuẩn (`macro_catalog`, `macro_series`, `macro_sources`) và số gốc từng nguồn (`macro_raw`). Quy ước mã ở [macro-codes.md](macro-codes.md) |
+| `fireant_macro.sqlite` | 96 chỉ tiêu vĩ mô gốc của FireAnt (ngày cuối kỳ, tần suất D/M/Q/Y) và beta cổ phiếu (`beta_cache`) |
 | `econ_calendar.sqlite` | Lịch công bố CPI, GDP, IIP, bán lẻ, xuất nhập khẩu Việt Nam và CPI, PPI, PCE, GDP, việc làm, bán lẻ, FOMC của Mỹ, cùng các chỉ số chính của khu vực euro, Trung Quốc, Nhật, Anh, Hàn Quốc (cả ngày lẫn số từ TradingView); `scripts/fetch/econ_calendar.py` lấy ngày từ NSO, BEA, BLS, Fed lúc 06:33 hằng ngày. Bảng `figures` giữ dự báo, kết quả và kỳ trước: `scripts/fetch/econ_figures.py` lấy số Mỹ từ TradingView và số Việt Nam từ báo cáo tháng của NSO (không có dự báo), lúc 06:45 và mỗi 10 phút khi còn kỳ chưa có kết quả. Nạp lại lịch sử: `--days 366` |
 | `vci_financials_notes_fallback.sqlite` | Kho thuyết minh dự phòng; không đồng nhất với bảng note chính |
 | `vci_financials.pre-ssi-merge-20260814T144003Z.sqlite` | Bản sao trước khi trộn SSI; phục vụ khôi phục |

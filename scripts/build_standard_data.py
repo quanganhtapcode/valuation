@@ -20,18 +20,21 @@ KEYS = {
     "adjusted_prices": "symbol,date",
     "index_prices": "symbol,date", "index_valuations": "date",
     "daily_ratios": "symbol,date", "market_breadth": "date",
-    "foreign_flow": "date,minute", "macro_prices": "symbol,date", "fund_nav": "symbol,date",
+    "foreign_flow": "date,minute", "macro_series": "symbol,date", "fund_nav": "symbol,date",
     "stats_financial": "symbol", "stats_financial_history": "symbol,year,period,quarter",
-    "statement_metrics": "section,field", "macro_catalog": "symbol",
+    "statement_metrics": "section,field", "macro_catalog": "symbol", "macro_sources": "symbol,priority",
     **{table: "symbol,year,period,quarter" for table in STATEMENTS},
 }
 
 
 def sources():
     for key, dataset in DATASETS.items():
-        yield key.replace("-", "_"), dataset.path(), dataset.table, dataset.fields
         if key == "macro-prices":
-            yield "macro_catalog", dataset.path(), "macro_catalog", None
+            # The same names as in macro_history.sqlite.
+            for table in ("macro_series", "macro_catalog", "macro_sources"):
+                yield table, dataset.path(), table, None
+            continue
+        yield key.replace("-", "_"), dataset.path(), dataset.table, dataset.fields
     for table in ("stats_financial", "stats_financial_history", "stock_metrics_provenance"):
         yield table, db_file("stats_financial"), table, None
     yield "shareholders", db_file("shareholders"), "shareholders", None

@@ -26,15 +26,15 @@ class MacroCheckTest(unittest.TestCase):
             return macro_check.problems(db, NOW)
 
     def test_late_series_are_found_and_ended_ones_are_not(self):
-        self.assertIn('USDVND_SBV_BUY', ENDED)
-        found = self.find({'VN_CPI_YOY': '2026-11-30', 'VN_ELEC_OUTPUT': '2026-09-30', 'VN_CREDIT': '2026-08-31',
-                           'USDVND_SBV_BUY': '2024-10-31'}, {'X': NOW})
-        self.assertEqual(list(found), ['VN_ELEC_OUTPUT'])
+        self.assertIn('FX_USDVND_SBV_BUY_D', ENDED)
+        found = self.find({'VN_CPI_YOY_M': '2026-11-30', 'VN_ELEC_OUTPUT_M': '2026-09-30', 'VN_CREDIT_M': '2026-08-31',
+                           'FX_USDVND_SBV_BUY_D': '2024-10-31'}, {'ECB:X': NOW})
+        self.assertEqual(list(found), ['VN_ELEC_OUTPUT_M'])
 
     def test_silent_source_and_silent_job(self):
-        symbol = SERIES['VN_CPI_YOY'].sources[0][0]
-        last = {'VN_CPI_YOY': '2026-11-30'}
-        self.assertEqual(list(self.find(last, {symbol: NOW - timedelta(days=20), 'X': NOW})), [f'source {symbol}'])
+        symbol = SERIES['VN_CPI_YOY_M'].sources[0][0]
+        last = {'VN_CPI_YOY_M': '2026-11-30'}
+        self.assertEqual(list(self.find(last, {symbol: NOW - timedelta(days=20), 'ECB:X': NOW})), [f'source {symbol}'])
         self.assertEqual(list(self.find(last, {symbol: NOW - timedelta(days=2)})), ['job'])
 
     def test_each_problem_is_told_once_and_again_when_over(self):
@@ -51,7 +51,7 @@ class MacroCheckTest(unittest.TestCase):
             source.touch()
             db = sqlite3.connect(market)
             db.execute('CREATE TABLE inventory (dataset, copied_at_utc)')
-            db.execute("INSERT INTO inventory VALUES ('macro_prices', ?)", ((NOW - timedelta(hours=10)).isoformat(),))
+            db.execute("INSERT INTO inventory VALUES ('macro_series', ?)", ((NOW - timedelta(hours=10)).isoformat(),))
             db.commit()
             db.close()
             for hours, late in ((11, False), (5, True), (1, False)):

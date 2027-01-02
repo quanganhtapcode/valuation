@@ -134,7 +134,7 @@ class OldSource(ValueError):
 def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float]], check_unit: bool = True) -> int:
     if not rows or len(dict(rows)) != len(rows) or any(not math.isfinite(value) for _, value in rows):
         raise ValueError('Invalid or duplicate economic observations')
-    existing = dict(db.execute('SELECT date, close FROM macro_prices WHERE symbol=?', (symbol,)))
+    existing = dict(db.execute('SELECT date, close FROM macro_raw WHERE symbol=?', (symbol,)))
     ratios = [abs(value / existing[date]) for date, value in rows if date in existing and existing[date] and value]
     if existing and not any(date in existing for date, _ in rows):
         raise ValueError('No overlapping dates; refusing to join incompatible histories')
@@ -143,10 +143,8 @@ def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float
     if existing and rows[-1][0] < max(existing):
         raise OldSource('Source is older than the saved observations')
     with db:
-        db.executemany('INSERT OR REPLACE INTO macro_prices (symbol,date,close) VALUES (?,?,?)', [(symbol, date, close) for date, close in rows])
-        db.execute('''INSERT OR REPLACE INTO macro_fetch_status
-                      (symbol,fetched_at,last_date,point_count) VALUES (?,?,?,?)''',
-                   (symbol, datetime.now(timezone.utc).isoformat(), rows[-1][0], len(rows)))
+        db.executemany('INSERT OR REPLACE INTO macro_raw (symbol,date,close) VALUES (?,?,?)', [(symbol, date, close) for date, close in rows])
+        macro_standard.fetched_now(db, symbol, rows[-1][0], len(rows))
     return sum(date not in existing for date, _ in rows)
 
 
@@ -166,16 +164,16 @@ def fetch_one(symbol: str, timeout: float, retries: int) -> list[tuple[str, floa
 def refresh_crosses(db: sqlite3.Connection) -> None:
     """VND per unit of other currencies, from one USD/VND series and their rates against the dollar."""
     with db:
-        db.execute("DELETE FROM macro_prices WHERE symbol LIKE 'CROSS:%'")
+        db.execute("DELETE FROM macro_raw WHERE symbol LIKE 'CROSS:%'")
         for code in CROSS_CURRENCIES:
             quote, rate = f'USD{code}=X', 'vnd.close / quote.close'
             if code == 'EUR':
                 quote, rate = 'EURUSD=X', 'vnd.close * quote.close'
             elif f'ECB:USD{code}' in macro_bulk.ECB:
                 quote = f'ECB:USD{code}'
-            db.execute(f'''INSERT INTO macro_prices (symbol, date, close)
+            db.execute(f'''INSERT INTO macro_raw (symbol, date, close)
                            SELECT ?, vnd.date, round({rate}, 6)
-                           FROM macro_prices AS vnd JOIN macro_prices AS quote ON quote.date = vnd.date
+                           FROM macro_raw AS vnd JOIN macro_raw AS quote ON quote.date = vnd.date
                            WHERE vnd.symbol = 'FX_IDC:USDVND' AND quote.symbol = ? AND quote.close > 0''',
                        (f'CROSS:{code}VND', quote))
 
@@ -183,26 +181,26 @@ def refresh_crosses(db: sqlite3.Connection) -> None:
 def refresh_calculated(db: sqlite3.Connection) -> None:
     """Series their source stopped giving, worked out from others in the same way."""
     with db:
-        db.execute("DELETE FROM macro_prices WHERE symbol LIKE 'CALC:%'")
+        db.execute("DELETE FROM macro_raw WHERE symbol LIKE 'CALC:%'")
         # Banks may trade up to 5% above the central rate since 17 October 2022 (3% before). Change here if the band does.
-        db.execute("""INSERT INTO macro_prices (symbol, date, close)
-                      SELECT 'CALC:USDVND_CEILING', date, round(close * 1.05, 2) FROM macro_prices
+        db.execute("""INSERT INTO macro_raw (symbol, date, close)
+                      SELECT 'CALC:USDVND_CEILING', date, round(close * 1.05, 2) FROM macro_raw
                       WHERE symbol = 'ALGO:VN_FX_RATE_TY_GIA_SBV_TRUNG_TAM' AND date >= '2022-10-17'""")
-        db.execute("""INSERT INTO macro_prices (symbol, date, close)
+        db.execute("""INSERT INTO macro_raw (symbol, date, close)
                       SELECT 'CALC:VN_DEPOSIT_GROWTH_YTD', month.date, round((month.close / december.close - 1) * 100, 4)
-                      FROM macro_prices AS month JOIN macro_prices AS december ON december.symbol = month.symbol
+                      FROM macro_raw AS month JOIN macro_raw AS december ON december.symbol = month.symbol
                        AND december.date = (substr(month.date, 1, 4) - 1) || '-12-31'
                       WHERE month.symbol = 'ARISTOCK:VN-DEPOSITS' AND december.close > 0""")
         # In December, prices since last December are prices over the year. Only inside the monthly history.
-        db.execute("""INSERT INTO macro_prices (symbol, date, close)
-                      SELECT 'CALC:VN_CPI_YTD', date(date, 'start of month', '+1 month', '-1 day'), close FROM macro_prices
+        db.execute("""INSERT INTO macro_raw (symbol, date, close)
+                      SELECT 'CALC:VN_CPI_YTD', date(date, 'start of month', '+1 month', '-1 day'), close FROM macro_raw
                       WHERE symbol = 'ECONOMICS:VNIRYY' AND substr(date, 6, 2) = '12'
-                       AND date > (SELECT min(date) FROM macro_prices WHERE symbol = 'ARISTOCK:VN-CPI-YTD')""")
+                       AND date > (SELECT min(date) FROM macro_raw WHERE symbol = 'ARISTOCK:VN-CPI-YTD')""")
 
 
 def saved_range(db: sqlite3.Connection, symbols: tuple[str, ...]) -> tuple[date, date] | None:
     marks = ','.join('?' * len(symbols))
-    first, last = db.execute(f'SELECT min(date), max(date) FROM macro_prices WHERE symbol IN ({marks})', symbols).fetchone()
+    first, last = db.execute(f'SELECT min(date), max(date) FROM macro_raw WHERE symbol IN ({marks})', symbols).fetchone()
     return (date.fromisoformat(first), date.fromisoformat(last)) if first else None
 
 
@@ -252,9 +250,7 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
     db = sqlite3.connect(args.db, timeout=30) if not args.dry_run else None
     if db:
-        db.execute('CREATE TABLE IF NOT EXISTS macro_prices (symbol TEXT NOT NULL,date TEXT NOT NULL,close REAL NOT NULL,PRIMARY KEY(symbol,date))')
-        db.execute('CREATE TABLE IF NOT EXISTS macro_fetch_status (symbol TEXT PRIMARY KEY,fetched_at TEXT NOT NULL,last_date TEXT NOT NULL,point_count INTEGER NOT NULL)')
-        db.commit()
+        macro_standard.prepare(db)
     if fresh:
         # A retry after a partial run asks only for what is still missing.
         hour_ago = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()

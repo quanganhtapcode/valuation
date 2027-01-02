@@ -157,11 +157,11 @@ DATASETS = {
         'Vietnam macro and world prices',
         local_db('macro_history.sqlite'),
         'macro_series',
-        'symbol,date,close',
+        'symbol,date,value',
         'date',
         'symbol',
-        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc.',
-        note_en='Each indicator has one code and one unit. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times.',
+        note_vi='Mỗi chỉ tiêu có một mã và một đơn vị. Chữ cuối của mã là tần suất: D ngày, M tháng, Q quý, Y năm. Số theo tháng, quý, năm ghi vào ngày cuối kỳ. Chỉ số giá (CPI, PPI) có lúc đổi năm gốc.',
+        note_en='Each indicator has one code and one unit. The last letter of the code is the frequency: D daily, M monthly, Q quarterly, Y yearly. Monthly, quarterly and yearly values are dated at the end of the period. Price indexes (CPI, PPI) are rebased at times.',
     ),
     'news-events': Dataset(
         'Tin tức và sự kiện doanh nghiệp',
@@ -194,7 +194,7 @@ DATASETS = {
 
 # The row shown as an example of each column; other datasets show their latest row.
 EXAMPLE_SYMBOLS = {
-    'index-prices': 'VNINDEX', 'macro-prices': 'VN_CPI_YOY', 'fund-nav': 'DCDS',
+    'index-prices': 'VNINDEX', 'macro-prices': 'VN_CPI_YOY_M', 'fund-nav': 'DCDS',
 }
 # Codes people cannot be expected to know, so the page lists them.
 LISTED_SYMBOLS = {
@@ -228,8 +228,7 @@ def column_labels(ds: Dataset, fields) -> dict[str, tuple[str, str]]:
     """{field: (Vietnamese, English)}; macro symbols are not ticker codes."""
     labels = {field: LABELS[field] for field in fields}
     if ds.table == 'macro_series':
-        names = {'symbol': ('Mã chỉ tiêu', 'Series code'), 'close': ('Giá trị', 'Value')}
-        labels |= {field: names[field] for field in names if field in labels}
+        labels['symbol'] = ('Mã chỉ tiêu', 'Series code')
     return labels
 
 

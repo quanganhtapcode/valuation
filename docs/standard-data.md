@@ -24,7 +24,7 @@ Bộ này gồm 12 nhóm dữ liệu thị trường có trong danh mục tải 
 | `date` | Ngày giao dịch theo dạng YYYY-MM-DD. Không chuyển ngày phiên sang múi giờ khác. |
 | `published_date` | Ngày công bố. Đưa ngày giữ chỗ 1753-01-01 của cổ đông và 1970-01-01 của báo cáo về NULL trong bản phân tích. |
 | `*_utc` | Mốc thời gian có thông tin UTC. `source_created_at` và `source_updated_at` giữ nguyên giờ nguồn khi chưa có múi giờ. |
-| `*_vnd`, `*_points` | Đồng Việt Nam và điểm chỉ số. Giá vĩ mô giữ đơn vị riêng của từng mã. |
+| `*_vnd`, `*_points` | Đồng Việt Nam và điểm chỉ số. Số vĩ mô giữ đơn vị riêng của từng mã, ghi trong `macro_catalog`; mã theo [macro-codes.md](macro-codes.md). |
 | `*_pct` | 1 là 1%. Tỷ lệ từ thống kê Vietcap, chỉ số, độ rộng và cổ đông nhân 100. Bộ lọc đã là phần trăm. CIR hiển thị trị tuyệt đối. P/E, P/B và hệ số thanh khoản giữ nguyên số lần. |
 | `period`, `year`, `quarter` | Kỳ `year` có quý NULL, kỳ `quarter` có quý 1–4. Mã kỳ 5 của thống kê và mã 0 của báo cáo năm cùng quy về kỳ năm. |
 | `quality_status` | Trạng thái OHLCV của từng dòng giá cổ phiếu. Dùng `valid_stock_prices` khi cần chuỗi đã lọc và `price_issues` để xem ngoại lệ. Không nội suy phiên thiếu, không sửa biên giá và không tự điều chỉnh chia tách. |

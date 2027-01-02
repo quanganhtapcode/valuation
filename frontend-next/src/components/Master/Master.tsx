@@ -82,7 +82,7 @@ function Data({ lang, copy, locale, csrf, onEnd }: { lang: Lang; copy: Copy; loc
             if (!current) return;
             setLoaded({ db, tables: answer.tables });
             // Open on data rather than on an updater's notes.
-            setTableName((answer.tables.find(item => !/meta|log$/.test(item.name)) ?? answer.tables[0])?.name ?? '');
+            setTableName((answer.tables.find(item => !/meta|(^|_)log$|_status$/.test(item.name)) ?? answer.tables[0])?.name ?? '');
         }).catch(problem => { if (current) show(problem); });
         return () => { current = false; };
     }, [db, rawOpened, call, show]);
@@ -138,7 +138,7 @@ function Data({ lang, copy, locale, csrf, onEnd }: { lang: Lang; copy: Copy; loc
             </label>
             {view === 'browse' && <label className={label}>{copy.table}
                 <select className={input} value={tableName} disabled={!tables?.length} onChange={event => setTableName(event.target.value)}>
-                    {tables?.map(item => <option key={item.name} value={item.name}>{item.name}{item.view ? ` (${copy.view})` : ''}</option>)}
+                    {tables?.map(item => <option key={item.name} value={item.name}>{item.name}{item.view ? ` (${copy.view})` : ''}{copy.tables[item.name] ? ` · ${copy.tables[item.name]}` : ''}</option>)}
                 </select>
             </label>}
         </div>}

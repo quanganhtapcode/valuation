@@ -7,9 +7,9 @@ import sqlite3
 from backend.services.macro_series import GROUP_NAMES, SERIES
 
 OVERVIEW = (
-    'VN_CPI_YOY', 'VN_CPI_CORE_YOY', 'VN_PMI', 'VN_IIP_YOY', 'VN_RETAIL',
-    'VN_TOURISTS', 'VN_EXPORTS', 'VN_IMPORTS', 'VN_TRADE_BALANCE', 'VN_FDI',
-    'VN_FDI_REG', 'VN_CREDIT_CALC_YTD', 'VN_M2', 'VN_REFI_RATE',
+    'VN_CPI_YOY_M', 'VN_CPI_CORE_YOY_M', 'VN_PMI_M', 'VN_IIP_YOY_M', 'VN_RETAIL_M',
+    'VN_TOURISTS_M', 'VN_EXPORT_M', 'VN_IMPORT_M', 'VN_TRADE_BALANCE_M', 'VN_FDI_M',
+    'VN_FDI_REG_M', 'VN_CREDIT_VS_DEC_M', 'VN_M2_M', 'VN_REFI_RATE_M',
 )
 GROUPS = {'overview': ('Tổng quan', 'Overview')}
 BY_GROUP = {'overview': OVERVIEW}
@@ -37,7 +37,7 @@ def monthly_report(path: str, group: str) -> dict:
         for code in BY_GROUP[group]:
             series = SERIES[code]
             rows = db.execute(
-                'SELECT date, close, source FROM macro_series WHERE symbol = ? ORDER BY date',
+                'SELECT date, value, source FROM macro_series WHERE symbol = ? ORDER BY date',
                 (code,),
             )
             values, sources = {}, set()

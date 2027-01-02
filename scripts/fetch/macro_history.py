@@ -52,15 +52,7 @@ YAHOO_HEADERS = {
 
 def init_db(path: str) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
-    conn.execute('''
-        CREATE TABLE IF NOT EXISTS macro_prices (
-            symbol TEXT NOT NULL,
-            date   TEXT NOT NULL,
-            close  REAL NOT NULL,
-            PRIMARY KEY (symbol, date)
-        )
-    ''')
-    conn.commit()
+    macro_standard.prepare(conn)
     return conn
 
 
@@ -167,13 +159,14 @@ def upsert(
         # FX dates used to be stored in UTC. Replace this source window so
         # shifted weekend observations do not remain beside corrected dates.
         conn.execute(
-            'DELETE FROM macro_prices WHERE symbol = ? AND date BETWEEN ? AND ?',
+            'DELETE FROM macro_raw WHERE symbol = ? AND date BETWEEN ? AND ?',
             (symbol, min(rows), max(rows)),
         )
     conn.executemany(
-        'INSERT OR REPLACE INTO macro_prices (symbol, date, close) VALUES (?, ?, ?)',
+        'INSERT OR REPLACE INTO macro_raw (symbol, date, close) VALUES (?, ?, ?)',
         [(symbol, date, close) for date, close in rows.items()],
     )
+    macro_standard.fetched_now(conn, symbol, max(rows), len(rows))
     conn.commit()
     return len(rows)
 

@@ -23,6 +23,8 @@ from typing import Any
 
 import requests
 
+from macro_sources import period_end
+
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s %(levelname)s %(message)s',
@@ -64,6 +66,8 @@ ALL_TYPES = [
     'Labour', 'Money', 'Consumer', 'Taxes', 'InterestRate',
 ]
 
+FREQUENCIES = {'hàng ngày': 'D', 'không định kỳ': 'D', 'hàng tháng': 'M', 'hàng quý': 'Q', 'hàng năm': 'Y'}
+
 # ── Schema ────────────────────────────────────────────────────────────────────
 
 _SCHEMA = """
@@ -99,26 +103,37 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
         stmt = stmt.strip()
         if stmt:
             conn.execute(stmt)
-    conn.commit()
+    standardize(conn)
 
 
 # ── Parsing ───────────────────────────────────────────────────────────────────
 
 def _parse_date(raw: Any) -> str | None:
-    """Normalise FireAnt Date field to a display string.
-
-    - Annual  : integer year → "2025"
-    - Others  : already a formatted string (e.g. "Q2/25", "11/25", "2025-03-31")
-    """
+    """Last day of the period as YYYY-MM-DD; FireAnt writes 2025, 'Q2/25', '11/25' or '2025-03-31'."""
     if raw is None:
         return None
     if isinstance(raw, (int, float)) and not isinstance(raw, bool):
-        return str(int(raw))
+        raw = int(raw)
     text = str(raw).strip()
-    # ISO date: keep YYYY-MM-DD, drop time
-    if len(text) >= 10 and text[4] == '-':
-        return text[:10]
-    return text  # already formatted (Q2/25, 11/25, etc.)
+    if not text:
+        return None
+    return period_end(text[:10] if text[4:5] == '-' else text).isoformat()
+
+
+def _frequency(text: str) -> str:
+    """D daily or irregular, M monthly, Q quarterly, Y yearly, as in macro_catalog."""
+    words = text.strip().lower()
+    return FREQUENCIES.get(words, text.strip())
+
+
+def standardize(conn: sqlite3.Connection) -> None:
+    """Rewrite what runs before January 2027 saved as the source spelled it."""
+    dates = [(_parse_date(day), day) for day, in conn.execute('SELECT DISTINCT date FROM macro_data')]
+    conn.executemany('UPDATE macro_data SET date = ? WHERE date = ?', [(new, old) for new, old in dates if new != old])
+    for indicator, unit, frequency, source in conn.execute('SELECT id, unit, frequency, source FROM macro_indicators').fetchall():
+        conn.execute('UPDATE macro_indicators SET unit = ?, frequency = ?, source = ? WHERE id = ?',
+                     ((unit or '').strip() or None, _frequency(frequency or ''), (source or '').strip() or None, indicator))
+    conn.commit()
 
 
 def _parse_indicators(raw_list: list, macro_type: str) -> list[dict]:
@@ -142,9 +157,9 @@ def _parse_indicators(raw_list: list, macro_type: str) -> list[dict]:
             'type':      macro_type,
             'name':      item.get('name') or '',
             'name_vn':   item.get('nameVN') or '',
-            'unit':      item.get('unit') or '',
-            'frequency': item.get('frequency') or '',
-            'source':    item.get('source') or '',
+            'unit':      (item.get('unit') or '').strip() or None,
+            'frequency': _frequency(item.get('frequency') or ''),
+            'source':    (item.get('source') or '').strip() or None,
             'last_value': item.get('lastValue'),
             'last_date':  last_date_raw[:10] if last_date_raw else '',
             'data':      data_points,

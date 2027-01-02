@@ -82,7 +82,7 @@ class MacroSourceTests(unittest.TestCase):
         days = [f"2024-{month:02}-01" for month in range(1, 12)]
         data = {"a": [(day, 10) for day in days[:4]], "b": [(day, 10) for day in days[:9]],
                 "c": [(day, 10) for day in days[3:]]}
-        series = SERIES["VN_CPI_YOY"]._replace(sources=tuple((key, 1) for key in data))
+        series = SERIES["VN_CPI_YOY_M"]._replace(sources=tuple((key, 1) for key in data))
         with self.assertLogs(macro_standard.LOGGER, "WARNING"):
             merged = macro_standard.merge("X", series, data.__getitem__)
         self.assertEqual(len(merged), 9)
@@ -94,12 +94,12 @@ class MacroSourceTests(unittest.TestCase):
                 macro_standard.to_periods([(day, value)], "M", 1)
 
     def test_credit_frequency_and_history(self):
-        monthly = SERIES["VN_CREDIT_CALC_YTD"]
-        quarterly = SERIES["VN_CREDIT_YTD"]
+        monthly = SERIES["VN_CREDIT_VS_DEC_M"]
+        quarterly = SERIES["VN_CREDIT_VS_DEC_Q"]
         self.assertEqual((monthly.frequency, quarterly.frequency), ("M", "Q"))
         self.assertNotIn("VN_CREDIT_GROWTH_YTD", SERIES)
         self.assertIn(("SSI:VN_CREDIT_GROWTH_YTD", 1), monthly.sources)
-        merged = macro_standard.merge("VN_CREDIT_YTD", quarterly,
+        merged = macro_standard.merge("VN_CREDIT_VS_DEC_Q", quarterly,
                                       lambda _: [("2013-12-31", 8.83), ("2014-12-31", 12.62)])
         self.assertEqual(len(merged), 2)
 
@@ -108,12 +108,12 @@ class MacroSourceTests(unittest.TestCase):
 
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
-        db.execute("CREATE TABLE macro_prices(symbol, date, close)")
-        db.executemany("INSERT INTO macro_prices VALUES (?,?,?)", [
+        macro_standard.prepare(db)
+        db.executemany("INSERT INTO macro_raw VALUES (?,?,?)", [
             ("ECONOMICS:VNGDPYY", "2024-03-01", 5.0),
             ("ARISTOCK:VN-CREDIT-M-YTD", "2024-02-01", 0.0),
         ])
-        subset = {key: SERIES[key] for key in ("VN_GDP_YOY", "VN_CREDIT_CALC_YTD")}
+        subset = {key: SERIES[key] for key in ("VN_GDP_YOY_Q", "VN_CREDIT_VS_DEC_M")}
         with patch.object(macro_standard, "SERIES", subset):
             self.assertEqual(macro_standard.build(db), 2)
             self.assertEqual(macro_standard.build(db), 2)
@@ -121,7 +121,7 @@ class MacroSourceTests(unittest.TestCase):
                 "SELECT frequency, unit_vi, first_date, last_date, point_count FROM macro_catalog ORDER BY symbol"
             ).fetchall(), [("M", "%", "2024-02-29", "2024-02-29", 1),
                            ("Q", "%", "2024-03-31", "2024-03-31", 1)])
-            db.execute("DELETE FROM macro_prices WHERE symbol='ECONOMICS:VNGDPYY'")
+            db.execute("DELETE FROM macro_raw WHERE symbol='ECONOMICS:VNGDPYY'")
             db.commit()
             with self.assertLogs(macro_standard.LOGGER, "WARNING"), self.assertRaises(ValueError):
                 macro_standard.build(db)
@@ -133,13 +133,13 @@ class MacroSourceTests(unittest.TestCase):
                          {"2026-11-30": 3.0, "2026-12-31": 3.0, "2027-01-31": 3.0, "2027-02-28": 2.5})
         rows = {"ALGO:VN_KEY_RATES_LAI_SUAT_TAI_CHIET_KHAU": [("2023-06-19", 3.0), ("2023-07-19", 3.0), ("2025-12-04", 3.0)],
                 "ARISTOCK:VN-REDISCOUNT-RATE": [(f"2025-{month:02}-15", 3.0) for month in range(6, 13)] + [("2026-01-31", 3.0)]}
-        merged = macro_standard.merge("VN_REDISCOUNT_RATE", SERIES["VN_REDISCOUNT_RATE"], lambda symbol: rows[symbol])
+        merged = macro_standard.merge("VN_REDISCOUNT_RATE_M", SERIES["VN_REDISCOUNT_RATE_M"], lambda symbol: rows[symbol])
         self.assertEqual((min(merged), max(merged), len(merged)), ("2023-06-30", "2026-01-31", 32))
 
     def test_december_inflation_fills_the_year_to_date_gap(self):
         rows = {"ARISTOCK:VN-CPI-YTD": [(f"{year}-{month:02}-28", 2.0) for year in range(2020, 2026) for month in (10, 11, 12) if (year, month) != (2025, 12)],
                 "CALC:VN_CPI_YTD": [(f"{year}-12-31", 3.48 if year == 2025 else 2.0) for year in range(2018, 2026)]}
-        merged = macro_standard.merge("VN_CPI_YTD", SERIES["VN_CPI_YTD"], lambda symbol: rows[symbol])
+        merged = macro_standard.merge("VN_CPI_VS_DEC_M", SERIES["VN_CPI_VS_DEC_M"], lambda symbol: rows[symbol])
         self.assertEqual(merged["2025-12-31"][0], 3.48)
 
     def test_calculated_series(self):
@@ -147,15 +147,15 @@ class MacroSourceTests(unittest.TestCase):
 
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
-        db.execute("CREATE TABLE macro_prices(symbol, date, close)")
+        macro_standard.prepare(db)
         central, deposits = "ALGO:VN_FX_RATE_TY_GIA_SBV_TRUNG_TAM", "ARISTOCK:VN-DEPOSITS"
-        db.executemany("INSERT INTO macro_prices VALUES (?,?,?)", [
+        db.executemany("INSERT INTO macro_raw VALUES (?,?,?)", [
             (central, "2022-10-14", 23500), (central, "2024-10-31", 24243),
             (deposits, "2024-12-31", 200.0), (deposits, "2025-03-31", 205.0),
             ("ARISTOCK:VN-CPI-YTD", "2024-01-31", 0.3), ("ECONOMICS:VNIRYY", "2020-12-01", 0.19), ("ECONOMICS:VNIRYY", "2025-11-01", 3.58), ("ECONOMICS:VNIRYY", "2025-12-01", 3.48)])
         for _ in range(2):
             vietnam_macro.refresh_calculated(db)
-        self.assertEqual(db.execute("SELECT * FROM macro_prices WHERE symbol LIKE 'CALC:%' ORDER BY symbol").fetchall(),
+        self.assertEqual(db.execute("SELECT * FROM macro_raw WHERE symbol LIKE 'CALC:%' ORDER BY symbol").fetchall(),
                          [("CALC:USDVND_CEILING", "2024-10-31", 25455.15), ("CALC:VN_CPI_YTD", "2025-12-31", 3.48), ("CALC:VN_DEPOSIT_GROWTH_YTD", "2025-03-31", 2.5)])
 
     def test_aristock_chart(self):

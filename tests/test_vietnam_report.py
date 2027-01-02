@@ -16,20 +16,20 @@ class VietnamReportTest(unittest.TestCase):
             db = sqlite3.connect(path)
             db.executescript("""
                 CREATE TABLE macro_catalog (
-                    symbol, group_id, frequency, name_vi, name_en, unit_vi, unit_en
+                    symbol, group_id, frequency, name_vi, name_en, unit_vi, unit_en, status
                 );
-                CREATE TABLE macro_series (symbol, date, close, source);
+                CREATE TABLE macro_series (symbol, date, value, source);
                 INSERT INTO macro_catalog VALUES
-                    ('VN_GDP_YOY','growth','Q','GDP','GDP','%','%'),
-                    ('VN_INTERBANK_ON','rates','D','Qua đêm','Overnight','%','%'),
-                    ('USDVND_CENTRAL','fx','D','Trung tâm','Central','VND','VND'),
-                    ('EURUSD','fx-world','D','EUR/USD','EUR/USD','USD','USD');
+                    ('VN_GDP_YOY_Q','growth','Q','GDP','GDP','%','%','active'),
+                    ('VN_INTERBANK_ON_D','rates','D','Qua đêm','Overnight','%','%','active'),
+                    ('FX_USDVND_CENTRAL_D','fx','D','Trung tâm','Central','VND','VND','ended'),
+                    ('FX_EURUSD_D','fx-world','D','EUR/USD','EUR/USD','USD','USD','active');
                 INSERT INTO macro_series VALUES
-                    ('VN_GDP_YOY','2024-03-31',0,'internal'),
-                    ('VN_GDP_YOY','2024-09-30',5,'internal'),
-                    ('VN_INTERBANK_ON','2024-03-15',1,'internal'),
-                    ('USDVND_CENTRAL','2024-03-15',24000,'internal'),
-                    ('EURUSD','2024-03-15',1.1,'internal');
+                    ('VN_GDP_YOY_Q','2024-03-31',0,'internal'),
+                    ('VN_GDP_YOY_Q','2024-09-30',5,'internal'),
+                    ('VN_INTERBANK_ON_D','2024-03-15',1,'internal'),
+                    ('FX_USDVND_CENTRAL_D','2024-03-15',24000,'internal'),
+                    ('FX_EURUSD_D','2024-03-15',1.1,'internal');
             """)
             db.close()
             app = Flask(__name__)
@@ -47,7 +47,13 @@ class VietnamReportTest(unittest.TestCase):
                 self.assertEqual(growth[0]['values'], {'2024-03-31': 0, '2024-09-30': 5})
                 self.assertEqual(rates[0]['values'], {'2024-03-15': 1})
                 fx = client.get('/macro/report?group=fx').get_json()['items']
-                self.assertEqual([item['code'] for item in fx], ['USDVND_CENTRAL'])
+                self.assertEqual([item['code'] for item in fx], ['FX_USDVND_CENTRAL_D'])
+                self.assertTrue(fx[0]['ended'])
+                # Old codes of the same series still answer.
+                for symbol in ('VN_GDP_YOY', 'VN_GDP_YOY_Q'):
+                    self.assertEqual(client.get(f'/macro/history?symbol={symbol}').get_json(),
+                                     [{'date': '2024-03-31', 'close': 0}, {'date': '2024-09-30', 'close': 5}])
+                self.assertEqual(client.get('/macro/history/batch?symbols=VN_GDP_YOY_Q,NONE').status_code, 400)
                 self.assertEqual(client.get('/macro/report?group=fx-world').status_code, 400)
                 self.assertNotIn('internal', str(overview))
                 self.assertFalse(growth[0]['ended'])

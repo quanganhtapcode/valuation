@@ -1,4 +1,4 @@
-"""Names and units of the series in macro_prices, as stored (no scaling)."""
+"""Names and units of the series in macro_raw, as stored (no scaling)."""
 
 _RATE = ("%/năm", "% a year")
 _PERCENT = ("%", "%")

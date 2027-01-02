@@ -24,11 +24,11 @@ LIMITS = {'D': 14, 'M': 75, 'Q': 130, 'Y': 600}
 WORLD_BANK_LIMIT = 1900  # surveys come out years apart
 # Published later than others of their frequency.
 SLOW = {
-    **dict.fromkeys(('USD_NEER', 'VN_PADDY', 'VN_SHRIMP', 'VN_PANGASIUS'), 45),
-    **dict.fromkeys(('VN_CREDIT', 'VN_CREDIT_CALC_YTD', 'VN_DEPOSITS', 'VN_DEPOSIT_GROWTH_YTD', 'VN_DEPOSITS_BUSINESS', 'VN_DEPOSITS_HOUSEHOLD',
-                     'VN_M2', 'VN_M2_YTD', 'VN_FX_RESERVES', 'VN_RESERVES', 'VN_RESERVES_GOLD', 'VN_RESERVES_MONTHS'), 200),
+    **dict.fromkeys(('FX_USD_NEER_D', 'VN_PADDY_D', 'VN_SHRIMP_D', 'VN_PANGASIUS_D'), 45),
+    **dict.fromkeys(('VN_CREDIT_M', 'VN_CREDIT_VS_DEC_M', 'VN_DEPOSITS_M', 'VN_DEPOSITS_VS_DEC_M', 'VN_DEPOSITS_BUSINESS_M', 'VN_DEPOSITS_HOUSEHOLD_M',
+                     'VN_M2_M', 'VN_M2_VS_DEC_M', 'VN_RESERVES_FX_M', 'VN_RESERVES_M', 'VN_RESERVES_GOLD_M', 'VN_RESERVES_MONTHS_M'), 200),
     # Only in the statistics office's workbook of trade by partner, which comes out late.
-    **dict.fromkeys(('VN_EXP_HK', 'VN_IMP_HK', 'VN_EXP_IN', 'VN_IMP_IN'), 130),
+    **dict.fromkeys(('VN_EXPORT_HK_M', 'VN_IMPORT_HK_M', 'VN_EXPORT_IN_M', 'VN_IMPORT_IN_M'), 130),
     **{code: 230 for code, series in SERIES.items() if code.startswith('VN_BOP_') and series.frequency == 'Q'},
 }
 SOURCE_DAYS = 14  # the slowest source is asked every 7 days
@@ -66,6 +66,8 @@ def problems(db: sqlite3.Connection, now: datetime) -> dict[str, str]:
     for symbol in sorted(used & fetched.keys()):
         if now - fetched[symbol] > timedelta(days=SOURCE_DAYS):
             found[f'source {symbol}'] = f'Nguồn {symbol}: không nhận được số mới từ {fetched[symbol].astimezone():%d/%m/%Y}'
+    # Yahoo symbols, without a colon, come from the job of 01:30.
+    fetched = {symbol: stamp for symbol, stamp in fetched.items() if ':' in symbol}
     if not fetched or now - max(fetched.values()) > timedelta(hours=JOB_HOURS):
         found['job'] = 'Job vĩ mô 08:00 không lưu được gì trong hơn một ngày'
     return found
@@ -75,7 +77,7 @@ def sync_problem(source: Path, market: Path, now: datetime) -> dict[str, str]:
     """The copy in market.sqlite is refreshed every half hour; it is late when older than a settled source."""
     try:
         with closing(sqlite3.connect(f'{market.resolve().as_uri()}?mode=ro', uri=True, timeout=30)) as db:
-            row = db.execute("SELECT copied_at_utc FROM inventory WHERE dataset = 'macro_prices'").fetchone()
+            row = db.execute("SELECT copied_at_utc FROM inventory WHERE dataset = 'macro_series'").fetchone()
     except sqlite3.Error as exc:
         return {'sync': f'Không đọc được market.sqlite: {exc}'}
     changed = datetime.fromtimestamp(source.stat().st_mtime, timezone.utc)

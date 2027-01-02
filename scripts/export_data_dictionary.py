@@ -10,7 +10,6 @@ from openpyxl.utils import get_column_letter
 
 from backend.routes.market_exports import safe_cell
 from backend.db import open_readonly
-from backend.services.macro_series import ENDED
 from scripts.build_standard_data import OUTPUT
 
 
@@ -47,6 +46,7 @@ def main():
             ("_vnd", "Đơn vị đồng Việt Nam, không chia cho nghìn hoặc tỷ."),
             ("_points", "Điểm chỉ số thị trường."),
             ("_pct", "Đơn vị phần trăm. 0,5 nghĩa là 0,5%. P/E và P/B giữ nguyên số lần."),
+            ("Mã vĩ mô", "KHU VỰC_CHỈ TIÊU_CHI TIẾT_CÁCH ĐO_TẦN SUẤT, ví dụ VN_CPI_FOOD_YOY_M. Chữ cuối: D ngày, M tháng, Q quý, Y năm. Xem docs/macro-codes.md."),
             ("period", "year là năm, quarter là quý. Chỉ quarter từ 1 đến 4 mới là quý."),
             ("Ô trống", "Thiếu dữ liệu hoặc không áp dụng. Không thay bằng số 0."),
             ("outside_range", "Đỉnh thấp hơn đáy hoặc giá mở cửa, đóng cửa nằm ngoài biên độ của dòng."),
@@ -56,14 +56,18 @@ def main():
         ])
         sheet(book, "Từ điển cột", ["Bảng chuẩn", "Tên cột", "Kiểu", "Bảng nguồn", "Biểu thức SQLite"],
               [32, 38, 14, 32, 86], db.execute("SELECT dataset, field, data_type, source_table, source_expression FROM field_dictionary ORDER BY dataset, rowid"))
-        sheet(book, "Vĩ mô", ["Mã", "Nhóm", "Tần suất", "Tên tiếng Việt", "Tên tiếng Anh",
-                               "Đơn vị", "Đơn vị tiếng Anh", "Kỳ đầu", "Kỳ cuối", "Số quan sát", "Tình trạng"],
-              [34, 22, 23, 72, 72, 24, 28, 16, 16, 17, 16], ((*row, "Đã ngừng" if row[0] in ENDED else "") for row in db.execute("""
-                  SELECT symbol, group_id,
-                         CASE frequency WHEN 'D' THEN 'Ngày hoặc bất kỳ' WHEN 'M' THEN 'Tháng'
-                              WHEN 'Q' THEN 'Quý' WHEN 'Y' THEN 'Năm' END,
-                         name_vi, name_en, unit_vi, unit_en, first_date, last_date, point_count
-                  FROM macro_catalog ORDER BY group_id, symbol""")))
+        frequency = "CASE frequency WHEN 'D' THEN 'Ngày hoặc bất kỳ' WHEN 'M' THEN 'Tháng' WHEN 'Q' THEN 'Quý' WHEN 'Y' THEN 'Năm' END"
+        sheet(book, "Vĩ mô", ["Mã", "Nhóm", "Tần suất", "Tên tiếng Việt", "Tên tiếng Anh", "Đơn vị", "Đơn vị tiếng Anh", "Nguồn",
+                               "Kỳ đầu", "Kỳ cuối", "Số quan sát", "Tình trạng", "Lấy lúc (UTC)", "Mã cũ"],
+              [36, 44, 20, 72, 72, 24, 28, 34, 16, 16, 17, 16, 24, 44], db.execute(f"""
+                  SELECT symbol, group_vi, {frequency}, name_vi, name_en, unit_vi, unit_en, source, first_date, last_date, point_count,
+                         CASE status WHEN 'ended' THEN 'Đã ngừng' ELSE 'Đang cập nhật' END, substr(fetched_at_utc, 1, 19), old_symbol
+                  FROM macro_catalog ORDER BY group_id, symbol"""))
+        sheet(book, "Nguồn vĩ mô", ["Mã", "Thứ tự ưu tiên", "Nguồn", "Mã tại nguồn", "Hệ số nhân", "Script cập nhật",
+                                     "Số quan sát đã dùng", "Kỳ cuối tại nguồn", "Lấy lúc (UTC)"],
+              [36, 18, 28, 46, 14, 36, 22, 20, 24], db.execute("""
+                  SELECT symbol, priority, source, source_symbol, factor, script, point_count, source_last_date, substr(fetched_at_utc, 1, 19)
+                  FROM macro_sources ORDER BY symbol, priority"""))
         sheet(book, "Chỉ tiêu", ["Nhóm báo cáo", "Mã", "Tên tiếng Việt", "Tên tiếng Anh", "Nguồn nhãn"],
               [24, 16, 72, 70, 27], db.execute("""
                   SELECT section, field, title_vi, title_en, label_source

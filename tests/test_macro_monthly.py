@@ -27,11 +27,11 @@ class MonthlyReportTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             path = Path(folder) / 'series.sqlite'
             db = sqlite3.connect(path)
-            db.execute('CREATE TABLE macro_series(symbol, date, close, source)')
+            db.execute('CREATE TABLE macro_series(symbol, date, value, source)')
             db.executemany('INSERT INTO macro_series VALUES (?, ?, ?, ?)', [
-                ('VN_CPI_YOY', '2024-02-29', 0, 'B'),
-                ('VN_CPI_YOY', '2023-12-31', -1, 'A'),
-                ('VN_GDP_YOY', '2024-03-31', 5, 'C'),
+                ('VN_CPI_YOY_M', '2024-02-29', 0, 'B'),
+                ('VN_CPI_YOY_M', '2023-12-31', -1, 'A'),
+                ('VN_GDP_YOY_Q', '2024-03-31', 5, 'C'),
             ])
             db.commit()
             db.close()

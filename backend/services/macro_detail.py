@@ -6,8 +6,10 @@ main source and goes on after 2024. GDP, industrial output, CPI items, visitors 
 statistics office (scripts/fetch/nso.py, ``NSO:<code>``). The rest ends in 2024. Every AriStock page here agreed with
 the workbook on the months both have.
 
-Each line reads ``CODE row [page] | Vietnamese | English``: the row of the workbook sheet and the
+Each line reads ``NAME row [page] | Vietnamese | English``: the row of the workbook sheet and the
 end of the AriStock page name (``=`` when it is the Vietnamese product name without marks).
+``code`` makes the standard code from NAME and ``raw`` the symbol the source is saved under.
+``NAME=RAW`` gives a source another name, and ``=TOTAL`` is a total, whose code has no name.
 """
 from __future__ import annotations
 
@@ -41,23 +43,28 @@ def _lower(text: str) -> str:
     return text if text[1:2].isupper() else text[:1].lower() + text[1:]
 
 
-def _add(group: str, text: str, sheet: str, dates: int | str, *, code: str = 'VN_{}', frequency: str = 'M', unit: str = 'PCT',
-         vi: str = '{}', en: str = '{}', page: str = '', symbol: str = '', factor: str = '', ssi_factor: str = '', per_quarter: bool = False, nso: bool = False) -> None:
+def _add(group: str, text: str, sheet: str, dates: int | str, *, code: str = 'VN_{}_M', raw: str = 'VN_{}', unit: str = 'PCT',
+         vi: str = '{}', en: str = '{}', page: str = '', symbol: str = '', factor: str = '', ssi_factor: str = '', per_quarter: bool = False, nso: bool = False,
+         more: dict[str, str] | None = None) -> None:
     for line in text.strip().splitlines():
         spec, name_vi, name_en = [part.strip() for part in line.split('|')]
         short, cell, *pages = spec.split()
-        full = code.format(short)
-        sources = [f'Y:NSO:{full}'] if nso else []
+        short, _, other = short.partition('=')
+        other = other or short
+        full = code.format(short).replace('__', '_')
+        saved = raw.format(other)
+        sources = [f'Y:NSO:{saved}'] if nso else []
         if pages:
             ending = slug(name_vi) if pages[0] == '=' else pages[0]
-            source = f'ARISTOCK:VN-{symbol.format(short) if symbol else (page + ending).upper()}'
+            source = f'ARISTOCK:VN-{symbol.format(other) if symbol else (page + ending).upper()}'
             PAGES[source] = 'vn-' + page + ending
             sources.append(f'Y:{source}{factor}')
         if cell != '-':
-            SSI[full] = Cells(sheet, dates, int(cell) if cell.isdigit() else cell, per_quarter)
-            sources.append(f'Y:SSI:{full}{ssi_factor}')
+            SSI[saved] = Cells(sheet, dates, int(cell) if cell.isdigit() else cell, per_quarter)
+            sources.append(f'Y:SSI:{saved}{ssi_factor}')
+        sources += [more[short]] if more and short in more else []
         LINES.setdefault(group, []).append(
-            f"{full} {frequency} {'+'.join(sources)} | {vi.format(name_vi if vi == '{}' or group == 'partners' else _lower(name_vi))} | {en.format(name_en)} | {unit}")
+            f"{full} {'+'.join(sources)} | {vi.format(name_vi if vi == '{}' or group == 'partners' else _lower(name_vi))} | {en.format(name_en)} | {unit}")
 
 
 _add('exports', '''
@@ -106,9 +113,9 @@ VEHICLES 84 = | Phương tiện vận tải và phụ tùng | Vehicles and parts
 FURNITURE 85 = | Sản phẩm nội thất từ chất liệu khác gỗ | Furniture not made of wood
 TOYS 86 = | Đồ chơi, dụng cụ thể thao và bộ phận | Toys, sports equipment and parts
 OTHER 87 = | Hàng hóa khác | Other goods
-''', TRADE, 32, code='VN_EXP_{}', unit='MU', vi='Xuất khẩu {}', en='Exports: {}', page='xk-', symbol='XK-{}')
+''', TRADE, 32, code='VN_EXPORT_{}_M', raw='VN_EXP_{}', unit='MU', vi='Xuất khẩu {}', en='Exports: {}', page='xk-', symbol='XK-{}')
 
-_IMPORTS = dict(sheet=TRADE, dates=223, code='VN_IMP_{}', unit='MU', vi='Nhập khẩu {}', en='Imports: {}', page='nk-', symbol='NK-{}')
+_IMPORTS = dict(sheet=TRADE, dates=223, code='VN_IMPORT_{}_M', raw='VN_IMP_{}', unit='MU', vi='Nhập khẩu {}', en='Imports: {}', page='nk-', symbol='NK-{}')
 _add('imports', '''
 SEAFOOD 228 = | Hàng thủy sản | Seafood
 MEAT - thit-va-cac-san-pham-tu-thit | Thịt và các sản phẩm từ thịt | Meat and meat products
@@ -181,9 +188,9 @@ TW {} dai-loan | Đài Loan | Taiwan
 HK {} | Hồng Kông | Hong Kong
 IN {} | Ấn Độ | India
 '''
-_add('partners', _PARTNERS.format(419, 420, 421, 422, 418, 424, 423, 425), TRADE, 416, code='VN_EXP_{}', unit='MU',
+_add('partners', _PARTNERS.format(419, 420, 421, 422, 418, 424, 423, 425), TRADE, 416, code='VN_EXPORT_{}_M', raw='VN_EXP_{}', unit='MU',
      vi='Xuất khẩu sang {}', en='Exports to {}', page='xkm-', ssi_factor='*1e-6', nso=True)
-_add('partners', _PARTNERS.format(456, 457, 458, 459, 455, 461, 460, 462), TRADE, 453, code='VN_IMP_{}', unit='MU',
+_add('partners', _PARTNERS.format(456, 457, 458, 459, 455, 461, 460, 462), TRADE, 453, code='VN_IMPORT_{}_M', raw='VN_IMP_{}', unit='MU',
      vi='Nhập khẩu từ {}', en='Imports from {}', page='nkm-', ssi_factor='*1e-6', nso=True)
 
 # {0} to {26}: rows of one block. The three blocks of the sheet list the sectors in the same order.
@@ -216,11 +223,11 @@ OTHER {24} | Dịch vụ khác | Other services
 HOUSEHOLDS {25} | Làm thuê trong hộ gia đình | Household employment
 TAX {26} | Thuế sản phẩm trừ trợ cấp | Product taxes less subsidies
 '''
-_add('gdp-growth', _SECTORS.format(*range(53, 80)), OUTPUT, 48, nso=True, code='VN_GDP_{}_YOY', frequency='Q',
+_add('gdp-growth', _SECTORS.format(*range(53, 80)), OUTPUT, 48, nso=True, code='VN_GDP_{}_YOY_Q', raw='VN_GDP_{}_YOY',
      vi='GDP {}, so với cùng kỳ', en='GDP, {}, year over year')
-_add('gdp-ytd', _SECTORS.format(*range(20, 47)), OUTPUT, 15, nso=True, code='VN_GDP_{}_YTD', frequency='Q',
+_add('gdp-ytd', _SECTORS.format(*range(20, 47)), OUTPUT, 15, nso=True, code='VN_GDP_{}_YTD_YOY_Q', raw='VN_GDP_{}_YTD',
      vi='GDP {}, lũy kế so với cùng kỳ', en='GDP, {}, year to date against last year')
-_add('gdp-value', 'TOTAL 83 | Tổng GDP | total\n' + _SECTORS.strip().format(*range(87, 114)), OUTPUT, 48, nso=True, code='VN_GDP_{}_VND', frequency='Q', unit='BN',
+_add('gdp-value', '=TOTAL 83 | Tổng GDP | total\n' + _SECTORS.strip().format(*range(87, 114)), OUTPUT, 48, nso=True, code='VN_GDP_{}_VND_Q', raw='VN_GDP_{}_VND', unit='BN',
      vi='GDP {}, giá hiện hành, trong quý', en='GDP, {}, current prices, in the quarter', per_quarter=True)
 
 _INDUSTRIES = '''
@@ -261,8 +268,9 @@ WATER {33} | Khai thác và cung cấp nước | water supply
 SEWAGE {34} | Thoát nước, xử lý nước thải | sewage
 WASTE {35} | Thu gom, xử lý rác thải, tái chế | waste collection and recycling
 '''
-_add('iip', _INDUSTRIES.format(*range(170, 206)), OUTPUT, 168, nso=True, code='VN_IIP_{}_YOY', vi='IIP {}, so với cùng kỳ', en='Industrial output, {}, year over year')
-_add('iip-ytd', _INDUSTRIES.format(*range(131, 167)), OUTPUT, 129, nso=True, code='VN_IIP_{}_YTD', vi='IIP {}, lũy kế so với cùng kỳ',
+_add('iip', _INDUSTRIES.format(*range(170, 206)), OUTPUT, 168, nso=True, code='VN_IIP_{}_YOY_M', raw='VN_IIP_{}_YOY', vi='IIP {}, so với cùng kỳ', en='Industrial output, {}, year over year',
+     more={'MANUF': 'F:MANUFACTURING_YOY', 'MINING': 'F:MINING_YOY'})
+_add('iip-ytd', _INDUSTRIES.format(*range(131, 167)), OUTPUT, 129, nso=True, code='VN_IIP_{}_YTD_YOY_M', raw='VN_IIP_{}_YTD', vi='IIP {}, lũy kế so với cùng kỳ',
      en='Industrial output, {}, year to date against last year')
 
 _ITEMS = '''
@@ -276,15 +284,15 @@ HOUSING {6} | Nhà ở và vật liệu xây dựng | housing and building mater
 APPLIANCES {7} | Thiết bị và đồ dùng gia đình | household goods
 HEALTH {8} | Thuốc và dịch vụ y tế | health
 HEALTH_SERVICES {9} | Dịch vụ y tế | health services
-TRAFFIC {10} | Giao thông | transport
+TRANSPORT=TRAFFIC {10} | Giao thông | transport
 TELECOM {11} | Bưu chính viễn thông | post and telecoms
 EDUCATION {12} | Giáo dục | education
 SCHOOLING {13} | Dịch vụ giáo dục | education services
 CULTURE {14} | Văn hóa, giải trí và du lịch | culture, entertainment and travel
 OTHER {15} | Hàng hóa và dịch vụ khác | other goods and services
 '''
-_add('cpi', _ITEMS.format(*range(25, 41)), SPENDING, 23, nso=True, code='VN_CPI_{}_YOY', vi='CPI {}, so với cùng kỳ', en='CPI, {}, year over year')
-_add('cpi', _ITEMS.format(*range(45, 61)), SPENDING, 23, nso=True, code='VN_CPI_{}_WEIGHT', vi='Quyền số CPI {}', en='CPI weight, {}')
+_add('cpi', _ITEMS.format(*range(25, 41)), SPENDING, 23, nso=True, code='VN_CPI_{}_YOY_M', raw='VN_CPI_{}_YOY', vi='CPI {}, so với cùng kỳ', en='CPI, {}, year over year')
+_add('cpi', _ITEMS.format(*range(45, 61)), SPENDING, 23, nso=True, code='VN_CPI_{}_WEIGHT_M', raw='VN_CPI_{}_WEIGHT', vi='Quyền số CPI {}', en='CPI weight, {}')
 
 _add('tourists', '''
 AIR 109 | đến bằng đường không | by air
@@ -323,10 +331,10 @@ OCEANIA 148 | từ châu Úc | from Oceania
 AU 149 | từ Úc | from Australia
 NZ 150 | từ New Zealand | from New Zealand
 AFRICA 152 | từ châu Phi | from Africa
-''', SPENDING, 106, code='VN_TOURISTS_{}', unit='KP', nso=True, vi='Khách quốc tế {}', en='Foreign visitors {}')
+''', SPENDING, 106, code='VN_TOURISTS_{}_M', raw='VN_TOURISTS_{}', unit='KP', nso=True, vi='Khách quốc tế {}', en='Foreign visitors {}')
 
 _MODES = '''
-TOTAL {0} | Tổng số | total
+=TOTAL {0} | Tổng số | total
 DOMESTIC {1} | Trong nước | domestic
 ABROAD {2} | Ngoài nước | international
 RAIL {3} | Đường sắt | rail
@@ -335,19 +343,19 @@ RIVER {5} | Đường sông | inland waterway
 ROAD {6} | Đường bộ | road
 AIR {7} | Đường không | air
 '''
-_add('transport', _MODES.format(333, 335, 336, *range(338, 343)), SPENDING, 331, code='VN_PASSENGERS_{}', unit='PKM', nso=True,
+_add('transport', _MODES.format(333, 335, 336, *range(338, 343)), SPENDING, 331, code='VN_PASSENGERS_{}_M', raw='VN_PASSENGERS_{}', unit='PKM', nso=True,
      vi='Vận chuyển hành khách: {}', en='Passenger transport, {}')
-_add('transport', _MODES.format(345, 347, 348, *range(350, 355)), SPENDING, 331, code='VN_FREIGHT_{}', unit='TKM', nso=True,
+_add('transport', _MODES.format(345, 347, 348, *range(350, 355)), SPENDING, 331, code='VN_FREIGHT_{}_M', raw='VN_FREIGHT_{}', unit='TKM', nso=True,
      vi='Vận chuyển hàng hóa: {}', en='Freight transport, {}')
 
 _add('activity', '''
-RETAIL_REAL_YTD 65 | Bán lẻ và dịch vụ, lũy kế so với cùng kỳ, đã trừ tăng giá | Retail sales, year to date against last year, without price rises
+RETAIL_REAL_YTD_YOY=RETAIL_REAL_YTD 65 | Bán lẻ và dịch vụ, lũy kế so với cùng kỳ, đã trừ tăng giá | Retail sales, year to date against last year, without price rises
 ''', SPENDING, 64, nso=True)
 _add('activity', '''
-RETAIL_YTD 66 retail-ytd | Bán lẻ và dịch vụ, lũy kế so với cùng kỳ | Retail sales, year to date against last year
-RETAIL_GOODS_YTD 67 retail-goods-ytd | Bán lẻ hàng hóa, lũy kế so với cùng kỳ | Retail sales of goods, year to date against last year
-RETAIL_HOTEL_FOOD_YTD 68 retail-accom-ytd | Lưu trú và ăn uống, lũy kế so với cùng kỳ | Accommodation and food services, year to date against last year
-RETAIL_TRAVEL_YTD 69 retail-travel-ytd | Du lịch lữ hành, lũy kế so với cùng kỳ | Travel services, year to date against last year
+RETAIL_YTD_YOY=RETAIL_YTD 66 retail-ytd | Bán lẻ và dịch vụ, lũy kế so với cùng kỳ | Retail sales, year to date against last year
+RETAIL_GOODS_YTD_YOY=RETAIL_GOODS_YTD 67 retail-goods-ytd | Bán lẻ hàng hóa, lũy kế so với cùng kỳ | Retail sales of goods, year to date against last year
+RETAIL_HOTEL_FOOD_YTD_YOY=RETAIL_HOTEL_FOOD_YTD 68 retail-accom-ytd | Lưu trú và ăn uống, lũy kế so với cùng kỳ | Accommodation and food services, year to date against last year
+RETAIL_TRAVEL_YTD_YOY=RETAIL_TRAVEL_YTD 69 retail-travel-ytd | Du lịch lữ hành, lũy kế so với cùng kỳ | Travel services, year to date against last year
 ''', SPENDING, 64)
 
 _add('invest', '''
@@ -358,23 +366,23 @@ STATE_FIRMS AZ | Vốn của doanh nghiệp nhà nước | state-owned firms
 PRIVATE BA | Vốn của dân cư và tư nhân | households and private firms
 FDI BB | Vốn FDI | foreign direct investment
 OTHER BC | Vốn huy động khác | other
-''', CAPITAL, 'AT', code='VN_INVEST_{}', frequency='Q', unit='BN', vi='Đầu tư toàn xã hội: {}, trong quý',
+''', CAPITAL, 'AT', code='VN_INVEST_{}_Q', raw='VN_INVEST_{}', unit='BN', vi='Đầu tư toàn xã hội: {}, trong quý',
      en='Investment: {}, in the quarter', ssi_factor='*1000', per_quarter=True, nso=True)
 _add('invest', '''
-NEW D fdi-m-new | Vốn FDI đăng ký cấp mới trong tháng | FDI registered by new projects, in the month
-ADDED E fdi-m-adj | Vốn FDI đăng ký tăng thêm trong tháng | FDI added to existing projects, in the month
-SHARES F fdi-m-gv | Vốn FDI góp vốn, mua cổ phần trong tháng | FDI through share purchases, in the month
-''', CAPITAL, 'A', code='VN_FDI_{}', unit='MU')
+REG_NEW=NEW D fdi-m-new | Vốn FDI đăng ký cấp mới trong tháng | FDI registered by new projects, in the month
+REG_ADDED=ADDED E fdi-m-adj | Vốn FDI đăng ký tăng thêm trong tháng | FDI added to existing projects, in the month
+REG_SHARES=SHARES F fdi-m-gv | Vốn FDI góp vốn, mua cổ phần trong tháng | FDI through share purchases, in the month
+''', CAPITAL, 'A', code='VN_FDI_{}_M', raw='VN_FDI_{}', unit='MU')
 _add('invest', '''
 PROJECTS_NEW G fdi-m-n | Số dự án FDI cấp mới trong tháng | New FDI projects, in the month
 PROJECTS_ADDED H | Số dự án FDI tăng vốn trong tháng | FDI projects adding capital, in the month
-''', CAPITAL, 'A', code='VN_FDI_{}', unit='PROJECTS')
+''', CAPITAL, 'A', code='VN_FDI_{}_M', raw='VN_FDI_{}', unit='PROJECTS')
 
 _add('fiscal', '''
-CURRENT_REVENUE 30 bud-rev-current | Thu thường xuyên | Current revenue
-TAX_PROFIT 32 bud-rev-cit | Thu thuế thu nhập doanh nghiệp | Corporate income tax revenue
+REVENUE_CURRENT=CURRENT_REVENUE 30 bud-rev-current | Thu thường xuyên | Current revenue
+TAX_CORPORATE=TAX_PROFIT 32 bud-rev-cit | Thu thuế thu nhập doanh nghiệp | Corporate income tax revenue
 TAX_PERSONAL 33 bud-rev-pit | Thu thuế thu nhập cá nhân | Personal income tax revenue
-TAX_VALUE_ADDED 38 bud-rev-vat | Thu thuế giá trị gia tăng | Value added tax revenue
+TAX_VAT=TAX_VALUE_ADDED 38 bud-rev-vat | Thu thuế giá trị gia tăng | Value added tax revenue
 TAX_EXCISE 39 bud-rev-excise | Thu thuế tiêu thụ đặc biệt hàng trong nước | Excise tax revenue on domestic goods
 TAX_TRADE 42 bud-rev-trade | Thu thuế xuất nhập khẩu, tiêu thụ đặc biệt và môi trường hàng nhập khẩu | Taxes on exports and imports
 TAX_ENVIRONMENT 43 bud-rev-env | Thu thuế bảo vệ môi trường | Environmental tax revenue
@@ -386,30 +394,30 @@ NON_TAX 45 bud-rev-nontax | Thu phí, lệ phí và thu ngoài thuế | Fees and
 FEES 46 bud-rev-fees | Thu phí, lệ phí | Fees and charges
 LAND_RENT 47 bud-rev-landrent | Thu tiền thuê đất, thuê mặt nước | Land and water rent
 LAND_SALES 49 bud-rev-capital | Thu bán nhà ở, tiền sử dụng đất | Land use fees and state housing sales
-OTHER_REVENUE 48 bud-rev-other | Thu khác | Other revenue
+REVENUE_OTHER=OTHER_REVENUE 48 bud-rev-other | Thu khác | Other revenue
 GRANTS 50 bud-rev-grants | Viện trợ không hoàn lại | Grants
-''', BUDGET, 28, code='VN_BUDGET_{}', frequency='Q', unit='BN', per_quarter=True)
+''', BUDGET, 28, code='VN_BUDGET_{}_Q', raw='VN_BUDGET_{}', unit='BN', per_quarter=True)
 _add('fiscal', '''
-EDUCATION 65 bud-exp-edu | Chi giáo dục, đào tạo, dạy nghề | Spending on education and training
-SCIENCE 70 bud-exp-sci | Chi khoa học, công nghệ | Spending on science and technology
-''', BUDGET, 57, code='VN_BUDGET_{}', frequency='Q', unit='BN', per_quarter=True)
+SPENDING_EDUCATION=EDUCATION 65 bud-exp-edu | Chi giáo dục, đào tạo, dạy nghề | Spending on education and training
+SPENDING_SCIENCE=SCIENCE 70 bud-exp-sci | Chi khoa học, công nghệ | Spending on science and technology
+''', BUDGET, 57, code='VN_BUDGET_{}_Q', raw='VN_BUDGET_{}', unit='BN', per_quarter=True)
 
-_add('rates', 'INTERBANK_USD_ON H | Lãi suất liên ngân hàng USD qua đêm | US dollar interbank rate, overnight', MONEY, 'A', frequency='D', unit='RATE')
+_add('rates', 'INTERBANK_USD_ON H | Lãi suất liên ngân hàng USD qua đêm | US dollar interbank rate, overnight', MONEY, 'A', code='VN_{}_D', unit='RATE')
 _add('rates', '''
-BIG4_6M P | Lãi suất tiền gửi 6 tháng, nhóm ngân hàng quốc doanh | 6-month deposit rate, state-owned banks
-LARGE_6M Q | Lãi suất tiền gửi 6 tháng, nhóm ngân hàng cổ phần lớn | 6-month deposit rate, large private banks
-OTHER_6M R | Lãi suất tiền gửi 6 tháng, nhóm ngân hàng khác | 6-month deposit rate, other banks
-BIG4_13M T | Lãi suất tiền gửi 13 tháng, nhóm ngân hàng quốc doanh | 13-month deposit rate, state-owned banks
-LARGE_13M U | Lãi suất tiền gửi 13 tháng, nhóm ngân hàng cổ phần lớn | 13-month deposit rate, large private banks
-OTHER_13M V | Lãi suất tiền gửi 13 tháng, nhóm ngân hàng khác | 13-month deposit rate, other banks
-''', MONEY, 'K', code='VN_DEPOSIT_{}', frequency='D', unit='RATE')
+6M_STATE=BIG4_6M P | Lãi suất tiền gửi 6 tháng, nhóm ngân hàng quốc doanh | 6-month deposit rate, state-owned banks
+6M_LARGE=LARGE_6M Q | Lãi suất tiền gửi 6 tháng, nhóm ngân hàng cổ phần lớn | 6-month deposit rate, large private banks
+6M_OTHER=OTHER_6M R | Lãi suất tiền gửi 6 tháng, nhóm ngân hàng khác | 6-month deposit rate, other banks
+13M_STATE=BIG4_13M T | Lãi suất tiền gửi 13 tháng, nhóm ngân hàng quốc doanh | 13-month deposit rate, state-owned banks
+13M_LARGE=LARGE_13M U | Lãi suất tiền gửi 13 tháng, nhóm ngân hàng cổ phần lớn | 13-month deposit rate, large private banks
+13M_OTHER=OTHER_13M V | Lãi suất tiền gửi 13 tháng, nhóm ngân hàng khác | 13-month deposit rate, other banks
+''', MONEY, 'K', code='VN_DEPOSIT_RATE_{}_D', raw='VN_DEPOSIT_{}', unit='RATE')
 _add('rates', '\n'.join(f'{years}Y {column} | Lợi suất trái phiếu chính phủ {years} năm theo tuần (VBMA) | {years}-year government bond yield, weekly (VBMA)'
                         for years, column in ((1, 'AD'), (2, 'AE'), (3, 'AF'), (5, 'AH'), (7, 'AI'), (10, 'AJ'), (15, 'AK'))),
-     MARKET, 'T', code='VN_BOND_WEEK_{}', frequency='D', unit='RATE', ssi_factor='*100')
+     MARKET, 'T', code='VN_BOND_VBMA_{}_D', raw='VN_BOND_WEEK_{}', unit='RATE', ssi_factor='*100')
 _add('fx', '''
 SBV_BUY AN | Tỷ giá USD Ngân hàng Nhà nước mua vào | State Bank USD rate, buying
 SBV_SELL AO | Tỷ giá USD Ngân hàng Nhà nước bán ra | State Bank USD rate, selling
-''', MONEY, 'AK', code='USDVND_{}', frequency='D', unit='VND')
+''', MONEY, 'AK', code='FX_USDVND_{}_D', raw='USDVND_{}', unit='VND')
 
 # More history for codes that macro_series defines itself.
 for _code, _cells in {

@@ -156,8 +156,8 @@ calc_metrics() {
       quality="$(sql_scalar "$db" "SELECT SUM(CASE WHEN value IS NOT NULL THEN 1 ELSE 0 END) FROM macro_data;")"
       ;;
     macro_history.sqlite)
-      total="$(sql_scalar "$db" "SELECT COUNT(*) FROM macro_prices;")"
-      quality="$(sql_scalar "$db" "SELECT SUM(CASE WHEN close IS NOT NULL THEN 1 ELSE 0 END) FROM macro_prices;")"
+      total="$(sql_scalar "$db" "SELECT COUNT(*) FROM macro_raw;")"
+      quality="$(sql_scalar "$db" "SELECT SUM(CASE WHEN close IS NOT NULL THEN 1 ELSE 0 END) FROM macro_raw;")"
       ;;
     vci_news_events.sqlite)
       total="$(sql_scalar "$db" "SELECT COUNT(*) FROM items;")"

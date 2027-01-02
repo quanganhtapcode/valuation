@@ -49,9 +49,9 @@ class MacroShapeTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         path = Path(folder.name) / "macro.sqlite"
         with sqlite3.connect(path) as db:
-            db.execute("CREATE TABLE macro_series(symbol,date,close)")
+            db.execute("CREATE TABLE macro_series(symbol,date,value)")
             db.executemany("INSERT INTO macro_series VALUES (?,?,?)", [
-                ("VN_CPI_YOY", "2026-09-30", 5.08), ("USDVND", "2026-09-29", 25970), ("USDVND", "2026-09-30", 25959)])
+                ("VN_CPI_YOY_M", "2026-09-30", 5.08), ("FX_USDVND_D", "2026-09-29", 25970), ("FX_USDVND_D", "2026-09-30", 25959)])
         patcher = patch.dict(DATASETS, {"macro-prices": replace(DATASETS["macro-prices"], path=lambda: path)})
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -64,26 +64,26 @@ class MacroShapeTests(unittest.TestCase):
 
     def test_old_credit_code_selects_one_month_end_history(self):
         with sqlite3.connect(DATASETS["macro-prices"].path()) as db:
-            db.execute("INSERT INTO macro_series VALUES ('VN_CREDIT_CALC_YTD','2024-02-29',0)")
+            db.execute("INSERT INTO macro_series VALUES ('VN_CREDIT_VS_DEC_M','2024-02-29',0)")
         data = pd.read_csv(self.get("format=csv&symbols=VN_CREDIT_GROWTH_YTD,VN_CREDIT_CALC_YTD"))
-        self.assertEqual(data.symbol.tolist(), ["VN_CREDIT_CALC_YTD"])
+        self.assertEqual(data.symbol.tolist(), ["VN_CREDIT_VS_DEC_M"])
         self.assertEqual(data.value.tolist(), [0])
 
     def test_long_rows_carry_the_unit(self):
         data = pd.read_csv(self.get("format=csv"))
         self.assertEqual(list(data.columns), ["symbol", "date", "value", "unit"])
-        self.assertEqual(dict(zip(data.symbol, data.unit)), {"VN_CPI_YOY": "%", "USDVND": "VND"})
+        self.assertEqual(dict(zip(data.symbol, data.unit)), {"VN_CPI_YOY_M": "%", "FX_USDVND_D": "VND"})
         for lang in ("vi", "en"):
             self.assertEqual(len(pd.read_stata(self.get("format=dta&label_lang=" + lang))), 3)
 
     def test_wide_has_a_column_per_series(self):
         data = pd.read_csv(self.get("format=csv&shape=wide"))
-        self.assertEqual(list(data.columns), ["date", "VN_CPI_YOY", "USDVND"])
-        self.assertEqual(data.USDVND.tolist(), [25970, 25959])
-        self.assertTrue(pd.isna(data.VN_CPI_YOY[0]))
+        self.assertEqual(list(data.columns), ["date", "VN_CPI_YOY_M", "FX_USDVND_D"])
+        self.assertEqual(data.FX_USDVND_D.tolist(), [25970, 25959])
+        self.assertTrue(pd.isna(data.VN_CPI_YOY_M[0]))
         with pd.read_stata(self.get("format=dta&shape=wide&label_lang=en"), iterator=True) as reader:
             labels = reader.variable_labels()
-        self.assertTrue(re.search(r"\(%\)$", labels["VN_CPI_YOY"]))
+        self.assertTrue(re.search(r"\(%\)$", labels["VN_CPI_YOY_M"]))
         self.assertTrue(all(len(label) <= 80 for label in labels.values()))
 
     def test_labels_cover_the_new_columns(self):

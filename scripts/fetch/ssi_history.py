@@ -1,4 +1,4 @@
-"""Load the history in SSI Research's macro workbook into macro_prices, once per workbook.
+"""Load the history in SSI Research's macro workbook into macro_raw, once per workbook.
 
     .venv/bin/python scripts/fetch/ssi_history.py DU_LIEU_VI_MO_VIET_NAM_October_2024_SSIResearch.xlsx [--dry-run]
 
@@ -76,11 +76,13 @@ def main() -> None:
         return
     db = sqlite3.connect(args.db, timeout=30)
     try:
+        macro_standard.prepare(db)
         with db:
             for code, rows in found.items():
-                db.execute('DELETE FROM macro_prices WHERE symbol = ?', (f'SSI:{code}',))
-                db.executemany('INSERT INTO macro_prices(symbol, date, close) VALUES (?, ?, ?)',
+                db.execute('DELETE FROM macro_raw WHERE symbol = ?', (f'SSI:{code}',))
+                db.executemany('INSERT INTO macro_raw(symbol, date, close) VALUES (?, ?, ?)',
                                [(f'SSI:{code}', day, value) for day, value in rows])
+                macro_standard.fetched_now(db, f'SSI:{code}', max(rows)[0], len(rows))
         macro_standard.build(db)
     finally:
         db.close()

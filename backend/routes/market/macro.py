@@ -9,11 +9,14 @@ import sqlite3
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import closing
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import requests as http_requests
 from flask import Blueprint, jsonify, request
+
+from backend.services.macro_series import ALIASES as MACRO_ALIASES, SERIES as MACRO_SERIES
 
 from .deps import cache_func
 
@@ -49,22 +52,28 @@ _FIREANT_HEADERS = {
     'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
 }
 
-_ALLOWED_SYMBOLS = {
+# The World tab shows Yahoo's own quotes; every other history comes from the standard series.
+_WORLD_SYMBOLS = {
     'USDVND=X', 'EURVND=X', 'CNYVND=X', 'JPYVND=X',
     'BZ=F', 'SI=F', 'ZR=F', 'GC=F',
-    # TradingView Vietnam economic indicators
-    'ECONOMICS:VNINBR',  'ECONOMICS:VNIRYY',
-    'ECONOMICS:VNGDPYY', 'ECONOMICS:VNGDPCP', 'ECONOMICS:VNGDPS',
-    'ECONOMICS:VNGDPMAN','ECONOMICS:VNGDPA',  'ECONOMICS:VNGDPPC',
-    'ECONOMICS:VNGNP',   'ECONOMICS:VNGFCF',
-    'ECONOMICS:VNCPI',   'ECONOMICS:VNFI',    'ECONOMICS:VNCIR',
-    'ECONOMICS:VNGASP',  'ECONOMICS:VNINTR',  'ECONOMICS:VNFER',
-    'ECONOMICS:VNM2',    'ECONOMICS:VNDIR',
-    'ECONOMICS:VNEXP',   'ECONOMICS:VNIMP',   'ECONOMICS:VNBOT',
-    'ECONOMICS:VNFDI',   'ECONOMICS:VNUR',    'ECONOMICS:VNWAG',
-    'ECONOMICS:VNMW',    'ECONOMICS:VNPOP',
-    'ECONOMICS:VNIPYY',  'ECONOMICS:VNRSYY',
 }
+
+
+def _history_symbol(value: str) -> str | None:
+    """A Yahoo symbol of the World tab, or a standard code; old standard codes give the current one."""
+    symbol = value.strip().upper()
+    symbol = MACRO_ALIASES.get(symbol, symbol)
+    return symbol if symbol in _WORLD_SYMBOLS or symbol in MACRO_SERIES else None
+
+
+def _read_history(symbol: str, limit: int | None) -> list[dict]:
+    """The last ``limit`` observations of a symbol, oldest first; all of them without a limit."""
+    table, column = ('macro_raw', 'close') if symbol in _WORLD_SYMBOLS else ('macro_series', 'value')
+    with closing(sqlite3.connect(os.path.normpath(_MACRO_HISTORY_DB))) as conn:
+        rows = conn.execute(f'SELECT date, {column} FROM {table} WHERE symbol = ? ORDER BY date DESC LIMIT ?',
+                            (symbol, -1 if limit is None else limit)).fetchall()
+    return [{'date': day, 'close': value} for day, value in reversed(rows)]
+
 
 logger = logging.getLogger(__name__)
 
@@ -188,14 +197,14 @@ def _read_rates_seed() -> dict:
         conn = sqlite3.connect(os.path.normpath(_MACRO_HISTORY_DB))
         rows = conn.execute(
             '''SELECT current.symbol, current.close, previous.close, current.date
-               FROM macro_prices AS current
-               LEFT JOIN macro_prices AS previous ON previous.symbol = current.symbol
+               FROM macro_raw AS current
+               LEFT JOIN macro_raw AS previous ON previous.symbol = current.symbol
                    AND previous.date = (
-                       SELECT MAX(date) FROM macro_prices
+                       SELECT MAX(date) FROM macro_raw
                        WHERE symbol = current.symbol AND date < current.date
                    )
                WHERE current.symbol IN (SELECT value FROM json_each(?)) AND current.date = (
-                   SELECT MAX(date) FROM macro_prices WHERE symbol = current.symbol
+                   SELECT MAX(date) FROM macro_raw WHERE symbol = current.symbol
                )''',
             (json.dumps([*_FX_SYMBOLS, *_COMMODITY_SYMBOLS]),),
         ).fetchall()
@@ -285,7 +294,7 @@ def _read_fireant_type(macro_type: str) -> list[dict]:
         result = []
         for row in rows:
             data_rows = conn.execute(
-                'SELECT date, value FROM macro_data WHERE indicator_id=? ORDER BY rowid',
+                'SELECT date, value FROM macro_data WHERE indicator_id=? ORDER BY date',
                 (row['id'],),
             ).fetchall()
             result.append({
@@ -424,10 +433,11 @@ def register(market_bp: Blueprint) -> None:
     @market_bp.route('/macro/history', methods=['GET'])
     def api_macro_history():
         """Historical daily prices for a macro symbol from SQLite.
+        ``symbol`` is a standard code (VN_CPI_YOY_M) or a Yahoo symbol of the World tab.
         ?symbol=USDVND%3DX&days=365  (chart use)
         ?symbol=USDVND%3DX&full=1    (download — all available data)"""
-        symbol = request.args.get('symbol', '').upper()
-        if symbol not in _ALLOWED_SYMBOLS:
+        symbol = _history_symbol(request.args.get('symbol', ''))
+        if symbol is None:
             return jsonify({'error': 'unknown symbol'}), 400
         full = request.args.get('full', '0') == '1'
         try:
@@ -437,28 +447,8 @@ def register(market_bp: Blueprint) -> None:
 
         cache_key = f'macro_history_{symbol}_{"full" if full else days}'
 
-        def _read():
-            db_path = os.path.normpath(_MACRO_HISTORY_DB)
-            conn = sqlite3.connect(db_path)
-            if days is None:
-                rows = conn.execute(
-                    'SELECT date, close FROM macro_prices WHERE symbol = ? ORDER BY date ASC',
-                    (symbol,),
-                ).fetchall()
-            else:
-                rows = conn.execute(
-                    '''SELECT date, close FROM macro_prices
-                       WHERE symbol = ?
-                       ORDER BY date DESC
-                       LIMIT ?''',
-                    (symbol, days),
-                ).fetchall()
-                rows = list(reversed(rows))
-            conn.close()
-            return [{'date': row[0], 'close': row[1]} for row in rows]
-
         try:
-            data, _ = cache_func()(cache_key, 3600, _read)
+            data, _ = cache_func()(cache_key, 3600, lambda: _read_history(symbol, days))
             return jsonify(data)
         except Exception as exc:
             logger.error('macro history %s: %s', symbol, exc)
@@ -466,10 +456,10 @@ def register(market_bp: Blueprint) -> None:
 
     @market_bp.route('/macro/history/batch', methods=['GET'])
     def api_macro_history_batch():
-        """Historical macro series in one SQLite query for the active table."""
-        symbols = [symbol.strip().upper() for symbol in request.args.get('symbols', '').split(',') if symbol.strip()]
-        symbols = list(dict.fromkeys(symbols))
-        if not symbols or len(symbols) > 12 or any(symbol not in _ALLOWED_SYMBOLS for symbol in symbols):
+        """History of up to 12 symbols, {symbol: [{date, close}]}."""
+        asked = [symbol for symbol in request.args.get('symbols', '').split(',') if symbol.strip()]
+        symbols = list(dict.fromkeys(map(_history_symbol, asked)))
+        if not symbols or len(symbols) > 12 or None in symbols:
             return jsonify({'error': 'unknown or invalid symbols'}), 400
         try:
             days = min(int(request.args.get('days', 365)), 10 * 365)
@@ -478,26 +468,9 @@ def register(market_bp: Blueprint) -> None:
 
         cache_key = f'macro_history_batch_{"|".join(symbols)}_{days}'
 
-        def _read_batch():
-            db_path = os.path.normpath(_MACRO_HISTORY_DB)
-            conn = sqlite3.connect(db_path)
-            placeholders = ', '.join('?' for _ in symbols)
-            rows = conn.execute(
-                f'''SELECT symbol, date, close FROM (
-                        SELECT symbol, date, close,
-                               ROW_NUMBER() OVER (PARTITION BY symbol ORDER BY date DESC) AS row_num
-                        FROM macro_prices WHERE symbol IN ({placeholders})
-                    ) WHERE row_num <= ? ORDER BY symbol, date ASC''',
-                [*symbols, days],
-            ).fetchall()
-            conn.close()
-            data = {symbol: [] for symbol in symbols}
-            for symbol, date, close in rows:
-                data[symbol].append({'date': date, 'close': close})
-            return data
-
         try:
-            data, _ = cache_func()(cache_key, 3600, _read_batch)
+            data, _ = cache_func()(
+                cache_key, 3600, lambda: {symbol: _read_history(symbol, days) for symbol in symbols})
             return jsonify(data)
         except Exception as exc:
             logger.error('macro history batch %s: %s', symbols, exc)

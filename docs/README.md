@@ -17,6 +17,7 @@ Các báo cáo kiểm tra theo ngày đã được đưa vào archive bảo trì
 - [Fund NAV history](fund-history.md)
 - [Fund logo caching](fund-logo-cache.md)
 - [Gold and mutual fund prices on NYC](gold-funds.md)
+- [Bộ mã vĩ mô chuẩn](macro-codes.md)
 - [News publisher logos](news-publisher-logos.md)
 - [Công cụ nghiên cứu trên Screener](screener-research-tools.md)
 - [SQLite maintenance](sqlite-maintenance.md)

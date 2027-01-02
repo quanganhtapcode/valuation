@@ -1,4 +1,7 @@
-"""Build macro_series, one table of standard codes, from the source series in macro_prices.
+"""Build the standard macro tables from the source series in macro_raw.
+
+macro_series has the values, macro_catalog the name, period, unit and state of each code, and
+macro_sources where its figures come from and which script brings new ones.
 
 Runs at the end of both macro jobs; rebuild by hand with
     .venv/bin/python scripts/fetch/macro_standard.py
@@ -7,10 +10,12 @@ from __future__ import annotations
 
 import argparse
 from calendar import monthrange
-from datetime import date
+from collections import Counter
+from datetime import date, datetime, timezone
 import logging
 import math
 from pathlib import Path
+import re
 import sqlite3
 from statistics import median
 import sys
@@ -18,12 +23,14 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from backend.services.macro_series import HELD, SERIES, Series, provider  # noqa: E402
+from backend.services.macro_series import (  # noqa: E402
+    ALIASES, ENDED, GROUP_NAMES, HELD, SERIES, Series, provider, updater,
+)
 
 LOGGER = logging.getLogger(__name__)
 MAX_DIFFERENCE = 0.03  # between two sources of one series, as a share of its usual size
 # A balance is small next to the trade behind it, so rounding weighs more. Small sectors are revised more.
-LOOSER = {'VN_TRADE_BALANCE': 0.1, **{f'VN_GDP_{sector}_VND': 0.05 for sector in ('FORESTRY', 'MINING', 'ARTS')}}
+LOOSER = {'VN_TRADE_BALANCE_M': 0.1, **{f'VN_GDP_{sector}_VND_Q': 0.05 for sector in ('FORESTRY', 'MINING', 'ARTS')}}
 MIN_OVERLAP = 4
 MAX_RATE = 60  # % a year; a source now and then drops the decimal point
 
@@ -94,7 +101,7 @@ def drop_spikes(points: Points) -> Points:
 
 
 def merge(code: str, series: Series, read) -> dict[str, tuple[float, str]]:
-    """{date: (value, provider)} from the main source, then from the others where it has a gap.
+    """{date: (value, source symbol)} from the main source, then from the others where it has a gap.
 
     Daily series take other sources only before the first and after the last date.
     """
@@ -124,7 +131,7 @@ def merge(code: str, series: Series, read) -> dict[str, tuple[float, str]]:
             primary = points
         # Two daily quotes differ a little, so mixing them day by day would look like movement.
         first, last = (min(merged), max(merged)) if merged and series.frequency == 'D' else ('', '')
-        added = {day: (value, provider(symbol)) for day, value in points.items()
+        added = {day: (value, symbol) for day, value in points.items()
                  if day not in merged and not first <= day <= last}
         if merged and added:
             LOGGER.info('%s: %d dates from %s', code, len(added), symbol)
@@ -132,12 +139,55 @@ def merge(code: str, series: Series, read) -> dict[str, tuple[float, str]]:
     return merged
 
 
+# The one place that says what each column holds; docs/macro-codes.md explains them.
+TABLES = """
+CREATE TABLE macro_series (
+    symbol TEXT NOT NULL, date TEXT NOT NULL, value REAL NOT NULL, source TEXT NOT NULL,
+    PRIMARY KEY (symbol, date)) WITHOUT ROWID;
+CREATE TABLE macro_catalog (
+    symbol TEXT PRIMARY KEY, area TEXT NOT NULL,
+    group_id TEXT NOT NULL, group_vi TEXT NOT NULL, group_en TEXT NOT NULL,
+    frequency TEXT NOT NULL CHECK(frequency IN ('D','M','Q','Y')),
+    name_vi TEXT NOT NULL, name_en TEXT NOT NULL, unit_vi TEXT NOT NULL, unit_en TEXT NOT NULL,
+    source TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('active','ended')),
+    first_date TEXT NOT NULL, last_date TEXT NOT NULL, point_count INTEGER NOT NULL,
+    fetched_at TEXT, old_symbol TEXT) WITHOUT ROWID;
+CREATE TABLE macro_sources (
+    symbol TEXT NOT NULL, priority INTEGER NOT NULL, source TEXT NOT NULL, source_symbol TEXT NOT NULL,
+    factor REAL NOT NULL, script TEXT NOT NULL, point_count INTEGER NOT NULL,
+    source_last_date TEXT, fetched_at TEXT,
+    PRIMARY KEY (symbol, priority)) WITHOUT ROWID;
+"""
+
+
+def prepare(db: sqlite3.Connection) -> None:
+    """Make the two tables the fetchers write to. Until January 2027 macro_raw was called macro_prices."""
+    tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    if 'macro_prices' in tables and 'macro_raw' not in tables:
+        db.execute('ALTER TABLE macro_prices RENAME TO macro_raw')
+    db.execute('CREATE TABLE IF NOT EXISTS macro_raw (symbol TEXT NOT NULL, date TEXT NOT NULL, close REAL NOT NULL, PRIMARY KEY (symbol, date))')
+    db.execute('CREATE TABLE IF NOT EXISTS macro_fetch_status (symbol TEXT PRIMARY KEY, fetched_at TEXT NOT NULL,'
+               ' last_date TEXT NOT NULL, point_count INTEGER NOT NULL)')
+    db.commit()
+
+
+def fetched_now(db: sqlite3.Connection, symbol: str, last_date: str, points: int) -> None:
+    """Note that a source answered; the caller commits."""
+    db.execute('INSERT OR REPLACE INTO macro_fetch_status (symbol, fetched_at, last_date, point_count) VALUES (?, ?, ?, ?)',
+               (symbol, datetime.now(timezone.utc).isoformat(), last_date, points))
+
+
 def build(db: sqlite3.Connection) -> int:
     def read(symbol: str) -> list[tuple[str, float]]:
-        return db.execute('SELECT date, close FROM macro_prices WHERE symbol = ? ORDER BY date', (symbol,)).fetchall()
+        return db.execute('SELECT date, close FROM macro_raw WHERE symbol = ? ORDER BY date', (symbol,)).fetchall()
 
-    rows = []
-    catalog = []
+    tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+    fetched = dict(db.execute('SELECT symbol, fetched_at FROM macro_fetch_status'))
+    latest = dict(db.execute('SELECT symbol, max(date) FROM macro_raw GROUP BY symbol'))
+    old_codes: dict[str, list[str]] = {}
+    for old, code in ALIASES.items():
+        old_codes.setdefault(code, []).append(old)
+    rows, catalog, sources = [], [], []
     for code, series in SERIES.items():
         if not all(series.unit) or not series.vi or not series.en:
             raise ValueError(f'{code}: missing unit or name')
@@ -145,29 +195,32 @@ def build(db: sqlite3.Connection) -> int:
         if not merged:
             LOGGER.warning('%s: no data', code)
             continue
-        catalog.append((code, series.group, series.frequency, series.vi, series.en,
-                        *series.unit, min(merged), max(merged), len(merged)))
-        rows += [(code, day, value, source) for day, (value, source) in sorted(merged.items())]
+        used = Counter(symbol for _, symbol in merged.values())
+        providers = dict.fromkeys(provider(symbol) for symbol, _ in series.sources if used[symbol])
+        catalog.append((code, code.partition('_')[0], series.group, *GROUP_NAMES[series.group], series.frequency,
+                        series.vi, series.en, *series.unit, ', '.join(providers), 'ended' if code in ENDED else 'active',
+                        min(merged), max(merged), len(merged),
+                        max((fetched[symbol] for symbol in used if symbol in fetched), default=None),
+                        ', '.join(sorted(old_codes.get(code, ()))) or None))
+        sources += [(code, place, provider(symbol), symbol, factor, updater(symbol), used[symbol], latest.get(symbol), fetched.get(symbol))
+                    for place, (symbol, factor) in enumerate(series.sources, start=1)]
+        rows += [(code, day, value, provider(symbol)) for day, (value, symbol) in sorted(merged.items())]
     if not rows:
         raise ValueError('No macro observations to publish')
-    with db:  # readers keep the old table until this commits
-        db.execute('CREATE TABLE IF NOT EXISTS macro_series (symbol TEXT NOT NULL, date TEXT NOT NULL, close REAL NOT NULL,'
-                   ' source TEXT NOT NULL, PRIMARY KEY (symbol, date)) WITHOUT ROWID')
-        db.execute('''CREATE TABLE IF NOT EXISTS macro_catalog (
-            symbol TEXT PRIMARY KEY, group_id TEXT NOT NULL,
-            frequency TEXT NOT NULL CHECK(frequency IN ('D','M','Q','Y')),
-            name_vi TEXT NOT NULL, name_en TEXT NOT NULL, unit_vi TEXT NOT NULL, unit_en TEXT NOT NULL,
-            first_date TEXT NOT NULL, last_date TEXT NOT NULL, point_count INTEGER NOT NULL
-        ) WITHOUT ROWID''')
-        previous = {row[0] for row in db.execute('SELECT DISTINCT symbol FROM macro_series')}
-        missing = previous.intersection(SERIES) - {row[0] for row in catalog}
-        if missing:
-            raise ValueError(f'Refusing to remove existing macro series: {sorted(missing)}')
-        db.execute('DELETE FROM macro_catalog')
-        db.executemany('INSERT INTO macro_catalog VALUES (?,?,?,?,?,?,?,?,?,?)', catalog)
-        db.execute('DELETE FROM macro_series')
-        db.executemany('INSERT INTO macro_series VALUES (?, ?, ?, ?)', rows)
-    LOGGER.info('macro_series: %d series, %d rows', len({row[0] for row in rows}), len(rows))
+    previous = {row[0] for row in db.execute('SELECT DISTINCT symbol FROM macro_series')} if 'macro_series' in tables else set()
+    missing = {ALIASES.get(code, code) for code in previous}.intersection(SERIES) - {row[0] for row in catalog}
+    if missing:
+        raise ValueError(f'Refusing to remove existing macro series: {sorted(missing)}')
+    db.commit()
+    db.execute('BEGIN IMMEDIATE')  # readers keep the old tables until this commits
+    with db:
+        for statement in TABLES.split(';'):
+            if name := re.search(r'CREATE TABLE (\w+)', statement):
+                db.execute(f'DROP TABLE IF EXISTS {name[1]}')
+                db.execute(statement)
+        for table, records in (('macro_series', rows), ('macro_catalog', catalog), ('macro_sources', sources)):
+            db.executemany(f"INSERT INTO {table} VALUES ({','.join('?' * len(records[0]))})", records)
+    LOGGER.info('macro_series: %d series, %d rows', len(catalog), len(rows))
     return len(rows)
 
 
@@ -178,6 +231,7 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
     db = sqlite3.connect(args.db, timeout=30)
     try:
+        prepare(db)
         build(db)
     finally:
         db.close()
