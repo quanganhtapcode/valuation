@@ -355,13 +355,14 @@ def _fetch_fireant_macro_data(types: list[str] | None = None, full: bool = False
 def register(market_bp: Blueprint) -> None:
     @market_bp.get('/macro/report')
     def api_vietnam_report():
-        from backend.services.vietnam_report import GROUPS, vietnam_report
+        from backend.services.macro_page import SECTIONS
+        from backend.services.vietnam_report import vietnam_report
 
         group = request.args.get('group', 'overview')
-        if group not in GROUPS:
+        if group not in SECTIONS:
             return jsonify({'error': 'unknown group'}), 400
         try:
-            data, _ = cache_func()(f'vietnam_report_{group}', 3600,
+            data, _ = cache_func()(f'vietnam_page_{group}', 3600,
                                    lambda: vietnam_report(_MACRO_HISTORY_DB, group))
             return jsonify(data)
         except sqlite3.Error:

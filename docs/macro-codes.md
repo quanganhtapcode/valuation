@@ -61,6 +61,8 @@ FROM macro_sources WHERE symbol = 'VN_CPI_YOY_M' ORDER BY priority;
 
 Ba bảng chuẩn được dựng lại từ `macro_raw` sau mỗi lần chạy (trừ job FireAnt). Dựng lại bằng tay: `.venv/bin/python scripts/fetch/macro_standard.py`.
 
+Các trang AriStock còn lại nằm trong `backend/services/macro_aristock.py`: `LINES` là chỉ tiêu chỉ AriStock có, `BACKUPS` là trang trùng với mã đã có nên chỉ làm nguồn cuối cùng, `SKIPPED` là trang không lấy và lý do. Giá theo ngày tải hằng ngày; số tháng, quý, năm, OMO theo kỳ hạn và nguồn dự phòng tải 4 ngày một lần. Trang công khai chỉ có tối đa khoảng 360 điểm, nhiều trang chỉ 60 điểm, nên lịch sử dài thêm sau mỗi lần chạy. Hàng hóa giao dịch ở sàn Trung Quốc có đuôi `_CN` và tính bằng nhân dân tệ. Chỉ tiêu `IMF` có năm cuối là dự báo.
+
 Thêm chỉ tiêu: khai báo mã tại nguồn trong `backend/services/macro_names.py`, rồi thêm một dòng vào `backend/services/macro_series.py`. Mã sai quy ước bị từ chối ngay khi nạp.
 
 ## Mã cũ

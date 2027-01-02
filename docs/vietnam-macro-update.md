@@ -23,7 +23,7 @@ A full run (no `--symbols`) also refreshes the sources in `scripts/fetch/macro_b
 
 `CROSS:...VND` rates are then computed from `FX_IDC:USDVND` (cleaner than Yahoo's `USDVND=X`, which jumps by over 2% on many days before 2012 and runs a day late) and the rate of each currency against the US dollar.
 
-AriStock charts hold at most about 360 points, so daily series start around 2024 and grow with each run. Trade by partner country has no AriStock figures from 2023 to mid-2026; the statistics office fills them. Vietcombank's rate history (`/api/exchangerates`) is not used: the bank blocked this server after a bulk download on 1 January 2027.
+AriStock charts hold at most about 360 points, so daily series start around 2024 and grow with each run. Since January 2027 almost every public AriStock macro page is fetched (959 pages): daily prices every day, the rest every four days; see `backend/services/macro_aristock.py`. Trade by partner country has no AriStock figures from 2023 to mid-2026; the statistics office fills them. Vietcombank's rate history (`/api/exchangerates`) is not used: the bank blocked this server after a bulk download on 1 January 2027.
 
 A source that answers with data older than the saved rows is logged as "kept as it is" and does not count as a failure.
 
@@ -75,7 +75,7 @@ To add an indicator, name its source symbol in `macro_names.py` and add a line t
 
 ## Canonical macro catalog
 
-The Vietnam tab uses `GET /api/market/macro/report?group=overview` for highlights and the same endpoint with a group ID for details. The chart grid, comparison table, history and CSV share the observations in each response. The overview references standard codes from the same groups. Each indicator shows its own latest period, compared with the one before; the page has no period or comparison picker. The report reads the catalog and observations in one SQLite snapshot and is cached for up to an hour.
+The Vietnam tab uses `GET /api/market/macro/report?group=overview` for highlights and the same endpoint with a group ID for details. The chart grid, comparison table, history and CSV share the observations in each response. Sections, their folders and their series are chosen by hand in `backend/services/macro_page.py` (about 250 of the 1,083 Vietnam series); the rest stays in Master and Downloads, whose folders are in `frontend-next/src/components/Downloads/vietnamFolders.ts`. Leave out of the page rates that hardly ever change, two tellings of one figure, histories that are short, ended or full of gaps (FDI by sector and country has only a few months a year), and breakdowns beyond their largest lines. Each indicator shows its own latest period, compared with the one before; the page has no period or comparison picker. The report reads the catalog and observations in one SQLite snapshot and is cached for up to an hour.
 
 The two scheduled jobs publish `macro_series`, `macro_catalog` and `macro_sources` together in `data/sqlite/macro_history.sqlite`. Keep the original observations in `macro_raw` there, including disagreements. Never join raw provider identifiers directly to standard indicator codes.
 

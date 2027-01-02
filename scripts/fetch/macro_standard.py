@@ -32,6 +32,8 @@ MAX_DIFFERENCE = 0.03  # between two sources of one series, as a share of its us
 # A balance is small next to the trade behind it, so rounding weighs more. Small sectors are revised more.
 LOOSER = {'VN_TRADE_BALANCE_M': 0.1, **{f'VN_GDP_{sector}_VND_Q': 0.05 for sector in ('FORESTRY', 'MINING', 'ARTS')}}
 MIN_OVERLAP = 4
+# In the exchange-rate groups, but a gap can be negative and cryptocurrencies do jump.
+NOT_RATES = {'FX_USDVND_FREE_GAP_D', 'FX_BTCUSD_D', 'FX_ETHUSD_D'}
 MAX_RATE = 60  # % a year; a source now and then drops the decimal point
 
 Points = dict[str, float]
@@ -108,14 +110,14 @@ def merge(code: str, series: Series, read) -> dict[str, tuple[float, str]]:
     merged: dict[str, tuple[float, str]] = {}
     primary: Points = {}
     for symbol, factor in series.sources:
-        # Readings for December alone are real in these two.
+        # Readings years apart are real in these.
         points = to_periods(read(symbol), series.frequency, factor,
-                            trim_annual_prefix=symbol not in ('ARISTOCK:VN-CREDIT-YTD', 'CALC:VN_CPI_YTD'))
+                            trim_annual_prefix=symbol not in ('ARISTOCK:VN-CREDIT-YTD', 'CALC:VN_CPI_YTD', 'ARISTOCK:VN-BUD-EXP-WAGE'))
         if series.unit[0] == '%/năm':
             points = {day: value for day, value in points.items() if value <= MAX_RATE}
         if code in HELD:
             points = hold(points)
-        if series.group.startswith('fx'):
+        if series.group.startswith('fx') and code not in NOT_RATES:
             points = drop_spikes({day: value for day, value in points.items() if value > 0})
         if not points:
             continue

@@ -1,13 +1,14 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { RiArrowRightUpLine, RiTableLine } from '@remixicon/react';
 import DeferredPanel from '@/components/ui/DeferredPanel';
 import { API } from '@/lib/api';
 import { apiFetch } from '@/lib/api/fetch';
+import { localizedPath } from '@/lib/i18n/localePath';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { groupFolders } from './macroGroups';
 import { colors, PeriodChart, periodLabel, shift, type Frequency } from './PeriodChart';
 
 const History = dynamic(() => import('./MacroHistoryModal'), { ssr: false });
@@ -21,7 +22,8 @@ type Item = {
     ended: boolean;
     values: Record<string, number>;
 };
-type Report = { groups: { id: string; label: Labels }[]; items: Item[] };
+type Names = [string, string, string];
+type Report = { groups: { id: string; label: Names; folder: Names }[]; items: Item[] };
 const frequencies: Frequency[] = ['M', 'Q', 'Y', 'D'];
 const panel = 'rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900';
 const select = 'block w-full min-w-0 rounded-lg border border-slate-200 bg-white h-9 px-2 text-xs sm:text-sm font-medium text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100';
@@ -40,7 +42,7 @@ export default function VietnamReport() {
     const [group, setGroup] = useState('overview');
     const [request, setRequest] = useState<{ group: string; report?: Report }>();
     const [retry, setRetry] = useState(0);
-    const [preferred, setPreferred] = useState<Frequency>('M');
+    const [preferred, setPreferred] = useState<Frequency | null>(null);
     const [selected, setSelected] = useState<Item | null>(null);
 
     useEffect(() => {
@@ -62,12 +64,13 @@ export default function VietnamReport() {
         <button className="ml-3 text-cyan-600" onClick={() => { setRequest(undefined); setRetry(retry + 1); }}>
             {t('Thử lại', 'Retry', '重试')}
         </button>
-        {group !== 'overview' && <button className="ml-3" onClick={() => setGroup('overview')}>{t('Tổng quan', 'Overview', '概览')}</button>}
+        {group !== 'overview' && <button className="ml-3" onClick={() => { setGroup('overview'); setPreferred(null); }}>{t('Tổng quan', 'Overview', '概览')}</button>}
     </div>;
 
     const { groups, items: all } = request.report;
     const available = frequencies.filter(f => all.some(item => item.frequency === f));
-    const frequency = available.includes(preferred) ? preferred : available[0];
+    // Each section opens on the frequency of its first, main indicator.
+    const frequency = preferred ?? all[0].frequency;
     const items = all.filter(row => row.frequency === frequency);
     const daily = frequency === 'D';
     const annual = frequency === 'Y';
@@ -92,8 +95,9 @@ export default function VietnamReport() {
     const tableLabel = t('Bảng số liệu', 'Data table', '数据表');
     const title = t('Chỉ tiêu', 'Indicator', '指标');
     const overviewLabel = t('Tổng quan', 'Overview', '概览');
-    const folders = groupFolders(groups, lang);
-    const groupName = folders.flatMap(folder => folder.groups).find(g => g.id === group)?.label ?? overviewLabel;
+    const folders = [...new Set(groups.map(g => t(...g.folder)))].map(name => ({ name, groups: groups.filter(g => t(...g.folder) === name) }));
+    const section = groups.find(g => g.id === group);
+    const groupName = section ? t(...section.label) : overviewLabel;
     const endedLabel = t('Đã ngừng', 'Ended', '已停更');
     const difference = (row: Item, date: string) => {
         const a = row.values[row.latest], b = row.values[date];
@@ -116,10 +120,10 @@ export default function VietnamReport() {
     return <div className="space-y-1 sm:space-y-3">
         <div id="macro-charts" className="grid scroll-mt-28 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
             <select aria-label={t('Nhóm chỉ tiêu', 'Category', '类别')} className={select} value={group}
-                onChange={e => setGroup(e.target.value)}>
+                onChange={e => { setGroup(e.target.value); setPreferred(null); }}>
                 <option value="overview">{overviewLabel}</option>
                 {folders.map(folder => <optgroup key={folder.name} label={folder.name}>
-                    {folder.groups.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
+                    {folder.groups.map(g => <option key={g.id} value={g.id}>{t(...g.label)}</option>)}
                 </optgroup>)}
             </select>
             <select aria-label={t('Tần suất', 'Frequency', '频率')} className={select} value={frequency}
@@ -175,7 +179,7 @@ export default function VietnamReport() {
                     </tr>)}</tbody>
                 </table>
             </div>
-            <p className="border-t border-slate-200 p-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{t('Chênh lệch tính theo đơn vị gốc, riêng tỷ lệ tính bằng điểm phần trăm (đpt). Dấu — là kỳ chưa có số liệu.', 'Differences use original units or percentage points for rates. A dash means unavailable.', '差额采用原单位，比率采用百分点。横线表示暂无数据。')}</p>
+            <p className="border-t border-slate-200 p-4 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{t('Chênh lệch tính theo đơn vị gốc, riêng tỷ lệ tính bằng điểm phần trăm (đpt). Dấu — là kỳ chưa có số liệu.', 'Differences use original units or percentage points for rates. A dash means unavailable.', '差额采用原单位，比率采用百分点。横线表示暂无数据。')} <Link className="text-cyan-700 hover:underline dark:text-cyan-300" href={localizedPath('/downloads', lang)}>{t('Tải thêm chỉ tiêu khác', 'More indicators to download', '下载更多指标')}</Link></p>
         </section>
         {selected && <History key={selected.code} onClose={() => setSelected(null)} series={{
             symbol: selected.code, title: name(selected), unit: selected.unit[index], formatValue: fmt, formatAxis: compact.format,

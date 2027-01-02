@@ -7,9 +7,20 @@ from unittest.mock import patch
 from flask import Blueprint, Flask
 
 from backend.routes.market import macro
+from backend.services.macro_page import FOLDERS, SECTIONS
+from backend.services.macro_series import ENDED, SERIES
 
 
 class VietnamReportTest(unittest.TestCase):
+    def test_page_layout(self):
+        for section, codes in SECTIONS.items():
+            self.assertEqual(len(codes), len(set(codes)), section)
+            self.assertLessEqual(len(codes), 40 if section == 'overview' else 20, section)
+            for code in codes:
+                self.assertIn(code, SERIES)
+                self.assertNotIn(code, ENDED)
+        self.assertEqual(sum(map(len, FOLDERS.values())) + 1, len(SECTIONS))
+
     def test_same_observations_across_groups_and_overview(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'macro.sqlite'
@@ -23,6 +34,7 @@ class VietnamReportTest(unittest.TestCase):
                     ('VN_GDP_YOY_Q','growth','Q','GDP','GDP','%','%','active'),
                     ('VN_INTERBANK_ON_D','rates','D','Qua đêm','Overnight','%','%','active'),
                     ('FX_USDVND_CENTRAL_D','fx','D','Trung tâm','Central','VND','VND','ended'),
+                    ('VN_OMO_REPO_7D_RATE_D','omo','D','OMO 7 ngày','OMO 7 days','%','%','active'),
                     ('FX_EURUSD_D','fx-world','D','EUR/USD','EUR/USD','USD','USD','active');
                 INSERT INTO macro_series VALUES
                     ('VN_GDP_YOY_Q','2024-03-31',0,'internal'),
@@ -49,6 +61,8 @@ class VietnamReportTest(unittest.TestCase):
                 fx = client.get('/macro/report?group=fx').get_json()['items']
                 self.assertEqual([item['code'] for item in fx], ['FX_USDVND_CENTRAL_D'])
                 self.assertTrue(fx[0]['ended'])
+                # Groups of the catalog that the page leaves out.
+                self.assertEqual(client.get('/macro/report?group=omo').status_code, 400)
                 # Old codes of the same series still answer.
                 for symbol in ('VN_GDP_YOY', 'VN_GDP_YOY_Q'):
                     self.assertEqual(client.get(f'/macro/history?symbol={symbol}').get_json(),

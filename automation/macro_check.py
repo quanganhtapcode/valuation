@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from backend.services.macro_aristock import EVENTS  # noqa: E402
 from backend.services.macro_series import ENDED, SERIES  # noqa: E402
 
 DB = ROOT / 'data/sqlite/macro_history.sqlite'
@@ -30,6 +31,14 @@ SLOW = {
     # Only in the statistics office's workbook of trade by partner, which comes out late.
     **dict.fromkeys(('VN_EXPORT_HK_M', 'VN_IMPORT_HK_M', 'VN_EXPORT_IN_M', 'VN_IMPORT_IN_M'), 130),
     **{code: 230 for code, series in SERIES.items() if code.startswith('VN_BOP_') and series.frequency == 'Q'},
+    **dict.fromkeys(('VN_PADDY_LONG_D', 'VN_RICE_MILLED_D', 'VN_PANGASIUS_FRY_D', 'VN_SHRIMP_TIGER_D', 'VN_SQUID_D', 'WORLD_STEEL_WIRE_CN_D',
+                     'WORLD_MILK_POWDER_WHOLE_D', 'WORLD_MILK_POWDER_SKIM_D', 'VN_EXPORT_HALF_MONTH_D', 'VN_IMPORT_HALF_MONTH_D'), 45),
+    'VN_HOG_FARM_NORTH_D': 90,
+    **dict.fromkeys(('VN_BUDGET_REVENUE_YTD_M', 'VN_BUDGET_REVENUE_PLAN_SHARE_M', 'VN_BUDGET_SPENDING_YTD_M'), 150),
+    **dict.fromkeys(('VN_IIP_USD_M', 'VN_CPI_2010_INDEX_M', 'VN_DEPOSITS_HOUSEHOLD_VS_DEC_M', 'FX_USDVND_AVG_M'), 230),
+    # Tables the ministries publish every few months.
+    **{code: 230 for code, series in SERIES.items() if series.group in ('fdi-year', 'fdi-total')},
+    **{code: 300 for code, series in SERIES.items() if series.group == 'debt-quarter'},
 }
 SOURCE_DAYS = 14  # the slowest source is asked every 7 days
 JOB_HOURS = 30
@@ -41,7 +50,7 @@ def limit(code: str) -> int:
     series = SERIES[code]
     if code in SLOW:
         return SLOW[code]
-    if series.frequency == 'Y' and all(symbol.startswith('WB:') for symbol, _ in series.sources):
+    if series.frequency == 'Y' and series.sources[0][0].startswith('WB:') and all(symbol.startswith(('WB:', 'ARISTOCK:')) for symbol, _ in series.sources):
         return WORLD_BANK_LIMIT
     return LIMITS[series.frequency]
 
@@ -52,7 +61,7 @@ def problems(db: sqlite3.Connection, now: datetime) -> dict[str, str]:
     catalog = {code: (name, last) for code, name, last in db.execute('SELECT symbol, name_vi, last_date FROM macro_catalog')}
     today = now.astimezone().date()
     for code in SERIES:
-        if code in ENDED:
+        if code in ENDED or code in catalog and EVENTS.fullmatch(code):
             continue
         if code not in catalog:
             found[code] = f'{code}: không có dữ liệu'

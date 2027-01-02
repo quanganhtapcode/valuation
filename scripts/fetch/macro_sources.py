@@ -14,6 +14,7 @@ import sys
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from backend.services import macro_aristock  # noqa: E402
 from backend.services.macro_detail import PAGES  # noqa: E402
 
 FIREANT_DB = Path(__file__).resolve().parents[2] / 'data/sqlite/fireant_macro.sqlite'
@@ -32,7 +33,7 @@ ALGOLAB = tuple('ALGO:VN_' + code for code in (
     'GRP_CORP_BOND_ISSUANCE', 'GRP_CORP_BOND_MATURITY',
 ))
 
-# AriStock page names; only a selection of what the site holds, one page a series.
+# AriStock page names, one page a series. Most are in macro_aristock.
 ARISTOCK = {'ARISTOCK:VN-' + page.upper(): 'vn-' + page for page in """
     credit-m-ytd credit-ytd refi-rate rediscount-rate dep12-big4 usdvnd-vcb-buy usdvnd-free-buy usdvnd-free
     gold-sjc gold-sjc-buy gold-ring gold-ring-buy gold-premium ron95 e5ron92 do005 elec-price paddy rice-vn5
@@ -56,7 +57,7 @@ ARISTOCK.update({
     'ARISTOCK:US-UST5Y': 'us-ust5y', 'ARISTOCK:US-EFFR': 'us-effr', 'ARISTOCK:WD-GB-JP-10Y': 'wd-gb-jp-10y',
     'ARISTOCK:WD-GB-CN-10Y': 'wd-gb-cn-10y', 'ARISTOCK:WD-IDX-DAX': 'wd-idx-dax', 'ARISTOCK:WD-IDX-FTSE': 'wd-idx-ftse',
     'ARISTOCK:WD-IDX-SX5E': 'wd-idx-sx5e', 'ARISTOCK:WD-USD-NEER': 'wd-usd-neer', 'ARISTOCK:WD-CPI-YOY': 'wd-cpi-yoy',
-    **PAGES,
+    **PAGES, **macro_aristock.PAGES,
 })
 
 # FireAnt indicators no other source here covers. Its GDP levels by sector are left out:
@@ -82,7 +83,7 @@ FIREANT = {
 FIREANT_START = {'FIREANT:CONSUMER_SPENDING': '1998-01-01'}
 
 # Monthly and quarterly details, asked for every few days rather than daily.
-SLOW = frozenset(PAGES)
+SLOW = frozenset(PAGES) | macro_aristock.SLOW
 SYMBOLS = (*ALGOLAB, *ARISTOCK, *FIREANT)
 
 

@@ -1,12 +1,10 @@
 import type { Lang } from '@/lib/i18n/translations';
 
 type Names = Record<Lang, string>;
-type ApiGroup = { id: string; label: [string, string] };
-export type GroupFolder = { name: string; groups: { id: string; label: string }[] };
 
 const names = (vi: string, en: string, cn: string): Names => ({ vi, en, cn });
 
-/** Folders of the Vietnam indicators. Labels stand alone, as a closed picker hides the folder name. */
+/** Folders of every Vietnam series. The macro page shows fewer, listed in backend/services/macro_page.py. Labels stand alone, as a closed picker hides the folder name. */
 export const vietnamFolders: { name: Names; groups: Record<string, Names> }[] = [
     { name: names('GDP', 'GDP', 'GDP'), groups: {
         growth: names('GDP chung', 'GDP, main figures', 'GDP 主要指标'),
@@ -27,32 +25,36 @@ export const vietnamFolders: { name: Names; groups: Record<string, Names> }[] = 
     { name: names('Giá cả', 'Prices', '物价'), groups: {
         prices: names('CPI, xăng, vàng, nông sản', 'CPI, fuel, gold, farm prices', 'CPI、燃油、黄金、农产品'),
         cpi: names('CPI theo nhóm hàng', 'CPI by item', 'CPI 分项'),
+        goods: names('Giá gas, điện, gạo, heo, thép', 'Gas, electricity, rice, hog, steel', '燃气、电、米、猪、钢价格'),
     } },
     { name: names('Tiền tệ', 'Money', '货币金融'), groups: {
         rates: names('Lãi suất, trái phiếu', 'Interest rates, bonds', '利率、债券'),
+        'policy-rates': names('Trần lãi suất, dự trữ', 'Rate caps, reserves', '利率上限、准备金'),
+        'deposit-rates': names('Lãi suất tiền gửi', 'Deposit rates', '存款利率'),
+        bonds: names('Đấu thầu trái phiếu', 'Bond auctions', '国债招标与交易'),
         money: names('Cung tiền, tín dụng, OMO', 'Money, credit, OMO', '货币、信贷、OMO'),
-        fx: names('Tỷ giá USD/VND', 'USD/VND rates', '美元/越南盾汇率'),
+        omo: names('OMO: cầm cố theo kỳ hạn', 'OMO: reverse repos by term', 'OMO：逆回购分期限'),
+        'omo-bills': names('OMO: tín phiếu theo kỳ hạn', 'OMO: bills by term', 'OMO：央票分期限'),
+        'stock-market': names('Chứng khoán, margin', 'Stocks, margin loans', '股市、融资余额'),
+        fx: names('Tỷ giá ra VND', 'Exchange rates to VND', '越南盾汇率'),
     } },
     { name: names('Xuất nhập khẩu', 'Trade', '进出口'), groups: {
         trade: names('Thương mại, FDI, BOP', 'Trade, FDI, BOP', '贸易、FDI、国际收支'),
         exports: names('Xuất khẩu theo mặt hàng', 'Exports by product', '出口商品'),
         imports: names('Nhập khẩu: nông sản, nhiên liệu', 'Imports: farm products, fuel', '进口：农产品、燃料'),
         'imports-industry': names('Nhập khẩu: vật liệu, máy móc', 'Imports: materials, machinery', '进口：材料、机械'),
+        'goods-trade': names('Mặt hàng bổ sung', 'More products', '其他商品'),
         partners: names('Xuất nhập khẩu theo nước', 'Trade by country', '按国家进出口'),
+        bop: names('Chi tiết cán cân thanh toán', 'Balance of payments in detail', '国际收支明细'),
+    } },
+    { name: names('FDI chi tiết', 'FDI in detail', 'FDI 明细'), groups: {
+        'fdi-year': names('FDI đăng ký từ đầu năm', 'Registered FDI, year to date', '年内注册 FDI'),
+        'fdi-total': names('FDI còn hiệu lực', 'FDI in force', '有效 FDI 存量'),
     } },
     { name: names('Ngân sách và dân số', 'Budget and population', '财政与人口'), groups: {
         fiscal: names('Ngân sách, nợ, thuế', 'Budget, debt, taxes', '财政、债务、税收'),
+        'debt-year': names('Nợ công, nợ nước ngoài: năm', 'Public and external debt: yearly', '公共债务与外债：年度'),
+        'debt-quarter': names('Nợ công: quý', 'Public debt: quarterly', '公共债务：季度'),
         jobs: names('Dân số, lao động', 'Population and jobs', '人口、就业'),
     } },
 ];
-
-/** Groups the API offers, in folders. One it adds later still shows, in the last folder. */
-export function groupFolders(groups: ApiGroup[], lang: Lang): GroupFolder[] {
-    const left = new Map(groups.filter(group => group.id !== 'overview').map(group => [group.id, group]));
-    const found = vietnamFolders.map(folder => ({
-        name: folder.name[lang],
-        groups: Object.entries(folder.groups).filter(([id]) => left.delete(id)).map(([id, label]) => ({ id, label: label[lang] })),
-    }));
-    found.push({ name: names('Khác', 'Other', '其他')[lang], groups: [...left.values()].map(({ id, label }) => ({ id, label: label[lang === 'vi' ? 0 : 1] })) });
-    return found.filter(folder => folder.groups.length > 0);
-}

@@ -21,6 +21,7 @@ from pathlib import Path
 import re
 from typing import NamedTuple
 
+from backend.services import macro_aristock
 from backend.services.macro_detail import LINES
 from backend.services.macro_names import CROSS_CURRENCIES, ECB_CURRENCIES, MACRO_SERIES
 
@@ -35,6 +36,16 @@ UNITS = {
     'PKM': ('triệu lượt khách.km', 'million passenger-km'), 'TKM': ('triệu tấn.km', 'million tonne-km'),
     'PROJECTS': ('dự án', 'projects'), 'GDP': ('% GDP', '% of GDP'), 'PT': ('điểm', 'points'),
     'GWH': ('GWh', 'GWh'), 'BPD': ('nghìn thùng/ngày', 'thousand bbl/day'),
+    'KF': ('nghìn doanh nghiệp', 'thousand companies'), 'FIRMS': ('công ty', 'companies'), 'PEOPLE': ('lượt người', 'people'), 'CODES': ('mã', 'codes'),
+    'IDX': ('chỉ số', 'index'), 'TIMES': ('lần', 'times'), 'DAYS': ('ngày', 'days'), 'PP': ('điểm %', 'percentage points'), 'BP': ('điểm cơ bản', 'basis points'),
+    'LITRE': ('VND/lít', 'VND a litre'), 'KG': ('VND/kg', 'VND/kg'), 'KWH': ('VND/kWh', 'VND/kWh'), 'CYLINDER': ('VND/bình', 'VND a cylinder'),
+    'TAEL': ('nghìn VND/lượng', 'thousand VND a tael'), 'TWD': ('TWD', 'TWD'), 'RUB': ('RUB', 'RUB'),
+    'TONNE': ('USD/tấn', 'USD/tonne'), 'SHORTTON': ('USD/tấn Mỹ', 'USD/short ton'), 'USDKG': ('USD/kg', 'USD/kg'), 'OZ': ('USD/oz', 'USD/oz'),
+    'BBL': ('USD/thùng', 'USD/bbl'), 'GALLON': ('USD/gallon', 'USD/gallon'), 'MMBTU': ('USD/MMBtu', 'USD/MMBtu'), 'MWH': ('EUR/MWh', 'EUR/MWh'),
+    'CENTLB': ('cent Mỹ/lb', 'US cents/lb'), 'CENTBU': ('cent Mỹ/giạ', 'US cents/bushel'), 'SHEET': ('cent Mỹ/tấm', 'US cents a sheet'),
+    'BOARD': ('USD/1.000 board feet', 'USD/1,000 board feet'), 'MYRT': ('MYR/tấn', 'MYR/tonne'),
+    'CNYT': ('CNY/tấn', 'CNY/tonne'), 'CNYKG': ('CNY/kg', 'CNY/kg'), 'CNYG': ('CNY/gram', 'CNY/gram'), 'CNYBBL': ('CNY/thùng', 'CNY/bbl'),
+    'CNY500': ('CNY/500 kg', 'CNY/500 kg'),
 }
 FREQUENCIES = {'D': ('', ''), 'M': ('tháng', 'monthly'), 'Q': ('quý', 'quarterly'), 'Y': ('năm', 'yearly')}
 
@@ -396,8 +407,9 @@ GB_FTSE100_D R:WD-IDX-FTSE
 EU_STOXX50_D R:WD-IDX-SX5E
 ''',
 }
-for _group, _detail in LINES.items():
-    GROUPS[_group] = GROUPS.get(_group, '\n') + '\n'.join(_detail) + '\n'
+for _lists in (LINES, macro_aristock.LINES):
+    for _group, _detail in _lists.items():
+        GROUPS[_group] = GROUPS.get(_group, '\n') + '\n'.join(_detail) + '\n'
 
 
 # The page has the same names, with Chinese ones, in marketDatasets.ts.
@@ -414,14 +426,27 @@ GROUP_NAMES = {
     'transport': ('Vận tải hành khách, hàng hóa', 'Passenger and freight transport'),
     'prices': ('CPI, xăng, vàng, nông sản', 'CPI, fuel, gold, farm prices'),
     'cpi': ('CPI theo nhóm hàng, quyền số', 'CPI by item, with weights'),
+    'goods': ('Giá gas, điện, gạo, heo, thép', 'Gas, electricity, rice, hog and steel prices'),
     'rates': ('Lãi suất, trái phiếu', 'Interest rates, bonds'),
+    'policy-rates': ('Trần lãi suất, dự trữ bắt buộc', 'Rate caps, reserve requirements'),
+    'deposit-rates': ('Lãi suất tiền gửi theo nhóm ngân hàng', 'Deposit rates by group of banks'),
+    'bonds': ('Đấu thầu, giao dịch trái phiếu', 'Bond auctions and trading'),
     'money': ('Tiền tệ, tín dụng, OMO', 'Money, credit, OMO'),
+    'omo': ('OMO: cầm cố theo kỳ hạn', 'OMO: reverse repos by term'),
+    'omo-bills': ('OMO: tín phiếu theo kỳ hạn', 'OMO: bills by term'),
+    'stock-market': ('Chứng khoán Việt Nam, margin', 'Vietnam stocks, margin loans'),
     'trade': ('Thương mại, FDI, BOP', 'Trade, FDI, BOP'),
     'exports': ('Xuất khẩu theo mặt hàng', 'Exports by product'),
     'imports': ('Nhập khẩu: nông sản, nhiên liệu, hóa chất', 'Imports: farm products, fuel, chemicals'),
     'imports-industry': ('Nhập khẩu: vật liệu, máy móc, xe, điện tử', 'Imports: materials, machinery, vehicles, electronics'),
+    'goods-trade': ('Xuất nhập khẩu: mặt hàng bổ sung', 'Trade: more products'),
     'partners': ('Xuất nhập khẩu theo nước', 'Trade by partner country'),
+    'bop': ('Chi tiết cán cân thanh toán', 'Balance of payments in detail'),
+    'fdi-year': ('FDI đăng ký từ đầu năm theo ngành, nước, tỉnh', 'Registered FDI, year to date, by sector, country, province'),
+    'fdi-total': ('FDI còn hiệu lực theo ngành, nước, tỉnh', 'FDI in force by sector, country, province'),
     'fiscal': ('Ngân sách, nợ, thuế', 'Budget, debt, taxes'),
+    'debt-year': ('Nợ công, nợ nước ngoài: theo năm', 'Public and external debt: yearly'),
+    'debt-quarter': ('Nợ công: theo quý', 'Public debt: quarterly'),
     'jobs': ('Dân số, lao động', 'Population and jobs'),
     'fx': ('Tỷ giá USD/VND', 'USD/VND rates'),
     'fx-cross': ('Tỷ giá ngoại tệ khác ra VND', 'Other currencies to VND'),
@@ -430,14 +455,20 @@ GROUP_NAMES = {
     'fx-other': ('USD với tiền các nước khác', 'USD against other currencies'),
     'commodities': ('Năng lượng, kim loại', 'Energy and metals'),
     'farm': ('Nông sản thế giới', 'World farm products'),
+    'energy-day': ('Dầu, khí, than: thêm sàn và giá giao ngay', 'Oil, gas, coal: more exchanges and spot prices'),
+    'metals-day': ('Kim loại, thép: thêm sàn và giá giao ngay', 'Metals and steel: more exchanges and spot prices'),
+    'farm-day': ('Nông sản, sữa, gỗ, giấy: thêm sàn', 'Farm products, milk, wood, paper: more exchanges'),
+    'chemicals-day': ('Cao su, nhựa, phân bón, hóa chất', 'Rubber, plastics, fertiliser, chemicals'),
+    'freight': ('Cước tàu, chỉ số hàng hóa', 'Freight rates, commodity index'),
     'commodities-month': ('Hàng hóa theo tháng từ 1960', 'Commodities, monthly since 1960'),
     'us-china': ('Mỹ, Trung Quốc', 'US and China'),
+    'europe-japan': ('Châu Âu, Nhật Bản, dự báo IMF', 'Europe, Japan, IMF forecasts'),
     'countries': ('Các nước khác', 'Other countries'),
     'stocks': ('Chứng khoán thế giới', 'World stock indexes'),
 }
 
 
-AREAS = frozenset('VN US CN EU GB JP KR TW TH ID MY PH SG IN AU HK DE ASEAN WORLD FX'.split())
+AREAS = frozenset('VN US CN EU GB JP KR TW TH ID MY PH SG IN AU HK DE FR ASEAN WORLD FX'.split())
 # Ending of a code before its frequency -> (Vietnamese, English). Without one, the value is a level in the unit of the series.
 MEASURES = {
     'YTD_YOY': ('lũy kế từ đầu năm so với cùng kỳ năm trước', 'year to date against the same months last year'),
@@ -507,6 +538,9 @@ def _parse(line: str, group: str) -> tuple[str, Series]:
         word_vi, word_en = FREQUENCIES[frequency]
         vi = vi if vi.endswith(f' {word_vi}') else f'{vi} · {word_vi}'
         en = en if re.search(r'(in the month|monthly change|annual average|year end)$', en) else f'{en} · {word_en}'
+    for item in macro_aristock.BACKUPS.get(code, ()):
+        symbol, _, factor = item.partition(':')[2].partition('*')
+        parsed.append((symbol, float(factor or 1)))
     return code, Series(frequency, tuple(parsed), group, vi, en, UNITS[given[2]] if given[2] else unit)
 
 
@@ -526,6 +560,6 @@ for _group, _lines in GROUPS.items():
 HELD = frozenset(code for code in SERIES if code.endswith('_POLICY_RATE_M')) | {'VN_REFI_RATE_M', 'VN_REDISCOUNT_RATE_M'}
 
 # Live sources that gave no new figure for over two years; the 2024 workbook (SSI:) never gets any.
-_STOPPED = {'VN_BUDGET_SPENDING_EDUCATION_Q', 'VN_BUDGET_SPENDING_SCIENCE_Q', 'VN_DEPOSIT_RATE_Y'}
+_STOPPED = {'VN_BUDGET_SPENDING_EDUCATION_Q', 'VN_BUDGET_SPENDING_SCIENCE_Q', 'VN_DEPOSIT_RATE_Y', *macro_aristock.ENDED}
 ENDED = frozenset(code for code, series in SERIES.items()
                   if code in _STOPPED or all(symbol.startswith('SSI:') for symbol, _ in series.sources))

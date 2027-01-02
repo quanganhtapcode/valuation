@@ -15,6 +15,7 @@ import macro_standard
 import nso
 import ssi_history
 import vietnam_macro
+from backend.services import macro_aristock
 from backend.services.macro_detail import PAGES, SSI, Cells
 from backend.services.macro_names import CROSS_CURRENCIES, MACRO_SERIES
 from backend.services.macro_series import GROUPS, SERIES
@@ -25,7 +26,39 @@ class MacroSourceTests(unittest.TestCase):
         derived = {"CNYVND=X", "JPYVND=X"}
         symbols = {*vietnam_macro.ALL_SYMBOLS, *macro_bulk.SYMBOLS, *(f"CROSS:{code}VND" for code in CROSS_CURRENCIES),
                    *macro_history._DIRECT_SYMBOLS, *derived}
-        self.assertEqual(symbols - set(PAGES) - set(nso.SYMBOLS), set(MACRO_SERIES))  # details are named in macro_detail
+        self.assertEqual(symbols - set(PAGES) - set(macro_aristock.PAGES) - set(nso.SYMBOLS), set(MACRO_SERIES))  # details are named in macro_detail
+
+    def test_rest_of_aristock(self):
+        pages = macro_aristock.PAGES
+        self.assertFalse(set(pages) & set(PAGES))
+        self.assertFalse(set(pages.values()) & macro_aristock.SKIPPED)
+        sources = Counter(symbol for series in SERIES.values() for symbol, _ in series.sources)
+        self.assertEqual({symbol: sources[symbol] for symbol in pages}, dict.fromkeys(pages, 1))  # every page in one series
+        self.assertLessEqual(set(macro_aristock.BACKUPS) | set(macro_aristock.ENDED), set(SERIES))
+        for code, backups in macro_aristock.BACKUPS.items():
+            # Another source comes first.
+            self.assertNotIn(SERIES[code].sources[0][0], pages, code)
+            self.assertEqual([symbol for symbol, _ in SERIES[code].sources[-len(backups):]], [item[2:].partition("*")[0] for item in backups])
+        self.assertEqual(SERIES["WORLD_CORN_D"].sources[-1], ("ARISTOCK:CM-CORN", 100.0))
+        self.assertIn("ARISTOCK:VN-OMO-REPO-T7-RATE", macro_sources.SLOW)
+        self.assertNotIn("ARISTOCK:CM-ZINC", macro_sources.SLOW)
+
+    def test_shifted_days_join_only_on_the_same_path(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        macro_standard.prepare(db)
+        saved = [(f"2026-01-{day:02}", 3.0) for day in range(1, 30, 6)]
+        vietnam_macro.save_series(db, "X", saved)
+        moved = [(f"2026-01-{day:02}", 3.0) for day in range(2, 31, 6)]
+        for wrong in ([(day, 4.0) for day, _ in moved], moved[-2:], [("2026-03-01", 3.0), ("2026-03-07", 3.0)]):
+            with self.assertRaises(ValueError):
+                vietnam_macro.save_series(db, "X", wrong)
+        self.assertEqual(vietnam_macro.save_series(db, "X", moved), 5)
+
+    def test_filters_keep_real_jumps(self):
+        rows = [("2026-01-05", 100.0), ("2026-01-06", 130.0), ("2026-01-07", 101.0)]
+        for code, left in (("FX_BTCUSD_D", 3), ("FX_USDTWD_D", 2)):
+            self.assertEqual(len(macro_standard.merge(code, SERIES[code], lambda _: rows)), left)
 
     def test_standard_series(self):
         sizes = Counter(series.group for series in SERIES.values())
@@ -35,7 +68,7 @@ class MacroSourceTests(unittest.TestCase):
             self.assertRegex(code, r"^[A-Z0-9_]{3,40}$")
             self.assertTrue(series.vi and series.en and all(series.unit), code)
             for symbol, _ in series.sources:
-                self.assertTrue(symbol in MACRO_SERIES or symbol in PAGES or symbol.removeprefix("SSI:") in SSI
+                self.assertTrue(symbol in MACRO_SERIES or symbol in PAGES or symbol in macro_aristock.PAGES or symbol.removeprefix("SSI:") in SSI
                                 or symbol in nso.SYMBOLS or symbol.startswith("CALC:"), symbol)
 
     def test_trading_day_of_an_evening_open(self):

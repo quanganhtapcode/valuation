@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta, timezone
 import json
@@ -131,12 +132,23 @@ class OldSource(ValueError):
     """The answer lacks the newest saved value; nothing to save, and asking again would not help."""
 
 
+def same_path(existing: dict[str, float], rows: list[tuple[str, float]]) -> bool:
+    """Whether rows on other days follow the saved values. AriStock draws every few days of a long
+    series and moves those days from one visit to the next, so two visits may share no date."""
+    days = sorted(existing)
+    pairs = [(existing[days[bisect_right(days, day) - 1]], value) for day, value in rows if days[0] <= day <= days[-1]]
+    if len(pairs) < macro_standard.MIN_OVERLAP:
+        return False
+    size = statistics.median(max(abs(old), abs(new)) for old, new in pairs)
+    return statistics.median(abs(old - new) for old, new in pairs) <= macro_standard.MAX_DIFFERENCE * size
+
+
 def save_series(db: sqlite3.Connection, symbol: str, rows: list[tuple[str, float]], check_unit: bool = True) -> int:
     if not rows or len(dict(rows)) != len(rows) or any(not math.isfinite(value) for _, value in rows):
         raise ValueError('Invalid or duplicate economic observations')
     existing = dict(db.execute('SELECT date, close FROM macro_raw WHERE symbol=?', (symbol,)))
     ratios = [abs(value / existing[date]) for date, value in rows if date in existing and existing[date] and value]
-    if existing and not any(date in existing for date, _ in rows):
+    if existing and not any(date in existing for date, _ in rows) and not same_path(existing, rows):
         raise ValueError('No overlapping dates; refusing to join incompatible histories')
     if check_unit and ratios and not 0.1 <= statistics.median(ratios) <= 10:
         raise ValueError('Possible unit change; refusing to mix incompatible values')

@@ -1,6 +1,6 @@
 import type { Lang } from '@/lib/i18n/translations';
 import { dataLang } from '@/lib/i18n/localePath';
-import { vietnamFolders } from '@/components/Macro/macroGroups';
+import { vietnamFolders } from './vietnamFolders';
 
 type Text = Record<Lang, string>;
 type Example = Record<string, string | number | null>;
@@ -31,7 +31,7 @@ const GROUPS: { name: Text; ids: string[] }[] = [
     { name: { vi: 'Khác', en: 'Other', cn: '其他' }, ids: ['foreign-flow', 'market-breadth', 'fund-nav', 'macro-prices'] },
 ];
 
-/** Folders of ready-made symbol lists: the macro page's own for Vietnam, then the rest of the world. */
+/** Folders of ready-made symbol lists: Vietnam first, then the rest of the world. */
 const SYMBOL_FOLDERS: { name: Text; groups: Record<string, Text> }[] = [
     ...vietnamFolders.map(({ name, groups }) => ({
         name: { vi: `Việt Nam: ${name.vi}`, en: `Vietnam: ${name.en}`, cn: `越南：${name.cn}` }, groups,
@@ -45,10 +45,16 @@ const SYMBOL_FOLDERS: { name: Text; groups: Record<string, Text> }[] = [
     { name: { vi: 'Hàng hóa thế giới', en: 'World commodities', cn: '全球大宗商品' }, groups: {
         commodities: { vi: 'Năng lượng, kim loại', en: 'Energy and metals', cn: '能源与金属' },
         farm: { vi: 'Nông sản thế giới', en: 'World farm products', cn: '全球农产品' },
+        'energy-day': { vi: 'Dầu, khí, than: thêm sàn', en: 'Oil, gas, coal: more exchanges', cn: '油、气、煤：更多交易所' },
+        'metals-day': { vi: 'Kim loại, thép: thêm sàn', en: 'Metals and steel: more exchanges', cn: '金属与钢材：更多交易所' },
+        'farm-day': { vi: 'Nông sản, sữa, gỗ, giấy: thêm sàn', en: 'Farm products, milk, wood, paper', cn: '农产品、奶粉、木材、纸：更多交易所' },
+        'chemicals-day': { vi: 'Cao su, nhựa, phân bón, hóa chất', en: 'Rubber, plastics, fertiliser, chemicals', cn: '橡胶、塑料、化肥、化工' },
+        freight: { vi: 'Cước tàu, chỉ số hàng hóa', en: 'Freight rates, commodity index', cn: '航运运价、商品指数' },
         'commodities-month': { vi: 'Hàng hóa theo tháng từ 1960', en: 'Commodities, monthly since 1960', cn: '大宗商品（1960 年起每月）' },
     } },
     { name: { vi: 'Kinh tế thế giới', en: 'World economy', cn: '全球经济' }, groups: {
         'us-china': { vi: 'Mỹ, Trung Quốc', en: 'US and China', cn: '美国与中国' },
+        'europe-japan': { vi: 'Châu Âu, Nhật Bản, dự báo IMF', en: 'Europe, Japan, IMF forecasts', cn: '欧洲、日本、IMF 预测' },
         countries: { vi: 'Các nước khác', en: 'Other countries', cn: '其他国家' },
         stocks: { vi: 'Chứng khoán thế giới', en: 'World stock indexes', cn: '全球股指' },
     } },
