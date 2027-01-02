@@ -27,7 +27,7 @@ export type Dataset = {
 const GROUPS: { name: Text; ids: string[] }[] = [
     { name: { vi: 'Giá', en: 'Prices', cn: '价格' }, ids: ['adjusted-prices', 'stock-prices', 'index-prices'] },
     { name: { vi: 'Định giá', en: 'Valuation', cn: '估值' }, ids: ['daily-ratios', 'index-valuations', 'screener'] },
-    { name: { vi: 'Doanh nghiệp', en: 'Companies', cn: '公司' }, ids: ['companies', 'hose-boards', 'news-events'] },
+    { name: { vi: 'Doanh nghiệp', en: 'Companies', cn: '公司' }, ids: ['companies', 'news-events'] },
     { name: { vi: 'Khác', en: 'Other', cn: '其他' }, ids: ['foreign-flow', 'market-breadth', 'fund-nav', 'macro-prices'] },
 ];
 
@@ -91,8 +91,7 @@ const SUMMARIES: Record<string, Text> = {
     'daily-ratios': { vi: 'P/E và P/B của từng cổ phiếu qua từng ngày.', en: 'P/E and P/B of each stock, day by day.', cn: '每只股票每日的 P/E 和 P/B。' },
     'index-valuations': { vi: 'P/E, P/B và điểm số VN-Index theo ngày.', en: 'Daily P/E, P/B and level of VN-Index.', cn: 'VN-Index 每日的 P/E、P/B 和点位。' },
     screener: { vi: 'Giá, vốn hóa, P/E, ROE và tăng trưởng mới nhất của mọi cổ phiếu.', en: 'Latest price, market cap, P/E, ROE and growth of every stock.', cn: '所有股票的最新价格、市值、P/E、ROE 和增长。' },
-    companies: { vi: 'Tên, sàn niêm yết, sàn HNX cũ và ngành ICB 4 cấp của từng doanh nghiệp.', en: 'Name, exchange, former HNX listing and four-level ICB sector of each company.', cn: '每家公司的名称、交易所、原 HNX 上市情况和四级 ICB 行业。' },
-    'hose-boards': { vi: 'Cổ phiếu HOSE thuộc bảng PRIME hay STANDARD.', en: 'Whether each HOSE stock is on the PRIME or STANDARD board.', cn: '每只 HOSE 股票属于 PRIME 还是 STANDARD 板块。' },
+    companies: { vi: 'Tên, sàn, bảng PRIME / STANDARD, sàn HNX cũ và ngành ICB 4 cấp của từng doanh nghiệp.', en: 'Name, exchange, PRIME / STANDARD board, former HNX listing and four-level ICB sector of each company.', cn: '每家公司的名称、交易所、PRIME / STANDARD 板块、原 HNX 上市情况和四级 ICB 行业。' },
     'news-events': { vi: 'Ngày và tiêu đề tin tức, cổ tức, sự kiện của từng mã.', en: 'Dates and headlines of news, dividends and events by stock.', cn: '每只股票的新闻、分红和事件的日期与标题。' },
     'foreign-flow': { vi: 'Khối ngoại mua bán toàn thị trường theo từng phút.', en: 'Foreign buying and selling across the market, minute by minute.', cn: '全市场外资买卖，按分钟统计。' },
     'market-breadth': { vi: 'Mỗi ngày có bao nhiêu mã nằm trên đường EMA50.', en: 'How many stocks are above their EMA50 each day.', cn: '每日有多少股票高于 EMA50。' },
@@ -108,7 +107,6 @@ const SHORT_NAMES: Record<string, Text> = {
     'index-valuations': { vi: 'P/E, P/B VN-Index', en: 'VN-Index P/E, P/B', cn: 'VN-Index P/E、P/B' },
     screener: { vi: 'Bộ lọc cổ phiếu', en: 'Stock screener', cn: '选股器' },
     companies: { vi: 'Danh mục và ngành', en: 'Directory and sectors', cn: '名录与行业' },
-    'hose-boards': { vi: 'Bảng PRIME / STANDARD', en: 'PRIME / STANDARD boards', cn: 'PRIME / STANDARD 板块' },
     'news-events': { vi: 'Tin tức và sự kiện', en: 'News and events', cn: '新闻与事件' },
     'foreign-flow': { vi: 'Khối ngoại', en: 'Foreign flow', cn: '外资' },
     'market-breadth': { vi: 'Độ rộng EMA50', en: 'EMA50 breadth', cn: 'EMA50 广度' },
@@ -122,14 +120,13 @@ export const datasetSummary = (item: Dataset, lang: Lang) => SUMMARIES[item.id]?
 // The API names datasets and columns in Vietnamese and English only.
 const NAMES_CN: Record<string, string> = {
     'index-valuations': 'VNINDEX 估值与价格', 'index-prices': '市场指数历史', 'stock-prices': '股票价格（未复权）', 'adjusted-prices': '股票价格（复权）', 'daily-ratios': '股票每日 P/E、P/B',
-    companies: '公司与行业名录', 'hose-boards': 'HOSE 板块分类（PRIME / STANDARD）', screener: '选股器最新快照', 'foreign-flow': '外资分钟级交易', 'macro-prices': '越南宏观与国际价格',
+    companies: '公司与行业名录', screener: '选股器最新快照', 'foreign-flow': '外资分钟级交易', 'macro-prices': '越南宏观与国际价格',
     'news-events': '公司新闻与事件', 'fund-nav': '基金净值历史', 'market-breadth': 'EMA50 以上市场广度',
 };
 export const datasetName = (item: Dataset, lang: Lang) => (lang === 'cn' && NAMES_CN[item.id]) || item.name[dataLang(lang)];
 
 // Only these notes say something the summary does not.
 const NOTES_CN: Record<string, string> = {
-    'hose-boards': '所有在 HOSE 上市的股票；筛选 board = PRIME 即为主板（Prime Board）。',
     'adjusted-prices': '已按拆股和分红复权，与图表一致。每周六早上更新。每次新的复权都会改变历史价格，请重新下载完整序列，不要与旧文件拼接。',
     'macro-prices': '每个指标只有一个代码和一个单位。代码末位字母表示频率：D 日、M 月、Q 季、Y 年。月度、季度和年度数据记在期末日期。CPI、PPI 等价格指数有时会更换基期。',
 };

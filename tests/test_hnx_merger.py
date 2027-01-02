@@ -37,7 +37,7 @@ class HnxMergerTest(unittest.TestCase):
         conn.execute("CREATE TABLE t (ticker)")
         conn.executemany("INSERT INTO t VALUES (?)", [("SHS",), ("FPT",)])
         columns = market_exports.standard_columns(market_exports.DATASETS["companies"])
-        self.assertEqual(list(columns)[3:5], ["exchange", "former_exchange"])
+        self.assertEqual(list(columns)[3:6], ["exchange", "board", "former_exchange"])
         self.assertEqual(dict(conn.execute(f"SELECT ticker, {columns['former_exchange']} FROM t")), {"SHS": "HNX", "FPT": None})
         conn.close()
 

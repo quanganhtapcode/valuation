@@ -206,6 +206,8 @@ LISTED_SYMBOLS = {
 }
 # Datasets whose own note matters to someone reading the file.
 EXPLAINED = {'macro-prices', 'adjusted-prices', 'stock-prices', 'hose-boards'}
+# Still served for old links, but no longer offered: the board is a column of 'companies'.
+MERGED = {'hose-boards'}
 CATALOG_SECONDS = 600
 # The shares still on HNX at its last session, 2026-12-23; all of them moved to HOSE on 2026-12-28.
 HNX_LAST = frozenset((ROOT / 'config/hnx_last.txt').read_text(encoding='utf-8').split())
@@ -218,9 +220,12 @@ def standard_columns(ds: Dataset) -> dict[str, str]:
     columns.pop('source_listing_code', None)
     if ds.table == 'companies':
         listed = ', '.join(f"'{symbol}'" for symbol in sorted(HNX_LAST))
-        former = f"CASE WHEN {columns['symbol']} IN ({listed}) THEN 'HNX' END"
-        columns = {name: expr for field, source in columns.items()
-                   for name, expr in ((field, source), *([('former_exchange', former)] if field == 'exchange' else []))}
+        added = {
+            'board': '(SELECT b.board FROM hose_boards b WHERE b.ticker = companies.ticker)',
+            'former_exchange': f"CASE WHEN {columns['symbol']} IN ({listed}) THEN 'HNX' END",
+        }
+        place = list(columns).index('exchange') + 1
+        columns = dict([*list(columns.items())[:place], *added.items(), *list(columns.items())[place:]])
     # The source writes 0 where a ratio is missing or earnings are negative.
     for name in {'pe', 'pb', 'pe_ttm', 'pb_ttm'} & set(columns):
         columns[name] = f'NULLIF({columns[name]}, 0)'
@@ -318,6 +323,8 @@ def _datasets() -> list[dict]:
         return datasets
     datasets = []
     for key, ds in DATASETS.items():
+        if key in MERGED:
+            continue
         standard = list(standard_columns(ds))
         datasets.append({
             'id': key, 'name': {'vi': ds.vi, 'en': ds.en}, **_details(key, ds),

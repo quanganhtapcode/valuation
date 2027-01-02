@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 from flask import Blueprint, Flask
 
-from backend.routes.market_exports import DATASETS, export_market
+from backend.routes.market_exports import DATASETS, export_market, standard_columns
 from scripts.fetch import vci_company, vci_screener
 from scripts.fetch.hose_boards import store_boards
 
@@ -51,6 +51,11 @@ class HoseBoardTests(unittest.TestCase):
         self.assertEqual(lines[0], "symbol,board,name,name_en,icb_name3")
         self.assertEqual([line.split(",")[:2] for line in lines[1:]],
                          [["FPT", "PRIME"], ["KSV", "STANDARD"], ["VCB", "PRIME"]])
+
+    def test_directory_holds_the_board(self):
+        board = standard_columns(DATASETS["companies"])["board"]
+        self.db.execute("INSERT INTO companies(ticker) VALUES ('BSR')")
+        self.assertEqual(dict(self.db.execute(f"SELECT ticker, {board} FROM companies")), {"FPT": "PRIME", "BSR": None})
 
     def test_screener_filters_by_board(self):
         from backend.routes.market import valuation_chart
