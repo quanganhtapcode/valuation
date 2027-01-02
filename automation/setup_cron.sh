@@ -33,6 +33,9 @@ CRON_STANDARD="12,42 * * * * cd /var/www/valuation && mkdir -p data/standard && 
 
 CRON_STATS_FINANCIAL="5 16 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name stats_financial --db data/sqlite/vci_stats_financial.sqlite --retries 2 --retry-sleep 15 --drop-total-pct 0.15 --keep-ratio 0.80 $RCLONE --command \".venv/bin/python scripts/fetch/vci_stats_financial.py --incremental --db data/sqlite/vci_stats_financial.sqlite --workers 1 --delay 1 --retries 2\" >> logs/cron_stats_financial.log 2>&1"
 
+# After the close and the statistics job; only the daily timeframe is stored.
+CRON_TECHNICAL="45 16 * * 1-5 cd /var/www/valuation && bash automation/safe_run.sh --name technical --db data/sqlite/vci_technical.sqlite --retries 2 --retry-sleep 20 --drop-total-pct 0.20 --keep-ratio 0.80 $RCLONE --command \".venv/bin/python scripts/fetch/vci_technical.py --db data/sqlite/vci_technical.sqlite\" >> logs/cron_technical.log 2>&1"
+
 # ── Daily jobs ────────────────────────────────────────────────────────────────
 
 # The source publishes each session at about 06:12 the next morning, so these run Tue-Sat.
@@ -102,12 +105,12 @@ CRON_FIREANT_BETA="0 3 * * 0 cd /var/www/valuation && bash automation/safe_run.s
 render_crontab() {
   # Preserve unrelated jobs, remove all previous forms of managed fetchers.
   { crontab -l 2>/dev/null || true; } \
-    | grep -v -E "scripts[.]sync_standard_data|services[.]export_jobs|automation/export_report\.py|automation/macro_check\.py|vci_screener\.py|vci_stats_financial\.py|vci_shareholders\.py|vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|vci_valuation\.py|vci_foreign\.py|vci_company\.py|vci_financials\.py|fetch_vci\.py|vci_index_history\.py|fireant_macro\.py|fireant_beta\.py|macro_history\.py|vietnam_macro\.py|automation/safe_run\.sh|vci_safe_run\.sh|backend\.updater\.price_history|backend\.updater\.adjusted_prices|backend\.updater\.news" \
+    | grep -v -E "scripts[.]sync_standard_data|services[.]export_jobs|automation/export_report\.py|automation/macro_check\.py|vci_screener\.py|vci_stats_financial\.py|vci_technical\.py|vci_shareholders\.py|vci_market_news\.py|fetch_vci_news\.py|fetch_vci_standouts\.py|vci_ratio_daily\.py|update_price_history(\.py)?|backend\.updater\.update_price_history|backend\.updater\.batch_news|telegram_uptime_report\.sh|vci_valuation\.py|vci_foreign\.py|vci_company\.py|vci_financials\.py|fetch_vci\.py|vci_index_history\.py|fireant_macro\.py|fireant_beta\.py|macro_history\.py|vietnam_macro\.py|automation/safe_run\.sh|vci_safe_run\.sh|backend\.updater\.price_history|backend\.updater\.adjusted_prices|backend\.updater\.news" \
     | tr -d '\r' || true
 
   local line minute hour day month weekday command
   for line in \
-    "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_NEWS_INTRADAY" "$CRON_STANDARD" "$CRON_STATS_FINANCIAL" \
+    "$CRON_SCREENER" "$CRON_FOREIGN" "$CRON_NEWS" "$CRON_NEWS_INTRADAY" "$CRON_STANDARD" "$CRON_STATS_FINANCIAL" "$CRON_TECHNICAL" \
     "$CRON_PRICE_HISTORY" "$CRON_ADJUSTED_PRICES" "$CRON_RATIO_DAILY" "$CRON_SHAREHOLDERS" \
     "$CRON_INDEX_HISTORY" "$CRON_VALUATION" "$CRON_VALUATION_MORNING" "$CRON_FINANCIALS" "$CRON_FINANCIALS_CATCHUP" \
     "$CRON_NEWS_EVENTS" "$CRON_FIREANT_MACRO" "$CRON_MACRO_HISTORY" "$CRON_VIETNAM_MACRO" "$CRON_MACRO_CHECK" "$CRON_ECON_CALENDAR" "$CRON_ECON_FIGURES" "$CRON_ECON_RESULTS" \

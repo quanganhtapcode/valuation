@@ -15,7 +15,7 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 | `vci_price_history.sqlite` | OHLCV lịch sử từng cổ phiếu, giá chưa điều chỉnh |
 | `vci_adjusted_prices.sqlite` | OHLCV lịch sử từng cổ phiếu, giá đã điều chỉnh. Tạo lại bằng `python -m backend.updater.adjusted_prices --full` |
 | `vci_index_history.sqlite` | Lịch sử chỉ số thị trường |
-| `vci_technical.sqlite` | Snapshot chỉ báo kỹ thuật |
+| `vci_technical.sqlite` | Chỉ báo kỹ thuật khung ngày mới nhất của mỗi mã, tải lúc 16:45 các ngày trong tuần; dòng khung giờ và tuần là số cũ từ 07/2026, không còn cập nhật |
 | `vci_foreign.sqlite` | Snapshot mua/bán ròng và dữ liệu khối ngoại theo phút |
 | `vci_shareholders.sqlite` | Cổ đông |
 | `vci_market_news.sqlite` | Tin thị trường |
@@ -30,7 +30,7 @@ Tên file chỉ mô tả một bộ dữ liệu, không có nghĩa mọi bảng 
 
 ## Hỗ trợ và kháng cự trên trang cổ phiếu
 
-API kỹ thuật đọc snapshot Vietcap từ `vci_technical.sqlite`. Với khung ngày, khi snapshot cũ hoặc thiếu, API tính pivot từ giá cao, thấp và đóng cửa của phiên đã kết thúc trong bảng `stock_price_history` của `vci_price_history.sqlite`. Thẻ hiển thị ngày của phiên dùng để tính. Dữ liệu ngày quá bốn ngày lịch sẽ không được dùng để tính mức mới. Khi snapshot cũ hoặc thiếu ở bất kỳ khung nào, API gọi trực tiếp Vietcap và cache năm phút; khung ngày vẫn giữ pivot của phiên đã kết thúc. Nếu Vietcap lỗi, khung giờ và khung tuần trả 404.
+Với khung ngày, API kỹ thuật gọi trực tiếp Vietcap và cache năm phút; nếu Vietcap lỗi thì dùng chỉ báo đã lưu trong `vci_technical.sqlite` (bài phân tích AI cũng đọc từ đây). Mức hỗ trợ, kháng cự luôn là pivot tính từ giá cao, thấp và đóng cửa của phiên đã kết thúc trong bảng `stock_price_history` của `vci_price_history.sqlite`. Thẻ hiển thị ngày của phiên dùng để tính. Dữ liệu ngày quá bốn ngày lịch sẽ không được dùng để tính mức mới. Khung giờ và khung tuần chỉ lấy trực tiếp từ Vietcap. Nếu Vietcap lỗi, khung giờ và khung tuần trả 404.
 
 Nguồn công bố mỗi phiên khoảng 06:12 sáng hôm sau, nên lịch sử chỉ số, giá và tỷ số chạy lúc 06:20, 06:25 và 06:35 từ thứ Ba đến thứ Bảy theo giờ Việt Nam. Ngày hiển thị chỉ tiến khi nguồn cung cấp thêm phiên hợp lệ. Khi trang đang hiển thị, thẻ kỹ thuật trong mục tin AI kiểm tra lại API mỗi 60 giây.
 

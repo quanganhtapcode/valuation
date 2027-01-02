@@ -79,9 +79,10 @@ def register(stock_bp: Blueprint) -> None:
             clean_timeframe = _resolve_timeframe(timeframe)
             db_path = default_technical_db_path()
             snapshot = query_technical_snapshot(db_path, clean_symbol, clean_timeframe)
-            if not snapshot or snapshot["data"].get("source") == "daily_ohlc":
+            # The stored daily indicators are from the last close, so they only stand in for the live ones.
+            if not snapshot or clean_timeframe == "ONE_DAY":
                 live = _live_snapshot(clean_symbol, clean_timeframe)
-                if live and snapshot:
+                if live and snapshot and snapshot["data"].get("sessionDate"):
                     # Preserve the completed-session levels shown in Overview.
                     daily = snapshot["data"]
                     if live["data"]["matchTime"][:10] >= daily["sessionDate"]:

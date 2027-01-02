@@ -31,7 +31,7 @@ class TechnicalPivotTests(unittest.TestCase):
     def provider(self, frame, age):
         with self.conn:
             self.conn.execute('INSERT INTO technical_snapshots VALUES (?,?,?,?)',
-                              ('PNJ', frame, json.dumps({'successful': True, 'data': {'pivot': {'support1': 39950}}}),
+                              ('PNJ', frame, json.dumps({'successful': True, 'data': {'price': 12400, 'pivot': {'support1': 39950}}}),
                                (self.now - age).isoformat()))
 
     def candle(self, date, high=12500, low=11600, close=12350):
@@ -55,7 +55,9 @@ class TechnicalPivotTests(unittest.TestCase):
         self.provider('ONE_DAY', timedelta(minutes=30))
         self.provider('ONE_HOUR', timedelta(days=1))
         self.candle('2026-12-01')
-        self.assertEqual(self.read()['data']['pivot']['support1'], 39950)
+        data = self.read()['data']
+        self.assertEqual((data['pivot']['support1'], data['sessionDate']), (11800, '2026-12-01'))
+        self.assertEqual(data['price'], 12400)
         self.assertIsNone(self.read('ONE_HOUR'))
         self.assertIsNone(self.read('ONE_WEEK'))
 
@@ -67,6 +69,14 @@ class TechnicalPivotTests(unittest.TestCase):
             self.conn.execute('UPDATE technical_snapshots SET raw_json=?', (raw,))
         self.candle('2026-12-01')
         self.assertEqual(self.read()['data']['pivot']['support1'], 11800)
+
+    def test_indicators_of_an_old_candle_are_not_current(self):
+        self.provider('ONE_DAY', timedelta(minutes=1))
+        matched = int((self.now - timedelta(days=30)).timestamp() * 1000)
+        with self.conn:
+            self.conn.execute('UPDATE technical_snapshots SET raw_json=?',
+                              (json.dumps({'successful': True, 'data': {'price': 1, 'matchTime': str(matched)}}),))
+        self.assertIsNone(self.read())
 
     def test_old_or_invalid_candles_are_unavailable(self):
         self.candle('2026-11-01')

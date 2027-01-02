@@ -111,6 +111,10 @@ calc_metrics() {
       total="$(sql_scalar "$db" "SELECT COUNT(*) FROM ratio_daily;")"
       quality="$(sql_scalar "$db" "SELECT SUM(CASE WHEN (pe IS NOT NULL OR pb IS NOT NULL) THEN 1 ELSE 0 END) FROM ratio_daily;")"
       ;;
+    vci_technical.sqlite)
+      total="$(sql_scalar "$db" "SELECT COUNT(*) FROM technical_snapshots WHERE timeframe='ONE_DAY';")"
+      quality="$(sql_scalar "$db" "SELECT COUNT(*) FROM technical_snapshots WHERE timeframe='ONE_DAY' AND successful=1;")"
+      ;;
     vci_stats_financial.sqlite)
       total="$(sql_scalar "$db" "SELECT COUNT(*) FROM stats_financial;")"
       quality="$(sql_scalar "$db" "SELECT SUM(CASE WHEN (roe IS NOT NULL OR pe IS NOT NULL OR pb IS NOT NULL) THEN 1 ELSE 0 END) FROM stats_financial;")"

@@ -127,12 +127,17 @@ def query_technical_snapshot(db_path: str, symbol: str, timeframe: str) -> Optio
             if server_stamp:
                 server = datetime.fromisoformat(server_stamp)
                 fetched = min(fetched, server if server.tzinfo else server.replace(tzinfo=timezone.utc))
+            # So is an indicator whose last candle is old, as for a stock that stopped trading.
+            if matched := provider["data"].get("matchTime"):
+                fetched = min(fetched, datetime.fromtimestamp(int(matched) / 1000, MARKET_TZ))
             if fetched.tzinfo and timedelta(0) <= now - fetched <= MAX_AGE[timeframe]:
                 provider_time = fetched.astimezone(MARKET_TZ)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError, OSError):
             pass
-    if timeframe == "ONE_DAY" and (not provider_time or provider_time.date() < now.date()):
-        daily = _daily_pivots(symbol, now)
-        if daily and (not provider_time or daily["data"]["sessionDate"] > provider_time.date().isoformat()):
+    if timeframe == "ONE_DAY" and (daily := _daily_pivots(symbol, now)):
+        if not provider_time or daily["data"]["sessionDate"] > provider_time.date().isoformat():
             return daily
+        # Levels always come from our last completed session, whoever supplies the indicators.
+        return {**provider, "data": {**provider["data"], "pivot": daily["data"]["pivot"],
+                                     "sessionDate": daily["data"]["sessionDate"]}}
     return provider if provider_time else None

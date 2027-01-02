@@ -371,6 +371,9 @@ def health() -> tuple:
         "stats_ingestion": _check_ingestion(
             fetch_dir / "vci_stats_financial.sqlite", finished_key="last_run_finished",
             max_age_minutes=_weekday_job_max_age(16, 5, 180)),
+        "technical_ingestion": _check_ingestion(
+            fetch_dir / "vci_technical.sqlite", finished_key="last_run_finished",
+            max_age_minutes=_weekday_job_max_age(16, 45, 60)),
         "pipeline_log": _check_pipeline_log(),
         "systemd_timer": _check_systemd_timer(),
         "index_history": _check_sqlite_file(

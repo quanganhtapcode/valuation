@@ -45,6 +45,15 @@ class StockTechnicalTests(unittest.TestCase):
             self.assertEqual(self.client.get("/stock/MSN/technical").json, self.daily)
         self.get.assert_called_once()
 
+    def test_live_signals_replace_stored_ones_which_remain_the_fallback(self):
+        stored = {"success": True, "data": {"price": 60000, "sessionDate": self.day, "pivot": {"pivotPoint": 60700},
+                                            "movingAverages": [{"name": "sma20"}]}}
+        self.local.return_value = stored
+        data = self.client.get("/stock/MSN/technical").json["data"]
+        self.assertEqual((data["price"], data["pivot"]["pivotPoint"]), (61100, 60700))
+        self.get.side_effect = requests.Timeout()
+        self.assertEqual(self.client.get("/stock/VNM/technical").json, stored)
+
     def test_stale_trade_does_not_replace_daily_data(self):
         self.raw["data"]["matchTime"] = int((self.now - timedelta(days=10)).timestamp() * 1000)
         self.assertEqual(self.client.get("/stock/MSN/technical").json, self.daily)
